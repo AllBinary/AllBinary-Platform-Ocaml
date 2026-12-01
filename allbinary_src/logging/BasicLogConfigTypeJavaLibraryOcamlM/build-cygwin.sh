@@ -52,7 +52,8 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
     for dir in "${dependency_dirs[@]}"; do
         for cmi in "$dir"/*.cmi; do
             [ -e "$cmi" ] || continue
-            module="$(basename "$cmi" .cmi)"
+            module="${cmi##*/}"
+            module="${module%.cmi}"
             if [ -n "${module_dirs[$module]:-}" ]; then
                 has_duplicates=true
             fi
@@ -65,11 +66,23 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
     : > "$imports_file"
     : > "$used_file"
     if [ "$has_duplicates" = true ]; then
+        # One ocamlobjinfo per dependency folder (a run per interface was slow on Windows): each interface's part of the
+        # output starts with its File line, which gives the module name the awk used. A folder whose run fails is read one
+        # interface at a time as before.
         for dir in "${dependency_dirs[@]}"; do
+            cmis=()
             for cmi in "$dir"/*.cmi; do
-                [ -e "$cmi" ] || continue
-                ocamlobjinfo "$cmi" | awk -v self="$(basename "$cmi" .cmi)" 'NF == 2 && $2 != self { print self " " $1 " " $2 }' >> "$imports_file"
+                [ -e "$cmi" ] && cmis+=("$cmi")
             done
+            [ "${#cmis[@]}" -gt 0 ] || continue
+            if ocamlobjinfo "${cmis[@]}" > "$imports_file.part" 2> /dev/null; then
+                awk '/^File / { self = substr($0, 6); sub(/.*\//, "", self); sub(/\.cmi$/, "", self) } NF == 2 && $2 != self { print self " " $1 " " $2 }' "$imports_file.part" >> "$imports_file"
+            else
+                for cmi in "${cmis[@]}"; do
+                    ocamlobjinfo "$cmi" | awk -v self="$(basename "$cmi" .cmi)" 'NF == 2 && $2 != self { print self " " $1 " " $2 }' >> "$imports_file"
+                done
+            fi
+            rm -f "$imports_file.part"
         done
         # The dependency modules this library uses directly and through the interfaces they import.
         # Only their checksums count since those are the interfaces the library is compiled with.
@@ -86,8 +99,10 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
             rm -f "$used_file.direct"
         fi
     fi
+    # The folders of a module are read with a here-string, not a process substitution (a fork per module was slow)
+    merged_files=()
     for module in "${!module_dirs[@]}"; do
-        mapfile -t dirs < <(printf '%s' "${module_dirs[$module]}")
+        mapfile -t dirs <<< "${module_dirs[$module]%$'\n'}"
         chosen="${dirs[0]}"
         if [ "${#dirs[@]}" -gt 1 ]; then
             # The checksum most of the used modules expect, otherwise the one most of the dependency modules expect
@@ -103,8 +118,10 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
                 fi
             done
         fi
-        cp "$chosen/$module".* "$merged_dir/"
+        merged_files+=("$chosen/$module".*)
     done
+    # One cp for the chosen files of every module (a cp per module was slow on Windows)
+    [ "${#merged_files[@]}" -gt 0 ] && cp "${merged_files[@]}" "$merged_dir/"
     rm -f "$imports_file" "$used_file"
     for dir in "${dependency_dirs[@]}"; do
         cp "$dir"/*.cmxa "$dir"/*.cma "$dir"/*.a "$merged_dir/" 2> /dev/null || true
