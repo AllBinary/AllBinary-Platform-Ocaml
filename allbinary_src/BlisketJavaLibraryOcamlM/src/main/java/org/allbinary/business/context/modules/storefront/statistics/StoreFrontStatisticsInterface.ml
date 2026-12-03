@@ -23,10 +23,10 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual storeFrontStatisticsInterface =
   object
-    method virtual getAdvertisements : unit -> StoreFrontAdvertisementsStatisticsInterface.storeFrontAdvertisementsStatisticsInterface
-    method virtual getUsers : unit -> StoreFrontUsersStatisticsInterface.storeFrontUsersStatisticsInterface
-    method virtual getInventory : unit -> StoreFrontInventoryStatisticsInterface.storeFrontInventoryStatisticsInterface
-    method virtual getOrders : unit -> StoreFrontOrdersHistoryStatisticsInterface.storeFrontOrdersHistoryStatisticsInterface
+    method virtual getAdvertisements : 'return . unit -> 'return
+    method virtual getUsers : 'return . unit -> 'return
+    method virtual getInventory : 'return . unit -> 'return
+    method virtual getOrders : 'return . unit -> 'return
   end
 
 

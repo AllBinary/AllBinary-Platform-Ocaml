@@ -41,6 +41,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.servlet.BlisketServletUtil *)
 (* import org.allbinary.string.CommonStrings *)
 (* import org.apache.commons.fileupload.FileItem *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class uploadFileServlet () =
   object (self)
@@ -98,8 +100,8 @@ class uploadFileServlet () =
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_UNAUTHORIZED ()), "Please Login"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "processRequest()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "processRequest()", e))
             end;
             isError := true;
             ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_NOT_FOUND ())))
@@ -124,22 +126,22 @@ class uploadFileServlet () =
                     filePath := (!filePath ^ fileName)
                 end;
                 let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ !filePath))))))) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append ("Uploaded File: "));
                     ignore (!stringBuffer#append (fileName));
                     ignore (!stringBuffer#append (" New File: "));
                     ignore (!stringBuffer#append (((Obj.magic !file)#getPath ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "saveFile()"))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "saveFile()"))
                 end;
-                ignore (HttpFileUploadUtil.log ((Obj.magic !fileItem)));
+                ignore (HttpFileUploadUtil.log_j1_FileItem ((Obj.magic !fileItem)));
                 let byteArray : int array ref = ref (((Obj.magic !fileItem)#get ())) in ();
                 if ((Obj.magic !file)#isFile ()) then begin
                     ignore ((Obj.magic !file)#delete ());
                     ignore ((Obj.magic !file)#createNewFile ())
                 end;
                 fileOutputStream := Obj.repr ((Obj.magic (java_call_static "AbFileOutputStream.createFromAbFile" (Obj.repr ((Obj.magic !file))))));
-                ignore ((Obj.magic !fileOutputStream)#write (!byteArray))
+                ignore ((Obj.magic !fileOutputStream)#write_j1_byteArr (!byteArray))
             end
         with exception_value -> raise exception_value))
         end [@@warning "-7"]

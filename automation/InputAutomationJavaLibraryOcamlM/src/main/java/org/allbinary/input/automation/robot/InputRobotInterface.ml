@@ -33,6 +33,7 @@ class virtual inputRobotInterface =
     method virtual keyRelease : int -> unit
     method virtual getMousePoint : 'return . unit -> 'return
     method virtual mouseMove : int * int -> unit
+    method virtual mouseMove_j2 : int * int -> unit
     method virtual mousePress : int -> unit
     method virtual mouseRelease : int -> unit
     method virtual mouseWheel : int -> unit
@@ -40,9 +41,10 @@ class virtual inputRobotInterface =
     method virtual setAutoWaitForIdle : bool -> unit
     method virtual toString : unit -> string
     method virtual waitForIdle : unit -> unit
-    (* Java overload mouseMove(Point) is not converted: OCaml has one method per name *)
+    method virtual mouseMove_j1 : 'any1 . 'any1 -> unit
     method virtual mouseMoveToTarget : 'any1 . 'any1 -> unit
-    (* Java overload mouseMoveToTarget(Rectangle, Integer, Integer) is not converted: OCaml has one method per name *)
+    method virtual mouseMoveToTarget_j1 : 'any1 . 'any1 -> unit
+    method virtual mouseMoveToTarget_j3 : 'any1 . 'any1 * int * int -> unit
   end
 
 

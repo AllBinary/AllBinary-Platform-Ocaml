@@ -23,7 +23,7 @@ class virtual storeFrontInventoryStatisticsInterface =
   object
     inherit TableMappingInterface.tableMappingInterface
     method virtual getNumber : unit -> int
-    method virtual getTotal : unit -> Money.money
+    method virtual getTotal : 'return . unit -> 'return
   end
 
 

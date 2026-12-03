@@ -72,9 +72,16 @@ class pathFindingNodeCostInfo ((costFromStart : int), (costToGoal : int)) =
 
     method compareTo : 'any1. 'any1 -> int = fun (pathFindingNodeCostInfo) ->
         let pathFindingNodeCostInfo = Obj.repr pathFindingNodeCostInfo in
+        try
         begin
-        ((java.get_lang ())#long#compare (totalCostP, (Obj.magic pathFindingNodeCostInfo)#totalCostP))
-        end [@@warning "-20"]
+        if (totalCostP < (Obj.magic pathFindingNodeCostInfo)#totalCostP) then begin
+            raise (Java_return (Obj.repr ((- 1))))
+        end else if (totalCostP > (Obj.magic pathFindingNodeCostInfo)#totalCostP) then begin
+            raise (Java_return (Obj.repr (1)))
+        end;
+        0
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
     method toString () : string =

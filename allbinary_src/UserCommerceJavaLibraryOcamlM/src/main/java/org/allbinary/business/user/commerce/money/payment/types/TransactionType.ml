@@ -28,13 +28,15 @@ class transactionType ((name_arg : string)) =
 
     method isEqual : 'any1. 'any1 -> bool = fun (transactionType) ->
         let transactionType = Obj.repr transactionType in
+        try
         begin
         if ((String.compare (java_string_of (Obj.repr self)) ((java_string_of (Obj.repr (Obj.magic transactionType))))) == 0) then begin
-            true
+            raise (Java_return (Obj.repr (true)))
         end else begin
-            false
+            raise (Java_return (Obj.repr (false)))
         end
-        end [@@warning "-20"]
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
     method toString () : string =

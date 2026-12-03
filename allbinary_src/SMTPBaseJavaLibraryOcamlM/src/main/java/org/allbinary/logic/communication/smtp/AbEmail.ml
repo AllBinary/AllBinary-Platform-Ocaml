@@ -21,6 +21,8 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.mail.internet.MimeMessage *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abEmail ((server : string), (from : string), (to_ : string), (subject : string), (textBody : string), (htmlAttachment : string), (contentBase : string)) =
   object
@@ -61,9 +63,9 @@ class abEmail ((server : string), (from : string), (to_ : string), (subject : st
         end [@@warning "-20"]
     
 
-    method getEmail () : Email.email =
+    method getEmail : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic email) :> Email.email)
+        (Obj.magic ((Obj.magic email)))
         end
     
 
@@ -76,7 +78,7 @@ class abEmail ((server : string), (from : string), (to_ : string), (subject : st
       begin
         email <- ((Obj.magic 0) :> Email.email);
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGINGERROR)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
             email <- (new Email.email (from, to_, subject, server, textBody, htmlAttachment, contentBase, true))
         end else begin
             email <- (new Email.email (from, to_, subject, server, textBody, htmlAttachment, contentBase))

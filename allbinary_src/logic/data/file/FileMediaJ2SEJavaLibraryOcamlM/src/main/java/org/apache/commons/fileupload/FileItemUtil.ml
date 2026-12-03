@@ -25,9 +25,18 @@ class fileItemUtil () =
         begin
         (Obj.obj (java_new "String" (Obj.repr (byteArray, dEFAULT_CHARSET))))
         end
+
+    method getString_j1_byteArr ((byteArray : int array)) : string =
+        begin
+        (Obj.obj (java_new "String" (Obj.repr (byteArray, dEFAULT_CHARSET))))
+        end
     
 
-    (* Java overload getString(FileItemStream) is not converted: OCaml has one method per name *)
+    method getString_j1_FileItemStream : 'any1. 'any1 -> string = fun (fileItem) ->
+        let fileItem = Obj.repr fileItem in
+        begin
+        (Obj.obj (java_new "String" (Obj.repr ((self#getBytes ((Obj.magic fileItem))), dEFAULT_CHARSET))))
+        end [@@warning "-20"]
     
 
     method getBytes : 'any1. 'any1 -> int array = fun (fileItem) ->
@@ -43,14 +52,14 @@ class fileItemUtil () =
             inputStream := Obj.repr (((Obj.magic fileItem)#openStream ()));
             outputStream := (new java_byte_array_output_stream ());
             if ((Obj.magic fileItem)#isFormField ()) then begin
-                ignore ((Obj.magic logUtil)#putF (("FileItemStream FieldName: " ^ java_string_of (Obj.repr (((Obj.magic fileItem)#getFieldName ())))), self, "write()"))
+                ignore ((Obj.magic logUtil)#putF (("FileItemStream FieldName: " ^ java_string_of (Obj.repr (((Obj.magic fileItem)#getFieldName ())))), (Obj.magic self), "write()"))
             end else begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Uploaded File FieldName: "));
                 ignore (!stringBuffer#append (((Obj.magic fileItem)#getFieldName ())));
                 ignore (!stringBuffer#append (" name = "));
                 ignore (!stringBuffer#append (((Obj.magic fileItem)#getName ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "write()"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "write()"))
             end;
             outputStream := (Obj.magic (!streamUtil#get ((Obj.magic !inputStream), !outputStream, (Array.make (16384) 0))));
             (!outputStream#toByteArray ())
@@ -78,9 +87,9 @@ let instance = (new fileItemUtil ())
 let get_instance () = instance
 let () = java_register_static "FileItemUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "FileItemUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

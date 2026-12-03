@@ -73,7 +73,7 @@ class htmlCell ((before_arg : string), (width_arg : string), (height_arg : strin
         result := (!result ^ java_string_of (Obj.repr (" ")));
         for i = 0 to !attributeSize - 1 do
             let key : string ref = ref ((Obj.magic !attributeKeys.(i))) in ();
-            let value : string ref = ref ((Obj.magic (otherAttributes#get (!key)))) in ();
+            let value : string ref = ref ((Obj.magic ((Obj.magic otherAttributes)#get (!key)))) in ();
             if ((!value <> (Obj.magic 0)) && ((String.compare !value (!stringUtil#eMPTY_STRING)) != 0)) then begin
                 result := (!result ^ java_string_of (Obj.repr (!key)));
                 result := (!result ^ java_string_of (Obj.repr ("=\"")));

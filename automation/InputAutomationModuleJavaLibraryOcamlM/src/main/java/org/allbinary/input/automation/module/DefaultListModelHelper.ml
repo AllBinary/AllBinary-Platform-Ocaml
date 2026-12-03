@@ -66,7 +66,7 @@ class defaultListModelHelper () =
         ();
         ();
         ();
-        vector <- (new BasicArrayListD.basicArrayListD ());
+        vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         defaultListModel <- Obj.repr ((new DefaultListModel.defaultListModel ()))
       end
   end [@@warning "-20"]

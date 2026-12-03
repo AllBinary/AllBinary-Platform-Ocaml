@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker *)
 
 
-let getInstance : 'any1. 'any1 -> CaptureWorkerInterface.captureWorkerInterface = fun (genericProfile) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (genericProfile) ->
         let genericProfile = Obj.repr genericProfile in
         try
         begin

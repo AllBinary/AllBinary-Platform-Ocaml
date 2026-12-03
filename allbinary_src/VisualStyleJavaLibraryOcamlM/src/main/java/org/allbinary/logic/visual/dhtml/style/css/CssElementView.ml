@@ -34,6 +34,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class cssElementView () =
   object (self)
@@ -88,10 +90,10 @@ class cssElementView () =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("CssView HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toXmlNode"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("CssView HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toXmlNode"))
         end;
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (CssElementData.getInstance ())#nAME, !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (CssElementData.getInstance ())#nAME, !hashMap)))) in ();
         let size : int ref = ref ((cssPropertyVector#size ())) in ();
         for index = 0 to !size - 1 do
             let cssPropertyDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic (cssPropertyVector#get (index))) :> DomNodeInterface.domNodeInterface)) in ();
@@ -117,7 +119,7 @@ class cssElementView () =
         cssElementVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
         ();
-        cssPropertyVector <- (new BasicArrayListD.basicArrayListD ());
+        cssPropertyVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         title <- !stringUtil#eMPTY_STRING;
         description <- !stringUtil#eMPTY_STRING;
@@ -126,5 +128,41 @@ class cssElementView () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "CssElementView" (fun arguments -> Obj.repr (new cssElementView (Obj.obj arguments)))
+let rec new_cssElementView_1 (node) =
+  let self = new cssElementView () in
+        (try
+            let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), (node#getChildNodes ()))))) in ();
+            self#set_value ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
+            let titleValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#tITLE, (node#getChildNodes ()))))) in ();
+            if ((Obj.magic !titleValueNode) != (Obj.magic 0)) then begin
+                self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !titleValueNode))))
+            end else begin
+                let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
+                self#set_title (!stringUtil#eMPTY_STRING)
+            end;
+            let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#dESCRIPTION, (node#getChildNodes ()))))) in ();
+            if ((Obj.magic !descriptionValueNode) != (Obj.magic 0)) then begin
+                self#set_description ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode))))
+            end else begin
+                self#set_description ((StringUtil.getInstance ())#eMPTY_STRING)
+            end;
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
+            end;
+            let cssElementStyleNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, (node#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic self#logUtil)#putF (("Child Css Elements: " ^ java_string_of (Obj.repr ((!cssElementStyleNodeVector#size ())))), (Obj.magic self), "CssElementView()"))
+            end;
+            self#set_cssElementVector ((Obj.magic (java_call_static "CssElementsValidationFactory.getInstance_j1_BasicArrayList" (Obj.repr (!cssElementStyleNodeVector)))));
+            let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+            self#set_cssPropertyVector ((CssPropertiesValidationFactory.getInstance_j1_NodeList ((Obj.magic !nodeList))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic self#logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR, e))
+            end;
+            raise (Failure ("CssElementView"))
+        end);
+  self
+let () = java_register_constructor "CssElementView:1" (fun arguments -> Obj.repr (new_cssElementView_1 (Obj.obj arguments)))
 
 

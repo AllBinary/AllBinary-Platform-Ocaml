@@ -60,7 +60,7 @@ class inputAutomationModuleConfiguration () =
     
     
 
-    method init : 'any1 'any2. 'any1 * 'any2 -> unit = fun (abeClientInformation, node) ->
+    method init_j2 : 'any1 'any2. 'any1 * 'any2 -> unit = fun (abeClientInformation, node) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         let node = Obj.repr node in
         begin
@@ -68,18 +68,42 @@ class inputAutomationModuleConfiguration () =
         if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
             let classNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DynamicObjectData.get_nAME ()), (Obj.magic !nodeList))))) in ();
             if ((Obj.magic !classNameNode) != (Obj.magic 0)) then begin
-                (self#setClassName ((DomNodeHelper.getTextNodeValue ((Obj.magic !classNameNode)))));
-                (self#init ((Obj.magic abeClientInformation)))
+                (self#setClassName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !classNameNode)))));
+                (self#init_j1 ((Obj.magic abeClientInformation)))
             end else begin
-                ignore ((Obj.magic logUtil)#putF ("Class Node Null", self, commonStrings#iNIT))
+                ignore ((Obj.magic logUtil)#putF ("Class Node Null", (Obj.magic self), commonStrings#iNIT))
             end
         end else begin
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((InputAutomationData.get_nAME ()))) ^ " Node Has No Children"), self, "Contructor"))
+            ignore ((Obj.magic logUtil)#putF (((InputAutomationData.get_nAME ()) ^ " Node Has No Children"), (Obj.magic self), "Contructor"))
         end
         end [@@warning "-20"]
     
 
-    (* Java overload init(AbeClientInformationInterface) is not converted: OCaml has one method per name *)
+    method init : 'any1. 'any1 -> unit = fun (abeClientInformation) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        begin
+        (try
+            ignore ((Obj.magic logUtil)#putF (("Name: " ^ (self#getName ())), (Obj.magic self), commonStrings#iNIT));
+            ignore ((Obj.magic logUtil)#putF (("ClassName: " ^ className), (Obj.magic self), commonStrings#iNIT));
+            (self#setInputAutomationModuleInterface ((Obj.magic (((AbeFactory.getInstance ())#getInstance ())#getInstance ((Obj.magic abeClientInformation), (self#getClassName ()))))))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e));
+            raise (Failure ("RuntimeException"))
+        end)
+        end [@@warning "-20"]
+
+    method init_j1 : 'any1. 'any1 -> unit = fun (abeClientInformation) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        begin
+        (try
+            ignore ((Obj.magic logUtil)#putF (("Name: " ^ (self#getName ())), (Obj.magic self), commonStrings#iNIT));
+            ignore ((Obj.magic logUtil)#putF (("ClassName: " ^ className), (Obj.magic self), commonStrings#iNIT));
+            (self#setInputAutomationModuleInterface ((Obj.magic (((AbeFactory.getInstance ())#getInstance ())#getInstance ((Obj.magic abeClientInformation), (self#getClassName ()))))))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e));
+            raise (Failure ("RuntimeException"))
+        end)
+        end [@@warning "-20"]
     
 
     method toDomNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
@@ -100,7 +124,7 @@ class inputAutomationModuleConfiguration () =
 
     method setName ((name_arg : string)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (("Name: " ^ name_arg), self, "setName"));
+        ignore ((Obj.magic logUtil)#putF (("Name: " ^ name_arg), (Obj.magic self), "setName"));
         name <- name_arg
         end
     
@@ -113,21 +137,21 @@ class inputAutomationModuleConfiguration () =
 
     method setClassName ((className_arg : string)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (("ClassName : " ^ className_arg), self, "setClassName"));
+        ignore ((Obj.magic logUtil)#putF (("ClassName : " ^ className_arg), (Obj.magic self), "setClassName"));
         className <- className_arg
         end
     
 
-    method getInputAutomationModuleInterface () : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface =
+    method getInputAutomationModuleInterface : 'return. unit -> 'return = fun () ->
         begin
-        (inputAutomationModuleInterface :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface)
+        (Obj.magic (inputAutomationModuleInterface))
         end
     
 
     method setInputAutomationModuleInterface : 'any1. 'any1 -> unit = fun (inputAutomationModuleInterface_arg) ->
         let inputAutomationModuleInterface_arg = Obj.repr inputAutomationModuleInterface_arg in
         begin
-        ignore ((Obj.magic logUtil)#putF (("InputAutomationModuleFactoryInterface : " ^ java_string_of (Obj.repr ((Obj.magic inputAutomationModuleInterface_arg)))), self, "setInputAutomationModuleInterface"));
+        ignore ((Obj.magic logUtil)#putF (("InputAutomationModuleFactoryInterface : " ^ java_string_of (Obj.repr ((Obj.magic inputAutomationModuleInterface_arg)))), (Obj.magic self), "setInputAutomationModuleInterface"));
         inputAutomationModuleInterface <- (Obj.magic inputAutomationModuleInterface_arg);
         (self#setName ((inputAutomationModuleInterface#getName ())))
         end [@@warning "-20"]
@@ -145,5 +169,23 @@ class inputAutomationModuleConfiguration () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "InputAutomationModuleConfiguration" (fun arguments -> Obj.repr (new inputAutomationModuleConfiguration (Obj.obj arguments)))
+let rec new_inputAutomationModuleConfiguration_2 ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), node) =
+  let self = new inputAutomationModuleConfiguration () in
+        (self#init_j2 (abeClientInformation, node));
+  self
+and new_inputAutomationModuleConfiguration_3 ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (name_arg : string), (className_arg : string)) =
+  let self = new inputAutomationModuleConfiguration () in
+        (self#setName (name_arg));
+        (self#setClassName (className_arg));
+        (self#init_j1 (abeClientInformation));
+  self
+and new_inputAutomationModuleConfiguration_1 ((inputAutomationModuleInterface_arg : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface)) =
+  let self = new inputAutomationModuleConfiguration () in
+        (self#setInputAutomationModuleInterface (inputAutomationModuleInterface_arg));
+        (self#setClassName ((java_get_class (Obj.repr self#inputAutomationModuleInterface))));
+  self
+let () = java_register_constructor "InputAutomationModuleConfiguration:2" (fun arguments -> Obj.repr (new_inputAutomationModuleConfiguration_2 (Obj.obj arguments)))
+let () = java_register_constructor "InputAutomationModuleConfiguration:3" (fun arguments -> Obj.repr (new_inputAutomationModuleConfiguration_3 (Obj.obj arguments)))
+let () = java_register_constructor "InputAutomationModuleConfiguration:1" (fun arguments -> Obj.repr (new_inputAutomationModuleConfiguration_1 (Obj.obj arguments)))
 
 

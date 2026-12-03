@@ -42,21 +42,21 @@ class transformInfoHttpSearch ((searchRequest : SearchRequest.searchRequest)) =
         end [@@warning "-7"]
     
 
-    method getTemplateFilePath () : AbPath.abPath =
+    method getTemplateFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath ((self#getPath ()), (self#getTemplateFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath ((self#getPath ()), (self#getTemplateFile ())))))
         end [@@warning "-7"]
     
 
-    method getObjectConfigFilePath () : AbPath.abPath =
+    method getObjectConfigFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath ((self#getPath ()), (self#getObjectConfigFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath ((self#getPath ()), (self#getObjectConfigFile ())))))
         end [@@warning "-7"]
     
 
-    method getDataFilePath () : AbPath.abPath =
+    method getDataFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath ((self#getPath ()), (self#getDataFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath ((self#getPath ()), (self#getDataFile ())))))
         end [@@warning "-7"]
 
     initializer

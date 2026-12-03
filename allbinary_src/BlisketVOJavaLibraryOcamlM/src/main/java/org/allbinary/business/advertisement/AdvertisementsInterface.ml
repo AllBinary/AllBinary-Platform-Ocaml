@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual advertisementsInterface =
   object
     method virtual add : 'any1 . 'any1 -> unit
-    method virtual get : int -> AdvertisementInterface.advertisementInterface
+    method virtual get : 'return . int -> 'return
     method virtual getCurrentPageNum : unit -> int
     method virtual getErrorDescription : unit -> string
     method virtual getErrorNum : unit -> string

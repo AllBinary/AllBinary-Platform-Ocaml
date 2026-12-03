@@ -33,6 +33,17 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonPhoneStrings *)
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.DefaultComboBoxModel *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JCheckBox *)
+(* import javax.swing.JComboBox *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTextField *)
+(* import javax.swing.LayoutStyle *)
 
 class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput)) =
   object (self)
@@ -160,109 +171,109 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
         ignore ((Obj.magic totalAnimationsJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel (!animationStringArray))));
         jLabel3 <- Obj.repr ((new JLabel.jLabel ()));
         spriteTypeJComboBox <- Obj.repr ((new JComboBox.jComboBox ()));
-        ignore ((Obj.magic spriteTypeJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| ((org.get_allbinary ())#media#image#spriteSplitterUtil#getInstance ())#dIRECTIONAL_ANIMATIONS; ((org.get_allbinary ())#media#image#spriteSplitterUtil#getInstance ())#hORIZONTAL_ANIMATIONS; ((org.get_allbinary ())#media#image#spriteSplitterUtil#getInstance ())#hORIZONTAL_SPRITE |]))));
+        ignore ((Obj.magic spriteTypeJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| (SpriteSplitterUtil.getInstance ())#dIRECTIONAL_ANIMATIONS; (SpriteSplitterUtil.getInstance ())#hORIZONTAL_ANIMATIONS; (SpriteSplitterUtil.getInstance ())#hORIZONTAL_SPRITE |]))));
         jLabel7 <- Obj.repr ((new JLabel.jLabel ()));
         increaseWidthTextField <- Obj.repr ((new JTextField.jTextField ()));
         jLabel8 <- Obj.repr ((new JLabel.jLabel ()));
         increaseHeightTextField <- Obj.repr ((new JTextField.jTextField ()));
         ignore ((Obj.magic writeOverOriginalJCheckBox)#setText ("Write Over Original"));
-        ignore ((Obj.magic writeOverOriginalJCheckBox)#addActionListener ((object (self)
+        ignore ((Obj.magic writeOverOriginalJCheckBox)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#writeOverOriginalJCheckBoxActionPerformed ((Obj.magic evt)))
+                (outer_self#writeOverOriginalJCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic widthReductionTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
-        ignore ((Obj.magic widthReductionTextField)#addActionListener ((object (self)
+        ignore ((Obj.magic widthReductionTextField)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#widthReductionTextFieldActionPerformed ((Obj.magic evt)))
+                (outer_self#widthReductionTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel5)#setText ("Less Width:"));
         ignore ((Obj.magic jLabel4)#setText ("Results:"));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
         ignore ((Obj.magic jPanel1)#setLayout ((Obj.magic !jPanel1Layout)));
-        ignore ((Obj.magic !jPanel1Layout)#setHorizontalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addGap (0, 0, 32767))))));
-        ignore ((Obj.magic !jPanel1Layout)#setVerticalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addGap (0, 184, 32767))))));
+        ignore ((Obj.magic !jPanel1Layout)#setHorizontalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addGap (0, 0, 32767))))));
+        ignore ((Obj.magic !jPanel1Layout)#setVerticalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addGap (0, 184, 32767))))));
         ignore ((Obj.magic jLabel6)#setText ("Less Height:"));
         ignore ((Obj.magic heightReductionTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
         ignore ((Obj.magic generateJButton)#setText ("Generate"));
-        ignore ((Obj.magic generateJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic generateJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#generateJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#generateJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel1)#setText ("Row Total:"));
         ignore ((Obj.magic totalFramesJComboBox)#setSelectedIndex (1));
-        ignore ((Obj.magic totalFramesJComboBox)#addActionListener ((object (self)
+        ignore ((Obj.magic totalFramesJComboBox)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#totalFramesJComboBoxActionPerformed ((Obj.magic evt)))
+                (outer_self#totalFramesJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel2)#setText ("Column Total :"));
         ignore ((Obj.magic totalAnimationsJComboBox)#setSelectedIndex (3));
-        ignore ((Obj.magic totalAnimationsJComboBox)#addActionListener ((object (self)
+        ignore ((Obj.magic totalAnimationsJComboBox)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#totalAnimationsJComboBoxActionPerformed ((Obj.magic evt)))
+                (outer_self#totalAnimationsJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel3)#setText ("Type:"));
-        ignore ((Obj.magic spriteTypeJComboBox)#addActionListener ((object (self)
+        ignore ((Obj.magic spriteTypeJComboBox)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#spriteTypeJComboBoxActionPerformed ((Obj.magic evt)))
+                (outer_self#spriteTypeJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         let jPanel2Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel2))))) in ();
         ignore ((Obj.magic jPanel2)#setLayout ((Obj.magic !jPanel2Layout)));
-        ignore ((Obj.magic !jPanel2Layout)#setHorizontalGroup ((((Obj.magic !jPanel2Layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING, (((((((((((((((Obj.magic !jPanel2Layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic totalFramesJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 48, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic jLabel2)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic totalAnimationsJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 39, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic jLabel3)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic spriteTypeJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 172, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addContainerGap ((javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))))));
-        ignore ((Obj.magic !jPanel2Layout)#setVerticalGroup ((((Obj.magic !jPanel2Layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !jPanel2Layout)#createSequentialGroup ())#addContainerGap ((javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))#addGroup (((((((((Obj.magic !jPanel2Layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic totalFramesJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic totalAnimationsJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic spriteTypeJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))))));
+        ignore ((Obj.magic !jPanel2Layout)#setHorizontalGroup ((((Obj.magic !jPanel2Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((((((((((((Obj.magic !jPanel2Layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic totalFramesJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), 48, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel2)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic totalAnimationsJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), 39, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel3)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic spriteTypeJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), 172, (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))));
+        ignore ((Obj.magic !jPanel2Layout)#setVerticalGroup ((((Obj.magic !jPanel2Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !jPanel2Layout)#createSequentialGroup ())#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))#addGroup (((((((((Obj.magic !jPanel2Layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic totalFramesJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic totalAnimationsJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic spriteTypeJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))))));
         ignore ((Obj.magic jLabel7)#setText ("More Width:"));
         ignore ((Obj.magic increaseWidthTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
-        ignore ((Obj.magic increaseWidthTextField)#addActionListener ((object (self)
+        ignore ((Obj.magic increaseWidthTextField)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#increaseWidthTextFieldActionPerformed ((Obj.magic evt)))
+                (outer_self#increaseWidthTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel8)#setText ("More Height:"));
         ignore ((Obj.magic increaseHeightTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jPanel2), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 415, 32767))#addGap (78, 78, 78))))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic jPanel1), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic writeOverOriginalJCheckBox)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic generateJButton)))))#addGroup ((((((((((((((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel5)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic widthReductionTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 41, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic jLabel6)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic heightReductionTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 46, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic jLabel7)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic increaseWidthTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 41, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic jLabel8)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic increaseHeightTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 46, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))))#addGap (0, 0, 32767))))))#addContainerGap ())))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jPanel2), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel7)))#addComponent ((Obj.magic increaseWidthTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 22, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic jLabel8)))#addComponent ((Obj.magic increaseHeightTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel5)))#addComponent ((Obj.magic widthReductionTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 22, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic jLabel6)))#addComponent ((Obj.magic heightReductionTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic writeOverOriginalJCheckBox)))#addComponent ((Obj.magic generateJButton)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic jPanel1), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jPanel2), (GroupLayout.get_pREFERRED_SIZE ()), 415, 32767))#addGap (78, 78, 78))))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic writeOverOriginalJCheckBox)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic generateJButton)))))#addGroup ((((((((((((((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel5)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic widthReductionTextField), (GroupLayout.get_pREFERRED_SIZE ()), 41, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel6)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic heightReductionTextField), (GroupLayout.get_pREFERRED_SIZE ()), 46, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel7)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic increaseWidthTextField), (GroupLayout.get_pREFERRED_SIZE ()), 41, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel8)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic increaseHeightTextField), (GroupLayout.get_pREFERRED_SIZE ()), 46, (GroupLayout.get_pREFERRED_SIZE ())))))))#addGap (0, 0, 32767))))))#addContainerGap ())))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jPanel2), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel7)))#addComponent ((Obj.magic increaseWidthTextField), (GroupLayout.get_pREFERRED_SIZE ()), 22, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel8)))#addComponent ((Obj.magic increaseHeightTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel5)))#addComponent ((Obj.magic widthReductionTextField), (GroupLayout.get_pREFERRED_SIZE ()), 22, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel6)))#addComponent ((Obj.magic heightReductionTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic writeOverOriginalJCheckBox)))#addComponent ((Obj.magic generateJButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), 32767))))))
         end [@@warning "-7"]
     
 
@@ -310,9 +321,9 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
         end [@@warning "-7-20"]
     
 
-    method getImageProcessorInput () : ImageProcessorInput.imageProcessorInput =
+    method getImageProcessorInput : 'return. unit -> 'return = fun () ->
         begin
-        (imageProcessorInput :> ImageProcessorInput.imageProcessorInput)
+        (Obj.magic (imageProcessorInput))
         end [@@warning "-7"]
     
 
@@ -326,18 +337,18 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
     method visit : 'any1. 'any1 * string * int -> unit = fun (generatedBufferedImage, (name : string), (index : int)) ->
         let generatedBufferedImage = Obj.repr generatedBufferedImage in
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#vISIT, self, commonStrings#vISIT));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#vISIT, (Obj.magic self), commonStrings#vISIT));
         result <- Obj.repr ((Obj.magic generatedBufferedImage));
         ignore ((self#getParent ())#repaint ());
-        let file : Obj.t ref = ref ((Obj.repr (imageProcessorInput#getFiles ()).(index))) in ();
+        let file : java_file ref = ref (((imageProcessorInput#getFiles ()).(index) :> java_file)) in ();
         if (not ((Obj.magic writeOverOriginalJCheckBox)#isSelected ())) then begin
-            let filePath : string ref = ref (((Obj.magic !file)#getAbsolutePath ())) in ();
+            let filePath : string ref = ref ((!file#getAbsolutePath ())) in ();
             let extensionIndex : int ref = ref ((java_string_index_of !filePath (Obj.repr (imageStrings#pNG_EXTENSION)))) in ();
             filePath := (java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((String.sub !filePath (0) ((!extensionIndex) - (0)))))#append (commonSeps#uNDERSCORE))#append (name))#append (imageStrings#pNG_EXTENSION))));
-            file := Obj.repr ((new File.file (!filePath)))
+            file := (new java_file (Obj.repr (!filePath)))
         end;
-        let isWritten : bool ref = ref ((ImageIO.write ((Obj.magic (Obj.magic result)), imageStrings#pNG, (Obj.magic !file)))) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("File: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic !file)))))#append (" Wrote: "))#appendboolean (!isWritten)))), self, commonStrings#rUN))
+        let isWritten : bool ref = ref ((ImageIO.write ((Obj.magic (Obj.magic result)), imageStrings#pNG, !file))) in ();
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("File: "))#append (((StringUtil.getInstance ())#toString (!file))))#append (" Wrote: "))#appendboolean (!isWritten)))), (Obj.magic self), commonStrings#rUN))
         end [@@warning "-7-20"]
 
     initializer

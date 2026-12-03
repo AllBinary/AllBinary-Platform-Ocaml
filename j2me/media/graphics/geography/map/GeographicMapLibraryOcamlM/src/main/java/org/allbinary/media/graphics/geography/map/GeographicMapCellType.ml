@@ -20,9 +20,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.math.SmallIntegerSingletonFactory *)
 
-let nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = (Array.make (0) (Obj.magic 0))
-let get_nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY () = nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
+let nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY : Obj.t = (Obj.repr (Array.make (0) (Obj.magic 0)))
+let get_nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY () = Obj.magic nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
 let () = java_register_static "GeographicMapCellType.get_nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY" (fun _ -> Obj.repr (get_nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY ()))
+let nULL_GEOGRAPHIC_MAP_CELL_TYPE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_GEOGRAPHIC_MAP_CELL_TYPE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_GEOGRAPHIC_MAP_CELL_TYPE_cell with Lazy.Undefined -> java_null)
+let set_nULL_GEOGRAPHIC_MAP_CELL_TYPE value' = nULL_GEOGRAPHIC_MAP_CELL_TYPE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GeographicMapCellType.get_nULL_GEOGRAPHIC_MAP_CELL_TYPE" (fun _ -> Obj.repr (get_nULL_GEOGRAPHIC_MAP_CELL_TYPE ()))
+let () = java_register_static "GeographicMapCellType.set_nULL_GEOGRAPHIC_MAP_CELL_TYPE" (fun value' -> set_nULL_GEOGRAPHIC_MAP_CELL_TYPE value'; Obj.repr ())
 class geographicMapCellType ((type__arg : int), (reset : int)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -55,9 +60,9 @@ class geographicMapCellType ((type__arg : int), (reset : int)) =
             let geographicMapCellTypeFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "GeographicMapCellTypeFactory.getInstance" (Obj.repr ()))))) in ();
             let geographicMapCellTypeArray : Obj.t ref = ref ((Obj.repr ((Obj.magic !geographicMapCellTypeFactory)#getGeographicMapCellTypeArray ()))) in ();
             if (((Obj.magic !geographicMapCellTypeArray).(type__arg) == (Obj.magic 0)) || (reset = 1)) then begin
-                (Obj.magic !geographicMapCellTypeArray).(type__arg) <- self
+                (Obj.magic !geographicMapCellTypeArray).(type__arg) <- (Obj.magic self)
             end else begin
-                if (reset <> (-1)) then begin
+                if (reset <> (- 1)) then begin
                     raise (Failure ("RuntimeException"))
                 end
             end
@@ -66,8 +71,6 @@ class geographicMapCellType ((type__arg : int), (reset : int)) =
   end [@@warning "-20"]
 let () = java_register_constructor "GeographicMapCellType" (fun arguments -> Obj.repr (new geographicMapCellType (Obj.obj arguments)))
 
-let nULL_GEOGRAPHIC_MAP_CELL_TYPE = (new geographicMapCellType ((-2147483648), 0))
-let get_nULL_GEOGRAPHIC_MAP_CELL_TYPE () = nULL_GEOGRAPHIC_MAP_CELL_TYPE
-let () = java_register_static "GeographicMapCellType.get_nULL_GEOGRAPHIC_MAP_CELL_TYPE" (fun _ -> Obj.repr (get_nULL_GEOGRAPHIC_MAP_CELL_TYPE ()))
+let () = nULL_GEOGRAPHIC_MAP_CELL_TYPE_cell := lazy (Obj.repr ((new geographicMapCellType ((-2147483648), 0))))
 
 

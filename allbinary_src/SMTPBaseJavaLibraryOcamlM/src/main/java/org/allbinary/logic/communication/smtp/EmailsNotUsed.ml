@@ -26,6 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class emailsNotUsed () =
   object (self)
@@ -45,8 +47,8 @@ class emailsNotUsed () =
         let document = Obj.repr document in
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pAYMENT)) then begin
-                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "toXmlNode"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toXmlNode"))
             end;
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((EmailData.get_nAME ()))))) in ();
             let size : int ref = ref ((emailInfoVector#size ())) in ();
@@ -57,13 +59,13 @@ class emailsNotUsed () =
                     ignore ((Obj.magic !node)#appendChild ((Obj.magic !emailNode)))
                 end
             done;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pAYMENT)) then begin
-                ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, "toXmlNode()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), "toXmlNode()"))
             end;
             (Obj.magic ((Obj.magic !node)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "toXmlNode()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlNode()", e))
             end;
             let error : string ref = ref ("Error Processing Order.  Please contact us if error persists.<p/>") in ();
             (Obj.magic ((BasicErrorNodeUtil.get ((Obj.magic document), !error))))
@@ -76,7 +78,7 @@ class emailsNotUsed () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         ();
-        emailInfoVector <- (new BasicArrayListD.basicArrayListD ())
+        emailInfoVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "EmailsNotUsed" (fun arguments -> Obj.repr (new emailsNotUsed (Obj.obj arguments)))

@@ -57,8 +57,8 @@ class inventorySearchLoopInfo () =
 
     initializer
       begin
-        lastPage <- (-1);
-        currentPage <- (-1);
+        lastPage <- (- 1);
+        currentPage <- (- 1);
         numberOfResultsOnCurrentPage <- 0;
         numberOfResults <- 0;
         cURRENT <- "current: ";

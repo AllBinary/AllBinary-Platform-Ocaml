@@ -27,6 +27,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.StreamUtil *)
 (* import org.allbinary.logic.io.file.AbFile *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let eXT : string = ".unq"
 let get_eXT () = eXT
@@ -52,9 +54,9 @@ class uniqueIdGenerator () =
             let idData : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic newFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             ignore (!idData#writeLong (value))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#iDLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "initialize", e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "initialize", e))
             end
         end)
         end
@@ -74,7 +76,7 @@ class uniqueIdGenerator () =
             ignore ((StreamUtil.getInstance ())#close (!idData));
             ignore ((StreamUtil.getInstance ())#close (!idOutData))
         ) (fun () -> (try
-            let idFile : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileInputStream" (Obj.repr ((Obj.magic newFile))))))) in ();
+            let idFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic newFile))))))) in ();
             idData := (new AbDataInputStream.abDataInputStream ((Obj.magic !idFile)));
             id <- (!idData#readLong ());
             let idOutFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileOutputStream.createFromAbFile" (Obj.repr ((Obj.magic newFile))))))) in ();
@@ -83,9 +85,9 @@ class uniqueIdGenerator () =
             let idLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (id))))) in ();
             (string_of_int !idLong)
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#iDLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "getNext", e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getNext", e))
             end;
             "Error"
         end))

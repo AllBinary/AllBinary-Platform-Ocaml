@@ -16,6 +16,7 @@
 (* package org.allbinary.game.input.resource *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.input.motion.button.TouchButtonBlankResource *)
 (* import org.allbinary.input.motion.button.TouchButtonResource *)
 
@@ -36,9 +37,9 @@ let instance : TouchButtonResource.touchButtonResource = ((new touchButtonDowngr
 let get_instance () = instance
 let () = java_register_static "TouchButtonDowngradeResource.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () : TouchButtonResource.touchButtonResource =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (instance :> TouchButtonResource.touchButtonResource)
+        (Obj.magic (instance))
         end
 let () = java_register_static "TouchButtonDowngradeResource.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -66,7 +66,7 @@ class storeFrontUsersStatistics ((_storeFrontInterface : StoreFrontInterface.sto
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((StoreFrontUsersStatisticsData.getInstance ())#nUMBEROFUSERS, (java_string_of (Obj.repr (self#getNumberOfUsers ())))));
+        ignore (!hashMap#put ((StoreFrontUsersStatisticsData.getInstance ())#nUMBEROFUSERS, (string_of_int (self#getNumberOfUsers ()))));
         let setOfUserRoles : Obj.t ref = ref ((Obj.repr (totalUsersByRoleHashMap#keySet ()))) in ();
         let nextUserRole : UserRole.userRole ref = ref (((Obj.magic 0) :> UserRole.userRole)) in ();
         let userRoleArray : Obj.t array ref = ref (((Obj.magic !setOfUserRoles)#toArray ())) in ();
@@ -80,9 +80,9 @@ class storeFrontUsersStatistics ((_storeFrontInterface : StoreFrontInterface.sto
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic 0)))
         end
     
 

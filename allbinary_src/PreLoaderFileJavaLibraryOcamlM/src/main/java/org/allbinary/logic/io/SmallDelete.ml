@@ -22,6 +22,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.io.file.AbFileSystem *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class smallDelete ((fileName_arg : string)) =
   object (self)
@@ -50,15 +52,15 @@ class smallDelete ((fileName_arg : string)) =
             endIndex := (java_string_index_of string (Obj.repr (end_)));
             if (((((!endIndex > !beginIndex) && (!beginIndex >= 0)) && (!endIndex >= 0)) && (!beginIndex < 10)) && (!endIndex < 525)) then begin
                 let text : string ref = ref ((String.sub string (!endIndex) (((String.length string)) - (!endIndex)))) in ();
-                let idFile : Obj.t ref = ref ((Obj.repr (new FileOutputStream.fileOutputStream (fileName)))) in ();
-                let idOutData : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "DataOutputStream" (Obj.repr ((Obj.magic !idFile))))))) in ();
-                ignore ((Obj.magic !idOutData)#writeBytes (!text));
+                let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (fileName))) :> java_file_output_stream)) in ();
+                let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
+                ignore (!idOutData#writeBytes (!text));
                 raise (Java_return (Obj.repr (true)))
             end;
             false
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#iDLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "deleteAtStart", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "deleteAtStart", e))
             end;
             false
         end)
@@ -77,15 +79,15 @@ class smallDelete ((fileName_arg : string)) =
             if (((((!endIndex > !beginIndex) && (!beginIndex >= 0)) && (!endIndex >= 0)) && (!beginIndex < 50)) && (!endIndex < 425)) then begin
                 let newStart : string ref = ref ((String.sub string (0) ((!beginIndex) - (0)))) in ();
                 let text : string ref = ref ((String.sub string ((!endIndex + (String.length end_))) (((String.length string)) - ((!endIndex + (String.length end_)))))) in ();
-                let idFile : Obj.t ref = ref ((Obj.repr (new FileOutputStream.fileOutputStream (fileName)))) in ();
-                let idOutData : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "DataOutputStream" (Obj.repr ((Obj.magic !idFile))))))) in ();
-                ignore ((Obj.magic !idOutData)#writeBytes (((!newStart ^ newText) ^ !text)));
+                let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (fileName))) :> java_file_output_stream)) in ();
+                let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
+                ignore (!idOutData#writeBytes (((!newStart ^ newText) ^ !text)));
                 raise (Java_return (Obj.repr (true)))
             end;
             false
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#iDLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "deleteAtStart", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "deleteAtStart", e))
             end;
             false
         end)

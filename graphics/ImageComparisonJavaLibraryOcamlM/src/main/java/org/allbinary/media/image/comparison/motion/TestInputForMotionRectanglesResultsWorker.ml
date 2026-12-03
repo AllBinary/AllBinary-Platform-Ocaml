@@ -52,9 +52,9 @@ class testInputForMotionRectanglesResultsWorker () =
     
     
 
-    method getMotionRectanglesVector () : BasicArrayList.basicArrayList =
+    method getMotionRectanglesVector : 'return. unit -> 'return = fun () ->
         begin
-        (motionRectanglesVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (motionRectanglesVector))
         end
     
 
@@ -88,7 +88,7 @@ class testInputForMotionRectanglesResultsWorker () =
     method run () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             ignore (!timeHelper#setStartTimeTNT ());
@@ -102,8 +102,8 @@ class testInputForMotionRectanglesResultsWorker () =
                 for index_arg = 0 to !size - 1 do
                     let inputTypeNameString : string ref = ref ((Obj.magic !inputTypeNameArray.(index_arg))) in ();
                     let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic ((Obj.magic !robotHashtable)#get (!inputTypeNameString))) :> InputRobotInterface.inputRobotInterface)) in ();
-                    ignore (!inputRobotInterface#mouseMoveToTarget ((Obj.magic !rectangle)));
-                    if (((!inputRobotInterface#getName ())#compareTo ((TempInputRobotNames.get_dX_NAME ()))) == 0) then begin
+                    ignore (!inputRobotInterface#mouseMoveToTarget_j1 ((Obj.magic !rectangle)));
+                    if ((String.compare (!inputRobotInterface#getName ()) ((TempInputRobotNames.get_dX_NAME ()))) == 0) then begin
                         ignore (!inputRobotInterface#mousePress ((InputEvent.get_bUTTON1_MASK ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
                         ignore (!inputRobotInterface#mouseRelease ((InputEvent.get_bUTTON1_MASK ())));
@@ -133,10 +133,10 @@ class testInputForMotionRectanglesResultsWorker () =
             end;
             index <- index + 1;
             ignore ((self#getMotionRectanglesVector ())#remove (!motionRectangles));
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED + (!timeHelper#getElapsedTNT ())), self, commonStrings#rUN));
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, commonStrings#rUN))
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end
 
@@ -148,7 +148,7 @@ class testInputForMotionRectanglesResultsWorker () =
         running <- false;
         ();
         ();
-        motionRectanglesVector <- (new BasicArrayListD.basicArrayListD ())
+        motionRectanglesVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "TestInputForMotionRectanglesResultsWorker" (fun arguments -> Obj.repr (new testInputForMotionRectanglesResultsWorker (Obj.obj arguments)))

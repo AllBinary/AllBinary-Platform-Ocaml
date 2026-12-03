@@ -40,9 +40,9 @@ class timeLastModifiedView ((timeLastModified_arg : TimeLastModified.timeLastMod
         end [@@warning "-20"]
     
 
-    method getTimeLastModified () : TimeLastModified.timeLastModified =
+    method getTimeLastModified : 'return. unit -> 'return = fun () ->
         begin
-        (timeLastModified :> TimeLastModified.timeLastModified)
+        (Obj.magic (timeLastModified))
         end
     
 

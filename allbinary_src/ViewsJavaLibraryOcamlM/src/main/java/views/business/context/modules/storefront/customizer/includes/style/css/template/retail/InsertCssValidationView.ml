@@ -30,10 +30,12 @@ open Allbinary_java [@@warning "-33"]
 (* import views.business.context.modules.storefront.customizer.CustomizerUtil *)
 (* import views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil *)
 (* import views.business.context.modules.storefront.customizer.includes.style.css.CssCustomizerView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit CssCustomizerView.cssCustomizerView (transformInfoInterface)
+    inherit CssCustomizerView.cssCustomizerView (transformInfoInterface) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -50,16 +52,16 @@ class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.
         begin
         (try
             let isValid : bool ref = ref (true) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Started Validation", self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Started Validation", (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             if ((Obj.repr !isValid) == (Obj.repr true)) then begin
                 ignore ((CustomizerUtil.getInstance ())#insert ((self#getTransformInfoInterface ()), (Obj.magic (self#styleValidationInterface))))
             end;
             !isValid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -72,8 +74,8 @@ class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Getting Validation Info"
         end)
@@ -97,11 +99,17 @@ class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.
         (try
             ((StoreCustomizerComponentUtil.getInstance ())#generate ((self#abeClientInformation), (self#getTransformInfoInterface ())))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer
@@ -109,8 +117,8 @@ class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        let requestHashMap : java_hash_map ref = ref ((((new NameSpaceRequestParams.nameSpaceRequestParams ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
-        (self#set_styleValidationInterface) ((new CssStyleValidation.cssStyleValidation (!requestHashMap)))
+        let requestHashMap : java_hash_map ref = ref ((((NameSpaceRequestParams.new_nameSpaceRequestParams_1_HttpServletRequest ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
+        (self#set_styleValidationInterface) ((CssStyleValidation.new_cssStyleValidation_1_Document (!requestHashMap)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "InsertCssValidationView" (fun arguments -> Obj.repr (new insertCssValidationView (Obj.obj arguments)))

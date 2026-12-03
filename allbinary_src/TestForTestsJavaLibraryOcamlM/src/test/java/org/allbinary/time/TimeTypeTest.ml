@@ -11,10 +11,10 @@ open Allbinary_java [@@warning "-33"]
 let millisForHourLocal ((hour_arg : int)) : int =
         begin
         let cal : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        ignore (!cal#set ((Calendar.get_hOUR_OF_DAY ()), hour_arg));
-        ignore (!cal#set ((Calendar.get_mINUTE ()), 0));
-        ignore (!cal#set ((Calendar.get_sECOND ()), 0));
-        ignore (!cal#set ((Calendar.get_mILLISECOND ()), 0));
+        ignore (!cal#set (java_calendar_HOUR_OF_DAY, hour_arg));
+        ignore (!cal#set (java_calendar_MINUTE, 0));
+        ignore (!cal#set (java_calendar_SECOND, 0));
+        ignore (!cal#set (java_calendar_MILLISECOND, 0));
         (!cal#getTimeInMillis ())
         end
 
@@ -44,9 +44,9 @@ class timeTypeTest () =
     method getNightOrDay_returns_expected_label () : unit =
         begin
         let nightUtil : TimeTypeUtil.timeTypeUtil ref = ref (((new TestableTimeTypeUtil.testableTimeTypeUtil (0)) :> TimeTypeUtil.timeTypeUtil)) in ();
-        ignore (Assertions.assertEquals (!nightUtil#nIGHT, (!nightUtil#getNightOrDay ())));
+        ignore (Assertions.assertEquals (!nightUtil#nIGHT, (!nightUtil#getNightOrDay_j0 ())));
         let dayUtil : TimeTypeUtil.timeTypeUtil ref = ref (((new TestableTimeTypeUtil.testableTimeTypeUtil (12)) :> TimeTypeUtil.timeTypeUtil)) in ();
-        ignore (Assertions.assertEquals (!dayUtil#dAY, (!dayUtil#getNightOrDay ())))
+        ignore (Assertions.assertEquals (!dayUtil#dAY, (!dayUtil#getNightOrDay_j0 ())))
         end
     
 
@@ -70,8 +70,8 @@ class timeTypeTest () =
         let util : TimeTypeUtil.timeTypeUtil ref = ref (((new TimeTypeUtil.timeTypeUtil ()) :> TimeTypeUtil.timeTypeUtil)) in ();
         let nightMillis : int ref = ref ((millisForHourLocal (0))) in ();
         let dayMillis : int ref = ref ((millisForHourLocal (12))) in ();
-        ignore (Assertions.assertEquals (!util#nIGHT, (!util#getNightOrDay (!nightMillis))));
-        ignore (Assertions.assertEquals (!util#dAY, (!util#getNightOrDay (!dayMillis))))
+        ignore (Assertions.assertEquals (!util#nIGHT, (!util#getNightOrDay_j1 (!nightMillis))));
+        ignore (Assertions.assertEquals (!util#dAY, (!util#getNightOrDay_j1 (!dayMillis))))
         end
     
 

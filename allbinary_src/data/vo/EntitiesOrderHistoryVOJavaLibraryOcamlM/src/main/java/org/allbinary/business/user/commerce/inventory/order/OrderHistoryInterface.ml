@@ -36,18 +36,18 @@ class virtual orderHistoryInterface =
     method virtual setTaxes : 'any1 . 'any1 -> unit
     method virtual setTotal : 'any1 . 'any1 -> unit
     method virtual getUserName : unit -> string
-    method virtual getShippingAddress : unit -> StreetAddress.streetAddress
-    method virtual getBillingAddress : unit -> StreetAddress.streetAddress
-    method virtual getPaymentInfo : unit -> Payment.payment
+    method virtual getShippingAddress : 'return . unit -> 'return
+    method virtual getBillingAddress : 'return . unit -> 'return
+    method virtual getPaymentInfo : 'return . unit -> 'return
     method virtual getShipDate : unit -> string
     method virtual getOrderDate : unit -> string
     method virtual getTransDate : unit -> string
     method virtual getCancelDate : unit -> string
     method virtual getStatus : unit -> string
-    method virtual getSubTotal : unit -> Money.money
-    method virtual getShippingCost : unit -> Money.money
-    method virtual getTaxes : unit -> Money.money
-    method virtual getTotal : unit -> Money.money
+    method virtual getSubTotal : 'return . unit -> 'return
+    method virtual getShippingCost : 'return . unit -> 'return
+    method virtual getTaxes : 'return . unit -> 'return
+    method virtual getTotal : 'return . unit -> 'return
     method virtual getPaymentMethod : unit -> string
   end
 

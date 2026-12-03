@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeAdminUserEmailEventHandlerSingletons () =
   object (self)
@@ -44,7 +46,32 @@ class storeAdminUserEmailEventHandlerSingletons () =
     
     
 
-    (* Java overload getInstance(UserEmailEventNameData, AbeClientInformationInterface, StoreFrontInterface) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (userEmailEventNameData, abeClientInformation, storeFrontInterface) ->
+        let userEmailEventNameData = Obj.repr userEmailEventNameData in
+        let abeClientInformation = Obj.repr abeClientInformation in
+        let storeFrontInterface = Obj.repr storeFrontInterface in
+        try
+        begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#gET_INSTANCE))
+        end;
+        let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref (((Obj.magic (userEmailEventHandlerHashMap#get ((Obj.magic userEmailEventNameData)))) :> UserEmailEventHandler.userEmailEventHandler)) in ();
+        if (!userEmailEventHandler == (Obj.magic 0)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Creating New Named UserEmailEventHandler", (Obj.magic self), commonStrings#gET_INSTANCE))
+            end;
+            let userVector : BasicArrayList.basicArrayList ref = ref ((((UserEntityFactory.getInstance ())#getStoreManagers ((Obj.magic storeFrontInterface))) :> BasicArrayList.basicArrayList)) in ();
+            let newUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((EmailEventHandlerUtil.getInstance ())#getEventHandler ((Obj.magic abeClientInformation), (Obj.magic userEmailEventNameData), !userVector)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
+            ignore (userEmailEventHandlerHashMap#put ((Obj.magic userEmailEventNameData), !newUserEmailEventHandler));
+            raise (Java_return (Obj.repr (!newUserEmailEventHandler)))
+        end else begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Returning existing UserEmailEventHandler", (Obj.magic self), commonStrings#gET_INSTANCE))
+            end;
+            raise (Java_return (Obj.repr (!userEmailEventHandler)))
+        end
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
 
     initializer
       begin
@@ -52,8 +79,8 @@ class storeAdminUserEmailEventHandlerSingletons () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         userEmailEventHandlerHashMap <- (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map);
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]
@@ -63,9 +90,9 @@ let instance = (new storeAdminUserEmailEventHandlerSingletons ())
 let get_instance () = instance
 let () = java_register_static "StoreAdminUserEmailEventHandlerSingletons.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "StoreAdminUserEmailEventHandlerSingletons.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

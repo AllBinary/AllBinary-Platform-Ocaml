@@ -72,7 +72,7 @@ class initInfoEntity () =
             ignore (!keyAndValue#put (nOTHING, nOTHING));
             let hashMap : java_hash_map ref = ref (((self#getRow (!keyAndValue)) :> java_hash_map)) in ();
             if (!hashMap != (Obj.magic 0)) then begin
-                ignore ((InitInfo.getInstance ())#set (!hashMap));
+                ignore ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#set (!hashMap));
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
@@ -117,7 +117,7 @@ class initInfoEntity () =
 
     method update () : unit =
         begin
-        ignore (self#updateWhere (nOTHING, nOTHING, ((InitInfo.getInstance ())#toHashMap ())))
+        ignore (self#updateWhere (nOTHING, nOTHING, ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#toHashMap ())))
         end [@@warning "-7"]
     
 
@@ -126,9 +126,9 @@ class initInfoEntity () =
         (try
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             ignore (!values#add (nOTHING));
-            ignore (!values#add (((InitInfo.getInstance ())#getTesting ())));
-            ignore (!values#add (((InitInfo.getInstance ())#getTestHtmlPath ())));
-            ignore (!values#add (((InitInfo.getInstance ())#getMainPath ())));
+            ignore (!values#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getTesting ())));
+            ignore (!values#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getTestHtmlPath ())));
+            ignore (!values#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getMainPath ())));
             ignore (self#insert (!values))
         with e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
@@ -138,7 +138,7 @@ class initInfoEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         try
         begin
         if (super#createTable (tableData)) then begin
@@ -173,11 +173,11 @@ class initInfoEntity () =
         ignore (!stringBuffer#append ((self#sqlStrings)#sTART));
         ignore (!stringBuffer#append (nOTHING));
         ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((InitInfo.getInstance ())#tESTING));
+        ignore (!stringBuffer#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#tESTING));
         ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((InitInfo.getInstance ())#tESTHTMLPATH));
+        ignore (!stringBuffer#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#tESTHTMLPATH));
         ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((InitInfo.getInstance ())#mAINPATH));
+        ignore (!stringBuffer#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#mAINPATH));
         ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
         ignore (!stringBuffer#append ((self#sqlStrings)#pRIMARY_KEY));
         ignore (!stringBuffer#append (nOTHING));

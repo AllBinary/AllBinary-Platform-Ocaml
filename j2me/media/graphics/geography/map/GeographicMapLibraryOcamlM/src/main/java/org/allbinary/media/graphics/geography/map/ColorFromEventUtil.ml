@@ -31,7 +31,7 @@ class colorFromEventUtil () =
     method set_cOLOR_INT value' = cOLOR_INT <- value'
     
 
-    method getForegroundColor : 'any1. 'any1 -> BasicColor.basicColor = fun (gameCanvasInterface) ->
+    method getForegroundColor : 'any1 'return. 'any1 -> 'return = fun (gameCanvasInterface) ->
         let gameCanvasInterface = Obj.repr gameCanvasInterface in
         begin
         let color : BasicColor.basicColor ref = ref ((yELLOW :> BasicColor.basicColor)) in ();
@@ -41,7 +41,7 @@ class colorFromEventUtil () =
             let foregroundBasicColor : BasicColor.basicColor ref = ref (((!geographicMapInterface#getForegroundBasicColor ()) :> BasicColor.basicColor)) in ();
             color := !foregroundBasicColor
         end;
-        (!color :> BasicColor.basicColor)
+        (Obj.magic (!color))
         end [@@warning "-20"]
 
     initializer
@@ -57,9 +57,9 @@ let instance = (new colorFromEventUtil ())
 let get_instance () = instance
 let () = java_register_static "ColorFromEventUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ColorFromEventUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import jsinterop.annotations.JsType *)
 
 class aBVector () =
-  object
+  object (self)
     inherit java_vector () as super
     
 
@@ -61,6 +61,12 @@ class aBVector () =
         begin
         (super#indexOf (obj))
         end [@@warning "-7"]
+
+    method indexOf_j1 : 'any1. 'any1 -> int = fun (obj) ->
+        let obj = Obj.repr obj in
+        begin
+        (super#indexOf (obj))
+        end [@@warning "-7"]
     
 
     method lastIndexOf : 'any1. 'any1 -> int = fun (obj) ->
@@ -68,27 +74,33 @@ class aBVector () =
         begin
         (super#lastIndexOf (obj))
         end [@@warning "-7"]
-    
 
-    method elementAt ((index : int)) : E.e =
+    method lastIndexOf_j1 : 'any1. 'any1 -> int = fun (obj) ->
+        let obj = Obj.repr obj in
         begin
-        ((super#elementAt (index)) :> E.e)
+        (super#lastIndexOf (obj))
         end [@@warning "-7"]
     
 
-    method firstElement () : E.e =
+    method elementAt : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((super#firstElement ()) :> E.e)
+        (Obj.magic ((super#elementAt (index))))
         end [@@warning "-7"]
     
 
-    method lastElement () : E.e =
+    method firstElement : 'return. unit -> 'return = fun () ->
         begin
-        ((super#lastElement ()) :> E.e)
+        (Obj.magic ((super#firstElement ())))
         end [@@warning "-7"]
     
 
-    method setElementAt : 'any1. 'any1 * int -> unit = fun (obj, (index : int)) ->
+    method lastElement : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#lastElement ())))
+        end [@@warning "-7"]
+    
+
+    method setElementAt_j2_E_int : 'any1. 'any1 * int -> unit = fun (obj, (index : int)) ->
         let obj = Obj.repr obj in
         begin
         ignore (super#setElementAt ((Obj.magic obj), index))
@@ -101,14 +113,14 @@ class aBVector () =
         end [@@warning "-7"]
     
 
-    method addElement : 'any1. 'any1 -> unit = fun (obj) ->
+    method addElement_j1_E : 'any1. 'any1 -> unit = fun (obj) ->
         let obj = Obj.repr obj in
         begin
         ignore (super#addElement ((Obj.magic obj)))
         end [@@warning "-7-20"]
     
 
-    method insertElementAt : 'any1. 'any1 * int -> unit = fun (obj, (index : int)) ->
+    method insertElementAt_j2_E_int : 'any1. 'any1 * int -> unit = fun (obj, (index : int)) ->
         let obj = Obj.repr obj in
         begin
         ignore (super#insertElementAt ((Obj.magic obj), index))
@@ -134,20 +146,26 @@ class aBVector () =
         end [@@warning "-7"]
     
 
-    method toArray () : Obj.t array =
+    method toArray : 'return. unit -> 'return = fun () ->
         begin
-        (super#toArray ())
+        (Obj.magic ((super#toArray ())))
         end [@@warning "-7"]
     
 
-    method set : 'any2. int * 'any2 -> E.e = fun ((index : int), element) ->
+    method set : 'any2 'return. int * 'any2 -> 'return = fun ((index : int), element) ->
         let element = Obj.repr element in
         begin
-        ((super#set (index, (Obj.magic element))) :> E.e)
+        (Obj.magic ((super#set (index, (Obj.magic element)))))
         end [@@warning "-7-20"]
     
 
     method add : 'any1. 'any1 -> bool = fun (element) ->
+        let element = Obj.repr element in
+        begin
+        (super#add ((Obj.magic element)))
+        end [@@warning "-7-20"]
+
+    method add_j1 : 'any1. 'any1 -> bool = fun (element) ->
         let element = Obj.repr element in
         begin
         (super#add ((Obj.magic element)))
@@ -159,12 +177,25 @@ class aBVector () =
         begin
         (super#remove (obj))
         end [@@warning "-7"]
+
+    method remove_j1_Object : 'any1. 'any1 -> bool = fun (obj) ->
+        let obj = Obj.repr obj in
+        begin
+        (super#remove (obj))
+        end [@@warning "-7"]
     
 
-    (* Java overload add(INT, E) is not converted: OCaml has one method per name *)
+    method add_j2 : 'any2. int * 'any2 -> unit = fun ((index : int), element) ->
+        let element = Obj.repr element in
+        begin
+        ignore (super#add (index, (Obj.magic element)))
+        end [@@warning "-7-20"]
     
 
-    (* Java overload remove(INT) is not converted: OCaml has one method per name *)
+    method remove_j1_int : 'return. int -> 'return = fun ((index : int)) ->
+        begin
+        (Obj.magic ((super#remove (index))))
+        end [@@warning "-7"]
     
 
     method clear () : unit =
@@ -176,13 +207,13 @@ class aBVector () =
     method equals : 'any1. 'any1 -> bool = fun (obj) ->
         let obj = Obj.repr obj in
         begin
-        (super#equals (obj))
+        ((Obj.repr self) == (Obj.repr (obj)))
         end [@@warning "-7"]
     
 
     method hashCode () : int =
         begin
-        (super#hashCode ())
+        (Oo.id self)
         end [@@warning "-7"]
     
 

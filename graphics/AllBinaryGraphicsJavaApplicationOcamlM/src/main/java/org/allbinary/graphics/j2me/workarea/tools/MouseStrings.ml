@@ -16,6 +16,7 @@
 (* package org.allbinary.graphics.j2me.workarea.tools *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.string.CommonSeps *)
 
 class mouseStrings () =
@@ -58,11 +59,11 @@ class mouseStrings () =
         mOUSE_CLICKED <- "mouseClicked";
         mOUSE_DRAGGED <- "mouseDragged";
         mOUSE_MOVED <- "mouseMoved";
-        mOUSE_PRESSED_LABEL <- ("MousePressed" ^ java_string_of (Obj.repr ((CommonSeps.getInstance ())#cOLON_SEP)));
-        mOUSE_RELEASED_LABEL <- ("MouseReleased" ^ java_string_of (Obj.repr ((CommonSeps.getInstance ())#cOLON_SEP)));
-        mOUSE_CLICKED_LABEL <- ("MouseClicked" ^ java_string_of (Obj.repr ((CommonSeps.getInstance ())#cOLON_SEP)));
-        mOUSE_DRAGGED_LABEL <- ("MouseDragged" ^ java_string_of (Obj.repr ((CommonSeps.getInstance ())#cOLON_SEP)));
-        mOUSE_MOVED_LABEL <- ("MouseMoved" ^ java_string_of (Obj.repr ((CommonSeps.getInstance ())#cOLON_SEP)));
+        mOUSE_PRESSED_LABEL <- ("MousePressed" ^ (CommonSeps.getInstance ())#cOLON_SEP);
+        mOUSE_RELEASED_LABEL <- ("MouseReleased" ^ (CommonSeps.getInstance ())#cOLON_SEP);
+        mOUSE_CLICKED_LABEL <- ("MouseClicked" ^ (CommonSeps.getInstance ())#cOLON_SEP);
+        mOUSE_DRAGGED_LABEL <- ("MouseDragged" ^ (CommonSeps.getInstance ())#cOLON_SEP);
+        mOUSE_MOVED_LABEL <- ("MouseMoved" ^ (CommonSeps.getInstance ())#cOLON_SEP);
         ()
       end
   end
@@ -72,9 +73,9 @@ let instance = (new mouseStrings ())
 let get_instance () = instance
 let () = java_register_static "MouseStrings.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "MouseStrings.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

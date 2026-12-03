@@ -25,7 +25,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 
 
-(* Java overload getKey(GPoint, ColorDelta) is not converted: OCaml has one method per name *)
+let getKey : 'any1 'any2. 'any1 * 'any2 -> Obj.t = fun (point_arg, colorDelta_arg) ->
+        let point_arg = Obj.repr point_arg in
+        let colorDelta_arg = Obj.repr colorDelta_arg in
+        begin
+        (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic point_arg))))))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#append ((java_string_of (Obj.repr ((Obj.magic colorDelta_arg)#getKey ())))))))))
+        end [@@warning "-20"]
+
+let () = java_register_static "PixelDelta.getKey" (fun arguments -> Obj.repr (getKey (Obj.obj arguments)))
 class pixelDelta ((point_arg : GPoint.gPoint), (colorDelta_arg : ColorDelta.colorDelta)) =
   object (self)
     val mutable point : GPoint.gPoint = (Obj.magic 0)
@@ -46,9 +53,9 @@ class pixelDelta ((point_arg : GPoint.gPoint), (colorDelta_arg : ColorDelta.colo
         end
     
 
-    method getPoint () : GPoint.gPoint =
+    method getPoint : 'return. unit -> 'return = fun () ->
         begin
-        (point :> GPoint.gPoint)
+        (Obj.magic (point))
         end
     
 
@@ -59,9 +66,9 @@ class pixelDelta ((point_arg : GPoint.gPoint), (colorDelta_arg : ColorDelta.colo
         end [@@warning "-20"]
     
 
-    method getColorDelta () : ColorDelta.colorDelta =
+    method getColorDelta : 'return. unit -> 'return = fun () ->
         begin
-        (colorDelta :> ColorDelta.colorDelta)
+        (Obj.magic (colorDelta))
         end
     
 
@@ -85,7 +92,7 @@ class pixelDelta ((point_arg : GPoint.gPoint), (colorDelta_arg : ColorDelta.colo
         ();
         (self#setPoint (point_arg));
         (self#setColorDelta (colorDelta_arg));
-        key <- (getKey ((self#getPoint ()), (self#getColorDelta ())))
+        key <- (Obj.repr ((getKey ((self#getPoint ()), (self#getColorDelta ())))))
       end
   end
 let () = java_register_constructor "PixelDelta" (fun arguments -> Obj.repr (new pixelDelta (Obj.obj arguments)))

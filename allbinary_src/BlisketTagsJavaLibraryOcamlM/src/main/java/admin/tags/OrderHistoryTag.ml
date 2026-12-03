@@ -26,6 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class orderHistoryTag () =
   object (self)

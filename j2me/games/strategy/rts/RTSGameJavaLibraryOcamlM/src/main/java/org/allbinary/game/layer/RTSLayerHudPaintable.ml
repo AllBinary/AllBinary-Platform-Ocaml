@@ -84,13 +84,13 @@ class rTSLayerHudPaintable () =
     method setRtsLayer : 'any1. 'any1 -> unit = fun (rtsLayer_arg) ->
         let rtsLayer_arg = Obj.repr rtsLayer_arg in
         begin
-        rtsLayer <- (Obj.magic rtsLayer_arg)
+        rtsLayer <- ((Obj.magic rtsLayer_arg) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)
         end [@@warning "-7-20"]
     
 
-    method getRtsLayer () : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer =
+    method getRtsLayer : 'return. unit -> 'return = fun () ->
         begin
-        (rtsLayer :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)
+        (Obj.magic (rtsLayer))
         end [@@warning "-7"]
 
     initializer
@@ -110,9 +110,9 @@ let instance = (new rTSLayerHudPaintable ())
 let get_instance () = instance
 let () = java_register_static "RTSLayerHudPaintable.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "RTSLayerHudPaintable.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

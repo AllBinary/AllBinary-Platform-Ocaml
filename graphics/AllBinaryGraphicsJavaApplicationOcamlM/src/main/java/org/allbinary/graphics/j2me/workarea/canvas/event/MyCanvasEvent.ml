@@ -18,10 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import javax.swing.tree.MutableTreeNode *)
+(* import java.util.EventObject *)
 
 class myCanvasEvent ((source : Obj.t)) =
   object (self)
-    inherit EventObject.eventObject (source) as super
+    inherit Allbinary_java_text.java_event_object (Obj.magic (source)) as super
     
     
 

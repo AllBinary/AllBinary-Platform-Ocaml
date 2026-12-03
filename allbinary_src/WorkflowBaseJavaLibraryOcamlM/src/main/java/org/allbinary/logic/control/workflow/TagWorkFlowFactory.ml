@@ -26,16 +26,49 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "TagWorkFlowFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "TagWorkFlowFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class tagWorkFlowFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
     
 
-    (* Java overload getInstance(AbeClientInformationInterface, HashMap, PageContext) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'any3 'return. 'any1 * java_hash_map * 'any3 -> 'return = fun (abeClientInformation, (propertiesHashMap : java_hash_map), pageContext) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        let pageContext = Obj.repr pageContext in
+        begin
+        (try
+            let workFlowClassName : string ref = ref ((Obj.magic (propertiesHashMap#get ((DynamicObjectData.get_nAME ()))))) in ();
+            let params : Obj.t array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
+            let classes : string array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
+            !classes.(0) <- (java_get_class (Obj.repr propertiesHashMap));
+            !classes.(1) <- ((AbeFactory.getInstance ())#getClass ((Obj.magic abeClientInformation), "javax.servlet.jsp.PageContext"));
+            !params.(0) <- (Obj.repr ((Obj.magic propertiesHashMap)));
+            !params.(1) <- (Obj.repr ((Obj.magic (Obj.magic pageContext))));
+            (Obj.magic ((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !workFlowClassName, !classes, !params)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+                let workFlowClassName : string ref = ref ((Obj.magic (propertiesHashMap#get ((DynamicObjectData.get_nAME ()))))) in ();
+                let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                ignore (!stringBuffer#append ("Failed To Get Instance: "));
+                ignore (!stringBuffer#append (!workFlowClassName));
+                ignore (!stringBuffer#append ("->"));
+                ignore (!stringBuffer#append ((java_get_class (Obj.repr (Obj.magic (get_instance ()))))));
+                let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            end;
+            raise e
+        end)
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -46,14 +79,12 @@ class tagWorkFlowFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "TagWorkFlowFactory" (fun arguments -> Obj.repr (new tagWorkFlowFactory (Obj.obj arguments)))
 
-let instance = (new tagWorkFlowFactory ())
-let get_instance () = instance
-let () = java_register_static "TagWorkFlowFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "TagWorkFlowFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new tagWorkFlowFactory ())))
 
 

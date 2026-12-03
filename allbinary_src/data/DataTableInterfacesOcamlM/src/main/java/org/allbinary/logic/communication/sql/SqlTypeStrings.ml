@@ -2,6 +2,7 @@
 (* package org.allbinary.logic.communication.sql *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
 
@@ -143,9 +144,9 @@ let instance = (new sqlTypeStrings ())
 let get_instance () = instance
 let () = java_register_static "SqlTypeStrings.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "SqlTypeStrings.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

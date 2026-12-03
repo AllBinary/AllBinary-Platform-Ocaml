@@ -49,14 +49,22 @@ class money () =
         with Java_return value -> Obj.obj value
     
 
-    method add : 'any1. 'any1 -> unit = fun (moreMoney) ->
+    method add_j1_Money : 'any1. 'any1 -> unit = fun (moreMoney) ->
         let moreMoney = Obj.repr moreMoney in
         begin
-        (self#add ((java_string_of (Obj.repr (Obj.magic moreMoney)))))
+        (self#add_j1_String ((java_string_of (Obj.repr (Obj.magic moreMoney)))))
         end [@@warning "-20"]
     
 
-    (* Java overload add(String) is not converted: OCaml has one method per name *)
+    method add ((usDollarStr : string)) : unit =
+        begin
+        units <- (Obj.obj (java_new "Long" (Obj.repr ((units + (self#convertUsdToUnits (usDollarStr)))))))
+        end
+
+    method add_j1_String ((usDollarStr : string)) : unit =
+        begin
+        units <- (Obj.obj (java_new "Long" (Obj.repr ((units + (self#convertUsdToUnits (usDollarStr)))))))
+        end
     
 
     method subtract ((usDollarStr : string)) : unit =
@@ -67,11 +75,19 @@ class money () =
 
     method multiply ((multiplier : float)) : unit =
         begin
-        units <- (Obj.obj (java_new "Long" (Obj.repr (((units * multiplier)#longValue ())))))
+        units <- (Obj.obj (java_new "Long" (Obj.repr ((java_int_value (Obj.repr (units * multiplier)))))))
+        end
+
+    method multiply_j1_Float ((multiplier : float)) : unit =
+        begin
+        units <- (Obj.obj (java_new "Long" (Obj.repr ((java_int_value (Obj.repr (units * multiplier)))))))
         end
     
 
-    (* Java overload multiply(INT) is not converted: OCaml has one method per name *)
+    method multiply_j1_int ((multiplier : int)) : unit =
+        begin
+        units <- (Obj.obj (java_new "Long" (Obj.repr ((units * multiplier)))))
+        end
     
 
     method convertUnitsTo ((currency : string)) : string =
@@ -105,8 +121,8 @@ class money () =
             dollarStr := (Obj.obj (java_new "String" (Obj.repr ((String.sub usDollarStr (0) ((!index) - (0)))))));
             centsStr := (Obj.obj (java_new "String" (Obj.repr ((String.sub usDollarStr ((!index + 1)) (String.length usDollarStr - ((!index + 1))))))))
         end;
-        localUnit := ((Obj.obj (java_new "Long" (Obj.repr ((((Obj.obj (java_new "Long" (Obj.repr (!dollarStr))))#longValue ()) * 100)))))#longValue ());
-        localUnit := (!localUnit + ((Obj.obj (java_new "Long" (Obj.repr (!centsStr))))#longValue ()));
+        localUnit := (java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!dollarStr)))))) * 100)))))));
+        localUnit := (!localUnit + (java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!centsStr)))))));
         !localUnit
         end
     
@@ -138,5 +154,19 @@ class money () =
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "Money" (fun arguments -> Obj.repr (new money (Obj.obj arguments)))
+let new_money_1_Money (money) =
+  let self = new money () in
+        self#set_units ((Obj.obj (java_new "Long" (Obj.repr ((money#getUnits ()))))));
+  self [@@warning "-26-27"]
+let new_money_1_String ((usDollarStr : string)) =
+  let self = new money () in
+        if ((usDollarStr <> (Obj.magic 0)) && ((StringValidationUtil.getInstance ())#isNumber (usDollarStr))) then begin
+            self#set_units ((Obj.obj (java_new "Long" (Obj.repr ((self#convertUsdToUnits (usDollarStr)))))))
+        end;
+  self [@@warning "-26-27"]
+let new_money_1_long ((units_arg : int)) =
+  let self = new money () in
+        self#set_units ((Obj.obj (java_new "Long" (Obj.repr (units_arg)))));
+  self [@@warning "-26-27"]
 
 

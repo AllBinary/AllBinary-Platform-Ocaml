@@ -44,7 +44,7 @@ class itemView ((itemInterface_arg : OrderItemInterface.orderItemInterface), (ve
         let hashMap : java_hash_map ref = ref (((itemInterface#toHashMap ()) :> java_hash_map)) in ();
         let keySet : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((ItemData.get_iTEM ()))))) in ();
-        let basicItemView : BasicItemView.basicItemView ref = ref (((new BasicItemView.basicItemView (itemInterface, vector)) :> BasicItemView.basicItemView)) in ();
+        let basicItemView : BasicItemView.basicItemView ref = ref (((new BasicItemView.basicItemView ((itemInterface : OrderItemInterface.orderItemInterface :> ItemInterface.itemInterface), vector)) :> BasicItemView.basicItemView)) in ();
         ignore ((Obj.magic !node)#appendChild ((!basicItemView#toXmlNode ((Obj.magic document)))));
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         let nameArray : Obj.t array ref = ref (((Obj.magic !keySet)#toArray ())) in ();
@@ -53,7 +53,7 @@ class itemView ((itemInterface_arg : OrderItemInterface.orderItemInterface), (ve
             let name : string ref = ref ((Obj.magic !nameArray.(index))) in ();
             let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
             value := (!stringUtil#getNonNull (!value));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), !name, !value))))
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
         done;
         let shippingAddressNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StreetAddressData.get_nAME ()))))) in ();
         ignore ((Obj.magic !shippingAddressNode)#appendChild (((itemInterface#getShippingAddress ())#toXmlNode ((Obj.magic document)))));

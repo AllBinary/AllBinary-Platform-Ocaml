@@ -47,7 +47,7 @@ class androidOS () =
         try
         begin
         let properties : AndroidSystemProperties.androidSystemProperties ref = ref (((AndroidSystemProperties.getInstance ()) :> AndroidSystemProperties.androidSystemProperties)) in ();
-        if ((java_string_index_of ((!properties#getDevice ())#toLowerCase ()) (Obj.repr (oUYA))) >= 0) then begin
+        if ((java_string_index_of (String.lowercase_ascii (!properties#getDevice ())) (Obj.repr (oUYA))) >= 0) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false
@@ -117,11 +117,11 @@ class androidOS () =
         ignore (stringBuffer#append (!commonStrings#sPACE));
         ignore (stringBuffer#append ("NetworkType"));
         ignore (stringBuffer#append (!commonStrings#eQUALS));
-        ignore (stringBuffer#appendint ((java_to_int (Obj.repr ((!properties#getNetworkType ()))))));
+        ignore (stringBuffer#appendint ((!properties#getNetworkType ())));
         ignore (stringBuffer#append (!commonStrings#sPACE));
         ignore (stringBuffer#append ("PhoneType"));
         ignore (stringBuffer#append (!commonStrings#eQUALS));
-        ignore (stringBuffer#appendint ((java_to_int (Obj.repr ((!properties#getPhoneType ()))))));
+        ignore (stringBuffer#appendint ((!properties#getPhoneType ())));
         ignore (stringBuffer#append (!commonStrings#sPACE));
         ignore (stringBuffer#append ("SimCountryIso"));
         ignore (stringBuffer#append (!commonStrings#eQUALS));

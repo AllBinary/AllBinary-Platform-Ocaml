@@ -53,9 +53,9 @@ class collidableUnitBehavior ((collidable : bool)) =
         let collidableInterfaceCompositeInterface = Obj.repr collidableInterfaceCompositeInterface in
         begin
         (self#chase ((Obj.magic ownerLayer), (Obj.magic collidableInterfaceCompositeInterface)));
-        let rtsLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic collidableInterfaceCompositeInterface)))) in ();
-        if ((Obj.repr ((Obj.magic !rtsLayer)#getType ())) == (Obj.repr (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ()))))) then begin
-            (self#collideUnit ((Obj.magic ownerLayer), (Obj.magic (Obj.magic !rtsLayer))))
+        let rtsLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
+        if ((!rtsLayer#getType ()) == (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ())))) then begin
+            (self#collideUnit ((Obj.magic ownerLayer), (Obj.magic !rtsLayer)))
         end
         end [@@warning "-7-20"]
     
@@ -85,8 +85,8 @@ class collidableUnitBehavior ((collidable : bool)) =
         let ownerLayer = Obj.repr ownerLayer in
         let collidableInterfaceCompositeInterface = Obj.repr collidableInterfaceCompositeInterface in
         begin
-        let rtsLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic collidableInterfaceCompositeInterface)))) in ();
-        if ((Obj.repr ((Obj.magic !rtsLayer)#getType ())) == (Obj.repr (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ()))))) then begin
+        let rtsLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
+        if ((!rtsLayer#getType ()) == (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ())))) then begin
             if (not ((simpleSteeringVisitor#getList ())#contains ((Obj.magic collidableInterfaceCompositeInterface)))) then begin
                 ignore ((simpleSteeringVisitor#getList ())#add ((Obj.magic collidableInterfaceCompositeInterface)))
             end;
@@ -105,7 +105,7 @@ class collidableUnitBehavior ((collidable : bool)) =
         begin
         let ownerUnitLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic ownerLayer)))) in ();
         let partialPositionList : BasicArrayList.basicArrayList ref = ref (((Obj.magic (java_call_static "UnitLayer.getPartialpositionlist" (Obj.repr ()))) :> BasicArrayList.basicArrayList)) in ();
-        let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic !ownerUnitLayer)#allBinaryGameLayerManagerP) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
+        let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic (Obj.magic !ownerUnitLayer))#allBinaryGameLayerManagerP) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
         let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
         let basicGeographicMap : BasicGeographicMap.basicGeographicMap ref = ref ((!geographicMapInterface :> BasicGeographicMap.basicGeographicMap)) in ();
         let dropCellPositionHistory : DropCellPositionHistory.dropCellPositionHistory ref = ref (((DropCellPositionHistory.getInstance ()) :> DropCellPositionHistory.dropCellPositionHistory)) in ();
@@ -113,7 +113,7 @@ class collidableUnitBehavior ((collidable : bool)) =
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!basicGeographicMap#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         if ((((Obj.magic ownerLayer)#getXP ()) < ((Obj.magic unitLayer)#getXP ())) && (((Obj.magic ownerLayer)#getX2 ()) > ((Obj.magic unitLayer)#getXP ()))) then begin
             let diff : int ref = ref ((((Obj.magic ownerLayer)#getWidth ()) + 1)) in ();
-            ignore (layerPartialCellPositionsUtil#getAllDXY (!basicGeographicMap, (Obj.magic ownerLayer), (-!diff), 0, !partialPositionList));
+            ignore (layerPartialCellPositionsUtil#getAllDXY (!basicGeographicMap, (Obj.magic ownerLayer), (- !diff), 0, !partialPositionList));
             if (not (!dropCellPositionHistory#anyCellPositionWithDrop (!partialPositionList))) then begin
                 let x : int ref = ref ((((Obj.magic unitLayer)#getXP ()) - !diff)) in ();
                 let y : int ref = ref (((Obj.magic ownerLayer)#getYP ())) in ();
@@ -132,7 +132,7 @@ class collidableUnitBehavior ((collidable : bool)) =
         end;
         if ((((Obj.magic ownerLayer)#getYP ()) < ((Obj.magic unitLayer)#getYP ())) && (((Obj.magic ownerLayer)#getY2 ()) > ((Obj.magic unitLayer)#getYP ()))) then begin
             let diff : int ref = ref ((((Obj.magic ownerLayer)#getHeight ()) + 1)) in ();
-            ignore (layerPartialCellPositionsUtil#getAllDXY (!basicGeographicMap, (Obj.magic ownerLayer), 0, (-!diff), !partialPositionList));
+            ignore (layerPartialCellPositionsUtil#getAllDXY (!basicGeographicMap, (Obj.magic ownerLayer), 0, (- !diff), !partialPositionList));
             if (not (!dropCellPositionHistory#anyCellPositionWithDrop (!partialPositionList))) then begin
                 let x : int ref = ref (((Obj.magic ownerLayer)#getXP ())) in ();
                 let y : int ref = ref ((((Obj.magic unitLayer)#getYP ()) - !diff)) in ();
@@ -154,7 +154,7 @@ class collidableUnitBehavior ((collidable : bool)) =
     initializer
       begin
         layerPartialCellPositionsUtil <- ((LayerPartialCellPositionsUtil.getInstance ()) :> LayerPartialCellPositionsUtil.layerPartialCellPositionsUtil);
-        simpleSteeringVisitor <- ((new SimpleSteeringVisitor.simpleSteeringVisitor ()) :> SimpleSteeringVisitor.simpleSteeringVisitor);
+        simpleSteeringVisitor <- ((new SimpleSteeringVisitor.simpleSteeringVisitor (Obj.repr self) ()) :> SimpleSteeringVisitor.simpleSteeringVisitor);
         ();
         (* super(...) is the inherit clause *) ()
       end

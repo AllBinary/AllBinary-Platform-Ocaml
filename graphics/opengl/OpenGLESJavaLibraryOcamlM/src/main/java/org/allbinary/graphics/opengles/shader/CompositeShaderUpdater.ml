@@ -53,7 +53,7 @@ class compositeShaderUpdater ((uniformBlockArray_arg : string array), (uniformAr
     
     
 
-    method onSurfaceCreated : 'any1 'any2. 'any1 * 'any2 * int -> unit = fun (_gl, _eglConfig, (_programHandle : int)) ->
+    method onSurfaceCreated_j3 : 'any1 'any2. 'any1 * 'any2 * int -> unit = fun (_gl, _eglConfig, (_programHandle : int)) ->
         begin
         ()
         end [@@warning "-7-20"]
@@ -89,9 +89,9 @@ let instanceC = (new compositeShaderUpdater (((StringUtil.getInstance ())#getArr
 let get_instanceC () = instanceC
 let () = java_register_static "CompositeShaderUpdater.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "CompositeShaderUpdater.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

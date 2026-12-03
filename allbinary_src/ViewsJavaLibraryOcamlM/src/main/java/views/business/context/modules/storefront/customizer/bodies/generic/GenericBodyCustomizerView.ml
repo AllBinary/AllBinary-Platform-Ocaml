@@ -31,6 +31,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let nAME : string = "None"
 let get_nAME () = nAME
@@ -50,7 +52,7 @@ class genericBodyCustomizerView ((transformInfoInterface : TransformInfoInterfac
     method addDomNodeInterfaces () : unit =
         begin
         ignore (self#addDomNodeInterface ((Obj.magic body)));
-        ignore (self#addDomNodeInterface ((Obj.magic self)))
+        ignore (self#addDomNodeInterface ((Obj.magic (Obj.magic self))))
         end [@@warning "-7"]
     
 
@@ -61,7 +63,7 @@ class genericBodyCustomizerView ((transformInfoInterface : TransformInfoInterfac
         if ((StringValidationUtil.getInstance ())#isEmpty (!pageName)) then begin
             pageName := nAME
         end;
-        (Obj.magic ((ModDomHelper.createNameValueNodes ((Obj.magic document), (PageData.getInstance ())#nAME, !pageName))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (PageData.getInstance ())#nAME, !pageName))))
         end [@@warning "-7-20"]
     
 
@@ -73,8 +75,8 @@ class genericBodyCustomizerView ((transformInfoInterface : TransformInfoInterfac
             let result : string ref = ref (((new StoreTransformer.storeTransformer ((self#abeClientInformation), (self#getTransformInfoInterface ())))#translate (!success))) in ();
             (StringEscapeUtils.unescapeHtml3 (!result))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)

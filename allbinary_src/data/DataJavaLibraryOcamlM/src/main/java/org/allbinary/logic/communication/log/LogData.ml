@@ -44,7 +44,7 @@ class logData () =
       begin
         mAX <- 5000000;
         extension <- "log";
-        backupFileExt <- (((java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP)) ^ "bak") ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP))) ^ "txt");
+        backupFileExt <- ((((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP ^ "bak") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ "txt");
         aLLBINARY <- "allbinary";
         nAME <- "LOG_NAME";
         dESCRIPTION <- "LOG_DESCRIPTION";

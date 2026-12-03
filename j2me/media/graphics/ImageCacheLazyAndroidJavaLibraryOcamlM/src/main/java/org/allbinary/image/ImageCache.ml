@@ -48,10 +48,52 @@ class imageCache () =
     
     
 
-    (* Java overload get(String, INT, INT) is not converted: OCaml has one method per name *)
+    method get : 'return. string * int * int -> 'return = fun ((caller : string), (width : int), (height : int)) ->
+        begin
+        let foundIndex : int ref = ref ((self#getIndexWH (width, height))) in ();
+        let image : Obj.t ref = ref ((Obj.repr (self#getFromAvailable (!foundIndex, width, height)))) in ();
+        if ((Obj.repr (Obj.magic !image)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
+            (self#set_volume) (((self#volume) + (width * height)));
+            if ((self#volume) > 32000) then begin
+                ignore ((Obj.magic tsUtil)#gc ());
+                (self#set_volume) (0)
+            end;
+            image := Obj.repr ((self#createImage (caller, width, height)));
+            if (!foundIndex = (- 1)) then begin
+                foundIndex := (self#nextIndex);
+                (self#widths).((self#nextIndex)) <- (Obj.magic (width));
+                (self#heights).((self#nextIndex)) <- (Obj.magic (height));
+                (self#set_nextIndex) ((self#nextIndex) + 1)
+            end;
+            ignore ((self#listOfList).(!foundIndex)#add ((Obj.magic !image)))
+        end;
+        (Obj.magic ((Obj.magic !image)))
+        end [@@warning "-7"]
+
+    method get_j3 : 'return. string * int * int -> 'return = fun ((caller : string), (width : int), (height : int)) ->
+        begin
+        let foundIndex : int ref = ref ((self#getIndexWH (width, height))) in ();
+        let image : Obj.t ref = ref ((Obj.repr (self#getFromAvailable (!foundIndex, width, height)))) in ();
+        if ((Obj.repr (Obj.magic !image)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
+            (self#set_volume) (((self#volume) + (width * height)));
+            if ((self#volume) > 32000) then begin
+                ignore ((Obj.magic tsUtil)#gc ());
+                (self#set_volume) (0)
+            end;
+            image := Obj.repr ((self#createImage (caller, width, height)));
+            if (!foundIndex = (- 1)) then begin
+                foundIndex := (self#nextIndex);
+                (self#widths).((self#nextIndex)) <- (Obj.magic (width));
+                (self#heights).((self#nextIndex)) <- (Obj.magic (height));
+                (self#set_nextIndex) ((self#nextIndex) + 1)
+            end;
+            ignore ((self#listOfList).(!foundIndex)#add ((Obj.magic !image)))
+        end;
+        (Obj.magic ((Obj.magic !image)))
+        end [@@warning "-7"]
     
 
-    method get : 'any1 'return. 'any1 -> 'return = fun (key) ->
+    method get_j1 : 'any1 'return. 'any1 -> 'return = fun (key) ->
         let key = Obj.repr key in
         begin
         let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
@@ -60,16 +102,16 @@ class imageCache () =
         if ((Obj.repr (Obj.magic !image)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
             let inputStream : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             (try
-                ignore ((Obj.magic logUtil)#putF ((Memory.getInfo ()), self, commonStrings#gET));
-                image := Obj.repr ((self#createImage (key, (Obj.magic !inputStream))))
+                ignore ((Obj.magic logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
+                image := Obj.repr ((self#createImage_j2 (key, (Obj.magic !inputStream))))
             with e -> begin
-                ignore ((Obj.magic logUtil)#put ("Exception: Trying Again After GC", self, commonStrings#gET, e));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append ((java_string_of (Obj.repr (Obj.magic !inputStream))))))), self, commonStrings#gET));
+                ignore ((Obj.magic logUtil)#put ("Exception: Trying Again After GC", (Obj.magic self), commonStrings#gET, e));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append ((java_string_of (Obj.repr (Obj.magic !inputStream))))))), (Obj.magic self), commonStrings#gET));
                 ignore ((Obj.magic tsUtil)#gc ());
                 ignore ((Obj.magic tsUtil)#gc ());
-                ignore ((Obj.magic logUtil)#putF ((Memory.getInfo ()), self, commonStrings#gET));
+                ignore ((Obj.magic logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
                 ignore (Unix.sleepf (Float.of_int (100) /. 1000.0));
-                image := Obj.repr ((self#createImage (key, (Obj.magic !inputStream))))
+                image := Obj.repr ((self#createImage_j2 (key, (Obj.magic !inputStream))))
             end);
             ignore ((self#hashtable)#put (!resourceId, (Obj.magic !image)))
         end;
@@ -89,16 +131,16 @@ class imageCache () =
                 raise (Java_return (Obj.repr (index)))
             end
         done;
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("unable to find key: "))#append (((StringUtil.getInstance ())#toString (key)))))), self, commonStrings#rUN));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("unable to find key: "))#append (((StringUtil.getInstance ())#toString (key)))))), (Obj.magic self), commonStrings#rUN));
         raise (Failure ("RuntimeException"))
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
-    method createImage : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (key, _inputStream) ->
+    method createImage_j2 : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (key, _inputStream) ->
         let key = Obj.repr key in
         begin
-        (Obj.magic ((Obj.magic (java_call_static "Image.createImageLater" (Obj.repr ((Obj.magic key), (-1), (-1)))))))
+        (Obj.magic ((Obj.magic (java_call_static "Image.createImageLater" (Obj.repr ((Obj.magic key), (- 1), (- 1)))))))
         end [@@warning "-7-20"]
     
 

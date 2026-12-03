@@ -28,10 +28,11 @@ open Allbinary_java [@@warning "-33"]
 (* import java.io.LineNumberReader *)
 (* import org.allbinary.util.BasicArrayList *)
 
-let stdinput : Obj.t ref = ref ((Obj.repr (new BufferedReader.bufferedReader ((new InputStreamReader.inputStreamReader ((Obj.magic (java_call_static "System.get_in_" (Obj.repr ())))))))))
-let get_stdinput () = Obj.magic !stdinput
-let set_stdinput value' = stdinput := Obj.repr value'
+let stdinput : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr ((new java_input_stream_reader (Obj.repr ((Obj.magic (java_call_static "System.get_in_" (Obj.repr ()))))))))) :> java_buffered_reader))
+let get_stdinput () = !stdinput
+let set_stdinput value' = stdinput := value'
 let () = java_register_static "SetLicenseInitInfo.get_stdinput" (fun _ -> Obj.repr (get_stdinput ()))
+let () = java_register_static "SetLicenseInitInfo.set_stdinput" (fun value' -> set_stdinput (Obj.obj value'); Obj.repr ())
 class setLicenseInitInfo ((options : string array)) =
   object (self)
     val mutable vector : BasicArrayList.basicArrayList = (Obj.magic 0)
@@ -44,7 +45,7 @@ class setLicenseInitInfo ((options : string array)) =
         try
         begin
         let licenseInitInfoUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))) in ();
-        if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile ((Obj.magic !licenseInitInfoUtil)#iNITFILENAME)) then begin
+        if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile ((Obj.magic (Obj.magic !licenseInitInfoUtil))#iNITFILENAME)) then begin
             raise (Java_return (Obj.repr (((Obj.magic !licenseInitInfoUtil)#read ()))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))))
@@ -63,16 +64,11 @@ class setLicenseInitInfo ((options : string array)) =
             let licenseInitInfo : Obj.t ref = ref ((Obj.repr (self#getLicenseInitInfo ()))) in ();
             (print_endline (java_string_of (Obj.repr ("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php"))));
             ignore ((Obj.magic !licenseInitInfo)#clearServers ());
-            let file : Obj.t ref = ref ((Obj.repr (new File.file ((java_string_of (Obj.repr ((PrintLicenseInitInfo.get_pATH ()))) ^ "licenseservers.txt"))))) in ();
-            let reader : Obj.t ref = ref ((Obj.repr (new FileReader.fileReader ((Obj.magic !file))))) in ();
-            let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader ((Obj.magic !reader))))) in ();
-            while true do
-                let line : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
-                if (!line <> (Obj.magic 0)) then begin
-                    ignore ((Obj.magic !licenseInitInfo)#addServer (!line))
-                end else begin
-                    raise Java_break
-                end
+            let file : java_file ref = ref (((new java_file (Obj.repr (((PrintLicenseInitInfo.get_pATH ()) ^ "licenseservers.txt")))) :> java_file)) in ();
+            let reader : java_file_reader ref = ref (((new java_file_reader (Obj.repr (!file))) :> java_file_reader)) in ();
+            let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader (!reader)))) in ();
+            while ((Obj.magic !lineNumberReader)#ready ()) do
+                ignore ((Obj.magic !licenseInitInfo)#addServer (((Obj.magic !lineNumberReader)#readLine ())))
             done;
             ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#write ((Obj.magic !licenseInitInfo)));
             ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#read ())
@@ -86,7 +82,7 @@ class setLicenseInitInfo ((options : string array)) =
       begin
         vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath (((PrintLicenseInitInfo.get_pATH ()) + (PATH_GLOBALS.getInstance ())#iNIT_PATH)));
+        ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath (((PrintLicenseInitInfo.get_pATH ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))));
         for index = 1 to (Array.length options) - 1 do
             ignore (vector#add (options.(index)))
         done

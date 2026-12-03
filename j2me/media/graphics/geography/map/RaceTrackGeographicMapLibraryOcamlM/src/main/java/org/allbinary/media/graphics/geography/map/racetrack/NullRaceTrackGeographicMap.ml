@@ -46,7 +46,7 @@ class nullRaceTrackGeographicMap () =
         end
     
 
-    method getAllBinaryTiledLayer () : AllBinaryTiledLayer.allBinaryTiledLayer =
+    method getAllBinaryTiledLayer : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -58,13 +58,13 @@ class nullRaceTrackGeographicMap () =
         end [@@warning "-20"]
     
 
-    method getCellPositionAtXY ((_x : int), (_y : int)) : GeographicMapCellPosition.geographicMapCellPosition =
+    method getCellPositionAtXY : 'return. int * int -> 'return = fun ((_x : int), (_y : int)) ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getCellPositionAtXYNoThrow ((_x : int), (_y : int)) : GeographicMapCellPosition.geographicMapCellPosition =
+    method getCellPositionAtXYNoThrow : 'return. int * int -> 'return = fun ((_x : int), (_y : int)) ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -76,43 +76,43 @@ class nullRaceTrackGeographicMap () =
         end
     
 
-    method getCellTypeAtXY ((_x : int), (_y : int)) : GeographicMapCellType.geographicMapCellType =
+    method getCellTypeAtXY : 'return. int * int -> 'return = fun ((_x : int), (_y : int)) ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getCellTypeAt : 'any1. 'any1 -> GeographicMapCellType.geographicMapCellType = fun (_geographicMapCellPosition) ->
+    method getCellTypeAt : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
     
 
-    method getGeographicMapCellPositionFactory () : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory =
+    method getGeographicMapCellPositionFactory : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getGeographicMapCellPositionFactoryInterface () : GeographicMapCellPositionFactoryInterface.geographicMapCellPositionFactoryInterface =
+    method getGeographicMapCellPositionFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getForegroundBasicColor () : BasicColor.basicColor =
+    method getForegroundBasicColor : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getBackgroundBasicColor () : BasicColor.basicColor =
+    method getBackgroundBasicColor : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getRaceTrackInfo () : RaceTrackInfo.raceTrackInfo =
+    method getRaceTrackInfo : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -124,7 +124,7 @@ class nullRaceTrackGeographicMap () =
         end [@@warning "-20"]
     
 
-    method getRaceTrackData () : RaceTrackData.raceTrackData =
+    method getRaceTrackData : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end

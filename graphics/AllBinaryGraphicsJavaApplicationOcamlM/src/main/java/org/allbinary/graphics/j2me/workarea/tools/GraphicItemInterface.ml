@@ -22,6 +22,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom *)
 (* import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension *)
 (* import org.w3c.dom.Node *)
+(* import java.awt.event.KeyEvent *)
+(* import java.awt.event.MouseEvent *)
 
 class virtual graphicItemInterface =
   object
@@ -43,7 +45,7 @@ class virtual graphicItemInterface =
     method virtual getAngle : unit -> float
     method virtual paint : 'any1 'any3 . 'any1 * float * 'any3 * int * int -> unit
     method virtual toDom : 'any1 'return . 'any1 -> 'return
-    method virtual removePoint : unit -> GPoint.gPoint
+    method virtual removePoint : 'return . unit -> 'return
     method virtual addPoint : 'any1 . 'any1 -> unit
     method virtual mouseClicked : 'any1 . 'any1 * int * int -> unit
     method virtual mouseEntered : 'any1 . 'any1 -> unit
@@ -55,7 +57,7 @@ class virtual graphicItemInterface =
     method virtual keyPressed : 'any1 . 'any1 -> unit
     method virtual keyReleased : 'any1 . 'any1 -> unit
     method virtual keyTyped : 'any1 . 'any1 -> unit
-    method virtual duplicate : unit -> Obj.t
+    method virtual duplicate : 'return . unit -> 'return
   end
 
 

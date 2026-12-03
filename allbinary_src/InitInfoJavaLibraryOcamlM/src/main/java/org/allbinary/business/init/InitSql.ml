@@ -148,7 +148,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
 
     method dropTable () : bool =
         begin
-        let sqlStatement : string ref = ref ((java_string_of (Obj.repr (sqlStrings#dROP_TABLE)) ^ tableName)) in ();
+        let sqlStatement : string ref = ref ((sqlStrings#dROP_TABLE ^ tableName)) in ();
         (try
             ignore (self#executeSQLStatement (!sqlStatement));
             true
@@ -162,6 +162,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
     
 
     method getRow ((keysAndValues : java_hash_map)) : java_hash_map =
+        try
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#append (sqlStrings#sELECT_ALL_FROM));
@@ -184,8 +185,8 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
                 end
             done;
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (sqlStrings#sQL_STATEMENT_LABEL)) ^ !sqlStatement), iNIT_SQL, mETHOD_GET_ROW))))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((sqlStrings#sQL_STATEMENT_LABEL ^ !sqlStatement), iNIT_SQL, mETHOD_GET_ROW))))
             end;
             let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
             let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
@@ -197,22 +198,23 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
                     let field : string ref = ref (((Obj.magic !rset)#getString (!columnName))) in ();
                     ignore (!result#put (!columnName, !field))
                 done;
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr !result))), iNIT_SQL, mETHOD_GET_ROW))))
                 end;
-                (!result :> java_hash_map)
+                raise (Java_return (Obj.repr (!result)))
             done;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (nO_RESULTS_IN_RESULT_SET, iNIT_SQL, mETHOD_GET_ROW))))
             end;
             ((Obj.magic 0) :> java_hash_map)
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((fAILED_SQL_STATEMENT ^ java_string_of (Obj.repr (!stringBuffer))), iNIT_SQL, mETHOD_GET_ROW, e))))
             end;
             ((Obj.magic 0) :> java_hash_map)
         end)
         end
+        with Java_return value -> Obj.obj value
     
 
     method updateWhere ((key : string), (value : string), (updatedKeyValuePairs : java_hash_map)) : unit =
@@ -248,11 +250,11 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
             ignore (!stringBuffer#append (sqlStrings#cLOSE_QUOTE));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((sUCCESS_SQL_STATEMENT ^ !sqlStatement), iNIT_SQL, mETHOD_UPDATE_WHERE))))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((fAILED_SQL_STATEMENT ^ java_string_of (Obj.repr (!stringBuffer))), iNIT_SQL, mETHOD_UPDATE_WHERE, e))))
             end
         end)
@@ -278,11 +280,11 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
             ignore (!stringBuffer#append (iNSERT_END));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((sUCCESS_SQL_STATEMENT ^ !sqlStatement), iNIT_SQL, iNSERT))))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((fAILED_SQL_STATEMENT ^ (java_string_of (Obj.repr !stringBuffer))), iNIT_SQL, iNSERT, e))))
             end
         end)
@@ -362,9 +364,9 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
         end
     
 
-    method getDatabaseConnectionInfoInterface () : DatabaseConnectionInfoInterface.databaseConnectionInfoInterface =
+    method getDatabaseConnectionInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        (databaseConnectionInfoInterface :> DatabaseConnectionInfoInterface.databaseConnectionInfoInterface)
+        (Obj.magic (databaseConnectionInfoInterface))
         end
 
     initializer

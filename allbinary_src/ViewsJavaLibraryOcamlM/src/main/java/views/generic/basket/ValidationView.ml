@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 
 class validationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object
-    inherit BasketView.basketView (transformInfoInterface)
+    inherit BasketView.basketView (transformInfoInterface) as super
     
     
 
@@ -50,6 +50,12 @@ class validationView ((transformInfoInterface : TransformInfoInterface.transform
     method validationInfo () : string =
         begin
         (MESSAGES.get_cONTACTADMIN ())
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

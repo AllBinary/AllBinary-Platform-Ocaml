@@ -31,10 +31,10 @@ class preGameLockableFormPaintableFactory ((lockedIndex_arg : int)) =
     
     
 
-    method getInstanceItemPaintable : 'any1. 'any1 -> ItemPaintable.itemPaintable = fun (paintableForm) ->
+    method getInstanceItemPaintable : 'any1 'return. 'any1 -> 'return = fun (paintableForm) ->
         let paintableForm = Obj.repr paintableForm in
         begin
-        ((new PreGameLockablePaintable.preGameLockablePaintable ((Obj.magic (Obj.magic paintableForm)), lockedIndex)) :> ItemPaintable.itemPaintable)
+        (Obj.magic ((new PreGameLockablePaintable.preGameLockablePaintable ((Obj.magic (Obj.magic paintableForm)), lockedIndex))))
         end [@@warning "-7-20"]
 
     initializer

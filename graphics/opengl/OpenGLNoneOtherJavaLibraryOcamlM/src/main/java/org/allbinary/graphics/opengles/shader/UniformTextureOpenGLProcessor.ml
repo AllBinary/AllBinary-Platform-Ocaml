@@ -24,7 +24,10 @@ class uniformTextureOpenGLProcessor ((_shaderComposite : ShaderComposite.shaderC
     
     
 
-    (* Java overload process(GL10, Any, INT) is not converted: OCaml has one method per name *)
+    method process_j3 : 'any1 'any2. 'any1 * 'any2 * int -> unit = fun (_gl, _unused, (_index : int)) ->
+        begin
+        ()
+        end [@@warning "-7-20"]
 
     initializer
       begin

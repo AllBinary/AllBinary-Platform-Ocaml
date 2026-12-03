@@ -79,5 +79,45 @@ class inputAutomationModuleConfigurations () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "InputAutomationModuleConfigurations" (fun arguments -> Obj.repr (new inputAutomationModuleConfigurations (Obj.obj arguments)))
+let rec new_inputAutomationModuleConfigurations_1 (inputAutomationModuleConfigurationList) =
+  let self = new inputAutomationModuleConfigurations () in
+        (self#setHashMap ((new java_hash_map ())));
+        let size : int ref = ref ((inputAutomationModuleConfigurationList#size ())) in ();
+        let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
+        for index = 0 to !size - 1 do
+            inputAutomationModuleConfiguration := (inputAutomationModuleConfigurationList#get (index));
+            (self#add (!inputAutomationModuleConfiguration))
+        done;
+  self
+let () = java_register_constructor "InputAutomationModuleConfigurations:1" (fun arguments -> Obj.repr (new_inputAutomationModuleConfigurations_1 (Obj.obj arguments)))
+let new_inputAutomationModuleConfigurations_2_AbeClientInformationInterface_File ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (file : java_file)) =
+  let self = new inputAutomationModuleConfigurations () in
+        (self#setHashMap ((new java_hash_map ())));
+        let bytes : int array ref = ref ((Array.make (100000) 0)) in ();
+        let idFile : java_file_input_stream ref = ref (((new java_file_input_stream (Obj.repr (file))) :> java_file_input_stream)) in ();
+        let length : int ref = ref ((!idFile#read (!bytes))) in ();
+        let data : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (!bytes))))) in ();
+        let endIndex : int ref = ref ((java_string_last_index_of !data (Obj.repr ('>')))) in ();
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String ((String.sub !data (0) (((!endIndex + 1)) - (0))))))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((NewInputAutomationModulesData.get_nAME ()))))) in ();
+        if (((Obj.magic !nodeList)#getLength ()) > 0) then begin
+            let nameNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((InputAutomationModuleData.get_nAME ()))))) in ();
+            ignore ((Obj.magic self#logUtil)#putF (("Number Of Module(s) Specified: " ^ java_string_of (Obj.repr (((Obj.magic !nameNodeList)#getLength ())))), (Obj.magic self), "Contructor"));
+            for index = 0 to ((Obj.magic !nameNodeList)#getLength ()) - 1 do
+                let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !nameNodeList)#item (index)))) in ();
+                (self#add ((InputAutomationModuleConfiguration.new_inputAutomationModuleConfiguration_2 (abeClientInformation, (Obj.magic !node)))))
+            done
+        end;
+  self [@@warning "-26-27"]
+let new_inputAutomationModuleConfigurations_2_AbeClientInformationInterface_Document ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), document) =
+  let self = new inputAutomationModuleConfigurations () in
+        (self#setHashMap ((new java_hash_map ())));
+        let nameNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((InputAutomationModuleData.get_nAME ()))))) in ();
+        ignore ((Obj.magic self#logUtil)#putF (("Number Of Module(s) Specified: " ^ java_string_of (Obj.repr (((Obj.magic !nameNodeList)#getLength ())))), (Obj.magic self), "Contructor"));
+        for index = 0 to ((Obj.magic !nameNodeList)#getLength ()) - 1 do
+            let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !nameNodeList)#item (index)))) in ();
+            (self#add ((InputAutomationModuleConfiguration.new_inputAutomationModuleConfiguration_2 (abeClientInformation, (Obj.magic !node)))))
+        done;
+  self [@@warning "-26-27"]
 
 

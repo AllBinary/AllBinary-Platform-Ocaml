@@ -44,11 +44,11 @@ class virtual storeFrontInterface =
     method virtual getTestHostNamePath : unit -> string
     method virtual getStaticPath : unit -> string
     method virtual getCategoryPath : unit -> string
-    method virtual getSubStores : unit -> BasicArrayList.basicArrayList
+    method virtual getSubStores : 'return . unit -> 'return
     method virtual getTagLocation : unit -> string
     method virtual getPackageLocation : unit -> string
     method virtual getInventoryControl : unit -> string
-    method virtual getContextConfigurationInterface : unit -> ContextConfigurationInterface.contextConfigurationInterface
+    method virtual getContextConfigurationInterface : 'return . unit -> 'return
     method virtual setContextConfigurationInterface : 'any1 . 'any1 -> unit
     method virtual getFtp : unit -> string
     method virtual getFtpPath : unit -> string

@@ -69,7 +69,10 @@ class logUtil () =
         end
     
 
-    (* Java overload putF(String, String, String) is not converted: OCaml has one method per name *)
+    method putFS ((_specialMessage : string), (_className : string), (_functionName : string)) : unit =
+        begin
+        ()
+        end
     
 
     method put : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((specialMessage : string), anyType, (functionName : string), exception_) ->
@@ -78,10 +81,10 @@ class logUtil () =
         try
         begin
         if (exception_ != (Obj.magic 0)) then begin
-            if (((java_get_class (Obj.repr exception_))#compareTo (("XmlRpcException"#getName ()))) == 0) then begin
+            if (((java_get_class (Obj.repr exception_))#compareTo ("XmlRpcException")) == 0) then begin
                 raise (Java_return (Obj.repr (())))
             end;
-            if (((java_get_class (Obj.repr exception_))#compareTo (("IOException"#getName ()))) == 0) then begin
+            if (((java_get_class (Obj.repr exception_))#compareTo ("IOException")) == 0) then begin
                 raise (Java_return (Obj.repr (())))
             end;
             if (isFirstException || (timeDelayHelper#isTimeTNT ())) then begin
@@ -129,9 +132,9 @@ let instance = (new logUtil ())
 let get_instance () = instance
 let () = java_register_static "LogUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "LogUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.io.ImageIOInterface *)
 
 
-let getInstance : 'any1. 'any1 -> ImageIOInterface.imageIOInterface = fun (imageType) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (imageType) ->
         let imageType = Obj.repr imageType in
         try
         begin

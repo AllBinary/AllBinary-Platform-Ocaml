@@ -22,6 +22,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class shippingAddressTag () =
   object (self)
@@ -37,13 +38,13 @@ class shippingAddressTag () =
         begin
         (try
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ignore (self#setName ("Basic Shipping Address View"));
                     ignore (self#setObjectFile ("views.generic.address.shipping.ViewShippingAddressesView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#eDIT)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_eDIT ()))) == 0) then begin
                     ignore (self#setName ("Basic Shipping Address View"));
                     ignore (self#setObjectFile ("views.generic.address.shipping.EditShippingAddressesView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#nEW)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_nEW ()))) == 0) then begin
                     ignore (self#setName ("Basic Shipping Address View"));
                     ignore (self#setObjectFile ("views.generic.address.shipping.NewShippingAddressesView"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) then begin

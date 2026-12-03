@@ -16,6 +16,7 @@
 (* package org.allbinary.business.user.modules.admin.store.order *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 (* import org.allbinary.business.user.UserFactoryInterface *)
 (* import org.allbinary.business.user.UserInterface *)
@@ -25,13 +26,21 @@ class orderStoreAdminUserFactory () =
     
     
 
-    method getInstance () : UserInterface.userInterface =
+    method getInstance : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.obj (java_new "OrderStoreAdminUser" (Obj.repr ()))) :> UserInterface.userInterface)
+        (Obj.magic ((Obj.obj (java_new "OrderStoreAdminUser" (Obj.repr ())))))
+        end
+
+    method getInstance_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.obj (java_new "OrderStoreAdminUser" (Obj.repr ())))))
         end
     
 
-    (* Java overload getInstance(HashMap) is not converted: OCaml has one method per name *)
+    method getInstance_j1 : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
+        begin
+        (Obj.magic ((Obj.obj (java_new "OrderStoreAdminUser" (Obj.repr (hashMap))))))
+        end
 
     initializer
       begin

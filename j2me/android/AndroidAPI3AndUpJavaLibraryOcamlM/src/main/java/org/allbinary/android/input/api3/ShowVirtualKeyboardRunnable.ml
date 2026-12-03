@@ -43,13 +43,13 @@ class showVirtualKeyboardRunnable (activity_arg) =
             let inputMethodManager : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic activity)#getSystemService ((Context.get_iNPUT_METHOD_SERVICE ())))))) in ();
             let viewCompositeInterface : ViewCompositeInterface.viewCompositeInterface ref = ref (((Obj.magic (Obj.magic activity)) :> ViewCompositeInterface.viewCompositeInterface)) in ();
             if (!viewCompositeInterface == (Obj.magic 0)) then begin
-                ignore (ForcedLogUtil.log ("Activity Null", self))
+                ignore (ForcedLogUtil.log ("Activity Null", (Obj.magic self)))
             end;
             let view : Obj.t ref = ref ((Obj.repr (!viewCompositeInterface#getView ()))) in ();
             ignore ((Obj.magic !inputMethodManager)#toggleSoftInputFromWindow (((Obj.magic !view)#getWindowToken ()), (InputMethodManager.get_sHOW_FORCED ()), 0))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
         end)
         end
 

@@ -37,7 +37,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         begin
         let graphicItemName : string ref = ref (((Obj.magic node)#getNodeName ())) in ();
         if ((String.compare !graphicItemName ((Obj.magic (java_call_static "PointsDomUtil.getInstance" (Obj.repr ())))#lINES)) == 0) then begin
-            raise (Java_return (Obj.repr ((Obj.obj (java_new "LinesGraphicItem" (Obj.repr ((Obj.magic node))))))))
+            raise (Java_return (Obj.repr ((Obj.obj (java_new "LinesGraphicItem:1" (Obj.repr ((Obj.magic node))))))))
         end else begin
             raise (Failure (("Graphic Item Does Not Exist: " ^ !graphicItemName)))
         end

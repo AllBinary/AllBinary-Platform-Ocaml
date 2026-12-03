@@ -23,6 +23,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.globals.URLGLOBALS *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class customLoaderHelper () =
   object (self)
@@ -39,7 +41,7 @@ class customLoaderHelper () =
     method getWebappPath () : string =
         begin
         (try
-            ((org.get_allbinary ())#globals#uRLGLOBALS#getWebappPath ())
+            (URLGLOBALS.getWebappPath ())
         with e -> begin
             (Obj.magic 0)
         end)
@@ -53,8 +55,8 @@ class customLoaderHelper () =
             ignore (!urlGlobals#setWebappPath (path));
             ignore (URLGLOBALS.init (!urlGlobals))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "setWebappPath()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "setWebappPath()", e))
             end
         end)
         end
@@ -69,5 +71,7 @@ class customLoaderHelper () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "CustomLoaderHelper" (fun arguments -> Obj.repr (new customLoaderHelper (Obj.obj arguments)))
+let rec new_customLoaderHelper_2 ((_hashMap : java_hash_map), _pageContext) = new customLoaderHelper ()
+let () = java_register_constructor "CustomLoaderHelper:2" (fun arguments -> Obj.repr (new_customLoaderHelper_2 (Obj.obj arguments)))
 
 

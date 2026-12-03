@@ -21,6 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class inventoryTag () =
   object (self)
@@ -33,7 +34,7 @@ class inventoryTag () =
         begin
         (try
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     raise (Failure (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ()))))))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) then begin
                     ignore (self#setName ("Add Inventory Item Validation View"));
@@ -41,10 +42,10 @@ class inventoryTag () =
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#dELETE)) == 0) then begin
                     ignore (self#setName ("Delete Inventory Item Validation View"));
                     ignore (self#setObjectFile ("views.admin.inventory.DeleteFileValidationView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#eDIT)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_eDIT ()))) == 0) then begin
                     ignore (self#setName ("Edit Inventory Item Validation View"));
                     ignore (self#setObjectFile ("views.admin.inventory.EditValidationView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#nEW)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_nEW ()))) == 0) then begin
                     ignore (self#setName ("New Inventory Item Validation View"));
                     ignore (self#setObjectFile ("views.admin.inventory.NewValidationView"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#uPDATE)) == 0) then begin

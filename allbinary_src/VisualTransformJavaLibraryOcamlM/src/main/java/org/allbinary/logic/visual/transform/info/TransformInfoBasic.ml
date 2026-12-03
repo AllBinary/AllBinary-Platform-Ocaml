@@ -26,10 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPath *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface *)
 (* import org.w3c.dom.Document *)
+(* import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface *)
 
 class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFrontInterface), (propertiesHashMap : java_hash_map), pageContext) =
   object
-    inherit AbContext.abContext (propertiesHashMap, pageContext)
+    inherit AbContext.abContext (propertiesHashMap, pageContext) as super
     val mutable storeFrontInterface : StoreFrontInterface.storeFrontInterface = (Obj.magic 0)
     method storeFrontInterface = storeFrontInterface
     method set_storeFrontInterface value' = storeFrontInterface <- value'
@@ -44,7 +45,7 @@ class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFr
 
     method log () : string =
         begin
-        commonStrings#nOT_IMPLEMENTED
+        (Obj.magic commonStrings)#nOT_IMPLEMENTED
         end [@@warning "-7"]
     
 
@@ -72,9 +73,9 @@ class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFr
         end [@@warning "-7"]
     
 
-    method getObjectConfigInterface () : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface =
+    method getObjectConfigInterface : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)
+        (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7"]
     
 
@@ -84,9 +85,9 @@ class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFr
         end [@@warning "-7-20"]
     
 
-    method getTemplateFilePath () : AbPath.abPath =
+    method getTemplateFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> AbPath.abPath)
+        (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7"]
     
 
@@ -102,9 +103,9 @@ class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFr
         end [@@warning "-7"]
     
 
-    method getDataFilePath () : AbPath.abPath =
+    method getDataFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> AbPath.abPath)
+        (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7"]
     
 
@@ -116,7 +117,7 @@ class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFr
 
     method getDataDocument : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Failure ((Obj.magic commonStrings)#nOT_IMPLEMENTED))
         end [@@warning "-7"]
     
 
@@ -204,15 +205,33 @@ class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFr
         end [@@warning "-7"]
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7"]
     
 
     method toHashMap () : java_hash_map =
         begin
         ((Obj.magic 0) :> java_hash_map)
+        end [@@warning "-7"]
+    
+
+    method getWeblisketSession : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getWeblisketSession ())))
+        end [@@warning "-7"]
+    
+
+    method getPageContext : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getPageContext ())))
+        end [@@warning "-7"]
+    
+
+    method getPropertiesHashMap () : java_hash_map =
+        begin
+        ((super#getPropertiesHashMap ()) :> java_hash_map)
         end [@@warning "-7"]
 
     initializer

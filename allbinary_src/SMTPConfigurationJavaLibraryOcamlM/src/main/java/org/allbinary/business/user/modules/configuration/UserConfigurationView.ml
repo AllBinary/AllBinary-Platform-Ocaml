@@ -38,9 +38,9 @@ class userConfigurationView (node) =
     
     
 
-    method getUserConfigurationInterface () : UserConfigurationInterface.userConfigurationInterface =
+    method getUserConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (userConfigurationInterface :> UserConfigurationInterface.userConfigurationInterface)
+        (Obj.magic (userConfigurationInterface))
         end
     
 

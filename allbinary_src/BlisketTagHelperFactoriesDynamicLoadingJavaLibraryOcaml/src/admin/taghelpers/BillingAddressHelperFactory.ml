@@ -16,19 +16,27 @@
 (* package admin.taghelpers *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 (* import javax.servlet.jsp.PageContext *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 
+let cLASSNAME : string = "admin.taghelpers.BillingAddressHelper"
+let get_cLASSNAME () = cLASSNAME
+let () = java_register_static "BillingAddressHelperFactory.get_cLASSNAME" (fun _ -> Obj.repr (get_cLASSNAME ()))
+let fACTORYNAME : string = "BillingAddressHelperFactory"
+let get_fACTORYNAME () = fACTORYNAME
+let () = java_register_static "BillingAddressHelperFactory.get_fACTORYNAME" (fun _ -> Obj.repr (get_fACTORYNAME ()))
 class billingAddressHelperFactory () =
   object
     
     
 
-    method getInstance ((hashMap : java_hash_map), pageContext) : Obj.t =
+    method getInstance : 'any2. java_hash_map * 'any2 -> Obj.t = fun ((hashMap : java_hash_map), pageContext) ->
+        let pageContext = Obj.repr pageContext in
         begin
-        (HelperFactory.getInstance (fACTORYNAME, cLASSNAME, hashMap, pageContext))
-        end
+        (Obj.repr ((HelperFactory.getInstance (fACTORYNAME, cLASSNAME, hashMap, (Obj.magic pageContext)))))
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -36,7 +44,6 @@ class billingAddressHelperFactory () =
         ()
       end
   end
+let () = java_register_constructor "BillingAddressHelperFactory" (fun arguments -> Obj.repr (new billingAddressHelperFactory (Obj.obj arguments)))
 
-let cLASSNAME : string = "admin.taghelpers.BillingAddressHelper"
-let fACTORYNAME : string = "BillingAddressHelperFactory"
 

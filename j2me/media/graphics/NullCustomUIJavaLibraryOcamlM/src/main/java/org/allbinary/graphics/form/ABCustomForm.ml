@@ -12,7 +12,7 @@ open Allbinary_java [@@warning "-33"]
 
 class aBCustomForm ((_title : string), _items, (_backgroundBasicColor : BasicColor.basicColor), (_foregroundBasicColor : BasicColor.basicColor)) =
   object
-    inherit CustomScreen.customScreen ()
+    inherit AllBinaryCustomScreen.allBinaryCustomScreen ()
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'

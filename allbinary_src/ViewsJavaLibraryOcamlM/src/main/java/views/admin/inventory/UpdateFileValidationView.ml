@@ -39,33 +39,35 @@ open Allbinary_java [@@warning "-33"]
 (* import org.apache.commons.fileupload.FileItem *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let uPDATEPRODUCT : string = (CommonStrings.getInstance ())#uPDATE
 let get_uPDATEPRODUCT () = uPDATEPRODUCT
 let () = java_register_static "UpdateFileValidationView.get_uPDATEPRODUCT" (fun _ -> Obj.repr (get_uPDATEPRODUCT ()))
 class updateFileValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit InventoryItemView.inventoryItemView (transformInfoInterface)
+    inherit InventoryItemView.inventoryItemView (transformInfoInterface) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
     
 
-    method isValid () : bool =
+    method isValid_j0 () : bool =
         try
         begin
         (try
             let command : string ref = ref ((Obj.magic ((self#getRequestHashMap ())#get ((GLOBALS2.get_aDMINCOMMAND ()))))) in ();
             if ((!command = (Obj.magic 0)) || ((String.compare !command (uPDATEPRODUCT)) != 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Invalid AdminCommand=" ^ !command), self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("Invalid AdminCommand=" ^ !command), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
             if ((Obj.repr ((new BasicItemValidation.basicItemValidation ((self#itemInterface)))#isValid ())) == (Obj.repr false)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("BasicItem is not valid", self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("BasicItem is not valid", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
@@ -77,8 +79,8 @@ class updateFileValidationView ((transformInfoInterface : TransformInfoInterface
             let fullCategory : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
             let categoryFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!fullCategory)))))) in ();
             if (not ((Obj.magic !categoryFile)#isDirectory ())) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Category Does Not Exist: " ^ !fullCategory), self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("Category Does Not Exist: " ^ !fullCategory), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
@@ -86,20 +88,20 @@ class updateFileValidationView ((transformInfoInterface : TransformInfoInterface
             if ((!inventoryEntity#getItem (((self#itemInterface)#getId ()))) == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            let anyType : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get (basicItemData#iMAGE)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((Obj.magic basicItemData)#iMAGE)))) in ();
             if ((HttpFileUploadUtil.getInstance ())#isValid (!anyType)) then begin
                 let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !anyType))) in ();
                 let size : int ref = ref (((Obj.magic !fileItem)#getSize ())) in ();
                 let fileName : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
-                ignore (HttpFileUploadUtil.log ((Obj.magic !fileItem)));
-                if ((Obj.repr (self#isValid (!fileName, !size))) == (Obj.repr false)) then begin
+                ignore (HttpFileUploadUtil.log_j1_FileItem ((Obj.magic !fileItem)));
+                if ((Obj.repr (self#isValid_j2 (!fileName, !size))) == (Obj.repr false)) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             end;
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#put ("Exception in validation", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#put ("Exception in validation", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -119,7 +121,7 @@ class updateFileValidationView ((transformInfoInterface : TransformInfoInterface
         end [@@warning "-7-20"]
     
 
-    method validationInfo () : string =
+    method validationInfo_j0 () : string =
         try
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -129,36 +131,140 @@ class updateFileValidationView ((transformInfoInterface : TransformInfoInterface
         end;
         ignore (!stringBuffer#append (((new BasicItemValidation.basicItemValidation ((self#itemInterface)))#validationInfo ())));
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let fullCategory : string ref = ref ((((Obj.magic (URLGLOBALS.getWebappPath ())) + (!storeFrontInterface#getCurrentHostNamePath ())) + ((self#itemInterface)#getCategory ()))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Category: " ^ !fullCategory), self, "validationInfo()"))
+        let fullCategory : string ref = ref ((java_string_of (Obj.repr (((Obj.magic (URLGLOBALS.getWebappPath ())) + (!storeFrontInterface#getCurrentHostNamePath ())))) ^ java_string_of (Obj.repr (((self#itemInterface)#getCategory ()))))) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Category: " ^ !fullCategory), (Obj.magic self), "validationInfo()"))
         end;
         (try
             if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (((self#itemInterface)#getId ()))) == (Obj.magic 0)) then begin
                 ignore (!stringBuffer#append ("Item does not exist.<br>"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Existing Item With MoneyException", self, "validationInfo()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Existing Item With MoneyException", (Obj.magic self), "validationInfo()"))
             end
         end);
-        let anyType : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get (basicItemData#iMAGE)))) in ();
+        let anyType : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((Obj.magic basicItemData)#iMAGE)))) in ();
         if ((HttpFileUploadUtil.getInstance ())#isValid (!anyType)) then begin
             let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !anyType))) in ();
             let size : int ref = ref (((Obj.magic !fileItem)#getSize ())) in ();
             let fileName : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
             let fileItemFieldName : string ref = ref (((Obj.magic !fileItem)#getFieldName ())) in ();
-            ignore (self#validationInfo (!stringBuffer, !fileName, !fileItemFieldName, !size))
+            ignore (self#validationInfo_j4 (!stringBuffer, !fileName, !fileItemFieldName, !size))
         end;
         (java_string_of (Obj.repr !stringBuffer))
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
-    (* Java overload isValid(String, LONG) is not converted: OCaml has one method per name *)
+    method isValid ((fileName : string), (size : int)) : bool =
+        try
+        begin
+        let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
+        if (size > !fileData#mINIMAGEFILESIZE) then begin
+            if (size < !fileData#mAXIMAGEFILESIZE) then begin
+                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, !fileData#mINLEN, !fileData#mAXLEN))) then begin
+                    raise (Java_return (Obj.repr (false)))
+                end
+            end else begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                    ignore (!stringBuffer#append ("File Size To Large: "));
+                    ignore (!stringBuffer#appendlong (size));
+                    ignore (!stringBuffer#append (">"));
+                    ignore (!stringBuffer#appendint (!fileData#mAXIMAGEFILESIZE));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                end;
+                raise (Java_return (Obj.repr (false)))
+            end;
+            ignore (self#processImageFiles ())
+        end;
+        true
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7"]
+
+    method isValid_j2 ((fileName : string), (size : int)) : bool =
+        try
+        begin
+        let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
+        if (size > !fileData#mINIMAGEFILESIZE) then begin
+            if (size < !fileData#mAXIMAGEFILESIZE) then begin
+                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, !fileData#mINLEN, !fileData#mAXLEN))) then begin
+                    raise (Java_return (Obj.repr (false)))
+                end
+            end else begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                    ignore (!stringBuffer#append ("File Size To Large: "));
+                    ignore (!stringBuffer#appendlong (size));
+                    ignore (!stringBuffer#append (">"));
+                    ignore (!stringBuffer#appendint (!fileData#mAXIMAGEFILESIZE));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                end;
+                raise (Java_return (Obj.repr (false)))
+            end;
+            ignore (self#processImageFiles ())
+        end;
+        true
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
-    (* Java overload validationInfo(StringMaker, String, String, LONG) is not converted: OCaml has one method per name *)
+    method validationInfo : 'any1. 'any1 * string * string * int -> unit = fun (stringBuffer, (fileName : string), (fileItemFieldName : string), (size : int)) ->
+        let stringBuffer = Obj.repr stringBuffer in
+        begin
+        let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
+        if (size > !fileData#mINIMAGEFILESIZE) then begin
+            if ((String.compare fileItemFieldName ((Obj.magic basicItemData)#iMAGE)) == 0) then begin
+                if (size < !fileData#mAXIMAGEFILESIZE) then begin
+                    if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, !fileData#mINLEN, !fileData#mAXLEN))) then begin
+                        ignore ((Obj.magic stringBuffer)#append ("FileName must be >"));
+                        ignore ((Obj.magic stringBuffer)#appendint (!fileData#mINLEN));
+                        ignore ((Obj.magic stringBuffer)#append ("and <"));
+                        ignore ((Obj.magic stringBuffer)#appendint (!fileData#mAXLEN));
+                        ignore ((Obj.magic stringBuffer)#append ("<br />"))
+                    end
+                end else begin
+                    ignore ((Obj.magic stringBuffer)#append ("Image File Is Not The Right Size. "));
+                    ignore ((Obj.magic stringBuffer)#appendint (!fileData#mINIMAGEFILESIZE));
+                    ignore ((Obj.magic stringBuffer)#append ("< > "));
+                    ignore ((Obj.magic stringBuffer)#appendint (!fileData#mAXIMAGEFILESIZE));
+                    ignore ((Obj.magic stringBuffer)#append ("<br />"))
+                end
+            end
+        end
+        end [@@warning "-7-20"]
+
+    method validationInfo_j4 : 'any1. 'any1 * string * string * int -> unit = fun (stringBuffer, (fileName : string), (fileItemFieldName : string), (size : int)) ->
+        let stringBuffer = Obj.repr stringBuffer in
+        begin
+        let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
+        if (size > !fileData#mINIMAGEFILESIZE) then begin
+            if ((String.compare fileItemFieldName ((Obj.magic basicItemData)#iMAGE)) == 0) then begin
+                if (size < !fileData#mAXIMAGEFILESIZE) then begin
+                    if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, !fileData#mINLEN, !fileData#mAXLEN))) then begin
+                        ignore ((Obj.magic stringBuffer)#append ("FileName must be >"));
+                        ignore ((Obj.magic stringBuffer)#appendint (!fileData#mINLEN));
+                        ignore ((Obj.magic stringBuffer)#append ("and <"));
+                        ignore ((Obj.magic stringBuffer)#appendint (!fileData#mAXLEN));
+                        ignore ((Obj.magic stringBuffer)#append ("<br />"))
+                    end
+                end else begin
+                    ignore ((Obj.magic stringBuffer)#append ("Image File Is Not The Right Size. "));
+                    ignore ((Obj.magic stringBuffer)#appendint (!fileData#mINIMAGEFILESIZE));
+                    ignore ((Obj.magic stringBuffer)#append ("< > "));
+                    ignore ((Obj.magic stringBuffer)#appendint (!fileData#mAXIMAGEFILESIZE));
+                    ignore ((Obj.magic stringBuffer)#append ("<br />"))
+                end
+            end
+        end
+        end [@@warning "-7-20"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
+        end [@@warning "-7"]
 
     initializer
       begin

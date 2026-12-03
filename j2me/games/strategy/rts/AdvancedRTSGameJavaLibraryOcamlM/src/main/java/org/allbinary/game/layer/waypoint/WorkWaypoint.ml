@@ -36,7 +36,7 @@ class workWaypoint ((ownerLayer : PathFindingLayerInterface.pathFindingLayerInte
     
     
 
-    method visit : 'any1. 'any1 -> unit = fun (unitLayer) ->
+    method visit_j1_UnitLayer : 'any1. 'any1 -> unit = fun (unitLayer) ->
         let unitLayer = Obj.repr unitLayer in
         try
         begin
@@ -55,7 +55,7 @@ class workWaypoint ((ownerLayer : PathFindingLayerInterface.pathFindingLayerInte
                 geologicalResource := (!geologicalGeographicMapCellPosition#getGeologicalResource ());
                 if ((!geologicalResource#getTotal ()) >= 1) then begin
                     outOfResources := false;
-                    let maxResourceLoad : int ref = ref ((java_to_int (Obj.repr (((Obj.magic unitLayer)#getMaxResourceLoad ()))))) in ();
+                    let maxResourceLoad : int ref = ref (((Obj.magic unitLayer)#getMaxResourceLoad ())) in ();
                     ignore (!geologicalResource#remove (!maxResourceLoad));
                     ignore ((Obj.magic unitLayer)#setLoad (!maxResourceLoad))
                 end
@@ -67,7 +67,7 @@ class workWaypoint ((ownerLayer : PathFindingLayerInterface.pathFindingLayerInte
             if (not !outOfResources) then begin
                 let unitWaypointBehavior : UnitWaypointBehavior.unitWaypointBehavior ref = ref (((Obj.magic ((Obj.magic unitLayer)#getWaypointBehavior ())) :> UnitWaypointBehavior.unitWaypointBehavior)) in ();
                 let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic 0) :> RTSLayer.rTSLayer)) in ();
-                while (((self#getConnectedWaypointList ())#size ()) > 0) do
+                (try while (((self#getConnectedWaypointList ())#size ()) > 0) do
                     rtsLayer := (Obj.magic ((self#getConnectedWaypointList ())#get (0)));
                     if (!rtsLayer#isDestroyed ()) then begin
                         ignore ((self#getConnectedWaypointList ())#remove (!rtsLayer))
@@ -75,7 +75,7 @@ class workWaypoint ((ownerLayer : PathFindingLayerInterface.pathFindingLayerInte
                         ignore (!unitWaypointBehavior#insertWaypoint (0, !rtsLayer));
                         raise Java_break
                     end
-                done
+                done with Java_break -> ())
             end
         end
         end

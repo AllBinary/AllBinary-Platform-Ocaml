@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 
 class hardwareFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -35,7 +35,25 @@ class hardwareFactory () =
     
     
 
-    (* Java overload getInstance(GenericOperatingSystem) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (os) ->
+        let os = Obj.repr os in
+        try
+        begin
+        (try
+            let operatingSystems : OperatingSystems.operatingSystems ref = ref (((OperatingSystems.getInstance ()) :> OperatingSystems.operatingSystems)) in ();
+            if (((Obj.magic tsUtil)#compareTo (((Obj.magic os)#getName ()), !operatingSystems#aNDROID)) = 0) then begin
+                raise (Java_return (Obj.repr ((new AndroidHardware.androidHardware ()))))
+            end else if (((Obj.magic tsUtil)#compareTo (((Obj.magic os)#getName ()), !operatingSystems#hARMONY)) = 0) then begin
+                raise (Java_return (Obj.repr ((new AndroidHardware.androidHardware ()))))
+            end;
+            raise (Failure (("No Hardware Imp for: " ^ ((Obj.magic os)#getName ()))))
+        with e -> begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            ignore ((Obj.magic logUtil)#put ("Ignoring Exception Returning NoHardware", (Obj.magic self), !commonStrings#gET_INSTANCE, e));
+            (Obj.magic ((new NoHardware.noHardware ())))
+        end)
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
 
     initializer
       begin
@@ -51,9 +69,9 @@ let instance = (new hardwareFactory ())
 let get_instance () = instance
 let () = java_register_static "HardwareFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "HardwareFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

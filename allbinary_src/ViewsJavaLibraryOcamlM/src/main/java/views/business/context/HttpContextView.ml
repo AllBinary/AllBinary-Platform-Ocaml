@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.string.CommonStrings *)
 (* import views.HttpComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class httpContextView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -45,8 +47,8 @@ class httpContextView ((transformInfoInterface : TransformInfoInterface.transfor
             let result : string ref = ref (((new ContextTransformer.contextTransformer ((self#abeClientInformation), (self#getTransformInfoInterface ())))#translate (!success))) in ();
             !result
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "view", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "view", e))
             end;
             raise e
         end)
@@ -58,8 +60,8 @@ class httpContextView ((transformInfoInterface : TransformInfoInterface.transfor
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         (* super(...) is the inherit clause *) ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface#getName ())), self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         ignore (self#setTransformDocumentInterface ((TransformHttpRequestDocumentFactory.getInstance ((self#getPageContext ()), (self#getWeblisketSession ())))))
       end

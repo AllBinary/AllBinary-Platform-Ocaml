@@ -23,7 +23,7 @@ class virtual advertisementProductInterface =
     method virtual getType : unit -> string
     method virtual getLink : unit -> string
     method virtual getNumber : unit -> int
-    method virtual getTwoDimensionalConstraint : unit -> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface
+    method virtual getTwoDimensionalConstraint : 'return . unit -> 'return
   end
 
 

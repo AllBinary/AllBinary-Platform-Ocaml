@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual categoryPropertiesFactoryInterface =
   object
-    method virtual getInstance : unit -> CategoryPropertiesInterface.categoryPropertiesInterface
+    method virtual getInstance : 'return . unit -> 'return
   end
 
 

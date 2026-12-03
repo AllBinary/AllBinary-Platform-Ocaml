@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.android.input.motion.api5.GameInputMotionEventProcessorAPI5 *)
 
 
-let getInstance () : BaseGameInputMotionEventProcessor.baseGameInputMotionEventProcessor =
+let getInstance : 'return. unit -> 'return = fun () ->
         try
         begin
         let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();

@@ -72,7 +72,7 @@ class fullScreenPaintable () =
     initializer
       begin
         displayInfo <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
-        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor (self)) :> MyFontProcessor.myFontProcessor);
+        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         fULLSCREEN_TEXT <- "F11 - Toggle Fullscreen";
         anchor <- (Anchor.get_tOP_LEFT ());
         y <- 0;
@@ -83,9 +83,9 @@ class fullScreenPaintable () =
   end
 let () = java_register_constructor "FullScreenPaintable" (fun arguments -> Obj.repr (new fullScreenPaintable (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (new fullScreenPaintable ())
+        (Obj.magic ((new fullScreenPaintable ())))
         end
 let () = java_register_static "FullScreenPaintable.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

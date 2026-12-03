@@ -29,10 +29,10 @@ class overrideStoreTransformInfoObjectConfig ((abeClientInformation : AbeClientI
     
     
 
-    method generate : 'any1 'return. 'any1 -> 'return = fun (objectConfigDocument) ->
+    method generate_j1 : 'any1 'return. 'any1 -> 'return = fun (objectConfigDocument) ->
         let objectConfigDocument = Obj.repr objectConfigDocument in
         begin
-        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (super#generate ((Obj.magic objectConfigDocument))))) in ();
+        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (super#generate_j1 ((Obj.magic objectConfigDocument))))) in ();
         (Obj.magic ((Obj.magic !newObjectConfigDocument)))
         end [@@warning "-7-20"]
 

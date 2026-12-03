@@ -21,11 +21,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.communication.smtp.EmailInterface *)
 (* import org.allbinary.logic.util.queue.BasicQueue *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-let basicEmailQueue = ref ((Obj.magic 0))
-let get_basicEmailQueue () = !basicEmailQueue
-let set_basicEmailQueue value' = basicEmailQueue := value'
+let basicEmailQueue : Obj.t ref = ref ((Obj.repr (Obj.magic 0)))
+let get_basicEmailQueue () = Obj.magic !basicEmailQueue
+let set_basicEmailQueue value' = basicEmailQueue := Obj.repr value'
 let () = java_register_static "BasicEmailQueue.get_basicEmailQueue" (fun _ -> Obj.repr (get_basicEmailQueue ()))
+let () = java_register_static "BasicEmailQueue.set_basicEmailQueue" (fun value' -> set_basicEmailQueue (Obj.obj value'); Obj.repr ())
 class basicEmailQueue () =
   object (self)
     inherit BasicQueue.basicQueue ()
@@ -35,7 +38,7 @@ class basicEmailQueue () =
     
     
 
-    method offer : 'any1. 'any1 -> bool = fun (emailInterface) ->
+    method offer_j1_EmailInterface : 'any1. 'any1 -> bool = fun (emailInterface) ->
         let emailInterface = Obj.repr emailInterface in
         begin
         ignore (self#offer ((Obj.magic (Obj.magic emailInterface))));
@@ -44,21 +47,24 @@ class basicEmailQueue () =
         end [@@warning "-7-20"]
     
 
-    method remove : 'any1. 'any1 -> unit = fun (emailInterface) ->
+    method remove_j1_EmailInterface : 'any1. 'any1 -> unit = fun (emailInterface) ->
         let emailInterface = Obj.repr emailInterface in
         begin
-        ignore (self#remove ((Obj.magic (Obj.magic emailInterface))))
+        ignore (self#remove_j1 ((Obj.magic (Obj.magic emailInterface))))
         end [@@warning "-7-20"]
     
 
-    (* Java overload remove() is not converted: OCaml has one method per name *)
+    method remove_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.magic 0)))
+        end [@@warning "-7"]
     
 
     method post : 'any1. 'any1 -> unit = fun (emailInterface) ->
         let emailInterface = Obj.repr emailInterface in
         begin
         if (self#send ((Obj.magic emailInterface))) then begin
-            ignore (self#remove ((Obj.magic emailInterface)));
+            ignore (self#remove_j1_EmailInterface ((Obj.magic emailInterface)));
             (self#processAllUnsent ())
         end
         end [@@warning "-7-20"]
@@ -66,11 +72,11 @@ class basicEmailQueue () =
 
     method processAllUnsent () : unit =
         begin
-        let size : int ref = ref ((queueVector#size ())) in ();
+        let size : int ref = ref (((Obj.magic queueVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let emailInterface : EmailInterface.emailInterface ref = ref (((Obj.magic (queueVector#get (index))) :> EmailInterface.emailInterface)) in ();
+            let emailInterface : EmailInterface.emailInterface ref = ref (((Obj.magic ((Obj.magic queueVector)#get (index))) :> EmailInterface.emailInterface)) in ();
             if (self#send (!emailInterface)) then begin
-                ignore (self#remove (!emailInterface));
+                ignore (self#remove_j1_EmailInterface (!emailInterface));
                 (self#processAllUnsent ())
             end
         done
@@ -81,17 +87,17 @@ class basicEmailQueue () =
         let emailInterface = Obj.repr emailInterface in
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Sending: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#log ())))), self, "send"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Sending: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#log ())))), (Obj.magic self), "send"))
             end;
             ignore (Transport.send (((Obj.magic emailInterface)#getMimeMessage ())));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Email Send Debug: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#getDebugInfo ())))), self, "send"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Email Send Debug: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#getDebugInfo ())))), (Obj.magic self), "send"))
             end;
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (("Failed Email Send Debug: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#getDebugInfo ())))), self, "send", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put (("Failed Email Send Debug: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#getDebugInfo ())))), (Obj.magic self), "send", e))
             end;
             false
         end)
@@ -110,12 +116,12 @@ let instance = (new basicEmailQueue ())
 let get_instance () = instance
 let () = java_register_static "BasicEmailQueue.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        if (!basicEmailQueue == (Obj.magic 0)) then begin
-            basicEmailQueue := (new basicEmailQueue ())
+        if ((Obj.magic !basicEmailQueue) == (Obj.magic 0)) then begin
+            basicEmailQueue := Obj.repr ((new basicEmailQueue ()))
         end;
-        !basicEmailQueue
+        (Obj.magic ((Obj.magic !basicEmailQueue)))
         end
 let () = java_register_static "BasicEmailQueue.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

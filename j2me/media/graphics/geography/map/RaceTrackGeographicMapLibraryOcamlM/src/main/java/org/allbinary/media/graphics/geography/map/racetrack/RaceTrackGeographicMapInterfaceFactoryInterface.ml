@@ -19,8 +19,8 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual raceTrackGeographicMapInterfaceFactoryInterface =
   object
-    method virtual getLevelInstance : int -> RaceTrackGeographicMap.raceTrackGeographicMap
-    method virtual getTrackInstance : int -> RaceTrackGeographicMap.raceTrackGeographicMap
+    method virtual getLevelInstance : 'return . int -> 'return
+    method virtual getTrackInstance : 'return . int -> 'return
   end
 
 

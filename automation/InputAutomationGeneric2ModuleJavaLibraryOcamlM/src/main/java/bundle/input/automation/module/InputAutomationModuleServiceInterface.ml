@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual inputAutomationModuleServiceInterface =
   object
     inherit OSGIServiceInterface.oSGIServiceInterface
-    method virtual getInputAutomationModuleInterfaceArray : unit -> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface array
+    method virtual getInputAutomationModuleInterfaceArray : 'return . unit -> 'return
   end
 
 

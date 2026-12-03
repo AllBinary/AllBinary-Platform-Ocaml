@@ -77,10 +77,16 @@ class themesValidation () =
       begin
         ();
         ();
-        themeVector <- (new BasicArrayListD.basicArrayListD ())
+        themeVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "ThemesValidation" (fun arguments -> Obj.repr (new themesValidation (Obj.obj arguments)))
+let new_themesValidation_1_Node (_node) =
+  let self = new themesValidation () in
+  self [@@warning "-26-27"]
+let new_themesValidation_1_HashMap ((_hashMap : java_hash_map)) =
+  let self = new themesValidation () in
+  self [@@warning "-26-27"]
 
 

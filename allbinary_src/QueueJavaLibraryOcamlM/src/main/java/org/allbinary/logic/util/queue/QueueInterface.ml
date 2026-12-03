@@ -21,7 +21,8 @@ class virtual queueInterface =
   object
     method virtual offer : 'any1 . 'any1 -> bool
     method virtual remove : 'any1 . 'any1 -> unit
-    (* Java overload remove() is not converted: OCaml has one method per name *)
+    method virtual remove_j1 : 'any1 . 'any1 -> unit
+    method virtual remove_j0 : unit -> Obj.t
   end
 
 

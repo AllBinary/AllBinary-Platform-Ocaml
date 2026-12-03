@@ -52,13 +52,14 @@ class imageModifierUtil () =
         end [@@warning "-20"]
     
 
-    method getImageArray : 'return. _ -> 'return = fun (originalImageArray) ->
+    method getImageArray : 'any1 'return. 'any1 -> 'return = fun (originalImageArray) ->
+        let originalImageArray = Obj.repr originalImageArray in
         begin
-        (Obj.magic (originalImageArray))
-        end
+        (Obj.magic ((Obj.magic originalImageArray)))
+        end [@@warning "-20"]
     
 
-    method handleImage : 'any3. _ * int * 'any3 -> unit = fun (_imageArray, (_index : int), _image) ->
+    method handleImage : 'any1 'any3. 'any1 * int * 'any3 -> unit = fun (_imageArray, (_index : int), _image) ->
         begin
         ()
         end [@@warning "-20"]
@@ -77,9 +78,9 @@ class imageModifierUtil () =
   end [@@warning "-20"]
 let () = java_register_constructor "ImageModifierUtil" (fun arguments -> Obj.repr (new imageModifierUtil (Obj.obj arguments)))
 
-let getInstanceOrCreate () =
+let getInstanceOrCreate : 'return. unit -> 'return = fun () ->
         begin
-        (new imageModifierUtil ())
+        (Obj.magic ((new imageModifierUtil ())))
         end
 let () = java_register_static "ImageModifierUtil.getInstanceOrCreate" (fun arguments -> Obj.repr (getInstanceOrCreate (Obj.obj arguments)))
 

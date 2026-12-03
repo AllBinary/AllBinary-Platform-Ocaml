@@ -35,7 +35,7 @@ class sWTJOGLProcessor () =
 
     method isHolderCreated () : bool =
         begin
-        (Obj.magic glHolder)#isCreated
+        (Obj.magic (Obj.magic glHolder))#isCreated
         end
     
 

@@ -117,7 +117,7 @@ class layerManagerLogging () =
         ignore (stringBuilder#delete (0, (stringBuilder#length ())));
         let size : int ref = ref (((Obj.magic layerManager)#getSize ())) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        ignore ((stringBuilder#append ((Printf.sprintf "%x" (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic layerManager)))))))#append (!commonSeps#cOLON_SEP));
+        ignore ((stringBuilder#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic layerManager))))))))#append (!commonSeps#cOLON_SEP));
         ignore ((stringBuilder#appendint (!size))#append (!commonSeps#cOLON_SEP));
         let allBinaryLayer : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic 0) :> AllBinaryLayer.allBinaryLayer)) in ();
         for index = 0 to !size - 1 do

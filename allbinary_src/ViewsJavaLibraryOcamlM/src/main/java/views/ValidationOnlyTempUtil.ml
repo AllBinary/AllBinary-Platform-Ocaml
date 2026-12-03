@@ -21,6 +21,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.control.validate.ValidationComponentInterface *)
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class validationOnlyTempUtil () =
   object (self)
@@ -35,13 +37,13 @@ class validationOnlyTempUtil () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (((Obj.magic validationComponentInterface)#getTransformInfoInterface ())#getName ())), self, "view()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (((Obj.magic validationComponentInterface)#getTransformInfoInterface ())#getName ())), (Obj.magic self), "view()"))
             end;
             (StringUtil.getInstance ())#eMPTY_STRING
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)
@@ -60,9 +62,9 @@ let instance = (new validationOnlyTempUtil ())
 let get_instance () = instance
 let () = java_register_static "ValidationOnlyTempUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ValidationOnlyTempUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

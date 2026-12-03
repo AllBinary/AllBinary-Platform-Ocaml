@@ -49,20 +49,38 @@ class javaHelpUtil () =
     
     
 
-    method getHelpSet : 'return. string -> 'return = fun ((filePath : string)) ->
+    method getHelpSet_j1_String : 'return. string -> 'return = fun ((filePath : string)) ->
         begin
         (try
-            let helpSetURI : Obj.t ref = ref ((Obj.repr ((new File.file (filePath))#toURI ()))) in ();
-            let helpSetURL : Obj.t ref = ref ((Obj.repr ((Obj.magic !helpSetURI)#toURL ()))) in ();
-            (Obj.magic ((self#getHelpSet ((Obj.magic !helpSetURL)))))
+            let helpSetURI : java_uri ref = ref ((((new java_file (Obj.repr (filePath)))#toURI ()) :> java_uri)) in ();
+            let helpSetURL : java_uri ref = ref (((!helpSetURI#toURL ()) :> java_uri)) in ();
+            (Obj.magic ((self#getHelpSet_j1_URL (!helpSetURL))))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (getInstance ()), "set", e));
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "set", e));
             (Obj.magic ((Obj.magic 0)))
         end)
         end
     
 
-    (* Java overload getHelpSet(URL) is not converted: OCaml has one method per name *)
+    method getHelpSet : 'return. java_uri -> 'return = fun ((url : java_uri)) ->
+        begin
+        (try
+            (Obj.magic ((new HelpSet.helpSet ((Obj.magic 0), url))))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "set", e));
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end
+
+    method getHelpSet_j1_URL : 'return. java_uri -> 'return = fun ((url : java_uri)) ->
+        begin
+        (try
+            (Obj.magic ((new HelpSet.helpSet ((Obj.magic 0), url))))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "set", e));
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end
     
 
     method show : 'any1. 'any1 -> unit = fun (helpSet) ->
@@ -73,16 +91,16 @@ class javaHelpUtil () =
             ignore ((Obj.magic !helpBroker)#setLocation ((Obj.magic point)));
             ignore ((Obj.magic !helpBroker)#setSize ((Obj.magic dimension)));
             ignore ((new DisplayHelpFromSource.displayHelpFromSource ((Obj.magic !helpBroker)))#actionPerformed ((Obj.magic contextSensitiveHelpActionEvent)));
-            ignore ((Obj.magic logUtil)#putF ("CSH Action", (getInstance ()), "show"))
+            ignore ((Obj.magic logUtil)#putF ("CSH Action", (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "show"))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (getInstance ()), "show", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "show", e))
         end)
         end [@@warning "-20"]
 
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        point <- (Obj.repr (Obj.obj (java_new "Point" (Obj.repr (0, 0)))));
+        point <- (Obj.repr (new Point.point (0, 0)));
         dimension <- (Obj.repr (new Dimension.dimension (640, 480)));
         contextSensitiveHelpActionEvent <- (Obj.repr (new ActionEvent.actionEvent ((new JLabel.jLabel ()), (ActionEvent.get_aCTION_FIRST ()), (Obj.magic 0))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
@@ -96,16 +114,16 @@ let instance = (new javaHelpUtil ())
 let get_instance () = instance
 let () = java_register_static "JavaHelpUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let rec getInstance () =
+let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 
 and main ((_args : string array)) : unit =
         begin
         (try
             let javaHelpUtil : Obj.t ref = ref ((Obj.repr (getInstance ()))) in ();
-            ignore ((Obj.magic !javaHelpUtil)#show (((Obj.magic !javaHelpUtil)#getHelpSet ("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))))
+            ignore ((Obj.magic !javaHelpUtil)#show (((Obj.magic !javaHelpUtil)#getHelpSet_j1_String ("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))))
         with e -> begin
             ()
         end)

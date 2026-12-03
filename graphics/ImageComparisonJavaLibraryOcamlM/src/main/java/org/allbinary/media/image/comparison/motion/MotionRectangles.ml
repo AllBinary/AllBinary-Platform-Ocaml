@@ -38,9 +38,9 @@ class motionRectangles ((name_arg : string), (imageComparisonResult_arg : ImageC
     
     
 
-    method getVector () : BasicArrayList.basicArrayList =
+    method getVector : 'return. unit -> 'return = fun () ->
         begin
-        (rectangleVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (rectangleVector))
         end
     
 
@@ -57,9 +57,9 @@ class motionRectangles ((name_arg : string), (imageComparisonResult_arg : ImageC
         end
     
 
-    method getImageComparisonResult () : ImageComparisonResult.imageComparisonResult =
+    method getImageComparisonResult : 'return. unit -> 'return = fun () ->
         begin
-        (imageComparisonResult :> ImageComparisonResult.imageComparisonResult)
+        (Obj.magic (imageComparisonResult))
         end
     
 

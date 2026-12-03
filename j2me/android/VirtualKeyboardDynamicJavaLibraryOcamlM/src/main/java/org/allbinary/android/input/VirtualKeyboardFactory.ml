@@ -26,21 +26,22 @@ let virtualKeyboard : VirtualKeyboard.virtualKeyboard ref = ref (((VirtualKeyboa
 let get_virtualKeyboard () = !virtualKeyboard
 let set_virtualKeyboard value' = virtualKeyboard := value'
 let () = java_register_static "VirtualKeyboardFactory.get_virtualKeyboard" (fun _ -> Obj.repr (get_virtualKeyboard ()))
+let () = java_register_static "VirtualKeyboardFactory.set_virtualKeyboard" (fun value' -> set_virtualKeyboard (Obj.obj value'); Obj.repr ())
 
 let init : 'any1. 'any1 -> unit = fun (activity) ->
         let activity = Obj.repr activity in
         begin
         let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();
         if (!sDK_VERSION <= 2) then begin
-            virtualKeyboard := (new VirtualKeyboardAPI1.virtualKeyboardAPI1 ((Obj.magic activity)))
+            virtualKeyboard := ((new VirtualKeyboardAPI1.virtualKeyboardAPI1 ((Obj.magic activity))) :> VirtualKeyboard.virtualKeyboard)
         end else begin
-            virtualKeyboard := (new VirtualKeyboardAPI3.virtualKeyboardAPI3 ((Obj.magic activity)))
+            virtualKeyboard := ((new VirtualKeyboardAPI3.virtualKeyboardAPI3 ((Obj.magic activity))) :> VirtualKeyboard.virtualKeyboard)
         end
         end [@@warning "-20"]
 
-and getInstance () : VirtualKeyboard.virtualKeyboard =
+and getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (!virtualKeyboard :> VirtualKeyboard.virtualKeyboard)
+        (Obj.magic (!virtualKeyboard))
         end
 
 let () = java_register_static "VirtualKeyboardFactory.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))

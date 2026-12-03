@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class shippingMethods ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (storeFrontInterface : StoreFrontInterface.storeFrontInterface)) =
   object (self)
@@ -42,33 +44,35 @@ class shippingMethods ((abeClientInformation : AbeClientInformationInterface.abe
     
     
 
-    method get () : BasicArrayList.basicArrayList =
+    method get : 'return. unit -> 'return = fun () ->
         begin
-        (shippingVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (shippingVector))
         end
     
 
-    method getShippingInterface ((name : string)) : ShippingInterface.shippingInterface =
+    method getShippingInterface : 'return. string -> 'return = fun ((name : string)) ->
+        try
         begin
         let shipping : ShippingInterface.shippingInterface ref = ref (((Obj.magic 0) :> ShippingInterface.shippingInterface)) in ();
         let size : int ref = ref ((shippingVector#size ())) in ();
         for index = 0 to !size - 1 do
             shipping := (Obj.magic (shippingVector#get (index)));
             if ((String.compare name ((!shipping#getName ()))) == 0) then begin
-                (!shipping :> ShippingInterface.shippingInterface)
+                raise (Java_return (Obj.repr (!shipping)))
             end
         done;
         let error : string ref = ref (("Error Finding Shipping: " ^ name)) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sHIPPINGERROR)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, self, "getShippingInterface(String name)"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sHIPPINGERROR)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "getShippingInterface(String name)"))
         end;
         raise (Failure (!error))
         end
+        with Java_return value -> Obj.obj value
     
 
-    method getDefault () : ShippingInterface.shippingInterface =
+    method getDefault : 'return. unit -> 'return = fun () ->
         begin
-        (defaultShippingMethodInterface :> ShippingInterface.shippingInterface)
+        (Obj.magic (defaultShippingMethodInterface))
         end
 
     initializer

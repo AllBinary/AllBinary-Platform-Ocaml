@@ -24,7 +24,8 @@ class virtual imageComparatorConstraintsInterface =
   object
     method virtual getMaxNonMatchingPixelDeltas : unit -> int
     method virtual isCollisionWithAvoidRectangles : 'any1 . 'any1 -> bool
-    (* Java overload isCollisionWithAvoidRectangles(GPoint) is not converted: OCaml has one method per name *)
+    method virtual isCollisionWithAvoidRectangles_j1_Rectangle : 'any1 . 'any1 -> bool
+    method virtual isCollisionWithAvoidRectangles_j1_GPoint : 'any1 . 'any1 -> bool
     method virtual isColorAllowed : 'any2 'any3 . int * 'any2 * 'any3 -> bool
     method virtual isImageValid : 'any1 . 'any1 -> bool
     method virtual isFrameAllowed : int -> bool

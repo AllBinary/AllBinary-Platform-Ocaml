@@ -65,8 +65,8 @@ class imageCopyUtil () =
         let originalImage = Obj.repr originalImage in
         try
         begin
-        let newWidth : int ref = ref ((java_to_int (Obj.repr (((((Obj.magic originalImage)#getWidth ()) *. canvasScale)))))) in ();
-        let newHeight : int ref = ref ((java_to_int (Obj.repr (((((Obj.magic originalImage)#getHeight ()) *. canvasScale)))))) in ();
+        let newWidth : int ref = ref ((int_of_float ((((float_of_int (((Obj.magic originalImage)#getWidth ()))) *. canvasScale))))) in ();
+        let newHeight : int ref = ref ((int_of_float ((((float_of_int (((Obj.magic originalImage)#getHeight ()))) *. canvasScale))))) in ();
         if resize then begin
             if (!newWidth < !newHeight) then begin
                 newWidth := !newHeight
@@ -103,9 +103,9 @@ let instance = (new imageCopyUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageCopyUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageCopyUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

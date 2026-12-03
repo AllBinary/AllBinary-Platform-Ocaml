@@ -37,16 +37,44 @@ class capturedImageInputOutput () =
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
 
-    method save ((frame : int)) : unit =
+    method save_j1 ((frame : int)) : unit =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let capturedBufferedImageCacheable : BufferedImageFrameCacheable.bufferedImageFrameCacheable ref = ref ((((Obj.magic (((Obj.magic (CapturedBufferedImagesCacheSingleton.getInstance ())))#get (frame)))) :> BufferedImageFrameCacheable.bufferedImageFrameCacheable)) in ();
-        ignore ((Obj.magic logUtil)#putF ((("Saving: " ^ (java_string_of (Obj.repr !capturedBufferedImageCacheable)))), self, !commonStrings#sAVE));
-        (self#save ((!capturedBufferedImageCacheable#getBufferedImage ()), frame))
+        ignore ((Obj.magic logUtil)#putF ((("Saving: " ^ (java_string_of (Obj.repr !capturedBufferedImageCacheable)))), (Obj.magic self), !commonStrings#sAVE));
+        (self#save_j2 ((!capturedBufferedImageCacheable#getBufferedImage ()), frame))
         end
     
 
-    (* Java overload save(BufferedImage, Long) is not converted: OCaml has one method per name *)
+    method save : 'any1. 'any1 * int -> unit = fun (bufferedImage, (frame : int)) ->
+        let bufferedImage = Obj.repr bufferedImage in
+        begin
+        let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+        let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
+        let filePathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!filePathStringBuffer#append ((ImageOutputData.get_sAVE_PATH ())));
+        ignore (!filePathStringBuffer#append ((LongUtil.fillIn ((string_of_int frame)))));
+        ignore (!filePathStringBuffer#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
+        let filePath : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer))) in ();
+        ignore ((Obj.magic logUtil)#putF (((("Image File Path: " ^ !filePath) ^ ((Obj.magic !imageUtil)#toString ((Obj.magic bufferedImage))))), (Obj.magic self), !commonStrings#sAVE));
+        let imagePersistanceUtil : ImagePersistanceUtil.imagePersistanceUtil ref = ref (((ImagePersistanceUtil.getInstance ()) :> ImagePersistanceUtil.imagePersistanceUtil)) in ();
+        ignore (!imagePersistanceUtil#saveWithImageIO_j2_String_BufferedImage (!filePath, (Obj.magic bufferedImage)))
+        end [@@warning "-20"]
+
+    method save_j2 : 'any1. 'any1 * int -> unit = fun (bufferedImage, (frame : int)) ->
+        let bufferedImage = Obj.repr bufferedImage in
+        begin
+        let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+        let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
+        let filePathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!filePathStringBuffer#append ((ImageOutputData.get_sAVE_PATH ())));
+        ignore (!filePathStringBuffer#append ((LongUtil.fillIn ((string_of_int frame)))));
+        ignore (!filePathStringBuffer#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
+        let filePath : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer))) in ();
+        ignore ((Obj.magic logUtil)#putF (((("Image File Path: " ^ !filePath) ^ ((Obj.magic !imageUtil)#toString ((Obj.magic bufferedImage))))), (Obj.magic self), !commonStrings#sAVE));
+        let imagePersistanceUtil : ImagePersistanceUtil.imagePersistanceUtil ref = ref (((ImagePersistanceUtil.getInstance ()) :> ImagePersistanceUtil.imagePersistanceUtil)) in ();
+        ignore (!imagePersistanceUtil#saveWithImageIO_j2_String_BufferedImage (!filePath, (Obj.magic bufferedImage)))
+        end [@@warning "-20"]
 
     initializer
       begin

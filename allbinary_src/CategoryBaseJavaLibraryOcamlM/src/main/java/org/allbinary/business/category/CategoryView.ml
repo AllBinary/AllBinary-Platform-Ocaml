@@ -27,6 +27,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class categoryView ((categoryInterface_arg : CategoryInterface.categoryInterface)) =
   object (self)
@@ -39,9 +41,9 @@ class categoryView ((categoryInterface_arg : CategoryInterface.categoryInterface
     
     
 
-    method getCategoryInterface () : CategoryInterface.categoryInterface =
+    method getCategoryInterface : 'return. unit -> 'return = fun () ->
         begin
-        (categoryInterface :> CategoryInterface.categoryInterface)
+        (Obj.magic (categoryInterface))
         end
     
 
@@ -50,16 +52,16 @@ class categoryView ((categoryInterface_arg : CategoryInterface.categoryInterface
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((CategoryData.getInstance ())#nAME)))) in ();
         let childCategoryVector : BasicArrayList.basicArrayList ref = ref (((categoryInterface#getChildNodes ()) :> BasicArrayList.basicArrayList)) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Number Of Children: " ^ java_string_of (Obj.repr ((!childCategoryVector#size ())))), self, "toXmlNode"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Number Of Children: " ^ java_string_of (Obj.repr ((!childCategoryVector#size ())))), (Obj.magic self), "toXmlNode"))
         end;
         let size : int ref = ref ((!childCategoryVector#size ())) in ();
         for i = 0 to !size - 1 do
             let anyType : Obj.t ref = ref ((Obj.repr (!childCategoryVector#get (i)))) in ();
             let categoryPropertiesInterface : CategoryPropertiesInterface.categoryPropertiesInterface ref = ref (((Obj.magic 0) :> CategoryPropertiesInterface.categoryPropertiesInterface)) in ();
-            if (InterfaceUtil.isImplemented ("CategoryPropertiesInterface", !anyType)) then begin
+            if (InterfaceUtil.isImplemented_j2_String_Object ("CategoryPropertiesInterface", !anyType)) then begin
                 categoryPropertiesInterface := (Obj.magic !anyType)
-            end else if (InterfaceUtil.isImplemented ("CategoryInterface", !anyType)) then begin
+            end else if (InterfaceUtil.isImplemented_j2_String_Object ("CategoryInterface", !anyType)) then begin
                 let categoryInterface_arg : CategoryInterface.categoryInterface ref = ref (((Obj.magic !anyType) :> CategoryInterface.categoryInterface)) in ();
                 categoryPropertiesInterface := (!categoryInterface_arg#getProperties ())
             end else begin

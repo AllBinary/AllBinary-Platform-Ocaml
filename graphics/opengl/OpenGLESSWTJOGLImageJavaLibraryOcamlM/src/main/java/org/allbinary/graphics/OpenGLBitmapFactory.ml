@@ -18,24 +18,34 @@ class openGLBitmapFactory () =
     method set_aRGB_8888 : 'v. 'v -> unit = fun value' -> aRGB_8888 <- Obj.repr value'
     
 
-    method createBitmap : 'any3 'return. int * int * 'any3 -> 'return = fun ((width : int), (height : int), _config) ->
+    method createBitmap_j3 : 'any3 'return. int * int * 'any3 -> 'return = fun ((width : int), (height : int), _config) ->
         begin
-        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.magic (java_call_static "Image.createImage" (Obj.repr (width, height))))))))))
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr ((Obj.magic (java_call_static "Image.createImage" (Obj.repr (width, height))))))))))))
         end [@@warning "-7-20"]
     
 
     method decodeStream : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
         let inputStream = Obj.repr inputStream in
         begin
-        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr (((ImageFactory.getInstance ())#createImageFromInputStream ((Obj.magic inputStream)))))))))
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr (((ImageFactory.getInstance ())#createImageFromInputStream ((Obj.magic inputStream)))))))))))
         end [@@warning "-7-20"]
     
 
-    (* Java overload createBitmap(Image) is not converted: OCaml has one method per name *)
+    method createBitmap : 'any1 'return. 'any1 -> 'return = fun (image) ->
+        let image = Obj.repr image in
+        begin
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr ((Obj.magic image)))))))))
+        end [@@warning "-7-20"]
+
+    method createBitmap_j1 : 'any1 'return. 'any1 -> 'return = fun (image) ->
+        let image = Obj.repr image in
+        begin
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr ((Obj.magic image)))))))))
+        end [@@warning "-7-20"]
 
     initializer
       begin
-        aRGB_8888 <- (Obj.repr (Obj.obj (java_new "Config" (Obj.repr ((Obj.magic 0))))));
+        aRGB_8888 <- (Obj.repr (Obj.obj (java_new "OpenGLBitmapConfig" (Obj.repr ((Obj.repr ((Obj.magic 0))))))));
         ()
       end
   end [@@warning "-20"]
@@ -45,9 +55,9 @@ let instance = (new openGLBitmapFactory ())
 let get_instance () = instance
 let () = java_register_static "OpenGLBitmapFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "OpenGLBitmapFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

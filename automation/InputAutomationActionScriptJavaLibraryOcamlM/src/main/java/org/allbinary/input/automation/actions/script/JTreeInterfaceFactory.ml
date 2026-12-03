@@ -24,9 +24,9 @@ class jTreeInterfaceFactory () =
         end [@@warning "-20"]
     
 
-    method getJTreeInterface () : JTreeInterface.jTreeInterface =
+    method getJTreeInterface : 'return. unit -> 'return = fun () ->
         begin
-        (jTreeInterface :> JTreeInterface.jTreeInterface)
+        (Obj.magic (jTreeInterface))
         end
 
     initializer
@@ -41,9 +41,9 @@ let instance = (new jTreeInterfaceFactory ())
 let get_instance () = instance
 let () = java_register_static "JTreeInterfaceFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "JTreeInterfaceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

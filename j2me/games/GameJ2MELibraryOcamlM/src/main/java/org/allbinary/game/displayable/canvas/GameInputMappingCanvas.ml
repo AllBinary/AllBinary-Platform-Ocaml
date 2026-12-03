@@ -134,7 +134,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
     method addGameKey ((keyCode : int), (_repeated : bool)) : unit =
         begin
         (try
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Raw Device Key Code: "))#append ((Printf.sprintf "%x" (keyCode)))))), (Obj.magic self), (self#gameInputStrings)#aDD_KEY_EVENT));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Raw Device Key Code: "))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (keyCode))))))), (Obj.magic self), (self#gameInputStrings)#aDD_KEY_EVENT));
             let gameKey : GameKey.gameKey ref = ref ((((self#inputToGameKeyMapping)#getInstanceForCanvas ((Obj.magic self), keyCode)) :> GameKey.gameKey)) in ();
             let input : Input.input ref = ref (((inputFactory#getInstanceById (keyCode)) :> Input.input)) in ();
             (self#processInputMapping (!gameKey, !input))

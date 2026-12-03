@@ -47,7 +47,7 @@ class imageHealthGraphic ((animationInterface : AnimationInterface.animationInte
         image <- Obj.repr ((Array.make (((self#healthInterface)#getMaxHealth ())) (Obj.magic 0)));
         let imageCacheFactory : ImageCacheFactory.imageCacheFactory ref = ref (((ImageCacheFactory.getInstance ()) :> ImageCacheFactory.imageCacheFactory)) in ();
         for numOfHealth = 0 to max do
-            (Obj.magic image).(numOfHealth) <- (!imageCacheFactory#get (self, (numOfHealth + (1 * 10)), 10))
+            (Obj.magic image).(numOfHealth) <- (!imageCacheFactory#get ((Obj.magic self), (numOfHealth + (1 * 10)), 10))
         done;
         for numOfHealth = 0 to max do
             for _index = 0 to numOfHealth - 1 do

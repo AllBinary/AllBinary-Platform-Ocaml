@@ -59,25 +59,30 @@ let mANA = ref ((new gameSkillType ("Mana")))
 let get_mANA () = !mANA
 let set_mANA value' = mANA := value'
 let () = java_register_static "GameSkillType.get_mANA" (fun _ -> Obj.repr (get_mANA ()))
+let () = java_register_static "GameSkillType.set_mANA" (fun value' -> set_mANA (Obj.obj value'); Obj.repr ())
 
 let rEPLENISH = ref ((new gameSkillType ("Replenish")))
 let get_rEPLENISH () = !rEPLENISH
 let set_rEPLENISH value' = rEPLENISH := value'
 let () = java_register_static "GameSkillType.get_rEPLENISH" (fun _ -> Obj.repr (get_rEPLENISH ()))
+let () = java_register_static "GameSkillType.set_rEPLENISH" (fun value' -> set_rEPLENISH (Obj.obj value'); Obj.repr ())
 
 let tIMED = ref ((new gameSkillType ("Timed")))
 let get_tIMED () = !tIMED
 let set_tIMED value' = tIMED := value'
 let () = java_register_static "GameSkillType.get_tIMED" (fun _ -> Obj.repr (get_tIMED ()))
+let () = java_register_static "GameSkillType.set_tIMED" (fun value' -> set_tIMED (Obj.obj value'); Obj.repr ())
 
 let aTTACK = ref ((new gameSkillType ("Attack")))
 let get_aTTACK () = !aTTACK
 let set_aTTACK value' = aTTACK := value'
 let () = java_register_static "GameSkillType.get_aTTACK" (fun _ -> Obj.repr (get_aTTACK ()))
+let () = java_register_static "GameSkillType.set_aTTACK" (fun value' -> set_aTTACK (Obj.obj value'); Obj.repr ())
 
 let tRANSPORT = ref ((new gameSkillType ("Transport")))
 let get_tRANSPORT () = !tRANSPORT
 let set_tRANSPORT value' = tRANSPORT := value'
 let () = java_register_static "GameSkillType.get_tRANSPORT" (fun _ -> Obj.repr (get_tRANSPORT ()))
+let () = java_register_static "GameSkillType.set_tRANSPORT" (fun value' -> set_tRANSPORT (Obj.obj value'); Obj.repr ())
 
 

@@ -50,27 +50,27 @@ class blisketBackupFactory () =
     method set_directory value' = directory <- value'
     
 
-    method getFileBasicArrayList ((pathString : string)) : BasicArrayList.basicArrayList =
+    method getFileBasicArrayList : 'return. string -> 'return = fun ((pathString : string)) ->
         begin
         let path : AbPath.abPath ref = ref (((new AbPath.abPath (pathString, stringUtil#eMPTY_STRING)) :> AbPath.abPath)) in ();
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!path)))))) in ();
-        ((directory#search ((Obj.magic !file), true)) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((directory#search_j2_AbFile_boolean ((Obj.magic !file), true))))
         end
     
 
-    method backup () : unit =
+    method backup_j0 () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "backup()"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "backup()"));
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ((URLGLOBALS.getWebappPath ())));
             ignore (!stringBuffer#append ((PATH_GLOBALS.getInstance ())#bACKUP_PATH));
             let backupPath : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
             let path : AbPath.abPath ref = ref (((new AbPath.abPath (!backupPath, stringUtil#eMPTY_STRING)) :> AbPath.abPath)) in ();
             let fileBasicArrayList : BasicArrayList.basicArrayList ref = ref (((self#getFileBasicArrayList (!backupPath)) :> BasicArrayList.basicArrayList)) in ();
-            (self#backup (!fileBasicArrayList, (java_string_of (Obj.repr ((!path#toFileSystemString ()))) ^ "backup.zip")))
+            (self#backup_j2 (!fileBasicArrayList, (java_string_of (Obj.repr ((!path#toFileSystemString ()))) ^ "backup.zip")))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "backup()", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backup()", e))
         end)
         end
     
@@ -78,7 +78,7 @@ class blisketBackupFactory () =
     method backupViews () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "backupViews()"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "backupViews()"));
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ((URLGLOBALS.getWebappPath ())));
             ignore (!stringBuffer#append ((PATH_GLOBALS.getInstance ())#bACKUP_PATH));
@@ -102,12 +102,12 @@ class blisketBackupFactory () =
                 ignore (!stringBuffer#append (!nextStore));
                 ignore (!stringBuffer#append (" from: "));
                 ignore (!stringBuffer#append (!viewsPath));
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), self, "backupViews()"))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "backupViews()"))));
                 ignore (!fileBasicArrayList#addAllList ((self#getFileBasicArrayList (!viewsPath))))
             done;
-            (self#backup (!fileBasicArrayList, (java_string_of (Obj.repr ((!path#toFileSystemString ()))) ^ "backupViews.zip")))
+            (self#backup_j2 (!fileBasicArrayList, (java_string_of (Obj.repr ((!path#toFileSystemString ()))) ^ "backupViews.zip")))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "backupViews()", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backupViews()", e))
         end)
         end
     
@@ -115,7 +115,7 @@ class blisketBackupFactory () =
     method backupResources () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "backupResources()"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "backupResources()"));
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ((URLGLOBALS.getWebappPath ())));
             ignore (!stringBuffer#append ((PATH_GLOBALS.getInstance ())#bACKUP_PATH));
@@ -141,12 +141,12 @@ class blisketBackupFactory () =
                 ignore (!stringBuffer#append (!nextStore));
                 ignore (!stringBuffer#append (" from: "));
                 ignore (!stringBuffer#append (!resourcesPath));
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), self, "backupResources()"))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "backupResources()"))));
                 ignore (!fileBasicArrayList#addAllList ((self#getFileBasicArrayList (!resourcesPath))))
             done;
-            (self#backup (!fileBasicArrayList, (java_string_of (Obj.repr ((!path#toFileSystemString ()))) ^ "backupResources.zip")))
+            (self#backup_j2 (!fileBasicArrayList, (java_string_of (Obj.repr ((!path#toFileSystemString ()))) ^ "backupResources.zip")))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "backupResources()", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backupResources()", e))
         end)
         end
     
@@ -154,7 +154,7 @@ class blisketBackupFactory () =
     method backupJsps () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "backupJsps()"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "backupJsps()"));
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ((URLGLOBALS.getWebappPath ())));
             ignore (!stringBuffer#append ((PATH_GLOBALS.getInstance ())#bACKUP_PATH));
@@ -167,20 +167,54 @@ class blisketBackupFactory () =
             let nextStore : string ref = ref ("") in ();
             for index = 0 to !size - 1 do
                 nextStore := (Obj.magic (!storeFrontNamesBasicArrayList#get (index)));
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Backup Store Jsps: " ^ !nextStore), self, "backupJsps()"))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Backup Store Jsps: " ^ !nextStore), (Obj.magic self), "backupJsps()"))));
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append ((URLGLOBALS.getWebappPath ())));
                 ignore (!stringBuffer#append (!nextStore));
                 ignore (!fileBasicArrayList#addAllList ((self#getFileBasicArrayList ((java_string_of (Obj.repr !stringBuffer))))))
             done;
-            (self#backup (!fileBasicArrayList, (java_string_of (Obj.repr ((!path#toFileSystemString ()))) ^ "backupJsps.zip")))
+            (self#backup_j2 (!fileBasicArrayList, (java_string_of (Obj.repr ((!path#toFileSystemString ()))) ^ "backupJsps.zip")))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "backupJsps()", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backupJsps()", e))
         end)
         end
     
 
-    (* Java overload backup(BasicArrayList, String) is not converted: OCaml has one method per name *)
+    method backup : 'any1. 'any1 * string -> unit = fun (fileBasicArrayList, (zipFile : string)) ->
+        let fileBasicArrayList = Obj.repr fileBasicArrayList in
+        begin
+        (try
+            let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
+            ignore (!stringBuffer#append ("ZipFile: "));
+            ignore (!stringBuffer#append (zipFile));
+            ignore (!stringBuffer#append (" BasicArrayList: "));
+            ignore (!stringBuffer#appendint (((Obj.magic fileBasicArrayList)#size ())));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Creating Backup Zip File: " ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), "backup()"))));
+            ignore ((ZipFileUtil.getInstance ())#create (zipFile, (Obj.magic fileBasicArrayList)));
+            ignore ((Obj.magic logUtil)#putF ("Created Backup Zip File", (Obj.magic self), "backup()"))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backup()", e))
+        end)
+        end [@@warning "-20"]
+
+    method backup_j2 : 'any1. 'any1 * string -> unit = fun (fileBasicArrayList, (zipFile : string)) ->
+        let fileBasicArrayList = Obj.repr fileBasicArrayList in
+        begin
+        (try
+            let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
+            ignore (!stringBuffer#append ("ZipFile: "));
+            ignore (!stringBuffer#append (zipFile));
+            ignore (!stringBuffer#append (" BasicArrayList: "));
+            ignore (!stringBuffer#appendint (((Obj.magic fileBasicArrayList)#size ())));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Creating Backup Zip File: " ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), "backup()"))));
+            ignore ((ZipFileUtil.getInstance ())#create (zipFile, (Obj.magic fileBasicArrayList)));
+            ignore ((Obj.magic logUtil)#putF ("Created Backup Zip File", (Obj.magic self), "backup()"))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backup()", e))
+        end)
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -197,9 +231,9 @@ let instance = (new blisketBackupFactory ())
 let get_instance () = instance
 let () = java_register_static "BlisketBackupFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "BlisketBackupFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

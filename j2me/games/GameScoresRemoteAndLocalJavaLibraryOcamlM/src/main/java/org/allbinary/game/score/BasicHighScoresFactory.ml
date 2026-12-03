@@ -110,7 +110,7 @@ class basicHighScoresFactory ((abeClientInformation_arg : AbeClientInformationIn
                     (LastFetchHighScoresFactory.getInstance ())#set_highScoresArray ((Obj.magic highScoresArray));
                     ignore ((Obj.magic highScoresResultsListener)#setHighScoresArray ((Obj.magic highScoresArray)))
                 with e -> begin
-                    ignore ((Obj.magic !logUtil_arg)#put (commonStrings#eXCEPTION, (Obj.magic self), fETCH, e))
+                    ignore ((Obj.magic !logUtil_arg)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), fETCH, e))
                 end)
                 end
         end)))

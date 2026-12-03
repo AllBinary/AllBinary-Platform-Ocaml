@@ -34,7 +34,7 @@ open Allbinary_java [@@warning "-33"]
 
 class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap), (list : BasicArrayList.basicArrayList), (playerInputId : int)) =
   object (self)
-    inherit PlayerGameInput.playerGameInput (list, (new BasicArrayListD.basicArrayListD ()), playerInputId)
+    inherit PlayerGameInput.playerGameInput (list, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId)
     val mutable inputProcessorArray : GameInputProcessor.gameInputProcessor array = (Obj.magic 0)
     method inputProcessorArray = inputProcessorArray
     method set_inputProcessorArray value' = inputProcessorArray <- value'
@@ -65,8 +65,8 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
     method move ((dx : int), (dy : int)) : unit =
         begin
         let terrainTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        ignore (!terrainTiledLayer#moveDXY ((-dx), (-dy)));
-        ignore (scrollMapEvent#setDxDy ((-dx), (-dy)));
+        ignore (!terrainTiledLayer#moveDXY ((- dx), (- dy)));
+        ignore (scrollMapEvent#setDxDy ((- dx), (- dy)));
         ignore ((ScrollMapEventHandler.getInstance ())#fireEvent (scrollMapEvent))
         end [@@warning "-7"]
     
@@ -82,10 +82,10 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         begin
         let terrainTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        (self#move ((-(!terrainTiledLayer#getXP ())), 0));
+        (self#move ((- (!terrainTiledLayer#getXP ())), 0));
         if ((!terrainTiledLayer#getWidth ()) < (!displayInfo#getLastWidth ())) then begin
             let diffX : int ref = ref ((((((!displayInfo#getLastWidth ()) - (!terrainTiledLayer#getWidth ()))) asr 1))) in ();
-            (self#move ((-!diffX), 0))
+            (self#move ((- !diffX), 0))
         end else begin
             let diffX : int ref = ref ((((((!terrainTiledLayer#getWidth ()) - (!displayInfo#getLastWidth ()))) asr 1))) in ();
             (self#move (!diffX, 0))
@@ -98,13 +98,13 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         let terrainTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         if (anchor = (Obj.magic (java_call_static "Graphics.get_tOP" (Obj.repr ())))) then begin
-            ignore ((self#logUtil)#putF ("Top", self, "scrollY"))
+            ignore ((self#logUtil)#putF ("Top", (Obj.magic self), "scrollY"))
         end else if (anchor = (Obj.magic (java_call_static "Graphics.get_bOTTOM" (Obj.repr ())))) then begin
-            ignore ((self#logUtil)#putF ("Bottom", self, "scrollY"));
+            ignore ((self#logUtil)#putF ("Bottom", (Obj.magic self), "scrollY"));
             let diffY : int ref = ref ((((!terrainTiledLayer#getHeight ()) - (!displayInfo#getLastHeight ())))) in ();
             (self#move (0, !diffY))
         end else if (anchor = (Obj.magic (java_call_static "Graphics.get_vCENTER" (Obj.repr ())))) then begin
-            ignore ((self#logUtil)#putF ("Center", self, "scrollY"));
+            ignore ((self#logUtil)#putF ("Center", (Obj.magic self), "scrollY"));
             let diffY : int ref = ref (((((!terrainTiledLayer#getHeight ()) - (!displayInfo#getLastHeight ()))) / 2)) in ();
             (self#move (0, !diffY))
         end else begin
@@ -117,14 +117,14 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         begin
         let y : int ref = ref ((((geographicMapInterface#getAllBinaryTiledLayer ())#getYP ()) - 10)) in ();
         if (self#keepOnMapMinY (!y)) then begin
-            (self#move (0, (-10)))
+            (self#move (0, (- 10)))
         end
         end [@@warning "-7"]
     
 
     method down () : unit =
         begin
-        let y : int ref = ref (((-((geographicMapInterface#getAllBinaryTiledLayer ())#getYP ())) + 10)) in ();
+        let y : int ref = ref (((- ((geographicMapInterface#getAllBinaryTiledLayer ())#getYP ())) + 10)) in ();
         if (self#keepOnMapMaxY (!y)) then begin
             (self#move (0, 10))
         end
@@ -142,19 +142,19 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
 
     method left () : unit =
         begin
-        let x : int ref = ref (((-((geographicMapInterface#getAllBinaryTiledLayer ())#getYP ())) - 10)) in ();
+        let x : int ref = ref (((- ((geographicMapInterface#getAllBinaryTiledLayer ())#getYP ())) - 10)) in ();
         if (self#keepOnMapMaxX (!x)) then begin
-            (self#move ((-10), 0))
+            (self#move ((- 10), 0))
         end
         end [@@warning "-7"]
     
 
     method initInputProcessors () : unit =
         begin
-        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))) <- ((Obj.obj (java_new "ScrollMapUpGameInputProcessor" (Obj.repr (self)))) :> GameInputProcessor.gameInputProcessor);
-        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ())))) <- ((Obj.obj (java_new "ScrollMapDownGameInputProcessor" (Obj.repr (self)))) :> GameInputProcessor.gameInputProcessor);
-        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM9" (Obj.repr ())))) <- ((Obj.obj (java_new "ScrollMapRightGameInputProcessor" (Obj.repr (self)))) :> GameInputProcessor.gameInputProcessor);
-        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM7" (Obj.repr ())))) <- ((Obj.obj (java_new "ScrollMapLeftGameInputProcessor" (Obj.repr (self)))) :> GameInputProcessor.gameInputProcessor);
+        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))) <- ((Obj.obj (java_new "ScrollMapUpGameInputProcessor" (Obj.repr ((Obj.magic self))))) :> GameInputProcessor.gameInputProcessor);
+        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ())))) <- ((Obj.obj (java_new "ScrollMapDownGameInputProcessor" (Obj.repr ((Obj.magic self))))) :> GameInputProcessor.gameInputProcessor);
+        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM9" (Obj.repr ())))) <- ((Obj.obj (java_new "ScrollMapRightGameInputProcessor" (Obj.repr ((Obj.magic self))))) :> GameInputProcessor.gameInputProcessor);
+        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM7" (Obj.repr ())))) <- ((Obj.obj (java_new "ScrollMapLeftGameInputProcessor" (Obj.repr ((Obj.magic self))))) :> GameInputProcessor.gameInputProcessor);
         ignore (GameInputProcessorUtil.init (inputProcessorArray))
         end [@@warning "-7"]
     
@@ -181,7 +181,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
                 ignore (self#update ())
             end
         with e -> begin
-            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#gameInputStrings)#pROCESS_INPUT, e))
+            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#pROCESS_INPUT, e))
         end)
         end [@@warning "-7-20"]
     
@@ -231,7 +231,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         try
         begin
         let y : int ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ())#getYP ())) in ();
-        if (!y < (-border)) then begin
+        if (!y < (- border)) then begin
             raise (Java_return (Obj.repr (false)))
         end else begin
             raise (Java_return (Obj.repr (true)))
@@ -244,7 +244,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         try
         begin
         let x : int ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ())#getXP ())) in ();
-        if (!x < ((-maxRight) - border)) then begin
+        if (!x < ((- maxRight) - border)) then begin
             raise (Java_return (Obj.repr (false)))
         end else begin
             raise (Java_return (Obj.repr (true)))
@@ -274,7 +274,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         ();
         maxBottom <- 0;
         maxRight <- 0;
-        scrollMapEvent <- ((new ScrollMapEvent.scrollMapEvent (self)) :> ScrollMapEvent.scrollMapEvent);
+        scrollMapEvent <- ((new ScrollMapEvent.scrollMapEvent ((Obj.magic self))) :> ScrollMapEvent.scrollMapEvent);
         ();
         (* super(...) is the inherit clause *) ();
         (self#initInputProcessors ());

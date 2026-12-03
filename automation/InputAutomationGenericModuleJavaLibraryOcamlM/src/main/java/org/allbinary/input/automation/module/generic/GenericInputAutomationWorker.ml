@@ -58,23 +58,23 @@ class genericInputAutomationWorker ((inputAutomationActionInterface : InputAutom
 
     method processDataWorkerResults () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, pROCESS_DATA_WORKER_RESULTS));
+        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), pROCESS_DATA_WORKER_RESULTS));
         ignore (self#waitForDataWorkers ());
         let cacheInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (CapturedBufferedImagesCacheSingleton.getInstance ())))) in ();
         let keyArray : Obj.t array ref = ref ((((Obj.magic !cacheInterface)#keySet ())#toArray ())) in ();
         if ((Array.length !keyArray) > 0) then begin
-            ignore ((Obj.magic logUtil)#putF ("Image Available", self, pROCESS_DATA_WORKER_RESULTS));
+            ignore ((Obj.magic logUtil)#putF ("Image Available", (Obj.magic self), pROCESS_DATA_WORKER_RESULTS));
             (self#setFrame ((Obj.magic !keyArray.(((Array.length !keyArray) - 1)))));
             if ((self#getFrame ()) > lastFrame) then begin
-                ignore ((Obj.magic logUtil)#putF (("Processing new frame: " ^ java_string_of (Obj.repr ((self#getFrame ())))), self, pROCESS_DATA_WORKER_RESULTS));
+                ignore ((Obj.magic logUtil)#putF (("Processing new frame: " ^ java_string_of (Obj.repr ((self#getFrame ())))), (Obj.magic self), pROCESS_DATA_WORKER_RESULTS));
                 let hashMap : java_hash_map ref = ref (((((self#getGenericProfile ())#getGenericProfileActions ())#getHashMap ()) :> java_hash_map)) in ();
                 let set : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
-                ignore ((Obj.magic logUtil)#putF ((("Processing " ^ java_string_of (Obj.repr (((Obj.magic !set)#size ())))) ^ "Actions"), self, pROCESS_DATA_WORKER_RESULTS));
+                ignore ((Obj.magic logUtil)#putF ((("Processing " ^ java_string_of (Obj.repr (((Obj.magic !set)#size ())))) ^ "Actions"), (Obj.magic self), pROCESS_DATA_WORKER_RESULTS));
                 let actionNameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
                 let size : int ref = ref ((Array.length !actionNameArray)) in ();
                 for index = 0 to !size - 1 do
                     let actionNameString : string ref = ref ((Obj.magic !actionNameArray.(index))) in ();
-                    ignore ((Obj.magic logUtil)#putF (("Processing Action: " ^ !actionNameString), self, pROCESS_DATA_WORKER_RESULTS));
+                    ignore ((Obj.magic logUtil)#putF (("Processing Action: " ^ !actionNameString), (Obj.magic self), pROCESS_DATA_WORKER_RESULTS));
                     let genericProfileAction : GenericProfileAction.genericProfileAction ref = ref (((Obj.magic (!hashMap#get (!actionNameString))) :> GenericProfileAction.genericProfileAction)) in ();
                     let genericProfileActionScript : GenericProfileActionScript.genericProfileActionScript ref = ref (((!genericProfileAction#getGenericProfileActionScript ()) :> GenericProfileActionScript.genericProfileActionScript)) in ();
                     let vector : BasicArrayList.basicArrayList ref = ref (((!genericProfileActionScript#getProfileActionConditionInterfaceVector ()) :> BasicArrayList.basicArrayList)) in ();
@@ -83,22 +83,22 @@ class genericInputAutomationWorker ((inputAutomationActionInterface : InputAutom
                 lastFrame <- (self#getFrame ())
             end
         end else begin
-            ignore ((Obj.magic logUtil)#putF ("Image Not Available", self, pROCESS_DATA_WORKER_RESULTS))
+            ignore ((Obj.magic logUtil)#putF ("Image Not Available", (Obj.magic self), pROCESS_DATA_WORKER_RESULTS))
         end
         end [@@warning "-7"]
     
 
     method process () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#pROCESS));
+        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#pROCESS));
         ignore (self#startDataWorkers ());
         (self#processDataWorkerResults ())
         end [@@warning "-7"]
     
 
-    method getGenericProfile () : GenericProfile.genericProfile =
+    method getGenericProfile : 'return. unit -> 'return = fun () ->
         begin
-        (genericProfile :> GenericProfile.genericProfile)
+        (Obj.magic (genericProfile))
         end [@@warning "-7"]
     
 
@@ -124,12 +124,12 @@ class genericInputAutomationWorker ((inputAutomationActionInterface : InputAutom
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         pROCESS_DATA_WORKER_RESULTS <- "processDataWorkerResults";
-        lastFrame <- (Obj.obj (java_new "Long" (Obj.repr ((-1)))));
+        lastFrame <- (Obj.obj (java_new "Long" (Obj.repr ((- 1)))));
         frame <- (Obj.magic 0);
         genericProfile <- ((Obj.magic 0) :> GenericProfile.genericProfile);
         ();
         (* super(...) is the inherit clause *) ();
-        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         ignore (self#setCaptureWorker ((GenericProfileCaptureWorkerFactory.getInstance (genericProfile_arg))));
         ignore (self#setInputAutomationActionInterface (inputAutomationActionInterface));
         ignore (self#setImageComparisonWorker ((new ImageComparisonWorker.imageComparisonWorker (imageComparatorConstraintsInterface))));
@@ -139,7 +139,7 @@ class genericInputAutomationWorker ((inputAutomationActionInterface : InputAutom
         let size : int ref = ref ((!vector#size ())) in ();
         for index = 0 to !size - 1 do
             let genericProfileDataWorkerType : GenericProfileDataWorkerType.genericProfileDataWorkerType ref = ref (((Obj.magic (!vector#get (index))) :> GenericProfileDataWorkerType.genericProfileDataWorkerType)) in ();
-            ignore ((Obj.magic logUtil)#putF (("Adding Listener: " ^ java_string_of (Obj.repr (!genericProfileDataWorkerType))), self, (self#commonStrings)#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (("Adding Listener: " ^ java_string_of (Obj.repr (!genericProfileDataWorkerType))), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
             if ((Obj.repr !genericProfileDataWorkerType) == (Obj.repr (GenericProfileDataWorkerType.get_cOMPARISON ()))) then begin
                 ignore ((self#getCaptureWorker ())#addListenerInterface ((self#getImageComparisonWorker ())))
             end else if ((Obj.repr !genericProfileDataWorkerType) == (Obj.repr (GenericProfileDataWorkerType.get_mOTION ()))) then begin

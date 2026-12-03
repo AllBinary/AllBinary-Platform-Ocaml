@@ -76,7 +76,7 @@ class mapSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allB
         let list = Obj.repr list in
         begin
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
-        for index = 0 to !size - 1 do
+        (try for index = 0 to !size - 1 do
             let anyType : Obj.t ref = ref ((Obj.repr ((Obj.magic list)#get (index)))) in ();
             let key : int ref = ref ((GameKeyEventUtil.getKey (!anyType))) in ();
             if ((((!key = (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) || (!key = (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ()))))) || (!key = (Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ()))))) || (!key = (Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ()))))) then begin
@@ -98,7 +98,7 @@ class mapSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allB
                 end
             end;
             ignore ((Obj.magic list)#clear ())
-        done
+        done with Java_break -> ())
         end [@@warning "-7-20"]
     
 
@@ -120,9 +120,9 @@ class mapSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allB
         end [@@warning "-7"]
     
 
-    method getPlayerGameInput () : PlayerGameInput.playerGameInput =
+    method getPlayerGameInput : 'return. unit -> 'return = fun () ->
         begin
-        (playerGameInput :> PlayerGameInput.playerGameInput)
+        (Obj.magic (playerGameInput))
         end [@@warning "-7"]
 
     initializer
@@ -134,34 +134,12 @@ class mapSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allB
         inputTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (650)) :> TimeDelayHelper.timeDelayHelper);
         ();
         ();
-        abRunnable <- ((object (self)
-        inherit ABRunnable.aBRunnable () as super
-        
-
-        method run () : unit =
-            begin
-            (try
-                ignore (self#setRunning (true));
-                ignore ((SecondaryPlayerQueueFactory.getInstance ())#add ((SelectSound.getInstance ())));
-                let track : int ref = ref ((((preGameSelectorPaintable#getPreGameSelectionForm ())#getSelectedIndex ()) + 1)) in ();
-                let wave : int ref = ref ((raceTrackGeographicMapInterfaceFactoryInterface#getFirstWaveWithTrack (!track))) in ();
-                ignore (((gameCanvas#getLayerManager ())#getGameInfo ())#setCurrentLevel (!wave));
-                ignore (gameCanvas#buildGameInit (false));
-                ignore ((GameKeyEventHandler.getInstance ())#removeListener ((self#getPlayerGameInput ())));
-                ignore (self#setRunning (false))
-            with e -> begin
-                ignore (self#setRunning (false));
-                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e))
-            end)
-            end
-    end) :> ABRunnable.aBRunnable);
+        abRunnable <- ((new MapSelectionRunnable.mapSelectionRunnable (Obj.repr self) ((Obj.magic self))) :> ABRunnable.aBRunnable);
         ();
         gameCanvas <- gameCanvas_arg;
         raceTrackGeographicMapInterfaceFactoryInterface <- raceTrackGeographicMapInterfaceFactoryInterface_arg;
         preGameSelectorPaintable <- mapSelectorPaintable;
-        playerGameInput <- (new GameInputProcessorComposite.gameInputProcessorComposite ("Map Selection", self));
+        playerGameInput <- ((new GameInputProcessorComposite.gameInputProcessorComposite ("Map Selection", (Obj.magic self))) :> PlayerGameInput.playerGameInput);
         lockedIndex <- lockedIndex_arg
       end
   end [@@warning "-20"]

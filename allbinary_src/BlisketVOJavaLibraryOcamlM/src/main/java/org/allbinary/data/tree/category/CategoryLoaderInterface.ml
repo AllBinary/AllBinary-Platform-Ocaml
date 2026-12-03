@@ -23,8 +23,8 @@ class virtual categoryLoaderInterface =
   object
     inherit CategoryModifierTreeInterface.categoryModifierTreeInterface
     method virtual getDoc : 'any1 'return . 'any1 -> 'return
-    method virtual get : 'any1 . 'any1 -> CategoryInterface.categoryInterface
-    method virtual getAll : 'any1 . 'any1 -> CategoryInterface.categoryInterface
+    method virtual get : 'any1 'return . 'any1 -> 'return
+    method virtual getAll : 'any1 'return . 'any1 -> 'return
   end
 
 

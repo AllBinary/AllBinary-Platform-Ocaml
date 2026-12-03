@@ -26,24 +26,23 @@ class directoryFileVisitor () =
     
     
 
-    method accept : 'any1. 'any1 -> bool = fun (arg0) ->
-        let arg0 = Obj.repr arg0 in
+    method accept ((arg0 : java_file)) : bool =
         begin
-        (((Obj.magic (self#visit ((Obj.magic (Obj.magic arg0))))))#booleanValue ())
-        end [@@warning "-20"]
+        (java_boolean_value (Obj.repr ((Obj.magic (self#visit ((Obj.magic arg0)))))))
+        end
     
 
     method visit : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         try
         begin
-        let file : Obj.t ref = ref ((Obj.repr (Obj.magic anyType))) in ();
+        let file : java_file ref = ref (((Obj.magic anyType) :> java_file)) in ();
         let index : int ref = ref (1) in ();
-        let aFile : Obj.t ref = ref ((Obj.repr ((Obj.magic !file)#getParentFile ()))) in ();
-        while (((aFile := Obj.repr (((Obj.magic !aFile)#getParentFile ())); (Obj.magic !aFile))) != (Obj.magic 0)) do
+        let aFile : java_file ref = ref ((((Obj.magic ((!file)#getParentFile ())) : java_file) :> java_file)) in ();
+        while (((aFile := ((Obj.magic ((!aFile)#getParentFile ())) : java_file); !aFile)) != (Obj.magic 0)) do
             index := !index + 1
         done;
-        if (((Obj.magic !file)#isDirectory ()) && (!index < 5)) then begin
+        if ((!file#isDirectory ()) && (!index < 5)) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         (Obj.repr (false))

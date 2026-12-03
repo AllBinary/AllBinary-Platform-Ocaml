@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual rTSLayerFormFactoryInterface =
   object
-    method virtual getInstance : 'any1 . 'any1 -> ScrollSelectionForm.scrollSelectionForm
+    method virtual getInstance : 'any1 'return . 'any1 -> 'return
   end
 
 

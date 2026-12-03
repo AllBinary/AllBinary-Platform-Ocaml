@@ -21,18 +21,18 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 
 
-let getInstance : 'any1. 'any1 -> ProfileActionScriptInputInterface.profileActionScriptInputInterface = fun (node) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
         let profileActionScriptInputInterface : ProfileActionScriptInputInterface.profileActionScriptInputInterface ref = ref (((Obj.magic 0) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)) in ();
         if ((DomSearchHelper.getNodeNoThrow ((KeyboardActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptInputInterface := (new KeyboardActionScriptInput.keyboardActionScriptInput ((Obj.magic node)))
+            profileActionScriptInputInterface := ((new KeyboardActionScriptInput.keyboardActionScriptInput ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
         end else if ((DomSearchHelper.getNodeNoThrow ((MouseActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptInputInterface := (new MouseActionScriptInput.mouseActionScriptInput ((Obj.magic node)))
+            profileActionScriptInputInterface := ((new MouseActionScriptInput.mouseActionScriptInput ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
         end else begin
             raise (Failure ("No Such ActionScript Input"))
         end;
-        (!profileActionScriptInputInterface :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
+        (Obj.magic (!profileActionScriptInputInterface))
         end [@@warning "-20"]
 
 let () = java_register_static "ProfileActionScriptInputFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

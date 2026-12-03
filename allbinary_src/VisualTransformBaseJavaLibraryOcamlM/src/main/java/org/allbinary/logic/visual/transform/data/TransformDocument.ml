@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformDocument () =
   object (self)
@@ -76,16 +78,16 @@ class transformDocument () =
         document <- (Obj.repr (Obj.magic 0));
         ();
         (try
-            document <- Obj.repr ((DomDocumentHelper.create ()));
+            document <- Obj.repr ((DomDocumentHelper.create_j0 ()));
             let allbinaryNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ("allbinary")))) in ();
             baseNode <- Obj.repr ((Obj.magic !allbinaryNode));
             ignore ((Obj.magic document)#appendChild ((Obj.magic baseNode)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#log ()), self, commonStrings#cONSTRUCTOR))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#log ()), (Obj.magic self), commonStrings#cONSTRUCTOR))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#cONSTRUCTOR, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;
             raise e
         end)

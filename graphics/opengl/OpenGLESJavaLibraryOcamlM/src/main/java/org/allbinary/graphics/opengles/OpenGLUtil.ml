@@ -69,15 +69,37 @@ class openGLUtil () =
         (try
             if (not created) then begin
                 created <- true;
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((CommonLabels.getInstance ())#sTART_LABEL)) ^ (java_string_of (Obj.repr (Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ())))))), self, renderStrings#oN_SURFACE_CREATED))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (((CommonLabels.getInstance ())#sTART_LABEL ^ (java_string_of (Obj.repr (Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ())))))), (Obj.magic self), renderStrings#oN_SURFACE_CREATED))))
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, renderStrings#oN_SURFACE_CREATED, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
+        end)
+        end [@@warning "-20"]
+
+    method onSurfaceCreated_j1 : 'any1. 'any1 -> unit = fun (_gl) ->
+        begin
+        (try
+            if (not created) then begin
+                created <- true;
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (((CommonLabels.getInstance ())#sTART_LABEL ^ (java_string_of (Obj.repr (Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ())))))), (Obj.magic self), renderStrings#oN_SURFACE_CREATED))))
+            end
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
         end)
         end [@@warning "-20"]
     
 
-    (* Java overload onSurfaceCreated(GL10, LoadTextures) is not converted: OCaml has one method per name *)
+    method onSurfaceCreated_j2 : 'any1 'any2. 'any1 * 'any2 -> unit = fun (gl, loadTextures) ->
+        let gl = Obj.repr gl in
+        let loadTextures = Obj.repr loadTextures in
+        begin
+        (try
+            ignore ((Obj.magic loadTextures)#load ((Obj.magic gl)));
+            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic gl)))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
+        end)
+        end [@@warning "-20"]
     
 
     method onSurfaceChanged : 'any1 'any2. 'any1 * 'any2 -> unit = fun (gl, graphics) ->
@@ -180,9 +202,9 @@ let instance = (new openGLUtil ())
 let get_instance () = instance
 let () = java_register_static "OpenGLUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "OpenGLUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

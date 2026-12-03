@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual rootCategoryPropertiesInterface =
   object
     method virtual setRootFilePath : 'any1 . 'any1 -> unit
-    method virtual getRootFilePath : unit -> AbPath.abPath
+    method virtual getRootFilePath : 'return . unit -> 'return
   end
 
 

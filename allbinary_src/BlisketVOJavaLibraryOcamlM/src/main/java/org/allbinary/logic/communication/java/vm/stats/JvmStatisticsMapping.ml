@@ -52,7 +52,7 @@ class jvmStatisticsMapping () =
         end [@@warning "-7"]
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!vector#add ((self#getFreeMemoryBytesString ())));
@@ -65,7 +65,7 @@ class jvmStatisticsMapping () =
         ignore (!vector#add ((self#getTotalMemoryBytesString ())));
         ignore (!vector#add ((self#getTotalMemoryKilobytesString ())));
         ignore (!vector#add ((self#getTotalMemoryMegabytesString ())));
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end [@@warning "-7"]
 
     initializer

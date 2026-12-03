@@ -20,6 +20,8 @@ open Allbinary_java [@@warning "-33"]
 (* import java.lang.reflect.Method *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class workFlowWrapper ((anyType_arg : Obj.t)) =
   object (self)
@@ -50,8 +52,8 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
             !result
         with e -> begin
             let error : string ref = ref ("Reflection Exception") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "getName()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getName()", e))
             end;
             raise (Failure (!error))
         end)
@@ -67,8 +69,8 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
             !result
         with e -> begin
             let error : string ref = ref ("Reflection Exception") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "getStoreName()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getStoreName()", e))
             end;
             raise (Failure (!error))
         end)
@@ -84,8 +86,8 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
             !result
         with e -> begin
             let error : string ref = ref ("Reflection Exception") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#pROCESS, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#pROCESS, e))
             end;
             raise (Failure (!error))
         end)
@@ -97,7 +99,7 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         ();
-        anyType <- anyType_arg
+        anyType <- (Obj.repr (anyType_arg))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowWrapper" (fun arguments -> Obj.repr (new workFlowWrapper (Obj.obj arguments)))

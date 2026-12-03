@@ -19,16 +19,18 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance () : PaymentGatewayEntity.paymentGatewayEntity =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            ((new PaymentGatewayEntity.paymentGatewayEntity ()) :> PaymentGatewayEntity.paymentGatewayEntity)
+            (Obj.magic ((new PaymentGatewayEntity.paymentGatewayEntity ())))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eNTITYFACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "PaymentGatewayEntityFactory", !commonStrings#gET_INSTANCE, e))
             end;
             raise e

@@ -27,6 +27,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.business.user.commerce.money.payment.types.CreditCardType *)
 
 class payment () =
   object (self)
@@ -79,7 +80,6 @@ class payment () =
     method magneticInkCheckReader = magneticInkCheckReader
     method set_magneticInkCheckReader value' = magneticInkCheckReader <- value'
     val mutable isDefault : bool = false
-    method isDefault = isDefault
     method set_isDefault value' = isDefault <- value'
     
     
@@ -103,7 +103,7 @@ class payment () =
         if ((number = (Obj.magic 0)) || ((String.compare number (!stringUtil#eMPTY_STRING)) == 0)) then begin
             raise (Java_return (Obj.repr (!aFalse)))
         end;
-        if ((String.length number) > (org.get_allbinary ())#business#user#commerce#money#payment#types#creditCardType#mAXLEN) then begin
+        if ((String.length number) > (CreditCardType.get_mAXLEN ())) then begin
             raise (Java_return (Obj.repr (!aFalse)))
         end;
         true
@@ -332,7 +332,7 @@ class payment () =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (PaymentData.get_pAYMENT ()), !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (PaymentData.get_pAYMENT ()), !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
     
@@ -391,5 +391,47 @@ class payment () =
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "Payment" (fun arguments -> Obj.repr (new payment (Obj.obj arguments)))
+let new_payment_1_HashMap ((payment : java_hash_map)) =
+  let self = new payment () in
+        self#set_name ((Obj.magic (payment#get ((PaymentData.get_nAME ())))));
+        self#set_type_ ((Obj.magic (payment#get ((PaymentData.get_tYPE ())))));
+        self#set_expiration ((Obj.magic (payment#get ((PaymentData.get_eXPIRATION ())))));
+        self#set_encryption ((Obj.magic (payment#get ((EntryData.getInstance ())#eNCRYPTION))));
+        self#set_number ((Obj.magic ((Obj.obj (java_new "SuperCrypt" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (self#encryption))))))))))#decrypt ((Obj.magic (payment#get ((PaymentData.get_nUMBER ()))))))));
+        self#set_id ((Obj.magic (payment#get ((PaymentData.get_iD ())))));
+        let def : string ref = ref ((Obj.magic (payment#get ((EntryData.getInstance ())#dEFAULT)))) in ();
+        if ((!def <> (Obj.magic 0)) && ((String.compare !def ((EntryData.getInstance ())#dEFAULT)) == 0)) then begin
+            self#set_isDefault (true)
+        end else begin
+            self#set_isDefault (false)
+        end;
+        self#set_tenderType ((Obj.magic (payment#get ((PaymentData.get_tENDERTYPE ())))));
+        self#set_transactionType ((Obj.magic (payment#get ((PaymentData.get_tRANSACTIONTYPE ())))));
+        self#set_aba ((Obj.magic (payment#get ((PaymentData.get_aBA ())))));
+        self#set_account ((Obj.magic (payment#get ((PaymentData.get_aCCOUNT ())))));
+        self#set_accountType ((Obj.magic (payment#get ((PaymentData.get_aCCOUNTTYPE ())))));
+        self#set_authorizationCode ((Obj.magic (payment#get ((PaymentData.get_aUTHORIZATIONCODE ())))));
+        self#set_checkNumber ((Obj.magic (payment#get ((PaymentData.get_cHECKNUMBER ())))));
+        self#set_checkType ((Obj.magic (payment#get ((PaymentData.get_cHECKTYPE ())))));
+        self#set_driversLicense ((Obj.magic (payment#get ((PaymentData.get_dRIVERSLICENSE ())))));
+        self#set_magneticInkCheckReader ((Obj.magic (payment#get ((PaymentData.get_mAGNETICINKCHECKREADER ())))));
+  self [@@warning "-26-27"]
+let new_payment_1_ServletRequest (request) =
+  let self = new payment () in
+        self#set_name ((request#getParameter ((PaymentData.get_nAME ()))));
+        self#set_type_ ((request#getParameter ((PaymentData.get_tYPE ()))));
+        self#set_expiration ((request#getParameter ((PaymentData.get_eXPIRATION ()))));
+        self#set_number ((request#getParameter ((PaymentData.get_nUMBER ()))));
+        self#set_tenderType ((request#getParameter ((PaymentData.get_tENDERTYPE ()))));
+        self#set_transactionType ((request#getParameter ((PaymentData.get_tRANSACTIONTYPE ()))));
+        self#set_aba ((request#getParameter ((PaymentData.get_aBA ()))));
+        self#set_account ((request#getParameter ((PaymentData.get_aCCOUNT ()))));
+        self#set_accountType ((request#getParameter ((PaymentData.get_aCCOUNTTYPE ()))));
+        self#set_authorizationCode ((request#getParameter ((PaymentData.get_aUTHORIZATIONCODE ()))));
+        self#set_checkNumber ((request#getParameter ((PaymentData.get_cHECKNUMBER ()))));
+        self#set_checkType ((request#getParameter ((PaymentData.get_cHECKTYPE ()))));
+        self#set_driversLicense ((request#getParameter ((PaymentData.get_dRIVERSLICENSE ()))));
+        self#set_magneticInkCheckReader ((request#getParameter ((PaymentData.get_mAGNETICINKCHECKREADER ()))));
+  self [@@warning "-26-27"]
 
 

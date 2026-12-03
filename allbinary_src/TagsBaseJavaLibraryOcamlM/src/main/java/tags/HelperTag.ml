@@ -19,6 +19,8 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import admin.taghelpers.TagHelperFactoryInterface *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class helperTag (tagHelperFactoryInterface_arg) =
   object (self)
@@ -38,10 +40,10 @@ class helperTag (tagHelperFactoryInterface_arg) =
     method setHelper () : unit =
         begin
         if (anyType == (Obj.magic 0)) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Creating TagHelper with: \n" ^ (java_string_of (Obj.repr (self#getPropertiesHashMap ())))), self, "doStartTag"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Creating TagHelper with: \n" ^ (java_string_of (Obj.repr (self#getPropertiesHashMap ())))), (Obj.magic self), "doStartTag"))
             end;
-            anyType <- ((Obj.magic tagHelperFactoryInterface)#getInstance ((self#getPropertiesHashMap ()), (self#pageContext)))
+            anyType <- (Obj.repr (((Obj.magic tagHelperFactoryInterface)#getInstance ((self#getPropertiesHashMap ()), (self#pageContext)))))
         end
         end [@@warning "-7"]
     
@@ -54,10 +56,10 @@ class helperTag (tagHelperFactoryInterface_arg) =
 
     method doEndTag () : int =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-            ignore ((Obj.magic logUtil)#putF ("Tag Ended", self, "doEndTag"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+            ignore ((Obj.magic logUtil)#putF ("Tag Ended", (Obj.magic self), "doEndTag"))
         end;
-        anyType <- (Obj.magic 0);
+        anyType <- (Obj.repr ((Obj.magic 0)));
         (super#doEndTag ())
         end [@@warning "-7"]
 
@@ -67,8 +69,8 @@ class helperTag (tagHelperFactoryInterface_arg) =
         ();
         anyType <- (Obj.repr (Obj.magic 0));
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
         tagHelperFactoryInterface <- Obj.repr (tagHelperFactoryInterface_arg)
       end

@@ -27,6 +27,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abTransformer ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -48,9 +50,9 @@ class abTransformer ((transformInfoInterface_arg : TransformInfoInterface.transf
     
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        (transformInfoInterface :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic (transformInfoInterface))
         end
     
 
@@ -89,21 +91,21 @@ class abTransformer ((transformInfoInterface_arg : TransformInfoInterface.transf
     method translate ((xmlDocumentStr : string)) : string =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xMLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF (("xml: \n" ^ xmlDocumentStr), self, "translate(String xmlDocumentStr)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xMLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (("xml: \n" ^ xmlDocumentStr), (Obj.magic self), "translate(String xmlDocumentStr)"))
             end;
             if ((self#getURIResolver ()) == (Obj.magic 0)) then begin
                 raise (Failure ("No URIResolver"))
             end;
             let result : string ref = ref (((XslHelper.getInstance ())#translate ((self#getURIResolver ()), (new StreamSource.streamSource ((self#getInputStream ()))), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream (xmlDocumentStr))))))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xSLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF (("translated xml: " ^ !result), self, "translate(String xmlDocumentStr)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (("translated xml: " ^ !result), (Obj.magic self), "translate(String xmlDocumentStr)"))
             end;
             let transformInfoObjectConfigGeneratorInterface : TransformInfoObjectConfigGenerator.transformInfoObjectConfigGenerator ref = ref ((((TransformInfoObjectConfigGeneratorFactory.getInstance ())#getInstance ((self#getTransformInfoInterface ()))) :> TransformInfoObjectConfigGenerator.transformInfoObjectConfigGenerator)) in ();
             (!transformInfoObjectConfigGeneratorInterface#process (!result))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((transformInfoInterface#log ()), self, "translate(document)", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((transformInfoInterface#log ()), (Obj.magic self), "translate(document)", e))
             end;
             raise e
         end)

@@ -29,48 +29,54 @@ class basicGeographicMapUtil () =
 
     method getBorderingRow : 'any2. int * 'any2 -> int = fun ((direction : int), oldGeographicMapCellPosition) ->
         let oldGeographicMapCellPosition = Obj.repr oldGeographicMapCellPosition in
+        try
         begin
         let lOCATION_CHANGE : int ref = ref (1) in ();
         (match direction with
             | switch_value when switch_value = 0 -> begin
-                ((Obj.magic oldGeographicMapCellPosition)#getRow ())
+                raise (Java_return (Obj.repr (((Obj.magic oldGeographicMapCellPosition)#getRow ()))))
             end
             | switch_value when switch_value = 1 -> begin
-                ((Obj.magic oldGeographicMapCellPosition)#getRow ())
+                raise (Java_return (Obj.repr (((Obj.magic oldGeographicMapCellPosition)#getRow ()))))
             end
             | switch_value when switch_value = 2 -> begin
-                (((Obj.magic oldGeographicMapCellPosition)#getRow ()) + !lOCATION_CHANGE)
+                raise (Java_return (Obj.repr ((((Obj.magic oldGeographicMapCellPosition)#getRow ()) + !lOCATION_CHANGE))))
             end
             | switch_value when switch_value = 3 -> begin
-                (((Obj.magic oldGeographicMapCellPosition)#getRow ()) - !lOCATION_CHANGE)
+                raise (Java_return (Obj.repr ((((Obj.magic oldGeographicMapCellPosition)#getRow ()) - !lOCATION_CHANGE))))
             end
             | _ -> begin
                 raise (Failure ("Only Four Directions"))
-            end)
-        end [@@warning "-20"]
+            end);
+        failwith "while (true) left without return"
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
     method getBorderingColumn : 'any2. int * 'any2 -> int = fun ((direction : int), oldGeographicMapCellPosition) ->
         let oldGeographicMapCellPosition = Obj.repr oldGeographicMapCellPosition in
+        try
         begin
         let lOCATION_CHANGE : int ref = ref (1) in ();
         (match direction with
             | switch_value when switch_value = 0 -> begin
-                (((Obj.magic oldGeographicMapCellPosition)#getColumn ()) - !lOCATION_CHANGE)
+                raise (Java_return (Obj.repr ((((Obj.magic oldGeographicMapCellPosition)#getColumn ()) - !lOCATION_CHANGE))))
             end
             | switch_value when switch_value = 1 -> begin
-                (((Obj.magic oldGeographicMapCellPosition)#getColumn ()) + !lOCATION_CHANGE)
+                raise (Java_return (Obj.repr ((((Obj.magic oldGeographicMapCellPosition)#getColumn ()) + !lOCATION_CHANGE))))
             end
             | switch_value when switch_value = 2 -> begin
-                ((Obj.magic oldGeographicMapCellPosition)#getColumn ())
+                raise (Java_return (Obj.repr (((Obj.magic oldGeographicMapCellPosition)#getColumn ()))))
             end
             | switch_value when switch_value = 3 -> begin
-                ((Obj.magic oldGeographicMapCellPosition)#getColumn ())
+                raise (Java_return (Obj.repr (((Obj.magic oldGeographicMapCellPosition)#getColumn ()))))
             end
             | _ -> begin
                 raise (Failure ("Only Four Directions"))
-            end)
-        end [@@warning "-20"]
+            end);
+        failwith "while (true) left without return"
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
     method isSameCellPosition : 'any1 'any2. 'any1 * 'any2 -> bool = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
@@ -93,12 +99,12 @@ class basicGeographicMapUtil () =
 
     method createAllBinaryTiledLayerArray : 'return. BasicGeographicMap.basicGeographicMap array -> 'return = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array)) ->
         begin
-        let tiledLayerArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length geographicMapInterfaceArray)) (Obj.magic 0)))) in ();
-        (Obj.magic ((self#getAllBinaryTiledLayerArray (geographicMapInterfaceArray, (Obj.magic !tiledLayerArray), 0))))
+        let tiledLayerArray : Layer.layer array ref = ref ((Array.make ((Array.length geographicMapInterfaceArray)) (Obj.magic 0))) in ();
+        (Obj.magic ((self#getAllBinaryTiledLayerArray (geographicMapInterfaceArray, !tiledLayerArray, 0))))
         end
     
 
-    method getAllBinaryTiledLayerArray : 'return. BasicGeographicMap.basicGeographicMap array * _ * int -> 'return = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), tiledLayerArray, (startIndex : int)) ->
+    method getAllBinaryTiledLayerArray : 'return. BasicGeographicMap.basicGeographicMap array * Layer.layer array * int -> 'return = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (tiledLayerArray : Layer.layer array), (startIndex : int)) ->
         begin
         let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((Obj.magic 0) :> BasicGeographicMap.basicGeographicMap)) in ();
         let size : int ref = ref ((Array.length geographicMapInterfaceArray)) in ();
@@ -106,7 +112,7 @@ class basicGeographicMapUtil () =
         let index : int ref = ref ((!size + startIndex)) in ();
         while ((index := !index - 1; !index) >= startIndex) do
             geographicMapInterface := geographicMapInterfaceArray.(!index);
-            tiledLayerArray.((let value = !count in count := !count + 1; value)) <- (!geographicMapInterface#getAllBinaryTiledLayer ())
+            tiledLayerArray.((let value = !count in count := !count + 1; value)) <- ((!geographicMapInterface#getAllBinaryTiledLayer ()) :> Layer.layer)
         done;
         (Obj.magic (tiledLayerArray))
         end
@@ -147,9 +153,9 @@ let instance = (new basicGeographicMapUtil ())
 let get_instance () = instance
 let () = java_register_static "BasicGeographicMapUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "BasicGeographicMapUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -76,7 +76,7 @@ class preGameSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.
         let list = Obj.repr list in
         begin
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
-        for index = 0 to !size - 1 do
+        (try for index = 0 to !size - 1 do
             let anyType : Obj.t ref = ref ((Obj.repr ((Obj.magic list)#get (index)))) in ();
             let key : int ref = ref ((GameKeyEventUtil.getKey (!anyType))) in ();
             if ((((!key = (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) || (!key = (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ()))))) || (!key = (Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ()))))) || (!key = (Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ()))))) then begin
@@ -97,14 +97,14 @@ class preGameSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.
                     ignore ((LockedFeatureNotificationUtil.getInstance ())#fire ())
                 end
             end
-        done;
+        done with Java_break -> ());
         ignore ((Obj.magic list)#clear ())
         end [@@warning "-7-20"]
     
 
-    method getPreGameSelectorPaintable () : PreGameSelectorPaintable.preGameSelectorPaintable =
+    method getPreGameSelectorPaintable : 'return. unit -> 'return = fun () ->
         begin
-        (preGameSelectorPaintable :> PreGameSelectorPaintable.preGameSelectorPaintable)
+        (Obj.magic (preGameSelectorPaintable))
         end [@@warning "-7"]
     
 
@@ -126,9 +126,9 @@ class preGameSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.
         end [@@warning "-7"]
     
 
-    method getPlayerGameInput () : PlayerGameInput.playerGameInput =
+    method getPlayerGameInput : 'return. unit -> 'return = fun () ->
         begin
-        (playerGameInput :> PlayerGameInput.playerGameInput)
+        (Obj.magic (playerGameInput))
         end [@@warning "-7"]
 
     initializer
@@ -140,31 +140,12 @@ class preGameSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.
         ();
         ();
         ();
-        abRunnable <- ((object (self)
-        inherit ABRunnable.aBRunnable () as super
-        
-
-        method run () : unit =
-            begin
-            (try
-                ignore (self#setRunning (true));
-                ignore ((SecondaryPlayerQueueFactory.getInstance ())#add ((SelectSound.getInstance ())));
-                ignore (gameCanvas#setGameState (nextGameState));
-                ignore ((GameKeyEventHandler.getInstance ())#removeListener ((self#getPlayerGameInput ())));
-                ignore (self#setRunning (false))
-            with e -> begin
-                ignore (self#setRunning (false));
-                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e))
-            end)
-            end
-    end) :> ABRunnable.aBRunnable);
+        abRunnable <- ((new PreGameSelectionRunnable.preGameSelectionRunnable (Obj.repr self) ((Obj.magic self))) :> ABRunnable.aBRunnable);
         ();
         gameCanvas <- gameCanvas_arg;
         preGameSelectorPaintable <- preGameSelectorPaintable_arg;
         nextGameState <- nextGameState_arg;
-        playerGameInput <- (new GameInputProcessorComposite.gameInputProcessorComposite ("Pre Game Selection", self));
+        playerGameInput <- ((new GameInputProcessorComposite.gameInputProcessorComposite ("Pre Game Selection", (Obj.magic self))) :> PlayerGameInput.playerGameInput);
         lockedIndex <- lockedIndex_arg
       end
   end [@@warning "-20"]

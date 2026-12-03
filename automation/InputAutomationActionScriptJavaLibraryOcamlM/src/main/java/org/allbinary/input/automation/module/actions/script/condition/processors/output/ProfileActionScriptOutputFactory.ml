@@ -21,16 +21,16 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 
 
-let getInstance : 'any1. 'any1 -> ProfileActionScriptOutputInterface.profileActionScriptOutputInterface = fun (node) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
         let profileActionScriptOutputInterface : ProfileActionScriptOutputInterface.profileActionScriptOutputInterface ref = ref (((Obj.magic 0) :> ProfileActionScriptOutputInterface.profileActionScriptOutputInterface)) in ();
         if ((DomSearchHelper.getNodeNoThrow ((ImageActionScriptOutputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptOutputInterface := (new ImageActionScriptOutput.imageActionScriptOutput ((Obj.magic node)))
+            profileActionScriptOutputInterface := ((new ImageActionScriptOutput.imageActionScriptOutput ((Obj.magic node))) :> ProfileActionScriptOutputInterface.profileActionScriptOutputInterface)
         end else begin
             raise (Failure ("No Such ActionScript Output"))
         end;
-        (!profileActionScriptOutputInterface :> ProfileActionScriptOutputInterface.profileActionScriptOutputInterface)
+        (Obj.magic (!profileActionScriptOutputInterface))
         end [@@warning "-20"]
 
 let () = java_register_static "ProfileActionScriptOutputFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

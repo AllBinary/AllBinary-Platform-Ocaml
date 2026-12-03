@@ -23,10 +23,10 @@ class customMapGeneratorFactory () =
     inherit CustomMapGeneratorBaseFactory.customMapGeneratorBaseFactory ()
     
 
-    method create : 'any1. 'any1 -> CustomMapGeneratorBase.customMapGeneratorBase = fun (raceTrackGeographicMap) ->
+    method create : 'any1 'return. 'any1 -> 'return = fun (raceTrackGeographicMap) ->
         let raceTrackGeographicMap = Obj.repr raceTrackGeographicMap in
         begin
-        ((new CustomMapGenerator.customMapGenerator ((Obj.magic raceTrackGeographicMap))) :> CustomMapGeneratorBase.customMapGeneratorBase)
+        (Obj.magic ((new CustomMapGenerator.customMapGenerator ((Obj.magic raceTrackGeographicMap)))))
         end [@@warning "-7-20"]
 
     initializer

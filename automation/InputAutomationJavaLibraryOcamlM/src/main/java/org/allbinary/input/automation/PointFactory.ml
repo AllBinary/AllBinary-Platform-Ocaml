@@ -23,6 +23,19 @@ let pointArray : Obj.t ref = ref ((Obj.repr (Array.make_matrix (3000) (3000) (Ob
 let get_pointArray () = Obj.magic !pointArray
 let set_pointArray value' = pointArray := Obj.repr value'
 let () = java_register_static "PointFactory.get_pointArray" (fun _ -> Obj.repr (get_pointArray ()))
+let () = java_register_static "PointFactory.set_pointArray" (fun value' -> set_pointArray (Obj.obj value'); Obj.repr ())
+
+let getInstance : 'return. int * int -> 'return = fun ((x : int), (y : int)) ->
+        begin
+        let point : Obj.t ref = ref ((Obj.repr (Obj.magic !pointArray).(x).(y))) in ();
+        if ((Obj.magic !point) == (Obj.magic 0)) then begin
+            (Obj.magic !pointArray).(x).(y) <- (new Point.point (x, y));
+            point := Obj.repr ((Obj.magic !pointArray).(x).(y))
+        end;
+        (Obj.magic ((Obj.magic !point)))
+        end
+
+let () = java_register_static "PointFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 class pointFactory () =
   object
     
@@ -34,16 +47,5 @@ class pointFactory () =
       end
   end
 let () = java_register_constructor "PointFactory" (fun arguments -> Obj.repr (new pointFactory (Obj.obj arguments)))
-
-let getInstance : 'return. int * int -> 'return = fun ((x : int), (y : int)) ->
-        begin
-        let point : Obj.t ref = ref ((Obj.repr (Obj.magic !pointArray).(x).(y))) in ();
-        if ((Obj.magic !point) == (Obj.magic 0)) then begin
-            (Obj.magic !pointArray).(x).(y) <- (Obj.obj (java_new "Point" (Obj.repr (x, y))));
-            point := Obj.repr ((Obj.magic !pointArray).(x).(y))
-        end;
-        (Obj.magic ((Obj.magic !point)))
-        end
-let () = java_register_static "PointFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
 

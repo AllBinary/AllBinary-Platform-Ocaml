@@ -41,7 +41,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.BasicGeographicMap *)
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface *)
 
-class techRTSFormInput (groupInterface) =
+class techRTSFormInput ((groupInterface : Group.group array)) =
   object (self)
     inherit RTSFormInput.rTSFormInput (groupInterface) as super
     val mutable eVENT : AllBinaryEventObject.allBinaryEventObject = (Obj.magic 0)
@@ -73,12 +73,12 @@ class techRTSFormInput (groupInterface) =
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let technologyRTSInterfaceImageItem : TechnologyRTSInterfaceImageItem.technologyRTSInterfaceImageItem ref = ref (((Obj.magic (Obj.magic item)) :> TechnologyRTSInterfaceImageItem.technologyRTSInterfaceImageItem)) in ();
         let rtsInterface : RTSInterface.rTSInterface ref = ref (((!technologyRTSInterfaceImageItem#getRtsInterface ()) :> RTSInterface.rTSInterface)) in ();
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append ("isUpgradeable: "))#appendboolean ((!rtsInterface#isUpgradeable ()))))), self, !commonStrings#pROCESS));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append ("isUpgradeable: "))#appendboolean ((!rtsInterface#isUpgradeable ()))))), (Obj.magic self), !commonStrings#pROCESS));
         if (!rtsInterface#isUpgradeable ()) then begin
             let cost : int ref = ref ((!rtsInterface#getUpgradeCost ())) in ();
             let capital : Capital.capital ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCapital ()) :> Capital.capital)) in ();
             ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker#appendint (!cost))#append ("<="))#appendint ((java_to_int (Obj.repr ((!capital#getTotalMoney ())))))))), self, !commonStrings#pROCESS));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker#appendint (!cost))#append ("<="))#appendint ((!capital#getTotalMoney ()))))), (Obj.magic self), !commonStrings#pROCESS));
             if (!cost <= (!capital#getTotalMoney ())) then begin
                 ignore ((Obj.magic rtsPlayerLayerInterface)#add ((BuildingSound.getInstance ())));
                 ignore (!capital#removeMoney (!cost));
@@ -96,12 +96,12 @@ class techRTSFormInput (groupInterface) =
 
     initializer
       begin
-        eVENT <- ((new AllBinaryEventObject.allBinaryEventObject (self)) :> AllBinaryEventObject.allBinaryEventObject);
+        eVENT <- ((new AllBinaryEventObject.allBinaryEventObject ((Obj.magic self))) :> AllBinaryEventObject.allBinaryEventObject);
         ();
         ();
         (* super(...) is the inherit clause *) ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#nO_MONEY, ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE))
+        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE))
       end
   end
 let () = java_register_constructor "TechRTSFormInput" (fun arguments -> Obj.repr (new techRTSFormInput (Obj.obj arguments)))

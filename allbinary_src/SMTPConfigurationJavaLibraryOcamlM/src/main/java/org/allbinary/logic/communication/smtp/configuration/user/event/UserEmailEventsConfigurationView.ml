@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class userEmailEventsConfigurationView (node) =
   object (self)
@@ -44,9 +46,9 @@ class userEmailEventsConfigurationView (node) =
     
     
 
-    method getUserEmailEventsConfigurationInterface () : UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface =
+    method getUserEmailEventsConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (userEmailEventsConfigurationInterface :> UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface)
+        (Obj.magic (userEmailEventsConfigurationInterface))
         end
     
 
@@ -57,8 +59,8 @@ class userEmailEventsConfigurationView (node) =
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((UserEmailEventsConfigurationData.get_nAME ()))))) in ();
         let emailEventHashMap : java_hash_map ref = ref ((((self#getUserEmailEventsConfigurationInterface ())#getEventConfigurationHashMap ()) :> java_hash_map)) in ();
         let set : Obj.t ref = ref ((Obj.repr (!emailEventHashMap#keySet ()))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Number Of Email Events Specified in file: " ^ java_string_of (Obj.repr (((Obj.magic !set)#size ())))), self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Number Of Email Events Specified in file: " ^ java_string_of (Obj.repr (((Obj.magic !set)#size ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         let eventNameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
         let size : int ref = ref ((Array.length !eventNameArray)) in ();

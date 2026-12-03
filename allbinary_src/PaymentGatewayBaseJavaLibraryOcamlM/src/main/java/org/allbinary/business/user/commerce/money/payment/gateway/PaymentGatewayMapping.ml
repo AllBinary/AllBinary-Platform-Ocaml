@@ -32,13 +32,13 @@ class paymentGatewayMapping ((paymentGatewayInterface_arg : PaymentGatewayInterf
 
     method toHashMap () : java_hash_map =
         begin
-        ((paymentGatewayInterface#toHashMap (false)) :> java_hash_map)
+        ((paymentGatewayInterface#toHashMap_j1 (false)) :> java_hash_map)
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
-        ((paymentGatewayInterface#toVector (false)) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((paymentGatewayInterface#toVector_j1 (false))))
         end
     
 

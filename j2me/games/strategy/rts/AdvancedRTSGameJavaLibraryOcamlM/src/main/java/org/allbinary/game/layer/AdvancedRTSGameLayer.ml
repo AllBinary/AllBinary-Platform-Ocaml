@@ -36,7 +36,6 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.input.form.NullRTSFormInputFactory *)
 (* import org.allbinary.game.input.form.RTSFormInput *)
 (* import org.allbinary.game.layer.building.event.BuildingEventHandler *)
-(* import org.allbinary.game.layer.unit.UnitLayer *)
 (* import org.allbinary.game.layer.waypoint.Waypoint2LogHelper *)
 (* import org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper *)
 (* import org.allbinary.game.layer.waypoint.WaypointBase *)
@@ -62,7 +61,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), (advancedRTSProperties : AdvancedRTSProperties.advancedRTSProperties), groupInterface, (rootName : string), (name : string), (healthInterface : Health.health), (rtsFormInput : RTSFormInput.rTSFormInput), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), rectangle, (x : int), (y : int), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), (advancedRTSProperties : AdvancedRTSProperties.advancedRTSProperties), (groupInterface : Group.group array), (rootName : string), (name : string), (healthInterface : Health.health), (rtsFormInput : RTSFormInput.rTSFormInput), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x : int), (y : int), (viewPosition : ViewPositionBase.viewPositionBase)) =
   object (self)
     inherit RTSLayer.rTSLayer (remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition) as super
     val mutable shakeListener : ShakeAnimationListener.shakeAnimationListener = (Obj.magic 0)
@@ -117,16 +116,16 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         ignore (super#setDestroyed (destroyed));
         if (self#isDestroyed ()) then begin
             ignore ((BuildingEventHandler.getInstance ())#removeListener (((self#getWaypointBehavior ())#getWaypoint ())));
-            ignore ((BuildingEventHandler.getInstance ())#removeListener (self));
-            ignore ((DestroyedEventHandler.getInstance ())#addListener (self));
+            ignore ((BuildingEventHandler.getInstance ())#removeListener ((Obj.magic self)));
+            ignore ((DestroyedEventHandler.getInstance ())#addListener ((Obj.magic self)));
             ignore ((RTSLayerUtil.getInstance ())#destroyAndClear (((self#getWaypointBehavior ())#getOwnedWaypointList ())))
         end
         end [@@warning "-7"]
     
 
-    method getParentLayer () : PathFindingLayerInterface.pathFindingLayerInterface =
+    method getParentLayer : 'return. unit -> 'return = fun () ->
         begin
-        (parentLayer :> PathFindingLayerInterface.pathFindingLayerInterface)
+        (Obj.magic (parentLayer))
         end [@@warning "-7"]
     
 
@@ -137,34 +136,34 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         end [@@warning "-7-20"]
     
 
-    method getWaypointBehavior () : WaypointBehaviorBase.waypointBehaviorBase =
+    method getWaypointBehavior : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic waypointBehaviorBase) :> WaypointBehaviorBase.waypointBehaviorBase)
+        (Obj.magic ((Obj.magic waypointBehaviorBase)))
         end [@@warning "-7"]
     
 
     method setWaypointBehavior : 'any1. 'any1 -> unit = fun (unitWaypointHelper) ->
         let unitWaypointHelper = Obj.repr unitWaypointHelper in
         begin
-        waypointBehaviorBase <- (Obj.magic unitWaypointHelper)
+        waypointBehaviorBase <- ((Obj.magic unitWaypointHelper) :> TickableInterface.tickableInterface)
         end [@@warning "-7-20"]
     
 
-    method getWaypointLogHelper () : WaypointLogHelper.waypointLogHelper =
+    method getWaypointLogHelper : 'return. unit -> 'return = fun () ->
         begin
-        ((self#waypointLogHelperP) :> WaypointLogHelper.waypointLogHelper)
+        (Obj.magic ((self#waypointLogHelperP)))
         end [@@warning "-7"]
     
 
-    method getWaypoint2LogHelper () : Waypoint2LogHelper.waypoint2LogHelper =
+    method getWaypoint2LogHelper : 'return. unit -> 'return = fun () ->
         begin
-        ((self#waypoint2LogHelperP) :> Waypoint2LogHelper.waypoint2LogHelper)
+        (Obj.magic ((self#waypoint2LogHelperP)))
         end [@@warning "-7"]
     
 
-    method getWaypointRunnableLogHelper () : WaypointRunnableLogHelper.waypointRunnableLogHelper =
+    method getWaypointRunnableLogHelper : 'return. unit -> 'return = fun () ->
         begin
-        ((self#waypointRunnableLogHelperP) :> WaypointRunnableLogHelper.waypointRunnableLogHelper)
+        (Obj.magic ((self#waypointRunnableLogHelperP)))
         end [@@warning "-7"]
     
 
@@ -173,7 +172,7 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         begin
         if ((Obj.repr parentLayer) != (Obj.repr (NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()))) then begin
             let parentAdvancedRTSGameLayer : Obj.t ref = ref ((Obj.repr (Obj.magic parentLayer))) in ();
-            if ((Obj.repr ((Obj.magic !parentAdvancedRTSGameLayer)#getType ())) != (Obj.repr (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ()))))) then begin
+            if (((Obj.magic !parentAdvancedRTSGameLayer)#getType ()) != 1) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         end;
@@ -185,7 +184,7 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
     method isWaypointListEmptyOrOnlyTargets () : bool =
         try
         begin
-        if ((Obj.repr (self#getType ())) != (Obj.repr (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ()))))) then begin
+        if ((self#getType ()) != 1) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false
@@ -203,31 +202,31 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         let angle : int ref = ref (((FrameUtil.getInstance ())#adjustAngleToFrameAngle (((!angleInfo#getAngle ()) + 90)))) in ();
         let gameKeyEventFactory : GameKeyEventFactory.gameKeyEventFactory ref = ref (((GameKeyEventFactory.getInstance ()) :> GameKeyEventFactory.gameKeyEventFactory)) in ();
         if ((Obj.repr !buildingDirection) == (Obj.repr (DirectionFactory.getInstance ())#uP)) then begin
-            ignore ((self#rtsLayer2LogHelper)#buildingAbove (self));
+            ignore ((self#rtsLayer2LogHelper)#buildingAbove ((Obj.magic self)));
             if ((!angle > 180) && (!angle < 360)) then begin
-                ignore ((self#rtsLayer2LogHelper)#buildingChaseLeft (self, !angle));
-                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey (self, (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))));
+                ignore ((self#rtsLayer2LogHelper)#buildingChaseLeft ((Obj.magic self), !angle));
+                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))));
                 if (!angle <= 190) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
             end else begin
-                ignore ((self#rtsLayer2LogHelper)#buildingChaseRight (self, !angle));
-                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey (self, (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
+                ignore ((self#rtsLayer2LogHelper)#buildingChaseRight ((Obj.magic self), !angle));
+                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
                 if (!angle >= 170) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
             end
         end else if ((Obj.repr !buildingDirection) == (Obj.repr (DirectionFactory.getInstance ())#dOWN)) then begin
-            ignore ((self#rtsLayer2LogHelper)#buildingDown (self));
+            ignore ((self#rtsLayer2LogHelper)#buildingDown ((Obj.magic self)));
             if ((!angle > 180) && (!angle < 360)) then begin
-                ignore ((self#rtsLayer2LogHelper)#buildingChaseLeft (self, !angle));
-                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey (self, (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
+                ignore ((self#rtsLayer2LogHelper)#buildingChaseLeft ((Obj.magic self), !angle));
+                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
                 if (!angle > 315) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
             end else begin
-                ignore ((self#rtsLayer2LogHelper)#buildingChaseRight (self, !angle));
-                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey (self, (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))));
+                ignore ((self#rtsLayer2LogHelper)#buildingChaseRight ((Obj.magic self), !angle));
+                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))));
                 if (!angle < 45) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
@@ -235,14 +234,14 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         end else if ((Obj.repr !buildingDirection) == (Obj.repr (DirectionFactory.getInstance ())#lEFT)) then begin
             ignore ((self#rtsLayer2LogHelper)#buildingLeft ());
             if ((!angle > 90) && (!angle < 270)) then begin
-                ignore ((self#rtsLayer2LogHelper)#buildingChaseDown (self, !angle));
-                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey (self, (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))));
+                ignore ((self#rtsLayer2LogHelper)#buildingChaseDown ((Obj.magic self), !angle));
+                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))));
                 if (!angle < 135) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
             end else begin
-                ignore ((self#rtsLayer2LogHelper)#buildingChaseUp (self, !angle));
-                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey (self, (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
+                ignore ((self#rtsLayer2LogHelper)#buildingChaseUp ((Obj.magic self), !angle));
+                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
                 if (!angle > 45) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
@@ -250,14 +249,14 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         end else if ((Obj.repr !buildingDirection) == (Obj.repr (DirectionFactory.getInstance ())#rIGHT)) then begin
             ignore ((self#rtsLayer2LogHelper)#buildingRight ());
             if ((!angle > 90) && (!angle < 270)) then begin
-                ignore ((self#rtsLayer2LogHelper)#buildingChaseDown (self, !angle));
-                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey (self, (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
+                ignore ((self#rtsLayer2LogHelper)#buildingChaseDown ((Obj.magic self), !angle));
+                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
                 if (!angle > 225) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
             end else begin
-                ignore ((self#rtsLayer2LogHelper)#buildingChaseUp (self, !angle));
-                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey (self, (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))));
+                ignore ((self#rtsLayer2LogHelper)#buildingChaseUp ((Obj.magic self), !angle));
+                ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))));
                 if ((!angle < 315) && (!angle > 180)) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
@@ -270,12 +269,12 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
-    method getSurroundingGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getSurroundingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
         let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
         ignore ((self#geographicMapCellPositionAreaBase)#update (!geographicMapInterface));
-        (((self#geographicMapCellPositionAreaBase)#getSurroundingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)
+        (Obj.magic (((self#geographicMapCellPositionAreaBase)#getSurroundingGeographicMapCellPositionList ())))
         end [@@warning "-7"]
     
 
@@ -301,13 +300,13 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         begin
         (try
             let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref ((((Obj.magic destroyedEvent)#getLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-            if ((Obj.repr !layerInterface) == (Obj.repr self)) then begin
-                ignore ((DestroyedEventHandler.getInstance ())#removeListener (self));
+            if ((Obj.repr !layerInterface) == (Obj.repr (Obj.magic self))) then begin
+                ignore ((DestroyedEventHandler.getInstance ())#removeListener ((Obj.magic self)));
                 let waypoint : WaypointBase.waypointBase ref = ref (((Obj.magic ((self#getWaypointBehavior ())#getWaypoint ())) :> WaypointBase.waypointBase)) in ();
                 ignore (!waypoint#reset ())
             end
         with e -> begin
-            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, "onDestroyed", e))
+            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "onDestroyed", e))
         end)
         end [@@warning "-7-20"]
 
@@ -330,11 +329,11 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
   end
 let () = java_register_constructor "AdvancedRTSGameLayer" (fun arguments -> Obj.repr (new advancedRTSGameLayer (Obj.obj arguments)))
 
-let createSimulated () =
+let createSimulated : 'return. unit -> 'return = fun () ->
         begin
         let nullAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface ref = ref (((NullAnimationFactory.getFactoryInstance ()) :> AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface)) in ();
         let nullIndexedAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface ref = ref (((NullIndexedAnimationFactory.getFactoryInstance ()) :> AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface)) in ();
-        (new advancedRTSGameLayer ((Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()), (AdvancedRTSProperties.createPropertiesSimulated ()), (GroupFactory.getInstance ())#nULL_GROUP_ARRAY, (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, (Health.get_nULL_HEALTH ()), (NullRTSFormInputFactory.getInstance ()), !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, (NullIndexedAnimationFactory.getFactoryInstance ()), (RectangleFactory.get_sINGLETON ()), 0, 0, (new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ())))
+        (Obj.magic ((new advancedRTSGameLayer ((Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) : NullPathFindingLayer.nullPathFindingLayer :> PathFindingLayerInterface.pathFindingLayerInterface), (AdvancedRTSProperties.createPropertiesSimulated ()), (GroupFactory.getInstance ())#nULL_GROUP_ARRAY, (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, (Health.get_nULL_HEALTH ()), (NullRTSFormInputFactory.getInstance ()), !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, (NullIndexedAnimationFactory.getFactoryInstance ()), (RectangleFactory.get_sINGLETON ()), 0, 0, ((new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ()) : TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition :> ViewPositionBase.viewPositionBase)))))
         end
 let () = java_register_static "AdvancedRTSGameLayer.createSimulated" (fun arguments -> Obj.repr (createSimulated (Obj.obj arguments)))
 

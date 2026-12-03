@@ -29,10 +29,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.communication.sql.AbSqlBean *)
 (* import org.allbinary.logic.string.StringMaker *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class downloadItemsEntity () =
   object (self)
-    inherit AbSqlBean.abSqlBean ((new InventoryDbInitInfo.inventoryDbInitInfo ())) as super
+    inherit AbSqlBean.abSqlBean (((new InventoryDbInitInfo.inventoryDbInitInfo ()) : InventoryDbInitInfo.inventoryDbInitInfo :> DbConnectionInfo.dbConnectionInfo)) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -50,12 +52,12 @@ class downloadItemsEntity () =
         begin
         (try
             ignore (super#insert ((Obj.magic values)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, iNSERT))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, iNSERT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
@@ -64,13 +66,13 @@ class downloadItemsEntity () =
     method delete ((value : string)) : unit =
         begin
         (try
-            ignore (super#deleteWhere ((DownloadItemData.get_iD ()), value));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, (self#commonStrings)#delete))
+            ignore (super#deleteWhere_j2 ((DownloadItemData.get_iD ()), value));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#delete, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
         end)
         end [@@warning "-7"]
@@ -78,29 +80,62 @@ class downloadItemsEntity () =
 
     method update ((updatedValues : java_hash_map)) : unit =
         begin
-        ignore (super#updateWhere ((DownloadItemData.get_iD ()), (Obj.magic (updatedValues#get ((DownloadItemData.get_iD ())))), updatedValues))
+        ignore (super#updateWhere_j3 ((DownloadItemData.get_iD ()), (Obj.magic (updatedValues#get ((DownloadItemData.get_iD ())))), updatedValues))
         end [@@warning "-7"]
     
 
-    method getForItem ((id : string)) : BasicArrayList.basicArrayList =
+    method getForItem : 'return. string -> 'return = fun ((id : string)) ->
         begin
         let returnVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!keysAndValues#put (basicItemData#iD, id));
-        let vector : BasicArrayList.basicArrayList ref = ref (((super#getRows (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
+        let vector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!vector#size ())) in ();
         for index = 0 to !size - 1 do
             let hashMap : java_hash_map ref = ref (((Obj.magic (!vector#get (index))) :> java_hash_map)) in ();
             ignore (!returnVector#add ((new DownloadableItem.downloadableItem (!hashMap))))
         done;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Found: " ^ java_string_of (Obj.repr (!size))), self, "getForItem"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Found: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "getForItem"))
         end;
-        (!returnVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!returnVector))
+        end [@@warning "-7"]
+
+    method getForItem_j1 : 'return. string -> 'return = fun ((id : string)) ->
+        begin
+        let returnVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        ignore (!keysAndValues#put (basicItemData#iD, id));
+        let vector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!vector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let hashMap : java_hash_map ref = ref (((Obj.magic (!vector#get (index))) :> java_hash_map)) in ();
+            ignore (!returnVector#add ((new DownloadableItem.downloadableItem (!hashMap))))
+        done;
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Found: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "getForItem"))
+        end;
+        (Obj.magic (!returnVector))
         end [@@warning "-7"]
     
 
-    (* Java overload getForItem(String, String) is not converted: OCaml has one method per name *)
+    method getForItem_j2 : 'return. string * string -> 'return = fun ((id : string), (downloadItemId : string)) ->
+        begin
+        let returnVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        ignore (!keysAndValues#put (basicItemData#iD, id));
+        ignore (!keysAndValues#put ((DownloadItemData.get_iD ()), downloadItemId));
+        let vector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!vector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let hashMap : java_hash_map ref = ref (((Obj.magic (!vector#get (index))) :> java_hash_map)) in ();
+            ignore (!returnVector#add ((new DownloadableItem.downloadableItem (!hashMap))))
+        done;
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Found: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "getForItem"))
+        end;
+        (Obj.magic (!returnVector))
+        end [@@warning "-7"]
     
 
     method createTableStatement () : string =
@@ -112,7 +147,7 @@ class downloadItemsEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
         end [@@warning "-7"]

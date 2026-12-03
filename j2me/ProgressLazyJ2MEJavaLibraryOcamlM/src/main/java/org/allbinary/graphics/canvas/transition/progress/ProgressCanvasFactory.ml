@@ -26,13 +26,14 @@ let pROGRESS_FORM_SCREEN : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#
 let get_pROGRESS_FORM_SCREEN () = !pROGRESS_FORM_SCREEN
 let set_pROGRESS_FORM_SCREEN value' = pROGRESS_FORM_SCREEN := value'
 let () = java_register_static "ProgressCanvasFactory.get_pROGRESS_FORM_SCREEN" (fun _ -> Obj.repr (get_pROGRESS_FORM_SCREEN ()))
+let () = java_register_static "ProgressCanvasFactory.set_pROGRESS_FORM_SCREEN" (fun value' -> set_pROGRESS_FORM_SCREEN (Obj.obj value'); Obj.repr ())
 
-let getInstance () : ProgressCanvas.progressCanvas =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !pROGRESS_FORM_SCREEN) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            pROGRESS_FORM_SCREEN := (new LazyProgressCanvas.lazyProgressCanvas ((StringUtil.getInstance ())#eMPTY_STRING, (BasicColorFactory.getInstance ())#bLACK, (BasicColorFactory.getInstance ())#wHITE))
+            pROGRESS_FORM_SCREEN := (Obj.repr ((new LazyProgressCanvas.lazyProgressCanvas ((StringUtil.getInstance ())#eMPTY_STRING, (BasicColorFactory.getInstance ())#bLACK, (BasicColorFactory.getInstance ())#wHITE))))
         end;
-        ((Obj.magic !pROGRESS_FORM_SCREEN) :> ProgressCanvas.progressCanvas)
+        (Obj.magic ((Obj.magic !pROGRESS_FORM_SCREEN)))
         end
 
 let () = java_register_static "ProgressCanvasFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
@@ -46,9 +47,9 @@ class progressCanvasFactory () =
   end
 let () = java_register_constructor "ProgressCanvasFactory" (fun arguments -> Obj.repr (new progressCanvasFactory (Obj.obj arguments)))
 
-let getLazyInstance () : PaintableInterface.paintableInterface =
+let getLazyInstance : 'return. unit -> 'return = fun () ->
         begin
-        ((getInstance ()) :> PaintableInterface.paintableInterface)
+        (Obj.magic ((getInstance ())))
         end
 let () = java_register_static "ProgressCanvasFactory.getLazyInstance" (fun arguments -> Obj.repr (getLazyInstance (Obj.obj arguments)))
 

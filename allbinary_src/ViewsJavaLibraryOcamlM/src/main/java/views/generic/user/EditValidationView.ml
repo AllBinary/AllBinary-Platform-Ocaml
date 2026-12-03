@@ -25,10 +25,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class editValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit UserView.userView (transformInfoInterface)
+    inherit UserView.userView (transformInfoInterface) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -40,28 +42,28 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
         begin
         (try
             if ((Obj.repr ((UserName.getInstance ())#isValid (((self#getWeblisketSession ())#getUserName ())))) == (Obj.repr false)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Failed to validate username", self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Failed to validate username", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
             (self#set_user) (((UserEntityFactory.getInstance ())#getUser (((self#getWeblisketSession ())#getUserName ()))));
             if ((self#user) == (Obj.magic 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("User does not exist", self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("User does not exist", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
             if ((Obj.repr ((self#user)#isValid ())) == (Obj.repr false)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("User exists but is invalid - Probably manually modified", self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("User exists but is invalid - Probably manually modified", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -74,27 +76,27 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if ((Obj.repr ((UserName.getInstance ())#isValid (((self#getWeblisketSession ())#getUserName ())))) == (Obj.repr false)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Failed to validate username", self, "validationInfo()"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Failed to validate username", (Obj.magic self), "validationInfo()"))
                 end;
                 ignore (!stringBuffer#append ("Session User Name is not valid - Your session data has been logged!"))
             end;
             if ((self#user) == (Obj.magic 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("User does not exist", self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("User does not exist", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 ignore (!stringBuffer#append ("User profile does not exist - Your session data has been logged!"))
             end;
             if ((Obj.repr ((self#user)#isValid ())) == (Obj.repr false)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("User exists but is invalid - Probably manually modified", self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("User exists but is invalid - Probably manually modified", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 ignore (!stringBuffer#append (((self#user)#validationInfo ())))
             end;
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Getting Validation Info"
         end)
@@ -111,6 +113,12 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
         begin
         (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7-20"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
+        end [@@warning "-7"]
 
     initializer
       begin

@@ -39,10 +39,10 @@ class aBHashMap () =
         end [@@warning "-7"]
     
 
-    method get : 'any1. 'any1 -> V.v = fun (key) ->
+    method get : 'any1 'return. 'any1 -> 'return = fun (key) ->
         let key = Obj.repr key in
         begin
-        ((super#get (key)) :> V.v)
+        (Obj.magic ((super#get (key))))
         end [@@warning "-7"]
     
 
@@ -53,11 +53,11 @@ class aBHashMap () =
         end [@@warning "-7"]
     
 
-    method put : 'any1 'any2. 'any1 * 'any2 -> V.v = fun (key, value) ->
+    method put : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (key, value) ->
         let key = Obj.repr key in
         let value = Obj.repr value in
         begin
-        ((super#put ((Obj.magic key), (Obj.magic value))) :> V.v)
+        (Obj.magic ((super#put ((Obj.magic key), (Obj.magic value)))))
         end [@@warning "-7-20"]
     
 
@@ -68,10 +68,10 @@ class aBHashMap () =
         end [@@warning "-7-20"]
     
 
-    method remove : 'any1. 'any1 -> V.v = fun (key) ->
+    method remove : 'any1 'return. 'any1 -> 'return = fun (key) ->
         let key = Obj.repr key in
         begin
-        ((super#remove (key)) :> V.v)
+        (Obj.magic ((super#remove (key))))
         end [@@warning "-7"]
     
 
@@ -100,19 +100,19 @@ class aBHashMap () =
         end [@@warning "-7"]
     
 
-    method getOrDefault : 'any1 'any2. 'any1 * 'any2 -> V.v = fun (key, defaultValue) ->
+    method getOrDefault : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (key, defaultValue) ->
         let key = Obj.repr key in
         let defaultValue = Obj.repr defaultValue in
         begin
-        ((super#getOrDefault (key, (Obj.magic defaultValue))) :> V.v)
+        (Obj.magic ((super#getOrDefault (key, (Obj.magic defaultValue)))))
         end [@@warning "-7-20"]
     
 
-    method putIfAbsent : 'any1 'any2. 'any1 * 'any2 -> V.v = fun (key, value) ->
+    method putIfAbsent : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (key, value) ->
         let key = Obj.repr key in
         let value = Obj.repr value in
         begin
-        ((super#putIfAbsent ((Obj.magic key), (Obj.magic value))) :> V.v)
+        (Obj.magic ((super#putIfAbsent ((Obj.magic key), (Obj.magic value)))))
         end [@@warning "-7-20"]
     
 

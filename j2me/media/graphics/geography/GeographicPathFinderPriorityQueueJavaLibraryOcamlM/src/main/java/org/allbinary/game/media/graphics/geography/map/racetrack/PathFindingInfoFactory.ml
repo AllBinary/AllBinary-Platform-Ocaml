@@ -32,6 +32,7 @@ let mAX : int ref = ref (32768)
 let get_mAX () = !mAX
 let set_mAX value' = mAX := value'
 let () = java_register_static "PathFindingInfoFactory.get_mAX" (fun _ -> Obj.repr (get_mAX ()))
+let () = java_register_static "PathFindingInfoFactory.set_mAX" (fun value' -> set_mAX (Obj.obj value'); Obj.repr ())
 
 let initMax ((max : int)) : unit =
         begin
@@ -51,15 +52,15 @@ class pathFindingInfoFactory () =
     
     
 
-    method getInstancePathFindingInfo : 'any1. 'any1 * int array array -> PathFindingInfo.pathFindingInfo = fun (geographicMapInterface, (mapArray : int array array)) ->
+    method getInstancePathFindingInfo : 'any1 'return. 'any1 * int array array -> 'return = fun (geographicMapInterface, (mapArray : int array array)) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
-        let pathFindingInfo_arg : PathFindingInfo.pathFindingInfo ref = ref (((new PathFindingInfo.pathFindingInfo ((pathFindingInfo#getPathFindingNodeCostInfoFactoryInterface ()), (new BasicArrayListS.basicArrayListS (1)), (new BasicArrayListS.basicArrayListS (1)))) :> PathFindingInfo.pathFindingInfo)) in ();
+        let pathFindingInfo_arg : PathFindingInfo.pathFindingInfo ref = ref (((new PathFindingInfo.pathFindingInfo ((pathFindingInfo#getPathFindingNodeCostInfoFactoryInterface ()), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList))) :> PathFindingInfo.pathFindingInfo)) in ();
         ignore ((RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ())#init ());
         (self#init ((Obj.magic geographicMapInterface), !pathFindingInfo_arg, mapArray));
         ignore ((Obj.magic pathFinder)#init ((Obj.magic geographicMapInterface)));
         ignore (!pathFindingInfo_arg#setPathFinder ((Obj.magic pathFinder)));
-        (!pathFindingInfo_arg :> PathFindingInfo.pathFindingInfo)
+        (Obj.magic (!pathFindingInfo_arg))
         end [@@warning "-7-20"]
     
 
@@ -98,7 +99,7 @@ class pathFindingInfoFactory () =
         ();
         ();
         ();
-        pathFindingInfo <- (new PathFindingInfo.pathFindingInfo ((Obj.obj (java_new "PathFindingNodeCostInfoFactory" (Obj.repr (!mAX)))), (new BasicArrayListS.basicArrayListS (1)), (new BasicArrayListS.basicArrayListS (1))));
+        pathFindingInfo <- (new PathFindingInfo.pathFindingInfo ((Obj.obj (java_new "PathFindingNodeCostInfoFactory" (Obj.repr (!mAX)))), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList)));
         pathFinder <- Obj.repr ((Obj.obj (java_new "PathFinder" (Obj.repr ()))))
       end
   end [@@warning "-20"]
@@ -108,9 +109,9 @@ let instance = (new pathFindingInfoFactory ())
 let get_instance () = instance
 let () = java_register_static "PathFindingInfoFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PathFindingInfoFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -72,7 +72,7 @@ class virtual itemInterface =
     method virtual getLargeImage : unit -> string
     method virtual getTimeEntered : unit -> string
     method virtual getLastModified : unit -> string
-    method virtual getPrice : unit -> Money.money
+    method virtual getPrice : 'return . unit -> 'return
     method virtual getComment : unit -> string
     method virtual getCustoms : unit -> string
     method virtual getDownloads : unit -> string
@@ -80,7 +80,7 @@ class virtual itemInterface =
     method virtual getOptions : unit -> string
     method virtual getPermissions : unit -> string
     method virtual getSpecials : unit -> string
-    method virtual getTotal : unit -> Money.money
+    method virtual getTotal : 'return . unit -> 'return
   end
 
 

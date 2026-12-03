@@ -25,8 +25,9 @@ open Allbinary_java [@@warning "-33"]
 class virtual advertisementAreasEntityInterface =
   object
     inherit BasicDataTableInterface.basicDataTableInterface
-    method virtual get : string -> BasicArrayList.basicArrayList
-    (* Java overload get(String, String) is not converted: OCaml has one method per name *)
+    method virtual get : 'return . string -> 'return
+    method virtual get_j1 : 'return . string -> 'return
+    method virtual get_j2 : 'return . string * string -> 'return
     method virtual delete : string -> unit
     method virtual insert : 'any1 . 'any1 -> unit
     method virtual update : java_hash_map -> unit

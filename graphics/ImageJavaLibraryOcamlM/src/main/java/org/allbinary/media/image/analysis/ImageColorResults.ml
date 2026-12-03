@@ -29,9 +29,9 @@ class imageColorResults () =
     
     
 
-    method getColorRange () : ColorRange.colorRange =
+    method getColorRange : 'return. unit -> 'return = fun () ->
         begin
-        (colorRange :> ColorRange.colorRange)
+        (Obj.magic (colorRange))
         end
     
 
@@ -42,9 +42,9 @@ class imageColorResults () =
         end [@@warning "-20"]
     
 
-    method getColorAverage () : ColorAverage.colorAverage =
+    method getColorAverage : 'return. unit -> 'return = fun () ->
         begin
-        (colorAverage :> ColorAverage.colorAverage)
+        (Obj.magic (colorAverage))
         end
     
 
@@ -60,9 +60,9 @@ class imageColorResults () =
         colorAverage <- ((Obj.magic 0) :> ColorAverage.colorAverage);
         ();
         (self#setColorRange ((new ColorRange.colorRange ())));
-        ignore ((self#getColorRange ())#setMaxRed ((-1)));
-        ignore ((self#getColorRange ())#setMaxGreen ((-1)));
-        ignore ((self#getColorRange ())#setMaxBlue ((-1)));
+        ignore ((self#getColorRange ())#setMaxRed ((- 1)));
+        ignore ((self#getColorRange ())#setMaxGreen ((- 1)));
+        ignore ((self#getColorRange ())#setMaxBlue ((- 1)));
         ignore ((self#getColorRange ())#setMinRed (256));
         ignore ((self#getColorRange ())#setMinGreen (256));
         ignore ((self#getColorRange ())#setMinBlue (256));

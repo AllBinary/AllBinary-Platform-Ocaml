@@ -32,9 +32,9 @@ class imageAnalysisResults () =
     
     
 
-    method getImageColorRangeResults () : ImageColorRangeResults.imageColorRangeResults =
+    method getImageColorRangeResults : 'return. unit -> 'return = fun () ->
         begin
-        (imageColorRangeResults :> ImageColorRangeResults.imageColorRangeResults)
+        (Obj.magic (imageColorRangeResults))
         end
     
 
@@ -57,9 +57,9 @@ class imageAnalysisResults () =
         end
     
 
-    method getImageColorResults () : ImageColorResults.imageColorResults =
+    method getImageColorResults : 'return. unit -> 'return = fun () ->
         begin
-        (imageColorResults :> ImageColorResults.imageColorResults)
+        (Obj.magic (imageColorResults))
         end
     
 

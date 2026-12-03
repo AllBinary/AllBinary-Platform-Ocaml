@@ -31,16 +31,27 @@ class visitorFileFilter ((booleanVisitorInterface_arg : VisitorInterface.visitor
     
     
 
-    method accept : 'any1. 'any1 -> bool = fun (file) ->
-        let file = Obj.repr file in
+    method accept ((file : java_file)) : bool =
         begin
-        let abFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr ((Obj.magic file))))))) in ();
-        let isFileAcceptable : bool ref = ref ((((Obj.magic (booleanVisitorInterface#visit ((Obj.magic !abFile)))))#booleanValue ())) in ();
-        (!isFileAcceptable || ((Obj.magic file)#isDirectory ()))
-        end [@@warning "-20"]
+        let abFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (file)))))) in ();
+        let isFileAcceptable : bool ref = ref ((java_boolean_value (Obj.repr ((Obj.magic (booleanVisitorInterface#visit ((Obj.magic !abFile)))))))) in ();
+        (!isFileAcceptable || (file#isDirectory ()))
+        end
+
+    method accept_j1_File ((file : java_file)) : bool =
+        begin
+        let abFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (file)))))) in ();
+        let isFileAcceptable : bool ref = ref ((java_boolean_value (Obj.repr ((Obj.magic (booleanVisitorInterface#visit ((Obj.magic !abFile)))))))) in ();
+        (!isFileAcceptable || (file#isDirectory ()))
+        end
     
 
-    (* Java overload accept(AbFile) is not converted: OCaml has one method per name *)
+    method accept_j1_AbFile : 'any1. 'any1 -> bool = fun (file) ->
+        let file = Obj.repr file in
+        begin
+        let isFileAcceptable : bool ref = ref ((java_boolean_value (Obj.repr ((Obj.magic (booleanVisitorInterface#visit ((Obj.magic file)))))))) in ();
+        (!isFileAcceptable || ((Obj.magic file)#isDirectory ()))
+        end [@@warning "-20"]
 
     initializer
       begin

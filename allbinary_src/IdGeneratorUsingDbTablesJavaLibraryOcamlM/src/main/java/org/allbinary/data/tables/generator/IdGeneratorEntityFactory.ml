@@ -21,15 +21,15 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 
 
-let getInstance () : IdGeneratorEntityInterface.idGeneratorEntityInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         (try
-            ((Obj.magic (new IdGeneratorEntity.idGeneratorEntity ())) :> IdGeneratorEntityInterface.idGeneratorEntityInterface)
+            (Obj.magic ((Obj.magic (new IdGeneratorEntity.idGeneratorEntity ()))))
         with e -> begin
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "ServerLicenseRequestEntityFactory", !commonStrings#gET_INSTANCE, e));
-            ((Obj.magic 0) :> IdGeneratorEntityInterface.idGeneratorEntityInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
 

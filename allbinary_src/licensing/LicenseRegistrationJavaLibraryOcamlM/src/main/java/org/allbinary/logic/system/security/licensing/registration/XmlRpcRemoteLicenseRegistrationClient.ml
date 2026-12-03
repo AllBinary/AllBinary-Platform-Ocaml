@@ -17,6 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
+(* import org.allbinary.logic.string.StringUtil *)
 (* import java.io.IOException *)
 (* import org.apache.xmlrpc.XmlRpcClient *)
 (* import org.apache.xmlrpc.XmlRpcException *)
@@ -43,7 +44,7 @@ class xmlRpcRemoteLicenseRegistrationClient ((clientInfo : AbeClientInformationI
     
     
 
-    method get : 'any1 'any2. 'any1 * 'any2 -> Obj.t = fun (anyType, cryptInterface) ->
+    method get_j2 : 'any1 'any2. 'any1 * 'any2 -> Obj.t = fun (anyType, cryptInterface) ->
         let anyType = Obj.repr anyType in
         let cryptInterface = Obj.repr cryptInterface in
         try
@@ -55,23 +56,23 @@ class xmlRpcRemoteLicenseRegistrationClient ((clientInfo : AbeClientInformationI
             ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((self#getServer ()))))));
             ignore (!stringBuffer#append (SEP));
             ignore (!stringBuffer#append (!server));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((CommonLabels.getInstance ())#sTART_LABEL)) ^ (java_string_of (Obj.repr !stringBuffer))), self, (self#commonStrings)#gET));
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART_LABEL ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), (self#commonStrings)#gET));
             let param : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             let serverUrl : string ref = ref (((self#getClientInfo ())#getLicenseServer ((self#getServer ())))) in ();
             let index : int ref = ref ((java_string_last_index_of !serverUrl (Obj.repr ("/")))) in ();
             serverUrl := ((String.sub !serverUrl (0) (((!index + 1)) - (0))) ^ pAGE);
             let xmlRpcClient : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "XmlRpcClient" (Obj.repr (!serverUrl)))))) in ();
             ignore (self#setClient ((Obj.magic !xmlRpcClient)));
-            ignore ((Obj.magic !xmlRpcClient)#setBasicAuthentication ((Obj.magic 0), (Obj.magic 0)));
+            ignore ((Obj.magic !xmlRpcClient)#setBasicAuthentication ((StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING));
             let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic anyType))) in ();
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (cLIENT_INFO)) ^ (java_string_of (Obj.repr (Obj.magic !hashtable)))), self, (self#commonStrings)#gET));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (cLIENT_INFO)) ^ (java_string_of (Obj.repr (Obj.magic !hashtable)))), (Obj.magic self), (self#commonStrings)#gET));
             ignore (!param#add ((Obj.magic !hashtable)));
-            let result : Obj.t ref = ref ((Obj.repr ((Obj.magic !xmlRpcClient)#execute ((self#getRemoteMethod ()), !param, (Obj.magic cryptInterface))))) in ();
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (rESULT)) ^ (java_string_of (Obj.repr !result))), self, (self#commonStrings)#gET));
-            isOnline <- true;
+            let result : Obj.t ref = ref ((Obj.repr ((Obj.magic !xmlRpcClient)#executeWithCrypt ((self#getRemoteMethod ()), !param, (Obj.magic cryptInterface))))) in ();
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (rESULT)) ^ (java_string_of (Obj.repr !result))), (Obj.magic self), (self#commonStrings)#gET));
+            XmlRpcAbeClient.set_isOnline (true);
             (Obj.repr (!result))
         with e -> begin
-            ignore ((Obj.magic logUtil)#putF ((tRYING_OTHER_SERVERS + ((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))), self, (self#commonStrings)#gET));
+            ignore ((Obj.magic logUtil)#putF ((tRYING_OTHER_SERVERS + ((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))), (Obj.magic self), (self#commonStrings)#gET));
             if (not ((Printexc.to_string e)#startsWith (hOST_NOT_RESOLVED))) then begin
                 raise (Java_return (Obj.repr ((self#tryAnother (anyType)))))
             end else begin

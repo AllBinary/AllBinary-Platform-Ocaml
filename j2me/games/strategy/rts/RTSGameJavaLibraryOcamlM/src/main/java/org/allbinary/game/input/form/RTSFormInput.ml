@@ -38,7 +38,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory *)
 (* import org.allbinary.util.ABHashtable *)
 
-class rTSFormInput (groupInterfaceArray_arg) =
+class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
@@ -52,9 +52,9 @@ class rTSFormInput (groupInterfaceArray_arg) =
     val mutable newUnconstructedRTSLayerInterfaceArray : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer array = (Obj.magic 0)
     method newUnconstructedRTSLayerInterfaceArray = newUnconstructedRTSLayerInterfaceArray
     method set_newUnconstructedRTSLayerInterfaceArray value' = newUnconstructedRTSLayerInterfaceArray <- value'
-    val mutable groupInterfaceArray : Obj.t = Obj.repr 0
-    method groupInterfaceArray : 'r. 'r = Obj.magic groupInterfaceArray
-    method set_groupInterfaceArray : 'v. 'v -> unit = fun value' -> groupInterfaceArray <- Obj.repr value'
+    val mutable groupInterfaceArray : Group.group array = (Obj.magic 0)
+    method groupInterfaceArray = groupInterfaceArray
+    method set_groupInterfaceArray value' = groupInterfaceArray <- value'
     val mutable selectedGeographicCellPosition : GeographicMapCellPosition.geographicMapCellPosition = (Obj.magic 0)
     method selectedGeographicCellPosition = selectedGeographicCellPosition
     method set_selectedGeographicCellPosition value' = selectedGeographicCellPosition <- value'
@@ -142,7 +142,7 @@ class rTSFormInput (groupInterfaceArray_arg) =
         let rtsPlayerLayerInterface = Obj.repr rtsPlayerLayerInterface in
         let point = Obj.repr point in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Point: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic point))))))), self, "getItemAt"));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Point: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic point))))))), (Obj.magic self), "getItemAt"));
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
         (Obj.magic ((!scrollSelectionForm#getSelectedItem ((Obj.magic point)))))
         end [@@warning "-20"]
@@ -152,13 +152,13 @@ class rTSFormInput (groupInterfaceArray_arg) =
         let rtsPlayerLayerInterface = Obj.repr rtsPlayerLayerInterface in
         let point = Obj.repr point in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Point: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic point))))))), self, "getItemAt"));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Point: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic point))))))), (Obj.magic self), "getItemAt"));
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
         (!scrollSelectionForm#getSelectedIndexForPoint ((Obj.magic point)))
         end [@@warning "-20"]
     
 
-    method getInstance : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer = fun (layerManager, aItem, geographicMapCellPosition) ->
+    method getInstance : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (layerManager, aItem, geographicMapCellPosition) ->
         let layerManager = Obj.repr layerManager in
         let aItem = Obj.repr aItem in
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
@@ -171,21 +171,21 @@ class rTSFormInput (groupInterfaceArray_arg) =
             ignore ((Obj.magic hashtable)#put ((AllBinaryGameLayerManager.get_iD ()), (Obj.magic layerManager)));
             raise (Java_return (Obj.repr ((Obj.magic (!layerInterfaceFactoryInterface#getNextInstance ((self#getHashtable ()), (!cellPoint#getX ()), (!cellPoint#getY ()), (!cellPoint#getZ ())))))))
         end;
-        ((CollidableDestroyableDamageableLayer.getNullInstance ()) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)
+        (Obj.magic ((CollidableDestroyableDamageableLayer.getNullInstance ())))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getSelectedGeographicCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getSelectedGeographicCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (selectedGeographicCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (selectedGeographicCellPosition))
         end
     
 
     method setSelectedGeographicCellPosition : 'any1. 'any1 -> unit = fun (selectedGeographicCellPosition_arg) ->
         let selectedGeographicCellPosition_arg = Obj.repr selectedGeographicCellPosition_arg in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Selected GeographicMapCellPosition: "))#append ((java_string_of (Obj.repr (Obj.magic selectedGeographicCellPosition_arg))))))), self, "setSelectedGeographicCellPosition"));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Selected GeographicMapCellPosition: "))#append ((java_string_of (Obj.repr (Obj.magic selectedGeographicCellPosition_arg))))))), (Obj.magic self), "setSelectedGeographicCellPosition"));
         selectedGeographicCellPosition <- (Obj.magic selectedGeographicCellPosition_arg)
         end [@@warning "-20"]
     
@@ -248,7 +248,7 @@ class rTSFormInput (groupInterfaceArray_arg) =
         for index = 0 to !size - 1 do
             newUnconstructedRTSLayerInterfaceArray.(index) <- ((CollidableDestroyableDamageableLayer.getNullInstance ()) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)
         done;
-        groupInterfaceArray <- Obj.repr (groupInterfaceArray_arg);
+        groupInterfaceArray <- groupInterfaceArray_arg;
         ignore ((Obj.magic hashtable)#put ((DirectionFactory.getInstance ())#nAME, (DirectionFactory.getInstance ())#dOWN));
         if (groupInterfaceArray_arg != (Obj.magic 0)) then begin
             ignore ((Obj.magic hashtable)#put (groupCommonFactory#iD, groupInterfaceArray_arg))

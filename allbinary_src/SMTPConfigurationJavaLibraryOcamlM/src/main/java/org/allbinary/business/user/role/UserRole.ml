@@ -37,9 +37,9 @@ class userRole ((aBasicUserRole : BasicUserRole.basicUserRole), aUserFactoryInte
         end
     
 
-    method getBasicUserRole () : BasicUserRole.basicUserRole =
+    method getBasicUserRole : 'return. unit -> 'return = fun () ->
         begin
-        (basicUserRole :> BasicUserRole.basicUserRole)
+        (Obj.magic (basicUserRole))
         end
     
 

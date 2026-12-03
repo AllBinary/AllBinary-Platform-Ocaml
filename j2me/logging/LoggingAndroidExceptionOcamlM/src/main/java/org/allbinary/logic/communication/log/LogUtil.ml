@@ -64,7 +64,7 @@ class logUtil () =
         let className : string ref = ref (lABEL) in ();
         className := (java_get_class (Obj.repr anyType));
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
-        ignore ((android.get_util ())#log#i (lABEL, (lOG_SUCCESS ^ !message)))
+        ignore ((Android.get_util ())#log#i (lABEL, (lOG_SUCCESS ^ !message)))
         end
 
     initializer
@@ -82,9 +82,9 @@ let instance = (new logUtil ())
 let get_instance () = instance
 let () = java_register_static "LogUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "LogUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

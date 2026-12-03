@@ -35,9 +35,9 @@ class waypointBehaviorBase () =
     val mutable waypointOverridesAttacking : bool = false
     method waypointOverridesAttacking = waypointOverridesAttacking
     method set_waypointOverridesAttacking value' = waypointOverridesAttacking <- value'
-    val mutable waypoint : WaypointBase.waypointBase = (Obj.magic 0)
-    method waypoint = waypoint
-    method set_waypoint value' = waypoint <- value'
+    val mutable waypoint : Obj.t = Obj.repr 0
+    method waypoint : 'r. 'r = Obj.magic waypoint
+    method set_waypoint : 'v. 'v -> unit = fun value' -> waypoint <- Obj.repr value'
     val mutable steeringVisitorList : BasicArrayList.basicArrayList = (Obj.magic 0)
     method steeringVisitorList = steeringVisitorList
     method set_steeringVisitorList value' = steeringVisitorList <- value'
@@ -62,28 +62,28 @@ class waypointBehaviorBase () =
         end [@@warning "-20"]
     
 
-    method getOwnedWaypointList () : BasicArrayList.basicArrayList =
+    method getOwnedWaypointList : 'return. unit -> 'return = fun () ->
         begin
-        (ownedWaypointList :> BasicArrayList.basicArrayList)
+        (Obj.magic (ownedWaypointList))
         end
     
 
-    method getWaypoint () : WaypointBase.waypointBase =
+    method getWaypoint : 'return. unit -> 'return = fun () ->
         begin
-        (waypoint :> WaypointBase.waypointBase)
+        (Obj.magic ((Obj.magic waypoint)))
         end
     
 
     method setWaypoint : 'any1. 'any1 -> unit = fun (waypoint_arg) ->
         let waypoint_arg = Obj.repr waypoint_arg in
         begin
-        waypoint <- (Obj.magic waypoint_arg)
+        waypoint <- Obj.repr ((Obj.magic waypoint_arg))
         end [@@warning "-20"]
     
 
-    method getSteeringVisitorList () : BasicArrayList.basicArrayList =
+    method getSteeringVisitorList : 'return. unit -> 'return = fun () ->
         begin
-        (steeringVisitorList :> BasicArrayList.basicArrayList)
+        (Obj.magic (steeringVisitorList))
         end
     
 
@@ -105,7 +105,7 @@ class waypointBehaviorBase () =
         end [@@warning "-20"]
     
 
-    method getCurrentTargetLayerInterface () : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer =
+    method getCurrentTargetLayerInterface : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -123,13 +123,13 @@ class waypointBehaviorBase () =
         end
     
 
-    method getCurrentPathGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getCurrentPathGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getCurrentGeographicMapCellHistory () : GeographicMapCellHistory.geographicMapCellHistory =
+    method getCurrentGeographicMapCellHistory : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -141,7 +141,7 @@ class waypointBehaviorBase () =
         end
     
 
-    method getNextUnvisitedPathGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getNextUnvisitedPathGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -159,7 +159,7 @@ class waypointBehaviorBase () =
         end [@@warning "-20"]
     
 
-    method getWaypointPathsList () : BasicArrayList.basicArrayList =
+    method getWaypointPathsList : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -192,12 +192,12 @@ class waypointBehaviorBase () =
       begin
         ();
         waypointOverridesAttacking <- true;
-        waypoint <- ((WaypointBase.get_nULL_WAYPOINT_BASE ()) :> WaypointBase.waypointBase);
+        waypoint <- (Obj.repr (Obj.magic (java_call_static "WaypointBase.get_nULL_WAYPOINT_BASE" (Obj.repr ()))));
         steeringVisitorList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ownedWaypointList <- (new BasicArrayListS.basicArrayListS (1))
+        ownedWaypointList <- ((new BasicArrayListS.basicArrayListS (1)) :> BasicArrayList.basicArrayList)
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "WaypointBehaviorBase" (fun arguments -> Obj.repr (new waypointBehaviorBase (Obj.obj arguments)))
 
 

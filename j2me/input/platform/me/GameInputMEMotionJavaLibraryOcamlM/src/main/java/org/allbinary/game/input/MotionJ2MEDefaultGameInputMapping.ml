@@ -62,16 +62,16 @@ class motionJ2MEDefaultGameInputMapping () =
         ignore (!inputToGameKeyMapping#add (!gameKeyFactory#lEFT, (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ())))#lEFT));
         ignore (!inputToGameKeyMapping#add (!gameKeyFactory#rIGHT, (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ())))#rIGHT));
         let basicTouchInputFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ()))))) in ();
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#uP, (Obj.magic !basicTouchInputFactory)#uP));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#lEFT, (Obj.magic !basicTouchInputFactory)#lEFT));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#rIGHT, (Obj.magic !basicTouchInputFactory)#rIGHT));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#dOWN, (Obj.magic !basicTouchInputFactory)#dOWN));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM0, (Obj.magic !basicTouchInputFactory)#sPECIAL_BUTTON_FIVE));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM7, (Obj.magic !basicTouchInputFactory)#sPECIAL_BUTTON_FOUR));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM9, (Obj.magic !basicTouchInputFactory)#sPECIAL_BUTTON_THREE));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM1, (Obj.magic !basicTouchInputFactory)#sPECIAL_BUTTON_TWO));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM3, (Obj.magic !basicTouchInputFactory)#sPECIAL_BUTTON_ONE));
-        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM2, (Obj.magic !basicTouchInputFactory)#sPECIAL_BUTTON_SIX))
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#uP, (Obj.magic (Obj.magic !basicTouchInputFactory))#uP));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#lEFT, (Obj.magic (Obj.magic !basicTouchInputFactory))#lEFT));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#rIGHT, (Obj.magic (Obj.magic !basicTouchInputFactory))#rIGHT));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#dOWN, (Obj.magic (Obj.magic !basicTouchInputFactory))#dOWN));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM0, (Obj.magic (Obj.magic !basicTouchInputFactory))#sPECIAL_BUTTON_FIVE));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM7, (Obj.magic (Obj.magic !basicTouchInputFactory))#sPECIAL_BUTTON_FOUR));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM9, (Obj.magic (Obj.magic !basicTouchInputFactory))#sPECIAL_BUTTON_THREE));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM1, (Obj.magic (Obj.magic !basicTouchInputFactory))#sPECIAL_BUTTON_TWO));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM3, (Obj.magic (Obj.magic !basicTouchInputFactory))#sPECIAL_BUTTON_ONE));
+        ignore (!inputToGameKeyMapping#add (!gameKeyFactory#kEY_NUM2, (Obj.magic (Obj.magic !basicTouchInputFactory))#sPECIAL_BUTTON_SIX))
       end
   end
 let () = java_register_constructor "MotionJ2MEDefaultGameInputMapping" (fun arguments -> Obj.repr (new motionJ2MEDefaultGameInputMapping (Obj.obj arguments)))

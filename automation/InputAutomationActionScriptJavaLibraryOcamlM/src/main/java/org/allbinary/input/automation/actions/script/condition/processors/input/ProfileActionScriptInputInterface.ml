@@ -23,7 +23,7 @@ class virtual profileActionScriptInputInterface =
   object
     inherit ProfileActionScriptProcessorInterface.profileActionScriptProcessorInterface
     method virtual setInputRobotInterface : 'any1 . 'any1 -> unit
-    method virtual getInputRobotInterface : unit -> InputRobotInterface.inputRobotInterface
+    method virtual getInputRobotInterface : 'return . unit -> 'return
     method virtual getTime : unit -> int
     method virtual setTime : int -> unit
   end

@@ -37,6 +37,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
   object (self)
@@ -83,17 +85,17 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
                 ignore (!orderInterface#setPaymentMethod (!paymentGateway));
                 paymentGatewayBoolean := true
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Successfully set PaymentGateway Order: "));
                 ignore (!stringBuffer#append ((!orderInterface#getId ())));
                 ignore (!stringBuffer#append (" to: "));
                 ignore (!stringBuffer#append ((!orderInterface#getPaymentMethod ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "setPaymentGateway()"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "setPaymentGateway()"))
             end;
             !paymentGatewayBoolean
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Failed to set PaymentGateway for Order: "));
                 (try
@@ -106,7 +108,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
                 with ex -> begin
                     ignore (!stringBuffer#append (" Exception Getting"))
                 end);
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), self, "setPaymentGateway()", e))
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "setPaymentGateway()", e))
             end;
             false
         end)
@@ -119,8 +121,8 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
             let order : OrderInterface.orderInterface ref = ref (((weblisketSession#getOrder ()) :> OrderInterface.orderInterface)) in ();
             ignore (!order#setStoreName ((storeFrontInterface#getName ())));
             let result : string ref = ref (((OrderProcessorUtil.getInstance ())#process ((weblisketSession#getUserName ()), (Obj.magic !order)))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Successfully Processed Order: " ^ !result), self, "processOrder()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Successfully Processed Order: " ^ !result), (Obj.magic self), "processOrder()"))
             end;
             !result
         with e -> begin
@@ -132,8 +134,8 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
                 ignore (!stringBuffer#append (" Exception Getting Id"))
             end);
             let error : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#pROCESS, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
             end;
             !error
         end)

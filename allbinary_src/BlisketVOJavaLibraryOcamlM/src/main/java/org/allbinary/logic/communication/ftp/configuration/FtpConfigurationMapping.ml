@@ -48,14 +48,14 @@ class ftpConfigurationMapping ((ftpConfigurationInterface_arg : FtpConfiguration
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!vector#add ((ftpConfigurationInterface#getServer ())));
         ignore (!vector#add ((ftpConfigurationInterface#getUserName ())));
         ignore (!vector#add ((ftpConfigurationInterface#getPassword ())));
         ignore (!vector#add ((ftpConfigurationInterface#getPath ())));
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
 
     initializer

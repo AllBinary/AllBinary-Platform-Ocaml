@@ -21,6 +21,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class categoryPropertiesFactory ((name : string)) =
   object (self)
@@ -35,16 +37,16 @@ class categoryPropertiesFactory ((name : string)) =
     
     
 
-    method getInstance () : CategoryPropertiesInterface.categoryPropertiesInterface =
+    method getInstance : 'return. unit -> 'return = fun () ->
         begin
         (try
-            ((Obj.magic categoryPropertiesInterface) :> CategoryPropertiesInterface.categoryPropertiesInterface)
+            (Obj.magic ((Obj.magic categoryPropertiesInterface)))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eNTITYFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#gET_INSTANCE, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
             end;
-            ((Obj.magic 0) :> CategoryPropertiesInterface.categoryPropertiesInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
 

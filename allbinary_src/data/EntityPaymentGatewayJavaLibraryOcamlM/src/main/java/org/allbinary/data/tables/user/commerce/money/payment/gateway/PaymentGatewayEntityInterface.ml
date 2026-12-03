@@ -25,8 +25,8 @@ open Allbinary_java [@@warning "-33"]
 class virtual paymentGatewayEntityInterface =
   object
     inherit BasicDataTableInterface.basicDataTableInterface
-    method virtual getPaymentGatewayInterface : 'any2 . string * 'any2 -> PaymentGatewayInterface.paymentGatewayInterface
-    method virtual findPaymentTypeVectorByStore : string -> BasicArrayList.basicArrayList
+    method virtual getPaymentGatewayInterface : 'any2 'return . string * 'any2 -> 'return
+    method virtual findPaymentTypeVectorByStore : 'return . string -> 'return
     method virtual remove : 'any2 . string * 'any2 -> unit
     method virtual add : 'any1 . 'any1 -> unit
     method virtual update : 'any1 . 'any1 -> unit

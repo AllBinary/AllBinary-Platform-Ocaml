@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual pointsInterface =
   object
-    method virtual getPoints : unit -> BasicArrayList.basicArrayList
+    method virtual getPoints : 'return . unit -> 'return
     method virtual addPoints : 'any1 . 'any1 -> unit
   end
 

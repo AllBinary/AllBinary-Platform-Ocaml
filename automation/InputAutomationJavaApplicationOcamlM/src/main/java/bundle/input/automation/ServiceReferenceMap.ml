@@ -41,7 +41,7 @@ class serviceReferenceMap (serviceReference_arg) =
 
     method size () : int =
         begin
-        (-1)
+        (- 1)
         end
     
 

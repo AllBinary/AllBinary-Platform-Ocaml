@@ -42,7 +42,7 @@ class anyRandomDropCellPositionGenerator () =
     method update : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_allBinaryGameLayerManager, geographicMapInterface_arg) ->
         let geographicMapInterface_arg = Obj.repr geographicMapInterface_arg in
         begin
-        geographicMapInterface <- (Obj.magic geographicMapInterface_arg);
+        geographicMapInterface <- (Obj.repr ((Obj.magic geographicMapInterface_arg)));
         let basicGeographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((Obj.magic geographicMapInterface_arg)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
         let randomFactory : MyRandomFactory.myRandomFactory ref = ref (((MyRandomFactory.getInstance ()) :> MyRandomFactory.myRandomFactory)) in ();
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface_arg)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();

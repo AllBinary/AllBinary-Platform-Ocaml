@@ -26,6 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPathData *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfoHttpContext ((propertiesHashMap : java_hash_map), pageContext) =
   object (self)
@@ -49,21 +51,21 @@ class transformInfoHttpContext ((propertiesHashMap : java_hash_map), pageContext
         end [@@warning "-7"]
     
 
-    method getTemplateFilePath () : AbPath.abPath =
+    method getTemplateFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath ((self#getPath ()), (self#getTemplateFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath ((self#getPath ()), (self#getTemplateFile ())))))
         end [@@warning "-7"]
     
 
-    method getObjectConfigFilePath () : AbPath.abPath =
+    method getObjectConfigFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath ((self#getPath ()), (self#getObjectConfigFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath ((self#getPath ()), (self#getObjectConfigFile ())))))
         end [@@warning "-7"]
     
 
-    method getDataFilePath () : AbPath.abPath =
+    method getDataFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath ((self#getPath ()), (self#getDataFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath ((self#getPath ()), (self#getDataFile ())))))
         end [@@warning "-7"]
 
     initializer
@@ -71,8 +73,8 @@ class transformInfoHttpContext ((propertiesHashMap : java_hash_map), pageContext
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr propertiesHashMap))), self, (self#commonStrings)#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr propertiesHashMap))), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
         ignore (self#setStoreName ((StringUtil.getInstance ())#eMPTY_STRING))
       end

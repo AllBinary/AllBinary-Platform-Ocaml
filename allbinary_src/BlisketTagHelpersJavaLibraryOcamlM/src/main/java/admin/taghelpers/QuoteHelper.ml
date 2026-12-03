@@ -45,6 +45,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class quoteHelper ((hashMap : java_hash_map), pageContext) =
   object (self)
@@ -121,7 +123,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
             let id : int ref = ref (0) in ();
             let size : int ref = ref ((!vector#size ())) in ();
             for index = 0 to !size - 1 do
-                let nextId : int ref = ref ((((Obj.magic (!vector#get (index))))#intValue ())) in ();
+                let nextId : int ref = ref ((java_int_value (Obj.repr ((Obj.magic (!vector#get (index))))))) in ();
                 if (!id < !nextId) then begin
                     id := !nextId
                 end
@@ -135,8 +137,8 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
                 raise (Failure ("No Quote Request"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "email", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "email", e))
             end;
             "Thank You For Your Business.<p>"
         end)
@@ -148,14 +150,14 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             let success : string ref = ref ((((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ())#dropTable ())) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, (self#commonStrings)#dROP))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), (self#commonStrings)#dROP))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to drop QuoteRequest table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#dROP, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#dROP, e))
             end;
             !error
         end)
@@ -166,14 +168,14 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             let success : string ref = ref ((((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ())#createTable ())) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "create()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "create()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to create new QuoteRequest table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "create()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "create()", e))
             end;
             !error
         end)
@@ -185,14 +187,14 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         (try
             let success : string ref = ref ("Restore Successful") in ();
             let result : string ref = ref (((Obj.magic (java_call_static "AbSqlTableUtil.getInstance" (Obj.repr ())))#restoreTable (((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ()), portion))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "restore()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "restore()"))
             end;
             !result
         with e -> begin
             let error : string ref = ref ("Failed to restore backup") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "restore()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "restore()", e))
             end;
             !error
         end)
@@ -204,14 +206,14 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         (try
             let success : string ref = ref ("Restore Successful") in ();
             let result : string ref = ref (((Obj.magic (java_call_static "AbSqlTableUtil.getInstance" (Obj.repr ())))#backupTable (((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ())))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "backup()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "backup()"))
             end;
             !result
         with e -> begin
             let error : string ref = ref ("Failed to make backup") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "backup()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "backup()", e))
             end;
             !error
         end)
@@ -229,7 +231,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         if (!storeName <> (Obj.magic 0)) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end else begin
-            storeFrontInterface <- (new StoreFront.storeFront ())
+            storeFrontInterface <- ((new StoreFront.storeFront ()) :> StoreFrontInterface.storeFrontInterface)
         end;
         weblisketSession <- (new WeblisketSession.weblisketSession (hashMap, pageContext));
         portion <- (new Portion.portion (hashMap))

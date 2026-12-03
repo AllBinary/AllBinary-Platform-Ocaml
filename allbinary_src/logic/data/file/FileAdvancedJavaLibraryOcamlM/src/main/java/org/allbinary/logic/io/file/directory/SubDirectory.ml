@@ -47,21 +47,47 @@ class subDirectory () =
     
     
 
-    method search : 'any1 'any2. 'any1 * 'any2 -> BasicArrayList.basicArrayList = fun (fileFilter, file) ->
+    method search : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (fileFilter, file) ->
         let fileFilter = Obj.repr fileFilter in
         let file = Obj.repr file in
         begin
-        ((directory#search ((Obj.magic fileFilter), (Obj.magic file), true)) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((directory#search_j3_FileFilter_AbFile_boolean ((Obj.magic fileFilter), (Obj.magic file), true))))
+        end [@@warning "-20"]
+
+    method search_j2 : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (fileFilter, file) ->
+        let fileFilter = Obj.repr fileFilter in
+        let file = Obj.repr file in
+        begin
+        (Obj.magic ((directory#search_j3_FileFilter_AbFile_boolean ((Obj.magic fileFilter), (Obj.magic file), true))))
+        end [@@warning "-20"]
+
+    method search_j2_FileFilter_AbFile : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (fileFilter, file) ->
+        let fileFilter = Obj.repr fileFilter in
+        let file = Obj.repr file in
+        begin
+        (Obj.magic ((directory#search_j3_FileFilter_AbFile_boolean ((Obj.magic fileFilter), (Obj.magic file), true))))
         end [@@warning "-20"]
     
 
-    (* Java overload search(AbFile) is not converted: OCaml has one method per name *)
+    method search_j1 : 'any1 'return. 'any1 -> 'return = fun (file) ->
+        let file = Obj.repr file in
+        begin
+        (Obj.magic ((directory#search_j2_AbFile_boolean ((Obj.magic file), true))))
+        end [@@warning "-20"]
     
 
-    (* Java overload search(String, AbFile) is not converted: OCaml has one method per name *)
+    method search_j2_String_AbFile : 'any2 'return. string * 'any2 -> 'return = fun ((searchValue : string), file) ->
+        let file = Obj.repr file in
+        begin
+        (Obj.magic ((directory#search_j3_String_AbFile_boolean (searchValue, (Obj.magic file), true))))
+        end [@@warning "-20"]
     
 
-    (* Java overload search(INT, AbFile) is not converted: OCaml has one method per name *)
+    method search_j2_int_AbFile : 'any2 'return. int * 'any2 -> 'return = fun ((level : int), file) ->
+        let file = Obj.repr file in
+        begin
+        (Obj.magic ((directory#search_j3_int_AbFile_boolean (level, (Obj.magic file), true))))
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -76,9 +102,9 @@ let instance = (new subDirectory ())
 let get_instance () = instance
 let () = java_register_static "SubDirectory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "SubDirectory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -30,13 +30,13 @@ class virtual advertisementInterface =
     method virtual getDateAdded : unit -> string
     method virtual getDirectory : unit -> string
     method virtual getFramedLink : unit -> string
-    method virtual getListPrice : unit -> Money.money
-    method virtual getOurPrice : unit -> Money.money
+    method virtual getListPrice : 'return . unit -> 'return
+    method virtual getOurPrice : 'return . unit -> 'return
     method virtual getRank : unit -> int
-    method virtual getImage : unit -> AdvertisementImageInterface.advertisementImageInterface
-    method virtual getProduct : unit -> AdvertisementProductInterface.advertisementProductInterface
-    method virtual getThumbnail : unit -> AdvertisementThumbnailInterface.advertisementThumbnailInterface
-    method virtual getDisplayInBrowserContraintsInterface : unit -> DisplayInBrowserContraintsInterface.displayInBrowserContraintsInterface
+    method virtual getImage : 'return . unit -> 'return
+    method virtual getProduct : 'return . unit -> 'return
+    method virtual getThumbnail : 'return . unit -> 'return
+    method virtual getDisplayInBrowserContraintsInterface : 'return . unit -> 'return
     method virtual setArtist : string -> unit
     method virtual setArtistLink : string -> unit
     method virtual setTitle : string -> unit

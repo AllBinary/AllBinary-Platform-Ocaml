@@ -57,7 +57,7 @@ class geographicMapEventHandler () =
         end [@@warning "-7-20"]
     
 
-    method fireEvent () : unit =
+    method fireEvent_j0 () : unit =
         begin
         let index : int ref = ref ((list#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
@@ -65,7 +65,7 @@ class geographicMapEventHandler () =
                 let gameLayer : AllBinaryGameLayer.allBinaryGameLayer ref = ref (((Obj.magic (list#get (!index))) :> AllBinaryGameLayer.allBinaryGameLayer)) in ();
                 ignore (!gameLayer#move ())
             with e -> begin
-                ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, (EventStrings.getInstance ())#fIRE_EVENT, e))
+                ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done
         end [@@warning "-7"]
@@ -83,10 +83,11 @@ let instance = ref ((new geographicMapEventHandler ()))
 let get_instance () = !instance
 let set_instance value' = instance := value'
 let () = java_register_static "GeographicMapEventHandler.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "GeographicMapEventHandler.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        !instance
+        (Obj.magic (!instance))
         end
 let () = java_register_static "GeographicMapEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

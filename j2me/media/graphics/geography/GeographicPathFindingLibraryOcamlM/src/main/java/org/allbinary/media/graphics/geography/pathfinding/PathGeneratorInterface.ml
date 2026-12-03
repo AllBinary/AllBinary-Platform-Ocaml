@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual pathGeneratorInterface =
   object
-    method virtual createList : 'any1 'any2 'any3 . 'any1 * 'any2 * 'any3 * int -> BasicArrayList.basicArrayList
+    method virtual createList : 'any1 'any2 'any3 'return . 'any1 * 'any2 * 'any3 * int -> 'return
   end
 
 

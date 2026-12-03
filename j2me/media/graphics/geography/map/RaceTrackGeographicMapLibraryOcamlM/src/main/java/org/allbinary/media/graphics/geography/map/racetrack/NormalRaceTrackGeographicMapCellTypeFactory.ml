@@ -16,6 +16,7 @@
 (* package org.allbinary.media.graphics.geography.map.racetrack *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class normalRaceTrackGeographicMapCellTypeFactory () =
   object (self)
@@ -36,9 +37,9 @@ let instanceC = (new normalRaceTrackGeographicMapCellTypeFactory ())
 let get_instanceC () = instanceC
 let () = java_register_static "NormalRaceTrackGeographicMapCellTypeFactory.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "NormalRaceTrackGeographicMapCellTypeFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

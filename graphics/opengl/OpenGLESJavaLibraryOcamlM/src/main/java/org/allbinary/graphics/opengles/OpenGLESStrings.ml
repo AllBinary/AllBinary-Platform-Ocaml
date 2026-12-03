@@ -82,9 +82,17 @@ class openGLESStrings () =
         begin
         raise (Failure ("RuntimeException"))
         end
+
+    method stringWidth_j1 ((_string : string)) : int =
+        begin
+        raise (Failure ("RuntimeException"))
+        end
     
 
-    (* Java overload stringWidth(String, INT, INT) is not converted: OCaml has one method per name *)
+    method stringWidth_j3 ((_string : string), (_offset : int), (_len : int)) : int =
+        begin
+        raise (Failure ("RuntimeException"))
+        end
 
     initializer
       begin

@@ -20,7 +20,8 @@ open Allbinary_java [@@warning "-33"]
 class virtual productListingInterface =
   object
     method virtual generateAll : unit -> string
-    (* Java overload generateAll(String) is not converted: OCaml has one method per name *)
+    method virtual generateAll_j0 : unit -> string
+    method virtual generateAll_j1 : string -> string
   end
 
 

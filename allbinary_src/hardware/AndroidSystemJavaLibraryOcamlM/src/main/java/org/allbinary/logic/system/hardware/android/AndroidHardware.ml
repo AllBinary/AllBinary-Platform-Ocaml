@@ -66,7 +66,7 @@ class androidHardware () =
         ) (fun () -> (try
             lineNumberReader := Obj.repr ((self#get (filePath)))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (("Hardware Data: " ^ (java_string_of (Obj.repr self))), self, commonStrings#iNIT, e));
+            ignore ((Obj.magic logUtil)#put (("Hardware Data: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), commonStrings#iNIT, e));
             raise e
         end))
         end
@@ -74,10 +74,10 @@ class androidHardware () =
 
     method get : 'return. string -> 'return = fun ((filePath : string)) ->
         begin
-        componentInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-        let pciFile : Obj.t ref = ref ((Obj.repr (new FileReader.fileReader (filePath)))) in ();
-        let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader ((Obj.magic !pciFile))))) in ();
-        ignore ((Obj.magic logUtil)#putF ("File Found", self, commonStrings#cONSTRUCTOR));
+        componentInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+        let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
+        let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader (!pciFile)))) in ();
+        ignore ((Obj.magic logUtil)#putF ("File Found", (Obj.magic self), commonStrings#cONSTRUCTOR));
         let nextLine : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
         while (!nextLine <> (Obj.magic 0)) do
             nextLine := ((Obj.magic !lineNumberReader)#readLine ());
@@ -87,9 +87,9 @@ class androidHardware () =
         end
     
 
-    method getComponent ((index : int)) : HardwareComponentInterface.hardwareComponentInterface =
+    method getComponent : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (componentInterfaceVector#get (index))) :> HardwareComponentInterface.hardwareComponentInterface)
+        (Obj.magic ((Obj.magic (componentInterfaceVector#get (index)))))
         end
     
 

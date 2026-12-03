@@ -19,8 +19,8 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual magicCharacterGameObjectInterface =
   object
-    method virtual getHitPointGameObjectInterface : unit -> HitPointGameObjectInterface.hitPointGameObjectInterface
-    method virtual getMagicGameObjectInterface : unit -> MagicGameObjectInterface.magicGameObjectInterface
+    method virtual getHitPointGameObjectInterface : 'return . unit -> 'return
+    method virtual getMagicGameObjectInterface : 'return . unit -> 'return
   end
 
 

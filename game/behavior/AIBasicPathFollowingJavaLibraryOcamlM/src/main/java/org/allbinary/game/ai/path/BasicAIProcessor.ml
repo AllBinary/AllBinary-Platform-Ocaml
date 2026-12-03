@@ -72,7 +72,7 @@ class basicAIProcessor ((name_arg : string), (geographicMapCellHistory_arg : Geo
     method goTowardNextChosenOnPathPosition : 'any1. 'any1 -> int = fun (currentGeographicMapCellPosition) ->
         let currentGeographicMapCellPosition = Obj.repr currentGeographicMapCellPosition in
         begin
-        let keyDirection : int ref = ref ((-1)) in ();
+        let keyDirection : int ref = ref ((- 1)) in ();
         let goToGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((geographicMapCellPathHistoryInfo#getNextChosenOnPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let geographicMapDirectionData : Direction.direction ref = ref (((geographicMapDirectionUtil#getDirectionFromCellPositionToAdjacentCellPosition ((Obj.magic currentGeographicMapCellPosition), !goToGeographicMapCellPosition)) :> Direction.direction)) in ();
         if ((Obj.repr !geographicMapDirectionData) == (Obj.repr (DirectionFactory.getInstance ())#nOT_BORDERED_WITH)) then begin
@@ -93,7 +93,7 @@ class basicAIProcessor ((name_arg : string), (geographicMapCellHistory_arg : Geo
     method processAI : 'any1 'any2. 'any1 * 'any2 -> int = fun (_myManager, currentGeographicMapCellPosition) ->
         let currentGeographicMapCellPosition = Obj.repr currentGeographicMapCellPosition in
         begin
-        let keyDirection : int ref = ref ((-1)) in ();
+        let keyDirection : int ref = ref ((- 1)) in ();
         if (geographicMapCellPositionBasicArrayList#contains ((Obj.magic currentGeographicMapCellPosition))) then begin
             (self#update ());
             keyDirection := (self#goTowardNextChosenOnPathPosition ((Obj.magic currentGeographicMapCellPosition)));
@@ -117,9 +117,9 @@ class basicAIProcessor ((name_arg : string), (geographicMapCellHistory_arg : Geo
         end
     
 
-    method getGeographicMapCellPathHistoryInfo () : GeographicMapCellPathHistoryInfo.geographicMapCellPathHistoryInfo =
+    method getGeographicMapCellPathHistoryInfo : 'return. unit -> 'return = fun () ->
         begin
-        (geographicMapCellPathHistoryInfo :> GeographicMapCellPathHistoryInfo.geographicMapCellPathHistoryInfo)
+        (Obj.magic (geographicMapCellPathHistoryInfo))
         end
     
 
@@ -130,9 +130,9 @@ class basicAIProcessor ((name_arg : string), (geographicMapCellHistory_arg : Geo
         end [@@warning "-20"]
     
 
-    method getGeographicMapCellHistory () : GeographicMapCellHistory.geographicMapCellHistory =
+    method getGeographicMapCellHistory : 'return. unit -> 'return = fun () ->
         begin
-        (geographicMapCellHistory :> GeographicMapCellHistory.geographicMapCellHistory)
+        (Obj.magic (geographicMapCellHistory))
         end
     
 

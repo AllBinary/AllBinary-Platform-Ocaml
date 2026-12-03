@@ -33,6 +33,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.apache.commons.fileupload.FileItem *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class logoValidation () =
   object (self)
@@ -64,13 +66,13 @@ class logoValidation () =
         if ((Obj.magic logoFileItem) != (Obj.magic 0)) then begin
             logoFile <- ((HttpRequestUtil.getInstance ())#generateFileName (((Obj.magic logoFileItem)#getName ())))
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("HashMap: "));
             ignore (!stringBuffer#append ((java_string_of (Obj.repr hashMap))));
             ignore (!stringBuffer#append ("\nLogoFileName: "));
             ignore (!stringBuffer#append (logoFile));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "getFormData()"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getFormData()"))
         end
         end [@@warning "-7"]
     
@@ -81,18 +83,18 @@ class logoValidation () =
         (try
             let valid : bool ref = ref (true) in ();
             let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF ("LogoValidation", self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF ("LogoValidation", (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired ((java_string_of (Obj.repr logoAbPath)), 0, 512))) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("logoPath is invalid: " ^ (java_string_of (Obj.repr logoAbPath))), self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("logoPath is invalid: " ^ (java_string_of (Obj.repr logoAbPath))), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (logoFile, !fileData#mINLEN, !fileData#mAXLEN))) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("logoFile is invalid: " ^ logoFile), self, (self#commonStrings)#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("logoFile is invalid: " ^ logoFile), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
@@ -101,19 +103,19 @@ class logoValidation () =
                     raise (Java_return (Obj.repr (false)))
                 end;
                 if ((((Obj.magic logoFileItem)#getSize ()) > !fileData#mAXIMAGEFILESIZE) || (((Obj.magic logoFileItem)#getSize ()) < !fileData#mINIMAGEFILESIZE)) then begin
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                        ignore ((Obj.magic logUtil)#putF (((("Image File Is Not The Right Size. " ^ java_string_of (Obj.repr (!fileData#mINIMAGEFILESIZE))) ^ "< > ") ^ java_string_of (Obj.repr (!fileData#mAXIMAGEFILESIZE))), self, (self#commonStrings)#iS_VALID))
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                        ignore ((Obj.magic logUtil)#putF (((("Image File Is Not The Right Size. " ^ java_string_of (Obj.repr (!fileData#mINIMAGEFILESIZE))) ^ "< > ") ^ java_string_of (Obj.repr (!fileData#mAXIMAGEFILESIZE))), (Obj.magic self), (self#commonStrings)#iS_VALID))
                     end;
                     raise (Java_return (Obj.repr (false)))
                 end
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Logo Validation: " ^ java_string_of (Obj.repr (!valid))), self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Logo Validation: " ^ java_string_of (Obj.repr (!valid))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !valid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -128,8 +130,8 @@ class logoValidation () =
             ignore (!stringBuffer#append ("Logo is not valid."));
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
         end)
@@ -168,18 +170,18 @@ class logoValidation () =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        (Obj.magic ((ModDomHelper.createNameValueNodes ((Obj.magic document), (LogoData.getInstance ())#nAME, !hashMap))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (LogoData.getInstance ())#nAME, !hashMap))))
         end [@@warning "-7-20"]
     
 
     method processLogoFile () : unit =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("Processing logoFile: "));
             ignore (!stringBuffer#append ((java_string_of (Obj.repr logoAbPath))));
             ignore (!stringBuffer#append (logoFile));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "processLogoFile()"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "processLogoFile()"))
         end;
         ignore ((new LogoImageFileUtil.logoImageFileUtil (logoAbPath, logoFile))#saveFiles ((Obj.magic logoFileItem)))
         end [@@warning "-7"]
@@ -199,5 +201,16 @@ class logoValidation () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "LogoValidation" (fun arguments -> Obj.repr (new logoValidation (Obj.obj arguments)))
+let new_logoValidation_1_Node (node) =
+  let self = new logoValidation () in
+        self#set_isFile (false);
+        self#set_logoAbPath ((new AbPath.abPath (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEPATH, (node#getChildNodes ())))#getNodeValue ()), (StringUtil.getInstance ())#eMPTY_STRING)));
+        self#set_logoFile (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEFILENAME, (node#getChildNodes ())))#getNodeValue ()));
+  self [@@warning "-26-27"]
+let new_logoValidation_1_HashMap ((hashMap : java_hash_map)) =
+  let self = new logoValidation () in
+        self#set_isFile (true);
+        (self#getFormData (hashMap));
+  self [@@warning "-26-27"]
 
 

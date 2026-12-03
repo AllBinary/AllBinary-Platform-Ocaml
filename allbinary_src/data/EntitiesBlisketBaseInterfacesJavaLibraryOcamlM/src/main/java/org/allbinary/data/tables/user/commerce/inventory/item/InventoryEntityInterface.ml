@@ -27,8 +27,8 @@ open Allbinary_java [@@warning "-33"]
 class virtual inventoryEntityInterface =
   object
     inherit BasicDataTableInterface.basicDataTableInterface
-    method virtual getItem : string -> ItemInterface.itemInterface
-    method virtual getItems : 'any1 . 'any1 -> BasicArrayList.basicArrayList
+    method virtual getItem : 'return . string -> 'return
+    method virtual getItems : 'any1 'return . 'any1 -> 'return
     method virtual getWeight : string -> string
     method virtual deleteWhere : string * string -> unit
     method virtual insert : 'any1 . 'any1 -> unit

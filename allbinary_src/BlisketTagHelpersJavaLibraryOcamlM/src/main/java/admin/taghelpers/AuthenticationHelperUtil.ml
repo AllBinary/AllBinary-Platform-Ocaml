@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPath *)
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonLabels *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class authenticationHelperUtil () =
   object (self)
@@ -40,8 +42,8 @@ class authenticationHelperUtil () =
         let authenticationHelper = Obj.repr authenticationHelper in
         try
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((CommonLabels.getInstance ())#sTART)) ^ filePath), self, "isAuthorized()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ filePath), (Obj.magic self), "isAuthorized()"))
         end;
         let endIndex : int ref = ref (((HttpRequestUtil.getInstance ())#getLastSeparatorIndex (filePath))) in ();
         let fullPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ (String.sub filePath (0) ((!endIndex) - (0)))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
@@ -50,13 +52,13 @@ class authenticationHelperUtil () =
         let userRole : UserRole.userRole ref = ref ((((Obj.magic authenticationHelper)#getRole ()) :> UserRole.userRole)) in ();
         let basicUserRole : BasicUserRole.basicUserRole ref = ref (((!userRole#getBasicUserRole ()) :> BasicUserRole.basicUserRole)) in ();
         if (!userRoles#contains (!basicUserRole)) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Authorized", self, "isAuthorized()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Authorized", (Obj.magic self), "isAuthorized()"))
             end;
             raise (Java_return (Obj.repr (true)))
         end else begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Not Authorized: " ^ (java_string_of (Obj.repr !basicUserRole))), self, "isAuthorized()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Not Authorized: " ^ (java_string_of (Obj.repr !basicUserRole))), (Obj.magic self), "isAuthorized()"))
             end;
             raise (Java_return (Obj.repr (false)))
         end
@@ -75,9 +77,9 @@ let instance = (new authenticationHelperUtil ())
 let get_instance () = instance
 let () = java_register_static "AuthenticationHelperUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AuthenticationHelperUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

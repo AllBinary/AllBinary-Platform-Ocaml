@@ -28,15 +28,39 @@ class nullWriter () =
         begin
         ()
         end [@@warning "-7"]
+
+    method write_j1 ((_c : int)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
+
+    method write_j1_int ((_c : int)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
     
 
-    (* Java overload write(ArrayType, INT, INT) is not converted: OCaml has one method per name *)
+    method write_j3 ((_cbuf : char array), (_off : int), (_len : int)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
+
+    method write_j3_charArr_int_int ((_cbuf : char array), (_off : int), (_len : int)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
     
 
-    (* Java overload write(String) is not converted: OCaml has one method per name *)
+    method write_j1_String ((_str : string)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
     
 
-    (* Java overload write(String, INT, INT) is not converted: OCaml has one method per name *)
+    method write_j3_String_int_int ((_str : string), (_off : int), (_len : int)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
     
 
     method flush () : unit =

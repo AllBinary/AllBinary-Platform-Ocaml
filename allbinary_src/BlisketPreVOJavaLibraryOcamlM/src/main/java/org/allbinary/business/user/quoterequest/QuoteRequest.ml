@@ -32,6 +32,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class quoteRequest ((hashMap : java_hash_map)) =
   object (self)
@@ -90,8 +92,8 @@ class quoteRequest ((hashMap : java_hash_map)) =
             end;
             !valid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", self, commonStrings#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), commonStrings#iS_VALID, e))
             end;
             false
         end)
@@ -122,15 +124,15 @@ class quoteRequest ((hashMap : java_hash_map)) =
             end;
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
         end)
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!values#add (id));
@@ -144,7 +146,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
         let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
         ignore (!values#add (!time));
         ignore (!values#add (!time));
-        (!values :> BasicArrayList.basicArrayList)
+        (Obj.magic (!values))
         end
     
 
@@ -260,8 +262,8 @@ class quoteRequest ((hashMap : java_hash_map)) =
         (self#setBudget ((Obj.magic (hashMap#get (!quoteRequestData#bUDGET)))));
         (self#setTimeFrame ((Obj.magic (hashMap#get (!quoteRequestData#tIMEFRAME)))));
         (self#setComments ((Obj.magic (hashMap#get (!quoteRequestData#cOMMENTS)))));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPER)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Created with: " ^ java_string_of (Obj.repr ((self#toHashMap ())))), self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Created with: " ^ java_string_of (Obj.repr ((self#toHashMap ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

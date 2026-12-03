@@ -28,7 +28,7 @@ class decalAnimationInterfaceFactory () =
   object
     
 
-    method getAnimationFactory : 'any1 'any2. 'any1 * 'any2 -> AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface = fun (basicGameResources, basicColor) ->
+    method getAnimationFactory : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (basicGameResources, basicColor) ->
         let basicGameResources = Obj.repr basicGameResources in
         let basicColor = Obj.repr basicColor in
         begin
@@ -38,7 +38,7 @@ class decalAnimationInterfaceFactory () =
         end else begin
             animationInterfaceFactoryInterface := (NullRotationAnimationFactory.getFactoryInstance ())
         end;
-        (!animationInterfaceFactoryInterface :> AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface)
+        (Obj.magic (!animationInterfaceFactoryInterface))
         end [@@warning "-20"]
 
     initializer
@@ -52,9 +52,9 @@ let instance = (new decalAnimationInterfaceFactory ())
 let get_instance () = instance
 let () = java_register_static "DecalAnimationInterfaceFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "DecalAnimationInterfaceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -31,7 +31,7 @@ open Allbinary_java [@@warning "-33"]
 
 class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit InventoryItemView.inventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING)
+    inherit InventoryItemView.inventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING) as super
     val mutable id : string = ""
     method id = id
     method set_id value' = id <- value'
@@ -40,11 +40,11 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
 
     method getFormData () : unit =
         begin
-        let hashMap : java_hash_map ref = ref ((((new RequestParams.requestParams (request))#toHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
         if (!hashMap == (Obj.magic 0)) then begin
             raise (Failure ("No Request Params Found"))
         end;
-        id <- (Obj.magic (!hashMap#get (basicItemData#iD)))
+        id <- (Obj.magic (!hashMap#get ((Obj.magic basicItemData)#iD)))
         end [@@warning "-7"]
     
 
@@ -57,7 +57,7 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
             end;
             (self#set_itemInterface) ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id)));
             if ((self#itemInterface) == (Obj.magic 0)) then begin
-                false
+                raise (Java_return (Obj.repr (false)))
             end;
             true
         with e -> begin
@@ -93,6 +93,12 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
         with e -> begin
             "Unkown Validation Error.<br />"
         end)
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

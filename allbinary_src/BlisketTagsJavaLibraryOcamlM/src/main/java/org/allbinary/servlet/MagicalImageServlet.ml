@@ -30,6 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.StreamUtil *)
 (* import org.allbinary.logic.io.file.AbFile *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class magicalImageServlet () =
   object (self)
@@ -62,8 +64,8 @@ class magicalImageServlet () =
             ignore ((Obj.magic response)#setContentType ("image/jpeg;charset=utf-8"));
             ignore (((Obj.magic response)#getOutputStream ())#write (!byteArray))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "processRequest()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "processRequest()", e))
             end
         end))
         end [@@warning "-7-20"]

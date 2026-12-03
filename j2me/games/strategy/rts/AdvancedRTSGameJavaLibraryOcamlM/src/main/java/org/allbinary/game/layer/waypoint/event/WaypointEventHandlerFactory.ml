@@ -23,10 +23,11 @@ let eventHandlerArray : WaypointEventHandler.waypointEventHandler array = [| (ne
 let get_eventHandlerArray () = eventHandlerArray
 let () = java_register_static "WaypointEventHandlerFactory.get_eventHandlerArray" (fun _ -> Obj.repr (get_eventHandlerArray ()))
 
-let getInstance : 'any1. 'any1 -> WaypointEventHandler.waypointEventHandler = fun (groupInterface) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (groupInterface) ->
         let groupInterface = Obj.repr groupInterface in
         begin
-        (eventHandlerArray.((java_to_int (Obj.repr (((Obj.magic groupInterface)#getGroupId ()))))) :> WaypointEventHandler.waypointEventHandler)
+        let groupId : int ref = ref (((Obj.magic groupInterface)#getGroupId ())) in ();
+        (Obj.magic (eventHandlerArray.(!groupId)))
         end [@@warning "-20"]
 
 and removeAll () : unit =

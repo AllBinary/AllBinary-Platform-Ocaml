@@ -61,13 +61,13 @@ class pathCacheFactory () =
         end
     
 
-    method getOrCreate ((pathIdInteger : int)) : BasicArrayList.basicArrayList =
+    method getOrCreate : 'return. int -> 'return = fun ((pathIdInteger : int)) ->
         begin
         let listCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get (pathIdInteger)))) in ();
         if (!listCanBeNull == (Obj.magic 0)) then begin
-            listCanBeNull := (basicArrayListUtil#getImmutableInstance ())
+            listCanBeNull := (Obj.repr ((basicArrayListUtil#getImmutableInstance ())))
         end;
-        ((Obj.magic !listCanBeNull) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic !listCanBeNull)))
         end
 
     initializer
@@ -84,10 +84,11 @@ let pathFactory = ref ((new pathCacheFactory ()))
 let get_pathFactory () = !pathFactory
 let set_pathFactory value' = pathFactory := value'
 let () = java_register_static "PathCacheFactory.get_pathFactory" (fun _ -> Obj.repr (get_pathFactory ()))
+let () = java_register_static "PathCacheFactory.set_pathFactory" (fun value' -> set_pathFactory (Obj.obj value'); Obj.repr ())
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        !pathFactory
+        (Obj.magic (!pathFactory))
         end
 let () = java_register_static "PathCacheFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

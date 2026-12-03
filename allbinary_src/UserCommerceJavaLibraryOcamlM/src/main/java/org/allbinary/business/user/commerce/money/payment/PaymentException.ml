@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class paymentException ((error : string)) =
   object
-    inherit Exception.exception (error)
+    inherit java_throwable (Obj.repr (error))
     
 
     initializer

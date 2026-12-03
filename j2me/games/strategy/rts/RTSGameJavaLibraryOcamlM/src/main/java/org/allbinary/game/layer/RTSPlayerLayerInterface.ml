@@ -33,10 +33,10 @@ class virtual rTSPlayerLayerInterface =
     inherit DestroyedEventListenerInterface.destroyedEventListenerInterface
     inherit TickableInterface.tickableInterface
     inherit PathFindingLayerInterface.pathFindingLayerInterface
-    method virtual getCapital : unit -> Capital.capital
+    method virtual getCapital : 'return . unit -> 'return
     method virtual getRTSFormInput : 'return . unit -> 'return
     method virtual add : 'any1 . 'any1 -> unit
-    method virtual getPlayerOwnedRTSLayers : unit -> PlayerOwnedRTSLayers.playerOwnedRTSLayers
+    method virtual getPlayerOwnedRTSLayers : 'return . unit -> 'return
     method virtual implmentsArtificialIntelligenceCompositeInterface : unit -> bool
   end
 

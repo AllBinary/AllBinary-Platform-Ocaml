@@ -25,7 +25,7 @@ class healthBarFactory () =
   object
     
 
-    method getInstance : 'any1 'any2. 'any1 * 'any2 * int * int -> HealthBar.healthBar = fun (layerInterface, healthInterface, (location : int), (direction : int)) ->
+    method getInstance : 'any1 'any2 'return. 'any1 * 'any2 * int * int -> 'return = fun (layerInterface, healthInterface, (location : int), (direction : int)) ->
         let layerInterface = Obj.repr layerInterface in
         let healthInterface = Obj.repr healthInterface in
         try
@@ -35,7 +35,7 @@ class healthBarFactory () =
             let healthBarAnimationInterfaceFactory : HealthBarAnimationInterfaceFactory.healthBarAnimationInterfaceFactory ref = ref (((Obj.magic (!featuredAnimationInterfaceFactoryInterfaceFactory#get ((Health.get_nAME ())))) :> HealthBarAnimationInterfaceFactory.healthBarAnimationInterfaceFactory)) in ();
             raise (Java_return (Obj.repr ((new HealthBar.healthBar ((Obj.magic layerInterface), (Obj.magic healthInterface), (!healthBarAnimationInterfaceFactory#getInstanceByLocation ((Obj.magic layerInterface), location)), direction)))))
         end else begin
-            raise (Java_return (Obj.repr ((new HealthBar.healthBar ((Obj.magic layerInterface), (Obj.magic healthInterface), (new HealthBarTwodAnimation.healthBarTwodAnimation ((Obj.magic layerInterface), location)), direction)))))
+            raise (Java_return (Obj.repr ((new HealthBar.healthBar ((Obj.magic layerInterface), (Obj.magic healthInterface), ((new HealthBarTwodAnimation.healthBarTwodAnimation ((Obj.magic layerInterface), location)) : HealthBarTwodAnimation.healthBarTwodAnimation :> HealthBarAnimation.healthBarAnimation), direction)))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

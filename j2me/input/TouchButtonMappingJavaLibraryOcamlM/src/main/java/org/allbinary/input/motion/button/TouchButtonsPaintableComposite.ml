@@ -88,7 +88,7 @@ class touchButtonsPaintableComposite ((inputMappingInterface_arg : InputMappingI
             let gameKeyCompleteMotionGestureInputEvent : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic completeMotionGestureInputEvent)))) in ();
             let gameKey : GameKey.gameKey ref = ref ((((Obj.magic !gameKeyCompleteMotionGestureInputEvent)#getGameKey ()) :> GameKey.gameKey)) in ();
             let motionGestureInput : MotionGestureInput.motionGestureInput ref = ref ((((Obj.magic completeMotionGestureInputEvent)#getMotionGestureInput ()) :> MotionGestureInput.motionGestureInput)) in ();
-            if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic !touchMotionGestureFactory)#rELEASED)) then begin
+            if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic !touchMotionGestureFactory))#rELEASED)) then begin
                 ignore ((Obj.magic logUtil)#putF (rELEASE, (Obj.magic self), mETHOD_NAME));
                 released <- true;
                 raise (Java_return (Obj.repr (())))

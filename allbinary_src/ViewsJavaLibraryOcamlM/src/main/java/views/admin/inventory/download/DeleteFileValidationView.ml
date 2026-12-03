@@ -37,7 +37,7 @@ open Allbinary_java [@@warning "-33"]
 
 class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit DownloadableInventoryItemView.downloadableInventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING)
+    inherit DownloadableInventoryItemView.downloadableInventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING) as super
     val mutable downloadItemId : string = ""
     method downloadItemId = downloadItemId
     method set_downloadItemId value' = downloadItemId <- value'
@@ -46,11 +46,11 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
 
     method getFormData () : unit =
         begin
-        let hashMap : java_hash_map ref = ref ((((new RequestParams.requestParams (request))#toHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
         if (!hashMap == (Obj.magic 0)) then begin
             raise (Failure ("No Request Params Found"))
         end;
-        (self#set_id) ((Obj.magic (!hashMap#get (basicItemData#iD))));
+        (self#set_id) ((Obj.magic (!hashMap#get ((Obj.magic basicItemData)#iD))));
         downloadItemId <- (Obj.magic (!hashMap#get ((DownloadItemData.get_iD ()))))
         end [@@warning "-7"]
     
@@ -68,7 +68,7 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
                 raise (Java_return (Obj.repr (false)))
             end;
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();
-            let vector : BasicArrayList.basicArrayList ref = ref (((!downloadItemsEntity#getForItem ((self#id), downloadItemId)) :> BasicArrayList.basicArrayList)) in ();
+            let vector : BasicArrayList.basicArrayList ref = ref (((!downloadItemsEntity#getForItem_j2 ((self#id), downloadItemId)) :> BasicArrayList.basicArrayList)) in ();
             if ((!vector#size ()) <> 1) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
@@ -103,7 +103,7 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
                 ignore (!stringBuffer#append ("Item does not exist.<br />"))
             end;
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();
-            let vector : BasicArrayList.basicArrayList ref = ref (((!downloadItemsEntity#getForItem ((self#id), downloadItemId)) :> BasicArrayList.basicArrayList)) in ();
+            let vector : BasicArrayList.basicArrayList ref = ref (((!downloadItemsEntity#getForItem_j2 ((self#id), downloadItemId)) :> BasicArrayList.basicArrayList)) in ();
             if ((!vector#size ()) = 0) then begin
                 ignore (!stringBuffer#append ("DownloadItem does not exist.<br />"))
             end;
@@ -114,6 +114,12 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
         with e -> begin
             "Unkown Validation Error.<br />"
         end)
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

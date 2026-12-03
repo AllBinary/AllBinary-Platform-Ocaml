@@ -33,7 +33,7 @@ class transformInfoInterfaceView ((transformInfoInterface_arg : TransformInfoInt
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        (Obj.magic ((ModDomHelper.createNameValueNodes ((Obj.magic document), (TransformInfoData.getInstance ())#nAME, (transformInfoInterface#toHashMap ())))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (TransformInfoData.getInstance ())#nAME, (transformInfoInterface#toHashMap ())))))
         end [@@warning "-20"]
 
     initializer

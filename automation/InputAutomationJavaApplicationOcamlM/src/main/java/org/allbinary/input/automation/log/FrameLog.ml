@@ -26,6 +26,21 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
 
+let frameBytes_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_frameBytes : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !frameBytes_cell with Lazy.Undefined -> java_null)
+let set_frameBytes value' = frameBytes_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "FrameLog.get_frameBytes" (fun _ -> Obj.repr (get_frameBytes ()))
+let () = java_register_static "FrameLog.set_frameBytes" (fun value' -> set_frameBytes value'; Obj.repr ())
+let info_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_info : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !info_cell with Lazy.Undefined -> java_null)
+let set_info value' = info_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "FrameLog.get_info" (fun _ -> Obj.repr (get_info ()))
+let () = java_register_static "FrameLog.set_info" (fun value' -> set_info value'; Obj.repr ())
+let actions_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_actions : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !actions_cell with Lazy.Undefined -> java_null)
+let set_actions value' = actions_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "FrameLog.get_actions" (fun _ -> Obj.repr (get_actions ()))
+let () = java_register_static "FrameLog.set_actions" (fun value' -> set_actions value'; Obj.repr ())
 class frameLog ((frame_arg : int)) =
   object (self)
     val mutable frame : int = (Obj.magic 0)
@@ -70,16 +85,16 @@ class frameLog ((frame_arg : int)) =
         ignore (!filePathStringBuffer#append ((LongUtil.fillIn ((string_of_int frame)))));
         ignore (!filePathStringBuffer#append (".txt"));
         let filePath : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer))) in ();
-        let fileOutputStream : Obj.t ref = ref ((Obj.repr (new FileOutputStream.fileOutputStream ((new File.file (!filePath)))))) in ();
-        ignore ((Obj.magic !fileOutputStream)#write (!frameBytes));
-        ignore ((Obj.magic !fileOutputStream)#write ((java_string_get_bytes (java_string_of (Obj.repr (self#getFrame ()))))));
-        ignore ((Obj.magic !fileOutputStream)#write ('\n'));
-        ignore ((Obj.magic !fileOutputStream)#write (!info));
-        ignore ((Obj.magic !fileOutputStream)#write ((java_string_get_bytes (java_string_of (Obj.repr infoStringBuffer)))));
-        ignore ((Obj.magic !fileOutputStream)#write ('\n'));
-        ignore ((Obj.magic !fileOutputStream)#write (!actions));
-        ignore ((Obj.magic !fileOutputStream)#write ((java_string_get_bytes (java_string_of (Obj.repr actionsStringBuffer)))));
-        ignore ((Obj.magic !fileOutputStream)#close ())
+        let fileOutputStream : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr ((new java_file (Obj.repr (!filePath)))))) :> java_file_output_stream)) in ();
+        ignore (!fileOutputStream#write ((Obj.obj (get_frameBytes ()) : int array)));
+        ignore (!fileOutputStream#write ((java_string_get_bytes (string_of_int (self#getFrame ())))));
+        ignore (!fileOutputStream#write ('\n'));
+        ignore (!fileOutputStream#write ((Obj.obj (get_info ()) : int array)));
+        ignore (!fileOutputStream#write ((java_string_get_bytes (java_string_of (Obj.repr infoStringBuffer)))));
+        ignore (!fileOutputStream#write ('\n'));
+        ignore (!fileOutputStream#write ((Obj.obj (get_actions ()) : int array)));
+        ignore (!fileOutputStream#write ((java_string_get_bytes (java_string_of (Obj.repr actionsStringBuffer)))));
+        ignore (!fileOutputStream#close ())
         end
     
 
@@ -99,19 +114,10 @@ class frameLog ((frame_arg : int)) =
   end
 let () = java_register_constructor "FrameLog" (fun arguments -> Obj.repr (new frameLog (Obj.obj arguments)))
 
-let frameBytes : int array ref = ref (((Obj.obj (java_new "String" (Obj.repr ("Frame: "))))#getBytes ()))
-let get_frameBytes () = !frameBytes
-let set_frameBytes value' = frameBytes := value'
-let () = java_register_static "FrameLog.get_frameBytes" (fun _ -> Obj.repr (get_frameBytes ()))
+let () = frameBytes_cell := lazy (Obj.repr (((Obj.obj (java_new "String" (Obj.repr ("Frame: "))))#getBytes ())))
 
-let info : int array ref = ref (((Obj.obj (java_new "String" (Obj.repr ("Info: \n"))))#getBytes ()))
-let get_info () = !info
-let set_info value' = info := value'
-let () = java_register_static "FrameLog.get_info" (fun _ -> Obj.repr (get_info ()))
+let () = info_cell := lazy (Obj.repr (((Obj.obj (java_new "String" (Obj.repr ("Info: \n"))))#getBytes ())))
 
-let actions : int array ref = ref (((Obj.obj (java_new "String" (Obj.repr ("Actions: \n"))))#getBytes ()))
-let get_actions () = !actions
-let set_actions value' = actions := value'
-let () = java_register_static "FrameLog.get_actions" (fun _ -> Obj.repr (get_actions ()))
+let () = actions_cell := lazy (Obj.repr (((Obj.obj (java_new "String" (Obj.repr ("Actions: \n"))))#getBytes ())))
 
 

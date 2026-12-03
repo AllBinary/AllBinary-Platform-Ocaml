@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 
 
-let getInstance : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (cssElementStyleNodeList) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (cssElementStyleNodeList) ->
         let cssElementStyleNodeList = Obj.repr cssElementStyleNodeList in
         begin
         let styles : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -37,12 +37,32 @@ let getInstance : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (cssElemen
             cssValidationInterface := (Obj.magic (Obj.magic (java_call_static "CssElementValidationFactory.getInstance" (Obj.repr ((Obj.magic !cssElementStyleNode))))));
             ignore (!styles#add (!cssValidationInterface))
         done;
-        (!styles :> BasicArrayList.basicArrayList)
+        (Obj.magic (!styles))
+        end [@@warning "-20"]
+and getInstance_j1_BasicArrayList : 'any1 'return. 'any1 -> 'return = fun (cssElementStyleNodeList) ->
+        let cssElementStyleNodeList = Obj.repr cssElementStyleNodeList in
+        begin
+        let styles : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref (((Obj.magic cssElementStyleNodeList)#size ())) in ();
+        let cssElementStyleNode : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+        let cssValidationInterface : ValidationInterface.validationInterface ref = ref (((Obj.magic 0) :> ValidationInterface.validationInterface)) in ();
+        for index = 0 to !size - 1 do
+            cssElementStyleNode := Obj.repr ((Obj.magic ((Obj.magic cssElementStyleNodeList)#get (index))));
+            cssValidationInterface := (Obj.magic (Obj.magic (java_call_static "CssElementValidationFactory.getInstance" (Obj.repr ((Obj.magic !cssElementStyleNode))))));
+            ignore (!styles#add (!cssValidationInterface))
+        done;
+        (Obj.magic (!styles))
         end [@@warning "-20"]
 
-(* Java overload getInstance(HashMap) is not converted: OCaml has one method per name *)
+and getInstance_j1_HashMap : 'return. java_hash_map -> 'return = fun ((_hashMap : java_hash_map)) ->
+        begin
+        let styles : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        (Obj.magic (!styles))
+        end
 
 let () = java_register_static "CssElementsValidationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "CssElementsValidationFactory.getInstance_j1_BasicArrayList" (fun arguments -> Obj.repr (getInstance_j1_BasicArrayList (Obj.obj arguments)))
+let () = java_register_static "CssElementsValidationFactory.getInstance_j1_HashMap" (fun arguments -> Obj.repr (getInstance_j1_HashMap (Obj.obj arguments)))
 class cssElementsValidationFactory () =
   object
     

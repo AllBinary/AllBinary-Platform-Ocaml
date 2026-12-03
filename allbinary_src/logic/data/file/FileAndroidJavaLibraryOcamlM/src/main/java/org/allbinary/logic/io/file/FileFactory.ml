@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import android.content.Context *)
 (* import org.allbinary.data.resource.ResourceUtil *)
 
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "FileFactory.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "FileFactory.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class fileFactory (context_arg) =
   object
     val mutable context : Obj.t = Obj.repr 0
@@ -52,7 +57,11 @@ class fileFactory (context_arg) =
         end
     
 
-    (* Java overload getInstance(AbFile, String) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'return. 'any1 * string -> 'return = fun (file, (childFilePath : string)) ->
+        let file = Obj.repr file in
+        begin
+        (Obj.magic ((Obj.magic (java_call_static "AbFile.createAbFileWithChild" (Obj.repr ((Obj.magic file), childFilePath))))))
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -63,14 +72,12 @@ class fileFactory (context_arg) =
   end [@@warning "-20"]
 let () = java_register_constructor "FileFactory" (fun arguments -> Obj.repr (new fileFactory (Obj.obj arguments)))
 
-let sINGLETON = (new fileFactory (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())))
-let get_sINGLETON () = sINGLETON
-let () = java_register_static "FileFactory.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        sINGLETON
+        (Obj.magic ((Obj.magic (get_sINGLETON ()))))
         end
 let () = java_register_static "FileFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new fileFactory (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())))))
 
 

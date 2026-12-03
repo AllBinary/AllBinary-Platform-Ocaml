@@ -23,6 +23,7 @@ open Allbinary_java [@@warning "-33"]
 (* import admin.taghelpers.InventoryRequestHelperFactory *)
 (* import org.allbinary.business.context.modules.storefront.StoreFrontData *)
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class inventoryTag () =
   object (self)
@@ -45,9 +46,9 @@ class inventoryTag () =
         (try
             if (self#isEnabled ()) then begin
                 if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                    if ((((((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#bACKUP)) != 0) && (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#rESTORE)) != 0)) && (((self#getCommand ())#compareTo ((self#commonStrings)#cREATE)) != 0)) && (((self#getCommand ())#compareTo ((self#commonStrings)#dROP)) != 0)) then begin
+                    if ((((((self#getCommand ())#compareTo ((GLOBALS2.get_bACKUP ()))) != 0) && (((self#getCommand ())#compareTo ((GLOBALS2.get_rESTORE ()))) != 0)) && (((self#getCommand ())#compareTo ((self#commonStrings)#cREATE)) != 0)) && (((self#getCommand ())#compareTo ((self#commonStrings)#dROP)) != 0)) then begin
                         let parentTag : Obj.t ref = ref ((Obj.repr (self#getParent ()))) in ();
-                        ignore ((ParentInventoryTagHelper.getInstance ())#isValid (self, (Obj.magic !parentTag)));
+                        ignore ((ParentInventoryTagHelper.getInstance ())#isValid ((Obj.magic self), (Obj.magic !parentTag)));
                         ignore ((self#getPropertiesHashMap ())#put ((AbTagData.get_pARENT ()), (Obj.magic !parentTag)));
                         ignore ((self#getPropertiesHashMap ())#put ((StoreFrontData.getInstance ())#nAME, storeName))
                     end;

@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPath *)
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class categoryModifierTree ((categoryFactoryInterface : CategoryFactoryInterface.categoryFactoryInterface)) =
   object (self)
@@ -45,15 +47,15 @@ class categoryModifierTree ((categoryFactoryInterface : CategoryFactoryInterface
         let newChildCategoryInterface = Obj.repr newChildCategoryInterface in
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Inserting", self, "insert()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Inserting", (Obj.magic self), "insert()"))
             end;
-            if (((Obj.magic parentCategoryInterface)#isValid ())#booleanValue ()) then begin
+            if (java_boolean_value (Obj.repr ((Obj.magic parentCategoryInterface)#isValid ()))) then begin
                 ignore ((Obj.magic parentCategoryInterface)#addChild ((Obj.magic newChildCategoryInterface)));
                 let directoryToBeCreatedAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((java_string_of (Obj.repr ((Obj.magic newChildCategoryInterface)#getRootFilePath ()))) ^ (java_string_of (Obj.repr ((Obj.magic newChildCategoryInterface)#getPath ())))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-                ignore (directory#create (!directoryToBeCreatedAbPath));
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Saving", self, "insert()"))
+                ignore (directory#create_j1_AbPath (!directoryToBeCreatedAbPath));
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Saving", (Obj.magic self), "insert()"))
                 end;
                 ignore (self#save ((Obj.magic parentCategoryInterface)));
                 ignore (self#save ((Obj.magic newChildCategoryInterface)))
@@ -61,31 +63,31 @@ class categoryModifierTree ((categoryFactoryInterface : CategoryFactoryInterface
                 raise (Failure ("Will Not Add Null Category"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, self, "insert", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "insert", e))
             end
         end)
         end [@@warning "-7-20"]
     
 
-    method delete : 'any1 'any2. 'any1 * 'any2 -> unit = fun (parentCategoryInterface, existingChildCategoryInterface) ->
+    method delete_j2 : 'any1 'any2. 'any1 * 'any2 -> unit = fun (parentCategoryInterface, existingChildCategoryInterface) ->
         let parentCategoryInterface = Obj.repr parentCategoryInterface in
         let existingChildCategoryInterface = Obj.repr existingChildCategoryInterface in
         begin
         (try
-            if (((Obj.magic parentCategoryInterface)#isValid ())#booleanValue ()) then begin
+            if (java_boolean_value (Obj.repr ((Obj.magic parentCategoryInterface)#isValid ()))) then begin
                 ignore ((Obj.magic parentCategoryInterface)#addChild ((Obj.magic existingChildCategoryInterface)));
                 let directoryToBeDeletedAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((java_string_of (Obj.repr ((Obj.magic existingChildCategoryInterface)#getRootFilePath ()))) ^ (java_string_of (Obj.repr ((Obj.magic existingChildCategoryInterface)#getPath ())))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
                 (self#delete ((Obj.magic existingChildCategoryInterface)));
                 ignore ((Obj.magic parentCategoryInterface)#removeChild ((Obj.magic existingChildCategoryInterface)));
                 ignore (self#save ((Obj.magic parentCategoryInterface)));
-                ignore (directory#remove (!directoryToBeDeletedAbPath))
+                ignore (directory#remove_j1_AbPath (!directoryToBeDeletedAbPath))
             end else begin
                 raise (Failure ("Will Not Add Null Category"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, self, commonStrings#delete, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), commonStrings#delete, e))
             end
         end)
         end [@@warning "-7-20"]
@@ -97,8 +99,8 @@ class categoryModifierTree ((categoryFactoryInterface : CategoryFactoryInterface
         directory <- ((Directory.getInstance ()) :> Directory.directory);
         ();
         (* super(...) is the inherit clause *) ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"))
         end
       end
   end [@@warning "-20"]

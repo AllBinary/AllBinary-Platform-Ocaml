@@ -41,16 +41,16 @@ class imageArrayRotationUtil () =
         begin
         let totalAngle : int ref = ref ((Obj.magic 0)) in ();
         if (input = commonStrings#uP) then begin
-            totalAngle := (string_of_int ((-90)))
+            totalAngle := ((- 90))
         end else if (input = commonStrings#dOWN) then begin
-            totalAngle := (string_of_int (90))
+            totalAngle := (90)
         end else begin
-            totalAngle := (string_of_int (input))
+            totalAngle := (int_of_string (Stdlib.String.trim (input)))
         end;
         let generatedBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic imageProcessorInput)#getBufferedImageArray ()))) in ();
         for index = 0 to (Array.length (Obj.magic !bufferedImageArray)) - 1 do
-            ignore ((Obj.magic logUtil)#putF ((tOTAL_ANGLE ^ java_string_of (Obj.repr (!totalAngle))), self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF ((tOTAL_ANGLE ^ java_string_of (Obj.repr (!totalAngle))), (Obj.magic self), commonStrings#rUN));
             generatedBufferedImage := Obj.repr (((ImageJ2SERotationUtil.getInstance ())#getRotatedImage ((Obj.magic !bufferedImageArray).(index), !totalAngle)));
             ignore ((Obj.magic visitor)#visit ((Obj.magic !generatedBufferedImage), input, index))
         done
@@ -70,9 +70,9 @@ let instance = (new imageArrayRotationUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageArrayRotationUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageArrayRotationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

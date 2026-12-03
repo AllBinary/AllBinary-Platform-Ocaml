@@ -42,11 +42,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.apache.commons.fileupload.FileItem *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let tYPE_ID : int ref = ref (11)
 let get_tYPE_ID () = !tYPE_ID
 let set_tYPE_ID value' = tYPE_ID := value'
 let () = java_register_static "DownloadableInventoryItemView.get_tYPE_ID" (fun _ -> Obj.repr (get_tYPE_ID ()))
+let () = java_register_static "DownloadableInventoryItemView.set_tYPE_ID" (fun value' -> set_tYPE_ID (Obj.obj value'); Obj.repr ())
 class downloadableInventoryItemView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
     inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
@@ -104,8 +107,8 @@ class downloadableInventoryItemView ((transformInfoInterface : TransformInfoInte
             (self#addDomNodeInterfaces ());
             (super#view ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)
@@ -122,12 +125,12 @@ class downloadableInventoryItemView ((transformInfoInterface : TransformInfoInte
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#append (!fullPath));
         ignore (!stringBuffer#append (!fileName));
-        ignore ((Obj.magic logUtil)#putF (("FileName: " ^ !fileName), self, "processFile()"));
+        ignore ((Obj.magic logUtil)#putF (("FileName: " ^ !fileName), (Obj.magic self), "processFile()"));
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))))) in ();
-        ignore ((Obj.magic logUtil)#putF (((Obj.magic !file)#getPath ()), self, "processFiles()"));
+        ignore ((Obj.magic logUtil)#putF (((Obj.magic !file)#getPath ()), (Obj.magic self), "processFiles()"));
         ignore ((Obj.magic !file)#createNewFile ());
         let byteArray : int array ref = ref (((Obj.magic fileItem)#get ())) in ();
-        ignore ((FileUtil.getInstance ())#write ((new ByteArrayInputStream.byteArrayInputStream (!byteArray)), (Obj.magic !file)))
+        ignore ((FileUtil.getInstance ())#write ((new java_byte_array_input_stream (!byteArray)), (Obj.magic !file)))
         end [@@warning "-7-20"]
     
 
@@ -139,9 +142,9 @@ class downloadableInventoryItemView ((transformInfoInterface : TransformInfoInte
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#append (!fullPath));
         ignore (!stringBuffer#append (!fileName));
-        ignore ((Obj.magic logUtil)#putF (("FileName: " ^ !fileName), self, "unzip()"));
+        ignore ((Obj.magic logUtil)#putF (("FileName: " ^ !fileName), (Obj.magic self), "unzip()"));
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))))) in ();
-        ignore ((Obj.magic logUtil)#putF (((Obj.magic !file)#getPath ()), self, "unzip()"));
+        ignore ((Obj.magic logUtil)#putF (((Obj.magic !file)#getPath ()), (Obj.magic self), "unzip()"));
         ignore ((ZipFileUtil.getInstance ())#unzip (!fullPath, (Obj.magic !file), !fileName))
         end [@@warning "-7-20"]
     
@@ -175,9 +178,9 @@ class downloadableInventoryItemView ((transformInfoInterface : TransformInfoInte
         end [@@warning "-7"]
     
 
-    method getDownloadableItem () : DownloadableItem.downloadableItem =
+    method getDownloadableItem : 'return. unit -> 'return = fun () ->
         begin
-        (downloadableItem :> DownloadableItem.downloadableItem)
+        (Obj.magic (downloadableItem))
         end [@@warning "-7"]
 
     initializer

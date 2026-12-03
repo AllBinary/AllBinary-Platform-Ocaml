@@ -29,6 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.PropertiesTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class tableTag () =
   object (self)
@@ -136,8 +139,8 @@ class tableTag () =
             !result
         with e -> begin
             let error : string ref = ref ("Failed to drop table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#dROP, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#dROP, e))
             end;
             !error
         end)
@@ -154,8 +157,8 @@ class tableTag () =
             !result
         with e -> begin
             let error : string ref = ref ("Failed to create table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "create()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "create()", e))
             end;
             !error
         end)
@@ -172,8 +175,8 @@ class tableTag () =
             !result
         with e -> begin
             let error : string ref = ref ("Failed to restore backup") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "restore()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "restore()", e))
             end;
             !error
         end)
@@ -190,8 +193,8 @@ class tableTag () =
             !result
         with e -> begin
             let error : string ref = ref ("Failed to make backup") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "backup()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "backup()", e))
             end;
             !error
         end)
@@ -207,8 +210,8 @@ class tableTag () =
             !result
         with e -> begin
             let error : string ref = ref ("Failed to insert") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "insert()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "insert()", e))
             end;
             !error
         end)
@@ -219,13 +222,13 @@ class tableTag () =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr requestObject))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod (commonStrings#delete, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ((Obj.magic commonStrings)#delete, (Obj.magic 0))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (requestObject, (Obj.magic 0))))) in ();
             !result
         with e -> begin
             let error : string ref = ref ("Failed to delete") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "delete()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
             end;
             !error
         end)
@@ -241,8 +244,8 @@ class tableTag () =
             !result
         with e -> begin
             let error : string ref = ref ("Failed to update") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "update()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
             end;
             !error
         end)
@@ -253,78 +256,78 @@ class tableTag () =
         try
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#pageContext)#getRequest ())))) in ();
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("TableTag Helper: "));
                 ignore (!stringBuffer#append ((java_get_class (Obj.repr (self#getTagHelperFactoryInterface ())))));
                 ignore (!stringBuffer#append (" Request URI: "));
                 ignore (!stringBuffer#append (((Obj.magic !request)#getRequestURI ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, (self#tagStrings)#dO_START_TAG))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#tagStrings)#dO_START_TAG))
             end;
             if ((self#getTagRequestHelperFactoryInterface ()) != (Obj.magic 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("TableTag RequestHelper: " ^ (java_get_class (Obj.repr (self#getTagRequestHelperFactoryInterface ())))), self, (self#tagStrings)#dO_START_TAG))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("TableTag RequestHelper: " ^ (java_get_class (Obj.repr (self#getTagRequestHelperFactoryInterface ())))), (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                 end
             end else begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("TableTag RequestHelper: null", self, (self#tagStrings)#dO_START_TAG))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("TableTag RequestHelper: null", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                 end
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-                ignore ((Obj.magic logUtil)#putF (("TableTag this.getCommand(): " ^ java_string_of (Obj.repr ((self#getCommand ())))), self, tagStrings#dO_START_TAG))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                ignore ((Obj.magic logUtil)#putF (("TableTag this.getCommand(): " ^ java_string_of (Obj.repr ((self#getCommand ())))), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             if (self#isEnabled ()) then begin
                 if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                    if (((((((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#iNSERT_INTO)) == 0)) || (((self#getCommand ())#compareTo (commonStrings#dELETE)) == 0)) || (((self#getCommand ())#compareTo (commonStrings#uPDATE)) == 0)) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#uPDATE)) == 0)) then begin
-                        requestObject <- ((self#getTagRequestHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext))
+                    if (((((((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#iNSERT_INTO)) == 0)) || (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#dELETE)) == 0)) || (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#uPDATE)) == 0)) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#uPDATE)) == 0)) then begin
+                        requestObject <- (Obj.repr (((self#getTagRequestHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext))))
                     end;
                     if ((((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#iNSERT_INTO)) == 0)) then begin
                         ignore (self#insert ())
-                    end else if (((self#getCommand ())#compareTo (commonStrings#dELETE)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#dELETE)) == 0) then begin
                         ignore (self#delete ())
-                    end else if ((((self#getCommand ())#compareTo (commonStrings#uPDATE)) == 0) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#uPDATE)) == 0)) then begin
+                    end else if ((((self#getCommand ())#compareTo ((Obj.magic commonStrings)#uPDATE)) == 0) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#uPDATE)) == 0)) then begin
                         ignore (self#update ())
                     end;
-                    if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#bACKUP)) == 0) then begin
+                    if (((self#getCommand ())#compareTo ((GLOBALS2.get_bACKUP ()))) == 0) then begin
                         let output : string ref = ref ((self#backup ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                         end;
                         raise (Java_return (Obj.repr (sKIP_BODY)))
-                    end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#rESTORE)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_rESTORE ()))) == 0) then begin
                         ignore ((self#getPropertiesHashMap ())#put ("current", (self#getCurrent ())));
                         ignore ((self#getPropertiesHashMap ())#put ("total", (self#getTotal ())));
                         let output : string ref = ref ((self#restore ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                         end;
                         raise (Java_return (Obj.repr (sKIP_BODY)))
-                    end else if (((self#getCommand ())#compareTo (commonStrings#dROP)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#dROP)) == 0) then begin
                         let output : string ref = ref ((self#drop ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                         end;
                         raise (Java_return (Obj.repr (sKIP_BODY)))
-                    end else if (((self#getCommand ())#compareTo (commonStrings#cREATE)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#cREATE)) == 0) then begin
                         let output : string ref = ref ((self#create ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                         end;
                         raise (Java_return (Obj.repr (sKIP_BODY)))
-                    end else if (((self#getCommand ())#compareTo (commonStrings#iNSERT)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#iNSERT)) == 0) then begin
                         let output : string ref = ref ((self#insert ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                         end
-                    end else if (((self#getCommand ())#compareTo (commonStrings#dELETE)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#dELETE)) == 0) then begin
                         let output : string ref = ref ((self#delete ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                         end
-                    end else if (((self#getCommand ())#compareTo (commonStrings#uPDATE)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#uPDATE)) == 0) then begin
                         let output : string ref = ref ((self#update ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                         end
                     end
@@ -348,8 +351,8 @@ class tableTag () =
         current <- (Obj.magic 0);
         total <- (Obj.magic 0);
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

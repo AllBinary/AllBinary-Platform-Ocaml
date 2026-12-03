@@ -56,7 +56,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory *)
 (* import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory *)
 
-class waypointRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool)) =
+class waypointRTSFormInput ((groupInterface : Group.group array), (isPrimaryWaypointCreator_arg : bool)) =
   object (self)
     inherit RTSFormInput.rTSFormInput (groupInterface) as super
     val mutable wAYPOINT_EVENT : RTSLayerEvent.rTSLayerEvent = (Obj.magic 0)
@@ -157,12 +157,12 @@ class waypointRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool
         let associatedRtsLayer = Obj.repr associatedRtsLayer in
         let item = Obj.repr item in
         begin
-        ignore ((self#logUtil)#putF (("Set Sticking Item: " ^ java_string_of (Obj.repr ((Obj.magic item)))), self, "processSticky"));
+        ignore ((self#logUtil)#putF (("Set Sticking Item: " ^ java_string_of (Obj.repr ((Obj.magic item)))), (Obj.magic self), "processSticky"));
         ignore (self#setSelectedStickyItem ((Obj.magic item)));
         ignore (self#setSelectedStickyItemIndex (index));
         ignore (self#setStickyItemSelected (true));
         stickyAssociatedRtsLayer <- (Obj.magic (Obj.magic associatedRtsLayer));
-        ignore ((self#getHashtable ())#put ((Obj.magic (java_call_static "Layer.get_iD" (Obj.repr ()))), (Obj.magic associatedRtsLayer)))
+        ignore ((self#getHashtable ())#put ((Layer.get_iD ()), (Obj.magic associatedRtsLayer)))
         end [@@warning "-7-20"]
     
 
@@ -172,9 +172,9 @@ class waypointRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool
         let layerInterface = Obj.repr layerInterface in
         try
         begin
-        ignore ((self#logUtil)#putF (("Layer: " ^ java_string_of (Obj.repr ((Obj.magic layerInterface)))), self, "attemptBuild"));
+        ignore ((self#logUtil)#putF (("Layer: " ^ java_string_of (Obj.repr ((Obj.magic layerInterface)))), (Obj.magic self), "attemptBuild"));
         if ((Obj.magic layerInterface) == (Obj.magic 0)) then begin
-            ignore ((self#logUtil)#put ("Layer was null", self, "attemptBuild", (Failure ("Exception"))));
+            ignore ((self#logUtil)#put ("Layer was null", (Obj.magic self), "attemptBuild", (Failure ("Exception"))));
             raise (Java_return (Obj.repr (false)))
         end;
         let geographicMapCellPositionArea : GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase ref = ref (((Obj.magic layerInterface)#geographicMapCellPositionAreaBase :> GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase)) in ();
@@ -209,8 +209,8 @@ class waypointRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool
         ignore (!stringBuffer#append (" for: $"));
         ignore (!stringBuffer#appendint (!cost));
         ignore (!stringBuffer#append (" with "));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((!capital#getTotalMoney ()))))));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "attemptBuild"));
+        ignore (!stringBuffer#appendint ((!capital#getTotalMoney ())));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "attemptBuild"));
         if (!cost <= (!capital#getTotalMoney ())) then begin
             ignore ((Obj.magic layerInterface)#construct ((Obj.magic rtsPlayerLayerInterface)));
             (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex) <- (Obj.magic ((CollidableDestroyableDamageableLayer.getNullInstance ())));
@@ -224,8 +224,8 @@ class waypointRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool
             let advancedRTSPlayerLayerInterface : AdvancedRTSPlayerLayerInterface.advancedRTSPlayerLayerInterface ref = ref (((Obj.magic (Obj.magic rtsPlayerLayerInterface)) :> AdvancedRTSPlayerLayerInterface.advancedRTSPlayerLayerInterface)) in ();
             ignore ((!advancedRTSPlayerLayerInterface#getAdvancedPlayerOwnedRTSLayers ())#addWaypoint ((Obj.magic layerInterface)));
             ignore ((Obj.magic layerManager)#append ((Obj.magic layerInterface)));
-            let waypointAvancedRTSGameLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !waypointLayer)))) in ();
-            ignore ((Obj.magic rtsPlayerLayerInterface)#add (((((Obj.magic !waypointAvancedRTSGameLayer)#getWaypointBehavior ())#getWaypoint ())#getSound ())));
+            let waypointAvancedRTSGameLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic (Obj.magic !waypointLayer)) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
+            ignore ((Obj.magic rtsPlayerLayerInterface)#add ((((!waypointAvancedRTSGameLayer#getWaypointBehavior ())#getWaypoint ())#getSound ())));
             if (not ((Obj.magic rtsPlayerLayerInterface)#implmentsArtificialIntelligenceCompositeInterface ())) then begin
                 ignore ((GameNotificationEventHandler.getInstance ())#fireEvent (newWaypointGameNotificationEvent))
             end;
@@ -244,8 +244,8 @@ class waypointRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool
     method addWayPoint : 'any1. 'any1 -> unit = fun (layerInterface) ->
         let layerInterface = Obj.repr layerInterface in
         begin
-        let stickyAssociatedAdvandedRtsLayer : Obj.t ref = ref ((Obj.repr (Obj.magic stickyAssociatedRtsLayer))) in ();
-        let list : BasicArrayList.basicArrayList ref = ref (((((Obj.magic !stickyAssociatedAdvandedRtsLayer)#getWaypointBehavior ())#getOwnedWaypointList ()) :> BasicArrayList.basicArrayList)) in ();
+        let stickyAssociatedAdvandedRtsLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic stickyAssociatedRtsLayer) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
+        let list : BasicArrayList.basicArrayList ref = ref ((((!stickyAssociatedAdvandedRtsLayer#getWaypointBehavior ())#getOwnedWaypointList ()) :> BasicArrayList.basicArrayList)) in ();
         ignore ((RTSLayerUtil.getInstance ())#destroyAndClear (!list));
         ignore (!list#add ((Obj.magic layerInterface)));
         if isPrimaryWaypointCreator then begin
@@ -257,7 +257,7 @@ class waypointRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool
 
     initializer
       begin
-        wAYPOINT_EVENT <- ((new RTSLayerEvent.rTSLayerEvent ((NullRTSLayer.get_nULL_RTS_LAYER ()))) :> RTSLayerEvent.rTSLayerEvent);
+        wAYPOINT_EVENT <- ((new RTSLayerEvent.rTSLayerEvent (((NullRTSLayer.get_nULL_RTS_LAYER ()) : NullRTSLayer.nullRTSLayer :> PathFindingLayerInterface.pathFindingLayerInterface))) :> RTSLayerEvent.rTSLayerEvent);
         ();
         ();
         ();
@@ -271,12 +271,12 @@ class waypointRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool
         isPrimaryWaypointCreator <- isPrimaryWaypointCreator_arg;
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        dragToSpotGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#dRAG_TO_SPOT, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
-        spotTakenGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#sPOT_TAKEN, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
-        buildingCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#bUILDING_COLLISION, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
-        roadCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#rOAD_COLLISION, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
-        newWaypointGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#nEW_WAYPOINT, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
-        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#nO_MONEY, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE))
+        dragToSpotGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#dRAG_TO_SPOT, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
+        spotTakenGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#sPOT_TAKEN, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
+        buildingCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#bUILDING_COLLISION, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
+        roadCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#rOAD_COLLISION, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
+        newWaypointGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nEW_WAYPOINT, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
+        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE))
       end
   end
 let () = java_register_constructor "WaypointRTSFormInput" (fun arguments -> Obj.repr (new waypointRTSFormInput (Obj.obj arguments)))

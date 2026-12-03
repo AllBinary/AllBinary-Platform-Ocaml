@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory *)
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSession *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
   object (self)
@@ -66,14 +68,14 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
             let values : BasicArrayList.basicArrayList ref = ref (((quoteRequest#toVector ()) :> BasicArrayList.basicArrayList)) in ();
             ignore (((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ())#insert (!values));
             let success : string ref = ref ("New QuoteRequest Successfully added to the QuoteRequest Table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "add()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "add()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to add QuoteRequest") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "add()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "add()", e))
             end;
             !error
         end)
@@ -86,14 +88,14 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
             let values : java_hash_map ref = ref (((quoteRequest#toHashMap ()) :> java_hash_map)) in ();
             ignore (((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ())#update ((quoteRequest#getUserName ()), !values));
             let success : string ref = ref ("New QuoteRequest Successfully updated") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "update()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "update()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to update QuoteRequest") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "update()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
             end;
             !error
         end)
@@ -102,7 +104,7 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
 
     method delete () : string =
         begin
-        commonStrings#nOT_IMPLEMENTED
+        (Obj.magic commonStrings)#nOT_IMPLEMENTED
         end [@@warning "-7"]
 
     initializer

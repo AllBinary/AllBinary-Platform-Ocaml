@@ -27,13 +27,13 @@ class geographicPathFinderBase () =
     method set_commonStrings value' = commonStrings <- value'
     
 
-    method searchTotalPath : 'any1 'any2. 'any1 * 'any2 * int -> BasicArrayList.basicArrayList = fun (_startPathFindingNodeList, _endPathFindingNodeList, (_totalPaths : int)) ->
+    method searchTotalPath : 'any1 'any2 'return. 'any1 * 'any2 * int -> 'return = fun (_startPathFindingNodeList, _endPathFindingNodeList, (_totalPaths : int)) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
     
 
-    method searchTotalPathN : 'any1 'any2 'any4. 'any1 * 'any2 * int * 'any4 -> BasicArrayList.basicArrayList = fun (_startPathFindingNodeList, _endPathFindingNodeList, (_totalPaths : int), _multipassState) ->
+    method searchTotalPathN : 'any1 'any2 'any4 'return. 'any1 * 'any2 * int * 'any4 -> 'return = fun (_startPathFindingNodeList, _endPathFindingNodeList, (_totalPaths : int), _multipassState) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]

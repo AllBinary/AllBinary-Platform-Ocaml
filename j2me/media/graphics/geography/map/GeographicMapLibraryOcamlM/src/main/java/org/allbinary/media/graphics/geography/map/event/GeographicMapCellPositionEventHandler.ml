@@ -25,6 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.EventStrings *)
 (* import org.allbinary.logic.util.event.handler.BasicEventHandler *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GeographicMapCellPositionEventHandler.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "GeographicMapCellPositionEventHandler.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class geographicMapCellPositionEventHandler () =
   object (self)
     inherit BasicEventHandler.basicEventHandler () as super
@@ -67,7 +72,7 @@ class geographicMapCellPositionEventHandler () =
                 let miniMapLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (list#get (!index))))) in ();
                 ignore ((Obj.magic !miniMapLayer)#onGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
             with e -> begin
-                ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, (EventStrings.getInstance ())#fIRE_EVENT, e))
+                ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
         ignore (super#fireEvent ((Obj.magic eventObject)))
@@ -84,7 +89,7 @@ class geographicMapCellPositionEventHandler () =
                 let miniMapLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (list#get (!index))))) in ();
                 ignore ((Obj.magic !miniMapLayer)#onRemoveGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
             with e -> begin
-                ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, (EventStrings.getInstance ())#fIRE_EVENT, e))
+                ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
         let eventListenerInterface : EventListenerInterface.eventListenerInterface ref = ref (((Obj.magic 0) :> EventListenerInterface.eventListenerInterface)) in ();
@@ -96,7 +101,7 @@ class geographicMapCellPositionEventHandler () =
                 geographicMapCellPositionEventListenerInterface := ((Obj.magic !eventListenerInterface));
                 ignore (!geographicMapCellPositionEventListenerInterface#onRemoveGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
             with e -> begin
-                ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, (EventStrings.getInstance ())#fIRE_EVENT, e))
+                ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done
         end [@@warning "-7-20"]
@@ -119,15 +124,12 @@ class geographicMapCellPositionEventHandler () =
   end
 let () = java_register_constructor "GeographicMapCellPositionEventHandler" (fun arguments -> Obj.repr (new geographicMapCellPositionEventHandler (Obj.obj arguments)))
 
-let instance = ref ((new geographicMapCellPositionEventHandler ()))
-let get_instance () = !instance
-let set_instance value' = instance := value'
-let () = java_register_static "GeographicMapCellPositionEventHandler.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        !instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "GeographicMapCellPositionEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new geographicMapCellPositionEventHandler ())))
 
 

@@ -32,9 +32,9 @@ class basicEmail ((emailInfo : EmailInfo.emailInfo), (to_ : string)) =
     
     
 
-    method getEmail () : Email.email =
+    method getEmail : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic (email#getEmail ())) :> Email.email)
+        (Obj.magic ((Obj.magic (email#getEmail ()))))
         end
     
 

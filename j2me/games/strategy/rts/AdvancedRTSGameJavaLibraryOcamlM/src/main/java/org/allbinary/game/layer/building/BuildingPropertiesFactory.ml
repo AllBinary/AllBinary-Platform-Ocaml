@@ -31,6 +31,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.StdUtil *)
 (* import org.allbinary.util.ABHashtable *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BuildingPropertiesFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "BuildingPropertiesFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class buildingPropertiesFactory () =
   object
     val mutable damageFloatersPaintableInterface : Paintable.paintable = (Obj.magic 0)
@@ -45,28 +50,28 @@ class buildingPropertiesFactory () =
         end [@@warning "-20"]
     
 
-    method getDamageFloaters : 'any1. 'any1 -> DamageFloaters.damageFloaters = fun (buildingLayer) ->
+    method getDamageFloaters : 'any1 'return. 'any1 -> 'return = fun (buildingLayer) ->
         let buildingLayer = Obj.repr buildingLayer in
         begin
         let damageFloaters : DamageFloaters.damageFloaters ref = ref (((DamageFloaters.getInstance ()) :> DamageFloaters.damageFloaters)) in ();
         if ((Features.getInstance ())#isFeature ((GameFeatureFactory.getInstance ())#dAMAGE_FLOATERS)) then begin
-            damageFloaters := (new PtsDamageFloaters.ptsDamageFloaters ((Obj.magic buildingLayer)));
-            damageFloatersPaintableInterface <- !damageFloaters
+            damageFloaters := ((new PtsDamageFloaters.ptsDamageFloaters ((Obj.magic buildingLayer))) :> DamageFloaters.damageFloaters);
+            damageFloatersPaintableInterface <- (!damageFloaters :> Paintable.paintable)
         end else begin
             damageFloaters := (new DamageFloaters.damageFloaters ())
         end;
-        (!damageFloaters :> DamageFloaters.damageFloaters)
+        (Obj.magic (!damageFloaters))
         end [@@warning "-20"]
     
 
-    method getHealthBar : 'any1. 'any1 -> Paintable.paintable = fun (buildingLayer) ->
+    method getHealthBar : 'any1 'return. 'any1 -> 'return = fun (buildingLayer) ->
         let buildingLayer = Obj.repr buildingLayer in
         begin
         let healthBar : Paintable.paintable ref = ref (((NullPaintable.getInstance ()) :> Paintable.paintable)) in ();
         if ((Features.getInstance ())#isFeature ((GameFeatureFactory.getInstance ())#hEALTH_BARS)) then begin
-            healthBar := (new HealthBar.healthBar ((Obj.magic buildingLayer), ((Obj.magic buildingLayer)#getHealthInterface ()), (new HealthBarTwodAnimation.healthBarTwodAnimation ((Obj.magic (Obj.magic buildingLayer)), (BasicHudFactory.getInstance ())#bOTTOMLEFT)), (-1)))
+            healthBar := ((new HealthBar.healthBar ((Obj.magic buildingLayer), ((Obj.magic buildingLayer)#getHealthInterface ()), ((new HealthBarTwodAnimation.healthBarTwodAnimation ((Obj.magic (Obj.magic buildingLayer)), (BasicHudFactory.getInstance ())#bOTTOMLEFT)) : HealthBarTwodAnimation.healthBarTwodAnimation :> HealthBarAnimation.healthBarAnimation), (- 1))) :> Paintable.paintable)
         end;
-        (!healthBar :> Paintable.paintable)
+        (Obj.magic (!healthBar))
         end [@@warning "-20"]
     
 
@@ -76,10 +81,10 @@ class buildingPropertiesFactory () =
         end
     
 
-    method getTrackingEvent : 'any1. 'any1 -> TrackingEvent.trackingEvent = fun (buildingLayer) ->
+    method getTrackingEvent : 'any1 'return. 'any1 -> 'return = fun (buildingLayer) ->
         let buildingLayer = Obj.repr buildingLayer in
         begin
-        ((new TrackingEvent.trackingEvent ((Obj.magic buildingLayer))) :> TrackingEvent.trackingEvent)
+        (Obj.magic ((new TrackingEvent.trackingEvent ((Obj.repr ((Obj.magic buildingLayer)))))))
         end [@@warning "-20"]
 
     initializer
@@ -90,14 +95,12 @@ class buildingPropertiesFactory () =
   end
 let () = java_register_constructor "BuildingPropertiesFactory" (fun arguments -> Obj.repr (new buildingPropertiesFactory (Obj.obj arguments)))
 
-let instance = (new buildingPropertiesFactory ())
-let get_instance () = instance
-let () = java_register_static "BuildingPropertiesFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "BuildingPropertiesFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new buildingPropertiesFactory ())))
 
 

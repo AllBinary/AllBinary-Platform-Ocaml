@@ -21,6 +21,7 @@ let total : int ref = ref (0)
 let get_total () = !total
 let set_total value' = total := value'
 let () = java_register_static "PlayersSingletonFactory.get_total" (fun _ -> Obj.repr (get_total ()))
+let () = java_register_static "PlayersSingletonFactory.set_total" (fun value' -> set_total (Obj.obj value'); Obj.repr ())
 class playersSingletonFactory () =
   object
 

@@ -25,8 +25,8 @@ open Allbinary_java [@@warning "-33"]
 class virtual storeFrontsEntityInterface =
   object
     inherit BasicDataTableInterface.basicDataTableInterface
-    method virtual getStoreFrontInterface : string -> StoreFrontInterface.storeFrontInterface
-    method virtual getStoreFrontNames : unit -> BasicArrayList.basicArrayList
+    method virtual getStoreFrontInterface : 'return . string -> 'return
+    method virtual getStoreFrontNames : 'return . unit -> 'return
     method virtual delete : string -> unit
     method virtual insert : 'any1 . 'any1 -> unit
     method virtual update : java_hash_map -> unit

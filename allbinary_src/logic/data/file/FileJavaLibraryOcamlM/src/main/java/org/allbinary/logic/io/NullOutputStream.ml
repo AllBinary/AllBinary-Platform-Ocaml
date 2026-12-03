@@ -28,9 +28,22 @@ class nullOutputStream () =
         begin
         ()
         end [@@warning "-7"]
+
+    method write_j1 ((_b : int)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
+
+    method write_j1_int ((_b : int)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
     
 
-    (* Java overload write(ArrayType, INT, INT) is not converted: OCaml has one method per name *)
+    method write_j3 ((_b : int array), (_off : int), (_len : int)) : unit =
+        begin
+        ()
+        end [@@warning "-7"]
     
 
     method close () : unit =

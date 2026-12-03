@@ -18,6 +18,16 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.thread.ARunnable *)
+(* import java.awt.EventQueue *)
+(* import java.awt.Frame *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JDialog *)
+(* import javax.swing.JFrame *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.WindowConstants *)
 
 class basicTextJDialog ((text : string)) =
   object (self)
@@ -52,7 +62,7 @@ class basicTextJDialog ((text : string)) =
         begin
         jButton1 <- Obj.repr ((new JButton.jButton ()));
         textJLabel <- Obj.repr ((new JLabel.jLabel ()));
-        ignore (self#setDefaultCloseOperation ((javax.get_swing ())#windowConstants#dISPOSE_ON_CLOSE));
+        ignore (self#setDefaultCloseOperation ((WindowConstants.get_dISPOSE_ON_CLOSE ())));
         ignore ((Obj.magic jButton1)#setText ("OK"));
         ignore ((Obj.magic jButton1)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
@@ -67,8 +77,8 @@ class basicTextJDialog ((text : string)) =
         ignore ((Obj.magic textJLabel)#setText ("No Text Set"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((self#getContentPane ()))))) in ();
         ignore ((self#getContentPane ())#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addGap (80, 80, 80))#addComponent ((Obj.magic jButton1)))))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic textJLabel), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 184, 32767))))))#addContainerGap ())))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((((Obj.magic !layout)#createSequentialGroup ())#addGap (20, 20, 20))#addComponent ((Obj.magic textJLabel), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 20, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addGap (30, 30, 30))#addComponent ((Obj.magic jButton1)))))));
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addGap (80, 80, 80))#addComponent ((Obj.magic jButton1)))))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic textJLabel), (GroupLayout.get_dEFAULT_SIZE ()), 184, 32767))))))#addContainerGap ())))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((Obj.magic !layout)#createSequentialGroup ())#addGap (20, 20, 20))#addComponent ((Obj.magic textJLabel), (GroupLayout.get_pREFERRED_SIZE ()), 20, (GroupLayout.get_pREFERRED_SIZE ())))#addGap (30, 30, 30))#addComponent ((Obj.magic jButton1)))))));
         ignore (self#pack ())
         end [@@warning "-7"]
     
@@ -96,7 +106,7 @@ let () = java_register_constructor "BasicTextJDialog" (fun arguments -> Obj.repr
 
 let main ((_args : string array)) : unit =
         begin
-        ignore ((java.get_awt ())#eventQueue#invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((object (self)
             inherit ARunnable.aRunnable () as super
             
 

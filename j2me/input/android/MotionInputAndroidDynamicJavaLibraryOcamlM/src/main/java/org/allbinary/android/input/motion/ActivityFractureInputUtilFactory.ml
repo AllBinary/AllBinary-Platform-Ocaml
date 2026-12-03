@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.android.api5.ActivityFractureUtilAPI5 *)
 
 
-let getInstance () : ActivityFractureUtil.activityFractureUtil =
+let getInstance : 'return. unit -> 'return = fun () ->
         try
         begin
         let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();

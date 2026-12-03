@@ -17,6 +17,12 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
+(* import javax.swing.DefaultComboBoxModel *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JComboBox *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.LayoutStyle *)
 
 class inputAutomationTypeJPanel () =
   object (self)
@@ -49,10 +55,10 @@ class inputAutomationTypeJPanel () =
         jLabel1 <- Obj.repr ((new JLabel.jLabel ()));
         ignore ((Obj.magic inputAutomationTypeJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| "DirectX"; "DirectX 8"; "Low Level"; "Java Robot" |]))));
         ignore ((Obj.magic jLabel1)#setText ("Input Type:"));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic inputAutomationTypeJComboBox), 0, 98, 32767))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic inputAutomationTypeJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic inputAutomationTypeJComboBox), 0, 98, 32767))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic inputAutomationTypeJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))))
         end [@@warning "-7"]
 
     initializer

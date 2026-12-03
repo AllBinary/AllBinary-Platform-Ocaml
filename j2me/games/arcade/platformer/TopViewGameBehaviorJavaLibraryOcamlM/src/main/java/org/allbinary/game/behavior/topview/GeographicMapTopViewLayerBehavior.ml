@@ -32,25 +32,25 @@ class geographicMapTopViewLayerBehavior ((maxGravityActionIndex : int)) =
     
     
 
-    method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation : 'any3 'any4. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 * 'any4 * int * int -> GeographicMapCellPosition.geographicMapCellPosition = fun ((_geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (_geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), _velocityProperties, _layer, (_x : int), (_y : int)) ->
+    method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation : 'any3 'any4 'return. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 * 'any4 * int * int -> 'return = fun ((_geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (_geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), _velocityProperties, _layer, (_x : int), (_y : int)) ->
         begin
-        ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ())))
         end [@@warning "-7-20"]
     
 
-    method getGeographicMapCellPositionIfNotSolidBlockOrOffMap : 'any3 'any4 'any5. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 * 'any4 * 'any5 -> GeographicMapCellPosition.geographicMapCellPosition = fun ((_geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (_geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), _geographicMapCellPosition, _velocityProperties, _layer) ->
+    method getGeographicMapCellPositionIfNotSolidBlockOrOffMap : 'any3 'any4 'any5 'return. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 * 'any4 * 'any5 -> 'return = fun ((_geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (_geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), _geographicMapCellPosition, _velocityProperties, _layer) ->
         begin
-        ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ())))
         end [@@warning "-7-20"]
     
 
-    method getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap : 'any3 'any4 'any5. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 * 'any4 * 'any5 -> GeographicMapCellPosition.geographicMapCellPosition = fun ((_geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (_geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), _geographicMapCellPositionList, _velocityProperties, _layer) ->
+    method getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap : 'any3 'any4 'any5 'return. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 * 'any4 * 'any5 -> 'return = fun ((_geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (_geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), _geographicMapCellPositionList, _velocityProperties, _layer) ->
         begin
-        ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ())))
         end [@@warning "-7-20"]
     
 
-    method gravity : 'any1 'any4. 'any1 * BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any4 -> unit = fun (_velocityProperties, (_geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (_geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), _geographicMapCellPosition) ->
+    method gravity_j4 : 'any1 'any4. 'any1 * BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any4 -> unit = fun (_velocityProperties, (_geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (_geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), _geographicMapCellPosition) ->
         begin
         ()
         end [@@warning "-7-20"]

@@ -18,17 +18,17 @@
 open Allbinary_java [@@warning "-33"]
 
 
-let getInstanceNoF : 'any2 'any3. string * 'any2 * 'any3 -> Log.log = fun ((_specialMessage : string), _anyType, _exception_) ->
+let getInstanceNoF : 'any2 'any3 'return. string * 'any2 * 'any3 -> 'return = fun ((_specialMessage : string), _anyType, _exception_) ->
         begin
         raise (Failure ("RuntimeException"))
         end
 
-and getInstance : 'any2 'any4. string * 'any2 * string * 'any4 -> Log.log = fun ((_specialMessage : string), _anyType, (_functionName : string), _exception_) ->
+and getInstance : 'any2 'any4 'return. string * 'any2 * string * 'any4 -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string), _exception_) ->
         begin
         raise (Failure ("RuntimeException"))
         end
 
-and getInstanceF : 'any2. string * 'any2 * string -> Log.log = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
+and getInstanceF : 'any2 'return. string * 'any2 * string -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
         begin
         raise (Failure ("RuntimeException"))
         end

@@ -10,6 +10,7 @@ let instance : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)
 let get_instance () = !instance
 let set_instance value' = instance := value'
 let () = java_register_static "AndroidAPI9KeyFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "AndroidAPI9KeyFactory.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class androidAPI9KeyFactory () =
   object (self)
     inherit AndroidKeyFactory.androidKeyFactory ()
@@ -37,12 +38,12 @@ class androidAPI9KeyFactory () =
   end
 let () = java_register_constructor "AndroidAPI9KeyFactory" (fun arguments -> Obj.repr (new androidAPI9KeyFactory (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !instance) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            instance := (new androidAPI9KeyFactory ())
+            instance := (Obj.repr ((new androidAPI9KeyFactory ())))
         end;
-        (Obj.magic !instance)
+        (Obj.magic ((Obj.magic !instance)))
         end
 let () = java_register_static "AndroidAPI9KeyFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

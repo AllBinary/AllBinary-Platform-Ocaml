@@ -28,6 +28,7 @@ let instance : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)
 let get_instance () = !instance
 let set_instance value' = instance := value'
 let () = java_register_static "GameInputMotionEventProcessorAPI1.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "GameInputMotionEventProcessorAPI1.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class gameInputMotionEventProcessorAPI1 () =
   object (self)
     inherit BaseGameInputMotionEventProcessor.baseGameInputMotionEventProcessor ()
@@ -55,7 +56,7 @@ class gameInputMotionEventProcessorAPI1 () =
                 ignore (motionRecognizer#processDraggedMotionEvent (!x, !y, ((Obj.magic motionEvent)#getDeviceId ()), 0))
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#pROCESS, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
 
@@ -69,12 +70,12 @@ class gameInputMotionEventProcessorAPI1 () =
   end [@@warning "-20"]
 let () = java_register_constructor "GameInputMotionEventProcessorAPI1" (fun arguments -> Obj.repr (new gameInputMotionEventProcessorAPI1 (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !instance) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            instance := (new gameInputMotionEventProcessorAPI1 ())
+            instance := (Obj.repr ((new gameInputMotionEventProcessorAPI1 ())))
         end;
-        (Obj.magic !instance)
+        (Obj.magic ((Obj.magic !instance)))
         end
 let () = java_register_static "GameInputMotionEventProcessorAPI1.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

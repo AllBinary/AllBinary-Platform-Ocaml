@@ -27,9 +27,9 @@ class inputAutomationRobotInterfaceWrapper ((inputRobotInterface_arg : InputRobo
     
     
 
-    method getInputRobotInterface () : InputRobotInterface.inputRobotInterface =
+    method getInputRobotInterface : 'return. unit -> 'return = fun () ->
         begin
-        (inputRobotInterface :> InputRobotInterface.inputRobotInterface)
+        (Obj.magic (inputRobotInterface))
         end
     
 

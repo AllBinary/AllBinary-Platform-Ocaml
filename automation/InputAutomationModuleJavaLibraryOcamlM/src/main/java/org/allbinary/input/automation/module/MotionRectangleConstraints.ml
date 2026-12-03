@@ -54,7 +54,7 @@ class motionRectangleConstraints () =
         let rectangle = Obj.repr rectangle in
         try
         begin
-        if (((Obj.magic rectangle)#width < (self#getMinDimension ())#width) || ((Obj.magic rectangle)#height < (self#getMinDimension ())#height)) then begin
+        if (((Obj.magic (Obj.magic rectangle))#width < (self#getMinDimension ())#width) || ((Obj.magic (Obj.magic rectangle))#height < (self#getMinDimension ())#height)) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -67,7 +67,7 @@ class motionRectangleConstraints () =
         let rectangle = Obj.repr rectangle in
         try
         begin
-        if (((Obj.magic rectangle)#width * (Obj.magic rectangle)#height) < (self#getMinArea ())) then begin
+        if (((Obj.magic (Obj.magic rectangle))#width * (Obj.magic (Obj.magic rectangle))#height) < (self#getMinArea ())) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -80,7 +80,7 @@ class motionRectangleConstraints () =
         let rectangle = Obj.repr rectangle in
         try
         begin
-        if (((Obj.magic rectangle)#width > (self#getMaxDimension ())#width) || ((Obj.magic rectangle)#height > (self#getMaxDimension ())#height)) then begin
+        if (((Obj.magic (Obj.magic rectangle))#width > (self#getMaxDimension ())#width) || ((Obj.magic (Obj.magic rectangle))#height > (self#getMaxDimension ())#height)) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))

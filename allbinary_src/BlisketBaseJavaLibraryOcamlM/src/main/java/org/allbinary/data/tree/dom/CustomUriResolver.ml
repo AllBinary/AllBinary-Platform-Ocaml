@@ -30,6 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPathData *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class customUriResolver ((path_arg : string), basicURIResolver_arg) =
   object
@@ -56,7 +58,7 @@ class customUriResolver ((path_arg : string), basicURIResolver_arg) =
             ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
             ignore (!stringBuffer#append (href));
             let fileAbPath : AbPath.abPath ref = ref (((Obj.magic (new AbFilePath.abFilePath ((java_string_of (Obj.repr !stringBuffer))))) :> AbPath.abPath)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xMLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xMLLOGGING)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append (uriResolverStrings#aTTEMPT));
                 ignore (!stringBuffer#append (href));

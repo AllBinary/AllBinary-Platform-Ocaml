@@ -82,13 +82,13 @@ class basicProfileActionScriptCondition ((label : string)) =
 
     method getConditionJPopupMenu : 'return. unit -> 'return = fun () ->
         begin
-        let jMenu : Obj.t ref = ref ((Obj.repr (new JMenu.jMenu (nEW_CONDITION)))) in ();
-        let jMenuItemColorAt : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (nEW_COLOR_AT)))) in ();
-        let jMenuItemAlways : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (nEW_ALWAYS)))) in ();
-        let jMenuItemTimeInterval : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (nEW_TIME_INTERVAL)))) in ();
-        ignore ((Obj.magic !jMenuItemColorAt)#addActionListener (self));
-        ignore ((Obj.magic !jMenuItemAlways)#addActionListener (self));
-        ignore ((Obj.magic !jMenuItemTimeInterval)#addActionListener (self));
+        let jMenu : Obj.t ref = ref ((Obj.repr (new JMenu.jMenu ((ProfileActionScriptItem.get_nEW_CONDITION ()))))) in ();
+        let jMenuItemColorAt : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem ((ProfileActionScriptItem.get_nEW_COLOR_AT ()))))) in ();
+        let jMenuItemAlways : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem ((ProfileActionScriptItem.get_nEW_ALWAYS ()))))) in ();
+        let jMenuItemTimeInterval : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem ((ProfileActionScriptItem.get_nEW_TIME_INTERVAL ()))))) in ();
+        ignore ((Obj.magic !jMenuItemColorAt)#addActionListener ((Obj.magic self)));
+        ignore ((Obj.magic !jMenuItemAlways)#addActionListener ((Obj.magic self)));
+        ignore ((Obj.magic !jMenuItemTimeInterval)#addActionListener ((Obj.magic self)));
         ignore ((Obj.magic !jMenu)#add ((Obj.magic !jMenuItemColorAt)));
         ignore ((Obj.magic !jMenu)#add ((Obj.magic !jMenuItemAlways)));
         ignore ((Obj.magic !jMenu)#add ((Obj.magic !jMenuItemTimeInterval)));
@@ -98,13 +98,13 @@ class basicProfileActionScriptCondition ((label : string)) =
 
     method getInputJPopupMenu : 'return. unit -> 'return = fun () ->
         begin
-        let jMenu : Obj.t ref = ref ((Obj.repr (new JMenu.jMenu (nEW_INPUT)))) in ();
-        let jMenuItemKey : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (nEW_KEY_INPUT)))) in ();
-        let jMenuItemMouse : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (nEW_MOUSE_INPUT)))) in ();
-        let jMenuItemJoystick : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (nEW_JOYSTICK_INPUT)))) in ();
-        ignore ((Obj.magic !jMenuItemKey)#addActionListener (self));
-        ignore ((Obj.magic !jMenuItemMouse)#addActionListener (self));
-        ignore ((Obj.magic !jMenuItemJoystick)#addActionListener (self));
+        let jMenu : Obj.t ref = ref ((Obj.repr (new JMenu.jMenu ((ProfileActionScriptItem.get_nEW_INPUT ()))))) in ();
+        let jMenuItemKey : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem ((ProfileActionScriptItem.get_nEW_KEY_INPUT ()))))) in ();
+        let jMenuItemMouse : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem ((ProfileActionScriptItem.get_nEW_MOUSE_INPUT ()))))) in ();
+        let jMenuItemJoystick : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem ((ProfileActionScriptItem.get_nEW_JOYSTICK_INPUT ()))))) in ();
+        ignore ((Obj.magic !jMenuItemKey)#addActionListener ((Obj.magic self)));
+        ignore ((Obj.magic !jMenuItemMouse)#addActionListener ((Obj.magic self)));
+        ignore ((Obj.magic !jMenuItemJoystick)#addActionListener ((Obj.magic self)));
         ignore ((Obj.magic !jMenu)#add ((Obj.magic !jMenuItemKey)));
         ignore ((Obj.magic !jMenu)#add ((Obj.magic !jMenuItemMouse)));
         ignore ((Obj.magic !jMenu)#add ((Obj.magic !jMenuItemJoystick)));
@@ -114,9 +114,9 @@ class basicProfileActionScriptCondition ((label : string)) =
 
     method getOutputJPopupMenu : 'return. unit -> 'return = fun () ->
         begin
-        let jMenu : Obj.t ref = ref ((Obj.repr (new JMenu.jMenu (nEW_OUTPUT)))) in ();
-        let jMenuItemImage : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (nEW_IMAGE_OUTPUT)))) in ();
-        ignore ((Obj.magic !jMenuItemImage)#addActionListener (self));
+        let jMenu : Obj.t ref = ref ((Obj.repr (new JMenu.jMenu ((ProfileActionScriptItem.get_nEW_OUTPUT ()))))) in ();
+        let jMenuItemImage : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem ((ProfileActionScriptItem.get_nEW_IMAGE_OUTPUT ()))))) in ();
+        ignore ((Obj.magic !jMenuItemImage)#addActionListener ((Obj.magic self)));
         ignore ((Obj.magic !jMenu)#add ((Obj.magic !jMenuItemImage)));
         (Obj.magic ((Obj.magic !jMenu)))
         end [@@warning "-7"]
@@ -125,7 +125,7 @@ class basicProfileActionScriptCondition ((label : string)) =
     method addProcessor : 'any1. 'any1 -> unit = fun (profileActionProcessorInterface) ->
         let profileActionProcessorInterface = Obj.repr profileActionProcessorInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, "addInput"));
+        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "addInput"));
         ignore ((self#getProfileActionProcessorInterfaceVector ())#add ((Obj.magic profileActionProcessorInterface)));
         ignore (self#add ((Obj.magic profileActionProcessorInterface)))
         end [@@warning "-7-20"]
@@ -134,7 +134,7 @@ class basicProfileActionScriptCondition ((label : string)) =
     method removeProcessor : 'any1. 'any1 -> unit = fun (profileActionProcessorInterface) ->
         let profileActionProcessorInterface = Obj.repr profileActionProcessorInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, "removeInput"));
+        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "removeInput"));
         ignore ((self#getProfileActionProcessorInterfaceVector ())#remove ((Obj.magic profileActionProcessorInterface)));
         ignore (self#remove ((Obj.magic profileActionProcessorInterface)))
         end [@@warning "-7-20"]
@@ -143,7 +143,7 @@ class basicProfileActionScriptCondition ((label : string)) =
     method removeCondition : 'any1. 'any1 -> unit = fun (profileActionScriptNodeInterface) ->
         let profileActionScriptNodeInterface = Obj.repr profileActionScriptNodeInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, "removeCondition"));
+        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "removeCondition"));
         ignore ((self#getProfileActionConditionInterfaceVector ())#remove ((Obj.magic profileActionScriptNodeInterface)));
         ignore (self#remove ((Obj.magic profileActionScriptNodeInterface)))
         end [@@warning "-7-20"]
@@ -152,7 +152,7 @@ class basicProfileActionScriptCondition ((label : string)) =
     method addCondition : 'any1. 'any1 -> unit = fun (profileActionScriptNodeInterface) ->
         let profileActionScriptNodeInterface = Obj.repr profileActionScriptNodeInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, "addCondition"));
+        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "addCondition"));
         ignore ((self#getProfileActionConditionInterfaceVector ())#add ((Obj.magic profileActionScriptNodeInterface)));
         ignore (self#add ((Obj.magic profileActionScriptNodeInterface)))
         end [@@warning "-7-20"]
@@ -178,9 +178,9 @@ class basicProfileActionScriptCondition ((label : string)) =
         end [@@warning "-7-20"]
     
 
-    method getProfileActionConditionInterfaceVector () : BasicArrayList.basicArrayList =
+    method getProfileActionConditionInterfaceVector : 'return. unit -> 'return = fun () ->
         begin
-        (profileActionConditionInterfaceVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (profileActionConditionInterfaceVector))
         end [@@warning "-7"]
     
 
@@ -196,40 +196,40 @@ class basicProfileActionScriptCondition ((label : string)) =
         begin
         (try
             ignore (super#actionPerformed ((Obj.magic actionEvent)));
-            if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo (dELETE)) == 0) then begin
+            if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo ((ProfileActionScriptItem.get_dELETE ()))) == 0) then begin
                 if (java_instanceof (Obj.repr (self#getParent ())) "ProfileActionScriptNodeInterface") then begin
                     let profileActionScriptNodeInterface : ProfileActionScriptNodeInterface.profileActionScriptNodeInterface ref = ref (((Obj.magic (self#getParent ())) :> ProfileActionScriptNodeInterface.profileActionScriptNodeInterface)) in ();
-                    ignore (!profileActionScriptNodeInterface#removeCondition (self));
+                    ignore (!profileActionScriptNodeInterface#removeCondition ((Obj.magic self)));
                     ignore (((JTreeInterfaceFactory.getInstance ())#getJTreeInterface ())#updateJTree ())
                 end
-            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo (nEW_COLOR_AT)) == 0) then begin
+            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo ((ProfileActionScriptItem.get_nEW_COLOR_AT ()))) == 0) then begin
                 (self#addCondition ((Obj.obj (java_new "ColorAtActionScriptCondition" (Obj.repr ())))));
                 (self#updateTree ())
-            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo (nEW_ALWAYS)) == 0) then begin
+            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo ((ProfileActionScriptItem.get_nEW_ALWAYS ()))) == 0) then begin
                 (self#addCondition ((Obj.obj (java_new "AlwaysActionScriptCondition" (Obj.repr ())))));
                 (self#updateTree ())
-            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo (nEW_TIME_INTERVAL)) == 0) then begin
+            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo ((ProfileActionScriptItem.get_nEW_TIME_INTERVAL ()))) == 0) then begin
                 (self#addCondition ((Obj.obj (java_new "TimeIntervalActionScriptCondition" (Obj.repr ())))));
                 (self#updateTree ())
-            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo (nEW_KEY_INPUT)) == 0) then begin
+            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo ((ProfileActionScriptItem.get_nEW_KEY_INPUT ()))) == 0) then begin
                 (self#addProcessor ((new KeyboardActionScriptInput.keyboardActionScriptInput ())));
                 (self#updateTree ())
-            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo (nEW_MOUSE_INPUT)) == 0) then begin
+            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo ((ProfileActionScriptItem.get_nEW_MOUSE_INPUT ()))) == 0) then begin
                 (self#addProcessor ((new MouseActionScriptInput.mouseActionScriptInput ())));
                 (self#updateTree ())
-            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo (nEW_IMAGE_OUTPUT)) == 0) then begin
+            end else if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo ((ProfileActionScriptItem.get_nEW_IMAGE_OUTPUT ()))) == 0) then begin
                 (self#addProcessor ((new ImageActionScriptOutput.imageActionScriptOutput ())));
                 (self#updateTree ())
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("Error", self, "actionPerformed", e))
+            ignore ((Obj.magic logUtil)#put ("Error", (Obj.magic self), "actionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
 
-    method getProfileActionProcessorInterfaceVector () : BasicArrayList.basicArrayList =
+    method getProfileActionProcessorInterfaceVector : 'return. unit -> 'return = fun () ->
         begin
-        (profileActionProcessorInterfaceVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (profileActionProcessorInterfaceVector))
         end [@@warning "-7"]
     
 
@@ -243,7 +243,7 @@ class basicProfileActionScriptCondition ((label : string)) =
     method updateTree () : unit =
         begin
         ignore (((JTreeInterfaceFactory.getInstance ())#getJTreeInterface ())#updateJTree ());
-        let treePath : Obj.t ref = ref ((Obj.repr (new TreePath.treePath (self)))) in ();
+        let treePath : Obj.t ref = ref ((Obj.repr (new TreePath.treePath ((Obj.magic self))))) in ();
         ignore ((((JTreeInterfaceFactory.getInstance ())#getJTreeInterface ())#getActionScriptJTree ())#expandPath ((Obj.magic !treePath)))
         end [@@warning "-7"]
     
@@ -266,7 +266,7 @@ class basicProfileActionScriptCondition ((label : string)) =
 
     method process ((frame : int)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("Start - Processing "))#appendint (((self#getProfileActionProcessorInterfaceVector ())#size ())))#append (" inputs")))), self, (self#commonStrings)#pROCESS));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("Start - Processing "))#appendint (((self#getProfileActionProcessorInterfaceVector ())#size ())))#append (" inputs")))), (Obj.magic self), (self#commonStrings)#pROCESS));
         let profileActionProcessorInterfaceVector_arg : BasicArrayList.basicArrayList ref = ref (((self#getProfileActionProcessorInterfaceVector ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!profileActionProcessorInterfaceVector_arg#size ())) in ();
         for index = 0 to !size - 1 do

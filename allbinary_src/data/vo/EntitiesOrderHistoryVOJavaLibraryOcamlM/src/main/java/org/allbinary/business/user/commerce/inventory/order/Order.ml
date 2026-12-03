@@ -72,7 +72,7 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
     method isIdValid () : bool =
         try
         begin
-        if (((((self#getId ()) == (Obj.magic 0)) || (((self#getId ())#compareTo ((StringUtil.getInstance ())#eMPTY_STRING)) == 0)) || (((self#getId ())#length ()) > (OrderHistoryData.get_mAXIDLEN ()))) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#getId ()))))) then begin
+        if (((((self#getId ()) == (Obj.magic 0)) || ((String.compare (self#getId ()) ((StringUtil.getInstance ())#eMPTY_STRING)) == 0)) || ((String.length (self#getId ())) > (OrderHistoryData.get_mAXIDLEN ()))) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#getId ()))))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         true
@@ -90,7 +90,7 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
         try
         begin
         let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-        if (((((self#getId ()) == (Obj.magic 0)) || (((self#getId ())#compareTo (!eMPTY_STRING)) == 0)) || (((self#getId ())#length ()) > (OrderHistoryData.get_mAXIDLEN ()))) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#getId ()))))) then begin
+        if (((((self#getId ()) == (Obj.magic 0)) || ((String.compare (self#getId ()) (!eMPTY_STRING)) == 0)) || ((String.length (self#getId ())) > (OrderHistoryData.get_mAXIDLEN ()))) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#getId ()))))) then begin
             raise (Java_return (Obj.repr ((("Please enter a valid order Id < " ^ java_string_of (Obj.repr ((OrderHistoryData.get_mAXIDLEN ())))) ^ " digits in length.<br>"))))
         end;
         !eMPTY_STRING
@@ -152,9 +152,9 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
         end
     
 
-    method getBasket () : BasketInterface.basketInterface =
+    method getBasket : 'return. unit -> 'return = fun () ->
         begin
-        (basket :> BasketInterface.basketInterface)
+        (Obj.magic (basket))
         end
     
 
@@ -258,7 +258,7 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
             let name : string ref = ref ((Obj.magic !keyArray.(i))) in ();
             let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
             value := ((StringUtil.getInstance ())#getNonNull (!value));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), !name, !value))))
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]

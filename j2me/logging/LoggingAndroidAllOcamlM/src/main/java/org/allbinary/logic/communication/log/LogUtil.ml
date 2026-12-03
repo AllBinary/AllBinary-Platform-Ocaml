@@ -65,9 +65,9 @@ class logUtil () =
         let exception_ = Obj.repr exception_ in
         begin
         let className : string ref = ref (lABEL) in ();
-        className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType))))))))))));
+        className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType)))))))))))));
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
-        ignore ((android.get_util ())#log#i (lABEL, !message))
+        ignore ((Android.get_util ())#log#i (lABEL, !message))
         end
     
 
@@ -75,9 +75,9 @@ class logUtil () =
         let exception_ = Obj.repr exception_ in
         begin
         let className : string ref = ref (lABEL) in ();
-        className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (string))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (string))))))))))));
+        className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (string))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (string)))))))))))));
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
-        ignore ((android.get_util ())#log#i (lABEL, !message))
+        ignore ((Android.get_util ())#log#i (lABEL, !message))
         end
 
     initializer

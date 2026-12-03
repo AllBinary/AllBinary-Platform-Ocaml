@@ -67,7 +67,7 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image,
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((Obj.repr ((self#getBasicColorP ())#intValue ())) != (Obj.repr ((Obj.magic basicColor)#intValue ())))) then begin
+        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) != ((Obj.magic basicColor)#intValue ()))) then begin
             ignore ((Obj.magic imageModifierUtil)#setColor ((Obj.magic originalImage), (Obj.magic imageToShow), 0, (Obj.magic basicColor)));
             changed := true
         end;
@@ -112,14 +112,14 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image,
     method previousRotation () : unit =
         begin
         ignore (super#previousRotation ());
-        ignore ((Obj.magic matrix)#setRotate ((float_of_int ((-increment))), (float_of_int (halfWidth)), (float_of_int (halfHeight))));
+        ignore ((Obj.magic matrix)#setRotate ((float_of_int ((- increment))), (float_of_int (halfWidth)), (float_of_int (halfHeight))));
         (self#updateImage ())
         end [@@warning "-7"]
     
 
     method updateImage () : unit =
         begin
-        ignore (androidImageUtil#rotate ((Obj.magic twoImages).(bufferedImageIndex), (Obj.magic originalImage), (Obj.magic matrix), (Obj.magic imageModifierUtil)#paint));
+        ignore (androidImageUtil#rotate ((Obj.magic twoImages).(bufferedImageIndex), (Obj.magic originalImage), (Obj.magic matrix), (Obj.magic (Obj.magic imageModifierUtil))#paint));
         (self#swap ())
         end [@@warning "-7"]
     

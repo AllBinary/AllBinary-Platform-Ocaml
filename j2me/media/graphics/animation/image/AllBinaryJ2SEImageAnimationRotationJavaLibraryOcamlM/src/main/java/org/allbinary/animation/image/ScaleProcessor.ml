@@ -36,13 +36,15 @@ class scaleProcessor () =
     method set_imageScaleUtil : 'v. 'v -> unit = fun value' -> imageScaleUtil <- Obj.repr value'
     
 
-    method update : 'any1. 'any1 * _ * _ * int * float * float * float * float -> unit = fun (originalImage, originalImageArray, ximageToShowArray, (unused : int), (scaleX : float), (scaleY : float), (maxScaleX : float), (maxScaleY : float)) ->
+    method update : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 * int * float * float * float * float -> unit = fun (originalImage, originalImageArray, ximageToShowArray, (unused : int), (scaleX : float), (scaleY : float), (maxScaleX : float), (maxScaleY : float)) ->
         let originalImage = Obj.repr originalImage in
+        let originalImageArray = Obj.repr originalImageArray in
+        let ximageToShowArray = Obj.repr ximageToShowArray in
         begin
         (try
-            ignore ((Obj.magic imageScaleUtil)#scale2 ((Obj.magic originalImage), originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY))
+            ignore ((Obj.magic imageScaleUtil)#scale2 ((Obj.magic originalImage), (Obj.magic originalImageArray), (Obj.magic ximageToShowArray), unused, scaleX, scaleY, maxScaleX, maxScaleY))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#uPDATE, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#uPDATE, e))
         end)
         end [@@warning "-7-20"]
 
@@ -60,9 +62,9 @@ let instanceC = (new scaleProcessor ())
 let get_instanceC () = instanceC
 let () = java_register_static "ScaleProcessor.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () : ScaleBaseProcessor.scaleBaseProcessor =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (instanceC :> ScaleBaseProcessor.scaleBaseProcessor)
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "ScaleProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -41,13 +41,13 @@ class logUtil () =
     method putF : 'any2. string * 'any2 * string -> unit = fun ((specialMessage : string), anyType, (functionName : string)) ->
         let anyType = Obj.repr anyType in
         begin
-        ignore (FileLog.put (specialMessage, anyType, functionName))
+        ignore (FileLog.put_j3 (specialMessage, anyType, functionName))
         end
     
 
     method putFS ((specialMessage : string), (className : string), (functionName : string)) : unit =
         begin
-        ignore (FileLog.put (specialMessage, className, functionName))
+        ignore (FileLog.put_j3_String_String_String (specialMessage, className, functionName))
         end
     
 
@@ -55,7 +55,7 @@ class logUtil () =
         let anyType = Obj.repr anyType in
         let exception_ = Obj.repr exception_ in
         begin
-        ignore (FileLog.put (specialMessage, anyType, functionName, (Obj.magic exception_)))
+        ignore (FileLog.put_j4 (specialMessage, anyType, functionName, (Obj.magic exception_)))
         end
 
     initializer
@@ -70,9 +70,9 @@ let instance = (new logUtil ())
 let get_instance () = instance
 let () = java_register_static "LogUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "LogUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

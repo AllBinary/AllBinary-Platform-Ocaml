@@ -39,17 +39,17 @@ class emulatorCustomRenderer () =
 
     method onSurfaceCreated : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_gl, _eglConfig) ->
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, renderStrings#oN_SURFACE_CREATED));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), renderStrings#oN_SURFACE_CREATED));
         let initEmulatorFactory : InitEmulatorFactory.initEmulatorFactory ref = ref (((InitEmulatorFactory.getInstance ()) :> InitEmulatorFactory.initEmulatorFactory)) in ();
         if (not (!initEmulatorFactory#isInitEmulator ())) then begin
             (try
                 let wAIT_FOR_EMULATOR : string ref = ref ("Waiting on Emulator Initialization") in ();
                 while (not (!initEmulatorFactory#isInitEmulator ())) do
-                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (!wAIT_FOR_EMULATOR, self, renderStrings#oN_SURFACE_CREATED))));
+                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (!wAIT_FOR_EMULATOR, (Obj.magic self), renderStrings#oN_SURFACE_CREATED))));
                     ignore (Unix.sleepf (Float.of_int (180) /. 1000.0))
                 done
             with e -> begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, renderStrings#oN_SURFACE_CREATED, e))
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
             end)
         end
         end [@@warning "-20"]

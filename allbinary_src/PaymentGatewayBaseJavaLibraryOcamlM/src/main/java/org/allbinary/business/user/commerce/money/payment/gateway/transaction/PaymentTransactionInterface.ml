@@ -24,7 +24,7 @@ class virtual paymentTransactionInterface =
   object
     inherit TableMappingInterface.tableMappingInterface
     inherit DomNodeInterface.domNodeInterface
-    method virtual getOrderHistory : unit -> OrderHistory.orderHistory
+    method virtual getOrderHistory : 'return . unit -> 'return
   end
 
 

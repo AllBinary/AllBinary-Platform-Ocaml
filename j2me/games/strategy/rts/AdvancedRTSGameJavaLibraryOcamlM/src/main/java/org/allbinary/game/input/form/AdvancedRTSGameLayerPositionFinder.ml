@@ -28,14 +28,14 @@ class advancedRTSGameLayerPositionFinder () =
     
     
 
-    method getLayerInterface : 'any1. 'any1 -> AllBinaryLayer.allBinaryLayer = fun (geographicMapCellPosition) ->
+    method getLayerInterface : 'any1 'return. 'any1 -> 'return = fun (geographicMapCellPosition) ->
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
         begin
         let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref ((((DropCellPositionHistory.getInstance ())#getLayerInterface ((Obj.magic geographicMapCellPosition))) :> AllBinaryLayer.allBinaryLayer)) in ();
         if ((Obj.repr !layerInterface) == (Obj.repr (AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()))) then begin
             layerInterface := ((WaypointCellPositionHistory.getInstance ())#getLayerInterface ((Obj.magic geographicMapCellPosition)))
         end;
-        (!layerInterface :> AllBinaryLayer.allBinaryLayer)
+        (Obj.magic (!layerInterface))
         end [@@warning "-20"]
 
     initializer
@@ -50,9 +50,9 @@ let instance = (new advancedRTSGameLayerPositionFinder ())
 let get_instance () = instance
 let () = java_register_static "AdvancedRTSGameLayerPositionFinder.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AdvancedRTSGameLayerPositionFinder.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

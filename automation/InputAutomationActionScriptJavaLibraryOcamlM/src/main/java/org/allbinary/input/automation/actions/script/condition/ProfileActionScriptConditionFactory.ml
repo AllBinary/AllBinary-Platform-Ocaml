@@ -32,18 +32,18 @@ class profileActionScriptConditionFactory () =
   end
 let () = java_register_constructor "ProfileActionScriptConditionFactory" (fun arguments -> Obj.repr (new profileActionScriptConditionFactory (Obj.obj arguments)))
 
-let getInstance : 'any1. 'any1 -> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface = fun (node) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
         let profileActionScriptConditionInterface : ProfileActionScriptConditionInterface.profileActionScriptConditionInterface ref = ref (((Obj.magic 0) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)) in ();
         if ((DomSearchHelper.getNodeNoThrow ((ColorAtActionScriptConditionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptConditionInterface := (Obj.obj (java_new "ColorAtActionScriptCondition" (Obj.repr ((Obj.magic node)))))
+            profileActionScriptConditionInterface := ((Obj.obj (java_new "ColorAtActionScriptCondition" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
         end else if ((DomSearchHelper.getNodeNoThrow ((TimeIntervalActionScriptConditionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptConditionInterface := (Obj.obj (java_new "TimeIntervalActionScriptCondition" (Obj.repr ((Obj.magic node)))))
+            profileActionScriptConditionInterface := ((Obj.obj (java_new "TimeIntervalActionScriptCondition" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
         end else if ((DomSearchHelper.getNodeNoThrow ((AlwaysActionScriptConditionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptConditionInterface := (Obj.obj (java_new "AlwaysActionScriptCondition" (Obj.repr ((Obj.magic node)))))
+            profileActionScriptConditionInterface := ((Obj.obj (java_new "AlwaysActionScriptCondition" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
         end;
-        (!profileActionScriptConditionInterface :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
+        (Obj.magic (!profileActionScriptConditionInterface))
         end [@@warning "-20"]
 let () = java_register_static "ProfileActionScriptConditionFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

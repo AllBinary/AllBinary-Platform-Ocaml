@@ -19,8 +19,8 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual twoDimensionalConstraintInterface =
   object
-    method virtual getHeight : unit -> SizeConstraintInterface.sizeConstraintInterface
-    method virtual getWidth : unit -> SizeConstraintInterface.sizeConstraintInterface
+    method virtual getHeight : 'return . unit -> 'return
+    method virtual getWidth : 'return . unit -> 'return
     method virtual setHeight : 'any1 . 'any1 -> unit
     method virtual setWidth : 'any1 . 'any1 -> unit
   end

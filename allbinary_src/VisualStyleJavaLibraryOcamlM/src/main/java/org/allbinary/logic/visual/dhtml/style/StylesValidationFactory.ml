@@ -30,18 +30,50 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-
-(* Java overload getInstance(HashMap) is not converted: OCaml has one method per name *)
 class stylesValidationFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
     
 
-    (* Java overload getInstance(Document) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (document) ->
+        let document = Obj.repr document in
+        try
+        begin
+        let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((StylesData.getInstance ())#nAME)))) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Style Present: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+        end;
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Styles Present: " ^ java_string_of (Obj.repr (((Obj.magic !nodeList)#getLength ())))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+        end;
+        for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
+            let stylesNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
+            let styleNodeList : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((StyleData.getInstance ())#nAME, ((Obj.magic !stylesNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Number Of Style Nodes Present: " ^ java_string_of (Obj.repr ((!styleNodeList#size ())))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+            end;
+            for styleNodesIndex = 0 to (!styleNodeList#size ()) - 1 do
+                let styleNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!styleNodeList#get (styleNodesIndex))))) in ();
+                let cssElementStyleNodeList : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, ((Obj.magic !styleNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("Number Of Element Nodes Present: " ^ java_string_of (Obj.repr ((!cssElementStyleNodeList#size ())))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+                end;
+                raise (Java_return (Obj.repr ((CssElementsValidationFactory.getInstance_j1_BasicArrayList (!cssElementStyleNodeList)))))
+            done
+        done;
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF ("No Style Present", (Obj.magic self), !commonStrings#gET_INSTANCE))
+        end;
+        (Obj.magic ((new BasicArrayListD.basicArrayListD ())))
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
 
     initializer
       begin
@@ -56,10 +88,22 @@ let instance = (new stylesValidationFactory ())
 let get_instance () = instance
 let () = java_register_static "StylesValidationFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
+        end
+and getInstance_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic (instance))
+        end
+
+and getInstance_j1 : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
+        begin
+        let stylesDocument : Obj.t ref = ref ((Obj.repr (Obj.magic (hashMap#get ((NameSpaceRequestParamData.get_dOCUMENT ())))))) in ();
+        (Obj.magic (((getInstance_j0 ())#getInstance ((Obj.magic !stylesDocument)))))
         end
 let () = java_register_static "StylesValidationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "StylesValidationFactory.getInstance_j0" (fun arguments -> Obj.repr (getInstance_j0 (Obj.obj arguments)))
+let () = java_register_static "StylesValidationFactory.getInstance_j1" (fun arguments -> Obj.repr (getInstance_j1 (Obj.obj arguments)))
 
 

@@ -34,6 +34,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class workFlowEntity () =
   object (self)
@@ -61,12 +63,12 @@ class workFlowEntity () =
         begin
         (try
             ignore (super#insert ((Obj.magic values)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, iNSERT))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, iNSERT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
@@ -78,36 +80,73 @@ class workFlowEntity () =
             let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!keysAndValues#put ((WorkFlowData.getInstance ())#nAME, name));
             ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
-            ignore (super#deleteWhere (!keysAndValues));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, (self#commonStrings)#delete))
+            ignore (super#deleteWhere_j1 (!keysAndValues));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#delete, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
         end)
         end [@@warning "-7"]
     
 
-    method get ((name : string), (storeName : string)) : WorkFlowInterface.workFlowInterface =
+    method get : 'return. string * string -> 'return = fun ((name : string), (storeName : string)) ->
         begin
         (try
             let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!keysAndValues#put ((WorkFlowData.getInstance ())#nAME, name));
             ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
             let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
-            ((Obj.magic ((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !hashMap))) :> WorkFlowInterface.workFlowInterface)
+            (Obj.magic ((Obj.magic ((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !hashMap)))))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, mETHOD_GET, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), mETHOD_GET, e))
+            end;
+            raise e
+        end)
+        end [@@warning "-7"]
+
+    method get_j2 : 'return. string * string -> 'return = fun ((name : string), (storeName : string)) ->
+        begin
+        (try
+            let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            ignore (!keysAndValues#put ((WorkFlowData.getInstance ())#nAME, name));
+            ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
+            let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
+            (Obj.magic ((Obj.magic ((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !hashMap)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), mETHOD_GET, e))
             end;
             raise e
         end)
         end [@@warning "-7"]
     
 
-    (* Java overload get(String) is not converted: OCaml has one method per name *)
+    method get_j1 : 'return. string -> 'return = fun ((storeName : string)) ->
+        begin
+        (try
+            let workFlowsVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
+            let hashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref ((!hashMapVector#size ())) in ();
+            for i = 0 to !size - 1 do
+                let workFlowHashMap : java_hash_map ref = ref (((Obj.magic (!hashMapVector#get (i))) :> java_hash_map)) in ();
+                if (!workFlowHashMap != (Obj.magic 0)) then begin
+                    ignore (!workFlowsVector#add (((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !workFlowHashMap))))
+                end
+            done;
+            (Obj.magic (!workFlowsVector))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), mETHOD_GET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7"]
     
 
     method update ((updatedValues : java_hash_map)) : unit =
@@ -116,10 +155,10 @@ class workFlowEntity () =
             let wherekeysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!wherekeysAndValues#put ((WorkFlowData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((WorkFlowData.getInstance ())#nAME)))));
             ignore (!wherekeysAndValues#put ((StoreFrontData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((StoreFrontData.getInstance ())#nAME)))));
-            ignore (super#updateWhere (!wherekeysAndValues, updatedValues))
+            ignore (super#updateWhere_j2 (!wherekeysAndValues, updatedValues))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, mETHOD_UPDATE, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), mETHOD_UPDATE, e))
             end
         end)
         end [@@warning "-7"]
@@ -134,7 +173,7 @@ class workFlowEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
         end [@@warning "-7"]

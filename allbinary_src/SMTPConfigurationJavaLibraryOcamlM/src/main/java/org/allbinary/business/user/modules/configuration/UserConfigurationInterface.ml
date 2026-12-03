@@ -24,8 +24,8 @@ class virtual userConfigurationInterface =
   object
     method virtual getUserEmailConfigurationInterface : 'return . unit -> 'return
     method virtual setUserEmailConfigurationInterface : 'any1 . 'any1 -> unit
-    method virtual getTimeCreated : unit -> TimeCreated.timeCreated
-    method virtual getTimeLastModified : unit -> TimeLastModified.timeLastModified
+    method virtual getTimeCreated : 'return . unit -> 'return
+    method virtual getTimeLastModified : 'return . unit -> 'return
     method virtual setTimeCreated : 'any1 . 'any1 -> unit
     method virtual setTimeLastModified : 'any1 . 'any1 -> unit
   end

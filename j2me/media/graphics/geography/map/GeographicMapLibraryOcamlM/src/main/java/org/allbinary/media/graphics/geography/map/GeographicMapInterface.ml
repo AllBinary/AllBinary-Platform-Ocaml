@@ -25,17 +25,17 @@ class virtual geographicMapInterface =
     method virtual getId : unit -> int
     method virtual getName : unit -> string
     method virtual reset : unit -> unit
-    method virtual getAllBinaryTiledLayer : unit -> AllBinaryTiledLayer.allBinaryTiledLayer
+    method virtual getAllBinaryTiledLayer : 'return . unit -> 'return
     method virtual getCellPositionsAt : 'any1 . 'any1 * GeographicMapCellPosition.geographicMapCellPosition array array * GeographicMapCellPosition.geographicMapCellPosition array array -> bool
-    method virtual getCellPositionAtXY : int * int -> GeographicMapCellPosition.geographicMapCellPosition
-    method virtual getCellPositionAtXYNoThrow : int * int -> GeographicMapCellPosition.geographicMapCellPosition
+    method virtual getCellPositionAtXY : 'return . int * int -> 'return
+    method virtual getCellPositionAtXYNoThrow : 'return . int * int -> 'return
     method virtual getCellTypeFromMapCellTypeInt : int -> int
-    method virtual getCellTypeAtXY : int * int -> GeographicMapCellType.geographicMapCellType
-    method virtual getCellTypeAt : 'any1 . 'any1 -> GeographicMapCellType.geographicMapCellType
+    method virtual getCellTypeAtXY : 'return . int * int -> 'return
+    method virtual getCellTypeAt : 'any1 'return . 'any1 -> 'return
     method virtual getGeographicMapCellPositionFactory : 'return . unit -> 'return
     method virtual getGeographicMapCellPositionFactoryInterface : 'return . unit -> 'return
-    method virtual getForegroundBasicColor : unit -> BasicColor.basicColor
-    method virtual getBackgroundBasicColor : unit -> BasicColor.basicColor
+    method virtual getForegroundBasicColor : 'return . unit -> 'return
+    method virtual getBackgroundBasicColor : 'return . unit -> 'return
   end
 
 

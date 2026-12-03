@@ -42,7 +42,7 @@ let remove ((documentString : string), (start : string), (end_ : string)) : stri
         try
         begin
         let startIndex : int ref = ref (0) in ();
-        while (((startIndex := (java_string_index_of documentString (Obj.repr (start))); !startIndex)) != (-1)) do
+        while (((startIndex := (java_string_index_of documentString (Obj.repr (start))); !startIndex)) != (- 1)) do
             if (!startIndex >= 0) then begin
                 let endIndex : int ref = ref ((java_string_index_of_from documentString (Obj.repr (end_)) (!startIndex))) in ();
                 if (!endIndex >= 0) then begin

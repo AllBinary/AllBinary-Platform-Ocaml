@@ -22,7 +22,7 @@ class virtual advertisementAreaInterface =
     method virtual getName : unit -> string
     method virtual getStoreName : unit -> string
     method virtual getDescription : unit -> string
-    method virtual getConstraints : unit -> AdvertisementAreaConstraintsInterface.advertisementAreaConstraintsInterface
+    method virtual getConstraints : 'return . unit -> 'return
     method virtual getCampaign : unit -> string
     method virtual setName : string -> unit
     method virtual setStoreName : string -> unit

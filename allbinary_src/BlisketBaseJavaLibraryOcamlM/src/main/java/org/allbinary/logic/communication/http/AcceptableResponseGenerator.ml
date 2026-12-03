@@ -20,6 +20,8 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.servlet.http.HttpServletRequest *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class acceptableResponseGenerator () =
   object (self)
@@ -37,8 +39,8 @@ class acceptableResponseGenerator () =
             let acceptableResponseUtil : AcceptableResponseUtil.acceptableResponseUtil ref = ref (((AcceptableResponseUtil.getInstance ()) :> AcceptableResponseUtil.acceptableResponseUtil)) in ();
             let acceptable : string ref = ref (((Obj.magic httpServletRequest)#getHeader ("accept"))) in ();
             let result : string ref = ref ((!acceptableResponseUtil#getTagName (0))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTP)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Request Type: " ^ !acceptable), self, !commonStrings#gET))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Request Type: " ^ !acceptable), (Obj.magic self), !commonStrings#gET))
             end;
             if (!acceptable <> (Obj.magic 0)) then begin
                 let size : int ref = ref ((!acceptableResponseUtil#size ())) in ();
@@ -48,13 +50,13 @@ class acceptableResponseGenerator () =
                     end
                 done
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTP)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Response Type: " ^ !result), self, !commonStrings#gET))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Response Type: " ^ !result), (Obj.magic self), !commonStrings#gET))
             end;
             !result
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#gET, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET, e))
             end;
             raise e
         end)
@@ -73,9 +75,9 @@ let instance = (new acceptableResponseGenerator ())
 let get_instance () = instance
 let () = java_register_static "AcceptableResponseGenerator.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AcceptableResponseGenerator.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

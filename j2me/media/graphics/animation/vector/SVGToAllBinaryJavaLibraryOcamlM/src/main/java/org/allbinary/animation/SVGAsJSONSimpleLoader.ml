@@ -17,7 +17,6 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
-(* import java.util.Enumeration *)
 (* import org.allbinary.graphics.GraphicsStrings *)
 (* import org.allbinary.logic.math.PrimitiveIntUtil *)
 (* import org.allbinary.logic.string.StringMaker *)
@@ -101,21 +100,22 @@ class sVGAsJSONSimpleLoader () =
             let svgValue : Obj.t ref = ref ((Obj.repr ((Obj.magic !root)#opt (kEY_SVG)))) in ();
             let svg : Obj.t ref = ref ((Obj.repr (if (!svgValue == (Obj.magic 0)) then (Obj.magic !root) else (self#asObject (!svgValue, kEY_SVG))))) in ();
             let pointVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            let keys : java_enumeration ref = ref ((((Obj.magic !svg)#keys ()) :> java_enumeration)) in ();
-            while (!keys#hasMoreElements ()) do
-                let key : string ref = ref ((Obj.magic (!keys#nextElement ()))) in ();
+            let objectArray : Obj.t array ref = ref (((Obj.magic !svg)#keysAsArray ())) in ();
+            let size : int ref = ref ((Array.length !objectArray)) in ();
+            for index = 0 to !size - 1 do
+                let key : string ref = ref ((Obj.magic !objectArray.(index))) in ();
                 let value : Obj.t ref = ref ((Obj.repr ((Obj.magic !svg)#opt (!key)))) in ();
-                if (shapeTypeFactory#kEY_LINE#equals (!key)) then begin
+                if (shapeTypeFactory#kEY_LINE = !key) then begin
                     (self#addShapes (!pointVector, !value, shapeTypeFactory#lINE))
                 end else if (shapeTypeFactory#equals (!key)) then begin
                     (self#addShapes (!pointVector, !value, shapeTypeFactory#cIRCLE))
-                end else if ((shapeTypeFactory#kEY_RECT#equals (!key)) || (shapeTypeFactory#kEY_RECTANGLE#equals (!key))) then begin
+                end else if ((shapeTypeFactory#kEY_RECT = !key) || (shapeTypeFactory#kEY_RECTANGLE = !key)) then begin
                     (self#addShapes (!pointVector, !value, shapeTypeFactory#rECTANGLE))
                 end
             done;
             (self#toPoints (!pointVector))
         with e -> begin
-            raise (Failure (eRROR_PARSE_SVG_JSON, e))
+            raise (Failure (eRROR_PARSE_SVG_JSON))
         end)
         end
         with Java_return value -> Obj.obj value
@@ -158,8 +158,8 @@ class sVGAsJSONSimpleLoader () =
         let pointVector = Obj.repr pointVector in
         let line = Obj.repr line in
         begin
-        (self#addPoint ((Obj.magic pointVector), (self#readInt ((Obj.magic line), kEY_X1)), (self#readInt ((Obj.magic line), kEY_Y1))));
-        (self#addPoint ((Obj.magic pointVector), (self#readInt ((Obj.magic line), kEY_X2)), (self#readInt ((Obj.magic line), kEY_Y2))));
+        (self#addPoint ((Obj.magic pointVector), (self#readInt_j2 ((Obj.magic line), kEY_X1)), (self#readInt_j2 ((Obj.magic line), kEY_Y1))));
+        (self#addPoint ((Obj.magic pointVector), (self#readInt_j2 ((Obj.magic line), kEY_X2)), (self#readInt_j2 ((Obj.magic line), kEY_Y2))));
         (self#addSeparator ((Obj.magic pointVector)))
         end [@@warning "-20"]
     
@@ -168,11 +168,11 @@ class sVGAsJSONSimpleLoader () =
         let pointVector = Obj.repr pointVector in
         let circle = Obj.repr circle in
         begin
-        let cx : int ref = ref ((self#readInt ((Obj.magic circle), kEY_CX))) in ();
-        let cy : int ref = ref ((self#readInt ((Obj.magic circle), kEY_CY))) in ();
-        let radius : int ref = ref ((self#readInt ((Obj.magic circle), kEY_R))) in ();
+        let cx : int ref = ref ((self#readInt_j2 ((Obj.magic circle), kEY_CX))) in ();
+        let cy : int ref = ref ((self#readInt_j2 ((Obj.magic circle), kEY_CY))) in ();
+        let radius : int ref = ref ((self#readInt_j2 ((Obj.magic circle), kEY_R))) in ();
         for index = 0 to cIRCLE_SEGMENTS do
-            let angle : float ref = ref ((((((Obj.magic (java_call_static "Math.get_pI" (Obj.repr ()))) *. 2.0) * index)) / cIRCLE_SEGMENTS)) in ();
+            let angle : float ref = ref ((((((Obj.magic (java_call_static "Math.get_pI" (Obj.repr ()))) *. 2.0) *. (float_of_int (index)))) /. (float_of_int (cIRCLE_SEGMENTS)))) in ();
             let x : int ref = ref ((java_to_int (Obj.repr ((Float.to_int (Float.round ((!cx + (((Float.cos (!angle)) * !radius)))))))))) in ();
             let y : int ref = ref ((java_to_int (Obj.repr ((Float.to_int (Float.round ((!cy + (((Float.sin (!angle)) * !radius)))))))))) in ();
             (self#addPoint ((Obj.magic pointVector), !x, !y))
@@ -185,10 +185,10 @@ class sVGAsJSONSimpleLoader () =
         let pointVector = Obj.repr pointVector in
         let rectangle = Obj.repr rectangle in
         begin
-        let x : int ref = ref ((self#readInt ((Obj.magic rectangle), kEY_X, 0))) in ();
-        let y : int ref = ref ((self#readInt ((Obj.magic rectangle), kEY_Y, 0))) in ();
-        let width : int ref = ref ((self#readInt ((Obj.magic rectangle), graphicsStrings#wIDTH))) in ();
-        let height : int ref = ref ((self#readInt ((Obj.magic rectangle), graphicsStrings#hEIGHT))) in ();
+        let x : int ref = ref ((self#readInt_j3 ((Obj.magic rectangle), kEY_X, 0))) in ();
+        let y : int ref = ref ((self#readInt_j3 ((Obj.magic rectangle), kEY_Y, 0))) in ();
+        let width : int ref = ref ((self#readInt_j2 ((Obj.magic rectangle), graphicsStrings#wIDTH))) in ();
+        let height : int ref = ref ((self#readInt_j2 ((Obj.magic rectangle), graphicsStrings#hEIGHT))) in ();
         (self#addPoint ((Obj.magic pointVector), !x, !y));
         (self#addPoint ((Obj.magic pointVector), (!x + !width), !y));
         (self#addPoint ((Obj.magic pointVector), (!x + !width), (!y + !height)));
@@ -221,9 +221,33 @@ class sVGAsJSONSimpleLoader () =
         end;
         (self#toInt (!value, key))
         end [@@warning "-20"]
+
+    method readInt_j2 : 'any1. 'any1 * string -> int = fun (anyType, (key : string)) ->
+        let anyType = Obj.repr anyType in
+        begin
+        let value : Obj.t ref = ref ((Obj.repr ((Obj.magic anyType)#get (key)))) in ();
+        if (!value == (Obj.magic 0)) then begin
+            raise (Failure ((eRROR_MISSING_KEY_PREFIX ^ key)))
+        end;
+        (self#toInt (!value, key))
+        end [@@warning "-20"]
     
 
-    (* Java overload readInt(JSONObject, String, INT) is not converted: OCaml has one method per name *)
+    method readInt_j3 : 'any1. 'any1 * string * int -> int = fun (anyType, (key : string), (defaultValue : int)) ->
+        let anyType = Obj.repr anyType in
+        try
+        begin
+        (try
+            if ((Obj.magic anyType)#has (key)) then begin
+                let value : Obj.t ref = ref ((Obj.repr ((Obj.magic anyType)#get (key)))) in ();
+                raise (Java_return (Obj.repr ((self#toInt (!value, key)))))
+            end
+        with e -> begin
+            ignore (prerr_endline (Printexc.to_string e))
+        end);
+        defaultValue
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
     method toInt : 'any1. 'any1 * string -> int = fun (value, (key : string)) ->
@@ -231,7 +255,7 @@ class sVGAsJSONSimpleLoader () =
         try
         begin
         if (java_instanceof (Obj.repr value) "Number") then begin
-            raise (Java_return (Obj.repr ((java_to_int (Obj.repr ((Float.to_int (Float.round ((((Obj.magic value))#doubleValue ()))))))))))
+            raise (Java_return (Obj.repr ((java_to_int (Obj.repr ((Float.to_int (Float.round ((java_double_value (Obj.repr ((Obj.magic value)))))))))))))
         end;
         if (java_instanceof (Obj.repr value) "String") then begin
             raise (Java_return (Obj.repr ((java_to_int (Obj.repr ((Float.to_int (Float.round ((float_of_string ((Obj.magic value))))))))))))
@@ -299,9 +323,9 @@ let instance = (new sVGAsJSONSimpleLoader ())
 let get_instance () = instance
 let () = java_register_static "SVGAsJSONSimpleLoader.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let rec getInstance () =
+let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 
 and main ((_args : string array)) : unit =

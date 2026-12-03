@@ -18,6 +18,12 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import com.jogamp.opengl.glu.GLU *)
+(* import com.jogamp.opengl.GL *)
+(* import com.jogamp.opengl.GL2 *)
+(* import java.nio.Buffer *)
+(* import java.nio.FloatBuffer *)
+(* import java.nio.IntBuffer *)
+(* import javax.microedition.khronos.opengles.GL10 *)
 
 class jOGL10 (_gl, gl2) =
   object
@@ -184,9 +190,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glDeleteTextures (n, textures, offset))
         end
+
+    method glDeleteTextures_j3 ((n : int), (textures : int array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glDeleteTextures (n, textures, offset))
+        end
     
 
-    (* Java overload glDeleteTextures(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method glDeleteTextures_j2 : 'any2. int * 'any2 -> unit = fun ((n : int), textures) ->
+        let textures = Obj.repr textures in
+        begin
+        ignore ((Obj.magic gl10)#glDeleteTextures (n, (Obj.magic textures)))
+        end [@@warning "-20"]
     
 
     method glDepthFunc ((func : int)) : unit =
@@ -266,9 +281,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glFogfv (pname, params, offset))
         end
+
+    method glFogfv_j3 ((pname : int), (params : float array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glFogfv (pname, params, offset))
+        end
     
 
-    (* Java overload glFogfv(INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glFogfv_j2 : 'any2. int * 'any2 -> unit = fun ((pname : int), params) ->
+        let params = Obj.repr params in
+        begin
+        ignore ((Obj.magic gl10)#glFogfv (pname, (Obj.magic params)))
+        end [@@warning "-20"]
     
 
     method glFrontFace ((mode : int)) : unit =
@@ -287,9 +311,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glGenTextures (n, textures, offset))
         end
+
+    method glGenTextures_j3 ((n : int), (textures : int array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glGenTextures (n, textures, offset))
+        end
     
 
-    (* Java overload glGenTextures(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method glGenTextures_j2 : 'any2. int * 'any2 -> unit = fun ((n : int), textures) ->
+        let textures = Obj.repr textures in
+        begin
+        ignore ((Obj.magic gl10)#glGenTextures (n, (Obj.magic textures)))
+        end [@@warning "-20"]
     
 
     method glGetError () : int =
@@ -302,9 +335,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glGetIntegerv (pname, params, offset))
         end
+
+    method glGetIntegerv_j3 ((pname : int), (params : int array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glGetIntegerv (pname, params, offset))
+        end
     
 
-    (* Java overload glGetIntegerv(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method glGetIntegerv_j2 : 'any2. int * 'any2 -> unit = fun ((pname : int), params) ->
+        let params = Obj.repr params in
+        begin
+        ignore ((Obj.magic gl10)#glGetIntegerv (pname, (Obj.magic params)))
+        end [@@warning "-20"]
     
 
     method glGetString ((name : int)) : string =
@@ -329,9 +371,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glLightModelfv (pname, params, offset))
         end
+
+    method glLightModelfv_j3 ((pname : int), (params : float array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glLightModelfv (pname, params, offset))
+        end
     
 
-    (* Java overload glLightModelfv(INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glLightModelfv_j2 : 'any2. int * 'any2 -> unit = fun ((pname : int), params) ->
+        let params = Obj.repr params in
+        begin
+        ignore ((Obj.magic gl10)#glLightModelfv (pname, (Obj.magic params)))
+        end [@@warning "-20"]
     
 
     method glLightf ((light : int), (pname : int), (param : float)) : unit =
@@ -344,9 +395,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glLightfv (light, pname, params, offset))
         end
+
+    method glLightfv_j4 ((light : int), (pname : int), (params : float array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glLightfv (light, pname, params, offset))
+        end
     
 
-    (* Java overload glLightfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glLightfv_j3 : 'any3. int * int * 'any3 -> unit = fun ((light : int), (pname : int), params) ->
+        let params = Obj.repr params in
+        begin
+        ignore ((Obj.magic gl10)#glLightfv (light, pname, (Obj.magic params)))
+        end [@@warning "-20"]
     
 
     method glLineWidth ((width : float)) : unit =
@@ -365,9 +425,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glLoadMatrixf (m, offset))
         end
+
+    method glLoadMatrixf_j2 ((m : float array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glLoadMatrixf (m, offset))
+        end
     
 
-    (* Java overload glLoadMatrixf(FloatBuffer) is not converted: OCaml has one method per name *)
+    method glLoadMatrixf_j1 : 'any1. 'any1 -> unit = fun (m) ->
+        let m = Obj.repr m in
+        begin
+        ignore ((Obj.magic gl10)#glLoadMatrixf ((Obj.magic m)))
+        end [@@warning "-20"]
     
 
     method glLogicOp ((opcode : int)) : unit =
@@ -386,9 +455,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glMaterialfv (face, pname, params, offset))
         end
+
+    method glMaterialfv_j4 ((face : int), (pname : int), (params : float array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glMaterialfv (face, pname, params, offset))
+        end
     
 
-    (* Java overload glMaterialfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glMaterialfv_j3 : 'any3. int * int * 'any3 -> unit = fun ((face : int), (pname : int), params) ->
+        let params = Obj.repr params in
+        begin
+        ignore ((Obj.magic gl10)#glMaterialfv (face, pname, (Obj.magic params)))
+        end [@@warning "-20"]
     
 
     method glMatrixMode ((mode : int)) : unit =
@@ -401,9 +479,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glMultMatrixf (m, offset))
         end
+
+    method glMultMatrixf_j2 ((m : float array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glMultMatrixf (m, offset))
+        end
     
 
-    (* Java overload glMultMatrixf(FloatBuffer) is not converted: OCaml has one method per name *)
+    method glMultMatrixf_j1 : 'any1. 'any1 -> unit = fun (m) ->
+        let m = Obj.repr m in
+        begin
+        ignore ((Obj.magic gl10)#glMultMatrixf ((Obj.magic m)))
+        end [@@warning "-20"]
     
 
     method glMultiTexCoord4f ((target : int), (s : float), (t : float), (r : float), (q : float)) : unit =
@@ -545,9 +632,18 @@ class jOGL10 (_gl, gl2) =
         begin
         ignore ((Obj.magic gl10)#glTexEnvfv (target, pname, params, offset))
         end
+
+    method glTexEnvfv_j4 ((target : int), (pname : int), (params : float array), (offset : int)) : unit =
+        begin
+        ignore ((Obj.magic gl10)#glTexEnvfv (target, pname, params, offset))
+        end
     
 
-    (* Java overload glTexEnvfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glTexEnvfv_j3 : 'any3. int * int * 'any3 -> unit = fun ((target : int), (pname : int), params) ->
+        let params = Obj.repr params in
+        begin
+        ignore ((Obj.magic gl10)#glTexEnvfv (target, pname, (Obj.magic params)))
+        end [@@warning "-20"]
     
 
     method glTexImage2D : 'any9. int * int * int * int * int * int * int * int * 'any9 -> unit = fun ((target : int), (level : int), (internalformat : int), (width : int), (height : int), (border : int), (format : int), (type_ : int), pixels) ->
@@ -638,8 +734,8 @@ class jOGL10 (_gl, gl2) =
         ();
         gl10 <- Obj.repr (gl2);
         glu <- Obj.repr ((GLU.createGLU ((Obj.magic gl10))));
-        gL_LINE <- (com.get_jogamp ())#opengl#gL2#gL_LINE;
-        gL_QUAD_STRIP <- (com.get_jogamp ())#opengl#gL2#gL_QUAD_STRIP
+        gL_LINE <- (GL2.get_gL_LINE ());
+        gL_QUAD_STRIP <- (GL2.get_gL_QUAD_STRIP ())
       end
   end [@@warning "-20"]
 let () = java_register_constructor "JOGL10" (fun arguments -> Obj.repr (new jOGL10 (Obj.obj arguments)))

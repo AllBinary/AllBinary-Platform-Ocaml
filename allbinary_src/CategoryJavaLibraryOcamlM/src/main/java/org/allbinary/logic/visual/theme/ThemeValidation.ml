@@ -49,6 +49,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (hashMap : java_hash_map)) =
   object (self)
@@ -84,21 +86,33 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
     
     
 
-    method init () : unit =
+    method init_j0 () : unit =
         begin
         let categoryFactoryInterface : CategoryFactoryInterface.categoryFactoryInterface ref = ref (((Obj.obj (java_new "StoreThemeCategoryFactory" (Obj.repr ((self#getTransformInfoInterface ()))))) :> CategoryFactoryInterface.categoryFactoryInterface)) in ();
         let categoryLoaderInterface : CategoryLoaderInterface.categoryLoaderInterface ref = ref (((CategoryLoaderFactory.getInstance (!categoryFactoryInterface)) :> CategoryLoaderInterface.categoryLoaderInterface)) in ();
-        let rootStoreThemeCategoryInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (!categoryFactoryInterface#getRootInstance ())))) in ();
-        (self#init ((Obj.magic !rootStoreThemeCategoryInterface)))
+        let rootStoreThemeCategoryInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (!categoryFactoryInterface#getRootInstance_j0 ())))) in ();
+        (self#init_j1 ((Obj.magic !rootStoreThemeCategoryInterface)))
         end
     
 
-    (* Java overload init(StoreThemeCategoryInterface) is not converted: OCaml has one method per name *)
+    method init : 'any1. 'any1 -> unit = fun (storeThemeCategoryInterface) ->
+        let storeThemeCategoryInterface = Obj.repr storeThemeCategoryInterface in
+        begin
+        fileAbPath <- (new AbPath.abPath (((java_string_of (Obj.repr ((Obj.magic storeThemeCategoryInterface)#getRootFilePath ()))) ^ (java_string_of (Obj.repr categoryAbPath))), (StringUtil.getInstance ())#eMPTY_STRING));
+        webAppAbPath <- ((Obj.magic storeThemeCategoryInterface)#getWebAppPath ())
+        end [@@warning "-20"]
+
+    method init_j1 : 'any1. 'any1 -> unit = fun (storeThemeCategoryInterface) ->
+        let storeThemeCategoryInterface = Obj.repr storeThemeCategoryInterface in
+        begin
+        fileAbPath <- (new AbPath.abPath (((java_string_of (Obj.repr ((Obj.magic storeThemeCategoryInterface)#getRootFilePath ()))) ^ (java_string_of (Obj.repr categoryAbPath))), (StringUtil.getInstance ())#eMPTY_STRING));
+        webAppAbPath <- ((Obj.magic storeThemeCategoryInterface)#getWebAppPath ())
+        end [@@warning "-20"]
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        (transformInfoInterface :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic (transformInfoInterface))
         end
     
 
@@ -126,15 +140,15 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
         end
     
 
-    method getCssStyleValidation () : CssStyleValidation.cssStyleValidation =
+    method getCssStyleValidation : 'return. unit -> 'return = fun () ->
         begin
         if (styleValidationInterface == (Obj.magic 0)) then begin
-            let cssStyleFileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr fileAbPath)), ((themeName ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP))) ^ java_string_of (Obj.repr ((CategoryData.getInstance ())#uNCRYPTED_EXTENSION))))) :> AbPath.abPath)) in ();
+            let cssStyleFileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr fileAbPath)), ((themeName ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ (CategoryData.getInstance ())#uNCRYPTED_EXTENSION))) :> AbPath.abPath)) in ();
             let cryptFileReader : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CryptFileReader" (Obj.repr ((CategoryData.getInstance ())#uNCRYPTED_EXTENSION, (CategoryData.getInstance ())#eNCRYPTED_EXTENSION)))))) in ();
-            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create (((Obj.magic !cryptFileReader)#get (!cssStyleFileAbPath)))))) in ();
-            styleValidationInterface <- (new CssStyleValidation.cssStyleValidation ((Obj.magic !document)))
+            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((Obj.magic !cryptFileReader)#get (!cssStyleFileAbPath)))))) in ();
+            styleValidationInterface <- ((CssStyleValidation.new_cssStyleValidation_1_Document ((Obj.magic !document))) :> ValidationInterface.validationInterface)
         end;
-        ((Obj.magic styleValidationInterface) :> CssStyleValidation.cssStyleValidation)
+        (Obj.magic ((Obj.magic styleValidationInterface)))
         end
     
 
@@ -142,8 +156,8 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
         begin
         (try
             let isValid : bool ref = ref (true) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired ((java_string_of (Obj.repr categoryAbPath)), (AbSqlData.get_mINSTRING ()), (AbSqlData.get_mAXSTRING ())))) then begin
                 isValid := false
@@ -151,16 +165,16 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (themeName, (AbSqlData.get_mINSTRING ()), (AbSqlData.get_mAXSTRING ())))) then begin
                 isValid := false
             end;
-            if (not (((self#getCssStyleValidation ())#isValid ())#booleanValue ())) then begin
+            if (not (java_boolean_value (Obj.repr ((self#getCssStyleValidation ())#isValid ())))) then begin
                 isValid := false
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("End: " ^ java_string_of (Obj.repr (!isValid))), self, commonStrings#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("End: " ^ java_string_of (Obj.repr (!isValid))), (Obj.magic self), commonStrings#iS_VALID))
             end;
             !isValid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", self, commonStrings#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), commonStrings#iS_VALID, e))
             end;
             false
         end)
@@ -174,8 +188,8 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
             ignore (!stringBuffer#append ("Theme Validation Error"));
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
         end)
@@ -200,14 +214,14 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!vector#add ((self#getName ())));
         ignore (!vector#add ((self#getPath ())));
         ignore (!vector#add ((self#getPreviewImageName ())));
         ignore (!vector#add ((self#getPreviewImagePath ())));
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
     
 
@@ -226,7 +240,7 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (ThemeData.getInstance ())#nAME, (self#toHashMap ()))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (ThemeData.getInstance ())#nAME, (self#toHashMap ()))))) in ();
         let domNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic (self#getCssStyleValidation ())) :> DomNodeInterface.domNodeInterface)) in ();
         ignore ((Obj.magic !node)#appendChild ((!domNodeInterface#toXmlNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !node)))
@@ -250,7 +264,7 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
         let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();
         categoryAbPath <- (!pathUtil#removeNameFromPath ((java_string_of (Obj.repr !categoryThemeAbPath))));
         themeName <- ((Obj.magic !pathData)#getNameFromPath ((java_string_of (Obj.repr !categoryThemeAbPath))));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("CategoryThemePath: "));
             ignore (!stringBuffer#append ((java_string_of (Obj.repr !categoryThemeAbPath))));
@@ -258,9 +272,9 @@ class themeValidation ((transformInfoInterface_arg : TransformInfoInterface.tran
             ignore (!stringBuffer#append ((java_string_of (Obj.repr categoryAbPath))));
             ignore (!stringBuffer#append (" & ThemeName: "));
             ignore (!stringBuffer#append (themeName));
-            ignore ((Obj.magic logUtil)#putF ("Http Request Constructor", self, (java_string_of (Obj.repr !stringBuffer))))
+            ignore ((Obj.magic logUtil)#putF ("Http Request Constructor", (Obj.magic self), (java_string_of (Obj.repr !stringBuffer))))
         end;
-        (self#init ())
+        (self#init_j0 ())
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)

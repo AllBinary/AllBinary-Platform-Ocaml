@@ -26,6 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoData *)
 (* import taghelpers.transform.info.TransformInfoRequestHelperFactory *)
 (* import tags.ModifyTag *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfoTag () =
   object (self)
@@ -144,8 +146,8 @@ class transformInfoTag () =
         begin
         type_ <- value;
         ignore ((self#getPropertiesHashMap ())#put ((OutputTypeData.getInstance ())#nAME, type_));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-            ignore ((Obj.magic logUtil)#putF (("TransformInfoTag type set: " ^ type_), self, "setType"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+            ignore ((Obj.magic logUtil)#putF (("TransformInfoTag type set: " ^ type_), (Obj.magic self), "setType"))
         end
         end [@@warning "-7"]
     

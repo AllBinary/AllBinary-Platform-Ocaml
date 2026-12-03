@@ -40,7 +40,7 @@ class openGLESDeviceImageTranslate () =
         let gl = Obj.repr gl in
         let openGLESImage = Obj.repr openGLESImage in
         begin
-        ignore ((Obj.magic openGLESImage)#imageProcessor#translate ((Obj.magic gl), (translateX +. (((Obj.magic openGLESImage)#openGLESImageProperties#scaleX *. x))), (translateY +. (((Obj.magic openGLESImage)#openGLESImageProperties#scaleY *. y)))))
+        ignore ((Obj.magic (Obj.magic openGLESImage))#imageProcessor#translate ((Obj.magic gl), (translateX +. (((Obj.magic (Obj.magic openGLESImage))#openGLESImageProperties#scaleX *. x))), (translateY +. (((Obj.magic (Obj.magic openGLESImage))#openGLESImageProperties#scaleY *. y)))))
         end [@@warning "-7-20"]
     
 
@@ -48,7 +48,7 @@ class openGLESDeviceImageTranslate () =
         let gl = Obj.repr gl in
         let openGLESImage = Obj.repr openGLESImage in
         begin
-        ignore ((Obj.magic openGLESImage)#imageProcessor#translate ((Obj.magic gl), translateX2, translateY2))
+        ignore ((Obj.magic (Obj.magic openGLESImage))#imageProcessor#translate ((Obj.magic gl), translateX2, translateY2))
         end [@@warning "-7-20"]
 
     initializer

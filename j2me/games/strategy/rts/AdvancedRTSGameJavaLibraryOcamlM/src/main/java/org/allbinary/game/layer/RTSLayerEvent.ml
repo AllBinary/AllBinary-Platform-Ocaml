@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class rTSLayerEvent ((rtsLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface)) =
   object (self)
-    inherit AllBinaryEventObject.allBinaryEventObject (rtsLayer_arg)
+    inherit AllBinaryEventObject.allBinaryEventObject ((Obj.repr (rtsLayer_arg)))
     val mutable rtsLayer : PathFindingLayerInterface.pathFindingLayerInterface = (Obj.magic 0)
     method rtsLayer = rtsLayer
     method set_rtsLayer value' = rtsLayer <- value'
@@ -38,9 +38,9 @@ class rTSLayerEvent ((rtsLayer_arg : PathFindingLayerInterface.pathFindingLayerI
         end [@@warning "-7"]
     
 
-    method getRtsLayer () : PathFindingLayerInterface.pathFindingLayerInterface =
+    method getRtsLayer : 'return. unit -> 'return = fun () ->
         begin
-        (rtsLayer :> PathFindingLayerInterface.pathFindingLayerInterface)
+        (Obj.magic (rtsLayer))
         end [@@warning "-7"]
     
 

@@ -28,10 +28,11 @@ let cacheInterface : CacheInterface.cacheInterface ref = ref (((Obj.magic 0) :> 
 let get_cacheInterface () = !cacheInterface
 let set_cacheInterface value' = cacheInterface := value'
 let () = java_register_static "ConstrainedMotionRectanglesResultsCacheSingleton.get_cacheInterface" (fun _ -> Obj.repr (get_cacheInterface ()))
+let () = java_register_static "ConstrainedMotionRectanglesResultsCacheSingleton.set_cacheInterface" (fun value' -> set_cacheInterface (Obj.obj value'); Obj.repr ())
 
-let getInstance () : CacheInterface.cacheInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (!cacheInterface :> CacheInterface.cacheInterface)
+        (Obj.magic (!cacheInterface))
         end
 
 let () = java_register_static "ConstrainedMotionRectanglesResultsCacheSingleton.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

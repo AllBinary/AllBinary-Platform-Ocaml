@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual selectRTSLayerVisitorFactoryInterface =
   object
-    method virtual create : 'any1 . 'any1 -> Visitor.visitor
+    method virtual create : 'any1 'return . 'any1 -> 'return
   end
 
 

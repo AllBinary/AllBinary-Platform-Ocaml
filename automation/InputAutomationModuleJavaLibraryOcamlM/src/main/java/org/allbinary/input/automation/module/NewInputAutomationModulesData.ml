@@ -21,6 +21,7 @@ let nAME : string ref = ref ("NEW_INPUT_AUTOMATION_MODULES")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "NewInputAutomationModulesData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "NewInputAutomationModulesData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 class newInputAutomationModulesData () =
   object
     

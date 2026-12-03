@@ -37,14 +37,15 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory *)
 (* import org.allbinary.util.BasicArrayListS *)
 
-let instance = ref ((Obj.magic 0))
-let get_instance () = !instance
-let set_instance value' = instance := value'
+let instance : Obj.t ref = ref ((Obj.repr (Obj.magic 0)))
+let get_instance () = Obj.magic !instance
+let set_instance value' = instance := Obj.repr value'
 let () = java_register_static "PathFindingInfoFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "PathFindingInfoFactory.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        !instance
+        (Obj.magic ((Obj.magic !instance)))
         end
 
 let () = java_register_static "PathFindingInfoFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
@@ -69,15 +70,15 @@ class pathFindingInfoFactory ((pathFinderGraphVisitorFactoryInterface_arg : Path
     
     
 
-    method getInstancePathFindingInfo : 'any1. 'any1 * int array array -> PathFindingInfo.pathFindingInfo = fun (geographicMapInterface, (mapArray : int array array)) ->
+    method getInstancePathFindingInfo : 'any1 'return. 'any1 * int array array -> 'return = fun (geographicMapInterface, (mapArray : int array array)) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
-        let pathFindingInfo_arg : PathFindingInfo.pathFindingInfo ref = ref (((new PathFindingInfo.pathFindingInfo ((pathFindingInfo#getPathFindingNodeCostInfoFactoryInterface ()), (new BasicArrayListS.basicArrayListS (1)), (new BasicArrayListS.basicArrayListS (1)))) :> PathFindingInfo.pathFindingInfo)) in ();
+        let pathFindingInfo_arg : PathFindingInfo.pathFindingInfo ref = ref (((new PathFindingInfo.pathFindingInfo ((pathFindingInfo#getPathFindingNodeCostInfoFactoryInterface ()), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList))) :> PathFindingInfo.pathFindingInfo)) in ();
         ignore ((RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ())#init ());
         (self#init ((Obj.magic geographicMapInterface), !pathFindingInfo_arg, mapArray));
         ignore ((Obj.magic basicGeographicMapPathFinder)#init ((Obj.magic geographicMapInterface), (Obj.magic basicGeographicMapGraph), (pathFinderGraphVisitorFactoryInterface#getInstance ((Obj.magic geographicMapInterface)))));
         ignore (!pathFindingInfo_arg#setPathFinder ((Obj.magic basicGeographicMapPathFinder)));
-        (!pathFindingInfo_arg :> PathFindingInfo.pathFindingInfo)
+        (Obj.magic (!pathFindingInfo_arg))
         end [@@warning "-7-20"]
     
 
@@ -144,9 +145,9 @@ class pathFindingInfoFactory ((pathFinderGraphVisitorFactoryInterface_arg : Path
         ();
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Using Dynamic Path Finding", self, !commonStrings#gET_INSTANCE))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Using Dynamic Path Finding", (Obj.magic self), !commonStrings#gET_INSTANCE))));
         basicGeographicMapPathFinder <- Obj.repr ((Obj.obj (java_new "BasicGeographicMapPathFinder" (Obj.repr (max)))));
-        pathFindingInfo <- (new PathFindingInfo.pathFindingInfo ((Obj.obj (java_new "PathFindingNodeCostInfoFactory" (Obj.repr (max)))), (new BasicArrayListS.basicArrayListS (1)), (new BasicArrayListS.basicArrayListS (1))));
+        pathFindingInfo <- (new PathFindingInfo.pathFindingInfo ((Obj.obj (java_new "PathFindingNodeCostInfoFactory" (Obj.repr (max)))), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList)));
         basicGeographicMapGraph <- Obj.repr ((Obj.obj (java_new "BasicGeographicMapGraph" (Obj.repr ((Obj.magic (pathFindingInfo#getPathFindingNodeCostInfoFactoryInterface ())))))));
         pathFinderGraphVisitorFactoryInterface <- pathFinderGraphVisitorFactoryInterface_arg
       end
@@ -155,7 +156,7 @@ let () = java_register_constructor "PathFindingInfoFactory" (fun arguments -> Ob
 
 let initMax ((max : int)) : unit =
         begin
-        instance := (new pathFindingInfoFactory ((new SimplePathFinderGraphVisitorFactory.simplePathFinderGraphVisitorFactory (1, 1, 2147483647)), max))
+        instance := Obj.repr ((new pathFindingInfoFactory (((new SimplePathFinderGraphVisitorFactory.simplePathFinderGraphVisitorFactory (1, 1, 2147483647)) : SimplePathFinderGraphVisitorFactory.simplePathFinderGraphVisitorFactory :> PathFinderGraphVisitorFactoryBase.pathFinderGraphVisitorFactoryBase), max)))
         end
 let () = java_register_static "PathFindingInfoFactory.initMax" (fun arguments -> Obj.repr (initMax (Obj.obj arguments)))
 

@@ -29,10 +29,10 @@ let process : 'any1. 'any1 -> unit = fun (keyActionScriptInputInterface) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF ((java_string_of (Obj.repr ((CommonLabels.getInstance ())#sTART)) ^ (java_string_of (Obj.repr (Obj.magic keyActionScriptInputInterface)))), "KeyInputAutomationProcessor", !commonStrings#pROCESS));
+        ignore ((Obj.magic !logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ (java_string_of (Obj.repr (Obj.magic keyActionScriptInputInterface)))), "KeyInputAutomationProcessor", !commonStrings#pROCESS));
         let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref ((((Obj.magic keyActionScriptInputInterface)#getInputRobotInterface ()) :> InputRobotInterface.inputRobotInterface)) in ();
         let integer : int array ref = ref (((Obj.magic keyActionScriptInputInterface)#getKeyArray ())) in ();
-        if (((Obj.magic keyActionScriptInputInterface)#getDelayBetweenKeys ()) == 0) then begin
+        if (((Obj.magic keyActionScriptInputInterface)#getDelayBetweenKeys ()) = 0) then begin
             for index = 0 to (Array.length ((Obj.magic keyActionScriptInputInterface)#getKeyArray ())) - 1 do
                 if ((Obj.magic keyActionScriptInputInterface)#isPress ()) then begin
                     ignore (!inputRobotInterface#keyPress (!integer.(index)))

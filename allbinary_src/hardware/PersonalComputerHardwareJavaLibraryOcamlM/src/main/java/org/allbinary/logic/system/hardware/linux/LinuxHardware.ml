@@ -104,92 +104,240 @@ class linuxHardware () =
     
     
 
-    method init ((filePath : string)) : unit =
+    method init_j1 ((filePath : string)) : unit =
         begin
         let lineNumberReader : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         (try
-            (self#init ((Obj.magic !lineNumberReader), filePath))
+            (self#init_j2 ((Obj.magic !lineNumberReader), filePath))
         with e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
-                ignore ((Obj.magic logUtil)#put (("Hardware Data: " ^ (java_string_of (Obj.repr self))), self, commonStrings#cONSTRUCTOR, e))
+                ignore ((Obj.magic logUtil)#put (("Hardware Data: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;
             raise e
         end)
         end
     
 
-    (* Java overload init(LineNumberReader, String) is not converted: OCaml has one method per name *)
+    method init : 'any1. 'any1 * string -> unit = fun (lineNumberReader, (filePath : string)) ->
+        let lineNumberReader = Obj.repr lineNumberReader in
+        let lineNumberReader = ref lineNumberReader in
+        begin
+        Fun.protect ~finally:(fun () -> 
+            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+                ignore ((Obj.magic !lineNumberReader)#close ())
+            end
+        ) (fun () -> (try
+            componentInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            videoInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            hardDriveControllerInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            cpuInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            usbInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            ethernetInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            multimediaInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            fireWireInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            bridgeInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            hardDriveInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            macInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            monitorInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
+            lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
+            if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                if (not (!fileVector#isEmpty ())) then begin
+                    let file : Obj.t ref = ref ((Obj.repr (Obj.magic (!fileVector#get (0))))) in ();
+                    lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic !file)#getPath ())))))))
+                end;
+                if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+                    raise (Failure ("No Linux File Data"))
+                end
+            end;
+            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("PCI File Found", (Obj.magic self), commonStrings#cONSTRUCTOR))
+                end;
+                let nextLine : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
+                (try while (!nextLine <> (Obj.magic 0)) do
+                    if (self#isNextHardware (!nextLine)) then begin
+                        raise Java_break
+                    end;
+                    nextLine := ((Obj.magic !lineNumberReader)#readLine ())
+                done with Java_break -> ());
+                while (self#isNextHardware (!nextLine)) do
+                    let componentData : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                        ignore ((Obj.magic logUtil)#putF (("Found Hardware Device: " ^ java_string_of (Obj.repr ((componentInterfaceVector#size ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
+                    end;
+                    ignore (!componentData#append (!nextLine));
+                    ignore (!componentData#append ((CommonSeps.getInstance ())#nEW_LINE));
+                    nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+                    let componentType : string ref = ref (((PCComponentFactory.getInstance ())#getComponentType (!nextLine))) in ();
+                    (try while true do
+                        ignore (!componentData#append (!nextLine));
+                        ignore (!componentData#append ((CommonSeps.getInstance ())#nEW_LINE));
+                        nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+                        if ((!nextLine = (Obj.magic 0)) || (self#isNextHardware (!nextLine))) then begin
+                            raise Java_break
+                        end
+                    done with Java_break -> ());
+                    let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref ((((PCComponentFactory.getInstance ())#getInstance (!componentType, (java_string_of (Obj.repr !componentData)))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
+                    if (!componentInterface != (Obj.magic 0)) then begin
+                        ignore (componentInterfaceVector#add (!componentInterface))
+                    end
+                done
+            end else begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Could not load PCI File", (Obj.magic self), commonStrings#cONSTRUCTOR))
+                end
+            end;
+            ignore ((Obj.magic !lineNumberReader)#close ())
+        with exception_value -> raise exception_value))
+        end [@@warning "-20"]
+
+    method init_j2 : 'any1. 'any1 * string -> unit = fun (lineNumberReader, (filePath : string)) ->
+        let lineNumberReader = Obj.repr lineNumberReader in
+        let lineNumberReader = ref lineNumberReader in
+        begin
+        Fun.protect ~finally:(fun () -> 
+            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+                ignore ((Obj.magic !lineNumberReader)#close ())
+            end
+        ) (fun () -> (try
+            componentInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            videoInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            hardDriveControllerInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            cpuInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            usbInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            ethernetInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            multimediaInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            fireWireInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            bridgeInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            hardDriveInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            macInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            monitorInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
+            lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
+            if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                if (not (!fileVector#isEmpty ())) then begin
+                    let file : Obj.t ref = ref ((Obj.repr (Obj.magic (!fileVector#get (0))))) in ();
+                    lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic !file)#getPath ())))))))
+                end;
+                if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+                    raise (Failure ("No Linux File Data"))
+                end
+            end;
+            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("PCI File Found", (Obj.magic self), commonStrings#cONSTRUCTOR))
+                end;
+                let nextLine : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
+                (try while (!nextLine <> (Obj.magic 0)) do
+                    if (self#isNextHardware (!nextLine)) then begin
+                        raise Java_break
+                    end;
+                    nextLine := ((Obj.magic !lineNumberReader)#readLine ())
+                done with Java_break -> ());
+                while (self#isNextHardware (!nextLine)) do
+                    let componentData : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                        ignore ((Obj.magic logUtil)#putF (("Found Hardware Device: " ^ java_string_of (Obj.repr ((componentInterfaceVector#size ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
+                    end;
+                    ignore (!componentData#append (!nextLine));
+                    ignore (!componentData#append ((CommonSeps.getInstance ())#nEW_LINE));
+                    nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+                    let componentType : string ref = ref (((PCComponentFactory.getInstance ())#getComponentType (!nextLine))) in ();
+                    (try while true do
+                        ignore (!componentData#append (!nextLine));
+                        ignore (!componentData#append ((CommonSeps.getInstance ())#nEW_LINE));
+                        nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+                        if ((!nextLine = (Obj.magic 0)) || (self#isNextHardware (!nextLine))) then begin
+                            raise Java_break
+                        end
+                    done with Java_break -> ());
+                    let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref ((((PCComponentFactory.getInstance ())#getInstance (!componentType, (java_string_of (Obj.repr !componentData)))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
+                    if (!componentInterface != (Obj.magic 0)) then begin
+                        ignore (componentInterfaceVector#add (!componentInterface))
+                    end
+                done
+            end else begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Could not load PCI File", (Obj.magic self), commonStrings#cONSTRUCTOR))
+                end
+            end;
+            ignore ((Obj.magic !lineNumberReader)#close ())
+        with exception_value -> raise exception_value))
+        end [@@warning "-20"]
     
 
-    method getMultimedia ((index : int)) : MediaInterface.mediaInterface =
+    method getMultimedia : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (multimediaInterfaceVector#get (index))) :> MediaInterface.mediaInterface)
+        (Obj.magic ((Obj.magic (multimediaInterfaceVector#get (index)))))
         end
     
 
-    method getBridge ((index : int)) : BridgeInterface.bridgeInterface =
+    method getBridge : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (bridgeInterfaceVector#get (index))) :> BridgeInterface.bridgeInterface)
+        (Obj.magic ((Obj.magic (bridgeInterfaceVector#get (index)))))
         end
     
 
-    method getCpu ((index : int)) : CpuInterface.cpuInterface =
+    method getCpu : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (cpuInterfaceVector#get (index))) :> CpuInterface.cpuInterface)
+        (Obj.magic ((Obj.magic (cpuInterfaceVector#get (index)))))
         end
     
 
-    method getEthernet ((index : int)) : EthernetInterface.ethernetInterface =
+    method getEthernet : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (ethernetInterfaceVector#get (index))) :> EthernetInterface.ethernetInterface)
+        (Obj.magic ((Obj.magic (ethernetInterfaceVector#get (index)))))
         end
     
 
-    method getFireWire ((index : int)) : FireWireInterface.fireWireInterface =
+    method getFireWire : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (fireWireInterfaceVector#get (index))) :> FireWireInterface.fireWireInterface)
+        (Obj.magic ((Obj.magic (fireWireInterfaceVector#get (index)))))
         end
     
 
-    method getHardDriveController ((index : int)) : HardDriveControllerInterface.hardDriveControllerInterface =
+    method getHardDriveController : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (hardDriveControllerInterfaceVector#get (index))) :> HardDriveControllerInterface.hardDriveControllerInterface)
+        (Obj.magic ((Obj.magic (hardDriveControllerInterfaceVector#get (index)))))
         end
     
 
-    method getHardDrive ((index : int)) : HardDriveInterface.hardDriveInterface =
+    method getHardDrive : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (hardDriveInterfaceVector#get (index))) :> HardDriveInterface.hardDriveInterface)
+        (Obj.magic ((Obj.magic (hardDriveInterfaceVector#get (index)))))
         end
     
 
-    method getMachineAccessControlAddress ((index : int)) : MachineAccessControlAddressInterface.machineAccessControlAddressInterface =
+    method getMachineAccessControlAddress : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (macInterfaceVector#get (index))) :> MachineAccessControlAddressInterface.machineAccessControlAddressInterface)
+        (Obj.magic ((Obj.magic (macInterfaceVector#get (index)))))
         end
     
 
-    method getMonitor ((index : int)) : MonitorInterface.monitorInterface =
+    method getMonitor : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (monitorInterfaceVector#get (index))) :> MonitorInterface.monitorInterface)
+        (Obj.magic ((Obj.magic (monitorInterfaceVector#get (index)))))
         end
     
 
-    method getUsb ((index : int)) : UsbInterface.usbInterface =
+    method getUsb : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (usbInterfaceVector#get (index))) :> UsbInterface.usbInterface)
+        (Obj.magic ((Obj.magic (usbInterfaceVector#get (index)))))
         end
     
 
-    method getVideo ((index : int)) : VideoInterface.videoInterface =
+    method getVideo : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (videoInterfaceVector#get (index))) :> VideoInterface.videoInterface)
+        (Obj.magic ((Obj.magic (videoInterfaceVector#get (index)))))
         end
     
 
-    method getComponent ((index : int)) : HardwareComponentInterface.hardwareComponentInterface =
+    method getComponent : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (componentInterfaceVector#get (index))) :> HardwareComponentInterface.hardwareComponentInterface)
+        (Obj.magic ((Obj.magic (componentInterfaceVector#get (index)))))
         end
     
 
@@ -253,7 +401,7 @@ class linuxHardware () =
         nAME <- "Linux Hardware Profile";
         mINHARDWARE <- 5;
         ();
-        (self#init (pCIFILE));
+        (self#init_j1 (pCIFILE));
         if ((componentInterfaceVector#size ()) < mINHARDWARE) then begin
             raise (Failure ("Not Enough Data For A Valid License On Linux"))
         end;
@@ -263,11 +411,16 @@ class linuxHardware () =
             ignore (componentInterfaceVector#add (!cpu))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Hardware Data: " ^ (java_string_of (Obj.repr self))), self, commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (("Hardware Data: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "LinuxHardware" (fun arguments -> Obj.repr (new linuxHardware (Obj.obj arguments)))
+let rec new_linuxHardware_1 ((path : string)) =
+  let self = new linuxHardware () in
+        (self#init_j1 (path));
+  self
+let () = java_register_constructor "LinuxHardware:1" (fun arguments -> Obj.repr (new_linuxHardware_1 (Obj.obj arguments)))
 
 

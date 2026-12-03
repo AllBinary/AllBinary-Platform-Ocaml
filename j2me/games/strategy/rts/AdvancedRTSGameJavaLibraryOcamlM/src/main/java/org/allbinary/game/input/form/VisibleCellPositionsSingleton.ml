@@ -74,7 +74,7 @@ class visibleCellPositionsSingleton () =
 
     method onEvent : 'any1. 'any1 -> unit = fun (_eventObject) ->
         begin
-        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, self))
+        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, (Obj.magic self)))
         end [@@warning "-20"]
     
 
@@ -174,7 +174,7 @@ class visibleCellPositionsSingleton () =
     method paint : 'any1. 'any1 -> unit = fun (graphics) ->
         let graphics = Obj.repr graphics in
         begin
-        ignore ((Obj.magic paintSimpleTiledLayer)#paint ((Obj.magic graphics), currentlyVisibleCellPositions))
+        ignore ((Obj.magic paintSimpleTiledLayer)#paint_j2 ((Obj.magic graphics), currentlyVisibleCellPositions))
         end [@@warning "-20"]
     
 
@@ -200,8 +200,8 @@ class visibleCellPositionsSingleton () =
         paintSimpleTiledLayer <- (Obj.repr (Obj.magic aLL_VISIBLE_TILEDLAYER));
         currentIndex <- 0;
         ();
-        ignore ((LocalPlayerBuildingEventHandler.getInstance ())#addListenerInterface (self));
-        ignore ((ScrollMapEventHandler.getInstance ())#addListenerInterface (self))
+        ignore ((LocalPlayerBuildingEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)));
+        ignore ((ScrollMapEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "VisibleCellPositionsSingleton" (fun arguments -> Obj.repr (new visibleCellPositionsSingleton (Obj.obj arguments)))
@@ -210,9 +210,9 @@ let instance = (new visibleCellPositionsSingleton ())
 let get_instance () = instance
 let () = java_register_static "VisibleCellPositionsSingleton.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "VisibleCellPositionsSingleton.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

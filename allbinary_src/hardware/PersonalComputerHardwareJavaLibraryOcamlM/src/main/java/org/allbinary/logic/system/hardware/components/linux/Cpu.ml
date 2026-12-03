@@ -53,21 +53,141 @@ class cpu () =
     
     
 
-    method init ((filePath : string)) : unit =
+    method init_j1 ((filePath : string)) : unit =
         begin
         let lineNumberReader : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         (try
-            (self#init ((Obj.magic !lineNumberReader), filePath))
+            (self#init_j2 ((Obj.magic !lineNumberReader), filePath))
         with e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu Data: "))#append ((java_string_of (Obj.repr self)))))), self, commonStrings#cONSTRUCTOR, e))
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu Data: "))#append ((java_string_of (Obj.repr self)))))), (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;
             raise e
         end)
         end
     
 
-    (* Java overload init(LineNumberReader, String) is not converted: OCaml has one method per name *)
+    method init : 'any1. 'any1 * string -> unit = fun (lineNumberReader, (filePath : string)) ->
+        let lineNumberReader = Obj.repr lineNumberReader in
+        let lineNumberReader = ref lineNumberReader in
+        begin
+        Fun.protect ~finally:(fun () -> 
+            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+                ignore ((Obj.magic !lineNumberReader)#close ())
+            end
+        ) (fun () -> (try
+            let fileReader : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
+            lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!fileReader)));
+            cpuHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+            if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu File BasicArrayList Size: "))#appendint ((!fileVector#size ()))))), (Obj.magic self), commonStrings#cONSTRUCTOR))
+                end;
+                if (not (!fileVector#isEmpty ())) then begin
+                    let file : Obj.t ref = ref ((Obj.repr (Obj.magic (!fileVector#get (0))))) in ();
+                    lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic !file)#getPath ())))))))
+                end
+            end;
+            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+                let nextLine : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
+                while (!nextLine <> (Obj.magic 0)) do
+                    let index : int ref = ref ((java_string_index_of !nextLine (Obj.repr (':')))) in ();
+                    if (!index >= 0) then begin
+                        let key : string ref = ref ((String.sub !nextLine (0) ((!index) - (0)))) in ();
+                        let valueIndex : int ref = ref ((!index + 1)) in ();
+                        let value : string ref = ref ((String.sub !nextLine (!valueIndex) (((String.length !nextLine)) - (!valueIndex)))) in ();
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_pROCESSOR ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_pROCESSOR ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_vENDORID ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_vENDORID ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_cPUFAMILY ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_cPUFAMILY ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_mODEL ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_mODEL ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_mODELNAME ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_mODELNAME ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_sTEPPING ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_sTEPPING ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_cPUMHZ ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_cPUMHZ ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_cACHESIZE ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_cACHESIZE ()), !value))
+                        end
+                    end;
+                    nextLine := ((Obj.magic !lineNumberReader)#readLine ())
+                done
+            end
+        with exception_value -> raise exception_value))
+        end [@@warning "-20"]
+
+    method init_j2 : 'any1. 'any1 * string -> unit = fun (lineNumberReader, (filePath : string)) ->
+        let lineNumberReader = Obj.repr lineNumberReader in
+        let lineNumberReader = ref lineNumberReader in
+        begin
+        Fun.protect ~finally:(fun () -> 
+            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+                ignore ((Obj.magic !lineNumberReader)#close ())
+            end
+        ) (fun () -> (try
+            let fileReader : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
+            lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!fileReader)));
+            cpuHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+            if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu File BasicArrayList Size: "))#appendint ((!fileVector#size ()))))), (Obj.magic self), commonStrings#cONSTRUCTOR))
+                end;
+                if (not (!fileVector#isEmpty ())) then begin
+                    let file : Obj.t ref = ref ((Obj.repr (Obj.magic (!fileVector#get (0))))) in ();
+                    lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic !file)#getPath ())))))))
+                end
+            end;
+            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+                let nextLine : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
+                while (!nextLine <> (Obj.magic 0)) do
+                    let index : int ref = ref ((java_string_index_of !nextLine (Obj.repr (':')))) in ();
+                    if (!index >= 0) then begin
+                        let key : string ref = ref ((String.sub !nextLine (0) ((!index) - (0)))) in ();
+                        let valueIndex : int ref = ref ((!index + 1)) in ();
+                        let value : string ref = ref ((String.sub !nextLine (!valueIndex) (((String.length !nextLine)) - (!valueIndex)))) in ();
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_pROCESSOR ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_pROCESSOR ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_vENDORID ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_vENDORID ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_cPUFAMILY ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_cPUFAMILY ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_mODEL ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_mODEL ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_mODELNAME ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_mODELNAME ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_sTEPPING ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_sTEPPING ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_cPUMHZ ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_cPUMHZ ()), !value))
+                        end;
+                        if ((java_string_index_of !key (Obj.repr ((java_string_of (Obj.repr (CpuInfo.get_cACHESIZE ())))))) >= 0) then begin
+                            ignore (cpuHashMap#put ((CpuInfo.get_cACHESIZE ()), !value))
+                        end
+                    end;
+                    nextLine := ((Obj.magic !lineNumberReader)#readLine ())
+                done
+            end
+        with exception_value -> raise exception_value))
+        end [@@warning "-20"]
     
 
     method getProcessor () : string =
@@ -122,9 +242,17 @@ class cpu () =
         begin
         true
         end [@@warning "-20"]
+
+    method compareTo_j1_CpuInterface : 'any1. 'any1 -> bool = fun (_cpuInterface) ->
+        begin
+        true
+        end [@@warning "-20"]
     
 
-    (* Java overload compareTo(HardwareComponentInterface) is not converted: OCaml has one method per name *)
+    method compareTo_j1_HardwareComponentInterface : 'any1. 'any1 -> bool = fun (_componentInterface) ->
+        begin
+        true
+        end [@@warning "-20"]
     
 
     method toString () : string =
@@ -157,10 +285,15 @@ class cpu () =
         cPUFILE <- "/proc/cpuinfo";
         cpuHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
-        (self#init (cPUFILE))
+        (self#init_j1 (cPUFILE))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "Cpu" (fun arguments -> Obj.repr (new cpu (Obj.obj arguments)))
+let rec new_cpu_1 ((filePath : string)) =
+  let self = new cpu () in
+        (self#init_j1 (filePath));
+  self
+let () = java_register_constructor "Cpu:1" (fun arguments -> Obj.repr (new_cpu_1 (Obj.obj arguments)))
 
 

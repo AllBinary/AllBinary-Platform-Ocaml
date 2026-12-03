@@ -20,19 +20,21 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.data.tree.dom.DomNodeInterface *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance () : DomNodeInterface.domNodeInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            ((Obj.magic (new UrlGlobalsView.urlGlobalsView ())) :> DomNodeInterface.domNodeInterface)
+            (Obj.magic ((Obj.magic (new UrlGlobalsView.urlGlobalsView ()))))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#fACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                 ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "GlobalsViewFactory", !commonStrings#gET_INSTANCE, e))
             end;
-            ((Obj.magic 0) :> DomNodeInterface.domNodeInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
 

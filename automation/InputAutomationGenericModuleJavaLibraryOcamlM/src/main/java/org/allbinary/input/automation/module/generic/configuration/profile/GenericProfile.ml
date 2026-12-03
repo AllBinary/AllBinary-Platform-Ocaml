@@ -46,9 +46,9 @@ class genericProfile (node) =
     
     
 
-    method getGenericProfileDataWorkerTypeVector () : BasicArrayList.basicArrayList =
+    method getGenericProfileDataWorkerTypeVector : 'return. unit -> 'return = fun () ->
         begin
-        (vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (vector))
         end
     
 
@@ -112,15 +112,15 @@ class genericProfile (node) =
         ();
         genericProfileActions <- (Obj.repr (Obj.magic 0));
         ();
-        (self#setName ((DomNodeHelper.getTextNodeValue (node))));
-        vector <- (new BasicArrayListD.basicArrayListD ());
+        (self#setName ((DomNodeHelper.getTextNodeValue_j1 (node))));
+        vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
-        ignore ((Obj.magic logUtil)#putF (((("Name: " ^ (self#getName ())) ^ " Child Nodes: ") ^ java_string_of (Obj.repr (((Obj.magic !nodeList)#getLength ())))), self, "Contructor"));
+        ignore ((Obj.magic logUtil)#putF (((("Name: " ^ (self#getName ())) ^ " Child Nodes: ") ^ java_string_of (Obj.repr (((Obj.magic !nodeList)#getLength ())))), (Obj.magic self), "Contructor"));
         for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
             let profileNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
             if ((((Obj.magic !profileNode)#getNodeName ())#compareTo ((GenericProfileDataWorkerData.get_nAME ()))) == 0) then begin
                 let genericProfileDataWorkerType : GenericProfileDataWorkerType.genericProfileDataWorkerType ref = ref (((GenericProfileDataWorkerType.getInstance ((Obj.magic !profileNode))) :> GenericProfileDataWorkerType.genericProfileDataWorkerType)) in ();
-                ignore ((Obj.magic logUtil)#putF (("Adding GenericProfileDataWorkerType: " ^ (java_string_of (Obj.repr !genericProfileDataWorkerType))), self, "Contructor"));
+                ignore ((Obj.magic logUtil)#putF (("Adding GenericProfileDataWorkerType: " ^ (java_string_of (Obj.repr !genericProfileDataWorkerType))), (Obj.magic self), "Contructor"));
                 ignore (vector#add (!genericProfileDataWorkerType))
             end
         done

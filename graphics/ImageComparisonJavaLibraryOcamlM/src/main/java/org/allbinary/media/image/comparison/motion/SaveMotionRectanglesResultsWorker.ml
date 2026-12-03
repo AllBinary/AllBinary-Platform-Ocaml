@@ -43,9 +43,9 @@ class saveMotionRectanglesResultsWorker () =
     
     
 
-    method getMotionRectanglesVector () : BasicArrayList.basicArrayList =
+    method getMotionRectanglesVector : 'return. unit -> 'return = fun () ->
         begin
-        (motionRectanglesVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (motionRectanglesVector))
         end
     
 
@@ -79,7 +79,7 @@ class saveMotionRectanglesResultsWorker () =
     method run () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             ignore (!timeHelper#setStartTimeTNT ());
@@ -87,10 +87,10 @@ class saveMotionRectanglesResultsWorker () =
             let motionRectangles : MotionRectangles.motionRectangles ref = ref (((!motionRectanglesResultsEvent#getMotionRectangles ()) :> MotionRectangles.motionRectangles)) in ();
             ignore ((new MotionRectanglesImageInputOutput.motionRectanglesImageInputOutput ())#save (!motionRectangles, (!motionRectanglesResultsEvent#getFrame ())));
             ignore ((self#getMotionRectanglesVector ())#remove (!motionRectangles));
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED + (!timeHelper#getElapsedTNT ())), self, commonStrings#rUN));
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, commonStrings#rUN))
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end
 
@@ -101,7 +101,7 @@ class saveMotionRectanglesResultsWorker () =
         running <- false;
         ();
         ();
-        motionRectanglesVector <- (new BasicArrayListD.basicArrayListD ())
+        motionRectanglesVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "SaveMotionRectanglesResultsWorker" (fun arguments -> Obj.repr (new saveMotionRectanglesResultsWorker (Obj.obj arguments)))

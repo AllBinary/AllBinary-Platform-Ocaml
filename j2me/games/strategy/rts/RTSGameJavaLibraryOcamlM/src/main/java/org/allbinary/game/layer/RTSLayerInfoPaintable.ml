@@ -54,7 +54,7 @@ class rTSLayerInfoPaintable () =
         let hudPaintable = Obj.repr hudPaintable in
         begin
         ignore ((Obj.magic hudPaintable)#updateSelectionInfo ());
-        initUpdatePaintable <- (Obj.magic hudPaintable)
+        initUpdatePaintable <- ((Obj.magic hudPaintable) :> InitUpdatePaintable.initUpdatePaintable)
         end [@@warning "-7-20"]
 
     initializer

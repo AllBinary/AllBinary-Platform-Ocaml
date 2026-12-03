@@ -22,6 +22,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class billingAddressTag () =
   object (self)
@@ -34,13 +35,13 @@ class billingAddressTag () =
         begin
         (try
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ignore (self#setName ("Basic Billing Address View"));
                     ignore (self#setObjectFile ("views.generic.address.billing.ValidationView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#eDIT)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_eDIT ()))) == 0) then begin
                     ignore (self#setName ("Basic Billing Address View"));
                     ignore (self#setObjectFile ("views.generic.address.billing.EditValidationView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#nEW)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_nEW ()))) == 0) then begin
                     ignore (self#setName ("Basic Billing Address View"));
                     ignore (self#setObjectFile ("views.generic.address.billing.NewValidationView"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) then begin

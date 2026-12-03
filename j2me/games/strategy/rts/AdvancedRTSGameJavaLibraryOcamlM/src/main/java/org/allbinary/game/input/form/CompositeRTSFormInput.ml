@@ -30,7 +30,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface *)
 (* import org.allbinary.string.CommonLabels *)
 
-class compositeRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : bool), (itemIndex_arg : int array)) =
+class compositeRTSFormInput ((groupInterface : Group.group array), (isPrimaryWaypointCreator_arg : bool), (itemIndex_arg : int array)) =
   object (self)
     inherit RTSFormInput.rTSFormInput (groupInterface) as super
     val mutable rtsFormInputArray : RTSFormInput.rTSFormInput array = (Obj.magic 0)
@@ -83,7 +83,7 @@ class compositeRTSFormInput (groupInterface, (isPrimaryWaypointCreator_arg : boo
         let item = Obj.repr item in
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((self#logUtil)#putF (((java_string_of (Obj.repr (((CommonLabels.getInstance ())#iNDEX_LABEL + index))) ^ " > ") ^ java_string_of (Obj.repr (itemIndex.(0)))), self, !commonStrings#pROCESS));
+        ignore ((self#logUtil)#putF (((((CommonLabels.getInstance ())#iNDEX_LABEL ^ java_string_of (Obj.repr (index))) ^ " > ") ^ java_string_of (Obj.repr (itemIndex.(0)))), (Obj.magic self), !commonStrings#pROCESS));
         if ((self#isStickyItemSelected ()) && ((Obj.repr (Obj.magic associatedRtsLayer)) == (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ())))) then begin
             if ((self#getSelectedStickyItemIndex ()) <= itemIndex.(0)) then begin
                 ignore (rtsFormInputArray.(0)#processGameSpecific ((Obj.magic associatedRtsLayer), (Obj.magic rtsPlayerLayerInterface), (Obj.magic layerManager), (Obj.magic item), index))

@@ -70,10 +70,14 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
         let width5 : float ref = ref (((float_of_int (!width)) /. 2.)) in ();
         let height5 : float ref = ref (((float_of_int (!height)) /. 2.)) in ();
         let index : int ref = ref (0) in ();
-        for row = 0 to !segsH do
-            for col = 0 to !segsW do
-                ignore ((Obj.magic !number3dBufferList)#set ((let value = !index in index := !index + 1; value), (((float_of_int (!col)) *. !w) -. !width5), (((float_of_int (!row)) *. !h) -. !height5), 0.))
-            done
+        row := 0;
+        while (!row <= !segsH) do
+            col := 0;
+            while (!col <= !segsW) do
+                ignore ((Obj.magic !number3dBufferList)#set ((let value = !index in index := !index + 1; value), (((float_of_int (!col)) *. !w) -. !width5), (((float_of_int (!row)) *. !h) -. !height5), 0.));
+                col := !col + 1
+            done;
+            row := !row + 1
         done
         end [@@warning "-7"]
     
@@ -93,8 +97,8 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
         let gl : Obj.t ref = ref ((Obj.repr ((Obj.magic !openGLESGraphics)#getGl10 ()))) in ();
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref ((((self#allbinaryLayer)#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
         let positionNumber3d : Obj.t ref = ref ((Obj.repr ((Obj.magic rectangle)#getPosition ()))) in ();
-        ignore ((Obj.magic !positionNumber3d)#set_x ((-.((java_to_float (Obj.repr ((!viewPosition#getX ()))))))));
-        ignore ((Obj.magic !positionNumber3d)#set_z ((-.((java_to_float (Obj.repr ((!viewPosition#getY ()))))))));
+        ignore ((Obj.magic !positionNumber3d)#set_x ((-. ((java_to_float (Obj.repr ((!viewPosition#getX ()))))))));
+        ignore ((Obj.magic !positionNumber3d)#set_z ((-. ((java_to_float (Obj.repr ((!viewPosition#getY ()))))))));
         ignore ((Obj.magic !positionNumber3d)#set_y (((!viewPosition#getZ ()) + ((self#allbinaryLayer)#getHeight ()))));
         ignore (object3dProcessor#drawObject ((Obj.magic !gl), (Obj.magic rectangle)))
         end [@@warning "-7-20"]
@@ -107,7 +111,7 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
         ();
         (* super(...) is the inherit clause *) ();
         (self#set_basicColor) (basicColorFactory#gREEN);
-        (self#set_colorP) (((self#basicColor)#intValue ()));
+        (self#set_colorP) ((java_int_value (Obj.repr (self#basicColor))));
         rectangle <- Obj.repr ((Obj.obj (java_new "Rectangle" (Obj.repr (0, 0, 1, 1, (self#basicColor))))));
         ignore ((Obj.magic rectangle)#setDoubleSidedEnabled (true));
         ignore ((Obj.magic rectangle)#setNormalsEnabled (false));

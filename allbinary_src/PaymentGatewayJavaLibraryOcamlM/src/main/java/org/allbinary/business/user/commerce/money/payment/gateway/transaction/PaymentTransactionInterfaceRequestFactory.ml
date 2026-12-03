@@ -42,6 +42,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class paymentTransactionInterfaceRequestFactory () =
   object (self)
@@ -54,10 +57,46 @@ class paymentTransactionInterfaceRequestFactory () =
     
     
 
-    (* Java overload getInstance(TransformInfoInterface) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (transformInfoInterface) ->
+        let transformInfoInterface = Obj.repr transformInfoInterface in
+        try
+        begin
+        (try
+            let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic transformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
+            let pageContext : Obj.t ref = ref ((Obj.repr (!httpTransformInfoInterface#getPageContext ()))) in ();
+            let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !pageContext)#getRequest ())))) in ();
+            let command : string ref = ref (((Obj.magic !httpServletRequest)#getParameter ((GLOBALS2.get_aDMINCOMMAND ())))) in ();
+            if ((!command <> (Obj.magic 0)) && ((String.compare !command ((GLOBALS2.get_aUTHORIZEFORMEVALBODYONERROR ()))) == 0)) then begin
+                raise (Java_return (Obj.repr ((self#generateFromTestData ((Obj.magic transformInfoInterface))))))
+            end else begin
+                let propertiesHashMap : java_hash_map ref = ref (((!httpTransformInfoInterface#getPropertiesHashMap ()) :> java_hash_map)) in ();
+                let weblisketSession : WeblisketSession.weblisketSession ref = ref (((new WeblisketSession.weblisketSession (!propertiesHashMap, (Obj.magic !pageContext))) :> WeblisketSession.weblisketSession)) in ();
+                let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance ((!weblisketSession#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
+                let order : OrderInterface.orderInterface ref = ref (((!weblisketSession#getOrder ()) :> OrderInterface.orderInterface)) in ();
+                let orderId : string ref = ref ((!order#getId ())) in ();
+                let orderHistoryEntityInterface : OrderHistoryEntityInterface.orderHistoryEntityInterface ref = ref (((OrderHistoryEntityFactory.getInstance ()) :> OrderHistoryEntityInterface.orderHistoryEntityInterface)) in ();
+                let orderReview : OrderHistory.orderHistory ref = ref (((!orderHistoryEntityInterface#getOrder (!orderId)) :> OrderHistory.orderHistory)) in ();
+                let orderPaymentInfo : Payment.payment ref = ref (((!orderReview#getPaymentInfo ()) :> Payment.payment)) in ();
+                ignore (!orderPaymentInfo#setTransactionType ((java_string_of (Obj.repr (TransactionTypeFactory.getInstance ())#sALE))));
+                ignore (!orderPaymentInfo#setTenderType ((java_string_of (Obj.repr (TenderTypeFactory.getInstance ())#cREDITCARD))));
+                ignore (!orderReview#setPaymentInfo (!orderPaymentInfo));
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((!orderReview#getId ()), (Obj.magic self), "getPaymentTransactionInterface()"))
+                end;
+                let paymentTransactionInterface : PaymentTransactionInterface.paymentTransactionInterface ref = ref ((((PaymentTransactionInterfaceFactory.getInstance ())#getInstance (!orderReview)) :> PaymentTransactionInterface.paymentTransactionInterface)) in ();
+                raise (Java_return (Obj.repr (!paymentTransactionInterface)))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getPaymentTransactionInterface()", e))
+            end;
+            raise e
+        end)
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method generateFromTestData : 'any1. 'any1 -> PaymentTransactionInterface.paymentTransactionInterface = fun (transformInfoInterface) ->
+    method generateFromTestData : 'any1 'return. 'any1 -> 'return = fun (transformInfoInterface) ->
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
         (try
@@ -76,7 +115,7 @@ class paymentTransactionInterfaceRequestFactory () =
             let payment : Payment.payment ref = ref (((new Payment.payment ()) :> Payment.payment)) in ();
             ignore (!payment#setTransactionType (!transactionType));
             ignore (!payment#setTenderType (!tenderType));
-            let orderReview : OrderHistory.orderHistory ref = ref (((new OrderHistory.orderHistory ((new Basket.basket ()))) :> OrderHistory.orderHistory)) in ();
+            let orderReview : OrderHistory.orderHistory ref = ref (((new OrderHistory.orderHistory (((new Basket.basket ()) : Basket.basket :> BasketInterface.basketInterface))) :> OrderHistory.orderHistory)) in ();
             ignore (!orderReview#setStoreName ((!storeFrontInterface#getName ())));
             ignore (!orderReview#setPaymentMethod (!gatewayName));
             ignore (!orderReview#setUserName ("testing"));
@@ -112,17 +151,17 @@ class paymentTransactionInterfaceRequestFactory () =
                 ignore (!streetAddress#setCode (!zip));
                 let email : string ref = ref (((Obj.magic !httpServletRequest)#getParameter ("email"))) in ();
                 let amount : string ref = ref (((Obj.magic !httpServletRequest)#getParameter ("amount"))) in ();
-                ignore (!orderReview#setTotal ((new Money.money (!amount))));
+                ignore (!orderReview#setTotal ((Money.new_money_1_String (!amount))));
                 ignore (!orderReview#setBillingAddress (!streetAddress))
             end else begin
                 ignore (!orderReview#setId (!orderId))
             end;
             ignore (!orderReview#setPaymentInfo (!payment));
             let paymentTransactionInterface : PaymentTransactionInterface.paymentTransactionInterface ref = ref ((((PaymentTransactionInterfaceFactory.getInstance ())#getInstance (!orderReview)) :> PaymentTransactionInterface.paymentTransactionInterface)) in ();
-            (!paymentTransactionInterface :> PaymentTransactionInterface.paymentTransactionInterface)
+            (Obj.magic (!paymentTransactionInterface))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pAYMENTERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "generatePaymentTransactionInterfaceFromTestData()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generatePaymentTransactionInterfaceFromTestData()", e))
             end;
             raise e
         end)
@@ -142,9 +181,9 @@ let instance = (new paymentTransactionInterfaceRequestFactory ())
 let get_instance () = instance
 let () = java_register_static "PaymentTransactionInterfaceRequestFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PaymentTransactionInterfaceRequestFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -68,7 +68,7 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         let cellType = Obj.repr cellType in
         try
         begin
-        if (((Obj.magic cellType)#getType ()) == 0) then begin
+        if (((Obj.magic cellType)#getType ()) = 0) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false
@@ -84,9 +84,9 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         ();
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((self#logUtil)#putF (!commonStrings#sTART, self, !commonStrings#iNIT));
+        ignore ((self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#iNIT));
         maxTileId <- maxTileId_arg;
-        (new GeographicMapCellType.geographicMapCellType (0, 0));
+        ignore (new GeographicMapCellType.geographicMapCellType (0, 0));
         let bLOCK_CELL_TYPE_arg : BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType ref = ref (((BasicPlatormGeographicMapCellType.createType (1)) :> BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType)) in ();
         let jUMP_THRU_CELL_TYPE_arg : BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType ref = ref ((!bLOCK_CELL_TYPE_arg :> BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType)) in ();
         let lADDER_CELL_TYPE_arg : BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType ref = ref ((!bLOCK_CELL_TYPE_arg :> BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType)) in ();
@@ -99,7 +99,7 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         let basicPlatormGeographicMapCellType : BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType ref = ref (((Obj.magic 0) :> BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType)) in ();
         while (enumerationUtil#hasMoreElements (!enumeration)) do
             key := (Obj.magic (enumerationUtil#nextElement (!enumeration)));
-            ignore ((self#logUtil)#putF (!key, self, !commonStrings#iNIT));
+            ignore ((self#logUtil)#putF (!key, (Obj.magic self), !commonStrings#iNIT));
             idsWithTypeList := (Obj.magic (tileTypeToTileIdsMap#get (!key)));
             basicPlatormGeographicMapCellType := (new BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType (!idsWithTypeList));
             if (!key = !pLATFORM) then begin
@@ -115,8 +115,8 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         bLOCK_CELL_TYPE <- !bLOCK_CELL_TYPE_arg;
         jUMP_THRU_CELL_TYPE <- !jUMP_THRU_CELL_TYPE_arg;
         lADDER_CELL_TYPE <- !lADDER_CELL_TYPE_arg;
-        (new GeographicMapCellType.geographicMapCellType ((maxTileId - 1), 0));
-        (new GeographicMapCellType.geographicMapCellType ((maxTileId - 2), 0))
+        ignore (new GeographicMapCellType.geographicMapCellType ((maxTileId - 1), 0));
+        ignore (new GeographicMapCellType.geographicMapCellType ((maxTileId - 2), 0))
       end
   end
 let () = java_register_constructor "BasicPlatormGeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new basicPlatormGeographicMapCellTypeFactory (Obj.obj arguments)))

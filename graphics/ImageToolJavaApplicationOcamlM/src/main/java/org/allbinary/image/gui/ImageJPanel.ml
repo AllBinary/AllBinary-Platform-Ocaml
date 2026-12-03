@@ -22,6 +22,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.displayable.CanvasStrings *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JPanel *)
 
 class imageJPanel (bufferedImage_arg) =
   object (self)
@@ -48,7 +50,7 @@ class imageJPanel (bufferedImage_arg) =
         let graphics = Obj.repr graphics in
         begin
         if (not isDrawn) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, canvasStrings#pAINT));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), canvasStrings#pAINT));
             ignore ((Obj.magic graphics)#drawImage ((Obj.magic bufferedImage), 0, 0, ((Obj.magic bufferedImage)#getWidth ((Obj.magic 0))), ((Obj.magic bufferedImage)#getHeight ((Obj.magic 0))), (Obj.magic 0)));
             isDrawn <- true
         end
@@ -57,10 +59,10 @@ class imageJPanel (bufferedImage_arg) =
 
     method initComponents () : unit =
         begin
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGap (0, 400, 32767))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGap (0, 300, 32767))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 400, 32767))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 300, 32767))))
         end [@@warning "-7"]
 
     initializer

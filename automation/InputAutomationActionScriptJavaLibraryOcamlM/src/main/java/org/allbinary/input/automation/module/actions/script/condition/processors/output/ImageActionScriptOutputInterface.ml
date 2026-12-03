@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual imageActionScriptOutputInterface =
   object
     inherit ProfileActionScriptOutputInterface.profileActionScriptOutputInterface
-    method virtual getImageTypes : unit -> ImageTypes.imageTypes
+    method virtual getImageTypes : 'return . unit -> 'return
     method virtual setImageTypes : 'any1 . 'any1 -> unit
     method virtual isSaved : unit -> bool
     method virtual setSaved : bool -> unit

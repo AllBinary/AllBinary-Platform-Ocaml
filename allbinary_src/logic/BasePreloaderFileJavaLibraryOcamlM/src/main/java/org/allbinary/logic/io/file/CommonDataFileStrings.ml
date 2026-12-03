@@ -236,6 +236,120 @@ class commonDataFileStrings () =
     val mutable _EXS : string = ""
     method _EXS = _EXS
     method set__EXS value' = _EXS <- value'
+    val mutable m : string = ""
+    method m = m
+    method set_m value' = m <- value'
+    val mutable _M : string = ""
+    method _M = _M
+    method set__M value' = _M <- value'
+    val mutable sWIFT : string = ""
+    method sWIFT = sWIFT
+    method set_sWIFT value' = sWIFT <- value'
+    val mutable _SWIFT : string = ""
+    method _SWIFT = _SWIFT
+    method set__SWIFT value' = _SWIFT <- value'
+    val mutable aSM : string = ""
+    method aSM = aSM
+    method set_aSM value' = aSM <- value'
+    val mutable _ASM : string = ""
+    method _ASM = _ASM
+    method set__ASM value' = _ASM <- value'
+    val mutable s : string = ""
+    method s = s
+    method set_s value' = s <- value'
+    val mutable _S : string = ""
+    method _S = _S
+    method set__S value' = _S <- value'
+    val mutable nIM : string = ""
+    method nIM = nIM
+    method set_nIM value' = nIM <- value'
+    val mutable _NIM : string = ""
+    method _NIM = _NIM
+    method set__NIM value' = _NIM <- value'
+    val mutable vALA : string = ""
+    method vALA = vALA
+    method set_vALA value' = vALA <- value'
+    val mutable _VALA : string = ""
+    method _VALA = _VALA
+    method set__VALA value' = _VALA <- value'
+    val mutable lISP : string = ""
+    method lISP = lISP
+    method set_lISP value' = lISP <- value'
+    val mutable _LISP : string = ""
+    method _LISP = _LISP
+    method set__LISP value' = _LISP <- value'
+    val mutable rKT : string = ""
+    method rKT = rKT
+    method set_rKT value' = rKT <- value'
+    val mutable _RKT : string = ""
+    method _RKT = _RKT
+    method set__RKT value' = _RKT <- value'
+    val mutable sCM : string = ""
+    method sCM = sCM
+    method set_sCM value' = sCM <- value'
+    val mutable _SCM : string = ""
+    method _SCM = _SCM
+    method set__SCM value' = _SCM <- value'
+    val mutable aS : string = ""
+    method aS = aS
+    method set_aS value' = aS <- value'
+    val mutable _AS : string = ""
+    method _AS = _AS
+    method set__AS value' = _AS <- value'
+    val mutable oBX : string = ""
+    method oBX = oBX
+    method set_oBX value' = oBX <- value'
+    val mutable _OBX : string = ""
+    method _OBX = _OBX
+    method set__OBX value' = _OBX <- value'
+    val mutable sCALA : string = ""
+    method sCALA = sCALA
+    method set_sCALA value' = sCALA <- value'
+    val mutable _SCALA : string = ""
+    method _SCALA = _SCALA
+    method set__SCALA value' = _SCALA <- value'
+    val mutable gROOVY : string = ""
+    method gROOVY = gROOVY
+    method set_gROOVY value' = gROOVY <- value'
+    val mutable _GROOVY : string = ""
+    method _GROOVY = _GROOVY
+    method set__GROOVY value' = _GROOVY <- value'
+    val mutable jL : string = ""
+    method jL = jL
+    method set_jL value' = jL <- value'
+    val mutable _JL : string = ""
+    method _JL = _JL
+    method set__JL value' = _JL <- value'
+    val mutable tCL : string = ""
+    method tCL = tCL
+    method set_tCL value' = tCL <- value'
+    val mutable _TCL : string = ""
+    method _TCL = _TCL
+    method set__TCL value' = _TCL <- value'
+    val mutable wREN : string = ""
+    method wREN = wREN
+    method set_wREN value' = wREN <- value'
+    val mutable _WREN : string = ""
+    method _WREN = _WREN
+    method set__WREN value' = _WREN <- value'
+    val mutable jANET : string = ""
+    method jANET = jANET
+    method set_jANET value' = jANET <- value'
+    val mutable _JANET : string = ""
+    method _JANET = _JANET
+    method set__JANET value' = _JANET <- value'
+    val mutable gR : string = ""
+    method gR = gR
+    method set_gR value' = gR <- value'
+    val mutable _GR : string = ""
+    method _GR = _GR
+    method set__GR value' = _GR <- value'
+    val mutable eLM : string = ""
+    method eLM = eLM
+    method set_eLM value' = eLM <- value'
+    val mutable _ELM : string = ""
+    method _ELM = _ELM
+    method set__ELM value' = _ELM <- value'
     val mutable kOTLIN : string = ""
     method kOTLIN = kOTLIN
     method set_kOTLIN value' = kOTLIN <- value'
@@ -287,6 +401,27 @@ class commonDataFileStrings () =
     val mutable eLIXIR : string = ""
     method eLIXIR = eLIXIR
     method set_eLIXIR value' = eLIXIR <- value'
+    val mutable oBJECTIVE_C : string = ""
+    method oBJECTIVE_C = oBJECTIVE_C
+    method set_oBJECTIVE_C value' = oBJECTIVE_C <- value'
+    val mutable rACKET : string = ""
+    method rACKET = rACKET
+    method set_rACKET value' = rACKET <- value'
+    val mutable sCHEME : string = ""
+    method sCHEME = sCHEME
+    method set_sCHEME value' = sCHEME <- value'
+    val mutable aCTIONSCRIPT : string = ""
+    method aCTIONSCRIPT = aCTIONSCRIPT
+    method set_aCTIONSCRIPT value' = aCTIONSCRIPT <- value'
+    val mutable oBERON_PLUS : string = ""
+    method oBERON_PLUS = oBERON_PLUS
+    method set_oBERON_PLUS value' = oBERON_PLUS <- value'
+    val mutable jULIA : string = ""
+    method jULIA = jULIA
+    method set_jULIA value' = jULIA <- value'
+    val mutable gRAIN : string = ""
+    method gRAIN = gRAIN
+    method set_gRAIN value' = gRAIN <- value'
     val mutable cPLUSPLUS : string = ""
     method cPLUSPLUS = cPLUSPLUS
     method set_cPLUSPLUS value' = cPLUSPLUS <- value'
@@ -305,6 +440,24 @@ class commonDataFileStrings () =
     val mutable oBJECT_PASCAL_ALIAS : string = ""
     method oBJECT_PASCAL_ALIAS = oBJECT_PASCAL_ALIAS
     method set_oBJECT_PASCAL_ALIAS value' = oBJECT_PASCAL_ALIAS <- value'
+    val mutable oBJC : string = ""
+    method oBJC = oBJC
+    method set_oBJC value' = oBJC <- value'
+    val mutable oBJECTIVE_C_ALIAS : string = ""
+    method oBJECTIVE_C_ALIAS = oBJECTIVE_C_ALIAS
+    method set_oBJECTIVE_C_ALIAS value' = oBJECTIVE_C_ALIAS <- value'
+    val mutable aSSEMBLY : string = ""
+    method aSSEMBLY = aSSEMBLY
+    method set_aSSEMBLY value' = aSSEMBLY <- value'
+    val mutable cOMMON_LISP : string = ""
+    method cOMMON_LISP = cOMMON_LISP
+    method set_cOMMON_LISP value' = cOMMON_LISP <- value'
+    val mutable oBERON : string = ""
+    method oBERON = oBERON
+    method set_oBERON value' = oBERON <- value'
+    val mutable oBERON_PLUS_ALIAS : string = ""
+    method oBERON_PLUS_ALIAS = oBERON_PLUS_ALIAS
+    method set_oBERON_PLUS_ALIAS value' = oBERON_PLUS_ALIAS <- value'
     val mutable kT_SHORT_NAME : string = ""
     method kT_SHORT_NAME = kT_SHORT_NAME
     method set_kT_SHORT_NAME value' = kT_SHORT_NAME <- value'
@@ -374,6 +527,60 @@ class commonDataFileStrings () =
     val mutable eX_SHORT_NAME : string = ""
     method eX_SHORT_NAME = eX_SHORT_NAME
     method set_eX_SHORT_NAME value' = eX_SHORT_NAME <- value'
+    val mutable oBJC_SHORT_NAME : string = ""
+    method oBJC_SHORT_NAME = oBJC_SHORT_NAME
+    method set_oBJC_SHORT_NAME value' = oBJC_SHORT_NAME <- value'
+    val mutable sWIFT_SHORT_NAME : string = ""
+    method sWIFT_SHORT_NAME = sWIFT_SHORT_NAME
+    method set_sWIFT_SHORT_NAME value' = sWIFT_SHORT_NAME <- value'
+    val mutable aSM_SHORT_NAME : string = ""
+    method aSM_SHORT_NAME = aSM_SHORT_NAME
+    method set_aSM_SHORT_NAME value' = aSM_SHORT_NAME <- value'
+    val mutable nIM_SHORT_NAME : string = ""
+    method nIM_SHORT_NAME = nIM_SHORT_NAME
+    method set_nIM_SHORT_NAME value' = nIM_SHORT_NAME <- value'
+    val mutable vALA_SHORT_NAME : string = ""
+    method vALA_SHORT_NAME = vALA_SHORT_NAME
+    method set_vALA_SHORT_NAME value' = vALA_SHORT_NAME <- value'
+    val mutable lISP_SHORT_NAME : string = ""
+    method lISP_SHORT_NAME = lISP_SHORT_NAME
+    method set_lISP_SHORT_NAME value' = lISP_SHORT_NAME <- value'
+    val mutable rKT_SHORT_NAME : string = ""
+    method rKT_SHORT_NAME = rKT_SHORT_NAME
+    method set_rKT_SHORT_NAME value' = rKT_SHORT_NAME <- value'
+    val mutable sCM_SHORT_NAME : string = ""
+    method sCM_SHORT_NAME = sCM_SHORT_NAME
+    method set_sCM_SHORT_NAME value' = sCM_SHORT_NAME <- value'
+    val mutable aS_SHORT_NAME : string = ""
+    method aS_SHORT_NAME = aS_SHORT_NAME
+    method set_aS_SHORT_NAME value' = aS_SHORT_NAME <- value'
+    val mutable oBX_SHORT_NAME : string = ""
+    method oBX_SHORT_NAME = oBX_SHORT_NAME
+    method set_oBX_SHORT_NAME value' = oBX_SHORT_NAME <- value'
+    val mutable sCALA_SHORT_NAME : string = ""
+    method sCALA_SHORT_NAME = sCALA_SHORT_NAME
+    method set_sCALA_SHORT_NAME value' = sCALA_SHORT_NAME <- value'
+    val mutable gROOVY_SHORT_NAME : string = ""
+    method gROOVY_SHORT_NAME = gROOVY_SHORT_NAME
+    method set_gROOVY_SHORT_NAME value' = gROOVY_SHORT_NAME <- value'
+    val mutable jL_SHORT_NAME : string = ""
+    method jL_SHORT_NAME = jL_SHORT_NAME
+    method set_jL_SHORT_NAME value' = jL_SHORT_NAME <- value'
+    val mutable tCL_SHORT_NAME : string = ""
+    method tCL_SHORT_NAME = tCL_SHORT_NAME
+    method set_tCL_SHORT_NAME value' = tCL_SHORT_NAME <- value'
+    val mutable wREN_SHORT_NAME : string = ""
+    method wREN_SHORT_NAME = wREN_SHORT_NAME
+    method set_wREN_SHORT_NAME value' = wREN_SHORT_NAME <- value'
+    val mutable jANET_SHORT_NAME : string = ""
+    method jANET_SHORT_NAME = jANET_SHORT_NAME
+    method set_jANET_SHORT_NAME value' = jANET_SHORT_NAME <- value'
+    val mutable gR_SHORT_NAME : string = ""
+    method gR_SHORT_NAME = gR_SHORT_NAME
+    method set_gR_SHORT_NAME value' = gR_SHORT_NAME <- value'
+    val mutable eLM_SHORT_NAME : string = ""
+    method eLM_SHORT_NAME = eLM_SHORT_NAME
+    method set_eLM_SHORT_NAME value' = eLM_SHORT_NAME <- value'
     val mutable uNCRYPTED_EXTENSION : string = ""
     method uNCRYPTED_EXTENSION = uNCRYPTED_EXTENSION
     method set_uNCRYPTED_EXTENSION value' = uNCRYPTED_EXTENSION <- value'
@@ -455,6 +662,44 @@ class commonDataFileStrings () =
         _EX <- ".ex";
         eXS <- "exs";
         _EXS <- ".exs";
+        m <- "m";
+        _M <- ".m";
+        sWIFT <- "swift";
+        _SWIFT <- ".swift";
+        aSM <- "asm";
+        _ASM <- ".asm";
+        s <- "s";
+        _S <- ".s";
+        nIM <- "nim";
+        _NIM <- ".nim";
+        vALA <- "vala";
+        _VALA <- ".vala";
+        lISP <- "lisp";
+        _LISP <- ".lisp";
+        rKT <- "rkt";
+        _RKT <- ".rkt";
+        sCM <- "scm";
+        _SCM <- ".scm";
+        aS <- "as";
+        _AS <- ".as";
+        oBX <- "obx";
+        _OBX <- ".obx";
+        sCALA <- "scala";
+        _SCALA <- ".scala";
+        gROOVY <- "groovy";
+        _GROOVY <- ".groovy";
+        jL <- "jl";
+        _JL <- ".jl";
+        tCL <- "tcl";
+        _TCL <- ".tcl";
+        wREN <- "wren";
+        _WREN <- ".wren";
+        jANET <- "janet";
+        _JANET <- ".janet";
+        gR <- "gr";
+        _GR <- ".gr";
+        eLM <- "elm";
+        _ELM <- ".elm";
         kOTLIN <- "kotlin";
         tYPESCRIPT <- "typescript";
         jAVASCRIPT <- "javascript";
@@ -472,12 +717,25 @@ class commonDataFileStrings () =
         cOBOL <- "cobol";
         fORTRAN <- "fortran";
         eLIXIR <- "elixir";
+        oBJECTIVE_C <- "objective-c";
+        rACKET <- "racket";
+        sCHEME <- "scheme";
+        aCTIONSCRIPT <- "actionscript";
+        oBERON_PLUS <- "oberon+";
+        jULIA <- "julia";
+        gRAIN <- "grain";
         cPLUSPLUS <- "cplusplus";
         gOLANG <- "golang";
         cSHARP_ALIAS <- "csharp";
         c23 <- "c23";
         pASCAL <- "pascal";
         oBJECT_PASCAL_ALIAS <- "object pascal";
+        oBJC <- "objc";
+        oBJECTIVE_C_ALIAS <- "objectivec";
+        aSSEMBLY <- "assembly";
+        cOMMON_LISP <- "common lisp";
+        oBERON <- "oberon";
+        oBERON_PLUS_ALIAS <- "oberonplus";
         kT_SHORT_NAME <- "Kt";
         tS_SHORT_NAME <- "Ts";
         jS_SHORT_NAME <- "Js";
@@ -501,6 +759,24 @@ class commonDataFileStrings () =
         f90_SHORT_NAME <- "F90";
         dART_SHORT_NAME <- "Dart";
         eX_SHORT_NAME <- "Ex";
+        oBJC_SHORT_NAME <- "ObjC";
+        sWIFT_SHORT_NAME <- "Swift";
+        aSM_SHORT_NAME <- "Asm";
+        nIM_SHORT_NAME <- "Nim";
+        vALA_SHORT_NAME <- "Vala";
+        lISP_SHORT_NAME <- "Lisp";
+        rKT_SHORT_NAME <- "Rkt";
+        sCM_SHORT_NAME <- "Scm";
+        aS_SHORT_NAME <- "As";
+        oBX_SHORT_NAME <- "Obx";
+        sCALA_SHORT_NAME <- "Scala";
+        gROOVY_SHORT_NAME <- "Groovy";
+        jL_SHORT_NAME <- "Jl";
+        tCL_SHORT_NAME <- "Tcl";
+        wREN_SHORT_NAME <- "Wren";
+        jANET_SHORT_NAME <- "Janet";
+        gR_SHORT_NAME <- "Gr";
+        eLM_SHORT_NAME <- "Elm";
         uNCRYPTED_EXTENSION <- xML;
         eNCRYPTED_EXTENSION <- "abd";
         ()

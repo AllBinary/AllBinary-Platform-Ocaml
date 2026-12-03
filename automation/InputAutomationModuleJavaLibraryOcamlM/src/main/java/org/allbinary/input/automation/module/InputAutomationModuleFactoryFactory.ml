@@ -56,7 +56,7 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
         ignore (defaultListModelHelper#add (((Obj.magic inputAutomationModuleConfiguration)#getName ())));
         let helpSet : Obj.t ref = ref ((Obj.repr (!inputAutomationModuleInterface#getHelpSet ()))) in ();
         if (not (JavaHelpSetNotifier.isNotified ((Obj.magic !helpSet)))) then begin
-            let helpSetEvent : Obj.t ref = ref ((Obj.repr (new HelpSetEvent.helpSetEvent (self, (Obj.magic !helpSet), (HelpSetEvent.get_hELPSET_ADDED ()))))) in ();
+            let helpSetEvent : Obj.t ref = ref ((Obj.repr (new HelpSetEvent.helpSetEvent ((Obj.magic self), (Obj.magic !helpSet), (HelpSetEvent.get_hELPSET_ADDED ()))))) in ();
             ignore ((Obj.magic helpSetListenerInterface)#helpSetAdded ((Obj.magic !helpSetEvent)))
         end
         end [@@warning "-20"]
@@ -68,15 +68,15 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
         end
     
 
-    method getInstance ((moduleName : string)) : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface =
+    method getInstance : 'return. string -> 'return = fun ((moduleName : string)) ->
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF (("Getting Module: " ^ moduleName), self, !commonStrings#gET_INSTANCE));
+        ignore ((Obj.magic logUtil)#putF (("Getting Module: " ^ moduleName), (Obj.magic self), !commonStrings#gET_INSTANCE));
         let inputAutomationModuleFactoryInterface : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface ref = ref (((Obj.magic (hashMap#get (moduleName))) :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface)) in ();
         if (!inputAutomationModuleFactoryInterface == (Obj.magic 0)) then begin
-            ignore ((Obj.magic logUtil)#putF ((("Module: " ^ moduleName) ^ " was null"), self, !commonStrings#gET_INSTANCE))
+            ignore ((Obj.magic logUtil)#putF ((("Module: " ^ moduleName) ^ " was null"), (Obj.magic self), !commonStrings#gET_INSTANCE))
         end;
-        (!inputAutomationModuleFactoryInterface :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface)
+        (Obj.magic (!inputAutomationModuleFactoryInterface))
         end
 
     initializer
@@ -97,7 +97,7 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
             (self#add (!inputAutomationModuleConfiguration))
         done;
         ignore (defaultListModelHelper#initDefaultModelList ());
-        ignore ((Obj.magic logUtil)#putF ((((("Loaded " ^ java_string_of (Obj.repr ((hashMap#size ())))) ^ "/") ^ java_string_of (Obj.repr (((defaultListModelHelper#getListModel ())#getSize ())))) ^ " Input Automation Modules"), self, "Contructor"))
+        ignore ((Obj.magic logUtil)#putF ((((("Loaded " ^ java_string_of (Obj.repr ((hashMap#size ())))) ^ "/") ^ java_string_of (Obj.repr (((defaultListModelHelper#getListModel ())#getSize ())))) ^ " Input Automation Modules"), (Obj.magic self), "Contructor"))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationModuleFactoryFactory" (fun arguments -> Obj.repr (new inputAutomationModuleFactoryFactory (Obj.obj arguments)))

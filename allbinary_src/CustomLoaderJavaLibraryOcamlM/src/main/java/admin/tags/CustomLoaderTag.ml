@@ -26,6 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.CustomTagSupport *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class customLoaderTag () =
   object (self)
@@ -75,12 +78,12 @@ class customLoaderTag () =
     method doStartTag () : int =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, tagStrings#dO_START_TAG))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             if (command <> (Obj.magic 0)) then begin
                 propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
-                if ((String.compare command ((org.get_allbinary ())#globals#gLOBALS2#sET)) == 0) then begin
+                if ((String.compare command ((GLOBALS2.get_sET ()))) == 0) then begin
                     (self#setCustomLoaderWebappPath ())
                 end
             end;

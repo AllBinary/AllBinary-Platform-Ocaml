@@ -25,22 +25,22 @@ class aBStack () =
     inherit java_stack () as super
     
 
-    method push : 'any1. 'any1 -> E.e = fun (item) ->
+    method push_j1_E : 'any1 'return. 'any1 -> 'return = fun (item) ->
         let item = Obj.repr item in
         begin
-        ((super#push ((Obj.magic item))) :> E.e)
+        (Obj.magic ((super#push ((Obj.magic item)))))
         end [@@warning "-7-20"]
     
 
-    method pop () : E.e =
+    method pop : 'return. unit -> 'return = fun () ->
         begin
-        ((super#pop ()) :> E.e)
+        (Obj.magic ((super#pop ())))
         end [@@warning "-7"]
     
 
-    method peek () : E.e =
+    method peek : 'return. unit -> 'return = fun () ->
         begin
-        ((super#peek ()) :> E.e)
+        (Obj.magic ((super#peek ())))
         end [@@warning "-7"]
     
 

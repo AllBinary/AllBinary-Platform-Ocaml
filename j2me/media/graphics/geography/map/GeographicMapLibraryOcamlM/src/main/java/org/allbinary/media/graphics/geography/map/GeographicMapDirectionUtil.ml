@@ -36,7 +36,7 @@ class geographicMapDirectionUtil () =
     
     
 
-    method getDirectionFromCellPositionToAdjacentCellPosition : 'any1 'any2. 'any1 * 'any2 -> Direction.direction = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
+    method getDirectionFromCellPositionToAdjacentCellPosition : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
         let fromGeographicMapCellPosition = Obj.repr fromGeographicMapCellPosition in
         let toGeographicMapCellPosition = Obj.repr toGeographicMapCellPosition in
         try
@@ -59,12 +59,12 @@ class geographicMapDirectionUtil () =
         end else if ((!fromRow = !goRow) && (!fromColumn = !goColumn)) then begin
             raise (Failure (mESSAGE))
         end;
-        (!directionFactory#nOT_BORDERED_WITH :> Direction.direction)
+        (Obj.magic (!directionFactory#nOT_BORDERED_WITH))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getEightDirectionFromCellPositionToAdjacentCellPosition : 'any1 'any2. 'any1 * 'any2 -> Direction.direction = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
+    method getEightDirectionFromCellPositionToAdjacentCellPosition : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
         let fromGeographicMapCellPosition = Obj.repr fromGeographicMapCellPosition in
         let toGeographicMapCellPosition = Obj.repr toGeographicMapCellPosition in
         try
@@ -103,12 +103,12 @@ class geographicMapDirectionUtil () =
         end else if ((!fromRow = !goRow) && (!fromColumn = !goColumn)) then begin
             raise (Failure (mESSAGE))
         end;
-        (!directionFactory#nOT_BORDERED_WITH :> Direction.direction)
+        (Obj.magic (!directionFactory#nOT_BORDERED_WITH))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getDirectionFromCellPositionToCellPosition : 'any1 'any2. 'any1 * 'any2 -> Direction.direction = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
+    method getDirectionFromCellPositionToCellPosition : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
         let fromGeographicMapCellPosition = Obj.repr fromGeographicMapCellPosition in
         let toGeographicMapCellPosition = Obj.repr toGeographicMapCellPosition in
         try
@@ -135,7 +135,7 @@ class geographicMapDirectionUtil () =
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getEightDirectionFromCellPositionToCellPosition : 'any1 'any2. 'any1 * 'any2 -> Direction.direction = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
+    method getEightDirectionFromCellPositionToCellPosition : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (fromGeographicMapCellPosition, toGeographicMapCellPosition) ->
         let fromGeographicMapCellPosition = Obj.repr fromGeographicMapCellPosition in
         let toGeographicMapCellPosition = Obj.repr toGeographicMapCellPosition in
         try
@@ -194,9 +194,9 @@ let instance = (new geographicMapDirectionUtil ())
 let get_instance () = instance
 let () = java_register_static "GeographicMapDirectionUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "GeographicMapDirectionUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

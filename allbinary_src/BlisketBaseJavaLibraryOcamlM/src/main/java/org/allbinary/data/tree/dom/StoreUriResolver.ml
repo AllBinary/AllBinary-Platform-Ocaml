@@ -32,6 +32,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeUriResolver ((parentTransformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), basicURIResolver_arg) =
   object (self)
@@ -57,7 +59,7 @@ class storeUriResolver ((parentTransformInfoInterface_arg : TransformInfoInterfa
             let transformInfoHttpStoreInterface : TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface ref = ref (((Obj.magic parentTransformInfoInterface) :> TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface)) in ();
             ignore (((((!stringBuffer#append ((URLGLOBALS.getMainPath ())))#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH))#append ((!transformInfoHttpStoreInterface#getStoreName ())))#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR))#append (href));
             let fileAbPath : AbPath.abPath ref = ref (((Obj.magic (new AbFilePath.abFilePath ((java_string_of (Obj.repr !stringBuffer))))) :> AbPath.abPath)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xMLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xMLLOGGING)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append (uriResolverStrings#aTTEMPT));
                 ignore (!stringBuffer#append (href));
@@ -70,7 +72,7 @@ class storeUriResolver ((parentTransformInfoInterface_arg : TransformInfoInterfa
                 ignore (!stringBuffer#append (uriResolverStrings#uRL_GLOBAL));
                 ignore (!stringBuffer#append (uriResolverStrings#rEQUIRED_EXTENSION));
                 ignore (!stringBuffer#append (((Obj.magic basicURIResolver)#getExtension ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, uriResolverStrings#rESOLVE))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), uriResolverStrings#rESOLVE))
             end;
             (Obj.magic ((new StreamSource.streamSource (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoTemplateData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoTemplateData.getInstance ())#eNCRYPTED_EXTENSION))))#getInputStream (!fileAbPath))))))
         with e -> begin

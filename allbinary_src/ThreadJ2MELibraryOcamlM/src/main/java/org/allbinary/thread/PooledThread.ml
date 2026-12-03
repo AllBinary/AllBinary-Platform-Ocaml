@@ -46,7 +46,7 @@ class pooledThread (threadPool_arg) =
     method run () : unit =
         begin
         ignore ((Obj.magic threadPool)#threadStarted ());
-        while true do
+        (try while true do
             let task2 : java_runnable ref = ref ((threadObjectUtil#nULL_PRIORITY_RUNNABLE :> java_runnable)) in ();
             (try
                 task2 := ((Obj.magic threadPool)#getTask ());
@@ -68,7 +68,7 @@ class pooledThread (threadPool_arg) =
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 ignore ((Obj.magic !logUtil_arg)#put ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append (((StringUtil.getInstance ())#toString (!task2)))))), (Obj.magic self), commonStrings#rUN, e))
             end)
-        done;
+        done with Java_break -> ());
         ignore ((Obj.magic threadPool)#threadStopped ())
         end [@@warning "-7"]
 

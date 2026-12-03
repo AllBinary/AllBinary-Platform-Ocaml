@@ -30,16 +30,18 @@ class viewSwapper (activity_arg, (rootViewId_arg : int)) =
     
     
 
-    method setMainViews (viewArray) : unit =
+    method setMainViews : 'any1. 'any1 -> unit = fun (viewArray) ->
+        let viewArray = Obj.repr viewArray in
         begin
-        mainViewArray <- Obj.repr (viewArray)
-        end
+        mainViewArray <- Obj.repr ((Obj.magic viewArray))
+        end [@@warning "-20"]
     
 
-    method setTopViewArray (topViewArray_arg) : unit =
+    method setTopViewArray : 'any1. 'any1 -> unit = fun (topViewArray_arg) ->
+        let topViewArray_arg = Obj.repr topViewArray_arg in
         begin
-        topViewArray <- Obj.repr (topViewArray_arg)
-        end
+        topViewArray <- Obj.repr ((Obj.magic topViewArray_arg))
+        end [@@warning "-20"]
     
 
     method setMainView ((id : int)) : unit =
@@ -70,7 +72,7 @@ class viewSwapper (activity_arg, (rootViewId_arg : int)) =
       begin
         ();
         ();
-        currentMainViewId <- (-1);
+        currentMainViewId <- (- 1);
         mainViewArray <- (Obj.repr (Obj.magic nULL_VIEW_ARRAY));
         topViewArray <- (Obj.repr (Obj.magic nULL_VIEW_ARRAY));
         ();

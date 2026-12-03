@@ -44,24 +44,24 @@ class storeFrontInventoryStatistics ((storeFrontInterface : StoreFrontInterface.
         end
     
 
-    method getTotal () : Money.money =
+    method getTotal : 'return. unit -> 'return = fun () ->
         begin
-        (totalInventorySaleValueMoney :> Money.money)
+        (Obj.magic (totalInventorySaleValueMoney))
         end
     
 
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((StoreFrontInventoryStatisticsData.getInstance ())#nUMBEROFITEMS, (java_string_of (Obj.repr (self#getNumber ())))));
+        ignore (!hashMap#put ((StoreFrontInventoryStatisticsData.getInstance ())#nUMBEROFITEMS, (string_of_int (self#getNumber ()))));
         ignore (!hashMap#put ((StoreFrontInventoryStatisticsData.getInstance ())#tOTALVALUE, (java_string_of (Obj.repr (self#getTotal ())))));
         (!hashMap :> java_hash_map)
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic 0)))
         end
     
 
@@ -81,11 +81,11 @@ class storeFrontInventoryStatistics ((storeFrontInterface : StoreFrontInterface.
         let size : int ref = ref ((!itemVector#size ())) in ();
         for index = 0 to !size - 1 do
             let itemInterface : ItemInterface.itemInterface ref = ref (((Obj.magic (!itemVector#get (index))) :> ItemInterface.itemInterface)) in ();
-            let numberInStock : int ref = ref (((string_of_int ((!itemInterface#getNumber ())))#intValue ())) in ();
+            let numberInStock : int ref = ref ((java_int_value (Obj.repr ((!itemInterface#getNumber ()))))) in ();
             totalNumberOfItems <- (totalNumberOfItems + !numberInStock);
             let itemPriceMoney : Money.money ref = ref (((!itemInterface#getPrice ()) :> Money.money)) in ();
-            ignore (!itemPriceMoney#multiply (!numberInStock));
-            ignore (totalInventorySaleValueMoney#add ((java_string_of (Obj.repr !itemPriceMoney))))
+            ignore (!itemPriceMoney#multiply_j1_int (!numberInStock));
+            ignore (totalInventorySaleValueMoney#add_j1_String ((java_string_of (Obj.repr !itemPriceMoney))))
         done
       end
   end

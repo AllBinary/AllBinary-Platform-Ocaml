@@ -7,7 +7,8 @@ class virtual bundle =
   object
     method virtual getSymbolicName : unit -> string
     method virtual start : unit -> unit
-    (* Java overload start(INT) is not converted: OCaml has one method per name *)
+    method virtual start_j0 : unit -> unit
+    method virtual start_j1 : int -> unit
   end
 
 

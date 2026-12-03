@@ -30,6 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData *)
 (* import org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil *)
 (* import org.w3c.dom.Document *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class noTemplateTransformInfoObjectConfig ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -46,21 +48,21 @@ class noTemplateTransformInfoObjectConfig ((transformInfoInterface : TransformIn
         let objectConfigDocument = Obj.repr objectConfigDocument in
         begin
         let docString : string ref = ref ((XmlDocumentHelper.toString ((Obj.magic objectConfigDocument)))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Initial ObjectConfig: " ^ !docString), self, "generate()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Initial ObjectConfig: " ^ !docString), (Obj.magic self), "generate()"))
         end;
         let storeName : string ref = ref (((self#getTransformInfoInterface ())#getStoreName ())) in ();
         let viewName : string ref = ref (((self#getTransformInfoInterface ())#getName ())) in ();
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let vARKEY : string ref = ref ((TransformInfoObjectConfigData.getInstance ())#vARKEY) in ();
-        ignore (!hashMap#put ((!vARKEY ^ java_string_of (Obj.repr ((StoreFrontData.getInstance ())#nAME))), !storeName));
-        ignore (!hashMap#put ((!vARKEY ^ java_string_of (Obj.repr ((TransformInfoData.getInstance ())#oWNER))), !viewName));
+        ignore (!hashMap#put ((!vARKEY ^ (StoreFrontData.getInstance ())#nAME), !storeName));
+        ignore (!hashMap#put ((!vARKEY ^ (TransformInfoData.getInstance ())#oWNER), !viewName));
         let pageName : string ref = ref (((TransformTemplateCustomizerUtil.getInstance ())#getPageNameHack (((self#getTransformInfoInterface ())#getName ()), ((self#getTransformInfoInterface ())#getStoreName ())))) in ();
-        ignore (!hashMap#put ((!vARKEY ^ java_string_of (Obj.repr ((TransformInfoData.getInstance ())#pARTIAL))), !pageName));
+        ignore (!hashMap#put ((!vARKEY ^ (TransformInfoData.getInstance ())#pARTIAL), !pageName));
         let replace : Replace.replace ref = ref (((new Replace.replace (!hashMap)) :> Replace.replace)) in ();
-        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create ((!replace#all (!docString)))))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Final ObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !newObjectConfigDocument)))), self, "generate()"))
+        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 ((!replace#all (!docString)))))) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Final ObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !newObjectConfigDocument)))), (Obj.magic self), "generate()"))
         end;
         (Obj.magic ((Obj.magic !newObjectConfigDocument)))
         end [@@warning "-7-20"]

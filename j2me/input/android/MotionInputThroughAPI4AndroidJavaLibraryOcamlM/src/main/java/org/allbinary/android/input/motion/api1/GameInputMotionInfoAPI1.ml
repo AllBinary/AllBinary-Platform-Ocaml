@@ -16,6 +16,7 @@
 (* package org.allbinary.android.input.motion.api1 *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.android.input.motion.GameInputMotionInfo *)
 
 class gameInputMotionInfoAPI1 () =
@@ -35,9 +36,9 @@ let instance = (new gameInputMotionInfoAPI1 ())
 let get_instance () = instance
 let () = java_register_static "GameInputMotionInfoAPI1.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "GameInputMotionInfoAPI1.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

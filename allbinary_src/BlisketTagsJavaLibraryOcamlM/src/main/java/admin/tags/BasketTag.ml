@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.CustomTagSupport *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basketTag () =
   object (self)
@@ -113,6 +115,7 @@ class basketTag () =
     
 
     method doStartTag () : int =
+        try
         begin
         (try
             if (command <> (Obj.magic 0)) then begin
@@ -139,7 +142,8 @@ class basketTag () =
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)
-        end [@@warning "-7"]
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7"]
 
     initializer
       begin

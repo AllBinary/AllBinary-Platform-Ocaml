@@ -52,11 +52,25 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.w3c.dom.Node *)
+(* import java.awt.GridLayout *)
+(* import java.awt.event.KeyEvent *)
+(* import java.awt.event.KeyListener *)
+(* import java.awt.event.MouseEvent *)
+(* import java.awt.event.MouseListener *)
+(* import java.awt.event.MouseMotionListener *)
+(* import javax.swing.JPanel *)
 
 let frame : int ref = ref (0)
 let get_frame () = !frame
 let set_frame value' = frame := value'
 let () = java_register_static "CanvasJPanel.get_frame" (fun _ -> Obj.repr (get_frame ()))
+let () = java_register_static "CanvasJPanel.set_frame" (fun value' -> set_frame (Obj.obj value'); Obj.repr ())
+let gridColor : Obj.t = (Obj.repr (new Color.color ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE)))))
+let get_gridColor () = Obj.magic gridColor
+let () = java_register_static "CanvasJPanel.get_gridColor" (fun _ -> Obj.repr (get_gridColor ()))
+let backgroundColor : Obj.t = (Obj.repr (new Color.color ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#cLEAR_COLOR)))))
+let get_backgroundColor () = Obj.magic backgroundColor
+let () = java_register_static "CanvasJPanel.get_backgroundColor" (fun _ -> Obj.repr (get_backgroundColor ()))
 class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTreeJPanel), dimension, canvasDom) =
   object (self)
     inherit JPanel.jPanel () as super
@@ -104,13 +118,13 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         frame := !frame + 1;
         ignore (workAreaJTreeJPanel#add ((self#getTreeNode ())));
         graphicItemHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
-        ignore ((Obj.magic grid)#set_grid (((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (0, 0))));
+        ignore ((Obj.magic grid)#set_grid (((PointFactory.getInstance ())#createXY (0, 0))));
         (self#setCanvasDimension ((new IntegerDimension.integerDimension (0, 0))));
         selectedTool <- Obj.repr ((Obj.magic 0));
-        ignore (self#addKeyListener (self));
-        ignore (self#addMouseListener (self));
-        ignore (self#addMouseMotionListener (self));
-        ignore (MyGraphicItemEventService.addListener (self))
+        ignore (self#addKeyListener ((Obj.magic self)));
+        ignore (self#addMouseListener ((Obj.magic self)));
+        ignore (self#addMouseMotionListener ((Obj.magic self)));
+        ignore (MyGraphicItemEventService.addListener ((Obj.magic self)))
         end [@@warning "-7"]
     
 
@@ -131,11 +145,11 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         ignore ((Obj.magic grid)#set_isGridPossible (true));
         if (x <= 0) then begin
             ignore ((Obj.magic grid)#set_isGridPossible (false));
-            raise (Failure (("X Size Error: " ^ java_string_of (Obj.repr (x))), self, "setWorkAreaSize"))
+            raise (Failure (("X Size Error: " ^ java_string_of (Obj.repr (x)))))
         end;
         if (y <= 0) then begin
             ignore ((Obj.magic grid)#set_isGridPossible (false));
-            raise (Failure (("Y Size Error: " ^ java_string_of (Obj.repr (y))), self, "setWorkAreaSize"))
+            raise (Failure (("Y Size Error: " ^ java_string_of (Obj.repr (y)))))
         end;
         if (x > (self#getWidth ())) then begin
             ignore ((Obj.magic grid)#set_isGridPossible (false))
@@ -148,21 +162,51 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         end [@@warning "-7"]
     
 
-    method setGrid : 'any1. 'any1 -> unit = fun (point) ->
+    method setGrid_j1 : 'any1. 'any1 -> unit = fun (point) ->
         let point = Obj.repr point in
         begin
-        (self#setGrid (((Obj.magic point)#getX ()), ((Obj.magic point)#getY ())))
+        (self#setGrid_j2 (((Obj.magic point)#getX ()), ((Obj.magic point)#getY ())))
         end [@@warning "-7-20"]
     
 
-    (* Java overload setGrid(INT, INT) is not converted: OCaml has one method per name *)
+    method setGrid ((xSize : int), (ySize : int)) : unit =
+        begin
+        (try
+            if ((xSize >= (((self#getCanvasDimension ())#getWidth ()) / 2)) || (xSize < 1)) then begin
+                raise (Failure (((("X Size Error: " ^ java_string_of (Obj.repr (xSize))) ^ " WorkArea X: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getWidth ()))))))
+            end;
+            if ((ySize >= (((self#getCanvasDimension ())#getHeight ()) / 2)) || (ySize < 1)) then begin
+                raise (Failure (((("Y Size Error" ^ java_string_of (Obj.repr (ySize))) ^ " WorkArea Y: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getHeight ()))))))
+            end;
+            ignore ((Obj.magic grid)#set_grid (((PointFactory.getInstance ())#createXY (xSize, ySize))));
+            ignore ((Obj.magic grid)#set_isChanged (true))
+        with e -> begin
+            ()
+        end)
+        end [@@warning "-7"]
+
+    method setGrid_j2 ((xSize : int), (ySize : int)) : unit =
+        begin
+        (try
+            if ((xSize >= (((self#getCanvasDimension ())#getWidth ()) / 2)) || (xSize < 1)) then begin
+                raise (Failure (((("X Size Error: " ^ java_string_of (Obj.repr (xSize))) ^ " WorkArea X: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getWidth ()))))))
+            end;
+            if ((ySize >= (((self#getCanvasDimension ())#getHeight ()) / 2)) || (ySize < 1)) then begin
+                raise (Failure (((("Y Size Error" ^ java_string_of (Obj.repr (ySize))) ^ " WorkArea Y: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getHeight ()))))))
+            end;
+            ignore ((Obj.magic grid)#set_grid (((PointFactory.getInstance ())#createXY (xSize, ySize))));
+            ignore ((Obj.magic grid)#set_isChanged (true))
+        with e -> begin
+            ()
+        end)
+        end [@@warning "-7"]
     
 
     method setDefaultGrid () : unit =
         begin
         let xPixelsPerWorkAreaPixel : int ref = ref (((self#getWidth ()) / ((self#getCanvasDimension ())#getWidth ()))) in ();
         let yPixelsPerWorkAreaPixel : int ref = ref (((self#getHeight ()) / ((self#getCanvasDimension ())#getHeight ()))) in ();
-        (self#setGrid (1, 1));
+        (self#setGrid_j2 (1, 1));
         ignore ((Obj.magic grid)#set_isChanged (true))
         end [@@warning "-7"]
     
@@ -195,7 +239,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
             let graphicItem : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get ((Obj.magic !graphicItemNode)))))) in ();
             if (((Obj.magic !graphicItem)#getName ()) = (Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ())))) then begin
                 while ((((Obj.magic !graphicItem)#getPointsInterface ())#getSize ()) > 2) do
-                    let newGraphicItem : Obj.t ref = ref ((Obj.repr (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic !graphicItem)#getName ())))#getInstance (self)))) in ();
+                    let newGraphicItem : Obj.t ref = ref ((Obj.repr (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic !graphicItem)#getName ())))#getInstance ((Obj.magic self))))) in ();
                     let pointOne : GPoint.gPoint ref = ref (((GPoint.getInstance (((Obj.magic !graphicItem)#removePoint ()))) :> GPoint.gPoint)) in ();
                     let pointTwo : GPoint.gPoint ref = ref (((GPoint.getInstance (((Obj.magic !graphicItem)#removePoint ()))) :> GPoint.gPoint)) in ();
                     if ((!pointOne != (Obj.magic 0)) && (!pointTwo != (Obj.magic 0))) then begin
@@ -213,7 +257,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
             ignore ((self#getGraphicItemHashMap ())#put (((Obj.magic !newGraphicItem)#getTreeNode ()), (Obj.magic !newGraphicItem)))
         done;
         ignore (workAreaJTreeJPanel#updateTree ());
-        ignore (workAreaJTreeJPanel#expand ());
+        ignore (workAreaJTreeJPanel#expand_j0 ());
         ignore (workAreaJTreeJPanel#repaint ())
         end [@@warning "-7"]
     
@@ -262,12 +306,12 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         (try
             ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Tool Selected"));
-            selectedTool <- Obj.repr ((((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#getSelectedToolFactory ())#getInstance (self)));
+            selectedTool <- Obj.repr ((((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#getSelectedToolFactory ())#getInstance ((Obj.magic self))));
             let newNode : Obj.t ref = ref ((Obj.repr ((Obj.magic selectedTool)#getTreeNode ()))) in ();
             ignore ((self#getGraphicItemHashMap ())#put ((Obj.magic !newNode), (Obj.magic selectedTool)));
             ignore ((Obj.magic canvasTreeNode)#add ((Obj.magic !newNode)));
             if ((self#getSelectedTool ()) == (Obj.magic 0)) then begin
-                raise (Failure ("No Tool Selected", self, "setSelectedTool"))
+                raise (Failure ("No Tool Selected"))
             end
         with e -> begin
             ()
@@ -358,14 +402,14 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         let yLower : int ref = ref (((self#getHeight ()) - !yAdjust)) in ();
         ignore ((Obj.magic graphics)#setColor ((Obj.magic gridColor)));
         let value : int ref = ref (!yAdjust) in ();
-        while (value <= ((self#getHeight ()) - !yAdjust)) do
-            ignore ((Obj.magic graphics)#drawLine (!xLeft, value, !xRight, value));
-            value <- (value + (self#getYPixelsPerWorkAreaPixel ()))
+        while (!value <= ((self#getHeight ()) - !yAdjust)) do
+            ignore ((Obj.magic graphics)#drawLine (!xLeft, !value, !xRight, !value));
+            value := (!value + (self#getYPixelsPerWorkAreaPixel ()))
         done;
         let value : int ref = ref (!xAdjust) in ();
-        while (value <= ((self#getWidth ()) - !xAdjust)) do
-            ignore ((Obj.magic graphics)#drawLine (value, !yUpper, value, !yLower));
-            value <- (value + (self#getYPixelsPerWorkAreaPixel ()))
+        while (!value <= ((self#getWidth ()) - !xAdjust)) do
+            ignore ((Obj.magic graphics)#drawLine (!value, !yUpper, !value, !yLower));
+            value := (!value + (self#getYPixelsPerWorkAreaPixel ()))
         done
         end [@@warning "-7-20"]
     
@@ -402,7 +446,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
 
     method toDom : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (((Obj.obj (java_new "CanvasDom" (Obj.repr (self))))#toDom ())))
+        (Obj.magic (((Obj.obj (java_new "CanvasDom" (Obj.repr ((Obj.magic self)))))#toDom ())))
         end [@@warning "-7"]
     
 
@@ -415,7 +459,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
     method mouseClicked : 'any1. 'any1 -> unit = fun (mouseEvent) ->
         let mouseEvent = Obj.repr mouseEvent in
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_CLICKED_LABEL + (self#logMouseEvent ((Obj.magic mouseEvent))))));
+        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_CLICKED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
         if (((self#getSelectedTool ()) != (Obj.magic 0)) && ((self#getSelectedTool ())#isActive ())) then begin
             let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
             ignore ((Obj.magic !graphicItem)#mouseClicked ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
@@ -429,7 +473,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         ignore ((Obj.magic grid)#set_isChanged (true));
         (self#repaint ());
         ignore (workAreaJTreeJPanel#updateTree ());
-        ignore (workAreaJTreeJPanel#expand ());
+        ignore (workAreaJTreeJPanel#expand_j0 ());
         ignore (workAreaJTreeJPanel#repaint ())
         end [@@warning "-7-20"]
     
@@ -451,7 +495,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
     method mousePressed : 'any1. 'any1 -> unit = fun (mouseEvent) ->
         let mouseEvent = Obj.repr mouseEvent in
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_PRESSED_LABEL + (self#logMouseEvent ((Obj.magic mouseEvent))))));
+        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_PRESSED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
         if ((self#getSelectedTool ()) != (Obj.magic 0)) then begin
             let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
             ignore ((Obj.magic !graphicItem)#mousePressed ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
@@ -465,7 +509,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
     method mouseReleased : 'any1. 'any1 -> unit = fun (mouseEvent) ->
         let mouseEvent = Obj.repr mouseEvent in
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_RELEASED_LABEL + (self#logMouseEvent ((Obj.magic mouseEvent))))));
+        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_RELEASED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
         let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
         if ((Obj.magic !graphicItem) != (Obj.magic 0)) then begin
             ignore ((Obj.magic !graphicItem)#mouseReleased ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
@@ -479,7 +523,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
     method mouseDragged : 'any1. 'any1 -> unit = fun (mouseEvent) ->
         let mouseEvent = Obj.repr mouseEvent in
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_DRAGGED_LABEL + (self#logMouseEvent ((Obj.magic mouseEvent))))));
+        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_DRAGGED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
         let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
         if ((Obj.magic !graphicItem) != (Obj.magic 0)) then begin
             ignore ((Obj.magic !graphicItem)#mouseDragged ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
@@ -493,7 +537,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
     method mouseMoved : 'any1. 'any1 -> unit = fun (mouseEvent) ->
         let mouseEvent = Obj.repr mouseEvent in
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_MOVED_LABEL + (self#logMouseEvent ((Obj.magic mouseEvent))))));
+        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_MOVED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
         if (((self#getSelectedTool ()) != (Obj.magic 0)) && ((self#getSelectedTool ())#isActive ())) then begin
             let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
             ignore ((Obj.magic !graphicItem)#mouseMoved ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
@@ -529,11 +573,11 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
                 let keyCode : int ref = ref (((Obj.magic keyEvent)#getKeyCode ())) in ();
                 if ((Obj.magic !graphicItemInterface)#isActive ()) then begin
                     if (!keyCode = (Obj.magic keyEvent)#vK_UP) then begin
-                        ignore ((Obj.magic !graphicItemInterface)#translate (0, (-1)))
+                        ignore ((Obj.magic !graphicItemInterface)#translate (0, (- 1)))
                     end else if (!keyCode = (Obj.magic keyEvent)#vK_DOWN) then begin
                         ignore ((Obj.magic !graphicItemInterface)#translate (0, 1))
                     end else if (!keyCode = (Obj.magic keyEvent)#vK_LEFT) then begin
-                        ignore ((Obj.magic !graphicItemInterface)#translate ((-1), 0))
+                        ignore ((Obj.magic !graphicItemInterface)#translate ((- 1), 0))
                     end else if (!keyCode = (Obj.magic keyEvent)#vK_RIGHT) then begin
                         ignore ((Obj.magic !graphicItemInterface)#translate (1, 0))
                     end
@@ -541,7 +585,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
             done
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, gameInputStrings#kEY_PRESSED, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), gameInputStrings#kEY_PRESSED, e))
         end);
         if (((self#getSelectedTool ()) != (Obj.magic 0)) && ((self#getSelectedTool ())#isActive ())) then begin
             ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Key Pressed for Tool"));
@@ -572,7 +616,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         ignore ((self#getGraphicItemHashMap ())#remove (((Obj.magic evt)#getTreeNode ())));
         ignore (workAreaJTreeJPanel#updateTree ());
-        ignore (workAreaJTreeJPanel#expand ());
+        ignore (workAreaJTreeJPanel#expand_j0 ());
         ignore (workAreaJTreeJPanel#repaint ())
         end [@@warning "-7-20"]
     
@@ -582,7 +626,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         let graphicItemInterface : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get (((Obj.magic evt)#getTreeNode ())))))) in ();
         if ((Obj.magic !graphicItemInterface) != (Obj.magic 0)) then begin
-            ignore ((Obj.magic !graphicItemInterface)#setColor ((Obj.magic (java_call_static "Color.get_wHITE" (Obj.repr ())))));
+            ignore ((Obj.magic !graphicItemInterface)#setColor ((Color.get_wHITE ())));
             ignore ((Obj.magic !graphicItemInterface)#deactivate ());
             ignore (workAreaJTreeJPanel#repaint ())
         end
@@ -594,27 +638,50 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         let graphicItemInterface : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get (((Obj.magic evt)#getTreeNode ())))))) in ();
         if ((Obj.magic !graphicItemInterface) != (Obj.magic 0)) then begin
-            ignore ((Obj.magic !graphicItemInterface)#setColor ((Obj.magic (java_call_static "Color.get_yELLOW" (Obj.repr ())))));
+            ignore ((Obj.magic !graphicItemInterface)#setColor ((Color.get_yELLOW ())));
             ignore ((Obj.magic !graphicItemInterface)#activate ());
             ignore (workAreaJTreeJPanel#repaint ())
         end
         end [@@warning "-7-20"]
     
 
-    method duplicate () =
+    method duplicate : 'return. unit -> 'return = fun () ->
         begin
         let newCanvasJPanel : Obj.t ref = ref ((Obj.repr (new canvasJPanel (workAreaJTreeJPanel, (self#getSize ()), ((self#getCanvasDimension ())#getWidth ()), ((self#getCanvasDimension ())#getHeight ()))))) in ();
-        ignore ((Obj.magic !newCanvasJPanel)#setGrid (((self#getGrid ())#getGrid ())));
+        ignore ((Obj.magic !newCanvasJPanel)#setGrid_j1 (((self#getGrid ())#getGrid ())));
         ignore ((Obj.magic !newCanvasJPanel)#setAngle ((self#getAngle ())));
         ignore ((Obj.magic !newCanvasJPanel)#duplicateGraphicItemHashMap ((self#getGraphicItemHashMap ())));
         ignore (workAreaJTreeJPanel#updateTree ());
-        ignore (workAreaJTreeJPanel#expand ());
+        ignore (workAreaJTreeJPanel#expand_j0 ());
         ignore (workAreaJTreeJPanel#repaint ());
-        (Obj.magic !newCanvasJPanel)
+        (Obj.magic ((Obj.magic !newCanvasJPanel)))
+        end [@@warning "-7"]
+
+    method duplicate_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        let newCanvasJPanel : Obj.t ref = ref ((Obj.repr (new canvasJPanel (workAreaJTreeJPanel, (self#getSize ()), ((self#getCanvasDimension ())#getWidth ()), ((self#getCanvasDimension ())#getHeight ()))))) in ();
+        ignore ((Obj.magic !newCanvasJPanel)#setGrid_j1 (((self#getGrid ())#getGrid ())));
+        ignore ((Obj.magic !newCanvasJPanel)#setAngle ((self#getAngle ())));
+        ignore ((Obj.magic !newCanvasJPanel)#duplicateGraphicItemHashMap ((self#getGraphicItemHashMap ())));
+        ignore (workAreaJTreeJPanel#updateTree ());
+        ignore (workAreaJTreeJPanel#expand_j0 ());
+        ignore (workAreaJTreeJPanel#repaint ());
+        (Obj.magic ((Obj.magic !newCanvasJPanel)))
         end [@@warning "-7"]
     
 
-    (* Java overload duplicate(MyGraphicItemEvent) is not converted: OCaml has one method per name *)
+    method duplicate_j1 : 'any1. 'any1 -> unit = fun (event) ->
+        let event = Obj.repr event in
+        begin
+        let treeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic event)#getTreeNode ()))) in ();
+        let graphicItem : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get ((Obj.magic !treeNode)))))) in ();
+        if ((Obj.magic !graphicItem) != (Obj.magic 0)) then begin
+            (self#duplicateGraphicItem ((Obj.magic !graphicItem)));
+            ignore (workAreaJTreeJPanel#updateTree ());
+            ignore (workAreaJTreeJPanel#expand_j0 ());
+            ignore (workAreaJTreeJPanel#repaint ())
+        end
+        end [@@warning "-7-20"]
     
 
     method rotate : 'any1. 'any1 -> unit = fun (event) ->
@@ -660,7 +727,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         workAreaJTreeJPanel <- ((Obj.magic 0) :> WorkAreaJTreeJPanel.workAreaJTreeJPanel);
         ();
         ();
-        grid <- Obj.repr ((Obj.obj (java_new "Grid" (Obj.repr ((canvasDom#getGrid ()))))));
+        grid <- Obj.repr ((Grid.new_grid_1 ((canvasDom#getGrid ()))));
         (try
             workAreaJTreeJPanel <- workAreaJTreeJPanel_arg;
             (self#initComponents ());
@@ -677,24 +744,16 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
             (self#repaint ());
             (self#setAngle ((canvasDom#getAngle ())));
             ignore (workAreaJTreeJPanel#updateTree ());
-            ignore (workAreaJTreeJPanel#expand ());
+            ignore (workAreaJTreeJPanel#expand_j0 ());
             ignore (workAreaJTreeJPanel#repaint ())
         with e -> begin
             if (LOGGING.contains ((LOGGING.get_gRAPHICSCREATION ()))) then begin
-                ignore (guiLog#put ("Constructor Error", self, "contructor", e))
+                ignore (guiLog#put_j4 ("Constructor Error", (Obj.magic self), "contructor", e))
             end
         end)
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "CanvasJPanel" (fun arguments -> Obj.repr (new canvasJPanel (Obj.obj arguments)))
-
-let gridColor : Obj.t = (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (((BasicColorFactory.getInstance ())#wHITE#intValue ()))))))
-let get_gridColor () = Obj.magic gridColor
-let () = java_register_static "CanvasJPanel.get_gridColor" (fun _ -> Obj.repr (get_gridColor ()))
-
-let backgroundColor : Obj.t = (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (((BasicColorFactory.getInstance ())#cLEAR_COLOR#intValue ()))))))
-let get_backgroundColor () = Obj.magic backgroundColor
-let () = java_register_static "CanvasJPanel.get_backgroundColor" (fun _ -> Obj.repr (get_backgroundColor ()))
 
 

@@ -18,36 +18,39 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AcceptableResponseFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "AcceptableResponseFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class acceptableResponseFactory () =
   object
-    val mutable hTML : AcceptableResponse.acceptableResponse = (Obj.magic 0)
-    method hTML = hTML
-    method set_hTML value' = hTML <- value'
-    val mutable wML : AcceptableResponse.acceptableResponse = (Obj.magic 0)
-    method wML = wML
-    method set_wML value' = wML <- value'
-    val mutable vXML : AcceptableResponse.acceptableResponse = (Obj.magic 0)
-    method vXML = vXML
-    method set_vXML value' = vXML <- value'
+    val mutable hTML : Obj.t = Obj.repr 0
+    method hTML : 'r. 'r = Obj.magic hTML
+    method set_hTML : 'v. 'v -> unit = fun value' -> hTML <- Obj.repr value'
+    val mutable wML : Obj.t = Obj.repr 0
+    method wML : 'r. 'r = Obj.magic wML
+    method set_wML : 'v. 'v -> unit = fun value' -> wML <- Obj.repr value'
+    val mutable vXML : Obj.t = Obj.repr 0
+    method vXML : 'r. 'r = Obj.magic vXML
+    method set_vXML : 'v. 'v -> unit = fun value' -> vXML <- Obj.repr value'
 
     initializer
       begin
-        hTML <- ((new AcceptableResponse.acceptableResponse ("text/html", "html", 0)) :> AcceptableResponse.acceptableResponse);
-        wML <- ((new AcceptableResponse.acceptableResponse ("text/wml", "wml", 1)) :> AcceptableResponse.acceptableResponse);
-        vXML <- ((new AcceptableResponse.acceptableResponse ("text/vxml", "vxml", 2)) :> AcceptableResponse.acceptableResponse);
+        hTML <- (Obj.repr (Obj.obj (java_new "AcceptableResponse" (Obj.repr ("text/html", "html", 0)))));
+        wML <- (Obj.repr (Obj.obj (java_new "AcceptableResponse" (Obj.repr ("text/wml", "wml", 1)))));
+        vXML <- (Obj.repr (Obj.obj (java_new "AcceptableResponse" (Obj.repr ("text/vxml", "vxml", 2)))));
         ()
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "AcceptableResponseFactory" (fun arguments -> Obj.repr (new acceptableResponseFactory (Obj.obj arguments)))
 
-let instance = (new acceptableResponseFactory ())
-let get_instance () = instance
-let () = java_register_static "AcceptableResponseFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "AcceptableResponseFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new acceptableResponseFactory ())))
 
 

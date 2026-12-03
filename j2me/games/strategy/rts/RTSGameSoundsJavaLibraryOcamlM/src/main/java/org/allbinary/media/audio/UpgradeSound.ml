@@ -32,14 +32,15 @@ class upgradeSound () =
   end
 let () = java_register_constructor "UpgradeSound" (fun arguments -> Obj.repr (new upgradeSound (Obj.obj arguments)))
 
-let soundInterface : Obj.t ref = ref ((Obj.repr (new upgradeSound ())))
-let get_soundInterface () = Obj.magic !soundInterface
-let set_soundInterface value' = soundInterface := Obj.repr value'
+let soundInterface : Sound.sound ref = ref (((new upgradeSound ()) :> Sound.sound))
+let get_soundInterface () = !soundInterface
+let set_soundInterface value' = soundInterface := value'
 let () = java_register_static "UpgradeSound.get_soundInterface" (fun _ -> Obj.repr (get_soundInterface ()))
+let () = java_register_static "UpgradeSound.set_soundInterface" (fun value' -> set_soundInterface (Obj.obj value'); Obj.repr ())
 
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic !soundInterface)))
+        (Obj.magic (!soundInterface))
         end
 let () = java_register_static "UpgradeSound.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

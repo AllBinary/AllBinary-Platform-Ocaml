@@ -22,6 +22,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration *)
 (* import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class userEmailConfiguration () =
   object (self)
@@ -38,9 +40,9 @@ class userEmailConfiguration () =
     
     
 
-    method getUserEmailEventsConfigurationInterface () : UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface =
+    method getUserEmailEventsConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (userEmailEventsConfigurationInterface :> UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface)
+        (Obj.magic (userEmailEventsConfigurationInterface))
         end
     
 
@@ -56,13 +58,21 @@ class userEmailConfiguration () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         userEmailEventsConfigurationInterface <- ((Obj.magic 0) :> UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface);
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         (self#setUserEmailEventsConfigurationInterface ((new UserEmailEventsConfiguration.userEmailEventsConfiguration ())))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "UserEmailConfiguration" (fun arguments -> Obj.repr (new userEmailConfiguration (Obj.obj arguments)))
+let rec new_userEmailConfiguration_1 ((hashMap : java_hash_map)) =
+  let self = new userEmailConfiguration () in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#cONSTRUCTOR, (Obj.magic self), self#commonStrings#cONSTRUCTOR))
+        end;
+        (self#setUserEmailEventsConfigurationInterface ((UserEmailEventsConfiguration.new_userEmailEventsConfiguration_1 (hashMap))));
+  self
+let () = java_register_constructor "UserEmailConfiguration:1" (fun arguments -> Obj.repr (new_userEmailConfiguration_1 (Obj.obj arguments)))
 
 

@@ -16,6 +16,7 @@
 (* package org.allbinary.logic.communication.ftp.configuration *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 
 class ftpConfiguration () =
@@ -95,5 +96,13 @@ class ftpConfiguration () =
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "FtpConfiguration" (fun arguments -> Obj.repr (new ftpConfiguration (Obj.obj arguments)))
+let rec new_ftpConfiguration_1 ((hashMap : java_hash_map)) =
+  let self = new ftpConfiguration () in
+        self#set_ftpServer ((Obj.magic (hashMap#get ((FtpConfigurationData.get_sERVER ())))));
+        self#set_ftpPath ((Obj.magic (hashMap#get ((FtpConfigurationData.get_pATH ())))));
+        self#set_ftpUserName ((Obj.magic (hashMap#get ((FtpConfigurationData.get_uSERNAME ())))));
+        self#set_ftpPassword ((Obj.magic (hashMap#get ((FtpConfigurationData.get_pASSWORD ())))));
+  self
+let () = java_register_constructor "FtpConfiguration:1" (fun arguments -> Obj.repr (new_ftpConfiguration_1 (Obj.obj arguments)))
 
 

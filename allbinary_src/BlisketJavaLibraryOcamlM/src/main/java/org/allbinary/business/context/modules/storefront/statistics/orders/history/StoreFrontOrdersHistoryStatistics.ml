@@ -53,27 +53,27 @@ class storeFrontOrdersHistoryStatistics ((storeFrontInterface : StoreFrontInterf
         end
     
 
-    method getSubTotal () : Money.money =
+    method getSubTotal : 'return. unit -> 'return = fun () ->
         begin
-        (subTotalMoney :> Money.money)
+        (Obj.magic (subTotalMoney))
         end
     
 
-    method getShippingCost () : Money.money =
+    method getShippingCost : 'return. unit -> 'return = fun () ->
         begin
-        (shippingCostMoney :> Money.money)
+        (Obj.magic (shippingCostMoney))
         end
     
 
-    method getTaxes () : Money.money =
+    method getTaxes : 'return. unit -> 'return = fun () ->
         begin
-        (taxesMoney :> Money.money)
+        (Obj.magic (taxesMoney))
         end
     
 
-    method getTotal () : Money.money =
+    method getTotal : 'return. unit -> 'return = fun () ->
         begin
-        (totalMoney :> Money.money)
+        (Obj.magic (totalMoney))
         end
     
 
@@ -81,7 +81,7 @@ class storeFrontOrdersHistoryStatistics ((storeFrontInterface : StoreFrontInterf
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let storeFrontOrdersHistoryStatisticsData : StoreFrontOrdersHistoryStatisticsData.storeFrontOrdersHistoryStatisticsData ref = ref (((StoreFrontOrdersHistoryStatisticsData.getInstance ()) :> StoreFrontOrdersHistoryStatisticsData.storeFrontOrdersHistoryStatisticsData)) in ();
-        ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#nUMBEROFORDERS, (java_string_of (Obj.repr (self#getNumberOfOrders ())))));
+        ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#nUMBEROFORDERS, (string_of_int (self#getNumberOfOrders ()))));
         ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#sUBTOTAL, (java_string_of (Obj.repr (self#getSubTotal ())))));
         ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#sHIPPINGCOST, (java_string_of (Obj.repr (self#getShippingCost ())))));
         ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#tAXES, (java_string_of (Obj.repr (self#getTaxes ())))));
@@ -90,9 +90,9 @@ class storeFrontOrdersHistoryStatistics ((storeFrontInterface : StoreFrontInterf
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic 0)))
         end
     
 

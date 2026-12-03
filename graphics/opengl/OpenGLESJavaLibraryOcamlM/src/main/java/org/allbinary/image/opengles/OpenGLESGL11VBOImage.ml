@@ -72,9 +72,9 @@ class openGLESGL11VBOImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
         begin
         let gl10 : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic gl)))) in ();
         if (super#initTexture ((Obj.magic !gl10))) then begin
-            ignore ((self#textureFactory)#load ((Obj.magic !gl10), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, self, 0, true));
+            ignore ((self#textureFactory)#load ((Obj.magic !gl10), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, (Obj.magic self), 0, true));
             ignore ((Obj.magic !gl10)#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
-            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl10), self))
+            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl10), (Obj.magic self)))
         end
         end [@@warning "-7-20"]
     

@@ -27,6 +27,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class statesView () =
   object (self)
@@ -48,12 +50,12 @@ class statesView () =
             let lineReader : LineReader.lineReader ref = ref (((new LineReader.lineReader (!statesFile)) :> LineReader.lineReader)) in ();
             while (!lineReader#hasNext ()) do
                 let option : string ref = ref ((!lineReader#next ())) in ();
-                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (StreetAddressData.get_sTATE ()), !option))))
+                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (StreetAddressData.get_sTATE ()), !option))))
             done;
             (Obj.magic ((Obj.magic !node)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, self, "toXmlNode", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)

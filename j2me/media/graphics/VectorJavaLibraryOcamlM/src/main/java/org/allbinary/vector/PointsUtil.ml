@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
 class pointsUtil () =
-  object
+  object (self)
     
 
     method adjustXY ((points : int array array array), (x : int), (y : int)) : int array array array =
@@ -43,10 +43,28 @@ class pointsUtil () =
         end
     
 
-    (* Java overload adjust(ArrayType, INT) is not converted: OCaml has one method per name *)
+    method adjust_j2 ((points : int array array), (both : int)) : int array array =
+        begin
+        (self#adjust_j3 (points, both, both))
+        end
     
 
     method adjust ((points : int array array), (x : int), (y : int)) : int array array =
+        begin
+        let newPoints : int array array ref = ref ((Array.make_matrix ((Array.length points)) (2) 0)) in ();
+        for index2 = 0 to (Array.length points) - 1 do
+            if (points.(index2).(0) != 1000) then begin
+                !newPoints.(index2).(0) <- (points.(index2).(0) + x);
+                !newPoints.(index2).(1) <- (points.(index2).(1) + y)
+            end else begin
+                !newPoints.(index2).(0) <- 1000;
+                !newPoints.(index2).(1) <- 1000
+            end
+        done;
+        !newPoints
+        end
+
+    method adjust_j3 ((points : int array array), (x : int), (y : int)) : int array array =
         begin
         let newPoints : int array array ref = ref ((Array.make_matrix ((Array.length points)) (2) 0)) in ();
         for index2 = 0 to (Array.length points) - 1 do

@@ -34,7 +34,7 @@ open Allbinary_java [@@warning "-33"]
 
 class editValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit InventoryItemView.inventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING)
+    inherit InventoryItemView.inventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING) as super
     val mutable id : string = ""
     method id = id
     method set_id value' = id <- value'
@@ -43,11 +43,11 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
 
     method getFormData () : unit =
         begin
-        let hashMap : java_hash_map ref = ref ((((new RequestParams.requestParams (request))#toHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
         if (!hashMap == (Obj.magic 0)) then begin
             raise (Failure ("No Request Params Found"))
         end;
-        id <- (Obj.magic (!hashMap#get (basicItemData#iD)))
+        id <- (Obj.magic (!hashMap#get ((Obj.magic basicItemData)#iD)))
         end [@@warning "-7"]
     
 
@@ -64,7 +64,7 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
         let downloadable : int ref = ref ((int_of_string (((self#itemInterface)#getDownloads ())))) in ();
         if (!downloadable <> 0) then begin
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();
-            (self#set_downloadableItemVector) ((!downloadItemsEntity#getForItem (((self#itemInterface)#getId ()))))
+            (self#set_downloadableItemVector) ((!downloadItemsEntity#getForItem_j1 (((self#itemInterface)#getId ()))))
         end;
         true
         end
@@ -93,6 +93,12 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
             ignore (!stringBuffer#append ("Item does not exist.<br />"))
         end;
         (java_string_of (Obj.repr !stringBuffer))
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

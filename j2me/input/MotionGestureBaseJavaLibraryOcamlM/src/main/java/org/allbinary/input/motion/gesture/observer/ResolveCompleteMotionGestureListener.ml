@@ -41,14 +41,14 @@ class resolveCompleteMotionGestureListener () =
         let configuration : MotionGestureConfiguration.motionGestureConfiguration ref = ref (((MotionGestureConfigurationFactory.getInstance ()) :> MotionGestureConfiguration.motionGestureConfiguration)) in ();
         let commandActionsList : BasicArrayList.basicArrayList ref = ref (((!configuration#getAssociateCommandActionsList ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!commandActionsList#size ())) in ();
-        for index = (!size - 1) downto 0 do
+        (try for index = (!size - 1) downto 0 do
             let association : MotionGestureToMotionGestureActionAssociation.motionGestureToMotionGestureActionAssociation ref = ref (((Obj.magic !commandActionsList#objectArray.(index)) :> MotionGestureToMotionGestureActionAssociation.motionGestureToMotionGestureActionAssociation)) in ();
             if ((!association#isMotionGestureArrayEquals ((Obj.magic list))) = true) then begin
                 let completeMotionGestureInputEvent : Obj.t ref = ref ((Obj.repr (Obj.magic (!association#getCommandAction ())))) in ();
                 ignore ((CompleteMotionGestureInputEventHandler.getInstance ())#fireEvent ((Obj.magic !completeMotionGestureInputEvent)));
                 raise Java_break
             end
-        done
+        done with Java_break -> ())
         end [@@warning "-20"]
 
     initializer

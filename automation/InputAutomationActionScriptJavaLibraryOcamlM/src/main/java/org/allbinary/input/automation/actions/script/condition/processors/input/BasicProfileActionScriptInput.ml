@@ -67,7 +67,7 @@ class basicProfileActionScriptInput ((label : string)) =
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!hashMap#put ((GenericProfileActionScriptInputData.get_tYPE ()), ((self#getInputRobotInterface ())#getName ())));
         ignore (!hashMap#put ((GenericProfileActionScriptInputData.get_dELAY ()), (string_of_int ((self#getTime ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -75,7 +75,7 @@ class basicProfileActionScriptInput ((label : string)) =
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (GenericProfileActionScriptInputData.get_nAME ()), (self#basicProfileActionScriptInput_toHashMap ()))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (GenericProfileActionScriptInputData.get_nAME ()), (self#basicProfileActionScriptInput_toHashMap ()))))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
@@ -87,9 +87,9 @@ class basicProfileActionScriptInput ((label : string)) =
         end [@@warning "-7-20"]
     
 
-    method getInputRobotInterface () : InputRobotInterface.inputRobotInterface =
+    method getInputRobotInterface : 'return. unit -> 'return = fun () ->
         begin
-        (inputRobotInterface :> InputRobotInterface.inputRobotInterface)
+        (Obj.magic (inputRobotInterface))
         end [@@warning "-7"]
     
 
@@ -115,12 +115,12 @@ class basicProfileActionScriptInput ((label : string)) =
         time <- 0;
         ();
         (* super(...) is the inherit clause *) ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#commonStrings)#sTART)) ^ label), self, (self#commonStrings)#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#commonStrings)#sTART)) ^ label), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         let inputRobotFactory : InputRobotFactory.inputRobotFactory ref = ref (((InputRobotFactory.getInstance ()) :> InputRobotFactory.inputRobotFactory)) in ();
-        let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic (!inputRobotFactory#get ())))) in ();
+        let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic (!inputRobotFactory#get_j0 ())))) in ();
         let set : Obj.t ref = ref ((Obj.repr ((Obj.magic !hashtable)#keySet ()))) in ();
         let iterator : Obj.t ref = ref ((Obj.repr ((Obj.magic !set)#iterator ()))) in ();
-        (self#setInputRobotInterface ((!inputRobotFactory#get ((Obj.magic ((Obj.magic !iterator)#next ()))))));
+        (self#setInputRobotInterface ((!inputRobotFactory#get_j1 ((Obj.magic ((Obj.magic !iterator)#next ()))))));
         (self#setTime (0))
       end
   end [@@warning "-20"]

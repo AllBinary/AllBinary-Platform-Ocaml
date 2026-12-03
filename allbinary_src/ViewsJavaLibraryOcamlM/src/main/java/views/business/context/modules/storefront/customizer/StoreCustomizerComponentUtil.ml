@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfo *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeCustomizerComponentUtil () =
   object (self)
@@ -34,12 +36,12 @@ class storeCustomizerComponentUtil () =
     
     
 
-    method generate : 'any1 'any2. 'any1 * 'any2 -> string = fun (abeClientInformation, transformInfoInterface) ->
+    method generate_j2 : 'any1 'any2. 'any1 * 'any2 -> string = fun (abeClientInformation, transformInfoInterface) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Generating Modified Views For: " ^ ((Obj.magic transformInfoInterface)#getName ())), self, "generateModifiedViews()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Generating Modified Views For: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "generateModifiedViews()"))
         end;
         let customizerUtil : CustomizerUtil.customizerUtil ref = ref (((CustomizerUtil.getInstance ()) :> CustomizerUtil.customizerUtil)) in ();
         let allCustomizedViews : BasicArrayList.basicArrayList ref = ref (((!customizerUtil#getTransformInfoObjectConfigGroupComponentNodes ((Obj.magic transformInfoInterface))) :> BasicArrayList.basicArrayList)) in ();
@@ -47,16 +49,48 @@ class storeCustomizerComponentUtil () =
         for index = 0 to !size - 1 do
             let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic (!allCustomizedViews#get (index))) :> TransformInfo.transformInfo)) in ();
             let allViewsToBeModified : BasicArrayList.basicArrayList ref = ref (((!customizerUtil#getTransformInfoObjectConfigComponentNodesToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> BasicArrayList.basicArrayList)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("View or component that was modified by a Customizer: " ^ (!nextTransformInfoInterface#getName ())), self, "generateModifiedViews()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("View or component that was modified by a Customizer: " ^ (!nextTransformInfoInterface#getName ())), (Obj.magic self), "generateModifiedViews()"))
             end;
-            ignore (self#generate ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), !allViewsToBeModified))
+            ignore (self#generate_j3 ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), !allViewsToBeModified))
         done;
         (StringUtil.getInstance ())#eMPTY_STRING
         end [@@warning "-20"]
     
 
-    (* Java overload generate(AbeClientInformationInterface, TransformInfoInterface, BasicArrayList) is not converted: OCaml has one method per name *)
+    method generate : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> unit = fun (abeClientInformation, transformInfoInterface, allViewsToBeModifiedVector) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        let transformInfoInterface = Obj.repr transformInfoInterface in
+        let allViewsToBeModifiedVector = Obj.repr allViewsToBeModifiedVector in
+        begin
+        let customizerUtil : CustomizerUtil.customizerUtil ref = ref (((CustomizerUtil.getInstance ()) :> CustomizerUtil.customizerUtil)) in ();
+        let size : int ref = ref (((Obj.magic allViewsToBeModifiedVector)#size ())) in ();
+        for index = 0 to !size - 1 do
+            let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((Obj.magic allViewsToBeModifiedVector)#get (index))) :> TransformInfo.transformInfo)) in ();
+            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!customizerUtil#getTransformInfoInterfaceToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> TransformInfoInterface.transformInfoInterface)) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Retrieved: " ^ (!specifiedTransformInfoInterface#getName ())), (Obj.magic self), "generateModifiedViews()"))
+            end;
+            ignore ((TransformGeneratorUtil.getInstance ())#generate ((Obj.magic abeClientInformation), !nextTransformInfoInterface, !specifiedTransformInfoInterface))
+        done
+        end [@@warning "-20"]
+
+    method generate_j3 : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> unit = fun (abeClientInformation, transformInfoInterface, allViewsToBeModifiedVector) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        let transformInfoInterface = Obj.repr transformInfoInterface in
+        let allViewsToBeModifiedVector = Obj.repr allViewsToBeModifiedVector in
+        begin
+        let customizerUtil : CustomizerUtil.customizerUtil ref = ref (((CustomizerUtil.getInstance ()) :> CustomizerUtil.customizerUtil)) in ();
+        let size : int ref = ref (((Obj.magic allViewsToBeModifiedVector)#size ())) in ();
+        for index = 0 to !size - 1 do
+            let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((Obj.magic allViewsToBeModifiedVector)#get (index))) :> TransformInfo.transformInfo)) in ();
+            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!customizerUtil#getTransformInfoInterfaceToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> TransformInfoInterface.transformInfoInterface)) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Retrieved: " ^ (!specifiedTransformInfoInterface#getName ())), (Obj.magic self), "generateModifiedViews()"))
+            end;
+            ignore ((TransformGeneratorUtil.getInstance ())#generate ((Obj.magic abeClientInformation), !nextTransformInfoInterface, !specifiedTransformInfoInterface))
+        done
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -71,9 +105,9 @@ let instance = (new storeCustomizerComponentUtil ())
 let get_instance () = instance
 let () = java_register_static "StoreCustomizerComponentUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "StoreCustomizerComponentUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

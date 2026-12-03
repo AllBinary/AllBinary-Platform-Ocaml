@@ -38,11 +38,17 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import java.awt.GridBagConstraints *)
+(* import java.awt.GridLayout *)
+(* import java.awt.event.KeyAdapter *)
+(* import java.awt.event.KeyEvent *)
+(* import javax.swing.JPanel *)
 
 let document : Obj.t ref = ref ((Obj.repr (Obj.magic 0)))
 let get_document () = Obj.magic !document
 let set_document value' = document := Obj.repr value'
 let () = java_register_static "WorkAreaJPanel.get_document" (fun _ -> Obj.repr (get_document ()))
+let () = java_register_static "WorkAreaJPanel.set_document" (fun value' -> set_document (Obj.obj value'); Obj.repr ())
 
 let getDocument : 'return. unit -> 'return = fun () ->
         begin
@@ -56,9 +62,9 @@ class workAreaJPanel (workAreaDom, dimension) =
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
-    val mutable canvasJPanelList : Obj.t = Obj.repr 0
-    method canvasJPanelList : 'r. 'r = Obj.magic canvasJPanelList
-    method set_canvasJPanelList : 'v. 'v -> unit = fun value' -> canvasJPanelList <- Obj.repr value'
+    val mutable canvasJPanelList : java_vector = (Obj.magic 0)
+    method canvasJPanelList = canvasJPanelList
+    method set_canvasJPanelList value' = canvasJPanelList <- value'
     val mutable canvasHolderJPanel : Obj.t = Obj.repr 0
     method canvasHolderJPanel : 'r. 'r = Obj.magic canvasHolderJPanel
     method set_canvasHolderJPanel : 'v. 'v -> unit = fun value' -> canvasHolderJPanel <- Obj.repr value'
@@ -75,7 +81,6 @@ class workAreaJPanel (workAreaDom, dimension) =
     method workAreaJTreeJPanel : 'r. 'r = Obj.magic workAreaJTreeJPanel
     method set_workAreaJTreeJPanel : 'v. 'v -> unit = fun value' -> workAreaJTreeJPanel <- Obj.repr value'
     val mutable isPlaying : bool = false
-    method isPlaying = isPlaying
     method set_isPlaying value' = isPlaying <- value'
     val mutable innerJPanel : Obj.t = Obj.repr 0
     method innerJPanel : 'r. 'r = Obj.magic innerJPanel
@@ -92,14 +97,14 @@ class workAreaJPanel (workAreaDom, dimension) =
         ignore ((Obj.magic canvasHolderJPanel)#setSize ((Obj.magic dimension)));
         ignore ((Obj.magic canvasHolderJPanel)#setLayout ((new GridLayout.gridLayout (1, 1))));
         ignore (self#setSize ((Obj.magic dimension)));
-        canvasJPanelList <- Obj.repr ((new LinkedList.linkedList ()));
+        canvasJPanelList <- (new java_vector ());
         let gridBagLayout : Obj.t ref = ref ((Obj.repr (new GridBagLayout.gridBagLayout ()))) in ();
         let gridBagConstraints : Obj.t ref = ref ((Obj.repr (new GridBagConstraints.gridBagConstraints ()))) in ();
         ignore ((Obj.magic innerJPanel)#setLayout ((Obj.magic !gridBagLayout)));
         ignore ((Obj.magic !gridBagConstraints)#set_gridx (0));
         ignore ((Obj.magic !gridBagConstraints)#set_gridy (0));
         ignore ((Obj.magic !gridBagConstraints)#set_gridwidth (1));
-        ignore ((Obj.magic !gridBagConstraints)#set_fill ((java.get_awt ())#gridBagConstraints#bOTH));
+        ignore ((Obj.magic !gridBagConstraints)#set_fill ((GridBagConstraints.get_bOTH ())));
         ignore ((Obj.magic !gridBagConstraints)#set_weightx (.05));
         ignore ((Obj.magic !gridBagConstraints)#set_weighty (.05));
         let toolJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "ToolJPanel" (Obj.repr ()))))) in ();
@@ -109,7 +114,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         ignore ((Obj.magic !gridBagConstraints)#set_gridx (1));
         ignore ((Obj.magic !gridBagConstraints)#set_gridy (0));
         ignore ((Obj.magic !gridBagConstraints)#set_gridwidth (6));
-        ignore ((Obj.magic !gridBagConstraints)#set_fill ((java.get_awt ())#gridBagConstraints#bOTH));
+        ignore ((Obj.magic !gridBagConstraints)#set_fill ((GridBagConstraints.get_bOTH ())));
         ignore ((Obj.magic !gridBagConstraints)#set_weightx (1));
         ignore ((Obj.magic !gridBagConstraints)#set_weighty (1));
         ignore ((Obj.magic !gridBagLayout)#setConstraints ((Obj.magic canvasHolderJPanel), (Obj.magic !gridBagConstraints)));
@@ -117,23 +122,23 @@ class workAreaJPanel (workAreaDom, dimension) =
         gridBagConstraints := Obj.repr ((new GridBagConstraints.gridBagConstraints ()));
         ignore ((Obj.magic !gridBagConstraints)#set_gridx (8));
         ignore ((Obj.magic !gridBagConstraints)#set_gridy (0));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridwidth ((java.get_awt ())#gridBagConstraints#rEMAINDER));
-        ignore ((Obj.magic !gridBagConstraints)#set_fill ((java.get_awt ())#gridBagConstraints#bOTH));
+        ignore ((Obj.magic !gridBagConstraints)#set_gridwidth ((GridBagConstraints.get_rEMAINDER ())));
+        ignore ((Obj.magic !gridBagConstraints)#set_fill ((GridBagConstraints.get_bOTH ())));
         ignore ((Obj.magic !gridBagConstraints)#set_weightx (.1));
         ignore ((Obj.magic !gridBagConstraints)#set_weighty (.1));
         propertiesJPanel <- (new PropertiesJPanel.propertiesJPanel ());
         ignore ((Obj.magic !gridBagLayout)#setConstraints (propertiesJPanel, (Obj.magic !gridBagConstraints)));
         ignore ((Obj.magic innerJPanel)#add (propertiesJPanel));
-        ignore (MyCanvasEventService.addListener ((Obj.magic self)))
+        ignore (MyCanvasEventService.addListener ((Obj.magic (Obj.magic self))))
         end [@@warning "-7-20"]
     
 
     method getCanvasHashMap () : java_hash_map =
         begin
         let canvasJPanelHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        let size : int ref = ref (((Obj.magic canvasJPanelList)#size ())) in ();
+        let size : int ref = ref ((canvasJPanelList#size ())) in ();
         for index = 0 to !size - 1 do
-            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic canvasJPanelList)#get (index))))) in ();
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
             ignore (!canvasJPanelHashMap#put (((Obj.magic !canvasJPanel)#getTreeNode ()), (Obj.obj (java_new "Integer" (Obj.repr (index))))))
         done;
         (!canvasJPanelHashMap :> java_hash_map)
@@ -198,13 +203,24 @@ class workAreaJPanel (workAreaDom, dimension) =
             end
         end
         end [@@warning "-7"]
+
+    method select_j0 () : unit =
+        begin
+        ignore (super#setVisible (true));
+        if (((Obj.magic canvasHolderJPanel)#getComponentCount ()) == 1) then begin
+            let component : Obj.t ref = ref ((Obj.repr ((Obj.magic canvasHolderJPanel)#getComponent (0)))) in ();
+            if ((Obj.magic !component) != (Obj.magic 0)) then begin
+                ignore ((Obj.magic !component)#repaint ())
+            end
+        end
+        end [@@warning "-7"]
     
 
     method changeZoom ((factor : int)) : unit =
         begin
-        let size : int ref = ref (((Obj.magic canvasJPanelList)#size ())) in ();
+        let size : int ref = ref ((canvasJPanelList#size ())) in ();
         for index = 0 to !size - 1 do
-            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic canvasJPanelList)#get (index))))) in ();
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
             ignore (((Obj.magic !canvasJPanel)#getGrid ())#setZoom (((((Obj.magic !canvasJPanel)#getGrid ())#getZoom ()) + factor)))
         done
         end [@@warning "-7"]
@@ -212,7 +228,7 @@ class workAreaJPanel (workAreaDom, dimension) =
 
     method getCurrentFrame : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic ((Obj.magic canvasJPanelList)#get (selectedFrame)))))
+        (Obj.magic ((Obj.magic (canvasJPanelList#get (selectedFrame)))))
         end [@@warning "-7"]
     
 
@@ -220,8 +236,8 @@ class workAreaJPanel (workAreaDom, dimension) =
         let newCanvasJPanel = Obj.repr newCanvasJPanel in
         begin
         if ((Obj.magic newCanvasJPanel) != (Obj.magic 0)) then begin
-            ignore ((Obj.magic canvasJPanelList)#add ((Obj.magic newCanvasJPanel)));
-            (self#select ((((Obj.magic canvasJPanelList)#size ()) - 1)))
+            ignore (canvasJPanelList#add ((Obj.magic newCanvasJPanel)));
+            (self#select_j1_int (((canvasJPanelList#size ()) - 1)))
         end
         end [@@warning "-7-20"]
     
@@ -232,8 +248,19 @@ class workAreaJPanel (workAreaDom, dimension) =
         let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
         if (!canvasJPanelHashMap#containsKey ((Obj.magic treeNode))) then begin
             let frameInteger : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get ((Obj.magic treeNode))))) in ();
-            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic canvasJPanelList)#get (!frameInteger))))) in ();
-            (self#initDuplicate (((Obj.magic !canvasJPanel)#duplicate ())))
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (!frameInteger))))) in ();
+            (self#initDuplicate (((Obj.magic !canvasJPanel)#duplicate_j0 ())))
+        end
+        end [@@warning "-7-20"]
+
+    method duplicate_j1_MutableTreeNode : 'any1. 'any1 -> unit = fun (treeNode) ->
+        let treeNode = Obj.repr treeNode in
+        begin
+        let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
+        if (!canvasJPanelHashMap#containsKey ((Obj.magic treeNode))) then begin
+            let frameInteger : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get ((Obj.magic treeNode))))) in ();
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (!frameInteger))))) in ();
+            (self#initDuplicate (((Obj.magic !canvasJPanel)#duplicate_j0 ())))
         end
         end [@@warning "-7-20"]
     
@@ -243,7 +270,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         let incrementAngle : int ref = ref (((totalAngle / increments))) in ();
         for index = 1 to increments - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate ()))) in ();
+            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate_j0 ()))) in ();
             ignore ((Obj.magic !newCanvasJPanel)#setAngle ((!incrementAngle * index)));
             (self#initDuplicate ((Obj.magic !newCanvasJPanel)))
         done
@@ -261,7 +288,17 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         for index = 1 to numberOfFrames - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate ()))) in ();
+            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate_j0 ()))) in ();
+            ignore ((Obj.magic !newCanvasJPanel)#explode ((index + 1), explodeType));
+            (self#initDuplicate ((Obj.magic !newCanvasJPanel)))
+        done
+        end [@@warning "-7"]
+
+    method autoExplode_j2 ((numberOfFrames : int), (explodeType : int)) : unit =
+        begin
+        for index = 1 to numberOfFrames - 1 do
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
+            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate_j0 ()))) in ();
             ignore ((Obj.magic !newCanvasJPanel)#explode ((index + 1), explodeType));
             (self#initDuplicate ((Obj.magic !newCanvasJPanel)))
         done
@@ -271,16 +308,52 @@ class workAreaJPanel (workAreaDom, dimension) =
     method autoMirror () : unit =
         begin
         let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-        let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate ()))) in ();
+        let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate_j0 ()))) in ();
         ignore ((Obj.magic !newCanvasJPanel)#mirror ());
         (self#initDuplicate ((Obj.magic !newCanvasJPanel)))
         end [@@warning "-7"]
     
 
-    (* Java overload select(INT) is not converted: OCaml has one method per name *)
+    method select_j1 ((index : int)) : unit =
+        begin
+        if (index < (canvasJPanelList#size ())) then begin
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
+            if ((Obj.magic !canvasJPanel) != (Obj.magic 0)) then begin
+                ignore ((Obj.magic canvasHolderJPanel)#removeAll ());
+                ignore ((Obj.magic canvasHolderJPanel)#add ((Obj.magic !canvasJPanel)));
+                selectedFrame <- index;
+                ignore ((Obj.magic !canvasJPanel)#changed ());
+                ignore ((Obj.magic canvasHolderJPanel)#repaint ());
+                ignore ((Obj.magic !canvasJPanel)#repaint ())
+            end
+        end
+        end [@@warning "-7"]
+
+    method select_j1_int ((index : int)) : unit =
+        begin
+        if (index < (canvasJPanelList#size ())) then begin
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
+            if ((Obj.magic !canvasJPanel) != (Obj.magic 0)) then begin
+                ignore ((Obj.magic canvasHolderJPanel)#removeAll ());
+                ignore ((Obj.magic canvasHolderJPanel)#add ((Obj.magic !canvasJPanel)));
+                selectedFrame <- index;
+                ignore ((Obj.magic !canvasJPanel)#changed ());
+                ignore ((Obj.magic canvasHolderJPanel)#repaint ());
+                ignore ((Obj.magic !canvasJPanel)#repaint ())
+            end
+        end
+        end [@@warning "-7"]
     
 
-    (* Java overload select(MutableTreeNode) is not converted: OCaml has one method per name *)
+    method select_j1_MutableTreeNode : 'any1. 'any1 -> unit = fun (treeNode) ->
+        let treeNode = Obj.repr treeNode in
+        begin
+        let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
+        let frameInteger : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get ((Obj.magic treeNode))))) in ();
+        if (!frameInteger != (Obj.magic 0)) then begin
+            (self#select_j1 (!frameInteger))
+        end
+        end [@@warning "-7-20"]
     
 
     method toDocument : 'return. unit -> 'return = fun () ->
@@ -291,9 +364,9 @@ class workAreaJPanel (workAreaDom, dimension) =
         let nameTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createTextNode (name)))) in ();
         ignore ((Obj.magic !nameNode)#appendChild ((Obj.magic !nameTextNode)));
         let framesNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createElement ((WorkAreaDom.get_fRAMES ()))))) in ();
-        let size : int ref = ref (((Obj.magic canvasJPanelList)#size ())) in ();
+        let size : int ref = ref ((canvasJPanelList#size ())) in ();
         for index = 0 to !size - 1 do
-            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic canvasJPanelList)#get (index))))) in ();
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
             ignore ((Obj.magic !framesNode)#appendChild (((Obj.magic !canvasJPanel)#toDom ())))
         done;
         ignore ((Obj.magic !workAreaNode)#appendChild ((Obj.magic !nameNode)));
@@ -307,28 +380,28 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         innerJPanel <- Obj.repr ((new JPanel.jPanel ()));
         ignore (self#setLayout ((new GridLayout.gridLayout (1, 1))));
-        ignore ((Obj.magic innerJPanel)#addKeyListener ((object (self)
+        ignore ((Obj.magic innerJPanel)#addKeyListener ((let outer_self = self in object (self)
             inherit KeyAdapter.keyAdapter () as super
             
 
             method keyTyped : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#innerJPanelKeyTyped ((Obj.magic evt)))
+                (outer_self#innerJPanelKeyTyped ((Obj.magic evt)))
                 end [@@warning "-20"]
             
 
             method keyPressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#innerJPanelKeyPressed ((Obj.magic evt)))
+                (outer_self#innerJPanelKeyPressed ((Obj.magic evt)))
                 end [@@warning "-20"]
             
 
             method keyReleased : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#innerJPanelKeyReleased ((Obj.magic evt)))
+                (outer_self#innerJPanelKeyReleased ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic innerJPanel)))
@@ -379,16 +452,25 @@ class workAreaJPanel (workAreaDom, dimension) =
         if (!canvasJPanelHashMap#containsKey (((Obj.magic evt)#getTreeNode ()))) then begin
             ignore ((Obj.magic canvasHolderJPanel)#removeAll ());
             let frameInt : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get (((Obj.magic evt)#getTreeNode ()))))) in ();
-            ignore ((Obj.magic canvasJPanelList)#remove (!frameInt));
-            (self#select (!frameInt))
+            ignore (canvasJPanelList#remove (!frameInt));
+            (self#select_j1 (!frameInt))
         end
         end [@@warning "-7-20"]
     
 
-    (* Java overload duplicate(MyCanvasEvent) is not converted: OCaml has one method per name *)
+    method duplicate_j1_MyCanvasEvent : 'any1. 'any1 -> unit = fun (evt) ->
+        let evt = Obj.repr evt in
+        begin
+        (self#duplicate (((Obj.magic evt)#getTreeNode ())))
+        end [@@warning "-7-20"]
     
 
-    (* Java overload select(MyCanvasEvent) is not converted: OCaml has one method per name *)
+    method select_j1_MyCanvasEvent : 'any1. 'any1 -> unit = fun (evt) ->
+        let evt = Obj.repr evt in
+        begin
+        (self#select_j1 (((Obj.magic evt)#getTreeNode ())));
+        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Frame Selected"))
+        end [@@warning "-7-20"]
     
 
     method rotate : 'any1. 'any1 -> unit = fun (evt) ->
@@ -397,10 +479,10 @@ class workAreaJPanel (workAreaDom, dimension) =
         let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
         let treeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic evt)#getTreeNode ()))) in ();
         let frameInt : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get (((Obj.magic evt)#getTreeNode ()))))) in ();
-        let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic canvasJPanelList)#get (!frameInt))))) in ();
+        let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (!frameInt))))) in ();
         if ((Obj.magic !canvasJPanel) != (Obj.magic 0)) then begin
             ignore ((Obj.magic !canvasJPanel)#addAngle (((Obj.magic evt)#getAngle ())));
-            (self#select (!frameInt))
+            (self#select_j1 (!frameInt))
         end;
         ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Canvas Rotated"))
         end [@@warning "-7-20"]
@@ -412,7 +494,10 @@ class workAreaJPanel (workAreaDom, dimension) =
         end [@@warning "-7-20"]
     
 
-    (* Java overload autoExplode(MyCanvasEvent) is not converted: OCaml has one method per name *)
+    method autoExplode_j1 : 'any1. 'any1 -> unit = fun (_evt) ->
+        begin
+        (self#autoExplode_j2 (10, 0))
+        end [@@warning "-7-20"]
     
 
     method center () : unit =
@@ -420,9 +505,18 @@ class workAreaJPanel (workAreaDom, dimension) =
         let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
         ignore ((Obj.magic !canvasJPanel)#center ())
         end [@@warning "-7"]
+
+    method center_j0 () : unit =
+        begin
+        let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
+        ignore ((Obj.magic !canvasJPanel)#center ())
+        end [@@warning "-7"]
     
 
-    (* Java overload center(MyCanvasEvent) is not converted: OCaml has one method per name *)
+    method center_j1 : 'any1. 'any1 -> unit = fun (_evt) ->
+        begin
+        (self#center_j0 ())
+        end [@@warning "-7-20"]
     
 
     method run () : unit =
@@ -430,14 +524,14 @@ class workAreaJPanel (workAreaDom, dimension) =
         (try
             while true do
                 if (self#isPlaying ()) then begin
-                    let size : int ref = ref (((Obj.magic canvasJPanelList)#size ())) in ();
-                    for index = 0 to !size - 1 do
+                    let size : int ref = ref ((canvasJPanelList#size ())) in ();
+                    (try for index = 0 to !size - 1 do
                         if (not (self#isPlaying ())) then begin
                             raise Java_break
                         end;
-                        (self#select (index));
+                        (self#select_j1_int (index));
                         ignore (Unix.sleepf (Float.of_int (100) /. 1000.0))
-                    done
+                    done with Java_break -> ())
                 end else begin
                     ignore (Unix.sleepf (Float.of_int (500) /. 1000.0))
                 end;
@@ -451,7 +545,7 @@ class workAreaJPanel (workAreaDom, dimension) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        canvasJPanelList <- (Obj.repr (Obj.magic 0));
+        canvasJPanelList <- ((Obj.magic 0) :> java_vector);
         canvasHolderJPanel <- (Obj.repr (Obj.magic 0));
         name <- "";
         selectedFrame <- 0;
@@ -469,14 +563,14 @@ class workAreaJPanel (workAreaDom, dimension) =
             for index = 0 to !numberOfFrames - 1 do
                 let node : Obj.t ref = ref ((Obj.repr (Obj.magic (!canvasNodeList#get (index))))) in ();
                 let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CanvasJPanel" (Obj.repr ((Obj.magic workAreaJTreeJPanel), (self#getSize ()), (Obj.obj (java_new "CanvasDom" (Obj.repr ((Obj.magic !node))))))))))) in ();
-                ignore ((Obj.magic canvasJPanelList)#add ((Obj.magic !canvasJPanel)))
+                ignore (canvasJPanelList#add ((Obj.magic !canvasJPanel)))
             done;
             selectedFrame <- 0;
             ignore ((Obj.magic canvasHolderJPanel)#add ((Obj.magic (self#getCurrentFrame ()))));
             ignore (propertiesJPanel#set ((Obj.magic workAreaJTreeJPanel)))
         with e -> begin
             if (LOGGING.contains ((LOGGING.get_lOADINGERROR ()))) then begin
-                ignore ((Obj.magic logUtil)#put ("Constructor Error", self, "WorkAreaJPanel", e))
+                ignore ((Obj.magic logUtil)#put ("Constructor Error", (Obj.magic self), "WorkAreaJPanel", e))
             end;
             raise e
         end)

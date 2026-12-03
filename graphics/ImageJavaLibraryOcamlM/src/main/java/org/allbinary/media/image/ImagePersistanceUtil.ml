@@ -47,18 +47,106 @@ class imagePersistanceUtil () =
         ) (fun () -> (try
             ignore ((Obj.magic !batikPNGImageWriter)#writeImage ((Obj.magic bufferedImage), (Obj.magic !fileOutputStream)))
         with exception_value -> raise exception_value));
-        ignore ((Obj.magic logUtil)#putF (("Wrote Image: " ^ java_string_of (Obj.repr (((Obj.magic file)#getAbsolutePath ())))), self, commonStrings#sAVE))
+        ignore ((Obj.magic logUtil)#putF (("Wrote Image: " ^ java_string_of (Obj.repr (((Obj.magic file)#getAbsolutePath ())))), (Obj.magic self), commonStrings#sAVE))
         end [@@warning "-20"]
     
 
-    method saveWithImageIO : 'any2. string * 'any2 -> unit = fun ((filePath : string), bufferedImage) ->
+    method saveWithImageIO_j2_String_BufferedImage : 'any2. string * 'any2 -> unit = fun ((filePath : string), bufferedImage) ->
         let bufferedImage = Obj.repr bufferedImage in
         begin
-        (self#saveWithImageIO ((new File.file (filePath)), (Obj.magic bufferedImage)))
+        (self#saveWithImageIO_j2_File_BufferedImage ((new java_file (Obj.repr (filePath))), (Obj.magic bufferedImage)))
         end [@@warning "-20"]
     
 
-    (* Java overload saveWithImageIO(File, BufferedImage) is not converted: OCaml has one method per name *)
+    method saveWithImageIO : 'any2. java_file * 'any2 -> unit = fun ((file : java_file), bufferedImage) ->
+        let bufferedImage = Obj.repr bufferedImage in
+        try
+        begin
+        let writer : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+        let ios : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+        Fun.protect ~finally:(fun () -> 
+            (try
+                if ((Obj.magic !ios) != (Obj.magic 0)) then begin
+                    ignore ((Obj.magic !ios)#flush ());
+                    (try
+                        if ((Obj.magic !ios) != (Obj.magic 0)) then begin
+                            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (Obj.magic !ios))), (Obj.magic !ios), commonStrings#cLOSE));
+                            ignore ((Obj.magic !ios)#close ())
+                        end
+                    with e -> begin
+                        ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic !ios), commonStrings#cLOSE, e))
+                    end)
+                end;
+                if ((Obj.magic !writer) != (Obj.magic 0)) then begin
+                    ignore ((Obj.magic !writer)#dispose ())
+                end
+            with e2 -> begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sAVE, e2))
+            end)
+        ) (fun () -> (try
+            let iter : Obj.t ref = ref ((Obj.repr (ImageIO.getImageWritersByFormatName ("jpeg")))) in ();
+            if (not ((Obj.magic !iter)#hasNext ())) then begin
+                ignore ((Obj.magic logUtil)#putF ("Unable to save image to jpeg file type.", (Obj.magic self), commonStrings#sAVE));
+                raise (Java_return (Obj.repr (())))
+            end;
+            writer := Obj.repr ((Obj.magic ((Obj.magic !iter)#next ())));
+            ios := Obj.repr ((ImageIO.createImageOutputStream (file)));
+            ignore ((Obj.magic !writer)#setOutput ((Obj.magic !ios)));
+            let iwp : Obj.t ref = ref ((Obj.repr ((Obj.magic !writer)#getDefaultWriteParam ()))) in ();
+            ignore ((Obj.magic !iwp)#setCompressionMode ((ImageWriteParam.get_mODE_EXPLICIT ())));
+            ignore ((Obj.magic !iwp)#setCompressionQuality (0.95));
+            ignore ((Obj.magic !writer)#write ((Obj.magic 0), (new IIOImage.iIOImage ((Obj.magic bufferedImage), (Obj.magic 0), (Obj.magic 0))), (Obj.magic !iwp)));
+            ignore ((Obj.magic logUtil)#putF (("Wrote Image: " ^ java_string_of (Obj.repr ((file#getAbsolutePath ())))), (Obj.magic self), commonStrings#sAVE))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sAVE, e))
+        end))
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
+
+    method saveWithImageIO_j2_File_BufferedImage : 'any2. java_file * 'any2 -> unit = fun ((file : java_file), bufferedImage) ->
+        let bufferedImage = Obj.repr bufferedImage in
+        try
+        begin
+        let writer : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+        let ios : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+        Fun.protect ~finally:(fun () -> 
+            (try
+                if ((Obj.magic !ios) != (Obj.magic 0)) then begin
+                    ignore ((Obj.magic !ios)#flush ());
+                    (try
+                        if ((Obj.magic !ios) != (Obj.magic 0)) then begin
+                            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (Obj.magic !ios))), (Obj.magic !ios), commonStrings#cLOSE));
+                            ignore ((Obj.magic !ios)#close ())
+                        end
+                    with e -> begin
+                        ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic !ios), commonStrings#cLOSE, e))
+                    end)
+                end;
+                if ((Obj.magic !writer) != (Obj.magic 0)) then begin
+                    ignore ((Obj.magic !writer)#dispose ())
+                end
+            with e2 -> begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sAVE, e2))
+            end)
+        ) (fun () -> (try
+            let iter : Obj.t ref = ref ((Obj.repr (ImageIO.getImageWritersByFormatName ("jpeg")))) in ();
+            if (not ((Obj.magic !iter)#hasNext ())) then begin
+                ignore ((Obj.magic logUtil)#putF ("Unable to save image to jpeg file type.", (Obj.magic self), commonStrings#sAVE));
+                raise (Java_return (Obj.repr (())))
+            end;
+            writer := Obj.repr ((Obj.magic ((Obj.magic !iter)#next ())));
+            ios := Obj.repr ((ImageIO.createImageOutputStream (file)));
+            ignore ((Obj.magic !writer)#setOutput ((Obj.magic !ios)));
+            let iwp : Obj.t ref = ref ((Obj.repr ((Obj.magic !writer)#getDefaultWriteParam ()))) in ();
+            ignore ((Obj.magic !iwp)#setCompressionMode ((ImageWriteParam.get_mODE_EXPLICIT ())));
+            ignore ((Obj.magic !iwp)#setCompressionQuality (0.95));
+            ignore ((Obj.magic !writer)#write ((Obj.magic 0), (new IIOImage.iIOImage ((Obj.magic bufferedImage), (Obj.magic 0), (Obj.magic 0))), (Obj.magic !iwp)));
+            ignore ((Obj.magic logUtil)#putF (("Wrote Image: " ^ java_string_of (Obj.repr ((file#getAbsolutePath ())))), (Obj.magic self), commonStrings#sAVE))
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sAVE, e))
+        end))
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
 
     initializer
       begin
@@ -73,9 +161,9 @@ let instance = (new imagePersistanceUtil ())
 let get_instance () = instance
 let () = java_register_static "ImagePersistanceUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImagePersistanceUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

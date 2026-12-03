@@ -16,7 +16,6 @@
 (* package org.allbinary.media.image.filter *)
 
 open Allbinary_java [@@warning "-33"]
-[@@@warning "-20"]
 (* import java.io.File *)
 (* import javax.swing.filechooser.FileFilter *)
 
@@ -25,14 +24,13 @@ class imageFileFilter () =
     inherit FileFilter.fileFilter ()
     
 
-    method accept : 'any1. 'any1 -> bool = fun (f) ->
-        let f = Obj.repr f in
+    method accept ((f : java_file)) : bool =
         try
         begin
-        if ((Obj.magic f)#isDirectory ()) then begin
+        if (f#isDirectory ()) then begin
             raise (Java_return (Obj.repr (true)))
         end;
-        let s : string ref = ref (((Obj.magic f)#getName ())) in ();
+        let s : string ref = ref ((f#getName ())) in ();
         let i : int ref = ref ((java_string_last_index_of !s (Obj.repr ('.')))) in ();
         if ((!i > 0) && (!i < ((String.length !s) - 1))) then begin
             let ext : string ref = ref ((String.lowercase_ascii (String.sub !s ((!i + 1)) (String.length !s - ((!i + 1)))))) in ();
@@ -42,7 +40,7 @@ class imageFileFilter () =
         end;
         false
         end
-        with Java_return value -> Obj.obj value [@@warning "-7-20"]
+        with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
     method getDescription () : string =

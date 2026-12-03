@@ -42,9 +42,9 @@ class lineReader ((fileName_arg : string)) =
     val mutable idFile : Obj.t = Obj.repr 0
     method idFile : 'r. 'r = Obj.magic idFile
     method set_idFile : 'v. 'v -> unit = fun value' -> idFile <- Obj.repr value'
-    val mutable idData : Obj.t = Obj.repr 0
-    method idData : 'r. 'r = Obj.magic idData
-    method set_idData : 'v. 'v -> unit = fun value' -> idData <- Obj.repr value'
+    val mutable idData : java_data_input_stream = (Obj.magic 0)
+    method idData = idData
+    method set_idData value' = idData <- value'
     
     
 
@@ -53,12 +53,12 @@ class lineReader ((fileName_arg : string)) =
         begin
         (try
             let nextIndex : int ref = ref ((java_string_index_of_from string (Obj.repr ((CommonSeps.getInstance ())#nEW_LINE)) (index))) in ();
-            if (!nextIndex = (-1)) then begin
+            if (!nextIndex = (- 1)) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "hasNext", e));
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "hasNext", e));
             begin
                 ()
             end;
@@ -72,14 +72,14 @@ class lineReader ((fileName_arg : string)) =
         begin
         (try
             let nextIndex : int ref = ref ((java_string_index_of_from string (Obj.repr ((CommonSeps.getInstance ())#nEW_LINE)) (index))) in ();
-            if (!nextIndex = (-1)) then begin
+            if (!nextIndex = (- 1)) then begin
                 raise (Failure ("next() should have been called first"))
             end;
             let temp : string ref = ref ((String.sub string (index) ((!nextIndex) - (index)))) in ();
             index <- (!nextIndex + 1);
             !temp
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "next", e));
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "next", e));
             begin
                 ()
             end;
@@ -95,16 +95,16 @@ class lineReader ((fileName_arg : string)) =
         string <- "";
         index <- 0;
         idFile <- (Obj.repr (Obj.magic 0));
-        idData <- (Obj.repr (Obj.magic 0));
+        idData <- ((Obj.magic 0) :> java_data_input_stream);
         ();
         (try
             let bytes : int array ref = ref ((Array.make (100000) 0)) in ();
             fileName <- fileName_arg;
             idFile <- Obj.repr ((Obj.obj (java_new "AbFileInputStream" (Obj.repr (fileName_arg)))));
-            ignore ((Obj.magic idFile)#read (!bytes));
+            ignore ((Obj.magic idFile)#read_j1 (!bytes));
             string <- (Obj.obj (java_new "String" (Obj.repr (!bytes))))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (("File: " ^ fileName_arg), self, "LineReader", e));
+            ignore ((Obj.magic logUtil)#put (("File: " ^ fileName_arg), (Obj.magic self), "LineReader", e));
             begin
                 ()
             end

@@ -18,6 +18,8 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicGenerator () =
   object (self)
@@ -30,8 +32,8 @@ class basicGenerator () =
 
     method process ((input : string)) : string =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF ("Processing", self, (self#commonStrings)#pROCESS))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF ("Processing", (Obj.magic self), (self#commonStrings)#pROCESS))
         end;
         input
         end [@@warning "-7"]

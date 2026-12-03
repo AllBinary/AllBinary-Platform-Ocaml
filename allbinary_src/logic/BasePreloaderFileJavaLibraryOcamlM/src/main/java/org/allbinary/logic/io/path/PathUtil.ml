@@ -121,7 +121,7 @@ class pathUtil () =
         let path = ref path in
         begin
         if (not (self#isValidStart (!path))) then begin
-            path := (java_string_of (Obj.repr ((Obj.magic abPathData)#sEPARATOR)) ^ !path)
+            path := ((Obj.magic abPathData)#sEPARATOR ^ !path)
         end;
         !path
         end
@@ -131,7 +131,7 @@ class pathUtil () =
         let path = ref path in
         begin
         if (not (self#isValidEnd (!path))) then begin
-            path := (!path ^ java_string_of (Obj.repr ((Obj.magic abPathData)#sEPARATOR)))
+            path := (!path ^ (Obj.magic abPathData)#sEPARATOR)
         end;
         !path
         end

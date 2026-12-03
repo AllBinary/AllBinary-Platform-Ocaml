@@ -40,9 +40,9 @@ class timeCreatedView ((timeCreated_arg : TimeCreated.timeCreated)) =
         end [@@warning "-20"]
     
 
-    method getTimeCreated () : TimeCreated.timeCreated =
+    method getTimeCreated : 'return. unit -> 'return = fun () ->
         begin
-        (timeCreated :> TimeCreated.timeCreated)
+        (Obj.magic (timeCreated))
         end
     
 

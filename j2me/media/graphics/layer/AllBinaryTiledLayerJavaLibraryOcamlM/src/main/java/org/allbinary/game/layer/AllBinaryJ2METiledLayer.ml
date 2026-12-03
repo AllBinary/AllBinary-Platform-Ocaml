@@ -93,14 +93,14 @@ class allBinaryJ2METiledLayer ((dataId : int), tiledLayer, (mapTwoDArray : int a
     method moveDXY ((dx : int), (dy : int)) : unit =
         begin
         ignore ((Obj.magic tiledLayerP)#move (dx, dy));
-        ignore (super#moveDXY ((-dx), (-dy)))
+        ignore (super#moveDXY ((- dx), (- dy)))
         end [@@warning "-7"]
     
 
     method setPosition ((x : int), (y : int), (z : int)) : unit =
         begin
         ignore ((Obj.magic tiledLayerP)#setPosition (x, y));
-        ignore (super#setPosition ((-x), (-y), z))
+        ignore (super#setPosition ((- x), (- y), z))
         end [@@warning "-7"]
     
 

@@ -33,6 +33,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let nOT_ROOT : string = "This is not the root so it has no file path."
 let get_nOT_ROOT () = nOT_ROOT
@@ -74,7 +76,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         end
     
 
-    method getRootFilePath () : AbPath.abPath =
+    method getRootFilePath : 'return. unit -> 'return = fun () ->
         begin
         let rootAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (nOT_ROOT, (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         let categoryInterface : CategoryInterface.categoryInterface ref = ref (((categoryHierarchyInterface#getRoot ()) :> CategoryInterface.categoryInterface)) in ();
@@ -82,26 +84,26 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
             let rootCategoryPropertiesInterface : RootCategoryPropertiesInterface.rootCategoryPropertiesInterface ref = ref (((Obj.magic (!categoryInterface#getProperties ())) :> RootCategoryPropertiesInterface.rootCategoryPropertiesInterface)) in ();
             rootAbPath := (!rootCategoryPropertiesInterface#getRootFilePath ())
         end;
-        (!rootAbPath :> AbPath.abPath)
+        (Obj.magic (!rootAbPath))
         end
     
 
-    method getFilePath () : AbPath.abPath =
+    method getFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath (((java_string_of (Obj.repr (self#getRootFilePath ()))) ^ (java_string_of (Obj.repr ((self#getProperties ())#getPath ((self#getHierarchy ())))))), ((self#getProperties ())#getFileName ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath (((java_string_of (Obj.repr (self#getRootFilePath ()))) ^ (java_string_of (Obj.repr ((self#getProperties ())#getPath ((self#getHierarchy ())))))), ((self#getProperties ())#getFileName ())))))
         end
     
 
-    method getWebAppPath () : AbPath.abPath =
+    method getWebAppPath : 'return. unit -> 'return = fun () ->
         begin
         let categoryInterface : CategoryInterface.categoryInterface ref = ref (((categoryHierarchyInterface#getRoot ()) :> CategoryInterface.categoryInterface)) in ();
-        (((!categoryInterface#getProperties ())#getWebAppPath ()) :> AbPath.abPath)
+        (Obj.magic (((!categoryInterface#getProperties ())#getWebAppPath ())))
         end
     
 
-    method getPath () : AbPath.abPath =
+    method getPath : 'return. unit -> 'return = fun () ->
         begin
-        ((categoryPropertiesInterface#getPath (categoryHierarchyInterface)) :> AbPath.abPath)
+        (Obj.magic ((categoryPropertiesInterface#getPath (categoryHierarchyInterface))))
         end
     
 
@@ -117,11 +119,11 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         let categoryInterface = Obj.repr categoryInterface in
         begin
         ignore (self#removeDuplicateChild ((Obj.magic categoryInterface)));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF ("adding", self, "addChild"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF ("adding", (Obj.magic self), "addChild"))
         end;
         let childCategoryHierarchyInterface : CategoryHierarchyInterface.categoryHierarchyInterface ref = ref ((((Obj.magic categoryInterface)#getHierarchy ()) :> CategoryHierarchyInterface.categoryHierarchyInterface)) in ();
-        ignore (!childCategoryHierarchyInterface#setParent (self));
+        ignore (!childCategoryHierarchyInterface#setParent ((Obj.magic self)));
         ignore (!childCategoryHierarchyInterface#setRoot (((self#getHierarchy ())#getRoot ())));
         ignore ((Obj.magic categoryInterface)#setHierarchy (!childCategoryHierarchyInterface));
         ignore (typeVector#add (cATEGORY));
@@ -129,9 +131,9 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         end [@@warning "-20"]
     
 
-    method getChildNodes () : BasicArrayList.basicArrayList =
+    method getChildNodes : 'return. unit -> 'return = fun () ->
         begin
-        (childCategoryVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (childCategoryVector))
         end
     
 
@@ -175,7 +177,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         let removalVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let bool_return : bool ref = ref (false) in ();
         let size : int ref = ref ((childCategoryVector#size ())) in ();
-        for index = 0 to !size - 1 do
+        (try for index = 0 to !size - 1 do
             let anyType : Obj.t ref = ref ((Obj.repr (childCategoryVector#get (index)))) in ();
             if ((Obj.repr pROPERTIES) == (Obj.repr (typeVector#get (index)))) then begin
                 let categoryPropertiesInterface_arg : CategoryPropertiesInterface.categoryPropertiesInterface ref = ref (((Obj.magic !anyType) :> CategoryPropertiesInterface.categoryPropertiesInterface)) in ();
@@ -193,7 +195,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
                     raise Java_break
                 end
             end
-        done;
+        done with Java_break -> ());
         (self#removal (!removalVector));
         !bool_return
         end [@@warning "-20"]
@@ -214,9 +216,9 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         with Java_return value -> Obj.obj value
     
 
-    method getProperties () : CategoryPropertiesInterface.categoryPropertiesInterface =
+    method getProperties : 'return. unit -> 'return = fun () ->
         begin
-        (categoryPropertiesInterface :> CategoryPropertiesInterface.categoryPropertiesInterface)
+        (Obj.magic (categoryPropertiesInterface))
         end
     
 
@@ -227,9 +229,9 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         end [@@warning "-20"]
     
 
-    method getHierarchy () : CategoryHierarchyInterface.categoryHierarchyInterface =
+    method getHierarchy : 'return. unit -> 'return = fun () ->
         begin
-        (categoryHierarchyInterface :> CategoryHierarchyInterface.categoryHierarchyInterface)
+        (Obj.magic (categoryHierarchyInterface))
         end
     
 
@@ -243,7 +245,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
     method isValid () : bool =
         try
         begin
-        if (not ((categoryPropertiesInterface#isValid ())#booleanValue ())) then begin
+        if (not (java_boolean_value (Obj.repr (categoryPropertiesInterface#isValid ())))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         let size : int ref = ref ((childCategoryVector#size ())) in ();
@@ -251,12 +253,12 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
             let anyType : Obj.t ref = ref ((Obj.repr (childCategoryVector#get (index)))) in ();
             if ((Obj.repr pROPERTIES) == (Obj.repr (typeVector#get (index)))) then begin
                 let categoryPropertiesInterface_arg : CategoryPropertiesInterface.categoryPropertiesInterface ref = ref (((Obj.magic !anyType) :> CategoryPropertiesInterface.categoryPropertiesInterface)) in ();
-                if (not ((!categoryPropertiesInterface_arg#isValid ())#booleanValue ())) then begin
+                if (not (java_boolean_value (Obj.repr (!categoryPropertiesInterface_arg#isValid ())))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             end else if ((Obj.repr cATEGORY) == (Obj.repr (typeVector#get (index)))) then begin
                 let categoryInterface : CategoryInterface.categoryInterface ref = ref (((Obj.magic !anyType) :> CategoryInterface.categoryInterface)) in ();
-                if (not ((!categoryInterface#isValid ())#booleanValue ())) then begin
+                if (not (java_boolean_value (Obj.repr (!categoryInterface#isValid ())))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             end
@@ -291,17 +293,17 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let categoryVector : BasicArrayList.basicArrayList ref = ref (((categoryPropertiesInterface#toVector ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!categoryVector#add (childCategoryVector));
-        (!categoryVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!categoryVector))
         end
     
 
     method log () : unit =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("Category Name: "));
             ignore (!stringBuffer#append ((categoryPropertiesInterface#getValue ())));
@@ -309,7 +311,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
             ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getPath ())))));
             ignore (!stringBuffer#append ("\nFile Path: "));
             ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getFilePath ())))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "log()"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "log()"))
         end
         end
 
@@ -324,11 +326,11 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         pROPERTIES <- (Obj.obj (java_new "Integer" (Obj.repr (1))));
         cATEGORY <- (Obj.obj (java_new "Integer" (Obj.repr (0))));
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, self, "Category(CategoryPropertiesFactoryInterface)"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), "Category(CategoryPropertiesFactoryInterface)"))
         end;
         categoryPropertiesInterface <- (categoryPropertiesFactoryInterface#getInstance ());
-        categoryHierarchyInterface <- (Obj.magic (new CategoryHierarchy.categoryHierarchy (self, self)));
+        categoryHierarchyInterface <- (Obj.magic (new CategoryHierarchy.categoryHierarchy ((Obj.magic self), (Obj.magic self))));
         (self#log ())
       end
   end [@@warning "-20"]

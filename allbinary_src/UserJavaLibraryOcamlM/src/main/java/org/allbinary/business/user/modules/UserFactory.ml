@@ -16,6 +16,7 @@
 (* package org.allbinary.business.user.modules *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 (* import org.allbinary.business.user.UserFactoryInterface *)
 (* import org.allbinary.business.user.UserInterface *)
@@ -25,9 +26,9 @@ class userFactory () =
     
     
 
-    method getInstance ((hashMap : java_hash_map)) : UserInterface.userInterface =
+    method getInstance : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
         begin
-        ((Obj.obj (java_new "User" (Obj.repr (hashMap)))) :> UserInterface.userInterface)
+        (Obj.magic ((Obj.obj (java_new "User" (Obj.repr (hashMap))))))
         end
 
     initializer

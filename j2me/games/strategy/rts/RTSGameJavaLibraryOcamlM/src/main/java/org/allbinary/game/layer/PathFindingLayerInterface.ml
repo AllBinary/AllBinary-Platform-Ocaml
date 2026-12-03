@@ -28,12 +28,12 @@ class virtual pathFindingLayerInterface =
     inherit GameKeyEventSourceInterface.gameKeyEventSourceInterface
     inherit GroupInterfaceCompositeInterface.groupInterfaceCompositeInterface
     inherit DestroyableInterface.destroyableInterface
-    method virtual getEndGeographicMapCellPositionList : unit -> BasicArrayList.basicArrayList
+    method virtual getEndGeographicMapCellPositionList : 'return . unit -> 'return
     method virtual shouldHandleStartSameAsEnd : unit -> bool
-    method virtual getGeographicMapCellPositionArea : unit -> GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase
-    method virtual getHudPaintable : unit -> SelectionHudPaintable.selectionHudPaintable
+    method virtual getGeographicMapCellPositionArea : 'return . unit -> 'return
+    method virtual getHudPaintable : 'return . unit -> 'return
     method virtual handleCost : 'any1 . 'any1 -> unit
-    method virtual getParentLayer : unit -> Obj.t
+    method virtual getParentLayer : 'return . unit -> 'return
     method virtual getRTSLayer2LogHelper : 'return . unit -> 'return
     method virtual setTarget : 'any1 . 'any1 -> unit
   end

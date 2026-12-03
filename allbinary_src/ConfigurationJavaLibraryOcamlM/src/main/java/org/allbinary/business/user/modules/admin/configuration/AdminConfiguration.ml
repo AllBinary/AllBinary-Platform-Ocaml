@@ -48,8 +48,8 @@ class adminConfiguration () =
 
     method getFormData ((storeHashMap : java_hash_map)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "getFormData"));
-        (self#setContextConfigurationInterface ((Obj.magic (new ContextConfiguration.contextConfiguration (storeHashMap)))))
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getFormData"));
+        (self#setContextConfigurationInterface ((Obj.magic (ContextConfiguration.new_contextConfiguration_1 (storeHashMap)))))
         end
     
 
@@ -61,9 +61,9 @@ class adminConfiguration () =
         end
     
 
-    method getContextConfigurationInterface () : ContextConfigurationInterface.contextConfigurationInterface =
+    method getContextConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (contextConfigurationInterface :> ContextConfigurationInterface.contextConfigurationInterface)
+        (Obj.magic (contextConfigurationInterface))
         end
     
 
@@ -79,11 +79,21 @@ class adminConfiguration () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         ();
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         contextConfigurationInterface <- ((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ((AdminConfigurationData.get_cONTEXTNAME ())))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "AdminConfiguration" (fun arguments -> Obj.repr (new adminConfiguration (Obj.obj arguments)))
+let new_adminConfiguration_1_HttpServletRequest (request) =
+  let self = new adminConfiguration () in
+        ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+        (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
+  self [@@warning "-26-27"]
+let new_adminConfiguration_1_HashMap ((storeHashMap : java_hash_map)) =
+  let self = new adminConfiguration () in
+        ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+        (self#getFormData (storeHashMap));
+  self [@@warning "-26-27"]
 
 

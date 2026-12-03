@@ -70,15 +70,15 @@ class categoryHierarchy ((rootCategoryInterface_arg : CategoryInterface.category
         end [@@warning "-20"]
     
 
-    method getRoot () : CategoryInterface.categoryInterface =
+    method getRoot : 'return. unit -> 'return = fun () ->
         begin
-        (rootCategoryInterface :> CategoryInterface.categoryInterface)
+        (Obj.magic (rootCategoryInterface))
         end
     
 
-    method getParent () : CategoryInterface.categoryInterface =
+    method getParent : 'return. unit -> 'return = fun () ->
         begin
-        (parentCategoryInterface :> CategoryInterface.categoryInterface)
+        (Obj.magic (parentCategoryInterface))
         end
 
     initializer

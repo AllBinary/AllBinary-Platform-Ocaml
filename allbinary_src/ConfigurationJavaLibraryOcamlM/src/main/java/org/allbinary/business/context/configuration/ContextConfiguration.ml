@@ -38,9 +38,9 @@ class contextConfiguration () =
     
     
 
-    method getEmailServerConfigurationInterface () : EmailServerConfigurationInterface.emailServerConfigurationInterface =
+    method getEmailServerConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (emailServerConfigurationInterface :> EmailServerConfigurationInterface.emailServerConfigurationInterface)
+        (Obj.magic (emailServerConfigurationInterface))
         end
     
 
@@ -56,11 +56,17 @@ class contextConfiguration () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         emailServerConfigurationInterface <- ((Obj.magic 0) :> EmailServerConfigurationInterface.emailServerConfigurationInterface);
         ();
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "ContextConfiguration"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "ContextConfiguration"));
         (self#setEmailServerConfigurationInterface ((Obj.magic (new EmailServerConfiguration.emailServerConfiguration ()))))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "ContextConfiguration" (fun arguments -> Obj.repr (new contextConfiguration (Obj.obj arguments)))
+let rec new_contextConfiguration_1 ((hashMap : java_hash_map)) =
+  let self = new contextConfiguration () in
+        ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), "ContextConfiguration(HashMap)"));
+        (self#setEmailServerConfigurationInterface ((Obj.magic (new EmailServerConfiguration.emailServerConfiguration (hashMap)))));
+  self
+let () = java_register_constructor "ContextConfiguration:1" (fun arguments -> Obj.repr (new_contextConfiguration_1 (Obj.obj arguments)))
 
 

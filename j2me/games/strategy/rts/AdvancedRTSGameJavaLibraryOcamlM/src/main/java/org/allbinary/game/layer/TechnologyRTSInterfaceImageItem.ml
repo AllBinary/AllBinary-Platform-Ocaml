@@ -90,18 +90,18 @@ class technologyRTSInterfaceImageItem ((label : string), img, (layout : int), (a
         if ((Obj.repr (Obj.magic !image)) != (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
             imageHeight := ((Obj.magic !image)#getHeight ())
         end;
-        adjustedCostLabelY <- (((-(self#yOffset)) + !imageHeight) - ((3 * !fontHeight)));
-        adjustedCostY <- (((-(self#yOffset)) + !imageHeight) - ((2 * !fontHeight)));
+        adjustedCostLabelY <- (((- (self#yOffset)) + !imageHeight) - ((3 * !fontHeight)));
+        adjustedCostY <- (((- (self#yOffset)) + !imageHeight) - ((2 * !fontHeight)));
         adjustedCostX <- (2 + (((String.length dOLLAR) * ((!fontHeight - 1)))));
-        adjustedLevelY <- (((-(self#yOffset)) + !imageHeight) - !fontHeight);
+        adjustedLevelY <- (((- (self#yOffset)) + !imageHeight) - !fontHeight);
         adjustedLevelX <- (2 + (((String.length lEVEL) * ((!fontHeight - 1)))));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     
 
-    method getRtsInterface () : RTSInterface.rTSInterface =
+    method getRtsInterface : 'return. unit -> 'return = fun () ->
         begin
-        (rtsInterface :> RTSInterface.rTSInterface)
+        (Obj.magic (rtsInterface))
         end [@@warning "-7"]
     
 
@@ -132,7 +132,7 @@ class technologyRTSInterfaceImageItem ((label : string), img, (layout : int), (a
         lEVEL <- "Level";
         cOST <- "Cost";
         dOLLAR <- "$";
-        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor (self)) :> MyFontProcessor.myFontProcessor);
+        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         costString <- ((CharArrayFactory.getInstance ())#getZeroCharArray ());
         costLength <- 0;
         levelString <- ((CharArrayFactory.getInstance ())#getZeroCharArray ());

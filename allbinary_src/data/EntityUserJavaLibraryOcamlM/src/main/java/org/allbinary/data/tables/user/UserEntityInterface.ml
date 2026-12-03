@@ -27,12 +27,12 @@ open Allbinary_java [@@warning "-33"]
 class virtual userEntityInterface =
   object
     inherit BasicDataTableInterface.basicDataTableInterface
-    method virtual getAdministrators : unit -> BasicArrayList.basicArrayList
-    method virtual getStoreManagers : 'any1 . 'any1 -> BasicArrayList.basicArrayList
-    method virtual getCustomers : unit -> BasicArrayList.basicArrayList
-    method virtual getUsersWithRole : 'any1 . 'any1 -> BasicArrayList.basicArrayList
-    method virtual getUsers : 'any1 . 'any1 -> BasicArrayList.basicArrayList
-    method virtual getUser : string -> UserInterface.userInterface
+    method virtual getAdministrators : 'return . unit -> 'return
+    method virtual getStoreManagers : 'any1 'return . 'any1 -> 'return
+    method virtual getCustomers : 'return . unit -> 'return
+    method virtual getUsersWithRole : 'any1 'return . 'any1 -> 'return
+    method virtual getUsers : 'any1 'return . 'any1 -> 'return
+    method virtual getUser : 'return . string -> 'return
     method virtual login : string * string -> string
     method virtual deleteWhere : string * string -> unit
     method virtual insert : 'any1 . 'any1 -> unit

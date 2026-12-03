@@ -31,6 +31,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class billingAddressesView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -63,11 +65,11 @@ class billingAddressesView ((transformInfoInterface : TransformInfoInterface.tra
                 let streetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic (streetAddresses#get (index))) :> StreetAddress.streetAddress)) in ();
                 ignore ((Obj.magic !billingAddressesNode)#appendChild ((!streetAddress#toXmlNode ((Obj.magic document)))))
             done;
-            ignore ((Obj.magic !billingAddressesNode)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (StreetAddressData.get_nUMBEROFADDRESSES ()), (java_string_of (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr ((streetAddresses#size ())))))))))));
+            ignore ((Obj.magic !billingAddressesNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (StreetAddressData.get_nUMBEROFADDRESSES ()), (java_string_of (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr ((streetAddresses#size ())))))))))));
             (Obj.magic ((Obj.magic !billingAddressesNode)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xSLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "toXmlNode", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -76,7 +78,7 @@ class billingAddressesView ((transformInfoInterface : TransformInfoInterface.tra
 
     method addDomNodeInterfaces () : unit =
         begin
-        ignore (self#addDomNodeInterface ((Obj.magic self)))
+        ignore (self#addDomNodeInterface ((Obj.magic (Obj.magic self))))
         end [@@warning "-7"]
     
 
@@ -86,8 +88,8 @@ class billingAddressesView ((transformInfoInterface : TransformInfoInterface.tra
             (self#addDomNodeInterfaces ());
             (super#view ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)

@@ -38,6 +38,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class customizersView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -71,13 +73,13 @@ class customizersView ((transformInfoInterface : TransformInfoInterface.transfor
             ignore (Arrays.sort (!objectArray, (new StringComparator.stringComparator ())));
             for index = 0 to (Array.length !objectArray) - 1 do
                 let viewName : string ref = ref ((Obj.magic !objectArray.(index))) in ();
-                let viewNameNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (TransformTemplateCustomizerData.get_nAME ()), !viewName, ((TransformTemplateCustomizerUtil.getInstance ())#getPageNameHack (!viewName, ((self#getWeblisketSession ())#getStoreName ()))))))) in ();
+                let viewNameNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j4 ((Obj.magic document), (TransformTemplateCustomizerData.get_nAME ()), !viewName, ((TransformTemplateCustomizerUtil.getInstance ())#getPageNameHack (!viewName, ((self#getWeblisketSession ())#getStoreName ()))))))) in ();
                 ignore ((Obj.magic !node)#appendChild ((Obj.magic !viewNameNode)))
             done;
             (Obj.magic ((Obj.magic !node)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xSLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, self, "toXmlNode", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -86,7 +88,7 @@ class customizersView ((transformInfoInterface : TransformInfoInterface.transfor
 
     method addDomNodeInterfaces () : unit =
         begin
-        ignore (self#addDomNodeInterface ((Obj.magic self)))
+        ignore (self#addDomNodeInterface ((Obj.magic (Obj.magic self))))
         end [@@warning "-7"]
     
 
@@ -96,8 +98,8 @@ class customizersView ((transformInfoInterface : TransformInfoInterface.transfor
             (self#addDomNodeInterfaces ());
             (super#view ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)

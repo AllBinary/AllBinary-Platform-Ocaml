@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual advertisementCampaignsInterface =
   object
     method virtual add : 'any1 . 'any1 -> unit
-    method virtual get : int -> AdvertisementInterface.advertisementInterface
+    method virtual get : 'return . int -> 'return
     method virtual size : unit -> int
     method virtual isEnabled : unit -> bool
   end

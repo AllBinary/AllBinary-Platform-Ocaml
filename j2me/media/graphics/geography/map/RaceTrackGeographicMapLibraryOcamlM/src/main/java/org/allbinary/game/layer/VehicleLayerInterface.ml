@@ -27,17 +27,17 @@ class virtual vehicleLayerInterface =
   object
     inherit LayerInterface.layerInterface
     inherit VehiclePropertiesCompositeInterface.vehiclePropertiesCompositeInterface
-    method virtual getGameKeyEventList : unit -> BasicArrayList.basicArrayList
-    method virtual getSpeedBasicDecimal : unit -> BasicDecimal.basicDecimal
+    method virtual getGameKeyEventList : 'return . unit -> 'return
+    method virtual getSpeedBasicDecimal : 'return . unit -> 'return
     method virtual isReadyForExplosion : unit -> bool
-    method virtual getRotationAnimationInterface : unit -> RotationAnimation.rotationAnimation
+    method virtual getRotationAnimationInterface : 'return . unit -> 'return
     method virtual setRotationAnimationInterface : 'any1 . 'any1 -> unit
     method virtual isDestroyed : unit -> bool
     method virtual isFinish : unit -> bool
     method virtual getFinalPosition : unit -> int
     method virtual handleFinish : unit -> unit
-    method virtual getGeographicMapCellPositionTracking : unit -> GeographicMapCellPositionTracking.geographicMapCellPositionTracking
-    method virtual getGeographicMapCellHistoryArray : unit -> GeographicMapCellHistory.geographicMapCellHistory array
+    method virtual getGeographicMapCellPositionTracking : 'return . unit -> 'return
+    method virtual getGeographicMapCellHistoryArray : 'return . unit -> 'return
     method virtual setGeographicMapCellHistoryArray : GeographicMapCellHistory.geographicMapCellHistory array -> unit
   end
 

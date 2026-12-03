@@ -23,7 +23,7 @@ class virtual colorAtActionScriptConditionInterface =
   object
     method virtual getPoint : 'return . unit -> 'return
     method virtual setPoint : 'any1 . 'any1 -> unit
-    method virtual getColorRangeInterface : unit -> ColorRangeInterface.colorRangeInterface
+    method virtual getColorRangeInterface : 'return . unit -> 'return
     method virtual setColorRangeInterface : 'any1 . 'any1 -> unit
     method virtual log : unit -> unit
   end

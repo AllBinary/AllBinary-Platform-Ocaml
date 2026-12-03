@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 
 
-let getInstance : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> UserEmailEventListenerInterface.userEmailEventListenerInterface = fun (abeClientInformation, userEmailEventConfigurationInterface, userInterface) ->
+let getInstance : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (abeClientInformation, userEmailEventConfigurationInterface, userInterface) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         let userEmailEventConfigurationInterface = Obj.repr userEmailEventConfigurationInterface in
         let userInterface = Obj.repr userInterface in
@@ -32,7 +32,7 @@ let getInstance : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> UserEmailEventList
         let classes : string array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
         !classes.(0) <- "UserInterface";
         !params.(0) <- (Obj.repr ((Obj.magic (Obj.magic userInterface))));
-        ((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), ((Obj.magic userEmailEventConfigurationInterface)#getEventListenerClassPath ()), !classes, !params))) :> UserEmailEventListenerInterface.userEmailEventListenerInterface)
+        (Obj.magic ((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), ((Obj.magic userEmailEventConfigurationInterface)#getEventListenerClassPath ()), !classes, !params)))))
         end [@@warning "-20"]
 
 let () = java_register_static "UserEmailEventListenerFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

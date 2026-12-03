@@ -98,6 +98,7 @@ class basicUserRole ((aRole : string), (aDisplayValue : string), (a_int_RoleId :
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jsuper_4 ((aRole : string), (a_int_RoleId : int), (aSessionTimeout : int), (aSessionInactivityTimeout : int)) = (aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout) [@@warning "-27-32"]
 let () = java_register_constructor "BasicUserRole" (fun arguments -> Obj.repr (new basicUserRole (Obj.obj arguments)))
 let rec new_basicUserRole_4 ((aRole : string), (a_int_RoleId : int), (aSessionTimeout : int), (aSessionInactivityTimeout : int)) = new basicUserRole (aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
 let () = java_register_constructor "BasicUserRole:4" (fun arguments -> Obj.repr (new_basicUserRole_4 (Obj.obj arguments)))

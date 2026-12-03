@@ -33,7 +33,7 @@ class openGLESImageProcessor () =
     method rotate : 'any1. 'any1 * float -> unit = fun (gl, (angle : float)) ->
         let gl = Obj.repr gl in
         begin
-        ignore ((Obj.magic gl)#glRotatef ((-.angle), 0, 0, 1))
+        ignore ((Obj.magic gl)#glRotatef ((-. angle), 0, 0, 1))
         end [@@warning "-20"]
     
 
@@ -60,9 +60,9 @@ let instance = (new openGLESImageProcessor ())
 let get_instance () = instance
 let () = java_register_static "OpenGLESImageProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "OpenGLESImageProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

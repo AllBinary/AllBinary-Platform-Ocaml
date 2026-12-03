@@ -21,6 +21,7 @@ let currentFrame : int ref = ref (0)
 let get_currentFrame () = !currentFrame
 let set_currentFrame value' = currentFrame := value'
 let () = java_register_static "ProcessingFrameIndexFactory.get_currentFrame" (fun _ -> Obj.repr (get_currentFrame ()))
+let () = java_register_static "ProcessingFrameIndexFactory.set_currentFrame" (fun value' -> set_currentFrame (Obj.obj value'); Obj.repr ())
 
 let next () : int =
         begin

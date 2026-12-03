@@ -48,15 +48,24 @@ class advertisementAreaConstraints (document) =
         begin
         twoDimensionConstraintsInterface <- (Obj.magic twoDimensionConstraintsInterface_arg)
         end [@@warning "-20"]
+
+    method getTwoDimensionContraints_j1 : 'any1. 'any1 -> unit = fun (twoDimensionConstraintsInterface_arg) ->
+        let twoDimensionConstraintsInterface_arg = Obj.repr twoDimensionConstraintsInterface_arg in
+        begin
+        twoDimensionConstraintsInterface <- (Obj.magic twoDimensionConstraintsInterface_arg)
+        end [@@warning "-20"]
     
 
-    method getDisplayInBrowserContraints () : DisplayInBrowserContraintsInterface.displayInBrowserContraintsInterface =
+    method getDisplayInBrowserContraints : 'return. unit -> 'return = fun () ->
         begin
-        (displayInBrowserContraintsInterface :> DisplayInBrowserContraintsInterface.displayInBrowserContraintsInterface)
+        (Obj.magic (displayInBrowserContraintsInterface))
         end
     
 
-    (* Java overload getTwoDimensionContraints() is not converted: OCaml has one method per name *)
+    method getTwoDimensionContraints_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic (twoDimensionConstraintsInterface))
+        end
 
     initializer
       begin
@@ -64,8 +73,8 @@ class advertisementAreaConstraints (document) =
         ();
         ();
         let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((AdvertisementAreaData.getInstance ())#nAME, (document#getChildNodes ()))))) in ();
-        displayInBrowserContraintsInterface <- (new DisplayInBrowserContraints.displayInBrowserContraints ((Obj.magic !node)));
-        twoDimensionConstraintsInterface <- (new TwoDimensionalConstraint.twoDimensionalConstraint ((Obj.magic !node)))
+        displayInBrowserContraintsInterface <- ((new DisplayInBrowserContraints.displayInBrowserContraints ((Obj.magic !node))) :> DisplayInBrowserContraintsInterface.displayInBrowserContraintsInterface);
+        twoDimensionConstraintsInterface <- ((new TwoDimensionalConstraint.twoDimensionalConstraint ((Obj.magic !node))) :> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface)
       end
   end
 let () = java_register_constructor "AdvertisementAreaConstraints" (fun arguments -> Obj.repr (new advertisementAreaConstraints (Obj.obj arguments)))

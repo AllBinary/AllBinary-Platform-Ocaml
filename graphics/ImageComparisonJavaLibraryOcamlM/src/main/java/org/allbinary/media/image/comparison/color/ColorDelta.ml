@@ -23,7 +23,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 
 
-(* Java overload getKey(INT, INT) is not converted: OCaml has one method per name *)
+let getKey ((rgb1_arg : int), (rgb2_arg : int)) : Obj.t =
+        begin
+        (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((string_of_int (rgb1_arg))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#append ((string_of_int (rgb2_arg))))))))
+        end
+
+let () = java_register_static "ColorDelta.getKey" (fun arguments -> Obj.repr (getKey (Obj.obj arguments)))
 class colorDelta ((rgb1_arg : int), (rgb2_arg : int)) =
   object (self)
     val mutable rgb1 : int = 0
@@ -81,7 +86,7 @@ class colorDelta ((rgb1_arg : int), (rgb2_arg : int)) =
         ();
         (self#setRgb1 (rgb1_arg));
         (self#setRgb2 (rgb2_arg));
-        key <- (getKey (rgb1_arg, rgb2_arg))
+        key <- (Obj.repr ((getKey (rgb1_arg, rgb2_arg))))
       end
   end
 let () = java_register_constructor "ColorDelta" (fun arguments -> Obj.repr (new colorDelta (Obj.obj arguments)))

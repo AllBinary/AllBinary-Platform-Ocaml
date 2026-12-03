@@ -115,7 +115,7 @@ and main ((_args : string array)) : unit =
         let permutationVisitor : IntPermutationVisitor.intPermutationVisitor ref = ref (((new IntPermutationVisitor.intPermutationVisitor (!data)) :> IntPermutationVisitor.intPermutationVisitor)) in ();
         let oRIGINAL_DATA_LABEL : string ref = ref ("Original Data: ") in ();
         (print_string (java_string_of (Obj.repr (!oRIGINAL_DATA_LABEL))));
-        ignore (!permutationVisitor#print (!data, (new StringMaker.stringMaker ())));
+        ignore (!permutationVisitor#print_j2 (!data, (new StringMaker.stringMaker ())));
         ignore ((getInstance ())#generate (!data, !permutationVisitor))
         end
 let () = java_register_static "OrderedIntArrayPermutationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

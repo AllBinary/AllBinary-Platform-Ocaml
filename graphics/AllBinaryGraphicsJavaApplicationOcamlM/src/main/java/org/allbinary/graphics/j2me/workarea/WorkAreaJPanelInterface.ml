@@ -17,6 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
+(* import java.awt.event.KeyListener *)
 
 class virtual workAreaJPanelInterface =
   object

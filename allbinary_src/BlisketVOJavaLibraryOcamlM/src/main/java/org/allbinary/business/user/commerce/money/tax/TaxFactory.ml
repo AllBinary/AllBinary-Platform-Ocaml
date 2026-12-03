@@ -39,9 +39,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class taxFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -54,7 +56,47 @@ class taxFactory () =
     
     
 
-    (* Java overload getInstance(AbeClientInformationInterface, StoreFrontInterface) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (abeClientInformation, storeFrontInterface) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        let storeFrontInterface = Obj.repr storeFrontInterface in
+        try
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
+        ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
+        ignore (!stringBuffer#append (((Obj.magic storeFrontInterface)#getName ())));
+        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        ignore (!stringBuffer#append ("generic"));
+        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        ignore (!stringBuffer#append ("taxes"));
+        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        let abPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), tAXATIONFILENAME)) :> AbPath.abPath)) in ();
+        let transformInfoObjectConfigData : TransformInfoObjectConfigData.transformInfoObjectConfigData ref = ref (((TransformInfoObjectConfigData.getInstance ()) :> TransformInfoObjectConfigData.transformInfoObjectConfigData)) in ();
+        let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr (!transformInfoObjectConfigData#uNCRYPTED_EXTENSION, !transformInfoObjectConfigData#eNCRYPTED_EXTENSION))))#get (!abPath))) in ();
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!data)))) in ();
+        let taxNameNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((TaxData.get_nAME ()))))) in ();
+        for index = 0 to ((Obj.magic !taxNameNodeList)#getLength ()) - 1 do
+            let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !taxNameNodeList)#item (index)))) in ();
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !node)#getChildNodes ()))) in ();
+            if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
+                let classNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DynamicObjectData.get_nAME ()), (Obj.magic !nodeList))))) in ();
+                if ((Obj.magic !classNameNode) != (Obj.magic 0)) then begin
+                    let className : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !classNameNode)))) in ();
+                    raise (Java_return (Obj.repr ((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !className))))))
+                end else begin
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+                        ignore ((Obj.magic logUtil)#putF ("Class Node Null", (Obj.magic self), commonStrings#gET_INSTANCE))
+                    end
+                end
+            end else begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Tax Name Node Node Children", (Obj.magic self), commonStrings#gET_INSTANCE))
+                end
+            end
+        done;
+        (Obj.magic ((Obj.magic (new SimpleStateTaxModule.simpleStateTaxModule ()))))
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
 
     initializer
       begin
@@ -71,9 +113,9 @@ let instance = (new taxFactory ())
 let get_instance () = instance
 let () = java_register_static "TaxFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TaxFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

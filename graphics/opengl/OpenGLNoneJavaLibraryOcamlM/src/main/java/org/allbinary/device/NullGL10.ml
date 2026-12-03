@@ -132,9 +132,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glDeleteTextures_j3 ((_n : int), (_textures : int array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glDeleteTextures(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method glDeleteTextures_j2 : 'any2. int * 'any2 -> unit = fun ((_n : int), _textures) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glDepthFunc ((_func : int)) : unit =
@@ -213,9 +221,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glFogfv_j3 ((_pname : int), (_params : float array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glFogfv(INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glFogfv_j2 : 'any2. int * 'any2 -> unit = fun ((_pname : int), _params) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glFrontFace ((_mode : int)) : unit =
@@ -234,9 +250,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glGenTextures_j3 ((_n : int), (_textures : int array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glGenTextures(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method glGenTextures_j2 : 'any2. int * 'any2 -> unit = fun ((_n : int), _textures) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glGetError () : int =
@@ -249,9 +273,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glGetIntegerv_j3 ((_pname : int), (_params : int array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glGetIntegerv(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method glGetIntegerv_j2 : 'any2. int * 'any2 -> unit = fun ((_pname : int), _params) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glGetString ((_name : int)) : string =
@@ -276,9 +308,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glLightModelfv_j3 ((_pname : int), (_params : float array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glLightModelfv(INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glLightModelfv_j2 : 'any2. int * 'any2 -> unit = fun ((_pname : int), _params) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glLightf ((_light : int), (_pname : int), (_param : float)) : unit =
@@ -291,9 +331,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glLightfv_j4 ((_light : int), (_pname : int), (_params : float array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glLightfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glLightfv_j3 : 'any3. int * int * 'any3 -> unit = fun ((_light : int), (_pname : int), _params) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glLineWidth ((_width : float)) : unit =
@@ -312,9 +360,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glLoadMatrixf_j2 ((_m : float array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glLoadMatrixf(FloatBuffer) is not converted: OCaml has one method per name *)
+    method glLoadMatrixf_j1 : 'any1. 'any1 -> unit = fun (_m) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glLogicOp ((_opcode : int)) : unit =
@@ -333,9 +389,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glMaterialfv_j4 ((_face : int), (_pname : int), (_params : float array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glMaterialfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glMaterialfv_j3 : 'any3. int * int * 'any3 -> unit = fun ((_face : int), (_pname : int), _params) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glMatrixMode ((_mode : int)) : unit =
@@ -348,9 +412,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glMultMatrixf_j2 ((_m : float array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glMultMatrixf(FloatBuffer) is not converted: OCaml has one method per name *)
+    method glMultMatrixf_j1 : 'any1. 'any1 -> unit = fun (_m) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glMultiTexCoord4f ((_target : int), (_s : float), (_t : float), (_r : float), (_q : float)) : unit =
@@ -489,9 +561,17 @@ class nullGL10 () =
         begin
         ()
         end
+
+    method glTexEnvfv_j4 ((_target : int), (_pname : int), (_params : float array), (_offset : int)) : unit =
+        begin
+        ()
+        end
     
 
-    (* Java overload glTexEnvfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method glTexEnvfv_j3 : 'any3. int * int * 'any3 -> unit = fun ((_target : int), (_pname : int), _params) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method glTexImage2D : 'any9. int * int * int * int * int * int * int * int * 'any9 -> unit = fun ((_target : int), (_level : int), (_internalformat : int), (_width : int), (_height : int), (_border : int), (_format : int), (_type_ : int), _pixels) ->

@@ -35,9 +35,9 @@ class pathFindingNode ((parent_arg : Obj.t), (geographicMapCellPosition_arg : Ge
     
     
 
-    method getParentP () =
+    method getParentP : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic parent)
+        (Obj.magic ((Obj.magic parent)))
         end
     
 
@@ -69,7 +69,7 @@ class pathFindingNode ((parent_arg : Obj.t), (geographicMapCellPosition_arg : Ge
         parent <- (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT);
         geographicMapCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
         ();
-        parent <- parent_arg;
+        parent <- (Obj.repr (parent_arg));
         (self#setGeographicMapCellPositionP (geographicMapCellPosition_arg));
         if ((Obj.repr geographicMapCellPosition) == (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
             raise (Failure ("No GeographicMapCellPosition"))

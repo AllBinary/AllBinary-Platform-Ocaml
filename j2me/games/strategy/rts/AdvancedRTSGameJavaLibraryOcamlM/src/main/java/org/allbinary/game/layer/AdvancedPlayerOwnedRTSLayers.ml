@@ -127,45 +127,45 @@ class advancedPlayerOwnedRTSLayers () =
         end [@@warning "-7-20"]
     
 
-    method getUnitsList () : BasicArrayList.basicArrayList =
+    method getUnitsList : 'return. unit -> 'return = fun () ->
         begin
-        (unitsList :> BasicArrayList.basicArrayList)
+        (Obj.magic (unitsList))
         end [@@warning "-7"]
     
 
-    method getWaypointsList () : BasicArrayList.basicArrayList =
+    method getWaypointsList : 'return. unit -> 'return = fun () ->
         begin
-        (waypointsList :> BasicArrayList.basicArrayList)
+        (Obj.magic (waypointsList))
         end [@@warning "-7"]
     
 
-    method getBaseList () : BasicArrayList.basicArrayList =
+    method getBaseList : 'return. unit -> 'return = fun () ->
         begin
-        (baseList :> BasicArrayList.basicArrayList)
+        (Obj.magic (baseList))
         end [@@warning "-7"]
     
 
-    method getGarrisonList () : BasicArrayList.basicArrayList =
+    method getGarrisonList : 'return. unit -> 'return = fun () ->
         begin
-        (garrisonList :> BasicArrayList.basicArrayList)
+        (Obj.magic (garrisonList))
         end [@@warning "-7"]
     
 
-    method getHouseList () : BasicArrayList.basicArrayList =
+    method getHouseList : 'return. unit -> 'return = fun () ->
         begin
-        (houseList :> BasicArrayList.basicArrayList)
+        (Obj.magic (houseList))
         end [@@warning "-7"]
     
 
-    method getLabList () : BasicArrayList.basicArrayList =
+    method getLabList : 'return. unit -> 'return = fun () ->
         begin
-        (labList :> BasicArrayList.basicArrayList)
+        (Obj.magic (labList))
         end [@@warning "-7"]
     
 
-    method getFactoryList () : BasicArrayList.basicArrayList =
+    method getFactoryList : 'return. unit -> 'return = fun () ->
         begin
-        (factoryList :> BasicArrayList.basicArrayList)
+        (Obj.magic (factoryList))
         end [@@warning "-7"]
     
 
@@ -215,9 +215,9 @@ class advancedPlayerOwnedRTSLayers () =
         end [@@warning "-7"]
     
 
-    method getBuildingList () : BasicArrayList.basicArrayList =
+    method getBuildingList : 'return. unit -> 'return = fun () ->
         begin
-        (buildingList :> BasicArrayList.basicArrayList)
+        (Obj.magic (buildingList))
         end [@@warning "-7"]
 
     initializer

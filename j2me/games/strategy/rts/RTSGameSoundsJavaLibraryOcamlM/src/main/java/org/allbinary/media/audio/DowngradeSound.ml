@@ -32,14 +32,15 @@ class downgradeSound () =
   end
 let () = java_register_constructor "DowngradeSound" (fun arguments -> Obj.repr (new downgradeSound (Obj.obj arguments)))
 
-let soundInterface : Obj.t ref = ref ((Obj.repr (new downgradeSound ())))
-let get_soundInterface () = Obj.magic !soundInterface
-let set_soundInterface value' = soundInterface := Obj.repr value'
+let soundInterface : Sound.sound ref = ref (((new downgradeSound ()) :> Sound.sound))
+let get_soundInterface () = !soundInterface
+let set_soundInterface value' = soundInterface := value'
 let () = java_register_static "DowngradeSound.get_soundInterface" (fun _ -> Obj.repr (get_soundInterface ()))
+let () = java_register_static "DowngradeSound.set_soundInterface" (fun value' -> set_soundInterface (Obj.obj value'); Obj.repr ())
 
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic !soundInterface)))
+        (Obj.magic (!soundInterface))
         end
 let () = java_register_static "DowngradeSound.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

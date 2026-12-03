@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual tableMappingInterface =
   object
     method virtual getKey : unit -> Obj.t
-    method virtual toVector : unit -> BasicArrayList.basicArrayList
+    method virtual toVector : 'return . unit -> 'return
     method virtual toHashMap : unit -> java_hash_map
   end
 

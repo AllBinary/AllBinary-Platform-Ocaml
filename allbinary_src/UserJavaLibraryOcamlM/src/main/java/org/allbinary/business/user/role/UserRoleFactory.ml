@@ -34,6 +34,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.modules.customer.subscriber.SubscriberUserFactory *)
 (* import org.allbinary.business.user.modules.customer.wholesale.WholesaleUserFactory *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "UserRoleFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "UserRoleFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class userRoleFactory () =
   object
     val mutable basicUserRoleFactory : BasicUserRoleFactory.basicUserRoleFactory = (Obj.magic 0)
@@ -94,36 +99,34 @@ class userRoleFactory () =
     initializer
       begin
         basicUserRoleFactory <- ((BasicUserRoleFactory.getInstance ()) :> BasicUserRoleFactory.basicUserRoleFactory);
-        iNSTALLER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#iNSTALLER, (Obj.magic 0))) :> UserRole.userRole);
-        aDMINISTRATOR <- ((new UserRoleB.userRoleB (basicUserRoleFactory#aDMINISTRATOR, (new AdminUserFactory.adminUserFactory ()))) :> UserRole.userRole);
-        cUSTOMER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#cUSTOMER, (new UserFactory.userFactory ()))) :> UserRole.userRole);
-        sUBSCRIBERCUSTOMER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#sUBSCRIBERCUSTOMER, (new SubscriberUserFactory.subscriberUserFactory ()))) :> UserRole.userRole);
-        wHOLESALECUSTOMER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#wHOLESALECUSTOMER, (new WholesaleUserFactory.wholesaleUserFactory ()))) :> UserRole.userRole);
-        sTOREMANAGER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#sTOREMANAGER, (new StoreAdminUserFactory.storeAdminUserFactory ()))) :> UserRole.userRole);
-        pRODUCTMANAGER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#pRODUCTMANAGER, (new ProductStoreAdminUserFactory.productStoreAdminUserFactory ()))) :> UserRole.userRole);
-        cUSTOMERMANAGER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#cUSTOMERMANAGER, (new CustomerStoreAdminUserFactory.customerStoreAdminUserFactory ()))) :> UserRole.userRole);
-        pAYMENTMANAGER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#pAYMENTMANAGER, (new PaymentStoreAdminUserFactory.paymentStoreAdminUserFactory ()))) :> UserRole.userRole);
-        oRDERMANAGER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#oRDERMANAGER, (new OrderStoreAdminUserFactory.orderStoreAdminUserFactory ()))) :> UserRole.userRole);
-        wEBMANAGER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#wEBMANAGER, (new WebStoreAdminUserFactory.webStoreAdminUserFactory ()))) :> UserRole.userRole);
-        rEVIEWER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#rEVIEWER, (new ReviewOrderStoreAdminUserFactory.reviewOrderStoreAdminUserFactory ()))) :> UserRole.userRole);
-        sHIPPING <- ((new UserRoleB.userRoleB (basicUserRoleFactory#sHIPPING, (new ShipOrderStoreAdminUserFactory.shipOrderStoreAdminUserFactory ()))) :> UserRole.userRole);
-        aDJUSTER <- ((new UserRoleB.userRoleB (basicUserRoleFactory#aDJUSTER, (new AdjustOrderStoreAdminUserFactory.adjustOrderStoreAdminUserFactory ()))) :> UserRole.userRole);
-        wORKFLOWEDITOR <- ((new UserRoleB.userRoleB (basicUserRoleFactory#wORKFLOWEDITOR, (new WorkflowEditorWebStoreAdminUserFactory.workflowEditorWebStoreAdminUserFactory ()))) :> UserRole.userRole);
-        wIZARD <- ((new UserRoleB.userRoleB (basicUserRoleFactory#wIZARD, (new WizardWebStoreAdminUserFactory.wizardWebStoreAdminUserFactory ()))) :> UserRole.userRole);
-        vIEWEDITOR <- ((new UserRoleB.userRoleB (basicUserRoleFactory#vIEWEDITOR, (new ViewEditorWebStoreAdminUserFactory.viewEditorWebStoreAdminUserFactory ()))) :> UserRole.userRole);
+        iNSTALLER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#iNSTALLER, (Obj.magic 0))))) :> UserRole.userRole);
+        aDMINISTRATOR <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#aDMINISTRATOR, (Obj.obj (java_new "AdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        cUSTOMER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#cUSTOMER, (Obj.obj (java_new "UserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        sUBSCRIBERCUSTOMER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#sUBSCRIBERCUSTOMER, (Obj.obj (java_new "SubscriberUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        wHOLESALECUSTOMER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#wHOLESALECUSTOMER, (Obj.obj (java_new "WholesaleUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        sTOREMANAGER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#sTOREMANAGER, (Obj.obj (java_new "StoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        pRODUCTMANAGER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#pRODUCTMANAGER, (Obj.obj (java_new "ProductStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        cUSTOMERMANAGER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#cUSTOMERMANAGER, (Obj.obj (java_new "CustomerStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        pAYMENTMANAGER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#pAYMENTMANAGER, (Obj.obj (java_new "PaymentStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        oRDERMANAGER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#oRDERMANAGER, (Obj.obj (java_new "OrderStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        wEBMANAGER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#wEBMANAGER, (Obj.obj (java_new "WebStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        rEVIEWER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#rEVIEWER, (Obj.obj (java_new "ReviewOrderStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        sHIPPING <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#sHIPPING, (Obj.obj (java_new "ShipOrderStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        aDJUSTER <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#aDJUSTER, (Obj.obj (java_new "AdjustOrderStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        wORKFLOWEDITOR <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#wORKFLOWEDITOR, (Obj.obj (java_new "WorkflowEditorWebStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        wIZARD <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#wIZARD, (Obj.obj (java_new "WizardWebStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
+        vIEWEDITOR <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#vIEWEDITOR, (Obj.obj (java_new "ViewEditorWebStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
         ()
       end
   end
 let () = java_register_constructor "UserRoleFactory" (fun arguments -> Obj.repr (new userRoleFactory (Obj.obj arguments)))
 
-let instance = (new userRoleFactory ())
-let get_instance () = instance
-let () = java_register_static "UserRoleFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "UserRoleFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new userRoleFactory ())))
 
 

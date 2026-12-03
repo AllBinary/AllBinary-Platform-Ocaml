@@ -103,14 +103,14 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         ();
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((self#logUtil)#putF (!commonStrings#sTART, self, !commonStrings#cONSTRUCTOR));
+        ignore ((self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR));
         maxTileId <- maxTileId_arg;
         let basicTopViewGeographicMapStrings : BasicTopViewGeographicMapStrings.basicTopViewGeographicMapStrings ref = ref (((BasicTopViewGeographicMapStrings.getInstance ()) :> BasicTopViewGeographicMapStrings.basicTopViewGeographicMapStrings)) in ();
         let geographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref (((GeographicMapCellTypeFactory.getInstance ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
         let geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array ref = ref ((!geographicMapCellTypeFactory#getGeographicMapCellTypeArray ())) in ();
         let type_ : int ref = ref (0) in ();
         if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
-            (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((CommonStrings.getInstance ())#uNKNOWN, !type_, 999, 0))
+            ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((CommonStrings.getInstance ())#uNKNOWN, !type_, 999, 0))
         end else begin
             ()
         end;
@@ -161,13 +161,13 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         oTHER_CELL_TYPE <- !oTHER_CELL_TYPE_arg;
         type_ := (maxTileId - 1);
         if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
-            (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (!commonStrings#sTART, !type_, 1, 0))
+            ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (!commonStrings#sTART, !type_, 1, 0))
         end else begin
             ()
         end;
         type_ := (maxTileId - 2);
         if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
-            (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (!commonStrings#sTART, !type_, 1, 0))
+            ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (!commonStrings#sTART, !type_, 1, 0))
         end else begin
             ()
         end

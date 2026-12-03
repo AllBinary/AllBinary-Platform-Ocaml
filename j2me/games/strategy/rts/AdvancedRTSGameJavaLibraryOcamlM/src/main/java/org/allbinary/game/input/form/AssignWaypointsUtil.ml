@@ -46,8 +46,8 @@ class assignWaypointsUtil () =
             let list : BasicArrayList.basicArrayList ref = ref (((((Obj.magic ownerAdvancedRTSGameLayer)#getWaypointBehavior ())#getOwnedWaypointList ()) :> BasicArrayList.basicArrayList)) in ();
             let unitWaypointBehavior : UnitWaypointBehavior.unitWaypointBehavior ref = ref (((Obj.magic ((Obj.magic unitLayer)#getWaypointBehavior ())) :> UnitWaypointBehavior.unitWaypointBehavior)) in ();
             for index = ((!list#size ()) - 1) downto 0 do
-                let waypointLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (!list#get (index))) :> RTSLayer.rTSLayer)) in ();
-                ignore (wAYPOINT_EVENT#setRtsLayer (!waypointLayer));
+                let ownedWaypointLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (!list#get (index))) :> RTSLayer.rTSLayer)) in ();
+                ignore (wAYPOINT_EVENT#setRtsLayer (!ownedWaypointLayer));
                 ignore (!unitWaypointBehavior#onWaypointEvent (wAYPOINT_EVENT))
             done;
             let waypointLayer : PathFindingLayerInterface.pathFindingLayerInterface ref = ref ((((PrimaryWaypointHelper.getInstance ())#getWaypointLayer ()) :> PathFindingLayerInterface.pathFindingLayerInterface)) in ();
@@ -57,14 +57,14 @@ class assignWaypointsUtil () =
             end
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "set", e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "set", e))
         end)
         end [@@warning "-20"]
 
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        wAYPOINT_EVENT <- ((new RTSLayerEvent.rTSLayerEvent ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()))) :> RTSLayerEvent.rTSLayerEvent);
+        wAYPOINT_EVENT <- ((new RTSLayerEvent.rTSLayerEvent (((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) : NullPathFindingLayer.nullPathFindingLayer :> PathFindingLayerInterface.pathFindingLayerInterface))) :> RTSLayerEvent.rTSLayerEvent);
         ()
       end
   end [@@warning "-20"]
@@ -74,9 +74,9 @@ let instance = (new assignWaypointsUtil ())
 let get_instance () = instance
 let () = java_register_static "AssignWaypointsUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AssignWaypointsUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

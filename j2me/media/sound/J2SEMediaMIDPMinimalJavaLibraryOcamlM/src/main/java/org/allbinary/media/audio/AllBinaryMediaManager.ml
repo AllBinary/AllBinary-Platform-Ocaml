@@ -101,12 +101,12 @@ let rec createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
         try
         begin
         if (String.starts_with ~prefix:((Obj.magic (java_call_static "Manager.get_tONE_DEVICE_LOCATOR" (Obj.repr ())))) resource) then begin
-            raise (Java_return (Obj.repr ((createPlayerFromInputStream ((new ByteArrayInputStream.byteArrayInputStream ((NullUtil.getInstance ())#nULL_BYTE_ARRAY)), ((AudioContentTypeDataFactory.getInstance ())#mIME_AUDIO_TONE#getName ()))))))
+            raise (Java_return (Obj.repr ((createPlayerFromInputStream ((new java_byte_array_input_stream ((NullUtil.getInstance ())#nULL_BYTE_ARRAY)), ((AudioContentTypeDataFactory.getInstance ())#mIME_AUDIO_TONE#getName ()))))))
         end else if ((Features.getInstance ())#isFeature ((GameFeatureFactory.getInstance ())#sOUND)) then begin
             (try
                 let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (resource)))) in ();
-                let bufferedInputStream : Obj.t ref = ref ((Obj.repr (new BufferedInputStream.bufferedInputStream ((Obj.magic !inputStream))))) in ();
-                raise (Java_return (Obj.repr ((new PCClipWavPlayer.pCClipWavPlayer ((Obj.magic !bufferedInputStream))))))
+                let bufferedInputStream : Allbinary_java_util.java_buffered_input_stream ref = ref (((new Allbinary_java_util.java_buffered_input_stream (Obj.repr ((Obj.magic !inputStream)))) :> Allbinary_java_util.java_buffered_input_stream)) in ();
+                raise (Java_return (Obj.repr ((new PCClipWavPlayer.pCClipWavPlayer (!bufferedInputStream)))))
             with e -> begin
                 let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();

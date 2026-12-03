@@ -33,6 +33,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.communication.sql.AbSqlBean *)
 (* import org.allbinary.logic.string.StringMaker *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class advertisementCampaignInternalEntity () =
   object (self)
@@ -49,23 +51,23 @@ class advertisementCampaignInternalEntity () =
     method delete ((value : string)) : unit =
         begin
         (try
-            ignore (super#deleteWhere ((StoreFrontData.getInstance ())#nAME, value));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, (self#commonStrings)#delete))
+            ignore (super#deleteWhere_j2 ((StoreFrontData.getInstance ())#nAME, value));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#delete, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
         end)
         end [@@warning "-7"]
     
 
-    method getCampaignsInStore ((storeName : string)) : AdvertisementCampaignsInterface.advertisementCampaignsInterface =
+    method getCampaignsInStore : 'return. string -> 'return = fun ((storeName : string)) ->
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
-        let hashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
+        let hashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!hashMapVector#size ())) in ();
         for index = 0 to !size - 1 do
@@ -74,11 +76,11 @@ class advertisementCampaignInternalEntity () =
                 ignore (!vector#add ((Obj.magic (new AdvertisementCampaign.advertisementCampaign (!hashMap)))))
             end
         done;
-        ((Obj.magic (new AdvertisementCampaigns.advertisementCampaigns (!vector))) :> AdvertisementCampaignsInterface.advertisementCampaignsInterface)
+        (Obj.magic ((Obj.magic (new AdvertisementCampaigns.advertisementCampaigns (!vector)))))
         end [@@warning "-7"]
     
 
-    method get ((storeName : string), (name : string)) : AdvertisementCampaignInterface.advertisementCampaignInterface =
+    method get : 'return. string * string -> 'return = fun ((storeName : string), (name : string)) ->
         try
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
@@ -96,7 +98,7 @@ class advertisementCampaignInternalEntity () =
 
     method update ((updatedValues : java_hash_map)) : unit =
         begin
-        ignore (super#updateWhere (((EntryData.getInstance ())#getInstance ())#iD, (Obj.magic (updatedValues#get (((EntryData.getInstance ())#getInstance ())#iD))), updatedValues))
+        ignore (super#updateWhere_j3 (((EntryData.getInstance ())#getInstance ())#iD, (Obj.magic (updatedValues#get (((EntryData.getInstance ())#getInstance ())#iD))), updatedValues))
         end [@@warning "-7"]
     
 
@@ -113,7 +115,7 @@ class advertisementCampaignInternalEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         let returnStr : string ref = ref ((super#createTable ((self#createTableStatement ())))) in ();
         !returnStr
@@ -124,6 +126,13 @@ class advertisementCampaignInternalEntity () =
         begin
         (super#dropTable ())
         end [@@warning "-7"]
+    
+
+    method insert : 'any1. 'any1 -> unit = fun (values) ->
+        let values = Obj.repr values in
+        begin
+        ignore (super#insert ((Obj.magic values)))
+        end [@@warning "-7-20"]
 
     initializer
       begin

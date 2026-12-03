@@ -69,7 +69,7 @@ class imageComparisonSearch (bufferedImage, bufferedImage2, (_tolerance_arg : in
 
     method getMatchingPercent () : float =
         begin
-        if (matchingPercent = (float_of_int ((-1)))) then begin
+        if (matchingPercent = (float_of_int ((- 1)))) then begin
             matchingPercent <- ((float_of_int (pixelsThatMatch)) /. (float_of_int (((imageWidth * imageHeight)))))
         end;
         matchingPercent
@@ -83,9 +83,9 @@ class imageComparisonSearch (bufferedImage, bufferedImage2, (_tolerance_arg : in
         end [@@warning "-20"]
     
 
-    method getNonMatchingPixelVector () : BasicArrayList.basicArrayList =
+    method getNonMatchingPixelVector : 'return. unit -> 'return = fun () ->
         begin
-        (nonMatchingPixelVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (nonMatchingPixelVector))
         end
     
 
@@ -101,10 +101,11 @@ class imageComparisonSearch (bufferedImage, bufferedImage2, (_tolerance_arg : in
         end
     
 
-    method setBufferedImages (bufferedImages_arg) : unit =
+    method setBufferedImages : 'any1. 'any1 -> unit = fun (bufferedImages_arg) ->
+        let bufferedImages_arg = Obj.repr bufferedImages_arg in
         begin
-        bufferedImages <- Obj.repr (bufferedImages_arg)
-        end
+        bufferedImages <- Obj.repr ((Obj.magic bufferedImages_arg))
+        end [@@warning "-20"]
     
 
     method getTolerance () : int =
@@ -131,9 +132,9 @@ class imageComparisonSearch (bufferedImage, bufferedImage2, (_tolerance_arg : in
         tolerance <- 0;
         ();
         bufferedImages <- (Obj.repr (Obj.magic 0));
-        matchingPercent <- (float_of_int ((-1)));
+        matchingPercent <- (float_of_int ((- 1)));
         ();
-        nonMatchingPixelVector <- (new BasicArrayListD.basicArrayListD ());
+        nonMatchingPixelVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         (self#setBufferedImages ((Array.make (2) (Obj.magic 0))));
         (self#getBufferedImages ()).(0) <- bufferedImage;
         (self#getBufferedImages ()).(1) <- bufferedImage2;
@@ -157,9 +158,9 @@ class imageComparisonSearch (bufferedImage, bufferedImage2, (_tolerance_arg : in
         end;
         if ((not isSameWidth) || (not isSameHeight)) then begin
             let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic logUtil)#putF ("Images were not the same size? Most likely a resolution change.", self, commonStrings#cONSTRUCTOR));
-            ignore ((Obj.magic logUtil)#putF (("1: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage))), self, commonStrings#cONSTRUCTOR));
-            ignore ((Obj.magic logUtil)#putF (("2: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage2))), self, commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF ("Images were not the same size? Most likely a resolution change.", (Obj.magic self), commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (("1: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage))), (Obj.magic self), commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (("2: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage2))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

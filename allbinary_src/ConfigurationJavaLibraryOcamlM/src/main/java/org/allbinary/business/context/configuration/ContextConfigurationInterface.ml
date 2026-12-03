@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual contextConfigurationInterface =
   object
-    method virtual getEmailServerConfigurationInterface : unit -> EmailServerConfigurationInterface.emailServerConfigurationInterface
+    method virtual getEmailServerConfigurationInterface : 'return . unit -> 'return
     method virtual setEmailServerConfigurationInterface : 'any1 . 'any1 -> unit
   end
 

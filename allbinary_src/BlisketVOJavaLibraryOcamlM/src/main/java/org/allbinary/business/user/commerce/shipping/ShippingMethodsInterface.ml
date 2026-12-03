@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual shippingMethodsInterface =
   object
-    method virtual get : unit -> BasicArrayList.basicArrayList
-    method virtual getShippingInterface : string -> ShippingInterface.shippingInterface
-    method virtual getDefault : unit -> ShippingInterface.shippingInterface
+    method virtual get : 'return . unit -> 'return
+    method virtual getShippingInterface : 'return . string -> 'return
+    method virtual getDefault : 'return . unit -> 'return
   end
 
 

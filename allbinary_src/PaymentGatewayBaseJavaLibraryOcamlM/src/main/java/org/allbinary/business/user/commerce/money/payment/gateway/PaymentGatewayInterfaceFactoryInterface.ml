@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual paymentGatewayInterfaceFactoryInterface =
   object
-    method virtual getInstance : java_hash_map -> PaymentGatewayInterface.paymentGatewayInterface
+    method virtual getInstance : 'return . java_hash_map -> 'return
   end
 
 

@@ -39,6 +39,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
   object (self)
@@ -73,7 +75,7 @@ class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
     method getFormData () : unit =
         begin
         storeName <- (weblisketSession#getStoreName ());
-        modifyingStoreFrontInterface <- (Obj.magic (new StoreFront.storeFront ((Obj.magic request))))
+        modifyingStoreFrontInterface <- (Obj.magic (StoreFront.new_storeFront_1_HttpServletRequest ((Obj.magic request))))
         end [@@warning "-7"]
     
 
@@ -83,14 +85,14 @@ class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
             let success : string ref = ref ("Updated Successfully") in ();
             let hashMapData : java_hash_map ref = ref (((modifyingStoreFrontInterface#toHashMap ()) :> java_hash_map)) in ();
             ignore (((StoreFrontsEntityFactory.getInstance ())#getStoreFrontsEntityInstance ())#update (!hashMapData));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "update()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "update()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to update storefronts table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "update()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
             end;
             !error
         end)
@@ -132,19 +134,19 @@ class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("Intall StoreFront Successfully: "));
-            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((portion#getCurrent ())#intValue ()))))));
+            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (portion#getCurrent ()))))))));
             ignore (!stringBuffer#append (" of "));
-            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((portion#getTotal ())#intValue ()))))));
+            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (portion#getTotal ()))))))));
             let success : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-            ignore (modifyingStoreFrontInterface#install (((portion#getCurrent ())#intValue ()), ((portion#getTotal ())#intValue ())));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "install()"))
+            ignore (modifyingStoreFrontInterface#install ((java_int_value (Obj.repr (portion#getCurrent ()))), (java_int_value (Obj.repr (portion#getTotal ())))));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "install()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to Install storefront") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "install()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "install()", e))
             end;
             !error
         end)
@@ -157,14 +159,14 @@ class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
             let success : string ref = ref ("Added Successfully") in ();
             let values : BasicArrayList.basicArrayList ref = ref (((modifyingStoreFrontInterface#toVector ()) :> BasicArrayList.basicArrayList)) in ();
             ignore (((StoreFrontsEntityFactory.getInstance ())#getStoreFrontsEntityInstance ())#insert (!values));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "insert()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "insert()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to add storefront") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "insert()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "insert()", e))
             end;
             !error
         end)
@@ -176,14 +178,14 @@ class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
         (try
             let success : string ref = ref ("Delete Successfully") in ();
             ignore (((StoreFrontsEntityFactory.getInstance ())#getStoreFrontsEntityInstance ())#delete (storeName));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "delete()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "delete()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to delete storefronts table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "delete()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
             end;
             !error
         end)

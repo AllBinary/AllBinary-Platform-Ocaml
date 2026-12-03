@@ -31,7 +31,7 @@ class virtual orderItemInterface =
     method virtual getTax : unit -> string
     method virtual getShippingType : unit -> string
     method virtual getShippingCost : unit -> string
-    method virtual getShippingAddress : unit -> StreetAddress.streetAddress
+    method virtual getShippingAddress : 'return . unit -> 'return
     method virtual getSpecial : unit -> string
   end
 

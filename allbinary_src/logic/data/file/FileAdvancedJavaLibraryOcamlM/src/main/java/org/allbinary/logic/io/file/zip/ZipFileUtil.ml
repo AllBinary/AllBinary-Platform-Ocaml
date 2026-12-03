@@ -67,22 +67,22 @@ class zipFileUtil () =
                     ignore (!stringBuffer#appendint (!current));
                     ignore (!stringBuffer#append (" Creating Zip File Entry: "));
                     ignore (!stringBuffer#append (((Obj.magic !file)#getPath ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "create()"));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "create()"));
                     (try
-                        fileInputStream := Obj.repr ((Obj.obj (java_new "AbFileInputStream" (Obj.repr ((Obj.magic !file))))));
+                        fileInputStream := Obj.repr ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic !file))))));
                         ignore ((Obj.magic !outputStream)#putNextEntry ((new ZipEntry.zipEntry (((Obj.magic !file)#getPath ())))));
                         ignore (!streamUtil#get ((Obj.magic !fileInputStream), (Obj.magic !outputStream), !byteArray));
                         ignore ((Obj.magic !outputStream)#closeEntry ());
                         ignore (!streamUtil#close ((Obj.magic !fileInputStream)))
                     with e -> begin
-                        ignore ((Obj.magic logUtil)#putF (("Skipping File (Probably Local): " ^ java_string_of (Obj.repr (((Obj.magic !file)#getPath ())))), self, "create()"))
+                        ignore ((Obj.magic logUtil)#putF (("Skipping File (Probably Local): " ^ java_string_of (Obj.repr (((Obj.magic !file)#getPath ())))), (Obj.magic self), "create()"))
                     end)
                 end;
                 current := !current + 1
             done;
             ignore (!streamUtil#close ((Obj.magic !outputStream)))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "create", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "create", e))
         end)
         end [@@warning "-20"]
     
@@ -95,7 +95,7 @@ class zipFileUtil () =
         Fun.protect ~finally:(fun () -> 
             ignore ((StreamUtil.getInstance ())#close ((Obj.magic !inputStream)))
         ) (fun () -> (try
-            inputStream := Obj.repr ((new ZipInputStream.zipInputStream ((Obj.obj (java_new "AbFileInputStream" (Obj.repr ((Obj.magic zipFile))))))));
+            inputStream := Obj.repr ((new ZipInputStream.zipInputStream ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic zipFile))))))));
             let zipEntry : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let fileUtil : FileUtil.fileUtil ref = ref (((FileUtil.getInstance ()) :> FileUtil.fileUtil)) in ();
@@ -114,9 +114,9 @@ class zipFileUtil () =
                     ignore (!stringBuffer#appendboolean (((Obj.magic !entryFile)#isDirectory ())));
                     ignore (!stringBuffer#append (" getParent: "));
                     ignore (!stringBuffer#append (((Obj.magic !entryFile)#getParent ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "unzip"));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "unzip"));
                     let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !entryFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
-                    ignore (!fileUtil#write ((Obj.magic !inputStream), !dataOutputStream, !buffer))
+                    ignore (!fileUtil#write_j3 ((Obj.magic !inputStream), !dataOutputStream, !buffer))
                 end;
                 ignore ((Obj.magic !inputStream)#closeEntry ())
             done
@@ -136,9 +136,9 @@ let instance = (new zipFileUtil ())
 let get_instance () = instance
 let () = java_register_static "ZipFileUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ZipFileUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

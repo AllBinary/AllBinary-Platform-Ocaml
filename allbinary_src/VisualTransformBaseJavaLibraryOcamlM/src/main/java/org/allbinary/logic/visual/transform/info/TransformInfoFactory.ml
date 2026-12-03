@@ -23,9 +23,9 @@ class transformInfoFactory () =
     
     
 
-    method getInstance () : TransformInfoInterface.transformInfoInterface =
+    method getInstance : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic ((Obj.magic 0)))
         end
 
     initializer

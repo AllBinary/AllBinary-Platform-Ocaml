@@ -33,7 +33,7 @@ let get_nAME () = nAME
 let () = java_register_static "RaceTrackPickupLayer.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
 class raceTrackPickupLayer () =
   object (self)
-    inherit PickupLayer.pickupLayer (nAME, (Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), 0, (CountedPickedUpLayerInterfaceFactory.get_nULL_COUNTED_PICKUP_LAYER_FACTORY ()), ((NullAnimationFactory.getFactoryInstance ())#getInstance (0)), (Obj.obj (java_new "Rectangle" (Obj.repr ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#zERO_ZERO, 0, 0)))), (new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ())) as super
+    inherit PickupLayer.pickupLayer (nAME, (Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), 0, ((CountedPickedUpLayerInterfaceFactory.get_nULL_COUNTED_PICKUP_LAYER_FACTORY ()) : CountedPickedUpLayerInterfaceFactory.countedPickedUpLayerInterfaceFactory :> PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface), ((NullAnimationFactory.getFactoryInstance ())#getInstance (0)), (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, 0, 0)), ((new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ()) : TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition :> ViewPositionBase.viewPositionBase)) as super
     val mutable viewPositionEventHandler : ViewPositionEventHandler.viewPositionEventHandler = (Obj.magic 0)
     method viewPositionEventHandler = viewPositionEventHandler
     method set_viewPositionEventHandler value' = viewPositionEventHandler <- value'
@@ -45,7 +45,7 @@ class raceTrackPickupLayer () =
         begin
         let viewPosition : TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ref = ref (((Obj.magic (self#getViewPosition ())) :> TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition)) in ();
         ignore (!viewPosition#setTiledLayer ((Obj.magic tiledLayer)));
-        ignore (viewPositionEventHandler#addListener ((Obj.magic self)))
+        ignore (viewPositionEventHandler#addListener ((Obj.magic (Obj.magic self))))
         end [@@warning "-7-20"]
     
 
@@ -53,7 +53,7 @@ class raceTrackPickupLayer () =
         begin
         ignore (super#setDestroyed (destroyed));
         if (self#isDestroyed ()) then begin
-            ignore (viewPositionEventHandler#removeListener (self))
+            ignore (viewPositionEventHandler#removeListener ((Obj.magic self)))
         end
         end [@@warning "-7"]
 

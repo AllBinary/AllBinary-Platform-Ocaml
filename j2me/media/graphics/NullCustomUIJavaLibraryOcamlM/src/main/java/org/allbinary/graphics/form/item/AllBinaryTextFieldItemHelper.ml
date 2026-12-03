@@ -3,7 +3,7 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class textFieldItemHelper () =
+class allBinaryTextFieldItemHelper () =
   object
 
     initializer
@@ -11,6 +11,6 @@ class textFieldItemHelper () =
         ()
       end
   end
-let () = java_register_constructor "TextFieldItemHelper" (fun arguments -> Obj.repr (new textFieldItemHelper (Obj.obj arguments)))
+let () = java_register_constructor "AllBinaryTextFieldItemHelper" (fun arguments -> Obj.repr (new allBinaryTextFieldItemHelper (Obj.obj arguments)))
 
 

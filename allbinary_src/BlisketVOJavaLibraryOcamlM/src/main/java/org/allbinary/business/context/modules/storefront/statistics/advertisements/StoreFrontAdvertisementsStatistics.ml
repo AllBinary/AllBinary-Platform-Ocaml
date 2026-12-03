@@ -35,9 +35,9 @@ class storeFrontAdvertisementsStatistics ((_storeFrontInterface : StoreFrontInte
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic 0)))
         end
     
 

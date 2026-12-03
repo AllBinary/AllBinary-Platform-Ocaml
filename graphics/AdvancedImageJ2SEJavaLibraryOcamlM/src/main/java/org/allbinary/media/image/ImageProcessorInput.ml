@@ -20,14 +20,14 @@ open Allbinary_java [@@warning "-33"]
 (* import java.awt.image.BufferedImage *)
 (* import java.io.File *)
 
-class imageProcessorInput (files_arg, bufferedImageArray_arg) =
+class imageProcessorInput ((files_arg : java_file array), bufferedImageArray_arg) =
   object
     val mutable bufferedImageArray : Obj.t = Obj.repr 0
     method bufferedImageArray : 'r. 'r = Obj.magic bufferedImageArray
     method set_bufferedImageArray : 'v. 'v -> unit = fun value' -> bufferedImageArray <- Obj.repr value'
-    val mutable files : Obj.t = Obj.repr 0
-    method files : 'r. 'r = Obj.magic files
-    method set_files : 'v. 'v -> unit = fun value' -> files <- Obj.repr value'
+    val mutable files : java_file array = (Obj.magic 0)
+    method files = files
+    method set_files value' = files <- value'
     
     
 
@@ -37,9 +37,9 @@ class imageProcessorInput (files_arg, bufferedImageArray_arg) =
         end
     
 
-    method getFiles : 'return. unit -> 'return = fun () ->
+    method getFiles () : java_file array =
         begin
-        (Obj.magic ((Obj.magic files)))
+        files
         end
 
     initializer
@@ -49,7 +49,7 @@ class imageProcessorInput (files_arg, bufferedImageArray_arg) =
         ();
         (* super(...) is the inherit clause *) ();
         bufferedImageArray <- Obj.repr (bufferedImageArray_arg);
-        files <- Obj.repr (files_arg)
+        files <- files_arg
       end
   end [@@warning "-20"]
 let () = java_register_constructor "ImageProcessorInput" (fun arguments -> Obj.repr (new imageProcessorInput (Obj.obj arguments)))

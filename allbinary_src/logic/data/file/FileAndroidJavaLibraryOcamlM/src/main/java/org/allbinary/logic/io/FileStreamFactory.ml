@@ -25,6 +25,7 @@ let sINGLETON : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT
 let get_sINGLETON () = !sINGLETON
 let set_sINGLETON value' = sINGLETON := value'
 let () = java_register_static "FileStreamFactory.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "FileStreamFactory.set_sINGLETON" (fun value' -> set_sINGLETON (Obj.obj value'); Obj.repr ())
 class fileStreamFactory (context_arg) =
   object (self)
     val mutable context : Obj.t = (Obj.magic 0)
@@ -62,17 +63,17 @@ class fileStreamFactory (context_arg) =
       begin
         ();
         ();
-        context <- context_arg
+        context <- (Obj.repr (context_arg))
       end
   end
 let () = java_register_constructor "FileStreamFactory" (fun arguments -> Obj.repr (new fileStreamFactory (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !sINGLETON) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            sINGLETON := (new fileStreamFactory (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())))
+            sINGLETON := (Obj.repr ((new fileStreamFactory (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())))))
         end;
-        (Obj.magic !sINGLETON)
+        (Obj.magic ((Obj.magic !sINGLETON)))
         end
 let () = java_register_static "FileStreamFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

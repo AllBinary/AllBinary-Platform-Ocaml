@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import taghelpers.ValidatedViewHelperFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class validationTransformTag () =
   object (self)
@@ -58,12 +60,12 @@ class validationTransformTag () =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr (self#getHelper ())))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod (commonStrings#iS_VALID, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ((Obj.magic commonStrings)#iS_VALID, (Obj.magic 0))))) in ();
             let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke ((self#getHelper ()), (Obj.magic 0))))) in ();
             !result
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             raise e
         end)
@@ -78,8 +80,8 @@ class validationTransformTag () =
             let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke ((self#getHelper ()), (Obj.magic 0))))) in ();
             !result
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "validationInfo()", e))
             end;
             raise e
         end)
@@ -90,7 +92,7 @@ class validationTransformTag () =
         try
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#pageContext)#getRequest ())))) in ();
                 ignore (!stringBuffer#append ("ValidationViewTag Start For: "));
@@ -99,18 +101,18 @@ class validationTransformTag () =
                 ignore (!stringBuffer#append ((self#getObjectFile ())));
                 ignore (!stringBuffer#append ("\nRequest URI: "));
                 ignore (!stringBuffer#append (((Obj.magic !request)#getRequestURI ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, tagStrings#dO_START_TAG))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             ignore (self#setHelper ());
             if (self#isValid ()) then begin
                 ignore (super#doStartTag ());
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append ("View File: "));
                     ignore (!stringBuffer#append ((self#getObjectFile ())));
                     ignore (!stringBuffer#append ("\nLogic includes body if true="));
                     ignore (!stringBuffer#appendboolean (logic));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, tagStrings#dO_START_TAG))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
                 end;
                 if logic then begin
                     raise (Java_return (Obj.repr (eVAL_BODY_INCLUDE)))
@@ -118,15 +120,15 @@ class validationTransformTag () =
                     raise (Java_return (Obj.repr (sKIP_BODY)))
                 end
             end else begin
-                ignore ((pageContext#getOut ())#print ((self#validationInfo ())));
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
+                ignore (((Obj.magic pageContext)#getOut ())#print ((self#validationInfo ())));
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append ("View File: "));
                     ignore (!stringBuffer#append ((self#getObjectFile ())));
                     ignore (!stringBuffer#append ("\nisValid()=false"));
                     ignore (!stringBuffer#append ("\nLogic skips body if true="));
                     ignore (!stringBuffer#appendboolean (logic));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, tagStrings#dO_START_TAG))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
                 end;
                 if logic then begin
                     raise (Java_return (Obj.repr (sKIP_BODY)))
@@ -144,8 +146,8 @@ class validationTransformTag () =
 
     method doEndTag () : int =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-            ignore ((Obj.magic logUtil)#putF ("Tag Ended", self, "doEndTag"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+            ignore ((Obj.magic logUtil)#putF ("Tag Ended", (Obj.magic self), "doEndTag"))
         end;
         logic <- true;
         (super#doEndTag ())

@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicWeightShippingModuleView () =
   object (self)
@@ -63,12 +65,12 @@ class basicWeightShippingModuleView () =
         begin
         (try
             let shippingMethodNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((ShippingMethodData.get_nAME ()))))) in ();
-            ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (ShippingMethodData.get_nAME ()), (self#getName ())))));
-            ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (ShippingMethodData.get_dESCRIPTION ()), (self#getDescription ())))));
+            ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodData.get_nAME ()), (self#getName ())))));
+            ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (ShippingMethodData.get_dESCRIPTION ()), (self#getDescription ())))));
             (Obj.magic ((Obj.magic !shippingMethodNode)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "toXmlNode", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "toXmlNode", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -78,11 +80,11 @@ class basicWeightShippingModuleView () =
     method toXmlDoc : 'return. unit -> 'return = fun () ->
         begin
         (try
-            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
             (Obj.magic ((Obj.magic !document)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "toXmlDoc", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "toXmlDoc", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -92,10 +94,10 @@ class basicWeightShippingModuleView () =
     method view () : string =
         begin
         (try
-            commonStrings#nOT_IMPLEMENTED
+            (Obj.magic commonStrings)#nOT_IMPLEMENTED
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view", e))
             end;
             (Obj.magic 0)
         end)

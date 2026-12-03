@@ -31,12 +31,12 @@ class geologicalGeographicMapCellPositionFactory ((resourcePerMapCellType_arg : 
     
     
 
-    method getInstance : 'any1. 'any1 * int * int * int * int * int * int -> GeographicMapCellPosition.geographicMapCellPosition = fun (geographicMapInterface, (i_column : int), (i_row : int), (columns : int), (rows : int), (width : int), (height : int)) ->
+    method getInstance : 'any1 'return. 'any1 * int * int * int * int * int * int -> 'return = fun (geographicMapInterface, (i_column : int), (i_row : int), (columns : int), (rows : int), (width : int), (height : int)) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let resources : int ref = ref ((resourcePerMapCellType.((!tiledLayer#getCell (i_column, i_row))) + ((MyRandomFactory.getInstance ())#getAbsoluteNextInt (1000)))) in ();
-        ((new GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition (i_column, i_row, columns, rows, width, height, (new GeologicalResource.geologicalResource (!resources)))) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((new GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition (i_column, i_row, columns, rows, width, height, (new GeologicalResource.geologicalResource (!resources))))))
         end [@@warning "-20"]
 
     initializer

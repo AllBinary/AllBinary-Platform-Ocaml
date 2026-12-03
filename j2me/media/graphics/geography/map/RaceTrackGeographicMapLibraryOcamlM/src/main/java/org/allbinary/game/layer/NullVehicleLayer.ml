@@ -154,19 +154,19 @@ class nullVehicleLayer () =
         end
     
 
-    method getVehicleProperties () : VehicleProperties.vehicleProperties =
+    method getVehicleProperties : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getGameKeyEventList () : BasicArrayList.basicArrayList =
+    method getGameKeyEventList : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getSpeedBasicDecimal () : BasicDecimal.basicDecimal =
+    method getSpeedBasicDecimal : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -178,7 +178,7 @@ class nullVehicleLayer () =
         end
     
 
-    method getRotationAnimationInterface () : RotationAnimation.rotationAnimation =
+    method getRotationAnimationInterface : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -214,13 +214,13 @@ class nullVehicleLayer () =
         end
     
 
-    method getGeographicMapCellPositionTracking () : GeographicMapCellPositionTracking.geographicMapCellPositionTracking =
+    method getGeographicMapCellPositionTracking : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getGeographicMapCellHistoryArray () : GeographicMapCellHistory.geographicMapCellHistory array =
+    method getGeographicMapCellHistoryArray : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end

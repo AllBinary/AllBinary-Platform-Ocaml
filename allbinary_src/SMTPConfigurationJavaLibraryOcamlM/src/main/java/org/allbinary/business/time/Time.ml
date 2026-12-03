@@ -41,7 +41,7 @@ class time ((time : string)) =
 
     method toString () : string =
         begin
-        (java_string_of (Obj.repr (self#getLong ())))
+        (string_of_int (self#getLong ()))
         end
 
     initializer

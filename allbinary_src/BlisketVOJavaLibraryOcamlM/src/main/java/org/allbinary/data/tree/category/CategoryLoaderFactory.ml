@@ -20,20 +20,22 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.category.CategoryFactoryInterface *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance : 'any1. 'any1 -> CategoryLoaderInterface.categoryLoaderInterface = fun (categoryFactoryInterface) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (categoryFactoryInterface) ->
         let categoryFactoryInterface = Obj.repr categoryFactoryInterface in
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            ((new CategoryLoader.categoryLoader ((Obj.magic categoryFactoryInterface))) :> CategoryLoaderInterface.categoryLoaderInterface)
+            (Obj.magic ((new CategoryLoader.categoryLoader ((Obj.magic categoryFactoryInterface)))))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eNTITYFACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "CategoryNodeFactory", !commonStrings#gET_INSTANCE, e))
             end;
-            ((Obj.magic 0) :> CategoryLoaderInterface.categoryLoaderInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-20"]
 

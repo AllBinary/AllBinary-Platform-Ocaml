@@ -26,11 +26,11 @@ class pointsUtil () =
   object
     
 
-    method doTransforms : 'any1 'any3. 'any1 * float * 'any3 -> BasicArrayList.basicArrayList = fun (pointVector, (angle : float), fulcrumPoint) ->
+    method doTransforms : 'any1 'any3 'return. 'any1 * float * 'any3 -> 'return = fun (pointVector, (angle : float), fulcrumPoint) ->
         let pointVector = Obj.repr pointVector in
         let fulcrumPoint = Obj.repr fulcrumPoint in
         begin
-        (((VectorRotationGenerator.getInstance ())#getListAtAngle (((Obj.magic fulcrumPoint)#getX ()), ((Obj.magic fulcrumPoint)#getY ()), (Obj.magic pointVector), ((AngleFactory.getInstance ())#getAt ((int_of_float angle))))) :> BasicArrayList.basicArrayList)
+        (Obj.magic (((VectorRotationGenerator.getInstance ())#getListAtAngle (((Obj.magic fulcrumPoint)#getX ()), ((Obj.magic fulcrumPoint)#getY ()), (Obj.magic pointVector), ((AngleFactory.getInstance ())#getAt ((int_of_float angle)))))))
         end [@@warning "-20"]
 
     initializer
@@ -44,9 +44,9 @@ let instance = (new pointsUtil ())
 let get_instance () = instance
 let () = java_register_static "PointsUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PointsUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

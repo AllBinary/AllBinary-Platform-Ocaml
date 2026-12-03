@@ -39,14 +39,14 @@ class ftpConfigurationView (node) =
         begin
         let ftpConfigurationMapping : FtpConfigurationMapping.ftpConfigurationMapping ref = ref (((new FtpConfigurationMapping.ftpConfigurationMapping ((self#getFtpConfigurationInterface ()))) :> FtpConfigurationMapping.ftpConfigurationMapping)) in ();
         let hashMap : java_hash_map ref = ref (((!ftpConfigurationMapping#toHashMap ()) :> java_hash_map)) in ();
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (FtpConfigurationData.get_nAME ()), !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (FtpConfigurationData.get_nAME ()), !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
     
 
-    method getFtpConfigurationInterface () : FtpConfigurationInterface.ftpConfigurationInterface =
+    method getFtpConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (ftpConfigurationInterface :> FtpConfigurationInterface.ftpConfigurationInterface)
+        (Obj.magic (ftpConfigurationInterface))
         end
     
 
@@ -62,13 +62,13 @@ class ftpConfigurationView (node) =
         ();
         (self#setFtpConfigurationInterface ((Obj.magic (new FtpConfiguration.ftpConfiguration ()))));
         let chileNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
-        let server : string ref = ref ((DomNodeHelper.getTextNodeValue ((FtpConfigurationData.get_sERVER ()), (Obj.magic !chileNodeList)))) in ();
+        let server : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_sERVER ()), (Obj.magic !chileNodeList)))) in ();
         ignore ((self#getFtpConfigurationInterface ())#setServer (!server));
-        let userName : string ref = ref ((DomNodeHelper.getTextNodeValue ((FtpConfigurationData.get_uSERNAME ()), (Obj.magic !chileNodeList)))) in ();
+        let userName : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_uSERNAME ()), (Obj.magic !chileNodeList)))) in ();
         ignore ((self#getFtpConfigurationInterface ())#setUserName (!userName));
-        let password : string ref = ref ((DomNodeHelper.getTextNodeValue ((FtpConfigurationData.get_pASSWORD ()), (Obj.magic !chileNodeList)))) in ();
+        let password : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_pASSWORD ()), (Obj.magic !chileNodeList)))) in ();
         ignore ((self#getFtpConfigurationInterface ())#setPassword (!password));
-        let path : string ref = ref ((DomNodeHelper.getTextNodeValue ((FtpConfigurationData.get_pATH ()), (Obj.magic !chileNodeList)))) in ();
+        let path : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_pATH ()), (Obj.magic !chileNodeList)))) in ();
         ignore ((self#getFtpConfigurationInterface ())#setPath (!path))
       end
   end

@@ -54,9 +54,9 @@ let sINGLETON : AndroidGameStatistics.androidGameStatistics = ((new gameStatisti
 let get_sINGLETON () = sINGLETON
 let () = java_register_static "GameStatisticsFactory.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
 
-let getInstance () : AndroidGameStatistics.androidGameStatistics =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (sINGLETON :> AndroidGameStatistics.androidGameStatistics)
+        (Obj.magic (sINGLETON))
         end
 let () = java_register_static "GameStatisticsFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

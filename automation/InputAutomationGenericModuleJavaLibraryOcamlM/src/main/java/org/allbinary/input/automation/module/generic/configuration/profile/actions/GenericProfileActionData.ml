@@ -21,10 +21,12 @@ let nAME : string ref = ref ("GENERIC_CONFIGURATION_PROFILE_ACTION_NAME")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "GenericProfileActionData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "GenericProfileActionData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 let sCRIPT : string ref = ref ("GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT")
 let get_sCRIPT () = !sCRIPT
 let set_sCRIPT value' = sCRIPT := value'
 let () = java_register_static "GenericProfileActionData.get_sCRIPT" (fun _ -> Obj.repr (get_sCRIPT ()))
+let () = java_register_static "GenericProfileActionData.set_sCRIPT" (fun value' -> set_sCRIPT (Obj.obj value'); Obj.repr ())
 class genericProfileActionData () =
   object
     

@@ -23,75 +23,86 @@ open Allbinary_java [@@warning "-33"]
 (* import java.io.InputStream *)
 (* import java.nio.channels.FileChannel *)
 
-class abFileInputStream (fileInputStream_arg) =
+class abFileInputStream ((fileInputStream_arg : java_file_input_stream)) =
   object
-    inherit InputStream.inputStream ()
-    val mutable fileInputStream : Obj.t = Obj.repr 0
-    method fileInputStream : 'r. 'r = Obj.magic fileInputStream
-    method set_fileInputStream : 'v. 'v -> unit = fun value' -> fileInputStream <- Obj.repr value'
+    inherit java_input_stream ()
+    val mutable fileInputStream : java_file_input_stream = (Obj.magic 0)
+    method fileInputStream = fileInputStream
+    method set_fileInputStream value' = fileInputStream <- value'
     
     
 
     method mark ((readlimit : int)) : unit =
         begin
-        ignore ((Obj.magic fileInputStream)#mark (readlimit))
+        ignore (fileInputStream#mark (readlimit))
         end [@@warning "-7"]
     
 
     method markSupported () : bool =
         begin
-        ((Obj.magic fileInputStream)#markSupported ())
+        (fileInputStream#markSupported ())
         end [@@warning "-7"]
     
 
     method reset () : unit =
         begin
-        ignore ((Obj.magic fileInputStream)#reset ())
+        ignore (fileInputStream#reset ())
         end [@@warning "-7"]
     
 
     method available () : int =
         begin
-        ((Obj.magic fileInputStream)#available ())
+        (fileInputStream#available ())
         end [@@warning "-7"]
     
 
     method close () : unit =
         begin
-        ignore ((Obj.magic fileInputStream)#close ())
+        ignore (fileInputStream#close ())
         end [@@warning "-7"]
     
 
     method getChannel : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (((Obj.magic fileInputStream)#getChannel ())))
+        (Obj.magic ((fileInputStream#getChannel ())))
         end [@@warning "-7"]
     
 
     method read () : int =
         begin
-        ((Obj.magic fileInputStream)#read ())
+        (fileInputStream#read ())
+        end [@@warning "-7"]
+
+    method read_j0 () : int =
+        begin
+        (fileInputStream#read ())
         end [@@warning "-7"]
     
 
-    (* Java overload read(ArrayType) is not converted: OCaml has one method per name *)
+    method read_j1 ((b : int array)) : int =
+        begin
+        (fileInputStream#read (b))
+        end [@@warning "-7"]
     
 
-    (* Java overload read(ArrayType, INT, INT) is not converted: OCaml has one method per name *)
+    method read_j3 ((buffer : int array), (offset : int), (count : int)) : int =
+        begin
+        (fileInputStream#read (buffer, offset, count))
+        end [@@warning "-7"]
     
 
     method skip ((n : int)) : int =
         begin
-        ((Obj.magic fileInputStream)#skip (n))
+        (fileInputStream#skip (n))
         end [@@warning "-7"]
 
     initializer
       begin
         ();
         ();
-        fileInputStream <- Obj.repr (fileInputStream_arg)
+        fileInputStream <- fileInputStream_arg
       end
-  end [@@warning "-20"]
+  end
 let () = java_register_constructor "AbFileInputStream" (fun arguments -> Obj.repr (new abFileInputStream (Obj.obj arguments)))
 
 

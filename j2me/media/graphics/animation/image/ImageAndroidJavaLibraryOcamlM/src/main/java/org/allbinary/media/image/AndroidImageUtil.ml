@@ -34,7 +34,7 @@ class androidImageUtil () =
         let originalBitmap = Obj.repr originalBitmap in
         let paint = Obj.repr paint in
         begin
-        ignore ((Obj.magic bitmap)#eraseColor ((Obj.magic (java_call_static "Color.get_tRANSPARENT" (Obj.repr ())))));
+        ignore ((Obj.magic bitmap)#eraseColor ((Color.get_tRANSPARENT ())));
         let canvas : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "Canvas" (Obj.repr ()))))) in ();
         ignore ((Obj.magic !canvas)#setBitmap ((Obj.magic bitmap)));
         ignore ((Obj.magic !canvas)#drawBitmap ((Obj.magic originalBitmap), 0.0, 0.0, (Obj.magic paint)))
@@ -47,7 +47,7 @@ class androidImageUtil () =
         let paint = Obj.repr paint in
         begin
         let androidImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        ignore (((Obj.magic !androidImage)#getBitmap ())#eraseColor ((Obj.magic (java_call_static "Color.get_tRANSPARENT" (Obj.repr ())))));
+        ignore (((Obj.magic !androidImage)#getBitmap ())#eraseColor ((Color.get_tRANSPARENT ())));
         let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic !androidImage)#getCanvas ()))) in ();
         let originalAndroidImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
         ignore ((Obj.magic !canvas)#drawBitmap (((Obj.magic !originalAndroidImage)#getBitmap ()), 0.0, 0.0, (Obj.magic paint)))
@@ -61,7 +61,7 @@ class androidImageUtil () =
         let paint = Obj.repr paint in
         begin
         let androidImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        ignore (((Obj.magic !androidImage)#getBitmap ())#eraseColor ((Obj.magic (java_call_static "Color.get_tRANSPARENT" (Obj.repr ())))));
+        ignore (((Obj.magic !androidImage)#getBitmap ())#eraseColor ((Color.get_tRANSPARENT ())));
         let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic !androidImage)#getCanvas ()))) in ();
         ignore ((Obj.magic !canvas)#concat ((Obj.magic matrix)));
         let originalAndroidImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
@@ -79,9 +79,9 @@ let instance = (new androidImageUtil ())
 let get_instance () = instance
 let () = java_register_static "AndroidImageUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AndroidImageUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

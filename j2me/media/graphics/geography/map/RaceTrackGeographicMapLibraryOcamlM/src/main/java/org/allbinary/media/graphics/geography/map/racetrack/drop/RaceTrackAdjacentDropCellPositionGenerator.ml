@@ -63,7 +63,7 @@ class raceTrackAdjacentDropCellPositionGenerator () =
     
     
 
-    method getFirstNonRoadAdjacentCellPosition ((column : int), (row : int)) : GeographicMapCellPosition.geographicMapCellPosition =
+    method getFirstNonRoadAdjacentCellPosition : 'return. int * int -> 'return = fun ((column : int), (row : int)) ->
         begin
         let nonRoadGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((self#raceTrackGeographicMap)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
@@ -75,7 +75,7 @@ class raceTrackAdjacentDropCellPositionGenerator () =
         let raceTrackGeographicMapCellTypeFactory : RaceTrackGeographicMapCellTypeFactory.raceTrackGeographicMapCellTypeFactory ref = ref (((Obj.magic (!baseRaceTrackGeographicMap#getGeographicMapCellTypeFactory ())) :> RaceTrackGeographicMapCellTypeFactory.raceTrackGeographicMapCellTypeFactory)) in ();
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic 0) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let raceTrackGeographicMapCellType : RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ref = ref (((Obj.magic 0) :> RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType)) in ();
-        let index : int ref = ref ((Array.length surroundingCellPositions)) in ();
+        (try let index : int ref = ref ((Array.length surroundingCellPositions)) in ();
         while ((index := !index - 1; !index) >= 0) do
             geographicMapCellPosition := surroundingCellPositions.(!index);
             raceTrackGeographicMapCellType := (Obj.magic ((self#raceTrackGeographicMap)#getCellTypeAt (!geographicMapCellPosition)));
@@ -83,8 +83,8 @@ class raceTrackAdjacentDropCellPositionGenerator () =
                 nonRoadGeographicMapCellPosition := !geographicMapCellPosition;
                 raise Java_break
             end
-        done;
-        (!nonRoadGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        done with Java_break -> ());
+        (Obj.magic (!nonRoadGeographicMapCellPosition))
         end [@@warning "-7"]
     
 
@@ -157,10 +157,11 @@ let sINGLETON = ref ((new raceTrackAdjacentDropCellPositionGenerator ()))
 let get_sINGLETON () = !sINGLETON
 let set_sINGLETON value' = sINGLETON := value'
 let () = java_register_static "RaceTrackAdjacentDropCellPositionGenerator.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "RaceTrackAdjacentDropCellPositionGenerator.set_sINGLETON" (fun value' -> set_sINGLETON (Obj.obj value'); Obj.repr ())
 
-let getInstance () : DropCellPositionGeneratorInterface.dropCellPositionGeneratorInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (!sINGLETON :> DropCellPositionGeneratorInterface.dropCellPositionGeneratorInterface)
+        (Obj.magic (!sINGLETON))
         end
 let () = java_register_static "RaceTrackAdjacentDropCellPositionGenerator.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

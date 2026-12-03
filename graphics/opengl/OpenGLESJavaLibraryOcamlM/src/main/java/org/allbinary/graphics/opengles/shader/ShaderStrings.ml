@@ -16,6 +16,7 @@
 (* package org.allbinary.graphics.opengles.shader *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class shaderStrings () =
   object
@@ -47,9 +48,9 @@ let instance = (new shaderStrings ())
 let get_instance () = instance
 let () = java_register_static "ShaderStrings.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ShaderStrings.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

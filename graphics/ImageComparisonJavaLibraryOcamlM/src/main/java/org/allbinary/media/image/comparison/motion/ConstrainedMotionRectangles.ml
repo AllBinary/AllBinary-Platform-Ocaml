@@ -42,7 +42,7 @@ class constrainedMotionRectangles ((motionRectangleConstraintsInterface_arg : Mo
     method applyMotionRectangleConstraints : 'any1. 'any1 -> unit = fun (motionRectangles) ->
         let motionRectangles = Obj.repr motionRectangles in
         begin
-        ignore ((Obj.magic logUtil)#putF (("Start - Size Before: " ^ java_string_of (Obj.repr ((((Obj.magic motionRectangles)#getVector ())#size ())))), self, "applyMotionRectangleConstraints"));
+        ignore ((Obj.magic logUtil)#putF (("Start - Size Before: " ^ java_string_of (Obj.repr ((((Obj.magic motionRectangles)#getVector ())#size ())))), (Obj.magic self), "applyMotionRectangleConstraints"));
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr (((Obj.magic motionRectangles)#getImageComparisonResult ())#getBufferedImages ()))) in ();
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic !bufferedImageArray).(1))) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -77,9 +77,9 @@ class constrainedMotionRectangles ((motionRectangleConstraintsInterface_arg : Mo
         end [@@warning "-7-20"]
     
 
-    method getMotionRectangleConstraintsInterface () : MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface =
+    method getMotionRectangleConstraintsInterface : 'return. unit -> 'return = fun () ->
         begin
-        (motionRectangleConstraintsInterface :> MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface)
+        (Obj.magic (motionRectangleConstraintsInterface))
         end [@@warning "-7"]
     
 

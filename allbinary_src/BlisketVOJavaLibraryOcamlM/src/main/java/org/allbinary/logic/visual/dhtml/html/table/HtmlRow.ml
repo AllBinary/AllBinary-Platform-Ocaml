@@ -76,7 +76,7 @@ class htmlRow ((before_arg : string), (after_arg : string)) =
         result := (!result ^ java_string_of (Obj.repr (" ")));
         for i = 0 to !attributeSize - 1 do
             let key : string ref = ref ((Obj.magic !attributeKeys.(i))) in ();
-            let value : string ref = ref ((Obj.magic (otherAttributes#get (!key)))) in ();
+            let value : string ref = ref ((Obj.magic ((Obj.magic otherAttributes)#get (!key)))) in ();
             if ((!value <> (Obj.magic 0)) && ((String.compare !value (!stringUtil#eMPTY_STRING)) != 0)) then begin
                 result := (!result ^ java_string_of (Obj.repr (!key)));
                 result := (!result ^ java_string_of (Obj.repr ("=\"")));
@@ -106,7 +106,7 @@ class htmlRow ((before_arg : string), (after_arg : string)) =
         ();
         before <- (Obj.obj (java_new "String" (Obj.repr (before_arg))));
         after <- (Obj.obj (java_new "String" (Obj.repr (after_arg))));
-        htmlCellsVector <- (new BasicArrayListD.basicArrayListD ())
+        htmlCellsVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end
 let () = java_register_constructor "HtmlRow" (fun arguments -> Obj.repr (new htmlRow (Obj.obj arguments)))

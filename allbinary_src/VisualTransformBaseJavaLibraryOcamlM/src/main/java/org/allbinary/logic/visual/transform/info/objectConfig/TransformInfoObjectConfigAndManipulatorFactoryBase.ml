@@ -30,16 +30,32 @@ class transformInfoObjectConfigAndManipulatorFactoryBase () =
     method set_commonStrings value' = commonStrings <- value'
     
 
-    method getInstance : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface = fun (_abeClientInformation, _transformInfoInterface, _objectConfigFileAbPath) ->
+    method getInstance : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_abeClientInformation, _transformInfoInterface, _objectConfigFileAbPath) ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end [@@warning "-20"]
+
+    method getInstance_j3 : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_abeClientInformation, _transformInfoInterface, _objectConfigFileAbPath) ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end [@@warning "-20"]
+
+    method getInstance_j3_AbeClientInformationInterface_TransformInfoInterface_AbPath : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_abeClientInformation, _transformInfoInterface, _objectConfigFileAbPath) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
     
 
-    (* Java overload getInstance(AbeClientInformationInterface, TransformInfoInterface) is not converted: OCaml has one method per name *)
+    method getInstance_j2 : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (_abeClientInformation, _transformInfoInterface) ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end [@@warning "-20"]
     
 
-    (* Java overload getInstance(AbeClientInformationInterface, TransformInfoInterface, Document) is not converted: OCaml has one method per name *)
+    method getInstance_j3_AbeClientInformationInterface_TransformInfoInterface_Document : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_abeClientInformation, _transformInfoInterface, _document) ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end [@@warning "-20"]
 
     initializer
       begin

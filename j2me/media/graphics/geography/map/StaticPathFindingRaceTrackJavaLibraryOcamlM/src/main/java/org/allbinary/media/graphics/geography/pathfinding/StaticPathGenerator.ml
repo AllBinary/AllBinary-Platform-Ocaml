@@ -50,7 +50,7 @@ class staticPathGenerator () =
         end
     
 
-    method getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList : 'any1 'any2. 'any1 * 'any2 -> BasicArrayList.basicArrayList = fun (geographicMapCellPositionFactory, pathList) ->
+    method getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (geographicMapCellPositionFactory, pathList) ->
         let geographicMapCellPositionFactory = Obj.repr geographicMapCellPositionFactory in
         let pathList = Obj.repr pathList in
         begin
@@ -63,11 +63,11 @@ class staticPathGenerator () =
             geographicMapCellPosition := ((Obj.magic geographicMapCellPositionFactory)#getAt ((!basicGeographicMapCellPosition#getColumn ()), (!basicGeographicMapCellPosition#getRow ())));
             ignore (!list#add (!geographicMapCellPosition))
         done;
-        (!list :> BasicArrayList.basicArrayList)
+        (Obj.magic (!list))
         end [@@warning "-20"]
     
 
-    method createList : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 * int -> BasicArrayList.basicArrayList = fun (geographicMapInterface, _geographicMapCellHistory, _pathFindingInfo, (_totalPaths : int)) ->
+    method createList : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 * int -> 'return = fun (geographicMapInterface, _geographicMapCellHistory, _pathFindingInfo, (_totalPaths : int)) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
@@ -76,10 +76,10 @@ class staticPathGenerator () =
             let mapIdInteger : int ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ())#getDataId ())) in ();
             let list : BasicArrayList.basicArrayList ref = ref (((!pathCacheFactory#getOrCreate (!mapIdInteger)) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.repr !list) == (Obj.repr (basicArrayListUtil#getImmutableInstance ()))) then begin
-                list := (new BasicArrayListD.basicArrayListD ());
+                list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
                 let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
                 let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((Obj.magic geographicMapInterface)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
-                let id : int ref = ref (((Obj.magic (java_call_static "PathData.getInstance" (Obj.repr ())))#oFFSET + !mapIdInteger)) in ();
+                let id : int ref = ref (((PathData.getInstance ())#oFFSET + !mapIdInteger)) in ();
                 let basicList : BasicArrayList.basicArrayList ref = ref (((!pathCacheFactory#getOrCreate ((!smallIntegerSingletonFactory#getAt (!id)))) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref ((!basicList#size ())) in ();
                 let pathList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
@@ -90,11 +90,11 @@ class staticPathGenerator () =
                 ignore (!pathCacheFactory#add (!mapIdInteger, !list));
                 ignore (!pathCacheFactory#remove ((!smallIntegerSingletonFactory#getAt (!id))))
             end;
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Cached Path(s): "))#append (((StringUtil.getInstance ())#toString (!list)))))), self, !commonStrings#gET_INSTANCE));
-            (!list :> BasicArrayList.basicArrayList)
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Cached Path(s): "))#append (((StringUtil.getInstance ())#toString (!list)))))), (Obj.magic self), !commonStrings#gET_INSTANCE));
+            (Obj.magic (!list))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#gET_INSTANCE, e));
-            ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e));
+            (Obj.magic ((new BasicArrayListD.basicArrayListD ())))
         end)
         end [@@warning "-20"]
 
@@ -103,7 +103,7 @@ class staticPathGenerator () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicArrayListUtil <- ((BasicArrayListUtil.getInstance ()) :> BasicArrayListUtil.basicArrayListUtil);
         ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Using Static Path Finding", self, (CommonStrings.getInstance ())#cONSTRUCTOR))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Using Static Path Finding", (Obj.magic self), (CommonStrings.getInstance ())#cONSTRUCTOR))))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPathGenerator" (fun arguments -> Obj.repr (new staticPathGenerator (Obj.obj arguments)))

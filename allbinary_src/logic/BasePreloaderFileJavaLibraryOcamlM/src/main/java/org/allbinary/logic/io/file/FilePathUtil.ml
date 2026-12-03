@@ -31,7 +31,7 @@ let adjust ((path : string)) : string =
         if (!stringValidationUtil#isEmpty (!path)) then begin
             raise (Java_return (Obj.repr (!filePathData#pATH_START)))
         end;
-        path := (java_string_replace !path (Obj.repr ((Obj.magic !abPathData)#sEPARATORCHAR)) (Obj.repr (!filePathData#sEPARATORCHAR)));
+        path := (java_string_replace !path (Obj.repr ((Obj.magic (Obj.magic !abPathData))#sEPARATORCHAR)) (Obj.repr (!filePathData#sEPARATORCHAR)));
         !path
         end
         with Java_return value -> Obj.obj value

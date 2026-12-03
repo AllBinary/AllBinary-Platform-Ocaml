@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPath *)
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class categoryAbstractFactory () =
   object (self)
@@ -36,48 +38,170 @@ class categoryAbstractFactory () =
     
     
 
-    method getRootInstance () : CategoryInterface.categoryInterface =
+    method getRootInstance : 'return. unit -> 'return = fun () ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end
+
+    method getRootInstance_j0 : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    (* Java overload getRootInstance(AbPath) is not converted: OCaml has one method per name *)
-    
-
-    method getRootInstanceFromNode : 'any1. 'any1 -> CategoryInterface.categoryInterface = fun (_node) ->
+    method getRootInstance_j1 : 'any1 'return. 'any1 -> 'return = fun (_categoryAbPath) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
     
 
-    method getInstance ((categoryName : string)) : CategoryInterface.categoryInterface =
+    method getRootInstanceFromNode : 'any1 'return. 'any1 -> 'return = fun (_node) ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end [@@warning "-20"]
+    
+
+    method getInstance : 'return. string -> 'return = fun ((categoryName : string)) ->
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "getInstance(String)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(String)"))
             end;
             let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
-            ((Obj.magic (Obj.obj (java_new "Category" (Obj.repr (!categoryPropertiesFactoryInterface))))) :> CategoryInterface.categoryInterface)
+            (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eNTITYFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "getInstance(String, int)", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
-            ((Obj.magic 0) :> CategoryInterface.categoryInterface)
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end
+
+    method getInstance_j1 : 'return. string -> 'return = fun ((categoryName : string)) ->
+        begin
+        (try
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(String)"))
+            end;
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end
+
+    method getInstance_j1_String : 'return. string -> 'return = fun ((categoryName : string)) ->
+        begin
+        (try
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(String)"))
+            end;
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
     
 
-    (* Java overload getInstance(CategoryInterface, CategoryInterface, String) is not converted: OCaml has one method per name *)
+    method getInstance_j3 : 'any1 'any2 'return. 'any1 * 'any2 * string -> 'return = fun (rootCategoryInterface, parentCategoryInterface, (categoryName : string)) ->
+        let rootCategoryInterface = Obj.repr rootCategoryInterface in
+        let parentCategoryInterface = Obj.repr parentCategoryInterface in
+        begin
+        (try
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, String)"))
+            end;
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (new Category.category ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface , String, int)", e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-20"]
+
+    method getInstance_j3_CategoryInterface_CategoryInterface_String : 'any1 'any2 'return. 'any1 * 'any2 * string -> 'return = fun (rootCategoryInterface, parentCategoryInterface, (categoryName : string)) ->
+        let rootCategoryInterface = Obj.repr rootCategoryInterface in
+        let parentCategoryInterface = Obj.repr parentCategoryInterface in
+        begin
+        (try
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, String)"))
+            end;
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (new Category.category ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface , String, int)", e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-20"]
     
 
-    (* Java overload getInstance(Node) is not converted: OCaml has one method per name *)
+    method getInstance_j1_Node : 'any1 'return. 'any1 -> 'return = fun (node) ->
+        let node = Obj.repr node in
+        begin
+        (try
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(Node)"))
+            end;
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(Node, int)", e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-20"]
     
 
-    (* Java overload getInstance(CategoryInterface, CategoryInterface, Node) is not converted: OCaml has one method per name *)
+    method getInstance_j3_CategoryInterface_CategoryInterface_Node : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (rootCategoryInterface, parentCategoryInterface, node) ->
+        let rootCategoryInterface = Obj.repr rootCategoryInterface in
+        let parentCategoryInterface = Obj.repr parentCategoryInterface in
+        let node = Obj.repr node in
+        begin
+        (try
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, Node)"))
+            end;
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (new Category.category ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, Node, int)", e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-20"]
     
 
-    (* Java overload getInstance(CategoryInterface, CategoryInterface, HashMap) is not converted: OCaml has one method per name *)
+    method getInstance_j3_CategoryInterface_CategoryInterface_HashMap : 'any1 'any2 'return. 'any1 * 'any2 * java_hash_map -> 'return = fun (rootCategoryInterface, parentCategoryInterface, (categoryPropertiesHashMap : java_hash_map)) ->
+        let rootCategoryInterface = Obj.repr rootCategoryInterface in
+        let parentCategoryInterface = Obj.repr parentCategoryInterface in
+        begin
+        (try
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, HashMap)"))
+            end;
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPropertiesHashMap))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (new Category.category ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, HashMap)", e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-20"]
 
     initializer
       begin

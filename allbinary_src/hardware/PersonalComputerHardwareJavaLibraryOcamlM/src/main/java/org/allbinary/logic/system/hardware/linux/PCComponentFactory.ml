@@ -33,7 +33,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 
 class pCComponentFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -43,7 +43,39 @@ class pCComponentFactory () =
     
     
 
-    (* Java overload getInstance(String, String) is not converted: OCaml has one method per name *)
+    method getInstance : 'return. string * string -> 'return = fun ((component : string), (componentData : string)) ->
+        try
+        begin
+        (try
+            if (component <> (Obj.magic 0)) then begin
+                if ((String.compare component ((java_string_of (Obj.repr componentFactory#eTHERNET)))) == 0) then begin
+                    raise (Java_return (Obj.repr ((Obj.magic (new Ethernet.ethernet (componentData))))))
+                end else if ((String.compare component ((java_string_of (Obj.repr componentFactory#bRIDGE)))) == 0) then begin
+                    raise (Java_return (Obj.repr ((Obj.magic (new Bridge.bridge (componentData))))))
+                end else if ((String.compare component ((java_string_of (Obj.repr componentFactory#iDE)))) == 0) then begin
+                    raise (Java_return (Obj.repr ((Obj.magic (new HardDriveController.hardDriveController (componentData))))))
+                end else if ((String.compare component ((java_string_of (Obj.repr componentFactory#mULTIMEDIA)))) == 0) then begin
+                    raise (Java_return (Obj.repr ((Obj.magic (new Media.media (componentData))))))
+                end else if ((String.compare component ((java_string_of (Obj.repr componentFactory#sCSI)))) == 0) then begin
+                    raise (Java_return (Obj.repr ((Obj.magic (new HardDriveController.hardDriveController (componentData))))))
+                end else if ((String.compare component ((java_string_of (Obj.repr componentFactory#uSB)))) == 0) then begin
+                    raise (Java_return (Obj.repr ((Obj.magic (new Usb.usb (componentData))))))
+                end else if ((String.compare component ((java_string_of (Obj.repr componentFactory#vGA)))) == 0) then begin
+                    raise (Java_return (Obj.repr ((Obj.magic (new Video.video (componentData))))))
+                end else if ((String.compare component ((java_string_of (Obj.repr componentFactory#pCI)))) == 0) then begin
+                    raise (Java_return (Obj.repr ((Obj.magic (new PCI.pCI (componentData))))))
+                end
+            end;
+            (Obj.magic ((Obj.magic (new Unknown.unknown (componentData)))))
+        with e -> begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            end;
+            (Obj.magic ((new Unknown.unknown (!commonStrings#eXCEPTION))))
+        end)
+        end
+        with Java_return value -> Obj.obj value
     
 
     method getComponentType ((component : string)) : string =
@@ -84,9 +116,9 @@ let instance = (new pCComponentFactory ())
 let get_instance () = instance
 let () = java_register_static "PCComponentFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PCComponentFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -31,6 +31,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonPhoneStrings *)
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.DefaultComboBoxModel *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JCheckBox *)
+(* import javax.swing.JComboBox *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
 
 class rotationSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput)) =
   object (self)
@@ -114,47 +122,47 @@ class rotationSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
         jLabel2 <- Obj.repr ((new JLabel.jLabel ()));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
         ignore ((Obj.magic jPanel1)#setLayout ((Obj.magic !jPanel1Layout)));
-        ignore ((Obj.magic !jPanel1Layout)#setHorizontalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add (0, 436, 32767))));
-        ignore ((Obj.magic !jPanel1Layout)#setVerticalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add (0, 227, 32767))));
+        ignore ((Obj.magic !jPanel1Layout)#setHorizontalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (0, 436, 32767))));
+        ignore ((Obj.magic !jPanel1Layout)#setVerticalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (0, 227, 32767))));
         ignore ((Obj.magic totalFramesJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| (CommonPhoneStrings.getInstance ())#fOUR; (CommonPhoneStrings.getInstance ())#nINE; "18"; "20"; "36" |]))));
         ignore ((Obj.magic jLabel1)#setText ("Total Frames:"));
         ignore ((Obj.magic generateJButton)#setText ("Generate"));
-        ignore ((Obj.magic generateJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic generateJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#generateJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#generateJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic totalAngleJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| "360"; "90" |]))));
-        ignore ((Obj.magic totalAngleJComboBox)#addActionListener ((object (self)
+        ignore ((Obj.magic totalAngleJComboBox)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#totalAngleJComboBoxActionPerformed ((Obj.magic evt)))
+                (outer_self#totalAngleJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel3)#setText ("Total Angle:"));
         ignore ((Obj.magic writeOverOriginalJCheckBox)#setText ("Write Over Original"));
         let jPanel2Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel2))))) in ();
         ignore ((Obj.magic jPanel2)#setLayout ((Obj.magic !jPanel2Layout)));
-        ignore ((Obj.magic !jPanel2Layout)#setHorizontalGroup ((((Obj.magic !jPanel2Layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((((((((((((((((Obj.magic !jPanel2Layout)#createSequentialGroup ())#add (8, 8, 8))#add ((Obj.magic jLabel1)))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic totalFramesJComboBox), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic jLabel3)))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic totalAngleJComboBox), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic writeOverOriginalJCheckBox)))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic generateJButton)))#addContainerGap ((org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))));
-        ignore ((Obj.magic !jPanel2Layout)#setVerticalGroup ((((Obj.magic !jPanel2Layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((((((Obj.magic !jPanel2Layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic jLabel1)))#add ((Obj.magic totalFramesJComboBox), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic generateJButton)))#add ((Obj.magic totalAngleJComboBox), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic jLabel3)))#add ((Obj.magic writeOverOriginalJCheckBox)))))));
+        ignore ((Obj.magic !jPanel2Layout)#setHorizontalGroup ((((Obj.magic !jPanel2Layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((((((((((((((((Obj.magic !jPanel2Layout)#createSequentialGroup ())#add (8, 8, 8))#add ((Obj.magic jLabel1)))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic totalFramesJComboBox), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic jLabel3)))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic totalAngleJComboBox), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic writeOverOriginalJCheckBox)))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic generateJButton)))#addContainerGap ((Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))));
+        ignore ((Obj.magic !jPanel2Layout)#setVerticalGroup ((((Obj.magic !jPanel2Layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((((((Obj.magic !jPanel2Layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic jLabel1)))#add ((Obj.magic totalFramesJComboBox), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic generateJButton)))#add ((Obj.magic totalAngleJComboBox), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic jLabel3)))#add ((Obj.magic writeOverOriginalJCheckBox)))))));
         ignore ((Obj.magic jLabel2)#setText ("Results:"));
         let jPanel3Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel3))))) in ();
         ignore ((Obj.magic jPanel3)#setLayout ((Obj.magic !jPanel3Layout)));
-        ignore ((Obj.magic !jPanel3Layout)#setHorizontalGroup ((((Obj.magic !jPanel3Layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((Obj.magic !jPanel3Layout)#createSequentialGroup ())#add ((Obj.magic jLabel2)))#addContainerGap (377, 32767))))));
-        ignore ((Obj.magic !jPanel3Layout)#setVerticalGroup ((((Obj.magic !jPanel3Layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Obj.magic jLabel2)))));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        ignore ((Obj.magic !jPanel3Layout)#setHorizontalGroup ((((Obj.magic !jPanel3Layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((Obj.magic !jPanel3Layout)#createSequentialGroup ())#add ((Obj.magic jLabel2)))#addContainerGap (377, 32767))))));
+        ignore ((Obj.magic !jPanel3Layout)#setVerticalGroup ((((Obj.magic !jPanel3Layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Obj.magic jLabel2)))));
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((((Obj.magic !layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((org.get_jdesktop ())#layout#groupLayout#tRAILING, (Obj.magic jPanel2), (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))#add ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#add ((Obj.magic jPanel3), (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))#addContainerGap ())))#add ((Obj.magic jPanel1), (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((((((((Obj.magic !layout)#createSequentialGroup ())#add ((Obj.magic jPanel2), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#uNRELATED))#add ((Obj.magic jPanel3), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic jPanel1), (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((((Obj.magic !layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, (Obj.magic jPanel2), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))#add ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#add ((Obj.magic jPanel3), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))#addContainerGap ())))#add ((Obj.magic jPanel1), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((((((((Obj.magic !layout)#createSequentialGroup ())#add ((Obj.magic jPanel2), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#uNRELATED))#add ((Obj.magic jPanel3), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((Obj.magic jPanel1), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))))
         end [@@warning "-7"]
     
 
@@ -170,9 +178,9 @@ class rotationSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
         end [@@warning "-7-20"]
     
 
-    method getImageProcessorInput () : ImageProcessorInput.imageProcessorInput =
+    method getImageProcessorInput : 'return. unit -> 'return = fun () ->
         begin
-        (imageProcessorInput :> ImageProcessorInput.imageProcessorInput)
+        (Obj.magic (imageProcessorInput))
         end [@@warning "-7"]
     
 

@@ -31,6 +31,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.font.MyFontProcessor *)
 (* import org.allbinary.logic.math.MathUtil *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BuildingInfoHudPaintable.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "BuildingInfoHudPaintable.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class buildingInfoHudPaintable () =
   object (self)
     inherit SelectionHudPaintable.selectionHudPaintable () as super
@@ -132,30 +137,17 @@ class buildingInfoHudPaintable () =
         let healthHud_arg : NumberStringHud.numberStringHud ref = ref ((!numberStringHudFactory#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
         let maxHealthHud_arg : NumberStringHud.numberStringHud ref = ref ((!numberStringHudFactory#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
         (try
-            let index : int ref = ref (0) in ();
             let basicHudFactory : BasicHudFactory.basicHudFactory ref = ref (((BasicHudFactory.getInstance ()) :> BasicHudFactory.basicHudFactory)) in ();
             let basicColor : BasicColor.basicColor ref = ref (((self#getBasicColorP ()) :> BasicColor.basicColor)) in ();
             let textX : int ref = ref ((self#textX)) in ();
             let y : int ref = ref ((self#y)) in ();
-            let firstIndex : int ref = ref (!index) in ();
-            (* Java nested class ProductivityNumberStringHud: move it to its own module *) ();
-            productivityHud_arg := (new ProductivityNumberStringHud.productivityNumberStringHud ());
-            index := !index + 1;
-            let secondIndex : int ref = ref (!index) in ();
-            (* Java nested class EfficiencyNumberStringHud: move it to its own module *) ();
-            efficiencyHud_arg := (new EfficiencyNumberStringHud.efficiencyNumberStringHud ());
-            index := !index + 1;
-            let hEALTH_arg : string ref = ref (hEALTH) in ();
-            let thirdIndex : int ref = ref (!index) in ();
-            (* Java nested class HealthNumberStringHud: move it to its own module *) ();
-            let totalLength : int ref = ref (((String.length !hEALTH_arg) + 1)) in ();
-            healthHud_arg := (new HealthNumberStringHud.healthNumberStringHud ());
-            let fourthIndex : int ref = ref (!index) in ();
-            (* Java nested class MaxHealthNumberStringHud: move it to its own module *) ();
-            maxHealthHud_arg := (new MaxHealthNumberStringHud.maxHealthNumberStringHud ())
+            productivityHud_arg := ((new BuildingNumberHud.buildingNumberHud ("Productivity:", 999, !basicHudFactory, !basicColor, !textX, !y, 1, 0, true)) :> NumberStringHud.numberStringHud);
+            efficiencyHud_arg := ((new BuildingNumberHud.buildingNumberHud ("Efficiency:", 999, !basicHudFactory, !basicColor, !textX, !y, 2, 0, false)) :> NumberStringHud.numberStringHud);
+            healthHud_arg := ((new BuildingNumberHud.buildingNumberHud (hEALTH, 99999, !basicHudFactory, !basicColor, !textX, !y, 3, 0, true)) :> NumberStringHud.numberStringHud);
+            maxHealthHud_arg := ((new BuildingNumberHud.buildingNumberHud ("/ ", 99999, !basicHudFactory, !basicColor, !textX, !y, 3, ((String.length hEALTH) + 1), false)) :> NumberStringHud.numberStringHud)
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
         end);
         productivityHud <- !productivityHud_arg;
         efficiencyHud <- !efficiencyHud_arg;
@@ -165,14 +157,12 @@ class buildingInfoHudPaintable () =
   end [@@warning "-20"]
 let () = java_register_constructor "BuildingInfoHudPaintable" (fun arguments -> Obj.repr (new buildingInfoHudPaintable (Obj.obj arguments)))
 
-let instance = (new buildingInfoHudPaintable ())
-let get_instance () = instance
-let () = java_register_static "BuildingInfoHudPaintable.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "BuildingInfoHudPaintable.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new buildingInfoHudPaintable ())))
 
 

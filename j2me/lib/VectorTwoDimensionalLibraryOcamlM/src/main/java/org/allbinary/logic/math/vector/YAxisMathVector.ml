@@ -16,6 +16,7 @@
 (* package org.allbinary.logic.math.vector *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.math.BasicDecimal *)
 
 class yAxisMathVector ((magnitudeBasicDecimal : BasicDecimal.basicDecimal), (direction : int)) =
@@ -24,9 +25,9 @@ class yAxisMathVector ((magnitudeBasicDecimal : BasicDecimal.basicDecimal), (dir
     
     
 
-    method getResult () : BasicDecimal.basicDecimal =
+    method getResult : 'return. unit -> 'return = fun () ->
         begin
-        (resultBasicDecimal :> BasicDecimal.basicDecimal)
+        (Obj.magic (resultBasicDecimal))
         end [@@warning "-7"]
     
 

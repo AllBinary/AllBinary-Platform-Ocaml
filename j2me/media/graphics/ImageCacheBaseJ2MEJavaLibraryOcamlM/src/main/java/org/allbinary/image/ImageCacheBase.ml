@@ -139,7 +139,7 @@ class imageCacheBase () =
         let key = Obj.repr key in
         let inputStream = Obj.repr inputStream in
         begin
-        (Obj.magic ((imageFactory#createImageFromInputStream (key, (Obj.magic inputStream)))))
+        (Obj.magic ((imageFactory#createImageFromInputStream_j2 (key, (Obj.magic inputStream)))))
         end [@@warning "-20"]
     
 

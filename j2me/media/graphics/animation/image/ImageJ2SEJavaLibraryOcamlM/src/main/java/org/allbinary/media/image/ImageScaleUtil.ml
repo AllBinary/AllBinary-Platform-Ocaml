@@ -64,13 +64,14 @@ class imageScaleUtil () =
         end [@@warning "-20"]
     
 
-    method scale2 : 'any1. 'any1 * _ * _ * int * float * float * float * float -> unit = fun (originalImage, originalImageArray, _ximageToShowArray, (_unused : int), (scaleX : float), (scaleY : float), (maxScaleX : float), (maxScaleY : float)) ->
+    method scale2 : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 * int * float * float * float * float -> unit = fun (originalImage, originalImageArray, _ximageToShowArray, (_unused : int), (scaleX : float), (scaleY : float), (maxScaleX : float), (maxScaleY : float)) ->
         let originalImage = Obj.repr originalImage in
+        let originalImageArray = Obj.repr originalImageArray in
         begin
-        if (((maxScaleX *. ((Obj.magic originalImage)#getWidth ())) > (originalImageArray.(0)#getWidth ())) || ((maxScaleY *. ((Obj.magic originalImage)#getHeight ())) > (originalImageArray.(0)#getHeight ()))) then begin
-            originalImageArray.(0) <- (imageCreationUtil#createImage (((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ()), maxScaleX, maxScaleY))
+        if (((maxScaleX *. (float_of_int (((Obj.magic originalImage)#getWidth ())))) > ((Obj.magic originalImageArray).(0)#getWidth ())) || ((maxScaleY *. (float_of_int (((Obj.magic originalImage)#getHeight ())))) > ((Obj.magic originalImageArray).(0)#getHeight ()))) then begin
+            (Obj.magic originalImageArray).(0) <- (imageCreationUtil#createImage (((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ()), maxScaleX, maxScaleY))
         end;
-        (self#scale ((Obj.magic originalImage), originalImageArray.(0), scaleX, scaleY, false))
+        (self#scale ((Obj.magic originalImage), (Obj.magic originalImageArray).(0), scaleX, scaleY, false))
         end [@@warning "-20"]
     
 
@@ -105,9 +106,9 @@ let instance = (new imageScaleUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageScaleUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageScaleUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -17,9 +17,17 @@ class openGLObject3dProcessor () =
         begin
         ()
         end [@@warning "-20"]
+
+    method process_j2 : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_gl, _object3d) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
-    (* Java overload process(GL10, Any, INT) is not converted: OCaml has one method per name *)
+    method process_j3 : 'any1 'any2. 'any1 * 'any2 * int -> unit = fun (_gl, _object3d, (_index : int)) ->
+        begin
+        ()
+        end [@@warning "-20"]
 
     initializer
       begin

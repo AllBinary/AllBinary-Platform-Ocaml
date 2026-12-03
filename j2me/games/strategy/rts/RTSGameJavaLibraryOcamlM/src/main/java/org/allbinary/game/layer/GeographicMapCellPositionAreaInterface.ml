@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual geographicMapCellPositionAreaInterface =
   object
-    method virtual getNextSurroundingGeographicMapCellPosition : unit -> GeographicMapCellPosition.geographicMapCellPosition
-    method virtual getOccupyingGeographicMapCellPositionList : unit -> BasicArrayList.basicArrayList
-    method virtual getSurroundingGeographicMapCellPositionList : unit -> BasicArrayList.basicArrayList
+    method virtual getNextSurroundingGeographicMapCellPosition : 'return . unit -> 'return
+    method virtual getOccupyingGeographicMapCellPositionList : 'return . unit -> 'return
+    method virtual getSurroundingGeographicMapCellPositionList : 'return . unit -> 'return
     method virtual update : 'any1 . 'any1 -> unit
   end
 

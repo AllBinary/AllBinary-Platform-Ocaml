@@ -54,9 +54,9 @@ class advertisementProduct () =
         end
     
 
-    method getTwoDimensionalConstraint () : TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface =
+    method getTwoDimensionalConstraint : 'return. unit -> 'return = fun () ->
         begin
-        (constraint_ :> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface)
+        (Obj.magic (constraint_))
         end
 
     initializer

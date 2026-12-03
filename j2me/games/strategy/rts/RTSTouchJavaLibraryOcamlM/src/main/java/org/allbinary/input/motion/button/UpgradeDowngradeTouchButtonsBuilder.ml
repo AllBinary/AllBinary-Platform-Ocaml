@@ -33,25 +33,25 @@ class upgradeDowngradeTouchButtonsBuilder () =
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
 
-    method getList () : BasicArrayList.basicArrayList =
+    method getList : 'return. unit -> 'return = fun () ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
             let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             let touchButtonLocationHelper : TouchButtonLocationHelper.touchButtonLocationHelper ref = ref (((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper)) in ();
             let cellPositionFactory : CellPositionFactory.cellPositionFactory ref = ref (((CellPositionFactory.getInstance ()) :> CellPositionFactory.cellPositionFactory)) in ();
             let basicTouchButtonCellPositionFactory : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "BasicTouchButtonCellPositionFactory" (Obj.repr ()))))) in ();
-            if (((Obj.repr (Obj.magic !basicTouchButtonCellPositionFactory)#sECOND_FROM_TOP_LEFT) != (Obj.repr !cellPositionFactory#nONE)) && ((Obj.repr (Obj.magic !basicTouchButtonCellPositionFactory)#sECOND_FROM_TOP_RIGHT) != (Obj.repr !cellPositionFactory#nONE))) then begin
+            if (((Obj.repr (Obj.magic (Obj.magic !basicTouchButtonCellPositionFactory))#sECOND_FROM_TOP_LEFT) != (Obj.repr !cellPositionFactory#nONE)) && ((Obj.repr (Obj.magic (Obj.magic !basicTouchButtonCellPositionFactory))#sECOND_FROM_TOP_RIGHT) != (Obj.repr !cellPositionFactory#nONE))) then begin
                 let commonButtons : CommonButtons.commonButtons ref = ref (((CommonButtons.getInstance ()) :> CommonButtons.commonButtons)) in ();
-                let uP : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchButton.createButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#sPECIAL_BUTTON_TWO, (TouchButtonUpgradeResource.getInstance ()), !commonButtons#nORMAL_BUTTON, (Obj.magic !basicTouchButtonCellPositionFactory)#sECOND_FROM_TOP_LEFT, (!touchButtonLocationHelper#getColumnsRemainderHalf ()), (!touchButtonLocationHelper#getRowsRemainderHalf ()))))))) in ();
-                let dOWN : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchButton.createButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#sPECIAL_BUTTON_ONE, (TouchButtonDowngradeResource.getInstance ()), !commonButtons#nORMAL_BUTTON, (Obj.magic !basicTouchButtonCellPositionFactory)#sECOND_FROM_TOP_RIGHT, (!touchButtonLocationHelper#getColumnsRemainderHalf ()), (!touchButtonLocationHelper#getRowsRemainderHalf ()))))))) in ();
+                let uP : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchButton.createButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#sPECIAL_BUTTON_TWO, (TouchButtonUpgradeResource.getInstance ()), !commonButtons#nORMAL_BUTTON, (Obj.magic (Obj.magic !basicTouchButtonCellPositionFactory))#sECOND_FROM_TOP_LEFT, (!touchButtonLocationHelper#getColumnsRemainderHalf ()), (!touchButtonLocationHelper#getRowsRemainderHalf ()))))))) in ();
+                let dOWN : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchButton.createButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#sPECIAL_BUTTON_ONE, (TouchButtonDowngradeResource.getInstance ()), !commonButtons#nORMAL_BUTTON, (Obj.magic (Obj.magic !basicTouchButtonCellPositionFactory))#sECOND_FROM_TOP_RIGHT, (!touchButtonLocationHelper#getColumnsRemainderHalf ()), (!touchButtonLocationHelper#getRowsRemainderHalf ()))))))) in ();
                 ignore (!list#add ((Obj.magic !uP)));
                 ignore (!list#add ((Obj.magic !dOWN)))
             end;
-            (!list :> BasicArrayList.basicArrayList)
+            (Obj.magic (!list))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#cONSTRUCTOR, e));
-            (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList)
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e));
+            (Obj.magic (((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))
         end)
         end [@@warning "-7"]
 

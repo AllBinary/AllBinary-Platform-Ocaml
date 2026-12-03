@@ -16,23 +16,24 @@
 (* package org.allbinary.logic.communication.log *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.NullUtil *)
 (* import org.allbinary.logic.string.StringUtil *)
 
-let lOG : Log.log = ((new Log.log ((StringUtil.getInstance ())#eMPTY_STRING, (NullUtil.getInstance ())#nULL_OBJECT, (StringUtil.getInstance ())#eMPTY_STRING, (NullUtil.getInstance ())#nULL_OBJECT)) :> Log.log)
+let lOG : Log.log = ((new Log.log ((StringUtil.getInstance ())#eMPTY_STRING, (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (StringUtil.getInstance ())#eMPTY_STRING, (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)))) :> Log.log)
 let get_lOG () = lOG
 let () = java_register_static "LogFactory.get_lOG" (fun _ -> Obj.repr (get_lOG ()))
 
-let getInstance : 'any2 'any4. string * 'any2 * string * 'any4 -> Log.log = fun ((specialMessage : string), anyType, (functionName : string), exception_) ->
+let getInstance : 'any2 'any4 'return. string * 'any2 * string * 'any4 -> 'return = fun ((specialMessage : string), anyType, (functionName : string), exception_) ->
         let anyType = Obj.repr anyType in
         let exception_ = Obj.repr exception_ in
         begin
-        ((new Log.log (specialMessage, anyType, functionName, exception_)) :> Log.log)
+        (Obj.magic ((new Log.log (specialMessage, (Obj.repr (anyType)), functionName, (Obj.repr (exception_))))))
         end
 
-and getInstanceF : 'any2. string * 'any2 * string -> Log.log = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
+and getInstanceF : 'any2 'return. string * 'any2 * string -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
         begin
-        (lOG :> Log.log)
+        (Obj.magic (lOG))
         end
 
 let () = java_register_static "LogFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

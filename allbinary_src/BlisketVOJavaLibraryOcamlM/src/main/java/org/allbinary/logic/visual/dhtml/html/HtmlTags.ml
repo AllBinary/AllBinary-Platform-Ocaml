@@ -29,9 +29,9 @@ class htmlTags () =
     
     
 
-    method get ((index : int)) : HtmlTag.htmlTag =
+    method get : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (htmlTagVector#get (index))) :> HtmlTag.htmlTag)
+        (Obj.magic ((Obj.magic (htmlTagVector#get (index)))))
         end
     
 
@@ -51,7 +51,7 @@ class htmlTags () =
       begin
         ();
         ();
-        htmlTagVector <- (new BasicArrayListD.basicArrayListD ())
+        htmlTagVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end
 let () = java_register_constructor "HtmlTags" (fun arguments -> Obj.repr (new htmlTags (Obj.obj arguments)))

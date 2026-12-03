@@ -57,7 +57,7 @@ class rTSLayerSelectedLogHelper () =
         ignore (!stringBuffer#appendint (((Obj.magic pathsList)#size ())));
         ignore (!stringBuffer#append (" -> "));
         ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((Obj.magic pathsList)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: setClosestGeographicMapCellHistory"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: setClosestGeographicMapCellHistory"))
         end [@@warning "-7-20"]
     
 
@@ -76,7 +76,7 @@ class rTSLayerSelectedLogHelper () =
         ignore (!stringBuffer#appendint (dy));
         ignore (!stringBuffer#append (commonSeps#sPACE));
         ignore (!stringBuffer#append (reason));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: trackTo"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: trackTo"))
         end [@@warning "-7-20"]
     
 
@@ -106,77 +106,77 @@ class rTSLayerSelectedLogHelper () =
         end;
         ignore (!stringBuffer#append (" Evading: "));
         ignore (!stringBuffer#appendboolean (evading));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method doneMoving : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - done moving 0,0")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - done moving 0,0")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method closeEnough : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - close enough")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - close enough")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method movingLeft : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - allow movingLeft")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - allow movingLeft")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method movingRight : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - allow movingRight")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - allow movingRight")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method movingUp : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - allow movingUp")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - allow movingUp")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method movingDown : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - allow movingDown")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - allow movingDown")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method currentMoveEnded : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - correct angle, but movement not needed for current deltas so reseting movement angle")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - correct angle, but movement not needed for current deltas so reseting movement angle")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method evade : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - evade")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - evade")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method rotateLeft : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - rotating left")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - rotating left")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method rotateRight : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - rotating right")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - rotating right")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
@@ -184,14 +184,14 @@ class rTSLayerSelectedLogHelper () =
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         let movementAngle = Obj.repr movementAngle in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - movementAngle: "))#append ((Obj.magic movementAngle)#name))#append (commonSeps#fORWARD_SLASH))#appendshort ((java_to_int (Obj.repr (((Obj.magic movementAngle)#getValue ())))))))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - movementAngle: "))#append ((Obj.magic movementAngle)#name))#append (commonSeps#fORWARD_SLASH))#appendshort ((java_to_int (Obj.repr (((Obj.magic movementAngle)#getValue ())))))))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
     method noRotation : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - Do not rotate")))), self, tRACKTO_TURNTO))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" steering - Do not rotate")))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
@@ -202,7 +202,7 @@ class rTSLayerSelectedLogHelper () =
         let pathList = Obj.repr pathList in
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#appendint ((java_to_int (Obj.repr (((Obj.magic geographicMapCellHistory)#getTotalVisited ()))))))#append ((CommonSeps.getInstance ())#sPACE))#append ((!stringUtil#toString ((Obj.magic currentGeographicMapCellPosition)))))#append (" - trying to move but not on path: "))#append ((!stringUtil#toString ((Obj.magic pathList))))))), self, "turnTo"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#appendint (((Obj.magic geographicMapCellHistory)#getTotalVisited ())))#append ((CommonSeps.getInstance ())#sPACE))#append ((!stringUtil#toString ((Obj.magic currentGeographicMapCellPosition)))))#append (" - trying to move but not on path: "))#append ((!stringUtil#toString ((Obj.magic pathList))))))), (Obj.magic self), "turnTo"))
         end [@@warning "-7-20"]
 
     initializer
@@ -220,9 +220,9 @@ let instanceC = (new rTSLayerSelectedLogHelper ())
 let get_instanceC () = instanceC
 let () = java_register_static "RTSLayerSelectedLogHelper.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "RTSLayerSelectedLogHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

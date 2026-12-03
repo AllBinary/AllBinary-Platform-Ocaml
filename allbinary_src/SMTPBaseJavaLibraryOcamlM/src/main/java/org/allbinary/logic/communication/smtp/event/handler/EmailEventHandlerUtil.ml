@@ -30,9 +30,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getUserEmailEventListenerVector : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> BasicArrayList.basicArrayList = fun (abeClientInformation, userEmailEventNameData, userInterface) ->
+let getUserEmailEventListenerVector : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (abeClientInformation, userEmailEventNameData, userInterface) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         let userEmailEventNameData = Obj.repr userEmailEventNameData in
         let userInterface = Obj.repr userInterface in
@@ -43,7 +45,7 @@ let getUserEmailEventListenerVector : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -
         let userEmailEventListenerInterface : UserEmailEventListenerInterface.userEmailEventListenerInterface ref = ref (((!userEmailEventsConfigurationInterface#getEventListener ((Obj.magic abeClientInformation), (Obj.magic userEmailEventNameData), (Obj.magic userInterface))) :> UserEmailEventListenerInterface.userEmailEventListenerInterface)) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!vector#add (!userEmailEventListenerInterface));
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end [@@warning "-20"]
 
 let () = java_register_static "EmailEventHandlerUtil.getUserEmailEventListenerVector" (fun arguments -> Obj.repr (getUserEmailEventListenerVector (Obj.obj arguments)))
@@ -55,17 +57,17 @@ class emailEventHandlerUtil () =
     
     
 
-    method getEventHandler : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> UserEmailEventHandler.userEmailEventHandler = fun (abeClientInformation, userEmailEventNameData, userVector) ->
+    method getEventHandler : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (abeClientInformation, userEmailEventNameData, userVector) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         let userEmailEventNameData = Obj.repr userEmailEventNameData in
         let userVector = Obj.repr userVector in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("Returning UserEmailEventHandler for "));
             ignore (!stringBuffer#appendint (((Obj.magic userVector)#size ())));
             ignore (!stringBuffer#append (" users."));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "getEventHandler"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getEventHandler"))
         end;
         let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref (((new UserEmailEventHandler.userEmailEventHandler ()) :> UserEmailEventHandler.userEmailEventHandler)) in ();
         ignore (!userEmailEventHandler#addListener ((new LogUserEmailEventListenerModule.logUserEmailEventListenerModule ())));
@@ -73,9 +75,9 @@ class emailEventHandlerUtil () =
         for index = 0 to !size - 1 do
             let userInterface : UserInterface.userInterface ref = ref (((Obj.magic ((Obj.magic userVector)#get (index))) :> UserInterface.userInterface)) in ();
             let vector : BasicArrayList.basicArrayList ref = ref (((getUserEmailEventListenerVector ((Obj.magic abeClientInformation), (Obj.magic userEmailEventNameData), !userInterface)) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!userEmailEventHandler#addListener (!vector))
+            ignore (!userEmailEventHandler#addListener_j1_BasicArrayList (!vector))
         done;
-        (!userEmailEventHandler :> UserEmailEventHandler.userEmailEventHandler)
+        (Obj.magic (!userEmailEventHandler))
         end [@@warning "-20"]
 
     initializer
@@ -91,9 +93,9 @@ let instance = (new emailEventHandlerUtil ())
 let get_instance () = instance
 let () = java_register_static "EmailEventHandlerUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "EmailEventHandlerUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

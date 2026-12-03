@@ -32,6 +32,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class paymentGatewaysView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), (gatewayVector : BasicArrayList.basicArrayList)) =
   object (self)
@@ -56,13 +58,13 @@ class paymentGatewaysView ((transformInfoInterface : TransformInfoInterface.tran
                 let paymentType : BasicPaymentType.basicPaymentType ref = ref (((Obj.magic (paymentGatewayVector#get (index))) :> BasicPaymentType.basicPaymentType)) in ();
                 let hashMap : java_hash_map ref = ref (((!paymentType#toHashMap ()) :> java_hash_map)) in ();
                 ignore (!hashMap#put ((EntryData.getInstance ())#dEFAULT, ((((PaymentTypeUtil.getInstance ())#getDefault (!storeName))#getBasicPaymentType ())#getName ())));
-                let paymentGatewayNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), !hashMap)))) in ();
+                let paymentGatewayNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), !hashMap)))) in ();
                 ignore ((Obj.magic !paymentGatewaysNode)#appendChild ((Obj.magic !paymentGatewayNode)))
             done;
             (Obj.magic ((Obj.magic !paymentGatewaysNode)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xSLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "toXmlNode", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
             raise e
         end)
@@ -71,7 +73,7 @@ class paymentGatewaysView ((transformInfoInterface : TransformInfoInterface.tran
 
     method addDomNodeInterfaces () : unit =
         begin
-        ignore (self#addDomNodeInterface ((Obj.magic self)))
+        ignore (self#addDomNodeInterface ((Obj.magic (Obj.magic self))))
         end [@@warning "-7"]
     
 
@@ -82,8 +84,8 @@ class paymentGatewaysView ((transformInfoInterface : TransformInfoInterface.tran
             (super#view ())
         with e -> begin
             let error : string ref = ref ("Failed to view payment gateways") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             !error
         end)

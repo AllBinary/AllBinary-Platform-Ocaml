@@ -24,6 +24,15 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition *)
 (* import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import java.awt.Dimension *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JScrollPane *)
+(* import javax.swing.LayoutStyle *)
 
 class genericProfileActionJPanel () =
   object (self)
@@ -67,9 +76,9 @@ class genericProfileActionJPanel () =
         ignore ((self#getGenericProfileActionScriptJPanel ())#setGenericProfileActionScript (((self#getGenericProfileAction ())#getGenericProfileActionScript ())));
         ignore ((self#getGenericProfileActionScriptJPanel ())#updateJTree ());
         let layout : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic blankProfileActionScriptJPanel)#getLayout ())))) in ();
-        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGap (0, 395, 32767))#addComponent ((self#getGenericProfileActionScriptJPanel ()), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))));
-        ignore ((Obj.magic !layout)#setVerticalGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGap (0, 256, 32767))#addComponent ((self#getGenericProfileActionScriptJPanel ()), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))));
-        ignore ((Obj.magic logUtil)#putF ("Updated UI", self, "updateUI"))
+        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 395, 32767))#addComponent ((self#getGenericProfileActionScriptJPanel ()), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
+        ignore ((Obj.magic !layout)#setVerticalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 256, 32767))#addComponent ((self#getGenericProfileActionScriptJPanel ()), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
+        ignore ((Obj.magic logUtil)#putF ("Updated UI", (Obj.magic self), "updateUI"))
         end [@@warning "-7"]
     
 
@@ -113,53 +122,53 @@ class genericProfileActionJPanel () =
         ignore ((Obj.magic blankProfileActionScriptJPanel)#setMinimumSize ((new Dimension.dimension (400, 200))));
         let blankProfileActionScriptJPanelLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic blankProfileActionScriptJPanel))))) in ();
         ignore ((Obj.magic blankProfileActionScriptJPanel)#setLayout ((Obj.magic !blankProfileActionScriptJPanelLayout)));
-        ignore ((Obj.magic !blankProfileActionScriptJPanelLayout)#setHorizontalGroup ((((Obj.magic !blankProfileActionScriptJPanelLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGap (0, 9996, 32767))));
-        ignore ((Obj.magic !blankProfileActionScriptJPanelLayout)#setVerticalGroup ((((Obj.magic !blankProfileActionScriptJPanelLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGap (0, 9967, 32767))));
+        ignore ((Obj.magic !blankProfileActionScriptJPanelLayout)#setHorizontalGroup ((((Obj.magic !blankProfileActionScriptJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 9996, 32767))));
+        ignore ((Obj.magic !blankProfileActionScriptJPanelLayout)#setVerticalGroup ((((Obj.magic !blankProfileActionScriptJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 9967, 32767))));
         ignore ((Obj.magic genericProfileActionScriptJScrollPane)#setViewportView ((Obj.magic blankProfileActionScriptJPanel)));
         ignore ((Obj.magic ifJLabel)#setText ("Conditions:"));
         ignore ((Obj.magic newColorAtJButton)#setText ("Color Range At"));
-        ignore ((Obj.magic newColorAtJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic newColorAtJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#newColorAtJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#newColorAtJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic newTimeIntervalJButton)#setText ("Time Interval"));
-        ignore ((Obj.magic newTimeIntervalJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic newTimeIntervalJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#newTimeIntervalJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#newTimeIntervalJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic newAlwaysJButton)#setText ("Always On/Off"));
-        ignore ((Obj.magic newAlwaysJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic newAlwaysJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#newAlwaysJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#newAlwaysJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic ifJLabel)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic newColorAtJButton)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic newTimeIntervalJButton)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic newAlwaysJButton)))#addContainerGap (61, 32767))))#addComponent ((Obj.magic genericProfileActionScriptJScrollPane), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 440, 32767))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addGroup (((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic ifJLabel), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 14, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic newColorAtJButton)))#addComponent ((Obj.magic newTimeIntervalJButton)))#addComponent ((Obj.magic newAlwaysJButton)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic genericProfileActionScriptJScrollPane), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 246, 32767))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic ifJLabel)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic newColorAtJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic newTimeIntervalJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic newAlwaysJButton)))#addContainerGap (61, 32767))))#addComponent ((Obj.magic genericProfileActionScriptJScrollPane), (GroupLayout.get_dEFAULT_SIZE ()), 440, 32767))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic ifJLabel), (GroupLayout.get_pREFERRED_SIZE ()), 14, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic newColorAtJButton)))#addComponent ((Obj.magic newTimeIntervalJButton)))#addComponent ((Obj.magic newAlwaysJButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic genericProfileActionScriptJScrollPane), (GroupLayout.get_dEFAULT_SIZE ()), 246, 32767))))))
         end [@@warning "-7"]
     
 
     method newTimeIntervalJButtonActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic logUtil)#putF ("New Time Interval Action Condition", self, "newTimeIntervalJButtonActionPerformed"));
+        ignore ((Obj.magic logUtil)#putF ("New Time Interval Action Condition", (Obj.magic self), "newTimeIntervalJButtonActionPerformed"));
         ignore (((self#getGenericProfileAction ())#getGenericProfileActionScript ())#addCondition ((Obj.magic (new TimeIntervalActionScriptCondition.timeIntervalActionScriptCondition ()))));
         (self#updateProfileActionUI ())
         end [@@warning "-7-20"]
@@ -167,7 +176,7 @@ class genericProfileActionJPanel () =
 
     method newAlwaysJButtonActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic logUtil)#putF ("New EveryTime Action Condition", self, "newEveryTimeJButtonActionPerformed"));
+        ignore ((Obj.magic logUtil)#putF ("New EveryTime Action Condition", (Obj.magic self), "newEveryTimeJButtonActionPerformed"));
         ignore (((self#getGenericProfileAction ())#getGenericProfileActionScript ())#addCondition ((Obj.magic (new AlwaysActionScriptCondition.alwaysActionScriptCondition ()))));
         (self#updateProfileActionUI ())
         end [@@warning "-7-20"]
@@ -175,7 +184,7 @@ class genericProfileActionJPanel () =
 
     method newColorAtJButtonActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic logUtil)#putF ("New Color At Action Condition", self, "newColorAtJButtonActionPerformed"));
+        ignore ((Obj.magic logUtil)#putF ("New Color At Action Condition", (Obj.magic self), "newColorAtJButtonActionPerformed"));
         ignore (((self#getGenericProfileAction ())#getGenericProfileActionScript ())#addCondition ((Obj.magic (new ColorAtActionScriptCondition.colorAtActionScriptCondition ()))));
         (self#updateProfileActionUI ())
         end [@@warning "-7-20"]

@@ -25,7 +25,7 @@ class virtual advertisementCampaignInterface =
     method virtual getComponent : unit -> Obj.t
     method virtual setName : string -> unit
     method virtual setComponentName : string -> unit
-    method virtual search : 'any1 . 'any1 -> AdvertisementsInterface.advertisementsInterface
+    method virtual search : 'any1 'return . 'any1 -> 'return
   end
 
 

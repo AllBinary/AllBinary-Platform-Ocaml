@@ -16,6 +16,7 @@
 (* package org.allbinary.logic.visual.transform.info *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 (* import javax.servlet.jsp.PageContext *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigNoManipulationFactory *)
@@ -29,7 +30,7 @@ class transformInfoHttpStoreNoManipulation ((propertiesHashMap : java_hash_map),
     method setObjectConfigFile ((value : string)) : unit =
         begin
         ignore (self#setObjectConfigFileName (value));
-        ignore (self#setObjectConfigInterface (((TransformInfoObjectConfigNoManipulationFactory.getInstance ())#getInstance (self, (self#getObjectConfigFilePath ())))))
+        ignore (self#setObjectConfigInterface (((TransformInfoObjectConfigNoManipulationFactory.getInstance ())#getInstance ((Obj.magic self), (self#getObjectConfigFilePath ())))))
         end [@@warning "-7"]
     
 

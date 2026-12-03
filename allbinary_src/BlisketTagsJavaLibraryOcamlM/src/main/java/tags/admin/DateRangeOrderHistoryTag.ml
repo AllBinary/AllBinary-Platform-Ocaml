@@ -21,6 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class dateRangeOrderHistoryTag () =
   object (self)
@@ -44,13 +47,13 @@ class dateRangeOrderHistoryTag () =
         try
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Tag Start", self, tagStrings#dO_START_TAG))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Tag Start", (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             ignore (self#setName ("Range Order History View"));
             ignore (self#setObjectFile ("views.admin.orderhistory.DateRangeOrderHistoryView"));
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ()
                 end else begin
                     raise (Failure (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ()))))))

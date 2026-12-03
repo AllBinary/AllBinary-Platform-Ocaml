@@ -20,10 +20,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.globals.MESSAGES *)
 (* import org.allbinary.logic.control.validate.ValidationComponentInterface *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
+(* import org.w3c.dom.Document *)
+(* import org.w3c.dom.Node *)
 
 class validationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object
-    inherit MiniBasketView.miniBasketView (transformInfoInterface)
+    inherit MiniBasketView.miniBasketView (transformInfoInterface) as super
     
     
 
@@ -48,6 +50,12 @@ class validationView ((transformInfoInterface : TransformInfoInterface.transform
     method validationInfo () : string =
         begin
         (MESSAGES.get_cONTACTADMIN ())
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

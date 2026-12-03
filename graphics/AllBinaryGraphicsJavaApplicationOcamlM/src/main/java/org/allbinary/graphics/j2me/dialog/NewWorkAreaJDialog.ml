@@ -25,6 +25,10 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.j2me.MyFrame *)
 (* import org.allbinary.graphics.j2me.workarea.WorkAreaJPanel *)
 (* import org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface *)
+(* import java.awt.Frame *)
+(* import java.awt.event.WindowAdapter *)
+(* import java.awt.event.WindowEvent *)
+(* import javax.swing.JDialog *)
 
 class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : string)) =
   object (self)
@@ -54,7 +58,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
             let canvasHeight : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic ySizeJTextField)#getText ())))))) in ();
             let newName : string ref = ref (((Obj.magic nameJTextField)#getText ())) in ();
             if (!newName = (Obj.magic 0)) then begin
-                raise (Failure ("No Name", self, "disposeNewDialog"))
+                raise (Failure ("No Name"))
             end;
             let workAreaJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "WorkAreaJPanel" (Obj.repr (!newName, (Obj.magic dimension), !canvasWidth, !canvasHeight)))))) in ();
             ignore ((Obj.magic !workAreaJPanel)#setLayout ((new GridLayout.gridLayout (1, 1))));
@@ -68,14 +72,14 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
 
     method initComponents () : unit =
         begin
-        ignore (self#addWindowListener ((object (self)
+        ignore (self#addWindowListener ((let outer_self = self in object (self)
             inherit WindowAdapter.windowAdapter () as super
             
 
             method windowClosing : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#closeDialog ((Obj.magic evt)))
+                (outer_self#closeDialog ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#pack ())
@@ -105,14 +109,14 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
             nameJTextField <- Obj.repr ((new JTextField.jTextField (newName)));
             dimension <- Obj.repr (dimension_arg);
             let submitButton : Obj.t ref = ref ((Obj.repr (new JButton.jButton ("Ok")))) in ();
-            ignore ((Obj.magic !submitButton)#addActionListener ((object (self)
+            ignore ((Obj.magic !submitButton)#addActionListener ((let outer_self = self in object (self)
                 inherit ActionListener.actionListener () as super
                 
 
                 method actionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
                     begin
                     (try
-                        (self#disposeNewDialog ())
+                        (outer_self#disposeNewDialog ())
                     with e -> begin
                         ()
                     end)

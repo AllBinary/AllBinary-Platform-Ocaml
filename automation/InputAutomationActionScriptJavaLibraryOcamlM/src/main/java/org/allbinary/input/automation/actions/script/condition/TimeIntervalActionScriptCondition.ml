@@ -49,7 +49,7 @@ class timeIntervalActionScriptCondition () =
 
     method init () : unit =
         begin
-        timeIntervalActionScriptConditionJPanel <- (new TimeIntervalActionScriptConditionJPanel.timeIntervalActionScriptConditionJPanel (self))
+        timeIntervalActionScriptConditionJPanel <- (new TimeIntervalActionScriptConditionJPanel.timeIntervalActionScriptConditionJPanel ((Obj.magic self)))
         end [@@warning "-7"]
     
 
@@ -63,7 +63,7 @@ class timeIntervalActionScriptCondition () =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!hashMap#put ((TimeIntervalActionScriptConditionData.get_tIME ()), (string_of_int (timeHelper#delay))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -72,20 +72,20 @@ class timeIntervalActionScriptCondition () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (TimeIntervalActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
+        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (TimeIntervalActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
 
     method log () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (("Time Interval: " ^ java_string_of (Obj.repr (timeHelper#delay))), self, "log"))
+        ignore ((Obj.magic logUtil)#putF (("Time Interval: " ^ java_string_of (Obj.repr (timeHelper#delay))), (Obj.magic self), "log"))
         end [@@warning "-7"]
     
 
-    method getTimeDelayHelper () : TimeDelayHelper.timeDelayHelper =
+    method getTimeDelayHelper : 'return. unit -> 'return = fun () ->
         begin
-        (timeHelper :> TimeDelayHelper.timeDelayHelper)
+        (Obj.magic (timeHelper))
         end [@@warning "-7"]
     
 

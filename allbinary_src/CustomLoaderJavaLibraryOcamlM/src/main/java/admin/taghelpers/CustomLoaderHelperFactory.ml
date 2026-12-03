@@ -38,11 +38,22 @@ class customLoaderHelperFactory () =
         let pageContext = Obj.repr pageContext in
         begin
         let abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface ref = ref (((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface)) in ();
-        (Obj.repr ((HelperFactory.getInstance (!abeClientInformation, fACTORYNAME, cLASSNAME, hashMap, (Obj.magic pageContext)))))
+        (Obj.repr ((HelperFactory.getInstance_j5_AbeClientInformationInterface_String_String_HashMap_PageContext (!abeClientInformation, fACTORYNAME, cLASSNAME, hashMap, (Obj.magic pageContext)))))
+        end [@@warning "-20"]
+
+    method getInstance_j2 : 'any2. java_hash_map * 'any2 -> Obj.t = fun ((hashMap : java_hash_map), pageContext) ->
+        let pageContext = Obj.repr pageContext in
+        begin
+        let abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface ref = ref (((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface)) in ();
+        (Obj.repr ((HelperFactory.getInstance_j5_AbeClientInformationInterface_String_String_HashMap_PageContext (!abeClientInformation, fACTORYNAME, cLASSNAME, hashMap, (Obj.magic pageContext)))))
         end [@@warning "-20"]
     
 
-    (* Java overload getInstance(AbeClientInformationInterface) is not converted: OCaml has one method per name *)
+    method getInstance_j1 : 'any1. 'any1 -> Obj.t = fun (abeClientInformation) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        begin
+        (Obj.repr ((HelperFactory.getInstance_j3 ((Obj.magic abeClientInformation), fACTORYNAME, cLASSNAME))))
+        end [@@warning "-20"]
 
     initializer
       begin

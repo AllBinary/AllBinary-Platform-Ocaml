@@ -69,8 +69,8 @@ class allBinaryAndroidImageRotationAnimationFactory (image, (width : int), (heig
         let scaledImage : Obj.t ref = ref ((Obj.repr ((self#animationFactoryImageScaleUtil)#createImage ((Obj.magic !canvasImage), (self#animationFactoryInitializationVisitor)#width, (self#animationFactoryInitializationVisitor)#height, (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight)))) in ();
         let copyOfScaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage ((Obj.magic !scaledImage))))) in ();
         if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
-            ignore ((self#animationFactoryImageScaleUtil)#processAdjust (self));
-            raise (Java_return (Obj.repr ((new AllBinaryAdjustedAndroidImageRotationAnimation.allBinaryAdjustedAndroidImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance (angleIncrement)), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, (animationBehaviorFactory#getOrCreateInstance ()))))))
+            ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
+            raise (Java_return (Obj.repr ((new AllBinaryAdjustedAndroidImageRotationAnimation.allBinaryAdjustedAndroidImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance (angleIncrement)), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((Obj.magic animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
             raise (Java_return (Obj.repr ((new AllBinaryFlickerAndroidImageRotationAnimation.allBinaryFlickerAndroidImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance (angleIncrement)), (AngleFactory.getInstance ())#tOTAL_ANGLE, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end
@@ -89,45 +89,45 @@ class allBinaryAndroidImageRotationAnimationFactory (image, (width : int), (heig
   end
 let () = java_register_constructor "AllBinaryAndroidImageRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinaryAndroidImageRotationAnimationFactory (Obj.obj arguments)))
 
-let createFactory : 'any1 'any4. 'any1 * int * int * 'any4 -> _ = fun (image, (width : int), (height : int), animationBehaviorFactory) ->
+let createFactory : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return = fun (image, (width : int), (height : int), animationBehaviorFactory) ->
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
-        (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), width, height, (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false))
+        (Obj.magic ((new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), width, height, (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false))))
         end [@@warning "-20"]
 
-and createFactoryA : 'any1 'any5. 'any1 * int * int * int * 'any5 -> _ = fun (image, (width : int), (height : int), (angleIncrement_arg : int), animationBehaviorFactory) ->
+and createFactoryA : 'any1 'any5 'return. 'any1 * int * int * int * 'any5 -> 'return = fun (image, (width : int), (height : int), (angleIncrement_arg : int), animationBehaviorFactory) ->
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
-        (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), width, height, angleIncrement_arg, (Obj.magic animationBehaviorFactory), false))
+        (Obj.magic ((new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), width, height, angleIncrement_arg, (Obj.magic animationBehaviorFactory), false))))
         end [@@warning "-20"]
 
-and createFactoryU : 'any1 'any2. 'any1 * 'any2 -> _ = fun (image, animationBehaviorFactory) ->
+and createFactoryU : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (image, animationBehaviorFactory) ->
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false)))) in ();
-        ignore ((Obj.magic !androidImageRotationAnimationFactory)#init ((-((((Obj.magic image)#getWidth ()) asr 2))), (-((((Obj.magic image)#getHeight ()) asr 2)))));
-        (Obj.magic !androidImageRotationAnimationFactory)
+        ignore ((Obj.magic !androidImageRotationAnimationFactory)#init ((- ((((Obj.magic image)#getWidth ()) asr 2))), (- ((((Obj.magic image)#getHeight ()) asr 2)))));
+        (Obj.magic ((Obj.magic !androidImageRotationAnimationFactory)))
         end [@@warning "-20"]
 
-and createFactoryDXYU : 'any1 'any4. 'any1 * int * int * 'any4 -> _ = fun (image, (dx : int), (dy : int), animationBehaviorFactory) ->
+and createFactoryDXYU : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return = fun (image, (dx : int), (dy : int), animationBehaviorFactory) ->
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false)))) in ();
         ignore ((Obj.magic !androidImageRotationAnimationFactory)#init (dx, dy));
-        (Obj.magic !androidImageRotationAnimationFactory)
+        (Obj.magic ((Obj.magic !androidImageRotationAnimationFactory)))
         end [@@warning "-20"]
 
-and createFactoryADXY : 'any1 'any7. 'any1 * int * int * int * int * int * 'any7 * bool -> _ = fun (image, (width : int), (height : int), (dx : int), (dy : int), (angleIncrement_arg : int), animationBehaviorFactory, (resizeCanvasForRotation_arg : bool)) ->
+and createFactoryADXY : 'any1 'any7 'return. 'any1 * int * int * int * int * int * 'any7 * bool -> 'return = fun (image, (width : int), (height : int), (dx : int), (dy : int), (angleIncrement_arg : int), animationBehaviorFactory, (resizeCanvasForRotation_arg : bool)) ->
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), width, height, angleIncrement_arg, (Obj.magic animationBehaviorFactory), resizeCanvasForRotation_arg)))) in ();
         ignore ((Obj.magic !androidImageRotationAnimationFactory)#init (dx, dy));
-        (Obj.magic !androidImageRotationAnimationFactory)
+        (Obj.magic ((Obj.magic !androidImageRotationAnimationFactory)))
         end [@@warning "-20"]
 let () = java_register_static "AllBinaryAndroidImageRotationAnimationFactory.createFactory" (fun arguments -> Obj.repr (createFactory (Obj.obj arguments)))
 let () = java_register_static "AllBinaryAndroidImageRotationAnimationFactory.createFactoryA" (fun arguments -> Obj.repr (createFactoryA (Obj.obj arguments)))

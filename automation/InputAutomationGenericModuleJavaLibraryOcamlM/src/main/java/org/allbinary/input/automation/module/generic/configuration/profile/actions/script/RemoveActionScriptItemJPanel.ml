@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction *)
 (* import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import java.awt.GridLayout *)
+(* import java.awt.Panel *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.JButton *)
 
 class removeActionScriptItemJPanel ((genericProfileActionJPanel_arg : GenericProfileActionJPanel.genericProfileActionJPanel), (profileActionScriptConditionInterface_arg : ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)) =
   object (self)
@@ -45,14 +50,14 @@ class removeActionScriptItemJPanel ((genericProfileActionJPanel_arg : GenericPro
         removeJButton <- Obj.repr ((new JButton.jButton ()));
         ignore (self#setLayout ((new GridLayout.gridLayout ())));
         ignore ((Obj.magic removeJButton)#setText ("Remove"));
-        ignore ((Obj.magic removeJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic removeJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#removeJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#removeJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic removeJButton)))
@@ -64,7 +69,7 @@ class removeActionScriptItemJPanel ((genericProfileActionJPanel_arg : GenericPro
         begin
         let genericProfileAction : GenericProfileAction.genericProfileAction ref = ref (((genericProfileActionJPanel#getGenericProfileAction ()) :> GenericProfileAction.genericProfileAction)) in ();
         if (!genericProfileAction == (Obj.magic 0)) then begin
-            ignore ((Obj.magic logUtil)#putF ("GenericProfileAction was null", self, "removeJButtonActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("GenericProfileAction was null", (Obj.magic self), "removeJButtonActionPerformed"));
             raise (Java_return (Obj.repr (())))
         end;
         ignore ((!genericProfileAction#getGenericProfileActionScript ())#removeCondition (profileActionScriptConditionInterface));

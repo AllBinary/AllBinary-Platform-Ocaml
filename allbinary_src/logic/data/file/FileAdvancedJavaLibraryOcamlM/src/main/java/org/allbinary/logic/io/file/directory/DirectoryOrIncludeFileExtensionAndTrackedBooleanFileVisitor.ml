@@ -40,15 +40,30 @@ class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterString
     
     
 
-    method visit : 'any1. 'any1 -> bool = fun (file) ->
+    method visit_j1 : 'any1. 'any1 -> bool = fun (file) ->
         let file = Obj.repr file in
         try
         begin
         if ((Obj.magic file)#isDirectory ()) then begin
             raise (Java_return (Obj.repr (true)))
         end;
-        if ((includesString = (Obj.magic 0)) || ((((Obj.magic file)#getAbsolutePath ())#indexOf (includesString)) >= 0)) then begin
-            raise (Java_return (Obj.repr ((super#visit ((Obj.magic file))))))
+        if ((includesString = (Obj.magic 0)) || ((java_string_index_of ((Obj.magic file)#getAbsolutePath ()) (Obj.repr (includesString))) >= 0)) then begin
+            raise (Java_return (Obj.repr ((super#visit_j1_AbFile ((Obj.magic file))))))
+        end else begin
+            raise (Java_return (Obj.repr (false)))
+        end
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
+
+    method visit_j1_AbFile : 'any1. 'any1 -> bool = fun (file) ->
+        let file = Obj.repr file in
+        try
+        begin
+        if ((Obj.magic file)#isDirectory ()) then begin
+            raise (Java_return (Obj.repr (true)))
+        end;
+        if ((includesString = (Obj.magic 0)) || ((java_string_index_of ((Obj.magic file)#getAbsolutePath ()) (Obj.repr (includesString))) >= 0)) then begin
+            raise (Java_return (Obj.repr ((super#visit_j1_AbFile ((Obj.magic file))))))
         end else begin
             raise (Java_return (Obj.repr (false)))
         end
@@ -56,7 +71,53 @@ class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterString
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
-    (* Java overload visit(AbFile, String) is not converted: OCaml has one method per name *)
+    method visit : 'any1. 'any1 * string -> bool = fun (file, (fileNameString : string)) ->
+        let file = Obj.repr file in
+        try
+        begin
+        let filePath : string ref = ref (((Obj.magic file)#getPath ())) in ();
+        if (super#visit_j2 ((Obj.magic file), fileNameString)) then begin
+            if (not ((((java_string_contains !filePath (trackedStrings#aPPLICATION)) || (java_string_contains !filePath (trackedStrings#aPP))) || (java_string_contains !filePath (trackedStrings#hTML_TEMP))))) then begin
+                if (not (((java_string_contains !filePath (trackedStrings#tARGET_PATH_WINDOWS)) || (java_string_contains !filePath (trackedStrings#tARGET_PATH_UNIX))))) then begin
+                    if (gitProcessHelper#isTracked ((Obj.magic file))) then begin
+                        raise (Java_return (Obj.repr (true)))
+                    end else begin
+                        ()
+                    end
+                end else begin
+                    ()
+                end
+            end else begin
+                ()
+            end
+        end;
+        false
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
+
+    method visit_j2 : 'any1. 'any1 * string -> bool = fun (file, (fileNameString : string)) ->
+        let file = Obj.repr file in
+        try
+        begin
+        let filePath : string ref = ref (((Obj.magic file)#getPath ())) in ();
+        if (super#visit_j2 ((Obj.magic file), fileNameString)) then begin
+            if (not ((((java_string_contains !filePath (trackedStrings#aPPLICATION)) || (java_string_contains !filePath (trackedStrings#aPP))) || (java_string_contains !filePath (trackedStrings#hTML_TEMP))))) then begin
+                if (not (((java_string_contains !filePath (trackedStrings#tARGET_PATH_WINDOWS)) || (java_string_contains !filePath (trackedStrings#tARGET_PATH_UNIX))))) then begin
+                    if (gitProcessHelper#isTracked ((Obj.magic file))) then begin
+                        raise (Java_return (Obj.repr (true)))
+                    end else begin
+                        ()
+                    end
+                end else begin
+                    ()
+                end
+            end else begin
+                ()
+            end
+        end;
+        false
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
 
     initializer
       begin

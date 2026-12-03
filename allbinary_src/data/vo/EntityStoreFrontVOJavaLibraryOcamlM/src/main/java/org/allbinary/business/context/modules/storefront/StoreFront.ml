@@ -52,8 +52,10 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.apache.commons.lang3.StringEscapeUtils *)
 (* import org.w3c.dom.Document *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-let rESOURCES : string = (" Resources" ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)))
+let rESOURCES : string = (" Resources" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)
 let get_rESOURCES () = rESOURCES
 let () = java_register_static "StoreFront.get_rESOURCES" (fun _ -> Obj.repr (get_rESOURCES ()))
 class storeFront () =
@@ -189,13 +191,21 @@ class storeFront () =
         with Java_return value -> Obj.obj value
     
 
-    method createPath ((key : string), (hashMap : java_hash_map)) : AbPath.abPath =
+    method createPath : 'return. string * java_hash_map -> 'return = fun ((key : string), (hashMap : java_hash_map)) ->
         begin
-        ((new AbPath.abPath ((self#create (eMPTY_STRING, key, hashMap)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath ((self#create (eMPTY_STRING, key, hashMap)), (StringUtil.getInstance ())#eMPTY_STRING))))
+        end
+
+    method createPath_j2 : 'return. string * java_hash_map -> 'return = fun ((key : string), (hashMap : java_hash_map)) ->
+        begin
+        (Obj.magic ((new AbPath.abPath ((self#create (eMPTY_STRING, key, hashMap)), (StringUtil.getInstance ())#eMPTY_STRING))))
         end
     
 
-    (* Java overload createPath(String, String, HashMap) is not converted: OCaml has one method per name *)
+    method createPath_j3 : 'return. string * string * java_hash_map -> 'return = fun ((append : string), (key : string), (hashMap : java_hash_map)) ->
+        begin
+        (Obj.magic ((new AbPath.abPath ((self#create (append, key, hashMap)), (StringUtil.getInstance ())#eMPTY_STRING))))
+        end
     
 
     method get ((key : string), (hashMap : java_hash_map)) : string =
@@ -227,26 +237,26 @@ class storeFront () =
         name <- (Obj.magic (storeHashMap#get (!storeFrontData#nAME)));
         basketName <- (Obj.magic (storeHashMap#get (!storeFrontData#nAME)));
         homeHostName <- (Obj.magic (storeHashMap#get (!storeFrontData#hOMEHOSTNAME)));
-        homeHostNamePath <- (self#createPath (!storeFrontData#hOMEHOSTNAMEPATH, storeHashMap));
+        homeHostNamePath <- (self#createPath_j2 (!storeFrontData#hOMEHOSTNAMEPATH, storeHashMap));
         hostName <- (Obj.magic (storeHashMap#get (!storeFrontData#hOSTNAME)));
-        hostNamePath <- (self#createPath (!storeFrontData#hOSTNAMEPATH, storeHashMap));
+        hostNamePath <- (self#createPath_j2 (!storeFrontData#hOSTNAMEPATH, storeHashMap));
         testHomeHostName <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTHOMEHOSTNAME)));
-        testHomeHostNamePath <- (self#createPath (!storeFrontData#tESTHOMEHOSTNAMEPATH, storeHashMap));
+        testHomeHostNamePath <- (self#createPath_j2 (!storeFrontData#tESTHOMEHOSTNAMEPATH, storeHashMap));
         testHostName <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTHOSTNAME)));
-        testHostNamePath <- (self#createPath (!storeFrontData#tESTHOSTNAMEPATH, storeHashMap));
-        imagePath <- (self#createPath (rESOURCES, !storeFrontData#iMAGEPATH, storeHashMap));
-        staticPath <- (self#createPath ((" Products" ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR))), !storeFrontData#sTATICPATH, storeHashMap));
-        categoryPath <- (self#createPath (rESOURCES, !storeFrontData#cATEGORYPATH, storeHashMap));
+        testHostNamePath <- (self#createPath_j2 (!storeFrontData#tESTHOSTNAMEPATH, storeHashMap));
+        imagePath <- (self#createPath_j3 (rESOURCES, !storeFrontData#iMAGEPATH, storeHashMap));
+        staticPath <- (self#createPath_j3 ((" Products" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR), !storeFrontData#sTATICPATH, storeHashMap));
+        categoryPath <- (self#createPath_j3 (rESOURCES, !storeFrontData#cATEGORYPATH, storeHashMap));
         inventoryControl <- (Obj.magic (storeHashMap#get (!storeFrontData#iNVENTORYCONTROL)));
         subStores <- (Obj.magic (storeHashMap#get (!storeFrontData#sUBSTORES)));
         tagLocation <- (Obj.magic (storeHashMap#get (!storeFrontData#tAGLOCATION)));
         packageLocation <- (Obj.magic (storeHashMap#get (!storeFrontData#pACKAGELOCATION)));
         ftp <- (Obj.magic (storeHashMap#get (!storeFrontData#fTP)));
-        ftpPath <- (self#createPath (!storeFrontData#fTPPATH, storeHashMap));
+        ftpPath <- (self#createPath_j2 (!storeFrontData#fTPPATH, storeHashMap));
         ftpUserName <- (Obj.magic (storeHashMap#get (!storeFrontData#fTPUSERNAME)));
         ftpPassword <- (Obj.magic (storeHashMap#get (!storeFrontData#fTPPASSWORD)));
         testFtp <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTFTP)));
-        testFtpPath <- (self#createPath (!storeFrontData#tESTFTPPATH, storeHashMap));
+        testFtpPath <- (self#createPath_j2 (!storeFrontData#tESTFTPPATH, storeHashMap));
         testFtpUserName <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPUSERNAME)));
         testFtpPassword <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPPASSWORD)));
         timeCreated <- (Obj.magic (storeHashMap#get ((EntryData.getInstance ())#tIMECREATED)));
@@ -474,8 +484,8 @@ class storeFront () =
             end;
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
         end)
@@ -484,14 +494,14 @@ class storeFront () =
 
     method getTestHtmlPath () : string =
         begin
-        (((org.get_allbinary ())#globals#uRLGLOBALS#getTestHtmlPath ()) + (self#getCurrentHostNamePath ()))
+        (java_string_of (Obj.repr ((URLGLOBALS.getTestHtmlPath ()))) ^ java_string_of (Obj.repr ((self#getCurrentHostNamePath ()))))
         end
     
 
     method getCurrentHostName () : string =
         begin
         let location : string ref = ref (eMPTY_STRING) in ();
-        if ((org.get_allbinary ())#globals#uRLGLOBALS#isTestingMode ()) then begin
+        if (URLGLOBALS.isTestingMode ()) then begin
             location := (self#getTestHostName ())
         end else begin
             location := (self#getHostName ())
@@ -503,7 +513,7 @@ class storeFront () =
     method getCurrentHostNamePath () : string =
         begin
         let location : string ref = ref (eMPTY_STRING) in ();
-        if ((org.get_allbinary ())#globals#uRLGLOBALS#isTestingMode ()) then begin
+        if (URLGLOBALS.isTestingMode ()) then begin
             location := (self#getTestHostNamePath ())
         end else begin
             location := (self#getHostNamePath ())
@@ -515,7 +525,7 @@ class storeFront () =
     method getCurrentHomeHostName () : string =
         begin
         let location : string ref = ref (eMPTY_STRING) in ();
-        if ((org.get_allbinary ())#globals#uRLGLOBALS#isTestingMode ()) then begin
+        if (URLGLOBALS.isTestingMode ()) then begin
             location := (self#getTestHomeHostName ())
         end else begin
             location := (self#getHomeHostName ())
@@ -527,7 +537,7 @@ class storeFront () =
     method getCurrentHomeHostNamePath () : string =
         begin
         let location : string ref = ref (eMPTY_STRING) in ();
-        if ((org.get_allbinary ())#globals#uRLGLOBALS#isTestingMode ()) then begin
+        if (URLGLOBALS.isTestingMode ()) then begin
             location := (self#getTestHomeHostNamePath ())
         end else begin
             location := (self#getHomeHostNamePath ())
@@ -614,12 +624,12 @@ class storeFront () =
         end
     
 
-    method getSubStores () : BasicArrayList.basicArrayList =
+    method getSubStores : 'return. unit -> 'return = fun () ->
         begin
         (try
             let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((CommonSeps.getInstance ())#sEMICOLON)) :> Tokenizer.tokenizer)) in ();
             let subStoreVector : BasicArrayList.basicArrayList ref = ref (((!tokenizer#getTokensFromString (subStores, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
-            (!subStoreVector :> BasicArrayList.basicArrayList)
+            (Obj.magic (!subStoreVector))
         with e -> begin
             raise e
         end)
@@ -633,6 +643,11 @@ class storeFront () =
     
 
     method getPackageLocation () : string =
+        begin
+        packageLocation
+        end
+
+    method getPackageLocation_j0 () : string =
         begin
         packageLocation
         end
@@ -800,7 +815,10 @@ class storeFront () =
         end
     
 
-    (* Java overload getPackageLocation(String) is not converted: OCaml has one method per name *)
+    method getPackageLocation_j1 ((value : string)) : unit =
+        begin
+        packageLocation <- value
+        end
     
 
     method setFtp ((value : string)) : unit =
@@ -867,13 +885,13 @@ class storeFront () =
         try
         begin
         let storeAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) + (self#getCurrentHomeHostNamePath ())), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-        if (not (directory#create (!storeAbPath))) then begin
+        if (not (directory#create_j1_AbPath (!storeAbPath))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
-        if (not (directory#create ((new AbPath.abPath ((!storeAbPath + (self#getCategoryPath ())), (StringUtil.getInstance ())#eMPTY_STRING))))) then begin
+        if (not (directory#create_j1_AbPath ((new AbPath.abPath ((!storeAbPath + (self#getCategoryPath ())), (StringUtil.getInstance ())#eMPTY_STRING))))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
-        if (not (directory#create ((new AbPath.abPath ((!storeAbPath + (self#getStaticPath ())), (StringUtil.getInstance ())#eMPTY_STRING))))) then begin
+        if (not (directory#create_j1_AbPath ((new AbPath.abPath ((!storeAbPath + (self#getStaticPath ())), (StringUtil.getInstance ())#eMPTY_STRING))))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         true
@@ -907,7 +925,7 @@ class storeFront () =
             ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
             let toDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
             if (current = 0) then begin
-                if (not (directory#create (!toDirectoryAbPath))) then begin
+                if (not (directory#create_j1_AbPath (!toDirectoryAbPath))) then begin
                     raise (Failure (("Unable to create store view directory: " ^ (java_string_of (Obj.repr !toDirectoryAbPath)))))
                 end
             end;
@@ -931,8 +949,8 @@ class storeFront () =
                 (self#installMedia (!fromDirectoryAbPath, (current - !installTotal), (total - !installTotal)))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "install()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "install()", e))
             end;
             raise e
         end)
@@ -981,7 +999,7 @@ class storeFront () =
         end [@@warning "-20"]
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let dataVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!dataVector#add (name));
@@ -1014,7 +1032,7 @@ class storeFront () =
         let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
         ignore (!dataVector#add (!time));
         ignore (!dataVector#add (!time));
-        (!dataVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!dataVector))
         end
     
 
@@ -1061,9 +1079,9 @@ class storeFront () =
         end
     
 
-    method getContextConfigurationInterface () : ContextConfigurationInterface.contextConfigurationInterface =
+    method getContextConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (contextConfigurationInterface :> ContextConfigurationInterface.contextConfigurationInterface)
+        (Obj.magic (contextConfigurationInterface))
         end
     
 
@@ -1114,10 +1132,27 @@ class storeFront () =
         eMPTY_STRING <- (StringUtil.getInstance ())#eMPTY_STRING;
         oNE_EMPTY_STRING_ARRAY <- (StringUtil.getInstance ())#oNE_EMPTY_STRING_ARRAY;
         ();
-        contextConfigurationInterface <- (new ContextConfiguration.contextConfiguration ())
+        contextConfigurationInterface <- ((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface)
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "StoreFront" (fun arguments -> Obj.repr (new storeFront (Obj.obj arguments)))
+let new_storeFront_1_HttpServletRequest (request) =
+  let self = new storeFront () in
+        (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic self#logUtil)#putF ("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", (Obj.magic self), "StoreFront"))
+        end;
+        (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ("Admin"))));
+  self [@@warning "-26-27"]
+let new_storeFront_1_HashMap ((hashMap : java_hash_map)) =
+  let self = new storeFront () in
+        (self#getFormData (hashMap));
+        let domDocumentString : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#cONFIGURATION)))) in ();
+        if (!domDocumentString = (Obj.magic 0)) then begin
+            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!domDocumentString)))) in ();
+            (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ((Obj.magic !document)))))
+        end;
+  self [@@warning "-26-27"]
 
 

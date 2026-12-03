@@ -21,6 +21,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class emailServerConfiguration () =
   object (self)
@@ -79,8 +81,8 @@ class emailServerConfiguration () =
 
     method log () : unit =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr self)), self, "EmailServerConfiguration"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr self)), (Obj.magic self), "EmailServerConfiguration"))
         end
         end
     
@@ -97,14 +99,38 @@ class emailServerConfiguration () =
         password <- "";
         smtpServer <- "";
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, self, !commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR))
         end;
         (self#setSmtpServer ((StringUtil.getInstance ())#eMPTY_STRING))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "EmailServerConfiguration" (fun arguments -> Obj.repr (new emailServerConfiguration (Obj.obj arguments)))
+let rec new_emailServerConfiguration_1 ((hashMap : java_hash_map)) =
+  let self = new emailServerConfiguration () in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            ignore ((Obj.magic self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
+        end;
+        (self#setAccountName ((Obj.magic (hashMap#get ((EmailServerConfigurationData.get_aCCOUNT ()))))));
+        (self#setPassword ((Obj.magic (hashMap#get ((EmailServerConfigurationData.get_pASSWORD ()))))));
+        (self#setSmtpServer ((Obj.magic (hashMap#get ((EmailServerConfigurationData.get_sERVER ()))))));
+        (self#log ());
+  self
+and new_emailServerConfiguration_3 ((account : string), (password_arg : string), (server : string)) =
+  let self = new emailServerConfiguration () in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            ignore ((Obj.magic self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
+        end;
+        (self#setAccountName (account));
+        (self#setPassword (password_arg));
+        (self#setSmtpServer (server));
+        (self#log ());
+  self
+let () = java_register_constructor "EmailServerConfiguration:1" (fun arguments -> Obj.repr (new_emailServerConfiguration_1 (Obj.obj arguments)))
+let () = java_register_constructor "EmailServerConfiguration:3" (fun arguments -> Obj.repr (new_emailServerConfiguration_3 (Obj.obj arguments)))
 
 

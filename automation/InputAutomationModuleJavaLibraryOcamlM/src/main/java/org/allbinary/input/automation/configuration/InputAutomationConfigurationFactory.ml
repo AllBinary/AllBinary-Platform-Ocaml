@@ -46,12 +46,12 @@ class inputAutomationConfigurationFactory () =
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let iNPUT_AUTOMATION_CONFIGURATION : string ref = ref ("InputAutomationConfiguration") in ();
-        let file : Obj.t ref = ref ((Obj.repr (InputAutomationConfiguration.getFile ()))) in ();
-        if ((Obj.magic !file)#isFile ()) then begin
+        let file : java_file ref = ref (((InputAutomationConfiguration.getFile ()) :> java_file)) in ();
+        if (!file#isFile ()) then begin
             ignore ((Obj.magic !logUtil_arg)#putF ("LoadingConfiguration", !iNPUT_AUTOMATION_CONFIGURATION, !commonStrings#iNIT));
             let jaxbContext : Obj.t ref = ref ((Obj.repr (JAXBContext.newInstance ("InputAutomationConfiguration")))) in ();
             let unmarshaller : Obj.t ref = ref ((Obj.repr ((Obj.magic !jaxbContext)#createUnmarshaller ()))) in ();
-            let root : Obj.t ref = ref ((Obj.repr ((Obj.magic !unmarshaller)#unmarshal ((new StreamSource.streamSource ((new FileInputStream.fileInputStream ((Obj.magic !file))))), "InputAutomationConfiguration")))) in ();
+            let root : Obj.t ref = ref ((Obj.repr ((Obj.magic !unmarshaller)#unmarshal ((new StreamSource.streamSource ((new java_file_input_stream (Obj.repr (!file))))), "InputAutomationConfiguration")))) in ();
             inputAutomationConfiguration <- (Obj.magic ((Obj.magic !root)#getValue ()));
             let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr (inputAutomationConfiguration#getInputAutomationModuleConfigurationList ()))) in ();
             ignore ((Obj.magic !logUtil_arg)#putF (((("isInstalled: " ^ java_string_of (Obj.repr ((inputAutomationConfiguration#isInstalled ())))) ^ " inputAutomationModuleConfigurationList: ") ^ java_string_of (Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList)))), !iNPUT_AUTOMATION_CONFIGURATION, !commonStrings#iNIT));
@@ -60,7 +60,7 @@ class inputAutomationConfigurationFactory () =
                 let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
                 for index = 0 to !size - 1 do
                     inputAutomationModuleConfiguration := ((Obj.magic !inputAutomationModuleConfigurationList)#get (index));
-                    ignore (!inputAutomationModuleConfiguration#init ((Obj.magic abeClientInformation)))
+                    ignore (!inputAutomationModuleConfiguration#init_j1 ((Obj.magic abeClientInformation)))
                 done
             end;
             ignore ((Obj.magic !logUtil_arg)#putF ("LoadedConfiguration", !iNPUT_AUTOMATION_CONFIGURATION, !commonStrings#iNIT))
@@ -84,9 +84,9 @@ let instance = (new inputAutomationConfigurationFactory ())
 let get_instance () = instance
 let () = java_register_static "InputAutomationConfigurationFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "InputAutomationConfigurationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

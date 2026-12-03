@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual transactionResultEntityInterface =
   object
     inherit BasicDataTableInterface.basicDataTableInterface
-    method virtual getTransactionResultInterface : string -> TransactionResultInterface.transactionResultInterface
+    method virtual getTransactionResultInterface : 'return . string -> 'return
     method virtual remove : string * string -> unit
     method virtual add : 'any3 . string * string * 'any3 -> unit
   end

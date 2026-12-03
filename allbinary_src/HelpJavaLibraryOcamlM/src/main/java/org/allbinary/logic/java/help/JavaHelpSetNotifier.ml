@@ -26,26 +26,27 @@ let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basi
 let get_vector () = !vector
 let set_vector value' = vector := value'
 let () = java_register_static "JavaHelpSetNotifier.get_vector" (fun _ -> Obj.repr (get_vector ()))
+let () = java_register_static "JavaHelpSetNotifier.set_vector" (fun value' -> set_vector (Obj.obj value'); Obj.repr ())
 
-let get () : BasicArrayList.basicArrayList =
+let get : 'return. unit -> 'return = fun () ->
         begin
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
 
 and isNotified : 'any1. 'any1 -> bool = fun (helpSet) ->
         let helpSet = Obj.repr helpSet in
         begin
         let isNotified : bool ref = ref (false) in ();
-        let url : Obj.t ref = ref ((Obj.repr ((Obj.magic helpSet)#getHelpSetURL ()))) in ();
+        let url : java_uri ref = ref ((((Obj.magic helpSet)#getHelpSetURL ()) :> java_uri)) in ();
         let size : int ref = ref ((!vector#size ())) in ();
         let urlArray : Obj.t array ref = ref ((!vector#toArray ())) in ();
         for i = 0 to !size - 1 do
-            let nextURL : Obj.t ref = ref ((Obj.repr (Obj.magic !urlArray.(i)))) in ();
-            if ((String.compare (java_string_of (Obj.repr (Obj.magic !url))) ((java_string_of (Obj.repr (Obj.magic !nextURL))))) == 0) then begin
+            let nextURL : java_uri ref = ref (((Obj.magic !urlArray.(i)) :> java_uri)) in ();
+            if ((String.compare (java_string_of (Obj.repr !url)) ((java_string_of (Obj.repr !nextURL)))) == 0) then begin
                 isNotified := true
             end
         done;
-        ignore (!vector#add ((Obj.magic !url)));
+        ignore (!vector#add (!url));
         !isNotified
         end [@@warning "-20"]
 

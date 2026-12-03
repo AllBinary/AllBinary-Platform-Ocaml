@@ -64,11 +64,11 @@ class fREEBLISKET_PATH_GLOBALS () =
       begin
         ();
         ();
-        tEMPLATEPATH <- ("template" ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)));
-        sTYLEPATH <- ((tEMPLATEPATH ^ "style") ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)));
-        tHEMEPATH <- ((sTYLEPATH ^ "theme") ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)));
-        dBINITPATH <- ((java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)) ^ "db") ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)));
-        lINEDATAPATH <- ((java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)) ^ "lineData") ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)));
+        tEMPLATEPATH <- ("template" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
+        sTYLEPATH <- ((tEMPLATEPATH ^ "style") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
+        tHEMEPATH <- ((sTYLEPATH ^ "theme") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
+        dBINITPATH <- ((java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)) ^ "db") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
+        lINEDATAPATH <- ((java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)) ^ "lineData") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
         ();
         ();
         ();

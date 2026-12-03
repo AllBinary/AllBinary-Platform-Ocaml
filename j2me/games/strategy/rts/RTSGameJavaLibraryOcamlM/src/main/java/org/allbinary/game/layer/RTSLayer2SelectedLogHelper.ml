@@ -37,70 +37,70 @@ class rTSLayer2SelectedLogHelper () =
     method steeringUp : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Up")))), self, tRACK_TO_FIRE_OR_MOVE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Up")))), (Obj.magic self), tRACK_TO_FIRE_OR_MOVE))
         end [@@warning "-7-20"]
     
 
     method steeringFireOrStop : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Fire/All Stop")))), self, tRACK_TO_FIRE_OR_MOVE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Fire/All Stop")))), (Obj.magic self), tRACK_TO_FIRE_OR_MOVE))
         end [@@warning "-7-20"]
     
 
     method buildingAbove : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" Building Above")))), self, bUILDING_CHASE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" Building Above")))), (Obj.magic self), bUILDING_CHASE))
         end [@@warning "-7-20"]
     
 
     method buildingChaseLeft : 'any1. 'any1 * int -> unit = fun (pathFindingLayerInterface, (angle : int)) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Going Left: "))#appendint (angle)))), self, bUILDING_CHASE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Going Left: "))#appendint (angle)))), (Obj.magic self), bUILDING_CHASE))
         end [@@warning "-7-20"]
     
 
     method buildingChaseRight : 'any1. 'any1 * int -> unit = fun (pathFindingLayerInterface, (angle : int)) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Going Right: "))#appendint (angle)))), self, bUILDING_CHASE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Going Right: "))#appendint (angle)))), (Obj.magic self), bUILDING_CHASE))
         end [@@warning "-7-20"]
     
 
     method buildingDown : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" Building Below")))), self, bUILDING_CHASE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" Building Below")))), (Obj.magic self), bUILDING_CHASE))
         end [@@warning "-7-20"]
     
 
     method buildingChaseDown : 'any1. 'any1 * int -> unit = fun (pathFindingLayerInterface, (angle : int)) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Going Down: "))#appendint (angle)))), self, bUILDING_CHASE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Going Down: "))#appendint (angle)))), (Obj.magic self), bUILDING_CHASE))
         end [@@warning "-7-20"]
     
 
     method buildingChaseUp : 'any1. 'any1 * int -> unit = fun (pathFindingLayerInterface, (angle : int)) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Going Up: "))#appendint (angle)))), self, bUILDING_CHASE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" steering - Going Up: "))#appendint (angle)))), (Obj.magic self), bUILDING_CHASE))
         end [@@warning "-7-20"]
     
 
-    method buildingLeft : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
+    method buildingLeft_j1 : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" Building Left")))), self, bUILDING_CHASE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" Building Left")))), (Obj.magic self), bUILDING_CHASE))
         end [@@warning "-7-20"]
     
 
-    method buildingRight : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
+    method buildingRight_j1 : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" Building Right")))), self, bUILDING_CHASE))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (" Building Right")))), (Obj.magic self), bUILDING_CHASE))
         end [@@warning "-7-20"]
 
     initializer
@@ -117,9 +117,9 @@ let instanceC = (new rTSLayer2SelectedLogHelper ())
 let get_instanceC () = instanceC
 let () = java_register_static "RTSLayer2SelectedLogHelper.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "RTSLayer2SelectedLogHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

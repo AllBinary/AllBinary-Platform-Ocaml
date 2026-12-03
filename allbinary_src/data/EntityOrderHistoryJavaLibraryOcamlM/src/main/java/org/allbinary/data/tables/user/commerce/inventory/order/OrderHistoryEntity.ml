@@ -57,10 +57,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class orderHistoryEntity () =
   object (self)
-    inherit AbSqlBean.abSqlBean ((new HistoryDbInitInfo.historyDbInitInfo ())) as super
+    inherit AbSqlBean.abSqlBean (((new HistoryDbInitInfo.historyDbInitInfo ()) : HistoryDbInitInfo.historyDbInitInfo :> DbConnectionInfo.dbConnectionInfo)) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -70,7 +72,7 @@ class orderHistoryEntity () =
     
     
 
-    method insert : 'any2. string * 'any2 -> unit = fun ((userName : string), order) ->
+    method insert_j2 : 'any2. string * 'any2 -> unit = fun ((userName : string), order) ->
         let order = Obj.repr order in
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -87,11 +89,11 @@ class orderHistoryEntity () =
             let taxRate : float ref = ref ((((TaxFactory.getInstance ())#getInstance (!abeClientInformation, !storeFrontInterface))#getTaxRate (!shippingAddress, !storeFrontInterface))) in ();
             let tax : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
             let total : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
-            ignore (!total#add ((java_string_of (Obj.repr !shippingCost))));
-            ignore (!total#add ((java_string_of (Obj.repr !subTotal))));
-            ignore (!tax#add ((java_string_of (Obj.repr !total))));
-            ignore (!tax#multiply (!taxRate));
-            ignore (!total#add ((java_string_of (Obj.repr !tax))));
+            ignore (!total#add_j1_String ((java_string_of (Obj.repr !shippingCost))));
+            ignore (!total#add_j1_String ((java_string_of (Obj.repr !subTotal))));
+            ignore (!tax#add_j1_String ((java_string_of (Obj.repr !total))));
+            ignore (!tax#multiply_j1_Float (!taxRate));
+            ignore (!total#add_j1_String ((java_string_of (Obj.repr !tax))));
             let empty : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             ignore (!vector#add (((new OrderHistoryIdGenerator.orderHistoryIdGenerator ())#getNext ())));
             let zERO : string ref = ref ((TableDataFactory.getInstance ())#zERO_STRING) in ();
@@ -160,19 +162,47 @@ class orderHistoryEntity () =
             ignore (!vector#add (((Obj.magic order)#getUserCancelComments ())));
             ignore (!vector#add (((Obj.magic order)#getStoreComments ())));
             ignore (!vector#add (((Obj.magic order)#getStoreCancelComments ())));
-            (self#insert (!vector));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, iNSERT))
+            (self#insert_j1 (!vector));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (("Command Failed: " ^ java_string_of (Obj.repr (!vector))), self, iNSERT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put (("Command Failed: " ^ java_string_of (Obj.repr (!vector))), (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
     
 
-    (* Java overload insert(BasicArrayList) is not converted: OCaml has one method per name *)
+    method insert : 'any1. 'any1 -> unit = fun (values) ->
+        let values = Obj.repr values in
+        begin
+        (try
+            ignore (super#insert ((Obj.magic values)));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
+            end
+        end)
+        end [@@warning "-7-20"]
+
+    method insert_j1 : 'any1. 'any1 -> unit = fun (values) ->
+        let values = Obj.repr values in
+        begin
+        (try
+            ignore (super#insert ((Obj.magic values)));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
+            end
+        end)
+        end [@@warning "-7-20"]
     
 
     method setStatus ((orderId : string), (status : string)) : unit =
@@ -187,10 +217,10 @@ class orderHistoryEntity () =
             end else if ((String.compare status ((OrderHistoryData.get_sHIPPED ()))) == 0) then begin
                 ignore (!updateHashMap#put ((OrderHistoryData.get_sHIPPEDDATE ()), !time))
             end;
-            ignore (super#updateWhere ((OrderData.get_iD ()), orderId, !updateHashMap))
+            ignore (super#updateWhere_j3 ((OrderData.get_iD ()), orderId, !updateHashMap))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "setStatus", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "setStatus", e))
             end
         end)
         end [@@warning "-7"]
@@ -204,55 +234,94 @@ class orderHistoryEntity () =
             let updateHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!updateHashMap#put ((PaymentData.get_mETHOD ()), paymentMethod));
             ignore (!updateHashMap#put ((OrderHistoryData.get_tRANSDATE ()), !time));
-            ignore (super#updateWhere ((OrderData.get_iD ()), orderId, !updateHashMap))
+            ignore (super#updateWhere_j3 ((OrderData.get_iD ()), orderId, !updateHashMap))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "setPaymentMethod", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "setPaymentMethod", e))
             end
         end)
         end [@@warning "-7"]
     
 
-    method getStoreOrders : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (storeFrontInterface) ->
+    method getStoreOrders : 'any1 'return. 'any1 -> 'return = fun (storeFrontInterface) ->
         let storeFrontInterface = Obj.repr storeFrontInterface in
         begin
         let orderReviewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!whereHashMap#put ((StoreFrontData.getInstance ())#nAME, ((Obj.magic storeFrontInterface)#getName ())));
-        let orderHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows (!whereHashMap)) :> BasicArrayList.basicArrayList)) in ();
+        let orderHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!whereHashMap)) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!orderHashMapVector#size ())) in ();
         for i = 0 to !size - 1 do
             let orderReviewHashMap : java_hash_map ref = ref (((Obj.magic (!orderHashMapVector#get (i))) :> java_hash_map)) in ();
             let orderReview : OrderHistory.orderHistory ref = ref (((new OrderHistory.orderHistory ((new Basket.basket ()), !orderReviewHashMap)) :> OrderHistory.orderHistory)) in ();
             ignore (!orderReviewVector#add (!orderReview))
         done;
-        (!orderReviewVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!orderReviewVector))
         end [@@warning "-7-20"]
     
 
-    method getOrders ((userName : string)) : BasicArrayList.basicArrayList =
+    method getOrders : 'return. string -> 'return = fun ((userName : string)) ->
         begin
         let orderReviewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!whereHashMap#put ((UserData.get_uSERNAME ()), userName));
-        let orderHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows (!whereHashMap)) :> BasicArrayList.basicArrayList)) in ();
+        let orderHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!whereHashMap)) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!orderHashMapVector#size ())) in ();
         for index = 0 to !size - 1 do
             let orderReviewHashMap : java_hash_map ref = ref (((Obj.magic (!orderHashMapVector#get (index))) :> java_hash_map)) in ();
             let orderReview : OrderHistory.orderHistory ref = ref (((new OrderHistory.orderHistory ((new Basket.basket ()), !orderReviewHashMap)) :> OrderHistory.orderHistory)) in ();
             ignore (!orderReviewVector#add (!orderReview))
         done;
-        (!orderReviewVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!orderReviewVector))
+        end [@@warning "-7"]
+
+    method getOrders_j1 : 'return. string -> 'return = fun ((userName : string)) ->
+        begin
+        let orderReviewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        ignore (!whereHashMap#put ((UserData.get_uSERNAME ()), userName));
+        let orderHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!whereHashMap)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!orderHashMapVector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let orderReviewHashMap : java_hash_map ref = ref (((Obj.magic (!orderHashMapVector#get (index))) :> java_hash_map)) in ();
+            let orderReview : OrderHistory.orderHistory ref = ref (((new OrderHistory.orderHistory ((new Basket.basket ()), !orderReviewHashMap)) :> OrderHistory.orderHistory)) in ();
+            ignore (!orderReviewVector#add (!orderReview))
+        done;
+        (Obj.magic (!orderReviewVector))
         end [@@warning "-7"]
     
 
-    (* Java overload getOrders(String, String, String) is not converted: OCaml has one method per name *)
+    method getOrders_j3 : 'return. string * string * string -> 'return = fun ((status : string), (fromDate : string), (toDate : string)) ->
+        begin
+        let orderReviewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        ignore (!whereHashMap#put ((OrderHistoryData.get_sTATUS ()), status));
+        let orderHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRowsWhereBetween_j4 (!whereHashMap, (OrderHistoryData.get_oRDERDATE ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!orderHashMapVector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let orderReviewHashMap : java_hash_map ref = ref (((Obj.magic (!orderHashMapVector#get (index))) :> java_hash_map)) in ();
+            let orderReview : OrderHistory.orderHistory ref = ref (((new OrderHistory.orderHistory ((new Basket.basket ()), !orderReviewHashMap)) :> OrderHistory.orderHistory)) in ();
+            ignore (!orderReviewVector#add (!orderReview))
+        done;
+        (Obj.magic (!orderReviewVector))
+        end [@@warning "-7"]
     
 
-    (* Java overload getOrders(String, String) is not converted: OCaml has one method per name *)
+    method getOrders_j2 : 'return. string * string -> 'return = fun ((fromDate : string), (toDate : string)) ->
+        begin
+        let orderReviewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        let orderHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRowsWhereBetween_j3 ((OrderHistoryData.get_oRDERDATE ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!orderHashMapVector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let orderReviewHashMap : java_hash_map ref = ref (((Obj.magic (!orderHashMapVector#get (index))) :> java_hash_map)) in ();
+            let orderReview : OrderHistory.orderHistory ref = ref (((new OrderHistory.orderHistory ((new Basket.basket ()), !orderReviewHashMap)) :> OrderHistory.orderHistory)) in ();
+            ignore (!orderReviewVector#add (!orderReview))
+        done;
+        (Obj.magic (!orderReviewVector))
+        end [@@warning "-7"]
     
 
-    method getOrder ((id : string)) : OrderHistory.orderHistory =
+    method getOrder : 'return. string -> 'return = fun ((id : string)) ->
         try
         begin
         let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
@@ -356,7 +425,7 @@ class orderHistoryEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
         end [@@warning "-7"]
@@ -371,7 +440,7 @@ class orderHistoryEntity () =
     method update ((whereHashMap : java_hash_map), (orderHashMap : java_hash_map)) : unit =
         begin
         (try
-            ignore (self#updateWhere (whereHashMap, orderHashMap))
+            ignore (self#updateWhere_j2 (whereHashMap, orderHashMap))
         with e -> begin
             raise e
         end)

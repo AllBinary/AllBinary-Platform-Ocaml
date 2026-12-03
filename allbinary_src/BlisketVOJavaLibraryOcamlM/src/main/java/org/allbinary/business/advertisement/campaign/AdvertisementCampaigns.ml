@@ -38,9 +38,9 @@ class advertisementCampaigns ((_vector : BasicArrayList.basicArrayList)) =
         end [@@warning "-20"]
     
 
-    method get ((index : int)) : AdvertisementInterface.advertisementInterface =
+    method get : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (advertisementsVector#get (index))) :> AdvertisementInterface.advertisementInterface)
+        (Obj.magic ((Obj.magic (advertisementsVector#get (index)))))
         end
     
 
@@ -56,9 +56,9 @@ class advertisementCampaigns ((_vector : BasicArrayList.basicArrayList)) =
         end
     
 
-    method search : 'any1. 'any1 -> AdvertisementsInterface.advertisementsInterface = fun (_advertisementSearchInterface) ->
+    method search : 'any1 'return. 'any1 -> 'return = fun (_advertisementSearchInterface) ->
         begin
-        ((Obj.magic 0) :> AdvertisementsInterface.advertisementsInterface)
+        (Obj.magic ((Obj.magic 0)))
         end [@@warning "-20"]
 
     initializer

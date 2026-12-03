@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual pathFindingInfoInterface =
   object
-    method virtual getStartPathFindingNodeList : unit -> BasicArrayList.basicArrayList
-    method virtual getEndPathFindingNodeList : unit -> BasicArrayList.basicArrayList
-    method virtual getPathFinder : unit -> GeographicPathFinderBase.geographicPathFinderBase
+    method virtual getStartPathFindingNodeList : 'return . unit -> 'return
+    method virtual getEndPathFindingNodeList : 'return . unit -> 'return
+    method virtual getPathFinder : 'return . unit -> 'return
   end
 
 

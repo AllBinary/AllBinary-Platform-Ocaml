@@ -35,7 +35,7 @@ class logUtil () =
 
     method init () : unit =
         begin
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Loggin Initialized", self, "init()"))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Loggin Initialized", (Obj.magic self), "init()"))))
         end
     
 
@@ -85,7 +85,7 @@ class logUtil () =
 
     initializer
       begin
-        logger <- (Obj.repr (Logger.getLogger (("LogUtil"#getName ()))));
+        logger <- (Obj.repr (Logger.getLogger ("LogUtil")));
         logFormatUtil <- (Obj.repr (Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))));
         ();
         ()
@@ -97,9 +97,9 @@ let instance = (new logUtil ())
 let get_instance () = instance
 let () = java_register_static "LogUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "LogUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

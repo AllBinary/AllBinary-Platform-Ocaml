@@ -21,6 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual captureWorkerInterface =
   object
+    inherit RunnableInterface.runnableInterface
   end
 
 

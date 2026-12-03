@@ -57,9 +57,9 @@ class driver ((turnSpeed_arg : int), (trackPathSelectionSkill_arg : int), (aggre
         end
     
 
-    method getAggression () : Aggression.aggression =
+    method getAggression : 'return. unit -> 'return = fun () ->
         begin
-        (aggression :> Aggression.aggression)
+        (Obj.magic (aggression))
         end
     
 

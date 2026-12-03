@@ -22,10 +22,10 @@ open Allbinary_java [@@warning "-33"]
 class virtual advancedRTSPlayerLayerInterface =
   object
     inherit RTSPlayerLayerInterface.rTSPlayerLayerInterface
-    method virtual getAdvancedPlayerOwnedRTSLayers : unit -> AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers
+    method virtual getAdvancedPlayerOwnedRTSLayers : 'return . unit -> 'return
     method virtual isLocalPlayer : unit -> bool
-    method virtual getGameType : unit -> GameType.gameType
-    method virtual getDecalBasicColor : unit -> BasicColor.basicColor
+    method virtual getGameType : 'return . unit -> 'return
+    method virtual getDecalBasicColor : 'return . unit -> 'return
   end
 
 

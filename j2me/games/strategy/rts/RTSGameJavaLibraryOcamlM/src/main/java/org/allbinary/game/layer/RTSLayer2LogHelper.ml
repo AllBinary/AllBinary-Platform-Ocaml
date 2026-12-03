@@ -16,7 +16,13 @@
 (* package org.allbinary.game.layer *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "RTSLayer2LogHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "RTSLayer2LogHelper.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class rTSLayer2LogHelper () =
   object
     
@@ -87,14 +93,12 @@ class rTSLayer2LogHelper () =
   end
 let () = java_register_constructor "RTSLayer2LogHelper" (fun arguments -> Obj.repr (new rTSLayer2LogHelper (Obj.obj arguments)))
 
-let instance = (new rTSLayer2LogHelper ())
-let get_instance () = instance
-let () = java_register_static "RTSLayer2LogHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "RTSLayer2LogHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new rTSLayer2LogHelper ())))
 
 

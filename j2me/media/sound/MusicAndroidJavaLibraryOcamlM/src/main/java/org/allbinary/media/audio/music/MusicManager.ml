@@ -82,12 +82,12 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
     val mutable songList : BasicArrayList.basicArrayList = (Obj.magic 0)
     method songList = songList
     method set_songList value' = songList <- value'
-    val mutable currentSongSound : Obj.t = Obj.repr 0
-    method currentSongSound : 'r. 'r = Obj.magic currentSongSound
-    method set_currentSongSound : 'v. 'v -> unit = fun value' -> currentSongSound <- Obj.repr value'
-    val mutable nextSongSound : Obj.t = Obj.repr 0
-    method nextSongSound : 'r. 'r = Obj.magic nextSongSound
-    method set_nextSongSound : 'v. 'v -> unit = fun value' -> nextSongSound <- Obj.repr value'
+    val mutable currentSongSound : Sound.sound = (Obj.magic 0)
+    method currentSongSound = currentSongSound
+    method set_currentSongSound value' = currentSongSound <- value'
+    val mutable nextSongSound : Sound.sound = (Obj.magic 0)
+    method nextSongSound = nextSongSound
+    method set_nextSongSound value' = nextSongSound <- value'
     val mutable leftVolume : int = 0
     method leftVolume = leftVolume
     method set_leftVolume value' = leftVolume <- value'
@@ -110,7 +110,7 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
         if ((Obj.magic !nextSongSound_arg) == (Obj.magic 0)) then begin
             nextSongSound_arg := Obj.repr ((NoSound.getInstance ()))
         end;
-        nextSongSound <- Obj.repr ((Obj.magic !nextSongSound_arg));
+        nextSongSound <- (Obj.magic !nextSongSound_arg);
         leftVolume <- leftVolume_arg;
         rightVolume <- rightVolume_arg;
         (self#reset ())
@@ -148,9 +148,9 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
         begin
         let index : int ref = ref ((songList#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
-            let sound : Obj.t ref = ref ((Obj.repr (Obj.magic (songList#get (!index))))) in ();
-            let duration : int ref = ref ((java_to_int (Obj.repr (((Obj.magic !sound)#getDuration ()))))) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (pLAY))#append (((Obj.magic !sound)#getResource ())))#append (fOR))#appendlong (!duration)))), self, commonStrings#pROCESS))))
+            let sound : Sound.sound ref = ref (((Obj.magic (songList#get (!index))) :> Sound.sound)) in ();
+            let duration : int ref = ref ((!sound#getDuration ())) in ();
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (pLAY))#append ((!sound#getResource ())))#append (fOR))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))))
         done
         end
     
@@ -159,25 +159,25 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
         begin
         (try
             ignore (((Obj.magic resourceUtil)#getContext ())#stopService ((Obj.magic currentIntent)));
-            if ((Obj.repr (Obj.magic nextSongSound)) == (Obj.repr (NoSound.getInstance ()))) then begin
-                currentSongSound <- Obj.repr ((Obj.magic (basicArrayListUtil#getRandom (songList))))
+            if ((Obj.repr nextSongSound) == (Obj.repr (NoSound.getInstance ()))) then begin
+                currentSongSound <- (Obj.magic (basicArrayListUtil#getRandom (songList)))
             end else begin
-                currentSongSound <- Obj.repr ((Obj.magic nextSongSound));
-                nextSongSound <- Obj.repr ((NoSound.getInstance ()))
+                currentSongSound <- nextSongSound;
+                nextSongSound <- (NoSound.getInstance ())
             end;
-            let duration : int ref = ref ((java_to_int (Obj.repr (((Obj.magic currentSongSound)#getDuration ()))))) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (pLAY))#append (((Obj.magic currentSongSound)#getResource ())))#append (fOR))#appendlong (!duration)))), self, commonStrings#pROCESS))));
+            let duration : int ref = ref ((currentSongSound#getDuration ())) in ();
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (pLAY))#append ((currentSongSound#getResource ())))#append (fOR))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
             timeDelayHelper#set_delay (!duration);
-            ignore ((Obj.magic currentIntent)#putExtra (musicStrings#sONG_EXTRA, (((Obj.magic resourceUtil)#getResourceId (((Obj.magic currentSongSound)#getResource ())))#intValue ())));
+            ignore ((Obj.magic currentIntent)#putExtra (musicStrings#sONG_EXTRA, (java_int_value (Obj.repr ((Obj.magic resourceUtil)#getResourceId ((currentSongSound#getResource ())))))));
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#lEFT_VOLUME, leftVolume));
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#rIGHT_VOLUME, rightVolume));
             ignore (((Obj.magic resourceUtil)#getContext ())#startService ((Obj.magic currentIntent)))
         with e -> begin
             let resource : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-            if ((Obj.magic currentSongSound) != (Obj.magic 0)) then begin
-                resource := ((Obj.magic currentSongSound)#getResource ())
+            if (currentSongSound != (Obj.magic 0)) then begin
+                resource := (currentSongSound#getResource ())
             end;
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((java_string_of (Obj.repr (commonStrings#eXCEPTION_LABEL)) ^ !resource), self, commonStrings#pROCESS, e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((commonStrings#eXCEPTION_LABEL ^ !resource), (Obj.magic self), commonStrings#pROCESS, e))))
         end)
         end
     
@@ -201,14 +201,14 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
         timeDelayHelper2 <- ((new TimeDelayHelper.timeDelayHelper (1200)) :> TimeDelayHelper.timeDelayHelper);
         ();
-        currentSongSound <- (Obj.repr (NoSound.getInstance ()));
-        nextSongSound <- (Obj.repr (NoSound.getInstance ()));
+        currentSongSound <- ((NoSound.getInstance ()) :> Sound.sound);
+        nextSongSound <- ((NoSound.getInstance ()) :> Sound.sound);
         leftVolume <- 100;
         rightVolume <- 100;
         ();
         ();
         ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((commonStateStrings#cONTEXT + ((Obj.magic resourceUtil)#getContext ())), self, commonStrings#cONSTRUCTOR))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((commonStateStrings#cONTEXT ^ java_string_of (Obj.repr (((Obj.magic resourceUtil)#getContext ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))));
         musicServiceClass <- musicServiceClass_arg;
         currentIntent <- Obj.repr ((new Intent.intent (((Obj.magic resourceUtil)#getContext ()), musicServiceClass_arg)));
         songList <- songList_arg

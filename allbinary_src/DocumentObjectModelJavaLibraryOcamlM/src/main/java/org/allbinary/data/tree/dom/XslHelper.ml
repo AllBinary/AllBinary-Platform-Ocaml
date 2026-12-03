@@ -49,9 +49,54 @@ class xslHelper () =
             raise e
         end)
         end [@@warning "-20"]
+
+    method translate_j3 : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (xsltStreamSource, xmlStreamSource, streamResult) ->
+        let xsltStreamSource = Obj.repr xsltStreamSource in
+        let xmlStreamSource = Obj.repr xmlStreamSource in
+        let streamResult = Obj.repr streamResult in
+        begin
+        (try
+            let transformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
+            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformerFactory)#newTransformer ((Obj.magic xsltStreamSource))))) in ();
+            ignore ((Obj.magic !transformer)#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
+            (Obj.magic (((Obj.magic streamResult)#getOutputStream ())))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
+
+    method translate_j3_StreamSource_StreamSource_StreamResult : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (xsltStreamSource, xmlStreamSource, streamResult) ->
+        let xsltStreamSource = Obj.repr xsltStreamSource in
+        let xmlStreamSource = Obj.repr xmlStreamSource in
+        let streamResult = Obj.repr streamResult in
+        begin
+        (try
+            let transformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
+            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformerFactory)#newTransformer ((Obj.magic xsltStreamSource))))) in ();
+            ignore ((Obj.magic !transformer)#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
+            (Obj.magic (((Obj.magic streamResult)#getOutputStream ())))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
     
 
-    (* Java overload translate(URIResolver, StreamSource, StreamSource, StreamResult) is not converted: OCaml has one method per name *)
+    method translate_j4 : 'any1 'any2 'any3 'any4 'return. 'any1 * 'any2 * 'any3 * 'any4 -> 'return = fun (resolver, xsltStreamSource, xmlStreamSource, streamResult) ->
+        let resolver = Obj.repr resolver in
+        let xsltStreamSource = Obj.repr xsltStreamSource in
+        let xmlStreamSource = Obj.repr xmlStreamSource in
+        let streamResult = Obj.repr streamResult in
+        begin
+        (try
+            let tFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
+            ignore ((Obj.magic !tFactory)#setURIResolver ((Obj.magic resolver)));
+            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !tFactory)#newTransformer ((Obj.magic xsltStreamSource))))) in ();
+            ignore ((Obj.magic !transformer)#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
+            (Obj.magic (((Obj.magic streamResult)#getOutputStream ())))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
     
 
     method translateTemplate : 'any1 'any2. 'any1 * 'any2 -> string = fun (templates, xmlStreamSource) ->
@@ -69,13 +114,56 @@ class xslHelper () =
         end [@@warning "-20"]
     
 
-    (* Java overload translate(StreamSource, Document) is not converted: OCaml has one method per name *)
+    method translate_j2 : 'any1 'any2. 'any1 * 'any2 -> string = fun (xsltStreamSource, xmlDocument) ->
+        let xsltStreamSource = Obj.repr xsltStreamSource in
+        let xmlDocument = Obj.repr xmlDocument in
+        begin
+        (try
+            let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
+            (java_string_of (Obj.repr (self#translate_j3_StreamSource_StreamSource_StreamResult ((Obj.magic xsltStreamSource), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic xmlDocument))))))), (new StreamResult.streamResult (!outputStream))))))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
+
+    method translate_j2_StreamSource_Document : 'any1 'any2. 'any1 * 'any2 -> string = fun (xsltStreamSource, xmlDocument) ->
+        let xsltStreamSource = Obj.repr xsltStreamSource in
+        let xmlDocument = Obj.repr xmlDocument in
+        begin
+        (try
+            let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
+            (java_string_of (Obj.repr (self#translate_j3_StreamSource_StreamSource_StreamResult ((Obj.magic xsltStreamSource), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic xmlDocument))))))), (new StreamResult.streamResult (!outputStream))))))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
     
 
-    (* Java overload translate(StreamSource, StreamSource) is not converted: OCaml has one method per name *)
+    method translate_j2_StreamSource_StreamSource : 'any1 'any2. 'any1 * 'any2 -> string = fun (xsltStreamSource, xmlStreamSource) ->
+        let xsltStreamSource = Obj.repr xsltStreamSource in
+        let xmlStreamSource = Obj.repr xmlStreamSource in
+        begin
+        (try
+            let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
+            (java_string_of (Obj.repr (self#translate_j3_StreamSource_StreamSource_StreamResult ((Obj.magic xsltStreamSource), (Obj.magic xmlStreamSource), (new StreamResult.streamResult (!outputStream))))))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
     
 
-    (* Java overload translate(URIResolver, StreamSource, StreamSource) is not converted: OCaml has one method per name *)
+    method translate_j3_URIResolver_StreamSource_StreamSource : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> string = fun (resolver, xsltStreamSource, xmlStreamSource) ->
+        let resolver = Obj.repr resolver in
+        let xsltStreamSource = Obj.repr xsltStreamSource in
+        let xmlStreamSource = Obj.repr xmlStreamSource in
+        begin
+        (try
+            let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
+            (java_string_of (Obj.repr (self#translate_j4 ((Obj.magic resolver), (Obj.magic xsltStreamSource), (Obj.magic xmlStreamSource), (new StreamResult.streamResult (!outputStream))))))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
     
 
     method export : 'any3. java_file * string * 'any3 -> unit = fun ((outputFile : java_file), (xsltFilePath : string), xmlDocument) ->
@@ -83,7 +171,7 @@ class xslHelper () =
         begin
         (try
             ignore (outputFile#createNewFile ());
-            ignore (self#translate ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic xmlDocument))))))), (new StreamResult.streamResult (outputFile))))
+            ignore (self#translate_j3_StreamSource_StreamSource_StreamResult ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic xmlDocument))))))), (new StreamResult.streamResult (outputFile))))
         with e -> begin
             raise e
         end)

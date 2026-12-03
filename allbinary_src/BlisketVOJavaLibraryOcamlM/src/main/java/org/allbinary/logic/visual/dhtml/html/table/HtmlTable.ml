@@ -128,7 +128,7 @@ class htmlTable ((before_arg : string), (cellpadding_arg : string), (cellspacing
         result := (!result ^ java_string_of (Obj.repr (" ")));
         for i = 0 to (Array.length !attributeKeys) - 1 do
             let key : string ref = ref ((Obj.magic !attributeKeys.(i))) in ();
-            let value : string ref = ref ((Obj.magic (otherAttributes#get (!key)))) in ();
+            let value : string ref = ref ((Obj.magic ((Obj.magic otherAttributes)#get (!key)))) in ();
             if ((!value <> (Obj.magic 0)) && ((String.compare !value (!stringUtil#eMPTY_STRING)) != 0)) then begin
                 result := (!result ^ java_string_of (Obj.repr (!key)));
                 result := (!result ^ java_string_of (Obj.repr ("=\"")));
@@ -180,7 +180,7 @@ class htmlTable ((before_arg : string), (cellpadding_arg : string), (cellspacing
         cellpadding <- cellpadding_arg;
         cellspacing <- cellspacing_arg;
         after <- after_arg;
-        htmlRowsVector <- (new BasicArrayListD.basicArrayListD ());
+        htmlRowsVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ignore (self#addAttribute (bORDER, (CommonPhoneStrings.getInstance ())#zERO));
         ignore (self#addAttribute (cELLPADDING, cellpadding));
         ignore (self#addAttribute (cELLSPACING, cellspacing));

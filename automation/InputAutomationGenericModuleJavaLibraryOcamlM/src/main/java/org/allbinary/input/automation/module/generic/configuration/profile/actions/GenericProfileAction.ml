@@ -36,9 +36,9 @@ class genericProfileAction ((name_arg : string)) =
     val mutable name : string = ""
     method name = name
     method set_name value' = name <- value'
-    val mutable genericProfileActionScript : GenericProfileActionScript.genericProfileActionScript = (Obj.magic 0)
-    method genericProfileActionScript = genericProfileActionScript
-    method set_genericProfileActionScript value' = genericProfileActionScript <- value'
+    val mutable genericProfileActionScript : Obj.t = Obj.repr 0
+    method genericProfileActionScript : 'r. 'r = Obj.magic genericProfileActionScript
+    method set_genericProfileActionScript : 'v. 'v -> unit = fun value' -> genericProfileActionScript <- Obj.repr value'
     val mutable genericProfileActionJPanel : Obj.t = Obj.repr 0
     method genericProfileActionJPanel : 'r. 'r = Obj.magic genericProfileActionJPanel
     method set_genericProfileActionJPanel : 'v. 'v -> unit = fun value' -> genericProfileActionJPanel <- Obj.repr value'
@@ -62,7 +62,7 @@ class genericProfileAction ((name_arg : string)) =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!hashMap#put ((GenericProfileActionData.get_nAME ()), name));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end
     
@@ -70,33 +70,33 @@ class genericProfileAction ((name_arg : string)) =
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (GenericProfileActionData.get_nAME ()), (self#toHashMap ()))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (GenericProfileActionData.get_nAME ()), (self#toHashMap ()))))) in ();
         ignore ((Obj.magic !node)#appendChild (((self#getGenericProfileActionScript ())#toXmlNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
     
 
-    method getGenericProfileActionScript () : GenericProfileActionScript.genericProfileActionScript =
+    method getGenericProfileActionScript : 'return. unit -> 'return = fun () ->
         begin
-        (genericProfileActionScript :> GenericProfileActionScript.genericProfileActionScript)
+        (Obj.magic ((Obj.magic genericProfileActionScript)))
         end
     
 
     method setGenericProfileActionScript : 'any1. 'any1 -> unit = fun (genericProfileActionScript_arg) ->
         let genericProfileActionScript_arg = Obj.repr genericProfileActionScript_arg in
         begin
-        genericProfileActionScript <- (Obj.magic genericProfileActionScript_arg)
+        genericProfileActionScript <- Obj.repr ((Obj.magic genericProfileActionScript_arg))
         end [@@warning "-20"]
 
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        genericProfileActionScript <- ((Obj.magic 0) :> GenericProfileActionScript.genericProfileActionScript);
+        genericProfileActionScript <- (Obj.repr (Obj.magic 0));
         genericProfileActionJPanel <- (Obj.repr (Obj.magic 0));
         ();
         name <- name_arg;
-        (self#setGenericProfileActionScript ((new GenericProfileActionScript.genericProfileActionScript ((Obj.magic genericProfileActionJPanel)))))
+        (self#setGenericProfileActionScript ((Obj.obj (java_new "GenericProfileActionScript" (Obj.repr ((Obj.magic genericProfileActionJPanel)))))))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)

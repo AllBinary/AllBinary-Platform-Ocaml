@@ -27,23 +27,23 @@ open Allbinary_java [@@warning "-33"]
 class virtual waypointLayerInterface =
   object
     method virtual init : 'any1 'any2 . 'any1 * 'any2 -> unit
-    method virtual getMoveOutOfBuildAreaPath : 'any1 . 'any1 -> BasicArrayList.basicArrayList
+    method virtual getMoveOutOfBuildAreaPath : 'any1 'return . 'any1 -> 'return
     method virtual setClosestGeographicMapCellHistory : 'any1 . 'any1 -> unit
     method virtual teleportTo : 'any1 . 'any1 -> unit
     method virtual setLoad : int -> unit
-    method virtual getSurroundingGeographicMapCellPositionList : unit -> BasicArrayList.basicArrayList
+    method virtual getSurroundingGeographicMapCellPositionList : 'return . unit -> 'return
     method virtual isSelected : unit -> bool
     method virtual shouldAddWaypointFromBuilding : unit -> bool
     method virtual isShowMoreCaptionStates : unit -> bool
     method virtual trackTo : string -> unit
     method virtual trackToDXY : int * int -> unit
     method virtual buildingChase : 'any1 'any2 . 'any1 * 'any2 -> bool
-    method virtual getTrackingEvent : unit -> TrackingEvent.trackingEvent
+    method virtual getTrackingEvent : 'return . unit -> 'return
     method virtual allStop : unit -> unit
     method virtual isWaypointListEmptyOrOnlyTargets : unit -> bool
-    method virtual getCurrentGeographicMapCellPosition : unit -> GeographicMapCellPosition.geographicMapCellPosition
-    method virtual getTopLeftGeographicMapCellPosition : unit -> GeographicMapCellPosition.geographicMapCellPosition
-    method virtual getCaptionAnimationHelper : unit -> CaptionAnimationHelperBase.captionAnimationHelperBase
+    method virtual getCurrentGeographicMapCellPosition : 'return . unit -> 'return
+    method virtual getTopLeftGeographicMapCellPosition : 'return . unit -> 'return
+    method virtual getCaptionAnimationHelper : 'return . unit -> 'return
     method virtual getWaypointBehavior : 'return . unit -> 'return
     method virtual getWaypointLogHelper : 'return . unit -> 'return
     method virtual getWaypoint2LogHelper : 'return . unit -> 'return

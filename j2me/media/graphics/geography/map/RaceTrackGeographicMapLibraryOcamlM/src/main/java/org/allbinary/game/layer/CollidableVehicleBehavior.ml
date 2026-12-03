@@ -59,7 +59,7 @@ class collidableVehicleBehavior ((collidable : bool)) =
 
     method collideInterface : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_ownerLayer, _collidableInterfaceCompositeInterface) ->
         begin
-        ignore (ForcedLogUtil.log ("Don't Use Interface Version It Is Slower", self))
+        ignore (ForcedLogUtil.log ("Don't Use Interface Version It Is Slower", (Obj.magic self)))
         end [@@warning "-7-20"]
     
 

@@ -16,14 +16,15 @@
 (* package org.allbinary.game.layer.geological.resources *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 let instance : GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable = ((new GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable ()) :> GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable)
 let get_instance () = instance
 let () = java_register_static "GeologicalResourceInfoHudPaintableSingleton.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () : GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (instance :> GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable)
+        (Obj.magic (instance))
         end
 
 let () = java_register_static "GeologicalResourceInfoHudPaintableSingleton.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

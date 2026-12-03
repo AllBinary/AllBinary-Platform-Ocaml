@@ -35,10 +35,10 @@ class acceptableResponse ((candidate : string), (tagName : string), (index : int
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ignore ((Obj.magic logUtil)#putF (tagName, self, commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (tagName, (Obj.magic self), commonStrings#cONSTRUCTOR));
         let acceptableResponseUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AcceptableResponseUtil.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !acceptableResponseUtil)#candidateVector#addAt (index, candidate));
-        ignore ((Obj.magic !acceptableResponseUtil)#tagNameVector#addAt (index, tagName))
+        ignore ((Obj.magic (Obj.magic !acceptableResponseUtil))#candidateVector#addAt (index, candidate));
+        ignore ((Obj.magic (Obj.magic !acceptableResponseUtil))#tagNameVector#addAt (index, tagName))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AcceptableResponse" (fun arguments -> Obj.repr (new acceptableResponse (Obj.obj arguments)))

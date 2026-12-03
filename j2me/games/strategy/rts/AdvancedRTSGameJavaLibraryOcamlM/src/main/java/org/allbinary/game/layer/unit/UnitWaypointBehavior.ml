@@ -42,15 +42,15 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
-let pATHING : string = "Pathing"
-let get_pATHING () = pATHING
-let () = java_register_static "UnitWaypointBehavior.get_pATHING" (fun _ -> Obj.repr (get_pATHING ()))
 class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) =
   object (self)
     inherit WaypointBehaviorBase.waypointBehaviorBase ()
     val mutable commonSeps : CommonSeps.commonSeps = (Obj.magic 0)
     method commonSeps = commonSeps
     method set_commonSeps value' = commonSeps <- value'
+    val mutable unitWaypointStrings : UnitWaypointStrings.unitWaypointStrings = (Obj.magic 0)
+    method unitWaypointStrings = unitWaypointStrings
+    method set_unitWaypointStrings value' = unitWaypointStrings <- value'
     val mutable longWeaponRange : int = 0
     method longWeaponRange = longWeaponRange
     method set_longWeaponRange value' = longWeaponRange <- value'
@@ -113,19 +113,19 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
 
     method onEvent : 'any1. 'any1 -> unit = fun (_eventObject) ->
         begin
-        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, self))
+        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, (Obj.magic self)))
         end [@@warning "-7-20"]
     
 
     method onWaypointEvent : 'any1. 'any1 -> unit = fun (event) ->
         let event = Obj.repr event in
         begin
-        let advancedRTSGameLayer : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic event)#getRtsLayer ())))) in ();
-        ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#onWaypointEvent ((Obj.magic associatedAdvancedRTSGameLayer), (Obj.magic !advancedRTSGameLayer)));
+        let advancedRTSGameLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic ((Obj.magic event)#getRtsLayer ())) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
+        ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#onWaypointEvent ((Obj.magic associatedAdvancedRTSGameLayer), !advancedRTSGameLayer));
         if ((Obj.magic associatedAdvancedRTSGameLayer)#isSelected ()) then begin
-            (self#addWaypointFromUser ((Obj.magic !advancedRTSGameLayer)))
-        end else if ((Obj.magic !advancedRTSGameLayer)#shouldAddWaypointFromBuilding ()) then begin
-            (self#addWaypointFromBuilding ((Obj.magic !advancedRTSGameLayer)))
+            (self#addWaypointFromUser (!advancedRTSGameLayer))
+        end else if (!advancedRTSGameLayer#shouldAddWaypointFromBuilding ()) then begin
+            (self#addWaypointFromBuilding (!advancedRTSGameLayer))
         end
         end [@@warning "-7-20"]
     
@@ -204,7 +204,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         begin
         lastPathGeographicMapCellPosition <- (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ());
         if (Obj.magic associatedAdvancedRTSGameLayer)#showMoreCaptionStates then begin
-            ignore (((Obj.magic associatedAdvancedRTSGameLayer)#getCaptionAnimationHelper ())#update (pATHING, (BasicColorFactory.getInstance ())#gREEN))
+            ignore (((Obj.magic associatedAdvancedRTSGameLayer)#getCaptionAnimationHelper ())#update (unitWaypointStrings#pATHING, (BasicColorFactory.getInstance ())#gREEN))
         end;
         ignore (currentGeographicMapCellHistoryP#init ());
         ignore ((Obj.magic associatedAdvancedRTSGameLayer)#init (currentGeographicMapCellHistoryP, (Obj.magic geographicMapCellPositionBasicArrayList)));
@@ -239,7 +239,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         let buildingLayer = Obj.repr buildingLayer in
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((Obj.magic associatedAdvancedRTSGameLayer)#getCurrentGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic buildingLayer)#geographicMapCellPositionAreaBase#getOccupyingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)) in ();
+        let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (Obj.magic buildingLayer))#geographicMapCellPositionAreaBase#getOccupyingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)) in ();
         if (!list#contains (!geographicMapCellPosition)) then begin
             if (self#insertWaypoint (0, fAKE_WAYPOINT_LAYER)) then begin
                 ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#moveAwayFromBuilding ((Obj.magic associatedAdvancedRTSGameLayer)));
@@ -254,7 +254,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
     method needToMove () : bool =
         try
         begin
-        ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#needToMove ((Obj.magic associatedAdvancedRTSGameLayer), self));
+        ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#needToMove ((Obj.magic associatedAdvancedRTSGameLayer), (Obj.magic self)));
         if (((self#isTrackingWaypoint ()) || ((Obj.repr sensorAction) == (Obj.repr (SensorActionFactory.getInstance ())#eVADE))) || ((((Obj.repr currentTargetLayerInterfaceP) != (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ()))) && ((self#getCurrentTargetDistance ()) >= (longWeaponRange + (currentTargetLayerInterfaceP#getHalfHeight ())))))) then begin
             ignore (repeatedToLong#setStartTimeTNT ());
             raise (Java_return (Obj.repr (true)))
@@ -306,9 +306,9 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         end [@@warning "-7-20"]
     
 
-    method getWaypointPathsList () : BasicArrayList.basicArrayList =
+    method getWaypointPathsList : 'return. unit -> 'return = fun () ->
         begin
-        (waypointPathsListP :> BasicArrayList.basicArrayList)
+        (Obj.magic (waypointPathsListP))
         end [@@warning "-7"]
     
 
@@ -330,9 +330,9 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         end [@@warning "-7"]
     
 
-    method getPossibleTargetList () : BasicArrayList.basicArrayList =
+    method getPossibleTargetList : 'return. unit -> 'return = fun () ->
         begin
-        (possibleTargetList :> BasicArrayList.basicArrayList)
+        (Obj.magic (possibleTargetList))
         end [@@warning "-7"]
     
 
@@ -343,9 +343,9 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         end [@@warning "-7-20"]
     
 
-    method getLastPathGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getLastPathGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (lastPathGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (lastPathGeographicMapCellPosition))
         end [@@warning "-7"]
     
 
@@ -356,9 +356,9 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         end [@@warning "-7-20"]
     
 
-    method getCurrentPathGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getCurrentPathGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (currentPathGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (currentPathGeographicMapCellPosition))
         end [@@warning "-7"]
     
 
@@ -369,9 +369,9 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         end [@@warning "-7-20"]
     
 
-    method getSensorAction () : SensorAction.sensorAction =
+    method getSensorAction : 'return. unit -> 'return = fun () ->
         begin
-        (sensorAction :> SensorAction.sensorAction)
+        (Obj.magic (sensorAction))
         end [@@warning "-7"]
     
 
@@ -382,9 +382,9 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         end [@@warning "-7-20"]
     
 
-    method getCurrentTargetLayerInterface () : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer =
+    method getCurrentTargetLayerInterface : 'return. unit -> 'return = fun () ->
         begin
-        (currentTargetLayerInterfaceP :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)
+        (Obj.magic (currentTargetLayerInterfaceP))
         end [@@warning "-7"]
     
 
@@ -400,15 +400,15 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         end [@@warning "-7"]
     
 
-    method getCompleteTimeDelayHelper () : TimeDelayHelper.timeDelayHelper =
+    method getCompleteTimeDelayHelper : 'return. unit -> 'return = fun () ->
         begin
-        (completeTimeDelayHelper :> TimeDelayHelper.timeDelayHelper)
+        (Obj.magic (completeTimeDelayHelper))
         end [@@warning "-7"]
     
 
-    method getCurrentGeographicMapCellHistory () : GeographicMapCellHistory.geographicMapCellHistory =
+    method getCurrentGeographicMapCellHistory : 'return. unit -> 'return = fun () ->
         begin
-        (currentGeographicMapCellHistoryP :> GeographicMapCellHistory.geographicMapCellHistory)
+        (Obj.magic (currentGeographicMapCellHistoryP))
         end [@@warning "-7"]
     
 
@@ -420,6 +420,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
     initializer
       begin
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
+        unitWaypointStrings <- ((UnitWaypointStrings.getInstance ()) :> UnitWaypointStrings.unitWaypointStrings);
         longWeaponRange <- 0;
         sensorAction <- ((SensorActionFactory.getInstance ())#aTTACK :> SensorAction.sensorAction);
         ();
@@ -440,8 +441,8 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         ();
         associatedAdvancedRTSGameLayer <- Obj.repr (associatedAdvancedRTSGameLayer_arg);
         completeTimeDelayHelper <- (new TimeDelayHelper.timeDelayHelper (30000));
-        targetList <- (new BasicArrayListD.basicArrayListD ());
-        possibleTargetList <- (new BasicArrayListD.basicArrayListD ());
+        targetList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+        possibleTargetList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         (self#setWaypointPathsList (((BasicArrayListUtil.getInstance ())#getImmutableInstance ())));
         currentGeographicMapCellHistoryP <- (new GeographicMapCellHistory.geographicMapCellHistory ());
         fAKE_WAYPOINT_LAYER <- fakeWaypoint

@@ -3,7 +3,7 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class imageItem () =
+class allBinaryImageItem () =
   object
 
     initializer
@@ -11,6 +11,6 @@ class imageItem () =
         ()
       end
   end
-let () = java_register_constructor "ImageItem" (fun arguments -> Obj.repr (new imageItem (Obj.obj arguments)))
+let () = java_register_constructor "AllBinaryImageItem" (fun arguments -> Obj.repr (new allBinaryImageItem (Obj.obj arguments)))
 
 

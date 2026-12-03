@@ -16,6 +16,7 @@
 (* package org.allbinary.business.context.configuration *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
@@ -26,27 +27,27 @@ class contextConfigurationTableMapping ((contextConfigurationInterface_arg : Con
   object
     val mutable contextConfigurationInterface : ContextConfigurationInterface.contextConfigurationInterface = (Obj.magic 0)
     method contextConfigurationInterface = contextConfigurationInterface
-    method set_contextConfigurationInterface value = contextConfigurationInterface <- value
+    method set_contextConfigurationInterface value' = contextConfigurationInterface <- value'
     
     
 
-    method toHashMap () =
+    method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((StdUtil.getInstance ())#createHashMap ()) :> java_hash_map)) in ();
-        !hashMap
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        (!hashMap :> java_hash_map)
         end
     
 
     method getKey () : Obj.t =
         begin
-        (ContextConfigurationData.getInstance ())#nAME
+        (Obj.repr ((ContextConfigurationData.getInstance ())#nAME))
         end
     
 
-    method toVector () =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        !vector
+        (Obj.magic (!vector))
         end
 
     initializer
@@ -56,5 +57,6 @@ class contextConfigurationTableMapping ((contextConfigurationInterface_arg : Con
         contextConfigurationInterface <- contextConfigurationInterface_arg
       end
   end
+let () = java_register_constructor "ContextConfigurationTableMapping" (fun arguments -> Obj.repr (new contextConfigurationTableMapping (Obj.obj arguments)))
 
 

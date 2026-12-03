@@ -40,7 +40,7 @@ class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.b
     
     
 
-    method visit : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> unit = fun (graph, startPathFindingNodeList, endPathFindingNodeList) ->
+    method visit_j3_SimpleWeightedGraph_BasicArrayList_BasicArrayList : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> unit = fun (graph, startPathFindingNodeList, endPathFindingNodeList) ->
         let graph = Obj.repr graph in
         let startPathFindingNodeList = Obj.repr startPathFindingNodeList in
         let endPathFindingNodeList = Obj.repr endPathFindingNodeList in
@@ -100,7 +100,7 @@ class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.b
         let cellPositionArray : CellPosition.cellPosition array ref = ref (((!raceTrackGeographicMap#getRaceTrackData ())#getOverPassGeographicMapCellPositionArray ())) in ();
         for index = ((Array.length !cellPositionArray) - 1) downto 0 do
             let overPassGeographicMapCellPosition : CellPosition.cellPosition ref = ref ((!cellPositionArray.(index) :> CellPosition.cellPosition)) in ();
-            ignore ((Obj.magic logUtil)#putF (((("Fixing Over Pass: " ^ java_string_of (Obj.repr ((!overPassGeographicMapCellPosition#getColumn ())))) ^ ", ") ^ java_string_of (Obj.repr ((!overPassGeographicMapCellPosition#getRow ())))), self, "fixOverPassEdges"));
+            ignore ((Obj.magic logUtil)#putF (((("Fixing Over Pass: " ^ java_string_of (Obj.repr ((!overPassGeographicMapCellPosition#getColumn ())))) ^ ", ") ^ java_string_of (Obj.repr ((!overPassGeographicMapCellPosition#getRow ())))), (Obj.magic self), "fixOverPassEdges"));
             let underPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt ((!overPassGeographicMapCellPosition#getColumn ()), (!overPassGeographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let rightUnderPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (((!overPassGeographicMapCellPosition#getColumn ()) + 1), (!overPassGeographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let leftUnderPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (((!overPassGeographicMapCellPosition#getColumn ()) - 1), (!overPassGeographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
@@ -142,14 +142,14 @@ class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.b
             let overPassGeographicMapCellPosition : CellPosition.cellPosition ref = ref ((!cellPositionArray.(index) :> CellPosition.cellPosition)) in ();
             let underPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt ((!overPassGeographicMapCellPosition#getColumn ()), (!overPassGeographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let indexOf : int ref = ref (((Obj.magic pathList)#indexOf (!overPassGeographicMapCellPosition))) in ();
-            if (!indexOf <> (-1)) then begin
+            if (!indexOf <> (- 1)) then begin
                 ignore ((Obj.magic pathList)#set (!indexOf, !underPassGeographicMapCellPosition))
             end
         done
         end [@@warning "-7-20"]
     
 
-    method isValid : 'any1. 'any1 -> bool = fun (graphPath) ->
+    method isValid_j1_GraphPath : 'any1. 'any1 -> bool = fun (graphPath) ->
         let graphPath = Obj.repr graphPath in
         try
         begin

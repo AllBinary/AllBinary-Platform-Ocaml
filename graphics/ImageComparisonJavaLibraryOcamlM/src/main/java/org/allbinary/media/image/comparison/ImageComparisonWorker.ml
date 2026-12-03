@@ -89,7 +89,7 @@ class imageComparisonWorker ((imageComparatorConstraintsInterface_arg : ImageCom
     method run () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             ignore (!timeHelper#setStartTimeTNT ());
@@ -98,24 +98,24 @@ class imageComparisonWorker ((imageComparatorConstraintsInterface_arg : ImageCom
                 !capturedImageWorkerResultsEvent.(0) <- (Obj.magic (bufferedImageVector#get (0)));
                 !capturedImageWorkerResultsEvent.(1) <- (Obj.magic (bufferedImageVector#get (1)));
                 if ((imageComparatorConstraintsInterface#isImageValid ((!capturedImageWorkerResultsEvent.(0)#getBufferedImage ()))) && (imageComparatorConstraintsInterface#isImageValid ((!capturedImageWorkerResultsEvent.(1)#getBufferedImage ())))) then begin
-                    let imageComparisonResult : ImageComparisonResult.imageComparisonResult ref = ref (((imageComparator#compare ((!capturedImageWorkerResultsEvent.(0)#getBufferedImage ()), (!capturedImageWorkerResultsEvent.(1)#getBufferedImage ()), (!capturedImageWorkerResultsEvent.(0)#getFrame ()), (!capturedImageWorkerResultsEvent.(1)#getFrame ()), 0)) :> ImageComparisonResult.imageComparisonResult)) in ();
+                    let imageComparisonResult : ImageComparisonResult.imageComparisonResult ref = ref (((imageComparator#compare_j5 ((!capturedImageWorkerResultsEvent.(0)#getBufferedImage ()), (!capturedImageWorkerResultsEvent.(1)#getBufferedImage ()), (!capturedImageWorkerResultsEvent.(0)#getFrame ()), (!capturedImageWorkerResultsEvent.(1)#getFrame ()), 0)) :> ImageComparisonResult.imageComparisonResult)) in ();
                     let frame : int ref = ref ((!capturedImageWorkerResultsEvent.(1)#getFrame ())) in ();
                     let imageComparisonResultFrameCacheable : ImageComparisonResultFrameCacheable.imageComparisonResultFrameCacheable ref = ref (((new ImageComparisonResultFrameCacheable.imageComparisonResultFrameCacheable (!imageComparisonResult, !frame)) :> ImageComparisonResultFrameCacheable.imageComparisonResultFrameCacheable)) in ();
                     ignore ((ImageComparisonResultCacheSingleton.getInstance ())#add (!imageComparisonResultFrameCacheable));
-                    ignore (self#fireEvent ((new ImageComparisonResultsEvent.imageComparisonResultsEvent (self, !imageComparisonResult))));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Image Comparison Result: "))#append ((java_string_of (Obj.repr !imageComparisonResult))))#append (" for frame: "))#appendlong (!frame)))), self, commonStrings#rUN))
+                    ignore (self#fireEvent ((new ImageComparisonResultsEvent.imageComparisonResultsEvent ((Obj.magic self), !imageComparisonResult))));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Image Comparison Result: "))#append ((java_string_of (Obj.repr !imageComparisonResult))))#append (" for frame: "))#appendlong (!frame)))), (Obj.magic self), commonStrings#rUN))
                 end else begin
-                    ignore ((Obj.magic logUtil)#putF ("An Image Was Not Valid: Image Worker Event Processing terminated", self, commonStrings#rUN))
+                    ignore ((Obj.magic logUtil)#putF ("An Image Was Not Valid: Image Worker Event Processing terminated", (Obj.magic self), commonStrings#rUN))
                 end
             end;
             ignore (bufferedImageVector#remove (0));
             index2 <- index2 + 1;
-            let message : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Frame: "))#appendint (index2))#append ((CommonLabels.getInstance ())#eLAPSED))#appendlong ((java_to_int (Obj.repr ((!timeHelper#getElapsedTNT ()))))))))) in ();
-            ignore ((Obj.magic logUtil)#putF (!message, self, commonStrings#rUN));
+            let message : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Frame: "))#appendint (index2))#append ((CommonLabels.getInstance ())#eLAPSED))#appendlong ((!timeHelper#getElapsedTNT ())))))) in ();
+            ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (false));
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, commonStrings#rUN))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end [@@warning "-7"]
 

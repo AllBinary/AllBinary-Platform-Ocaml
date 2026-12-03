@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual geographicMapCellPositionFactoryInterface =
   object
-    method virtual getInstance : 'any1 . 'any1 * int * int * int * int * int * int -> GeographicMapCellPosition.geographicMapCellPosition
+    method virtual getInstance : 'any1 'return . 'any1 * int * int * int * int * int * int -> 'return
   end
 
 

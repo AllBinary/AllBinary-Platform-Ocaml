@@ -36,7 +36,7 @@ class operatingSystemFactory () =
     
     
 
-    method getOperatingSystemInstance () : GenericOperatingSystem.genericOperatingSystem =
+    method getOperatingSystemInstance : 'return. unit -> 'return = fun () ->
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
@@ -45,22 +45,22 @@ class operatingSystemFactory () =
             if (not hasDetected) then begin
                 hasDetected <- true;
                 if ((java_string_index_of !osName (Obj.repr ((OperatingSystems.getInstance ())#aNDROID))) >= 0) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Found a Android OS", self, !commonStrings#gET_INSTANCE));
+                    ignore ((Obj.magic logUtil)#putF ("Found a Android OS", (Obj.magic self), !commonStrings#gET_INSTANCE));
                     genericOperatingSystem <- ((AndroidOperatingSystemFactory.getInstance ())#getOperatingSystemInstance ());
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), self, !commonStrings#gET_INSTANCE))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), (Obj.magic self), !commonStrings#gET_INSTANCE))
                 end else if ((java_string_index_of !osName (Obj.repr ((OperatingSystems.getInstance ())#hARMONY))) >= 0) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Found a Harmony OS", self, !commonStrings#gET_INSTANCE));
+                    ignore ((Obj.magic logUtil)#putF ("Found a Harmony OS", (Obj.magic self), !commonStrings#gET_INSTANCE));
                     genericOperatingSystem <- ((AndroidOperatingSystemFactory.getInstance ())#getOperatingSystemInstance ());
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), self, !commonStrings#gET_INSTANCE))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), (Obj.magic self), !commonStrings#gET_INSTANCE))
                 end else begin
                     raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OS Not Supported: "))#append (!osName))))))
                 end
             end
         with e -> begin
             genericOperatingSystem <- (NoOperatingSystem.get_nO_OPERATING_SYSTEM ());
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#gET_INSTANCE, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
         end);
-        (genericOperatingSystem :> GenericOperatingSystem.genericOperatingSystem)
+        (Obj.magic (genericOperatingSystem))
         end
 
     initializer
@@ -78,9 +78,9 @@ let instance = (new operatingSystemFactory ())
 let get_instance () = instance
 let () = java_register_static "OperatingSystemFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "OperatingSystemFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

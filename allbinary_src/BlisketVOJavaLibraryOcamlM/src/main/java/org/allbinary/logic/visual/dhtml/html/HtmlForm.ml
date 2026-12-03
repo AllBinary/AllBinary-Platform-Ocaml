@@ -125,7 +125,7 @@ class htmlForm ((action_arg : string)) =
         ();
         ();
         action <- action_arg;
-        inputs <- (new BasicArrayListD.basicArrayListD ())
+        inputs <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end
 let () = java_register_constructor "HtmlForm" (fun arguments -> Obj.repr (new htmlForm (Obj.obj arguments)))

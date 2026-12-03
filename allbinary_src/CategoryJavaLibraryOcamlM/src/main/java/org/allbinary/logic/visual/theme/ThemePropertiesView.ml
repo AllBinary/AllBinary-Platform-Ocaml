@@ -33,7 +33,7 @@ class themePropertiesView ((themeInterface_arg : ThemeInterface.themeInterface))
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (ThemeData.getInstance ())#nAME, (themeInterface#toHashMap ()))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (ThemeData.getInstance ())#nAME, (themeInterface#toHashMap ()))))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 

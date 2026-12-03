@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.smtp.event.EmailEvent *)
 (* import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface *)
 (* import org.allbinary.logic.communication.smtp.queue.EmailQueueFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class userEmailEventListenerModule ((userInterface_arg : UserInterface.userInterface)) =
   object (self)
@@ -48,8 +50,8 @@ class userEmailEventListenerModule ((userInterface_arg : UserInterface.userInter
     method onEmailSendRequest : 'any1. 'any1 -> unit = fun (emailEvent) ->
         let emailEvent = Obj.repr emailEvent in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Add Email To Que For Sending: " ^ (java_string_of (Obj.repr (Obj.magic emailEvent)))), self, "onEmailSendRequest"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Add Email To Que For Sending: " ^ (java_string_of (Obj.repr (Obj.magic emailEvent)))), (Obj.magic self), "onEmailSendRequest"))
         end;
         let to_ : string ref = ref ((userInterface#getMainEmail ())) in ();
         let email : BasicEmail.basicEmail ref = ref (((new BasicEmail.basicEmail (((Obj.magic emailEvent)#getEmailInfo ()), !to_)) :> BasicEmail.basicEmail)) in ();

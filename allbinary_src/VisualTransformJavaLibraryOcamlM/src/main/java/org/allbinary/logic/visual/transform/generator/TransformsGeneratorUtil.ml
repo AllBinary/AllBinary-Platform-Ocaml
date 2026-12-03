@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoDomNode *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformsGeneratorUtil () =
   object (self)
@@ -34,23 +36,91 @@ class transformsGeneratorUtil () =
     
     
 
-    method generateComponentsFromObjectConfig : 'any1 'any2. 'any1 * 'any2 * string -> string = fun (abeClientInformation, transformInfoInterface, (group : string)) ->
+    method generateComponentsFromObjectConfig_j3 : 'any1 'any2. 'any1 * 'any2 * string -> string = fun (abeClientInformation, transformInfoInterface, (group : string)) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Started Group: " ^ group), self, "generateComponentsFromObjectConfig(2)"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Started Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig(2)"))
         end;
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((Obj.magic transformInfoInterface)#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
-        let result : string ref = ref ((self#generateComponentsFromObjectConfig ((Obj.magic abeClientInformation), !transformInfoObjectConfigInterface, (Obj.magic transformInfoInterface), group))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("End Group: " ^ group), self, "generateComponentsFromObjectConfig(2)"))
+        let result : string ref = ref ((self#generateComponentsFromObjectConfig_j4 ((Obj.magic abeClientInformation), !transformInfoObjectConfigInterface, (Obj.magic transformInfoInterface), group))) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("End Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig(2)"))
         end;
         !result
         end [@@warning "-20"]
     
 
-    (* Java overload generateComponentsFromObjectConfig(AbeClientInformationInterface, TransformInfoObjectConfigInterface, TransformInfoInterface, String) is not converted: OCaml has one method per name *)
+    method generateComponentsFromObjectConfig : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 * string -> string = fun (abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, (group : string)) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        let transformInfoObjectConfigInterface = Obj.repr transformInfoObjectConfigInterface in
+        let transformInfoInterface = Obj.repr transformInfoInterface in
+        begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Started Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
+        end;
+        let transformInfoObjectConfigComponentVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic transformInfoObjectConfigInterface)#getTransformsGroup (group)) :> BasicArrayList.basicArrayList)) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+            ignore (!stringBuffer#append ("Processing "));
+            ignore (!stringBuffer#appendint ((!transformInfoObjectConfigComponentVector#size ())));
+            ignore (!stringBuffer#append (" Components Group: "));
+            ignore (!stringBuffer#append (group));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "generateComponentsFromObjectConfig()"))
+        end;
+        if ((!transformInfoObjectConfigComponentVector#size ()) < 1) then begin
+            raise (Failure ("No Pages Generated For Template."))
+        end;
+        let size : int ref = ref ((!transformInfoObjectConfigComponentVector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let transformInfoObjectConfigComponent : TransformInfoDomNode.transformInfoDomNode ref = ref (((Obj.magic (!transformInfoObjectConfigComponentVector#get (index))) :> TransformInfoDomNode.transformInfoDomNode)) in ();
+            ignore ((TransformGeneratorUtil.getInstance ())#generate ((Obj.magic abeClientInformation), !transformInfoObjectConfigComponent, (Obj.magic transformInfoInterface)))
+        done;
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Done Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
+        end;
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ("<!-- Generated all template views successfully for View: "));
+        ignore (!stringBuffer#append (((Obj.magic transformInfoInterface)#getName ())));
+        ignore (!stringBuffer#append ("-->"));
+        (java_string_of (Obj.repr !stringBuffer))
+        end [@@warning "-20"]
+
+    method generateComponentsFromObjectConfig_j4 : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 * string -> string = fun (abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, (group : string)) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        let transformInfoObjectConfigInterface = Obj.repr transformInfoObjectConfigInterface in
+        let transformInfoInterface = Obj.repr transformInfoInterface in
+        begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Started Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
+        end;
+        let transformInfoObjectConfigComponentVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic transformInfoObjectConfigInterface)#getTransformsGroup (group)) :> BasicArrayList.basicArrayList)) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+            ignore (!stringBuffer#append ("Processing "));
+            ignore (!stringBuffer#appendint ((!transformInfoObjectConfigComponentVector#size ())));
+            ignore (!stringBuffer#append (" Components Group: "));
+            ignore (!stringBuffer#append (group));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "generateComponentsFromObjectConfig()"))
+        end;
+        if ((!transformInfoObjectConfigComponentVector#size ()) < 1) then begin
+            raise (Failure ("No Pages Generated For Template."))
+        end;
+        let size : int ref = ref ((!transformInfoObjectConfigComponentVector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let transformInfoObjectConfigComponent : TransformInfoDomNode.transformInfoDomNode ref = ref (((Obj.magic (!transformInfoObjectConfigComponentVector#get (index))) :> TransformInfoDomNode.transformInfoDomNode)) in ();
+            ignore ((TransformGeneratorUtil.getInstance ())#generate ((Obj.magic abeClientInformation), !transformInfoObjectConfigComponent, (Obj.magic transformInfoInterface)))
+        done;
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Done Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
+        end;
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ("<!-- Generated all template views successfully for View: "));
+        ignore (!stringBuffer#append (((Obj.magic transformInfoInterface)#getName ())));
+        ignore (!stringBuffer#append ("-->"));
+        (java_string_of (Obj.repr !stringBuffer))
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -65,9 +135,9 @@ let instance = (new transformsGeneratorUtil ())
 let get_instance () = instance
 let () = java_register_static "TransformsGeneratorUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TransformsGeneratorUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

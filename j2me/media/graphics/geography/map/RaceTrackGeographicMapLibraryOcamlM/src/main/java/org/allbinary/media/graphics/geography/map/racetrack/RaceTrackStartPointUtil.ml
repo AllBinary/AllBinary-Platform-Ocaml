@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode *)
 
 
-let get : 'any1 'any2. 'any1 * 'any2 * int -> GPoint.gPoint = fun (geographicMapInterface, pathFindingInfo, (index : int)) ->
+let get : 'any1 'any2 'return. 'any1 * 'any2 * int -> 'return = fun (geographicMapInterface, pathFindingInfo, (index : int)) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         let pathFindingInfo = Obj.repr pathFindingInfo in
         begin
@@ -34,7 +34,7 @@ let get : 'any1 'any2. 'any1 * 'any2 * int -> GPoint.gPoint = fun (geographicMap
         let startPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic (!list#get (index))) :> PathFindingNode.pathFindingNode)) in ();
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((!startPathFindingNode#geographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let point : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
-        (((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY ((!point#getX ()), ((!point#getY ()) + (((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ())#getHalfCellHeight ())))) :> GPoint.gPoint)
+        (Obj.magic (((PointFactory.getInstance ())#createXY ((!point#getX ()), ((!point#getY ()) + (((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ())#getHalfCellHeight ()))))))
         end [@@warning "-20"]
 
 let () = java_register_static "RaceTrackStartPointUtil.get" (fun arguments -> Obj.repr (get (Obj.obj arguments)))

@@ -66,8 +66,8 @@ class customMapGenerator ((raceTrackGeographicMap_arg : RaceTrackGeographicMap.r
             if ((Obj.repr !layer) == (Obj.repr (AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()))) then begin
                 raise (Java_return (Obj.repr (!emptyType)))
             end;
-            let rtsLayer : Obj.t ref = ref ((Obj.repr (Obj.magic !layer))) in ();
-            if (not (((Obj.repr ((Obj.magic !rtsLayer)#getType ())) == (Obj.repr (Obj.magic (java_call_static "WaypointLayer.getStaticType" (Obj.repr ()))))))) then begin
+            let rtsLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic !layer) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
+            if (not (((!rtsLayer#getType ()) == (Obj.magic (java_call_static "WaypointLayer.getStaticType" (Obj.repr ())))))) then begin
                 raise (Java_return (Obj.repr (!emptyType)))
             end
         end;

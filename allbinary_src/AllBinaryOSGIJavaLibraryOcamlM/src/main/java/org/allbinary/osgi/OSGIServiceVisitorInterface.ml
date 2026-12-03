@@ -22,6 +22,7 @@ class virtual oSGIServiceVisitorInterface =
   object
     inherit VisitorInterface.visitorInterface
     method virtual visit : 'any1 . 'any1 -> bool
+    method virtual visit_j1_OSGIServiceInterface : 'any1 . 'any1 -> bool
   end
 
 

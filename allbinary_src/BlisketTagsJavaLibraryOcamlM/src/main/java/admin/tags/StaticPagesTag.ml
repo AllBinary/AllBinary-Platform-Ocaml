@@ -26,6 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.control.search.SearchData *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoData *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class staticPagesTag () =
   object (self)
@@ -82,12 +84,12 @@ class staticPagesTag () =
                     if (((self#getCommand ())#compareTo ((SearchData.get_gENERATESTATICPAGES ()))) == 0) then begin
                         ignore ((self#getPropertiesHashMap ())#put ((TransformInfoData.getInstance ())#tEMPLATEFILENAME, xslFile));
                         let output : string ref = ref ((self#generateStaticPages ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print (!output))
                         end
                     end else if (((self#getCommand ())#compareTo ((SearchData.get_mAKEPUBLIC ()))) == 0) then begin
                         let output : string ref = ref ((self#makePublic ())) in ();
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print (!output))
                         end
                     end else begin

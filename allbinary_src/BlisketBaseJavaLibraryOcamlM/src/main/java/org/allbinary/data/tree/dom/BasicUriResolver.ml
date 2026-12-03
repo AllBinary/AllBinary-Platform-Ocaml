@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPath *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicUriResolver ((extension_arg : string)) =
   object (self)
@@ -58,7 +60,7 @@ class basicUriResolver ((extension_arg : string)) =
             ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
             ignore (!stringBuffer#append (href));
             let abPath : AbPath.abPath ref = ref (((Obj.magic (new AbFilePath.abFilePath ((java_string_of (Obj.repr !stringBuffer))))) :> AbPath.abPath)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xMLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xMLLOGGING)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append (uriResolverStrings#aTTEMPT));
                 ignore (!stringBuffer#append (href));
@@ -71,7 +73,7 @@ class basicUriResolver ((extension_arg : string)) =
                 ignore (!stringBuffer#append (uriResolverStrings#uRL_GLOBAL));
                 ignore (!stringBuffer#append (uriResolverStrings#rEQUIRED_EXTENSION));
                 ignore (!stringBuffer#append (extension));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, uriResolverStrings#rESOLVE))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), uriResolverStrings#rESOLVE))
             end;
             (Obj.magic ((new StreamSource.streamSource (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoTemplateData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoTemplateData.getInstance ())#eNCRYPTED_EXTENSION))))#getInputStream (!abPath))))))
         with e -> begin

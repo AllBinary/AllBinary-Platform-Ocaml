@@ -82,9 +82,9 @@ class unitItemArrayFactory ((resources_arg : BasicGameResources.basicGameResourc
         end
     
 
-    method getResources () : BasicGameResources.basicGameResources array =
+    method getResources : 'return. unit -> 'return = fun () ->
         begin
-        resources
+        (Obj.magic (resources))
         end
     
 
@@ -97,7 +97,7 @@ class unitItemArrayFactory ((resources_arg : BasicGameResources.basicGameResourc
                 raise (Java_return (Obj.repr (index)))
             end
         done;
-        (-1)
+        (- 1)
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 

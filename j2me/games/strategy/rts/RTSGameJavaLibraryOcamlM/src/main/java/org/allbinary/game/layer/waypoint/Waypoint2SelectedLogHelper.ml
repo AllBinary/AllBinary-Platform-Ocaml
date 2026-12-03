@@ -78,7 +78,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#appendint (closeRange));
         ignore (!stringBuffer#append (sENSOR_RANGE));
         ignore (!stringBuffer#appendint (sensorRange));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: initRange"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: initRange"))
         end [@@warning "-7-20"]
     
 
@@ -98,7 +98,7 @@ class waypoint2SelectedLogHelper () =
             ignore (!stringBuffer#appendboolean (isCurrentTargetDestroyed));
             ignore (!stringBuffer#append (cURRENT_TARGET_NOT_AVAILABLE));
             ignore (!stringBuffer#appendboolean (((((Obj.magic waypointBehaviorBase)#getCurrentTargetLayerInterface ()) == (Obj.magic 0)))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, pROCESS_POSSIBLE_TARGET))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), pROCESS_POSSIBLE_TARGET))
         end
         end [@@warning "-7-20"]
     
@@ -116,7 +116,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append (((Obj.magic layerInterface)#getName ())));
         ignore (!stringBuffer#append (" anotherTargetDistance: "));
         ignore (!stringBuffer#appendint (anotherTargetDistance));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: processPossibleTarget2"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: processPossibleTarget2"))
         end [@@warning "-7-20"]
     
 
@@ -133,7 +133,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append (((Obj.magic layerInterface)#getName ())));
         ignore (!stringBuffer#append (" anotherTargetDistance: "));
         ignore (!stringBuffer#appendint (anotherTargetDistance));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: processPossibleTarget3"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: processPossibleTarget3"))
         end [@@warning "-7-20"]
     
 
@@ -152,13 +152,13 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#appendint (anotherTargetDistance));
         ignore (!stringBuffer#append (" instead of: "));
         ignore (!stringBuffer#append (((Obj.magic waypointBehaviorBase)#getCurrentTargetingStateString ())));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: setTarget"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: setTarget"))
         end [@@warning "-7-20"]
     
 
     method setTargetPath : 'any1. 'any1 -> unit = fun (_associatedAdvancedRTSGameLayer) ->
         begin
-        ignore ((Obj.magic logUtil)#putF ("Target Destroyed", self, "selected: setTargetPath"))
+        ignore ((Obj.magic logUtil)#putF ("Target Destroyed", (Obj.magic self), "selected: setTargetPath"))
         end [@@warning "-7-20"]
     
 
@@ -172,7 +172,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append ((((Obj.magic waypointBehaviorBase)#getCurrentTargetLayerInterface ())#getName ())));
         ignore (!stringBuffer#append (commonSeps#sPACE));
         ignore (!stringBuffer#append ((stringUtil#toString (((Obj.magic waypointBehaviorBase)#getCurrentTargetLayerInterface ())))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: setTargetPath"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: setTargetPath"))
         end [@@warning "-7-20"]
     
 
@@ -193,7 +193,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#appendboolean (((Obj.magic waypointBehaviorBase)#isTrackingWaypoint ())));
         ignore (!stringBuffer#append (" WaypointOverridesAttacking: "));
         ignore (!stringBuffer#appendboolean (((Obj.magic waypointBehaviorBase)#isWaypointOverridesAttacking ())));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: processWaypoint"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: processWaypoint"))
         end [@@warning "-7-20"]
     
 
@@ -209,7 +209,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append ((stringUtil#toString (((Obj.magic waypointBehaviorBase)#getNextUnvisitedPathGeographicMapCellPosition ())))));
         ignore (!stringBuffer#append (" Tracked: "));
         ignore (!stringBuffer#append ((stringUtil#toString ((((Obj.magic waypointBehaviorBase)#getCurrentGeographicMapCellHistory ())#getTracked ())))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: processWaypoint"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: processWaypoint"))
         end [@@warning "-7-20"]
     
 
@@ -221,28 +221,28 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
         ignore (!stringBuffer#append (" Visited: "));
         ignore (!stringBuffer#append ((stringUtil#toString ((Obj.magic geographicMapCellPosition)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: processWaypoint"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: processWaypoint"))
         end [@@warning "-7-20"]
     
 
     method processWaypointTrackedWithoutProgress : 'any1. 'any1 * string -> unit = fun (associatedAdvancedRTSGameLayer, (reason : string)) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (reason)))), self, "turnTo"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (reason)))), (Obj.magic self), "turnTo"))
         end [@@warning "-7-20"]
     
 
     method wander : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF (((Obj.magic associatedAdvancedRTSGameLayer)#getName ()), self, "wander"))
+        ignore ((Obj.magic logUtil)#putF (((Obj.magic associatedAdvancedRTSGameLayer)#getName ()), (Obj.magic self), "wander"))
         end [@@warning "-7-20"]
     
 
     method targetDestroyed : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" Target Destroyed")))), self, "selected: processTargeting"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" Target Destroyed")))), (Obj.magic self), "selected: processTargeting"))
         end [@@warning "-7-20"]
     
 
@@ -257,7 +257,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append (commonSeps#sPACE));
         ignore (!stringBuffer#append (positionStrings#dY_LABEL));
         ignore (!stringBuffer#appendint (dy));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: processTargeting"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: processTargeting"))
         end [@@warning "-7-20"]
     
 
@@ -272,7 +272,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append (commonSeps#sPACE));
         ignore (!stringBuffer#append (positionStrings#dY_LABEL));
         ignore (!stringBuffer#appendint (dy));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: processTargeting"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: processTargeting"))
         end [@@warning "-7-20"]
     
 
@@ -289,7 +289,7 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append (((Obj.magic waypointLayer)#getName ())));
         ignore (!stringBuffer#append (" because: "));
         ignore (!stringBuffer#append (reason));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: removeWaypoint"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: removeWaypoint"))
         end [@@warning "-7-20"]
     
 
@@ -304,21 +304,21 @@ class waypoint2SelectedLogHelper () =
         ignore (!stringBuffer#append (((Obj.magic unitWaypointBehavior2)#getName ())));
         ignore (!stringBuffer#append (" Waypoints: "));
         ignore (!stringBuffer#append ((stringUtil#toString ((Obj.magic list)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: removeWaypoint"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: removeWaypoint"))
         end [@@warning "-7-20"]
     
 
     method removeWaypointClear : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" Clearing removed waypoint")))), self, "selected: removeWaypoint"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" Clearing removed waypoint")))), (Obj.magic self), "selected: removeWaypoint"))
         end [@@warning "-7-20"]
     
 
     method clearTarget : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" Cleared Target")))), self, "selected: clearTarget"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" Cleared Target")))), (Obj.magic self), "selected: clearTarget"))
         end [@@warning "-7-20"]
     
 
@@ -334,14 +334,14 @@ class waypoint2SelectedLogHelper () =
             ignore (!stringBuffer#append (" With Parent: "));
             ignore (!stringBuffer#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
         end;
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: onWaypointEvent"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: onWaypointEvent"))
         end [@@warning "-7-20"]
     
 
     method targetMovedSoRetarget : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" - target moved so retargeting")))), self, "turnTo"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" - target moved so retargeting")))), (Obj.magic self), "turnTo"))
         end [@@warning "-7-20"]
 
     initializer
@@ -367,9 +367,9 @@ let instanceC = (new waypoint2SelectedLogHelper ())
 let get_instanceC () = instanceC
 let () = java_register_static "Waypoint2SelectedLogHelper.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () : Waypoint2LogHelper.waypoint2LogHelper =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (instanceC :> Waypoint2LogHelper.waypoint2LogHelper)
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "Waypoint2SelectedLogHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

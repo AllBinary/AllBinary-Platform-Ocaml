@@ -21,6 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.role.UserRoleData *)
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class usersTag () =
   object (self)
@@ -45,7 +46,7 @@ class usersTag () =
             ignore (self#setObjectFile ("views.admin.user.UsersValidationView"));
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
                 ignore ((self#getPropertiesHashMap ())#put ((UserRoleData.get_nAME ()), role));
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ()
                 end else begin
                     raise (Failure (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ()))))))

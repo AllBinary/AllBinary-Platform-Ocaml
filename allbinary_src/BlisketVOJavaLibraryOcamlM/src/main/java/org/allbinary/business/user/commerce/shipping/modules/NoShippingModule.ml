@@ -35,9 +35,9 @@ class noShippingModule () =
     
     
 
-    method getCost : 'any1. 'any1 -> Money.money = fun (_order) ->
+    method getCost : 'any1 'return. 'any1 -> 'return = fun (_order) ->
         begin
-        ((new Money.money ()) :> Money.money)
+        (Obj.magic ((new Money.money ())))
         end [@@warning "-20"]
     
 

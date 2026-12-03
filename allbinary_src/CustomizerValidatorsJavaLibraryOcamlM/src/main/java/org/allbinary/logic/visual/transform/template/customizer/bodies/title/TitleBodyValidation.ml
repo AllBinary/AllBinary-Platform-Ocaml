@@ -35,6 +35,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class titleBodyValidation () =
   object (self)
@@ -56,7 +58,7 @@ class titleBodyValidation () =
     method getFormData ((hashMap : java_hash_map)) : unit =
         begin
         body <- (Obj.magic (hashMap#get ((BodyData.getInstance ())#nAME)));
-        titleValidation <- (new TitleNotRequiredValidation.titleNotRequiredValidation (hashMap))
+        titleValidation <- (TitleNotRequiredValidation.new_titleNotRequiredValidation_1_Node (hashMap))
         end [@@warning "-7"]
     
 
@@ -64,22 +66,22 @@ class titleBodyValidation () =
         begin
         (try
             let isValid : bool ref = ref (true) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF ("TitleBodyValidation", self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF ("TitleBodyValidation", (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidNotRequired (body, (BodyData.getInstance ())#mIN, (AbSqlData.get_mAXBLOB ())))) then begin
                 isValid := false
             end;
-            if (not ((titleValidation#isValid ())#booleanValue ())) then begin
+            if (not (java_boolean_value (Obj.repr (titleValidation#isValid ())))) then begin
                 isValid := false
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("TitleBodyValidation: " ^ java_string_of (Obj.repr (!isValid))), self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("TitleBodyValidation: " ^ java_string_of (Obj.repr (!isValid))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !isValid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -94,12 +96,12 @@ class titleBodyValidation () =
                 ignore (!stringBuffer#append ("Error: Data submitted is < "));
                 ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((BodyData.getInstance ())#mIN)))));
                 ignore (!stringBuffer#append (" or > "));
-                ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((AbSqlData.get_mAXBLOB ()))))))
+                ignore (!stringBuffer#appendint ((AbSqlData.get_mAXBLOB ())))
             end;
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
         end)
@@ -121,10 +123,10 @@ class titleBodyValidation () =
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Title Body: " ^ body), self, "toXmlNode(document)"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Title Body: " ^ body), (Obj.magic self), "toXmlNode(document)"))
         end;
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (BodyData.getInstance ())#nAME, body)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (BodyData.getInstance ())#nAME, body)))) in ();
         ignore ((Obj.magic !node)#appendChild ((titleValidation#toXmlNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
@@ -135,8 +137,8 @@ class titleBodyValidation () =
         ();
         ();
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         body <- !stringUtil#eMPTY_STRING;
@@ -145,5 +147,31 @@ class titleBodyValidation () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "TitleBodyValidation" (fun arguments -> Obj.repr (new titleBodyValidation (Obj.obj arguments)))
+let new_titleBodyValidation_1_Document (document) =
+  let self = new titleBodyValidation () in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#cONSTRUCTOR, (Obj.magic self), "Constructor(document)"))
+        end;
+        let nodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
+        for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
+            let aBodyNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
+            let aBodyValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic !aBodyNode)#getChildNodes ()))))) in ();
+            self#set_body ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !aBodyValueNode))));
+            let titleNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, ((Obj.magic !aBodyNode)#getChildNodes ()))))) in ();
+            self#set_titleValidation ((TitleNotRequiredValidation.new_titleNotRequiredValidation_1_Node ((Obj.magic !titleNode))));
+            if (index > 1) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic self#logUtil)#putF ("To Many Body Nodes", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
+                end
+            end
+        done;
+  self [@@warning "-26-27"]
+let new_titleBodyValidation_1_HashMap ((hashMap : java_hash_map)) =
+  let self = new titleBodyValidation () in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "Constructor(hashmap)"))
+        end;
+        (self#getFormData (hashMap));
+  self [@@warning "-26-27"]
 
 

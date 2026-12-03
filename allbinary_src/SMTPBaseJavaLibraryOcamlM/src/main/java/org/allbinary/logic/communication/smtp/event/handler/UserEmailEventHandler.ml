@@ -49,18 +49,28 @@ class userEmailEventHandler () =
         end [@@warning "-20"]
     
 
-    method addListener : 'any1. 'any1 -> unit = fun (vector) ->
+    method addListener_j1_BasicArrayList : 'any1. 'any1 -> unit = fun (vector) ->
         let vector = Obj.repr vector in
         begin
         let size : int ref = ref (((Obj.magic vector)#size ())) in ();
         for index = 0 to !size - 1 do
             let userEmailEventListenerInterface : UserEmailEventListenerInterface.userEmailEventListenerInterface ref = ref (((Obj.magic ((Obj.magic vector)#get (index))) :> UserEmailEventListenerInterface.userEmailEventListenerInterface)) in ();
-            (self#addListener (!userEmailEventListenerInterface))
+            (self#addListener_j1_UserEmailEventListenerInterface (!userEmailEventListenerInterface))
         done
         end [@@warning "-20"]
     
 
-    (* Java overload addListener(UserEmailEventListenerInterface) is not converted: OCaml has one method per name *)
+    method addListener : 'any1. 'any1 -> unit = fun (emailEventListenerInterface) ->
+        let emailEventListenerInterface = Obj.repr emailEventListenerInterface in
+        begin
+        ignore (emailVector#add ((Obj.magic emailEventListenerInterface)))
+        end [@@warning "-20"]
+
+    method addListener_j1_UserEmailEventListenerInterface : 'any1. 'any1 -> unit = fun (emailEventListenerInterface) ->
+        let emailEventListenerInterface = Obj.repr emailEventListenerInterface in
+        begin
+        ignore (emailVector#add ((Obj.magic emailEventListenerInterface)))
+        end [@@warning "-20"]
     
 
     method removeListener : 'any1. 'any1 -> unit = fun (emailEventListenerInterface) ->
@@ -72,7 +82,7 @@ class userEmailEventHandler () =
 
     method fireEmailEvent () : unit =
         begin
-        let emailEvent : EmailEvent.emailEvent ref = ref (((new EmailEvent.emailEvent (self, userEmailEventNameData, emailInfo, 0)) :> EmailEvent.emailEvent)) in ();
+        let emailEvent : EmailEvent.emailEvent ref = ref (((new EmailEvent.emailEvent ((Obj.magic self), userEmailEventNameData, emailInfo, 0)) :> EmailEvent.emailEvent)) in ();
         let size : int ref = ref ((emailVector#size ())) in ();
         for index = 0 to !size - 1 do
             let emailEventListenerInterface : UserEmailEventListenerInterface.userEmailEventListenerInterface ref = ref (((Obj.magic (emailVector#get (index))) :> UserEmailEventListenerInterface.userEmailEventListenerInterface)) in ();
@@ -86,7 +96,7 @@ class userEmailEventHandler () =
         emailInfo <- ((Obj.magic 0) :> EmailInfo.emailInfo);
         userEmailEventNameData <- ((Obj.magic 0) :> UserEmailEventNameData.userEmailEventNameData);
         ();
-        emailVector <- (new BasicArrayListD.basicArrayListD ())
+        emailVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end
 let () = java_register_constructor "UserEmailEventHandler" (fun arguments -> Obj.repr (new userEmailEventHandler (Obj.obj arguments)))

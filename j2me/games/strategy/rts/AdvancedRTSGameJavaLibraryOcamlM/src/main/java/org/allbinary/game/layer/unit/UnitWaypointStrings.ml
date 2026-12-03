@@ -16,10 +16,14 @@
 (* package org.allbinary.game.layer.unit *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.string.CommonLabels *)
 
 class unitWaypointStrings () =
   object
+    val mutable pATHING : string = ""
+    method pATHING = pATHING
+    method set_pATHING value' = pATHING <- value'
     val mutable wANDERING : string = ""
     method wANDERING = wANDERING
     method set_wANDERING value' = wANDERING <- value'
@@ -59,9 +63,22 @@ class unitWaypointStrings () =
     val mutable nEXT_PATH_NODE : string = ""
     method nEXT_PATH_NODE = nEXT_PATH_NODE
     method set_nEXT_PATH_NODE value' = nEXT_PATH_NODE <- value'
+    val mutable _ALL_VISITED_SHORT : string = ""
+    method _ALL_VISITED_SHORT = _ALL_VISITED_SHORT
+    method set__ALL_VISITED_SHORT value' = _ALL_VISITED_SHORT <- value'
+    val mutable _ALREADY_THERE_SHORT : string = ""
+    method _ALREADY_THERE_SHORT = _ALREADY_THERE_SHORT
+    method set__ALREADY_THERE_SHORT value' = _ALREADY_THERE_SHORT <- value'
+    val mutable vISITED_MOST_OF_THE_PATH : string = ""
+    method vISITED_MOST_OF_THE_PATH = vISITED_MOST_OF_THE_PATH
+    method set_vISITED_MOST_OF_THE_PATH value' = vISITED_MOST_OF_THE_PATH <- value'
+    val mutable rETURNING_AS_WAYPOINT_PATH_LIST : string = ""
+    method rETURNING_AS_WAYPOINT_PATH_LIST = rETURNING_AS_WAYPOINT_PATH_LIST
+    method set_rETURNING_AS_WAYPOINT_PATH_LIST value' = rETURNING_AS_WAYPOINT_PATH_LIST <- value'
 
     initializer
       begin
+        pATHING <- "Pathing";
         wANDERING <- "Order?";
         tHINKING <- "Thinking";
         tHINKING_ABOUT_TARGET <- "Hmmm";
@@ -74,7 +91,11 @@ class unitWaypointStrings () =
         aLL_VISITED <- "All Visited";
         aLREADY_THERE_SHORT <- "Again?";
         aLREADY_THERE <- "Already There";
-        nEXT_PATH_NODE <- (java_string_of (Obj.repr ((CommonLabels.getInstance ())#nEXT)) ^ " Path Node");
+        nEXT_PATH_NODE <- ((CommonLabels.getInstance ())#nEXT ^ " Path Node");
+        _ALL_VISITED_SHORT <- " Arrived";
+        _ALREADY_THERE_SHORT <- " Again?";
+        vISITED_MOST_OF_THE_PATH <- " visited most of the path";
+        rETURNING_AS_WAYPOINT_PATH_LIST <- " returning as waypointPathsList was runningWaypointPathList";
         ()
       end
   end
@@ -84,9 +105,9 @@ let instance = (new unitWaypointStrings ())
 let get_instance () = instance
 let () = java_register_static "UnitWaypointStrings.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "UnitWaypointStrings.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

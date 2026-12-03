@@ -28,9 +28,9 @@ class geologicalGeographicMapCellPosition ((column : int), (row : int), (columns
     
     
 
-    method getGeologicalResource () : GeologicalResource.geologicalResource =
+    method getGeologicalResource : 'return. unit -> 'return = fun () ->
         begin
-        (geologicalResource :> GeologicalResource.geologicalResource)
+        (Obj.magic (geologicalResource))
         end [@@warning "-7"]
 
     initializer

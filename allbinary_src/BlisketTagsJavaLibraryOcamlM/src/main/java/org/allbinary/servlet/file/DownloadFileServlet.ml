@@ -38,6 +38,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.servlet.BlisketServletUtil *)
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class downloadFileServlet () =
   object (self)
@@ -112,8 +114,8 @@ class downloadFileServlet () =
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_UNAUTHORIZED ()), "Please Login"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "processRequest()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "processRequest()", e))
             end;
             ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_NOT_FOUND ())))
         end))

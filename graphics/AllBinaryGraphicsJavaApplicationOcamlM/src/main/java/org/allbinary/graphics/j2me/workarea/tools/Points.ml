@@ -34,9 +34,9 @@ class points () =
         end
     
 
-    method getPoints () : BasicArrayList.basicArrayList =
+    method getPoints : 'return. unit -> 'return = fun () ->
         begin
-        (pointVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (pointVector))
         end
     
 
@@ -68,7 +68,7 @@ class points () =
       begin
         ();
         ();
-        pointVector <- (new BasicArrayListD.basicArrayListD ())
+        pointVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end
 let () = java_register_constructor "Points" (fun arguments -> Obj.repr (new points (Obj.obj arguments)))

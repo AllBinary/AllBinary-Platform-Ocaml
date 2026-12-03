@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 
 class validationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit ShippingAddressesView.shippingAddressesView (transformInfoInterface)
+    inherit ShippingAddressesView.shippingAddressesView (transformInfoInterface) as super
     
     
 
@@ -34,15 +34,15 @@ class validationView ((transformInfoInterface : TransformInfoInterface.transform
         try
         begin
         let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
-        (self#set_streetAddressList) ((!billingAddressesEntity#get ()));
+        (self#set_streetAddressList) ((!billingAddressesEntity#get_j0 ()));
         if ((self#streetAddressList) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         let size : int ref = ref (((self#streetAddressList)#size ())) in ();
         for index = 0 to !size - 1 do
-            let streetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic (streetAddressList#get (index))) :> StreetAddress.streetAddress)) in ();
+            let streetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic ((Obj.magic streetAddressList)#get (index))) :> StreetAddress.streetAddress)) in ();
             if ((Obj.repr (!streetAddress#isValid ())) == (Obj.repr false)) then begin
-                ignore (streetAddressList#remove (!streetAddress))
+                ignore ((Obj.magic streetAddressList)#remove (!streetAddress))
             end
         done;
         if (((self#streetAddressList)#size ()) < 1) then begin
@@ -69,6 +69,12 @@ class validationView ((transformInfoInterface : TransformInfoInterface.transform
         begin
         (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7-20"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
+        end [@@warning "-7"]
 
     initializer
       begin

@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.eclipse.swt.SWT *)
 (* import org.eclipse.swt.graphics.ImageData *)
 (* import org.eclipse.swt.graphics.ImageLoader *)
-(* import org.microemu.device.swt.SwtMutableImage *)
+(* import org.eclipse.swt.graphics.PaletteData *)
 (* import org.allbinary.AvianUtil *)
 (* import org.allbinary.data.resource.ResourceUtil *)
 (* import org.allbinary.graphics.PointFactory *)
@@ -65,17 +65,17 @@ class trueTypeFontUtil () =
                 let openGLCapabilities : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ()))))) in ();
                 if (((Obj.magic !openGLCapabilities)#isTextureSizeValid (1024)) && ((self#scale) == 2)) then begin
                     let fONT_ATLAS_1024 : string ref = ref ("/font_1024.png") in ();
-                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImage" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_1024)))))))) in ();
+                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_1024)))))))) in ();
                     ignore ((Obj.magic !image)#setName (!canvasStrings#fONT_ATLAS));
                     fontImage <- Obj.repr ((Obj.magic ((Obj.magic preResourceImageUtil)#encapsulate ((Obj.magic !image)))))
                 end else if ((Obj.magic !openGLCapabilities)#isTextureSizeValid (512)) then begin
                     let fONT_ATLAS_512 : string ref = ref ("/font_512.png") in ();
-                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImage" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_512)))))))) in ();
+                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_512)))))))) in ();
                     ignore ((Obj.magic !image)#setName (!canvasStrings#fONT_ATLAS));
                     fontImage <- Obj.repr ((Obj.magic ((Obj.magic preResourceImageUtil)#encapsulate ((Obj.magic !image)))))
                 end else begin
                     let fONT_ATLAS_512 : string ref = ref ("/font_512.png") in ();
-                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImage" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_512)))))))) in ();
+                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_512)))))))) in ();
                     ignore ((Obj.magic !image)#setName (!canvasStrings#fONT_ATLAS));
                     fontImage <- Obj.repr ((Obj.magic ((Obj.magic preResourceImageUtil)#encapsulate ((Obj.magic !image)))))
                 end;
@@ -85,7 +85,7 @@ class trueTypeFontUtil () =
             end
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, self, !commonStrings#eXCEPTION, e))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#eXCEPTION, e))));
             raise (Failure ("RuntimeException"))
         end)
         end
@@ -96,10 +96,20 @@ class trueTypeFontUtil () =
         begin
         let image : Obj.t ref = ref ((Obj.repr (self#getFontBitmap ((Obj.magic 0), cellSize, (BasicColorFactory.getInstance ())#wHITE)))) in ();
         let imageLoader : Obj.t ref = ref ((Obj.repr (new ImageLoader.imageLoader ()))) in ();
-        let imageData : Obj.t ref = ref ((Obj.repr (((Obj.magic (Obj.magic !image)))#image#getImageData ()))) in ();
+        let width : int ref = ref (((Obj.magic !image)#getWidth ())) in ();
+        let height : int ref = ref (((Obj.magic !image)#getHeight ())) in ();
+        let pixels : int array ref = ref ((Array.make ((!width * !height)) 0)) in ();
+        ignore ((Obj.magic !image)#getRGB (!pixels, 0, !width, 0, 0, !width, !height));
+        let imageData : Obj.t ref = ref ((Obj.repr (new ImageData.imageData (!width, !height, 32, (new PaletteData.paletteData (0xFF0000, 0xFF00, 0xFF)))))) in ();
+        for index = 0 to (Array.length !pixels) - 1 do
+            !pixels.(index) <- (!pixels.(index) land 0xFFFFFF)
+        done;
+        for row = 0 to !height - 1 do
+            ignore ((Obj.magic !imageData)#setPixels_j5_int_int_int_intArr_int (0, row, !width, !pixels, (row * !width)))
+        done;
         ignore ((Obj.magic !imageData)#set_transparentPixel (((Obj.magic !imageData)#getPixel (0, 0))));
         ignore ((Obj.magic !imageLoader)#set_data ([| (Obj.magic !imageData) |]));
-        ignore ((Obj.magic !imageLoader)#save (((CommonSeps.getInstance ())#pERIOD + (CanvasStrings.getInstance ())#fONT_ATLAS), (SWT.get_iMAGE_PNG ())))
+        ignore ((Obj.magic !imageLoader)#save_j2_String_int (((CommonSeps.getInstance ())#pERIOD ^ (CanvasStrings.getInstance ())#fONT_ATLAS), (SWT.get_iMAGE_PNG ())))
         end [@@warning "-7"]
     
 
@@ -116,19 +126,19 @@ class trueTypeFontUtil () =
         let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !image)#getGraphics ()))) in ();
         ignore ((Obj.magic !graphics)#setColor (((Obj.magic basicColor)#intValue ())));
         let biggestHeight : int ref = ref (0) in ();
-        let bounds : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "Rectangle" (Obj.repr (((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (0, 0)), cellSize, cellSize)))))) in ();
+        let bounds : Rectangle.rectangle ref = ref (((new Rectangle.rectangle (((PointFactory.getInstance ())#createXY (0, 0)), cellSize, cellSize)) :> Rectangle.rectangle)) in ();
         let x : int ref = ref (0) in ();
         let y : int ref = ref (0) in ();
         for index = 0 to size - 1 do
-            (self#characterArray).(0) <- (Obj.magic ((pattern#charAt (index))));
-            _characterWidth.(index) <- (Obj.magic (((Obj.magic !bounds)#getMaxX ())));
-            if ((((Obj.magic !bounds)#getMaxY ()) - (((Obj.magic !bounds)#getPoint ())#getX ())) > !biggestHeight) then begin
-                biggestHeight := (((Obj.magic !bounds)#getMaxY ()) - (((Obj.magic !bounds)#getPoint ())#getX ()))
+            (self#characterArray).(0) <- (Obj.magic (((Obj.magic pattern)#charAt (index))));
+            _characterWidth.(index) <- (Obj.magic ((!bounds#getMaxX ())));
+            if (((!bounds#getMaxY ()) - ((!bounds#getPoint ())#getX ())) > !biggestHeight) then begin
+                biggestHeight := ((!bounds#getMaxY ()) - ((!bounds#getPoint ())#getX ()))
             end;
             x := (((index mod (self#cELLS_PER_ROW))) * cellSize);
             x := (!x + ((cellSize asr 1)));
             x := (!x - ((_characterWidth.(index) asr 1)));
-            y := (-((cellSize asr 1)));
+            y := (- ((cellSize asr 1)));
             if (index >= (self#cELLS_PER_ROW)) then begin
                 y := (!y + cellSize)
             end;
@@ -162,7 +172,7 @@ class trueTypeFontUtil () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         for index = 0 to size - 1 do
-            (self#characterArray).(0) <- (Obj.magic ((pattern#charAt (index))));
+            (self#characterArray).(0) <- (Obj.magic (((Obj.magic pattern)#charAt (index))));
             if ((self#characterArray).(0) == ' ') then begin
                 _characterWidth.(index) <- (Obj.magic (((fontSize / 4))))
             end else begin
@@ -188,7 +198,7 @@ class trueTypeFontUtil () =
                     _characterWidth.(index) <- (_characterWidth.(index) - 2)
                 end
             end;
-            _characterWidth.(index) <- (_characterWidth.(index) * widthScale)
+            _characterWidth.(index) <- (Obj.magic ((int_of_float (((_characterWidth.(index) *. widthScale))))))
         done;
         _characterWidth
         end [@@warning "-7"]
@@ -215,9 +225,9 @@ let instance = (new trueTypeFontUtil ())
 let get_instance () = instance
 let () = java_register_static "TrueTypeFontUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TrueTypeFontUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

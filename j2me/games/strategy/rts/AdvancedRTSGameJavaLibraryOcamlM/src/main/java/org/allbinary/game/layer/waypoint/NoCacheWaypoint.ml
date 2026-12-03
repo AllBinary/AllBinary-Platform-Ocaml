@@ -39,7 +39,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
-class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), sound) =
+class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), (sound : Sound.sound)) =
   object (self)
     inherit WaypointBase.waypointBase (sound) as super
     val mutable ownerLayer : PathFindingLayerInterface.pathFindingLayerInterface = (Obj.magic 0)
@@ -61,37 +61,37 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
         end [@@warning "-7"]
     
 
-    method getPathsListFromCacheOnly : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (_geographicMapCellPosition) ->
+    method getPathsListFromCacheOnly : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
-        (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList)
+        (Obj.magic (((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))
         end [@@warning "-7-20"]
     
 
-    method getPathsListRunnable : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (geographicMapCellPosition) ->
+    method getPathsListRunnable : 'any1 'return. 'any1 -> 'return = fun (geographicMapCellPosition) ->
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
         begin
-        ((self#createPaths ((Obj.magic geographicMapCellPosition))) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((self#createPaths ((Obj.magic geographicMapCellPosition)))))
         end [@@warning "-7-20"]
     
 
-    method getEndGeographicMapCellPosition : 'any1. 'any1 -> GeographicMapCellPosition.geographicMapCellPosition = fun (startGeographicMapCellPosition) ->
+    method getEndGeographicMapCellPosition : 'any1 'return. 'any1 -> 'return = fun (startGeographicMapCellPosition) ->
         let startGeographicMapCellPosition = Obj.repr startGeographicMapCellPosition in
         begin
         let endList : BasicArrayList.basicArrayList ref = ref (((ownerLayer#getEndGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)) in ();
         let endGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((BasicArrayListUtil.getInstance ())#getRandom (!endList))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if ((Obj.repr (Obj.magic startGeographicMapCellPosition)) == (Obj.repr !endGeographicMapCellPosition)) then begin
-            for index = ((!endList#size ()) - 1) downto 0 do
+            (try for index = ((!endList#size ()) - 1) downto 0 do
                 endGeographicMapCellPosition := (Obj.magic (!endList#get (index)));
                 if ((Obj.repr (Obj.magic startGeographicMapCellPosition)) != (Obj.repr !endGeographicMapCellPosition)) then begin
                     raise Java_break
                 end
-            done
+            done with Java_break -> ())
         end;
-        (!endGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (!endGeographicMapCellPosition))
         end [@@warning "-7-20"]
     
 
-    method createPaths : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (startGeographicMapCellPosition) ->
+    method createPaths : 'any1 'return. 'any1 -> 'return = fun (startGeographicMapCellPosition) ->
         let startGeographicMapCellPosition = Obj.repr startGeographicMapCellPosition in
         try
         begin
@@ -120,14 +120,14 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
         if ((!list#size ()) < 1) then begin
             raise (Failure ("Path may have been cleared by clearing caching"))
         end;
-        (!list :> BasicArrayList.basicArrayList)
+        (Obj.magic (!list))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
     method onEvent : 'any1. 'any1 -> unit = fun (_eventObject) ->
         begin
-        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, self))
+        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, (Obj.magic self)))
         end [@@warning "-7-20"]
     
 
@@ -153,7 +153,7 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
         let size : int ref = ref (((self#getConnectedWaypointList ())#size ())) in ();
         if (!size > 0) then begin
             let unitWaypointBehavior : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic unitLayer)#getWaypointBehavior ())))) in ();
-            while (((self#getConnectedWaypointList ())#size ()) > 0) do
+            (try while (((self#getConnectedWaypointList ())#size ()) > 0) do
                 let rtsLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref (((Obj.magic ((self#getConnectedWaypointList ())#get (0))) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
                 if (!rtsLayer#isDestroyed ()) then begin
                     ignore ((self#getConnectedWaypointList ())#remove (!rtsLayer))
@@ -162,7 +162,7 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
                     ignore ((Obj.magic !unitWaypointBehavior)#insertWaypoint (0, !rtsLayer));
                     raise Java_break
                 end
-            done
+            done with Java_break -> ())
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]

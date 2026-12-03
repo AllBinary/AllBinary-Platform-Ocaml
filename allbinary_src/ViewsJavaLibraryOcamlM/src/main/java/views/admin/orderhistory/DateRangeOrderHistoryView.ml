@@ -38,6 +38,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -145,7 +147,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
 
     method addDomNodeInterfaces () : unit =
         begin
-        ignore (self#addDomNodeInterface ((Obj.magic self)))
+        ignore (self#addDomNodeInterface ((Obj.magic (Obj.magic self))))
         end [@@warning "-7"]
     
 
@@ -155,8 +157,8 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
             (self#addDomNodeInterfaces ());
             (super#view ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)
@@ -167,19 +169,19 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
         let document = Obj.repr document in
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Attempt to View orders in (fromDate="));
                 ignore (!stringBuffer#append (fromDate));
                 ignore (!stringBuffer#append (",toDate="));
                 ignore (!stringBuffer#append (toDate));
                 ignore (!stringBuffer#append (") and status"));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "view"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "view"))
             end;
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((OrderData.get_oRDERS ()))))) in ();
             if ((preprocessing <> (Obj.magic 0)) && ((String.compare preprocessing (oN)) == 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Adding Preprocessing Orders", self, "toXmlNode"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Adding Preprocessing Orders", (Obj.magic self), "toXmlNode"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_pREPROCESSING ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref ((!orderHistoryVector#size ())) in ();
@@ -189,8 +191,8 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                 done
             end;
             if ((shipped <> (Obj.magic 0)) && ((String.compare shipped (oN)) == 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Adding Shipped Orders", self, "toXmlNode"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Adding Shipped Orders", (Obj.magic self), "toXmlNode"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_sHIPPED ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref ((!orderHistoryVector#size ())) in ();
@@ -200,8 +202,8 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                 done
             end;
             if ((partiallyShipped <> (Obj.magic 0)) && ((String.compare partiallyShipped (oN)) == 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Adding Partially Shipped Orders", self, "toDomNode"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Adding Partially Shipped Orders", (Obj.magic self), "toDomNode"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_pARTIALLYSHIPPED ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref ((!orderHistoryVector#size ())) in ();
@@ -211,8 +213,8 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                 done
             end;
             if ((processing <> (Obj.magic 0)) && ((String.compare processing (oN)) == 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Adding Processing Orders", self, "toXmlNode"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Adding Processing Orders", (Obj.magic self), "toXmlNode"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_pROCESSING ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref ((!orderHistoryVector#size ())) in ();
@@ -222,8 +224,8 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                 done
             end;
             if ((cancelled <> (Obj.magic 0)) && ((String.compare cancelled (oN)) == 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Adding Cancelled Orders", self, "view"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Adding Cancelled Orders", (Obj.magic self), "view"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_cANCELLED ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref ((!orderHistoryVector#size ())) in ();
@@ -232,16 +234,16 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                     ignore ((Obj.magic !node)#appendChild ((!orderHistory#toXmlNode ((Obj.magic document)))))
                 done
             end;
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (OrderHistoryData.get_pREPROCESSINGNAME ()), (OrderHistoryData.get_pREPROCESSING ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (OrderHistoryData.get_pROCESSINGNAME ()), (OrderHistoryData.get_pROCESSING ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (OrderHistoryData.get_cANCELLEDNAME ()), (OrderHistoryData.get_cANCELLED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (OrderHistoryData.get_pARTIALLYSHIPPEDNAME ()), (OrderHistoryData.get_pARTIALLYSHIPPED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (OrderHistoryData.get_sHIPPEDNAME ()), (OrderHistoryData.get_sHIPPED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (GLOBALS2.get_vIEWNAME ()), (GLOBALS2.get_vIEW ())))));
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pREPROCESSINGNAME ()), (OrderHistoryData.get_pREPROCESSING ())))));
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pROCESSINGNAME ()), (OrderHistoryData.get_pROCESSING ())))));
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_cANCELLEDNAME ()), (OrderHistoryData.get_cANCELLED ())))));
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pARTIALLYSHIPPEDNAME ()), (OrderHistoryData.get_pARTIALLYSHIPPED ())))));
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_sHIPPEDNAME ()), (OrderHistoryData.get_sHIPPED ())))));
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (GLOBALS2.get_vIEWNAME ()), (GLOBALS2.get_vIEW ())))));
             (Obj.magic ((Obj.magic !node)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xSLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "toXmlNode", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -275,7 +277,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                     end else if ((String.compare command (vIEWALLORDERS)) == 0) then begin
                         rangeDate := (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!currentTime))))))
                     end;
-                    let rangeDateLong : int ref = ref (((Obj.obj (java_new "Long" (Obj.repr (!rangeDate))))#longValue ())) in ();
+                    let rangeDateLong : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!rangeDate))))))) in ();
                     fromDate <- (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!currentTime - !rangeDateLong)))))));
                     let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!currentTime))))))))))) in ();
                     toDate <- !time
@@ -293,19 +295,19 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                     isValid := false
                 end
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Attempt to View orders in (fromDate="));
                 ignore (!stringBuffer#append (fromDate));
                 ignore (!stringBuffer#append (",toDate="));
                 ignore (!stringBuffer#append (toDate));
                 ignore (!stringBuffer#append (")"));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, (self#commonStrings)#iS_VALID))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !isValid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#put ("Exception in validation", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#put ("Exception in validation", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -339,11 +341,17 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
             end;
             (java_string_of (Obj.repr !result))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Getting Validation Info"
         end)
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

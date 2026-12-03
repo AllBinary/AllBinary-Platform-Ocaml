@@ -44,9 +44,9 @@ class imageComparatorConstraints ((doImageComparisonEveryNthFrame_arg : int)) =
     
     
 
-    method getAvoidVector () : BasicArrayList.basicArrayList =
+    method getAvoidVector : 'return. unit -> 'return = fun () ->
         begin
-        (avoidVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (avoidVector))
         end
     
 
@@ -64,7 +64,22 @@ class imageComparatorConstraints ((doImageComparisonEveryNthFrame_arg : int)) =
         let size : int ref = ref ((!avoidVector_arg#size ())) in ();
         for index = 0 to !size - 1 do
             let avoidRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic (!avoidVector_arg#get (index))))) in ();
-            if (Obj.magic (java_call_static "RectangleCollisionUtil.isCollision" (Obj.repr ((Obj.magic !avoidRectangle), (Obj.magic rectangle))))) then begin
+            if (RectangleCollisionUtil.isCollision_j2_Rectangle_Rectangle ((Obj.magic !avoidRectangle), (Obj.magic rectangle))) then begin
+                isCollsionWithAvoidRectangles := true
+            end
+        done;
+        !isCollsionWithAvoidRectangles
+        end [@@warning "-20"]
+
+    method isCollisionWithAvoidRectangles_j1_Rectangle : 'any1. 'any1 -> bool = fun (rectangle) ->
+        let rectangle = Obj.repr rectangle in
+        begin
+        let isCollsionWithAvoidRectangles : bool ref = ref (false) in ();
+        let avoidVector_arg : BasicArrayList.basicArrayList ref = ref (((self#getAvoidVector ()) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!avoidVector_arg#size ())) in ();
+        for index = 0 to !size - 1 do
+            let avoidRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic (!avoidVector_arg#get (index))))) in ();
+            if (RectangleCollisionUtil.isCollision_j2_Rectangle_Rectangle ((Obj.magic !avoidRectangle), (Obj.magic rectangle))) then begin
                 isCollsionWithAvoidRectangles := true
             end
         done;
@@ -72,7 +87,21 @@ class imageComparatorConstraints ((doImageComparisonEveryNthFrame_arg : int)) =
         end [@@warning "-20"]
     
 
-    (* Java overload isCollisionWithAvoidRectangles(GPoint) is not converted: OCaml has one method per name *)
+    method isCollisionWithAvoidRectangles_j1_GPoint : 'any1. 'any1 -> bool = fun (point) ->
+        let point = Obj.repr point in
+        begin
+        let isCollsionWithAvoidRectangles : bool ref = ref (false) in ();
+        let avoidVector_arg : BasicArrayList.basicArrayList ref = ref (((self#getAvoidVector ()) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!avoidVector_arg#size ())) in ();
+        (try for index = 0 to !size - 1 do
+            let avoidRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic (!avoidVector_arg#get (index))))) in ();
+            if (RectangleCollisionUtil.isCollision_j2_Rectangle_GPoint ((Obj.magic !avoidRectangle), (Obj.magic point))) then begin
+                isCollsionWithAvoidRectangles := true;
+                raise Java_break
+            end
+        done with Java_break -> ());
+        !isCollsionWithAvoidRectangles
+        end [@@warning "-20"]
     
 
     method setAvoidVector : 'any1. 'any1 -> unit = fun (avoidVector_arg) ->
@@ -98,7 +127,7 @@ class imageComparatorConstraints ((doImageComparisonEveryNthFrame_arg : int)) =
         try
         begin
         let remainder : int ref = ref (((((frame + 1)) mod doImageComparisonEveryNthFrame))) in ();
-        ignore ((Obj.magic logUtil)#putF ((((((" Frame: " ^ java_string_of (Obj.repr (frame))) ^ " remainder: ") ^ java_string_of (Obj.repr (!remainder))) ^ " this.doImageComparisonEveryNthFrame: ") ^ java_string_of (Obj.repr (doImageComparisonEveryNthFrame))), self, "isCollisionWithAvoidRectangles"));
+        ignore ((Obj.magic logUtil)#putF ((((((" Frame: " ^ java_string_of (Obj.repr (frame))) ^ " remainder: ") ^ java_string_of (Obj.repr (!remainder))) ^ " this.doImageComparisonEveryNthFrame: ") ^ java_string_of (Obj.repr (doImageComparisonEveryNthFrame))), (Obj.magic self), "isCollisionWithAvoidRectangles"));
         if (!remainder = 0) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
@@ -120,7 +149,7 @@ class imageComparatorConstraints ((doImageComparisonEveryNthFrame_arg : int)) =
         let size : int ref = ref ((!avoidVector_arg#size ())) in ();
         for index = 0 to !size - 1 do
             let avoidRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic (!avoidVector_arg#get (index))))) in ();
-            ignore ((Obj.magic logUtil)#putF (("Avoid Rectangle: " ^ java_string_of (Obj.repr ((Obj.magic !avoidRectangle)))), self, "log"))
+            ignore ((Obj.magic logUtil)#putF (("Avoid Rectangle: " ^ java_string_of (Obj.repr ((Obj.magic !avoidRectangle)))), (Obj.magic self), "log"))
         done
         end
 

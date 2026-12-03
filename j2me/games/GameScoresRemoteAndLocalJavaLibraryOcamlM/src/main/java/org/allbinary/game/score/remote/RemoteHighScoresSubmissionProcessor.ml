@@ -57,7 +57,7 @@ class remoteHighScoresSubmissionProcessor () =
             ignore ((Obj.magic !hashtable)#put ((RemoteHighScoresData.getInstance ())#cUSTOMER_USER_NAME, "None"));
             ignore ((Obj.magic !hashtable)#put ((RemoteHighScoresData.getInstance ())#dISPLAY_NAME, ((Obj.magic highScore)#getName ())));
             ignore ((Obj.magic !hashtable)#put (!gameInfoData#sOFTWARE_INFORMATION, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getSoftwareInformation ())))));
-            ignore ((Obj.magic !hashtable)#put ((Obj.magic remoteHighScores)#aSCENDING, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getAscending ())))));
+            ignore ((Obj.magic !hashtable)#put ((Obj.magic (Obj.magic remoteHighScores))#aSCENDING, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getAscending ())))));
             let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
             ignore ((Obj.magic !hashtable)#put (!displayInfoSingleton#oRIENTATION, ((BooleanFactory.getInstance ())#toStringb ((!displayInfoSingleton#isPortrait ())))));
             ignore ((Obj.magic !hashtable)#put ((RemoteHighScoresData.getInstance ())#gAME_CONFIGURATION, (java_string_of (Obj.repr (GameConfigurationCentral.getInstance ())))));

@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class password ((password_arg : string)) =
   object (self)
@@ -58,18 +60,18 @@ class password ((password_arg : string)) =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
             let valid : bool ref = ref (true) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vALIDATION)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Password: " ^ password), self, !commonStrings#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Password: " ^ password), (Obj.magic self), !commonStrings#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (password, 6, (UserData.get_mAXLEN ())))) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vALIDATION)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Password is invalid", self, !commonStrings#iS_VALID))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Password is invalid", (Obj.magic self), !commonStrings#iS_VALID))
                 end;
                 valid := false
             end;
             !valid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vALIDATIONERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", "Password", !commonStrings#iS_VALID, e))
             end;
             false
@@ -89,7 +91,7 @@ class password ((password_arg : string)) =
         with Java_return value -> Obj.obj value
     
 
-    method toVector ((secret : string)) : BasicArrayList.basicArrayList =
+    method toVector : 'return. string -> 'return = fun ((secret : string)) ->
         begin
         password <- ((StringUtil.getInstance ())#getNonNull (password));
         let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextInt ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
@@ -97,7 +99,7 @@ class password ((password_arg : string)) =
         ignore (!vector#add ((java_string_of (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (!random))))))));
         ignore (!vector#add (secret));
         ignore (!vector#add (((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (password))));
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
     
 

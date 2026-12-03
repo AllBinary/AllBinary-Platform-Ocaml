@@ -39,9 +39,9 @@ class userConfiguration () =
     
     
 
-    method getUserEmailConfigurationInterface () : UserEmailConfigurationInterface.userEmailConfigurationInterface =
+    method getUserEmailConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (userEmailConfigurationInterface :> UserEmailConfigurationInterface.userEmailConfigurationInterface)
+        (Obj.magic (userEmailConfigurationInterface))
         end
     
 
@@ -52,15 +52,15 @@ class userConfiguration () =
         end [@@warning "-20"]
     
 
-    method getTimeCreated () : TimeCreated.timeCreated =
+    method getTimeCreated : 'return. unit -> 'return = fun () ->
         begin
-        (timeCreated :> TimeCreated.timeCreated)
+        (Obj.magic (timeCreated))
         end
     
 
-    method getTimeLastModified () : TimeLastModified.timeLastModified =
+    method getTimeLastModified : 'return. unit -> 'return = fun () ->
         begin
-        (timeLastModified :> TimeLastModified.timeLastModified)
+        (Obj.magic (timeLastModified))
         end
     
 
@@ -90,5 +90,12 @@ class userConfiguration () =
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "UserConfiguration" (fun arguments -> Obj.repr (new userConfiguration (Obj.obj arguments)))
+let rec new_userConfiguration_1 ((hashMap : java_hash_map)) =
+  let self = new userConfiguration () in
+        self#set_userEmailConfigurationInterface ((Obj.magic (UserEmailConfiguration.new_userEmailConfiguration_1 (hashMap))));
+        self#set_timeCreated ((new TimeCreated.timeCreated ((Obj.magic (hashMap#get ((EntryData.getInstance ())#tIMECREATED))))));
+        self#set_timeLastModified ((new TimeLastModified.timeLastModified ((Obj.magic (hashMap#get ((EntryData.getInstance ())#lASTMODIFIED))))));
+  self
+let () = java_register_constructor "UserConfiguration:1" (fun arguments -> Obj.repr (new_userConfiguration_1 (Obj.obj arguments)))
 
 

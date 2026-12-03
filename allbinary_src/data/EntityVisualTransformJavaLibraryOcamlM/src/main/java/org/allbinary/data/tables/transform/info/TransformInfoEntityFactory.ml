@@ -22,22 +22,24 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> TransformInfoEntity.transformInfoEntity = fun (transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface) ->
+let getInstance : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface) ->
         let transformInfoObjectConfigGeneratorFactoryInterface = Obj.repr transformInfoObjectConfigGeneratorFactoryInterface in
         let transformInfoObjectConfigAndManipulatorFactoryInterface = Obj.repr transformInfoObjectConfigAndManipulatorFactoryInterface in
         let transformInfoFactoryInterface = Obj.repr transformInfoFactoryInterface in
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            ((new TransformInfoEntity.transformInfoEntity ((Obj.magic transformInfoObjectConfigGeneratorFactoryInterface), (Obj.magic transformInfoObjectConfigAndManipulatorFactoryInterface), (Obj.magic transformInfoFactoryInterface))) :> TransformInfoEntity.transformInfoEntity)
+            (Obj.magic ((new TransformInfoEntity.transformInfoEntity ((Obj.magic transformInfoObjectConfigGeneratorFactoryInterface), (Obj.magic transformInfoObjectConfigAndManipulatorFactoryInterface), (Obj.magic transformInfoFactoryInterface)))))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eNTITYFACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "TransformInfoEntityFactory", !commonStrings#gET_INSTANCE, e))
             end;
-            ((Obj.magic 0) :> TransformInfoEntity.transformInfoEntity)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-20"]
 

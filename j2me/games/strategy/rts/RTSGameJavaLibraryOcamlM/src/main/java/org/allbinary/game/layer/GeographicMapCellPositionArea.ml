@@ -69,23 +69,23 @@ class geographicMapCellPositionArea ((layerInterface_arg : AllBinaryLayer.allBin
         end [@@warning "-7-20"]
     
 
-    method getOccupyingGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getOccupyingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
-        (occupyingGeographicMapCellPositionList :> BasicArrayList.basicArrayList)
+        (Obj.magic (occupyingGeographicMapCellPositionList))
         end [@@warning "-7"]
     
 
-    method getSurroundingGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getSurroundingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
-        (surroundingGeographicMapCellPositionList :> BasicArrayList.basicArrayList)
+        (Obj.magic (surroundingGeographicMapCellPositionList))
         end [@@warning "-7"]
     
 
-    method getNextSurroundingGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getNextSurroundingGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic (surroundingGeographicMapCellPositionList#get ((surroundingCircularIndexUtil#getIndex ())))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         ignore (surroundingCircularIndexUtil#next ());
-        (!geographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (!geographicMapCellPosition))
         end [@@warning "-7"]
 
     initializer

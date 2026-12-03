@@ -32,10 +32,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import views.business.context.modules.storefront.customizer.CustomizerUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit TopBarView.topBarView (transformInfoInterface)
+    inherit TopBarView.topBarView (transformInfoInterface) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -54,17 +56,17 @@ class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterfa
     method isValid () : bool =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF ("topbarValidation", self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF ("topbarValidation", (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             let isValid : bool ref = ref (((self#heading)#isValid ())) in ();
             if ((Obj.repr !isValid) == (Obj.repr true)) then begin
-                ignore ((CustomizerUtil.getInstance ())#insert ((self#getTransformInfoInterface ()), (Obj.magic self)))
+                ignore ((CustomizerUtil.getInstance ())#insert ((self#getTransformInfoInterface ()), (Obj.magic (Obj.magic self))))
             end;
             !isValid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -78,8 +80,8 @@ class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterfa
             ignore (!stringBuffer#append (((self#heading)#validationInfo ())));
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Getting Validation Info"
         end)
@@ -96,6 +98,12 @@ class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterfa
         begin
         (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7-20"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
+        end [@@warning "-7"]
 
     initializer
       begin
@@ -107,7 +115,7 @@ class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterfa
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
         let fullPath : string ref = ref ((java_string_of (Obj.repr (((URLGLOBALS.getWebappPath ()) + (!storeFrontInterface#getCurrentHostNamePath ())))) ^ lOGOPATH)) in ();
         ignore (!multipartRequestHashMap#put ((LogoData.getInstance ())#iMAGEPATH, !fullPath));
-        (self#set_heading) ((new HeadingValidation.headingValidation (!multipartRequestHashMap)))
+        (self#set_heading) ((HeadingValidation.new_headingValidation_1_Document (!multipartRequestHashMap)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "InsertHeaderValidationView" (fun arguments -> Obj.repr (new insertHeaderValidationView (Obj.obj arguments)))

@@ -34,6 +34,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let mAXDEPTH : int = 100
 let get_mAXDEPTH () = mAXDEPTH
@@ -75,16 +77,16 @@ class categoryProperties ((name : string)) =
         end
     
 
-    method getPath : 'any1. 'any1 -> AbPath.abPath = fun (categoryHierarchyInterface) ->
+    method getPath : 'any1 'return. 'any1 -> 'return = fun (categoryHierarchyInterface) ->
         let categoryHierarchyInterface = Obj.repr categoryHierarchyInterface in
         begin
         let abPathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
         let pathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let nextParentCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((Obj.magic categoryHierarchyInterface)#getParent ()) :> CategoryInterface.categoryInterface)) in ();
-        if ((Obj.repr self) != (Obj.repr (!nextParentCategoryInterface#getProperties ()))) then begin
+        if ((Obj.repr (Obj.magic self)) != (Obj.repr (!nextParentCategoryInterface#getProperties ()))) then begin
             let depthIndex : int ref = ref (0) in ();
-            while (!nextParentCategoryInterface != (Obj.magic 0)) do
+            (try while (!nextParentCategoryInterface != (Obj.magic 0)) do
                 if ((!nextParentCategoryInterface#getProperties ())#isRealRoot ()) then begin
                     raise Java_break
                 end;
@@ -92,7 +94,7 @@ class categoryProperties ((name : string)) =
                     ignore (!list#addAt (0, (java_string_of (Obj.repr (!nextParentCategoryInterface#getPath ())))))
                 end else begin
                     ignore (!pathStringBuffer#delete (0, (!pathStringBuffer#length ())));
-                    ignore (!list#addAt (0, (java_string_of (Obj.repr ((!pathStringBuffer#append ((Obj.magic !abPathData)#sEPARATOR))#append (((!nextParentCategoryInterface#getProperties ())#getValue ())))))))
+                    ignore (!list#addAt (0, (java_string_of (Obj.repr ((!pathStringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR))#append (((!nextParentCategoryInterface#getProperties ())#getValue ())))))))
                 end;
                 if ((Obj.repr !nextParentCategoryInterface) == (Obj.repr ((!nextParentCategoryInterface#getHierarchy ())#getParent ()))) then begin
                     raise Java_break
@@ -102,29 +104,29 @@ class categoryProperties ((name : string)) =
                 if (!depthIndex > mAXDEPTH) then begin
                     raise (Failure ("Probably Major Error"))
                 end
-            done
+            done with Java_break -> ())
         end;
         ignore (!pathStringBuffer#delete (0, (!pathStringBuffer#length ())));
-        ignore ((!pathStringBuffer#append ((Obj.magic !abPathData)#sEPARATOR))#append ((self#getValue ())));
+        ignore ((!pathStringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR))#append ((self#getValue ())));
         let size : int ref = ref ((!list#size ())) in ();
         for index = 0 to !size - 1 do
             ignore (!pathStringBuffer#append ((Obj.magic (!list#get (index)))))
         done;
-        ignore (!pathStringBuffer#append ((Obj.magic !abPathData)#sEPARATOR));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF (("path = " ^ (java_string_of (Obj.repr !pathStringBuffer))), self, "getPath"))
+        ignore (!pathStringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR));
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF (("path = " ^ (java_string_of (Obj.repr !pathStringBuffer))), (Obj.magic self), "getPath"))
         end;
-        ((new AbPath.abPath ((java_string_of (Obj.repr !pathStringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath ((java_string_of (Obj.repr !pathStringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING))))
         end [@@warning "-20"]
     
 
     method getFileName () : string =
         begin
-        (((self#getValue ()) + (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) + (CategoryData.getInstance ())#uNCRYPTED_EXTENSION)
+        ((java_string_of (Obj.repr ((self#getValue ()))) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ (CategoryData.getInstance ())#uNCRYPTED_EXTENSION)
         end
     
 
-    method getWebAppPath () : AbPath.abPath =
+    method getWebAppPath : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("Not Root"))
         end
@@ -154,11 +156,11 @@ class categoryProperties ((name : string)) =
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let categoryVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!categoryVector#add (category));
-        (!categoryVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!categoryVector))
         end
     
 

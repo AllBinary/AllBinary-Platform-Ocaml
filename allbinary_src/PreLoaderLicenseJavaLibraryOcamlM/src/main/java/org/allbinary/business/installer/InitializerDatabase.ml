@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let mAXDB : int = 30
 let get_mAXDB () = mAXDB
@@ -94,7 +96,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
             ignore (!dbConnectionInfo#setPort ((self#getAdminPort ())));
             initDb <- (new DynamicInitDb.dynamicInitDb ((Obj.magic abeClientInformation), (Obj.magic !dbConnectionInfo)))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("Unable to get form data", self, "getFormData()", e))
+            ignore ((Obj.magic logUtil)#put ("Unable to get form data", (Obj.magic self), "getFormData()", e))
         end)
         end [@@warning "-20"]
     
@@ -105,9 +107,9 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
             ignore ((Obj.magic (java_call_static "Class.forName" (Obj.repr (jdbcDriverClassPathString))))#newInstance ());
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRELOADERERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#iS_VALID, e))
             end;
             false
         end)
@@ -170,7 +172,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
             ignore (initDb#addUsers ());
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("Unable to Create Users", self, "createUsers()", e));
+            ignore ((Obj.magic logUtil)#put ("Unable to Create Users", (Obj.magic self), "createUsers()", e));
             false
         end)
         end
@@ -182,7 +184,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
             ignore (initDb#addDatabases ());
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("Unable to Create Databases", self, "createDatabases()", e));
+            ignore ((Obj.magic logUtil)#put ("Unable to Create Databases", (Obj.magic self), "createDatabases()", e));
             false
         end)
         end
@@ -194,7 +196,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
             ignore (initDb#addTables ());
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("Unable to Create Tables", self, "createTables()", e));
+            ignore ((Obj.magic logUtil)#put ("Unable to Create Tables", (Obj.magic self), "createTables()", e));
             false
         end)
         end
@@ -296,7 +298,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
             ignore (!stringBuffer#append (!key));
             ignore (!stringBuffer#append (" Value: "));
             ignore (!stringBuffer#append (!values.(0)));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "getFormData()"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getFormData()"))
         done;
         (self#getFormData (abeClientInformation, !hashMap))
       end

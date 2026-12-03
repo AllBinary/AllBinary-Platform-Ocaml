@@ -29,15 +29,15 @@ class allAnimationsEverywhereTileMapPlacementVisitor () =
         let size2 : int ref = ref (((Array.length mapData.(0)) - 7)) in ();
         for index = 0 to !size - 1 do
             let index2 : int ref = ref (0) in ();
-            while (index2 < !size2) do
-                mapData.(index).(index2) <- 1;
-                mapData.(index).((index2 + 1)) <- 17;
-                mapData.(index).((index2 + 2)) <- 33;
-                mapData.(index).((index2 + 3)) <- 49;
-                mapData.(index).((index2 + 4)) <- 65;
-                mapData.(index).((index2 + 5)) <- 81;
-                mapData.(index).((index2 + 6)) <- 97;
-                index2 <- (index2 + 7)
+            while (!index2 < !size2) do
+                mapData.(index).(!index2) <- 1;
+                mapData.(index).((!index2 + 1)) <- 17;
+                mapData.(index).((!index2 + 2)) <- 33;
+                mapData.(index).((!index2 + 3)) <- 49;
+                mapData.(index).((!index2 + 4)) <- 65;
+                mapData.(index).((!index2 + 5)) <- 81;
+                mapData.(index).((!index2 + 6)) <- 97;
+                index2 := (!index2 + 7)
             done
         done
         end [@@warning "-7-20"]

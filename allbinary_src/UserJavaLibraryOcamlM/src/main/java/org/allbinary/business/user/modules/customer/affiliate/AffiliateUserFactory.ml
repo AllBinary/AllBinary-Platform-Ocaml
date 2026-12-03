@@ -16,6 +16,7 @@
 (* package org.allbinary.business.user.modules.customer.affiliate *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 (* import org.allbinary.business.user.UserFactoryInterface *)
 (* import org.allbinary.business.user.UserInterface *)
@@ -25,13 +26,21 @@ class affiliateUserFactory () =
     
     
 
-    method getInstance () : UserInterface.userInterface =
+    method getInstance : 'return. unit -> 'return = fun () ->
         begin
-        ((new AffiliateUser.affiliateUser ()) :> UserInterface.userInterface)
+        (Obj.magic ((new AffiliateUser.affiliateUser ())))
+        end
+
+    method getInstance_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((new AffiliateUser.affiliateUser ())))
         end
     
 
-    (* Java overload getInstance(HashMap) is not converted: OCaml has one method per name *)
+    method getInstance_j1 : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
+        begin
+        (Obj.magic ((new AffiliateUser.affiliateUser (hashMap))))
+        end
 
     initializer
       begin

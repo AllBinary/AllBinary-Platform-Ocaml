@@ -637,7 +637,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
 
     method preDemoProcess () : unit =
         begin
-        if ((not ((Obj.magic gameCanvas)#isInitialized ())) || ((Obj.repr ((Obj.magic gameCanvas)#getTitle ())) == (Obj.repr (Obj.magic (java_call_static "NullGameCanvas.get_nO_GAME" (Obj.repr ())))))) then begin
+        if ((not ((Obj.magic gameCanvas)#isInitialized ())) || (((Obj.magic gameCanvas)#getTitle ()) == (Obj.magic (java_call_static "NullGameCanvas.get_nO_GAME" (Obj.repr ()))))) then begin
             if (Obj.magic (java_call_static "AllBinaryMediaManager.update" (Obj.repr ()))) then begin
                 if (not ((PrimaryPlayerQueueFactory.getInstance ())#process ())) then begin
                     ignore ((SecondaryPlayerQueueFactory.getInstance ())#process ())

@@ -111,7 +111,7 @@ class textAnimation ((text : string), (animationBehavior : AnimationBehavior.ani
             let index : int ref = ref (0) in ();
             let startIndex : int ref = ref (0) in ();
             let endIndex : int ref = ref (0) in ();
-            while (!index >= 0) do
+            (try while (!index >= 0) do
                 startIndex := !index;
                 index := (java_string_index_of_from text (Obj.repr ('\n')) (!startIndex));
                 endIndex := !index;
@@ -123,7 +123,7 @@ class textAnimation ((text : string), (animationBehavior : AnimationBehavior.ani
                     raise Java_break
                 end;
                 index := !index + 1
-            done
+            done with Java_break -> ())
         end;
         if ((!list#size ()) > 0) then begin
             let textArray : string array ref = ref ((Array.make ((!list#size ())) (Obj.magic 0))) in ();

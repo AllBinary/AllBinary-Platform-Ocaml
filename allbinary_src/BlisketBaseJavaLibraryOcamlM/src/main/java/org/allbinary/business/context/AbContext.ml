@@ -23,6 +23,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abContext ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
   object (self)
@@ -41,9 +43,9 @@ class abContext ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
     
     
 
-    method getWeblisketSession () : WeblisketSessionInterface.weblisketSessionInterface =
+    method getWeblisketSession : 'return. unit -> 'return = fun () ->
         begin
-        ((new WeblisketSession.weblisketSession (propertiesHashMap, (Obj.magic pageContext))) :> WeblisketSessionInterface.weblisketSessionInterface)
+        (Obj.magic ((new WeblisketSession.weblisketSession (propertiesHashMap, (Obj.magic pageContext)))))
         end
     
 
@@ -65,8 +67,8 @@ class abContext ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         ();
         ();
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr propertiesHashMap_arg))), self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr propertiesHashMap_arg))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         propertiesHashMap <- propertiesHashMap_arg;
         pageContext <- Obj.repr (pageContext_arg)

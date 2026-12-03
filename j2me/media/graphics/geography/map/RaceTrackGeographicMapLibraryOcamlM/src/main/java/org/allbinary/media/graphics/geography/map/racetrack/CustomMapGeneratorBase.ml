@@ -36,7 +36,7 @@ class customMapGeneratorBase () =
 
     method getCustomType ((_column : int), (_row : int), (_currentType : int)) : int =
         begin
-        (-1)
+        (- 1)
         end
 
     initializer

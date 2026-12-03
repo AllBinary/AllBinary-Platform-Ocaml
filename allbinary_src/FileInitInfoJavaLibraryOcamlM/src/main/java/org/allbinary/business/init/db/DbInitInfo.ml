@@ -67,7 +67,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
         begin
         let url : string ref = ref ((super#getUrl ())) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (httpData#uRL_LABEL)) ^ !url), self, gET_URL))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((httpData#uRL_LABEL ^ !url), (Obj.magic self), gET_URL))))
         end;
         !url
         end [@@warning "-7"]
@@ -76,7 +76,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
     method write () : unit =
         begin
         let pATH : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ pACKAGE), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-        ignore (directory#create (!pATH));
+        ignore (directory#create_j1_AbPath (!pATH));
         let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ pACKAGE), initFileName)) :> AbPath.abPath)) in ();
         (try
             let newFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
@@ -103,7 +103,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
             with exception_value -> raise exception_value))
         with e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Failed Write: " ^ (java_string_of (Obj.repr !fILEABPATH))), self, "write", e))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Failed Write: " ^ (java_string_of (Obj.repr !fILEABPATH))), (Obj.magic self), "write", e))))
             end
         end)
         end [@@warning "-7"]
@@ -115,7 +115,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
         (try
             let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
             if ((Obj.magic !file)#isFile ()) then begin
-                let iFile : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileInputStream" (Obj.repr ((Obj.magic !file))))))) in ();
+                let iFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic !file))))))) in ();
                 let iData : AbDataInputStream.abDataInputStream ref = ref (((new AbDataInputStream.abDataInputStream ((Obj.magic !iFile))) :> AbDataInputStream.abDataInputStream)) in ();
                 Fun.protect ~finally:(fun () -> 
                     ignore ((StreamUtil.getInstance ())#close (!iData))
@@ -139,12 +139,12 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
             end else begin
                 hasRead <- false;
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
-                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), self, commonStrings#lOAD))))
+                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), (Obj.magic self), commonStrings#lOAD))))
                 end
             end
         with e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), self, commonStrings#lOAD, e))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), (Obj.magic self), commonStrings#lOAD, e))))
             end
         end)
         end [@@warning "-7"]
@@ -165,7 +165,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
             end
         with e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, self, "updateIfNeeded", e))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "updateIfNeeded", e))))
             end
         end)
         end [@@warning "-7"]
@@ -175,7 +175,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
         begin
         (self#updateIfNeeded ());
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Name: " ^ (super#getName ())), self, "getName"))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Name: " ^ (super#getName ())), (Obj.magic self), "getName"))))
         end;
         (super#getName ())
         end [@@warning "-7"]
@@ -185,7 +185,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
         begin
         (self#updateIfNeeded ());
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Name: " ^ java_string_of (Obj.repr ((super#getUserName ())))), self, "getUserName"))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Name: " ^ java_string_of (Obj.repr ((super#getUserName ())))), (Obj.magic self), "getUserName"))))
         end;
         (super#getUserName ())
         end [@@warning "-7"]

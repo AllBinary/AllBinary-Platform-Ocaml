@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
 let getValidationInfo ((aUserName : string)) : string =
@@ -49,13 +51,13 @@ class userName () =
     
     
 
-    method isValid () : bool =
+    method isValid_j0 () : bool =
         begin
         (try
-            (self#isValid (userName))
+            (self#isValid_j1 (userName))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", self, "isUserNameValid()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), "isUserNameValid()", e))
             end;
             false
         end)
@@ -68,7 +70,53 @@ class userName () =
         end
     
 
-    (* Java overload isValid(String) is not converted: OCaml has one method per name *)
+    method isValid ((aUserName : string)) : bool =
+        begin
+        let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+        (try
+            let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
+            let valid : bool ref = ref (!booleanFactory#tRUE) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                ignore ((Obj.magic logUtil)#putF (("UserName: " ^ aUserName), (Obj.magic self), !commonStrings#iS_VALID))
+            end;
+            if (not ((StringValidationUtil.getInstance ())#isValidRequired (aUserName, 5, (UserData.get_mAXLEN ())))) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("UserName is invalid", (Obj.magic self), !commonStrings#iS_VALID))
+                end;
+                valid := !booleanFactory#fALSE
+            end;
+            !valid
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), !commonStrings#iS_VALID, e))
+            end;
+            false
+        end)
+        end
+
+    method isValid_j1 ((aUserName : string)) : bool =
+        begin
+        let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+        (try
+            let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
+            let valid : bool ref = ref (!booleanFactory#tRUE) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                ignore ((Obj.magic logUtil)#putF (("UserName: " ^ aUserName), (Obj.magic self), !commonStrings#iS_VALID))
+            end;
+            if (not ((StringValidationUtil.getInstance ())#isValidRequired (aUserName, 5, (UserData.get_mAXLEN ())))) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("UserName is invalid", (Obj.magic self), !commonStrings#iS_VALID))
+                end;
+                valid := !booleanFactory#fALSE
+            end;
+            !valid
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), !commonStrings#iS_VALID, e))
+            end;
+            false
+        end)
+        end
 
     initializer
       begin
@@ -80,14 +128,19 @@ class userName () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "UserName" (fun arguments -> Obj.repr (new userName (Obj.obj arguments)))
+let rec new_userName_1 ((hashMap : java_hash_map)) =
+  let self = new userName () in
+        self#set_userName ((Obj.magic (hashMap#get ((UserData.get_uSERNAME ())))));
+  self
+let () = java_register_constructor "UserName:1" (fun arguments -> Obj.repr (new_userName_1 (Obj.obj arguments)))
 
 let instance = (new userName ())
 let get_instance () = instance
 let () = java_register_static "UserName.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "UserName.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

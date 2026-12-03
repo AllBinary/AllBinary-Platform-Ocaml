@@ -21,8 +21,8 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual advertisementAreaConstraintsInterface =
   object
-    method virtual getDisplayInBrowserContraints : unit -> DisplayInBrowserContraintsInterface.displayInBrowserContraintsInterface
-    method virtual getTwoDimensionContraints : unit -> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface
+    method virtual getDisplayInBrowserContraints : 'return . unit -> 'return
+    method virtual getTwoDimensionContraints : 'return . unit -> 'return
   end
 
 

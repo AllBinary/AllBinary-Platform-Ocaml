@@ -28,10 +28,11 @@ let cacheInterface : AutomaticCacheInterface.automaticCacheInterface ref = ref (
 let get_cacheInterface () = !cacheInterface
 let set_cacheInterface value' = cacheInterface := value'
 let () = java_register_static "ColorCacheFactory.get_cacheInterface" (fun _ -> Obj.repr (get_cacheInterface ()))
+let () = java_register_static "ColorCacheFactory.set_cacheInterface" (fun value' -> set_cacheInterface (Obj.obj value'); Obj.repr ())
 
-let getInstance () : AutomaticCacheInterface.automaticCacheInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (!cacheInterface :> AutomaticCacheInterface.automaticCacheInterface)
+        (Obj.magic (!cacheInterface))
         end
 
 let () = java_register_static "ColorCacheFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

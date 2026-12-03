@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class viewHelper ((hashMap : java_hash_map), pageContext) =
   object (self)
@@ -66,8 +68,8 @@ class viewHelper ((hashMap : java_hash_map), pageContext) =
             end else begin
                 error := (!error ^ java_string_of (Obj.repr ("Unknown")))
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)
@@ -85,29 +87,29 @@ class viewHelper ((hashMap : java_hash_map), pageContext) =
             end else begin
                 error := (!error ^ java_string_of (Obj.repr ("Unknown")))
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)
         end
     
 
-    method getViewObject () : TransformInterface.transformInterface =
+    method getViewObject : 'return. unit -> 'return = fun () ->
         begin
-        (componentInterface :> TransformInterface.transformInterface)
+        (Obj.magic (componentInterface))
         end
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        ((componentInterface#getTransformInfoInterface ()) :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic ((componentInterface#getTransformInfoInterface ())))
         end
     
 
-    method getTransformDocumentInterface () : TransformDocumentInterface.transformDocumentInterface =
+    method getTransformDocumentInterface : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> TransformDocumentInterface.transformDocumentInterface)
+        (Obj.magic ((Obj.magic 0)))
         end
     
 

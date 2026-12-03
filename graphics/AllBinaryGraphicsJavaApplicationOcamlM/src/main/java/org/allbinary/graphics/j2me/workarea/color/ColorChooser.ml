@@ -17,6 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
+(* import java.awt.BorderLayout *)
+(* import javax.swing.JColorChooser *)
+(* import javax.swing.JPanel *)
 
 class colorChooser () =
   object (self)
@@ -31,7 +34,7 @@ class colorChooser () =
         begin
         jColorChooser1 <- Obj.repr ((new JColorChooser.jColorChooser ()));
         ignore (self#setLayout ((new BorderLayout.borderLayout ())));
-        ignore (self#add ((Obj.magic jColorChooser1), (java.get_awt ())#borderLayout#cENTER))
+        ignore (self#add ((Obj.magic jColorChooser1), (BorderLayout.get_cENTER ())))
         end [@@warning "-7"]
 
     initializer

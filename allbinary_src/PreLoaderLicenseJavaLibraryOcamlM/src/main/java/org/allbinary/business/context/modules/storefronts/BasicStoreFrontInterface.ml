@@ -38,7 +38,7 @@ class virtual basicStoreFrontInterface =
     method virtual getTestHostNamePath : unit -> string
     method virtual getStaticPath : unit -> string
     method virtual getCategoryPath : unit -> string
-    method virtual getSubStores : unit -> BasicArrayList.basicArrayList
+    method virtual getSubStores : 'return . unit -> 'return
     method virtual getTagLocation : unit -> string
     method virtual getPackageLocation : unit -> string
     method virtual getInventoryControl : unit -> string

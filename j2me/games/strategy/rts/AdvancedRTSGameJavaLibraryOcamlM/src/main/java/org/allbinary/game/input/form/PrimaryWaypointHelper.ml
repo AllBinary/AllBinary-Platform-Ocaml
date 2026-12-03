@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.PathFindingLayerInterface *)
 (* import org.allbinary.game.layer.waypoint.WaypointLayer *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PrimaryWaypointHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "PrimaryWaypointHelper.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class primaryWaypointHelper () =
   object
     val mutable waypointLayer : PathFindingLayerInterface.pathFindingLayerInterface = (Obj.magic 0)
@@ -29,16 +34,16 @@ class primaryWaypointHelper () =
     
     
 
-    method getWaypointLayer () : PathFindingLayerInterface.pathFindingLayerInterface =
+    method getWaypointLayer : 'return. unit -> 'return = fun () ->
         begin
-        (waypointLayer :> PathFindingLayerInterface.pathFindingLayerInterface)
+        (Obj.magic (waypointLayer))
         end
     
 
     method setWaypointLayer : 'any1. 'any1 -> unit = fun (waypointLayer_arg) ->
         let waypointLayer_arg = Obj.repr waypointLayer_arg in
         begin
-        waypointLayer <- (Obj.magic waypointLayer_arg)
+        waypointLayer <- ((Obj.magic waypointLayer_arg) :> PathFindingLayerInterface.pathFindingLayerInterface)
         end [@@warning "-20"]
 
     initializer
@@ -50,14 +55,12 @@ class primaryWaypointHelper () =
   end
 let () = java_register_constructor "PrimaryWaypointHelper" (fun arguments -> Obj.repr (new primaryWaypointHelper (Obj.obj arguments)))
 
-let instance = (new primaryWaypointHelper ())
-let get_instance () = instance
-let () = java_register_static "PrimaryWaypointHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "PrimaryWaypointHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new primaryWaypointHelper ())))
 
 

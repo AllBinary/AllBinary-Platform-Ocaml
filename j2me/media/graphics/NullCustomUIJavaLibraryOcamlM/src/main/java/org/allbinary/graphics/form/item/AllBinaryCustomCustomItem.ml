@@ -9,7 +9,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.font.UpdateMyFontInterface *)
 (* import org.allbinary.graphics.font.UpdateMyFontProcessor *)
 
-class customCustomItem ((label : string), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class allBinaryCustomCustomItem ((label : string), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
     inherit ABCustomItem.aBCustomItem (label, backgroundBasicColor, foregroundBasicColor)
     val mutable updateMyFontProcessor : MyFontProcessor.myFontProcessor = (Obj.magic 0)
@@ -34,6 +34,6 @@ class customCustomItem ((label : string), (backgroundBasicColor : BasicColor.bas
         (* super(...) is the inherit clause *) ()
       end
   end
-let () = java_register_constructor "CustomCustomItem" (fun arguments -> Obj.repr (new customCustomItem (Obj.obj arguments)))
+let () = java_register_constructor "AllBinaryCustomCustomItem" (fun arguments -> Obj.repr (new allBinaryCustomCustomItem (Obj.obj arguments)))
 
 

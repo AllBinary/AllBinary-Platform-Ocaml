@@ -36,7 +36,7 @@ class fileDomDataModel (file_arg) =
         begin
         let tableMappingInterface : TableMappingInterface.tableMappingInterface ref = ref (((Obj.magic (new FileTableMapping.fileTableMapping ((Obj.magic file)))) :> TableMappingInterface.tableMappingInterface)) in ();
         let hashMap : java_hash_map ref = ref (((!tableMappingInterface#toHashMap ()) :> java_hash_map)) in ();
-        (Obj.magic ((ModDomHelper.createNodeWithValueNodes ((Obj.magic document), "file", !hashMap))))
+        (Obj.magic ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), "file", !hashMap))))
         end [@@warning "-20"]
 
     initializer

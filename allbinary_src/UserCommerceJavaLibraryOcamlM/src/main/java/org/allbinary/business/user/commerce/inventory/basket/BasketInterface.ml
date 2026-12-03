@@ -31,7 +31,7 @@ class virtual basketInterface =
     method virtual getIds : 'return . unit -> 'return
     method virtual getItems : unit -> java_hash_map
     method virtual getNumberOf : string -> int
-    method virtual getSubTotal : unit -> Money.money
+    method virtual getSubTotal : 'return . unit -> 'return
   end
 
 

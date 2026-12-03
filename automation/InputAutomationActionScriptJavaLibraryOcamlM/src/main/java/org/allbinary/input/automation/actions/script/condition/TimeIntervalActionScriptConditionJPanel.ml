@@ -19,6 +19,16 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.Dimension *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JDialog *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTextField *)
+(* import javax.swing.LayoutStyle *)
 
 class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditionInterface_arg : TimeIntervalActionScriptConditionInterface.timeIntervalActionScriptConditionInterface)) =
   object (self)
@@ -65,7 +75,7 @@ class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditio
 
     method update () : unit =
         begin
-        (timeIntervalActionScriptConditionInterface#getTimeDelayHelper ())#set_delay ((string_of_int (((self#getTimeIntervalJTextField ())#getText ()))));
+        (timeIntervalActionScriptConditionInterface#getTimeDelayHelper ())#set_delay ((((self#getTimeIntervalJTextField ())#getText ())));
         ignore (timeIntervalActionScriptConditionInterface#log ())
         end [@@warning "-7"]
     
@@ -108,38 +118,38 @@ class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditio
         ignore ((Obj.magic timeIntervalActionJDialog)#setMinimumSize ((new Dimension.dimension (250, 150))));
         ignore ((Obj.magic titleJLabel)#setText ("Time Interval Condition Options"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#okJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel2)#setText ("Time (ms):"));
         let timeIntervalActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic timeIntervalActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic timeIntervalActionJDialog)#getContentPane ())#setLayout ((Obj.magic !timeIntervalActionJDialogLayout)));
-        ignore ((Obj.magic !timeIntervalActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING))#addGroup ((javax.get_swing ())#groupLayout#alignment#lEADING, ((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addGap (82, 82, 82))#addComponent ((Obj.magic okJButton)))))#addGroup ((javax.get_swing ())#groupLayout#alignment#lEADING, ((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addGap (32, 32, 32))#addGroup (((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel2)))#addGap (16, 16, 16))#addComponent ((Obj.magic timeIntervalJTextField), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 85, 32767))))#addComponent ((Obj.magic titleJLabel)))))))))#addContainerGap (36, 32767))))));
-        ignore ((Obj.magic !timeIntervalActionJDialogLayout)#setVerticalGroup ((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic titleJLabel)))#addGap (20, 20, 20))#addGroup (((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic timeIntervalJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))#addGap (15, 15, 15))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
+        ignore ((Obj.magic !timeIntervalActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addGroup ((GroupLayout.get_alignment ())#lEADING, ((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addGap (82, 82, 82))#addComponent ((Obj.magic okJButton)))))#addGroup ((GroupLayout.get_alignment ())#lEADING, ((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addGap (32, 32, 32))#addGroup (((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel2)))#addGap (16, 16, 16))#addComponent ((Obj.magic timeIntervalJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 85, 32767))))#addComponent ((Obj.magic titleJLabel)))))))))#addContainerGap (36, 32767))))));
+        ignore ((Obj.magic !timeIntervalActionJDialogLayout)#setVerticalGroup ((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((Obj.magic !timeIntervalActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic titleJLabel)))#addGap (20, 20, 20))#addGroup (((((Obj.magic !timeIntervalActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic timeIntervalJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addGap (15, 15, 15))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic timeIntervalActionJButton)#setText ("Edit"));
-        ignore ((Obj.magic timeIntervalActionJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic timeIntervalActionJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#timeIntervalActionJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#timeIntervalActionJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel1)#setText ("Time Interval:"));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))#addComponent ((Obj.magic timeIntervalActionJButton)))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic timeIntervalActionJButton)))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic timeIntervalActionJButton)))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic timeIntervalActionJButton)))))))
         end [@@warning "-7"]
     
 
@@ -168,7 +178,7 @@ class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditio
         timeIntervalJTextField <- (Obj.repr (Obj.magic 0));
         titleJLabel <- (Obj.repr (Obj.magic 0));
         ();
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         timeIntervalActionScriptConditionInterface <- timeIntervalActionScriptConditionInterface_arg;
         (self#set ())

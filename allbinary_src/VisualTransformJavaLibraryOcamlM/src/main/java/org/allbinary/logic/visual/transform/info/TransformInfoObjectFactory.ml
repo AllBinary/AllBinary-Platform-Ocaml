@@ -24,16 +24,56 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import org.allbinary.logic.visual.transform.TransformInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfoObjectFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
     
 
-    (* Java overload getInstance(AbeClientInformationInterface, TransformInfoInterface) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (abeClientInformation, transformInfoInterface) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        let transformInfoInterface = Obj.repr transformInfoInterface in
+        begin
+        (try
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+                let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+                ignore ((Obj.magic logUtil)#putF (("Creating View: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), !commonStrings#gET_INSTANCE))
+            end;
+            let params : Obj.t array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
+            let classes : string array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
+            !classes.(0) <- "TransformInfoInterface";
+            !params.(0) <- (Obj.repr ((Obj.magic (Obj.magic transformInfoInterface))));
+            let anyType : TransformInterface.transformInterface ref = ref (((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), ((Obj.magic transformInfoInterface)#getObjectFile ()), !classes, !params))) :> TransformInterface.transformInterface)) in ();
+            if (!anyType == (Obj.magic 0)) then begin
+                if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
+                    let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                    ignore (!stringBuffer#append ("\nNo Such View Name: "));
+                    ignore (!stringBuffer#append (((Obj.magic transformInfoInterface)#getName ())));
+                    ignore (!stringBuffer#append ("\nNo Such View Object: "));
+                    ignore (!stringBuffer#append (((Obj.magic transformInfoInterface)#getObjectFile ())));
+                    raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+                end else begin
+                    raise (Failure ("No Such View Object since transformInfo is null"))
+                end
+            end;
+            (Obj.magic (!anyType))
+        with e -> begin
+            let error : string ref = ref ("Failed To Get Instance: ") in ();
+            if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
+                error := (!error ^ ((Obj.magic transformInfoInterface)#getName ()))
+            end;
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+                let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+                ignore ((Obj.magic logUtil)#put (!error, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            end;
+            raise e
+        end)
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -48,9 +88,9 @@ let instance = (new transformInfoObjectFactory ())
 let get_instance () = instance
 let () = java_register_static "TransformInfoObjectFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TransformInfoObjectFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

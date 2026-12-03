@@ -16,6 +16,7 @@
 (* package views.generic.address.billing *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.data.tables.user.address.billing.BillingAddressesEntity *)
 (* import org.allbinary.logic.control.validate.ValidationComponentInterface *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
@@ -24,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 
 class validationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit BillingAddressesView.billingAddressesView (transformInfoInterface)
+    inherit BillingAddressesView.billingAddressesView (transformInfoInterface) as super
     
     
 
@@ -32,34 +33,40 @@ class validationView ((transformInfoInterface : TransformInfoInterface.transform
         try
         begin
         let billingAddressesEntity : BillingAddressesEntity.billingAddressesEntity ref = ref (((new BillingAddressesEntity.billingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> BillingAddressesEntity.billingAddressesEntity)) in ();
-        streetAddresses <- (!billingAddressesEntity#get ());
-        if (streetAddresses == (Obj.magic 0)) then begin
+        (self#set_streetAddresses) ((!billingAddressesEntity#get_j0 ()));
+        if ((self#streetAddresses) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
-        if ((streetAddresses#size ()) < 1) then begin
+        if (((self#streetAddresses)#size ()) < 1) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         true
         end
-        with Java_return value -> Obj.obj value
+        with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
     method validationInfo () : string =
         begin
         "No Billing Addresses to display.<br />"
-        end
+        end [@@warning "-7"]
     
 
-    method toValidationInfoDoc () =
+    method toValidationInfoDoc : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic 0)
-        end
+        (Obj.magic ((Obj.magic 0)))
+        end [@@warning "-7"]
     
 
-    method toValidationInfoNode (_document) =
+    method toValidationInfoNode : 'any1 'return. 'any1 -> 'return = fun (_document) ->
         begin
-        (Obj.magic 0)
-        end
+        (Obj.magic ((Obj.magic 0)))
+        end [@@warning "-7-20"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
+        end [@@warning "-7"]
 
     initializer
       begin
@@ -67,5 +74,6 @@ class validationView ((transformInfoInterface : TransformInfoInterface.transform
         (* super(...) is the inherit clause *) ()
       end
   end
+let () = java_register_constructor "ValidationView" (fun arguments -> Obj.repr (new validationView (Obj.obj arguments)))
 
 

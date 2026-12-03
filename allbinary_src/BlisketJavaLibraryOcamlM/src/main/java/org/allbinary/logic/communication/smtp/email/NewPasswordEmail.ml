@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.smtp.info.EmailInfo *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class newPasswordEmail ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (userInterface_arg : UserInterface.userInterface), (newPassword_arg : string)) =
   object (self)
@@ -59,8 +61,8 @@ class newPasswordEmail ((abeClientInformation_arg : AbeClientInformationInterfac
     method notifyStoreAdmin () : unit =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ("notifyStoreAdmin", self, "notifyStoreAdmin"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ("notifyStoreAdmin", (Obj.magic self), "notifyStoreAdmin"))
             end;
             let emailSubject : string ref = ref (("New Password For User: " ^ java_string_of (Obj.repr ((userInterface#getUserName ()))))) in ();
             let emailBody : string ref = ref (("New Password: " ^ newPassword)) in ();
@@ -69,8 +71,8 @@ class newPasswordEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             let adminUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((AdminUserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, (UserEmailEventNameData.get_nEWPASSWORD ()))) :> UserEmailEventHandler.userEmailEventHandler)) in ();
             ignore (!adminUserEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_nEWPASSWORD ()), !emailInfo))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "emailAdmin", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "emailAdmin", e))
             end
         end)
         end
@@ -79,8 +81,8 @@ class newPasswordEmail ((abeClientInformation_arg : AbeClientInformationInterfac
     method notifyUser () : unit =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Email User", self, "notifyUser()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Email User", (Obj.magic self), "notifyUser()"))
             end;
             let subject : string ref = ref ("New Password") in ();
             let body : string ref = ref (("New Password: " ^ newPassword)) in ();
@@ -89,8 +91,8 @@ class newPasswordEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((UserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, (UserEmailEventNameData.get_nEWPASSWORD ()), userInterface)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
             ignore (!userEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_nEWPASSWORD ()), !emailInfo))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "notifyUser", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "notifyUser", e))
             end;
             raise e
         end)

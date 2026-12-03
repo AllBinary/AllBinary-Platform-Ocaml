@@ -38,6 +38,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class simpleStateTaxModule () =
   object (self)
@@ -77,9 +79,9 @@ class simpleStateTaxModule () =
         storeFrontInterface <- (Obj.magic storeFrontInterface_arg);
         let fileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((java_string_of (Obj.repr (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH))) ^ (storeFrontInterface#getName ())) ^ sTATETAXPATH), sTATETAXFILE)) :> AbPath.abPath)) in ();
         let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get (!fileAbPath))) in ();
-        document <- Obj.repr ((DomDocumentHelper.create (!data)));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAX)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Tax Doc: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), self, "getTaxRate"))
+        document <- Obj.repr ((DomDocumentHelper.create_j1_String (!data)));
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Tax Doc: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), "getTaxRate"))
         end;
         let state : string ref = ref ((streetAddress#getState ())) in ();
         let country : string ref = ref ((streetAddress#getCountry ())) in ();
@@ -89,13 +91,13 @@ class simpleStateTaxModule () =
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
             let taxNodeChildren : Obj.t ref = ref ((Obj.repr ((Obj.magic !node)#getChildNodes ()))) in ();
             let streetAddressNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_nAME ()), (Obj.magic !taxNodeChildren))))) in ();
-            let taxableStreetAddress : StreetAddress.streetAddress ref = ref (((new StreetAddress.streetAddress ((Obj.magic !streetAddressNode))) :> StreetAddress.streetAddress)) in ();
+            let taxableStreetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_Node ((Obj.magic !streetAddressNode))) :> StreetAddress.streetAddress)) in ();
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
             if (((not (!stringValidationUtil#isEmpty (!country))) && (not (!stringValidationUtil#isEmpty ((!taxableStreetAddress#getCountry ()))))) && ((String.compare !country ((!taxableStreetAddress#getCountry ()))) == 0)) then begin
                 if (((!state <> (Obj.magic 0)) && ((!taxableStreetAddress#getState ()) != (Obj.magic 0))) && ((String.compare !state ((!taxableStreetAddress#getState ()))) == 0)) then begin
                     let rateNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TaxData.get_rATE ()), (Obj.magic !taxNodeChildren))))) in ();
-                    let taxRate : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !rateNode)))) in ();
-                    let taxRateFloat : float ref = ref (((!taxRate#floatValue ()) *. .01)) in ();
+                    let taxRate : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !rateNode)))) in ();
+                    let taxRateFloat : float ref = ref (((java_double_value (Obj.repr !taxRate)) *. .01)) in ();
                     raise (Java_return (Obj.repr (!taxRateFloat)))
                 end
             end
@@ -115,9 +117,9 @@ class simpleStateTaxModule () =
             storeFrontInterface <- (Obj.magic storeFrontInterface_arg);
             let fileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((java_string_of (Obj.repr (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH))) ^ (storeFrontInterface#getName ())) ^ sTATETAXPATH), sTATETAXFILE)) :> AbPath.abPath)) in ();
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get (!fileAbPath))) in ();
-            document <- Obj.repr ((DomDocumentHelper.create (!data)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAX)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Tax Doc: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), self, commonStrings#iS_VALID))
+            document <- Obj.repr ((DomDocumentHelper.create_j1_String (!data)));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Tax Doc: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), commonStrings#iS_VALID))
             end;
             let country : string ref = ref ((streetAddress#getCountry ())) in ();
             let rootNode : Obj.t ref = ref ((Obj.repr (((Obj.magic document)#getElementsByTagName ((TransformInfoObjectConfigData.getInstance ())#nAME))#item (0)))) in ();
@@ -126,7 +128,7 @@ class simpleStateTaxModule () =
                 let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
                 let taxNodeChildren : Obj.t ref = ref ((Obj.repr ((Obj.magic !node)#getChildNodes ()))) in ();
                 let streetAddressNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_nAME ()), (Obj.magic !taxNodeChildren))))) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAX)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append ("StreetAddress Node: "));
                     ignore (!stringBuffer#append (((Obj.magic !streetAddressNode)#getNodeName ())));
@@ -134,11 +136,11 @@ class simpleStateTaxModule () =
                     ignore (!stringBuffer#append (((Obj.magic !streetAddressNode)#getNodeValue ())));
                     ignore (!stringBuffer#append (" Number Of Children: "));
                     ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((((Obj.magic !streetAddressNode)#getChildNodes ())#getLength ()))))));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, commonStrings#iS_VALID))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), commonStrings#iS_VALID))
                 end;
-                let taxableStreetAddress : StreetAddress.streetAddress ref = ref (((new StreetAddress.streetAddress ((Obj.magic !streetAddressNode))) :> StreetAddress.streetAddress)) in ();
+                let taxableStreetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_Node ((Obj.magic !streetAddressNode))) :> StreetAddress.streetAddress)) in ();
                 let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-                if (((not (!stringValidationUtil#isEmpty (!country))) && (not (!stringValidationUtil#isEmpty ((!taxableStreetAddress#getCountry ()))))) && (((!taxableStreetAddress#getCountry ())#compareTo (aLL)) == 0)) then begin
+                if (((not (!stringValidationUtil#isEmpty (!country))) && (not (!stringValidationUtil#isEmpty ((!taxableStreetAddress#getCountry ()))))) && ((String.compare (!taxableStreetAddress#getCountry ()) (aLL)) == 0)) then begin
                     raise (Java_return (Obj.repr (true)))
                 end;
                 if (((not (!stringValidationUtil#isEmpty (!country))) && (not (!stringValidationUtil#isEmpty ((!taxableStreetAddress#getCountry ()))))) && ((String.compare !country ((!taxableStreetAddress#getCountry ()))) == 0)) then begin
@@ -150,8 +152,8 @@ class simpleStateTaxModule () =
             done;
             false
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate", self, commonStrings#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), commonStrings#iS_VALID, e))
             end;
             false
         end)

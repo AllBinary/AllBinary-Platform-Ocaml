@@ -202,6 +202,15 @@ class runnableCanvas (commandListener, (childNameList : BasicArrayList.basicArra
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "showNotify", e))
         end)
         end [@@warning "-7"]
+
+    method showNotify_j0 () : unit =
+        begin
+        (try
+            (self#stopWaiting ())
+        with e -> begin
+            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "showNotify", e))
+        end)
+        end [@@warning "-7"]
     
 
     method stopWaiting () : unit =

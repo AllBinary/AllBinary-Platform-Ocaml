@@ -21,12 +21,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration *)
 
 
-let getChangeEvent : 'any1. 'any1 -> InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent = fun (inputAutomationModuleInterface) ->
+let getChangeEvent : 'any1 'return. 'any1 -> 'return = fun (inputAutomationModuleInterface) ->
         let inputAutomationModuleInterface = Obj.repr inputAutomationModuleInterface in
         begin
-        let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((new InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ((Obj.magic inputAutomationModuleInterface))) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
+        let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((InputAutomationModuleConfiguration.new_inputAutomationModuleConfiguration_1 ((Obj.magic inputAutomationModuleInterface))) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
         let inputAutomationConfigurationModuleChangeEvent : InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent ref = ref (((new InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent (!inputAutomationModuleConfiguration)) :> InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent)) in ();
-        (!inputAutomationConfigurationModuleChangeEvent :> InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent)
+        (Obj.magic (!inputAutomationConfigurationModuleChangeEvent))
         end [@@warning "-20"]
 
 let () = java_register_static "InputAutomationConfigurationUtil.getChangeEvent" (fun arguments -> Obj.repr (getChangeEvent (Obj.obj arguments)))

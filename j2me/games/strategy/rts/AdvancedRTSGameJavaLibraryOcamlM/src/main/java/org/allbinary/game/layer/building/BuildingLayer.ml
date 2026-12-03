@@ -63,6 +63,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListS *)
 (* import org.allbinary.game.multiplayer.layer.RemoteInfo *)
 (* import org.allbinary.util.ABHashtable *)
+(* import org.allbinary.animation.RotationAnimation *)
 
 
 let getStaticType () : int =
@@ -71,9 +72,9 @@ let getStaticType () : int =
         end
 
 let () = java_register_static "BuildingLayer.getStaticType" (fun arguments -> Obj.repr (getStaticType (Obj.obj arguments)))
-class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperties : AdvancedRTSProperties.advancedRTSProperties), groupInterface, (rootName : string), (name : string), (healthInterface : Health.health), (rtsFormInput : RTSFormInput.rTSFormInput), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), rectangle, (x : int), (y : int)) =
+class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperties : AdvancedRTSProperties.advancedRTSProperties), (groupInterface : Group.group array), (rootName : string), (name : string), (healthInterface : Health.health), (rtsFormInput : RTSFormInput.rTSFormInput), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x : int), (y : int)) =
   object (self)
-    inherit AdvancedRTSGameLayer.advancedRTSGameLayer (remoteInfo, (NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()), advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, (new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ())) as super
+    inherit AdvancedRTSGameLayer.advancedRTSGameLayer (remoteInfo, ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) : NullPathFindingLayer.nullPathFindingLayer :> PathFindingLayerInterface.pathFindingLayerInterface), advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, ((new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ()) : TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition :> ViewPositionBase.viewPositionBase)) as super
     val mutable buildingLevelCost : int = 0
     method buildingLevelCost = buildingLevelCost
     method set_buildingLevelCost value' = buildingLevelCost <- value'
@@ -128,7 +129,7 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         let rtsPlayerLayerInterface = Obj.repr rtsPlayerLayerInterface in
         begin
         ignore (super#construct ((Obj.magic rtsPlayerLayerInterface)));
-        ignore ((TrackingEventHandler.getInstance ())#addListenerInterface (self))
+        ignore ((TrackingEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
         end [@@warning "-7-20"]
     
 
@@ -141,7 +142,7 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
                 ignore (!layerInterface#onMovementFound (trackingEvent))
             end
         with e -> begin
-            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, "onMovement", e))
+            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "onMovement", e))
         end)
         end [@@warning "-7-20"]
     
@@ -194,7 +195,7 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
     method getDowngradeCost () : int =
         begin
         let downgradeCost : int ref = ref (((RTSLayerUtil.getInstance ())#getCostExponential ((java_to_int (Obj.repr ((((((self#getLevel ()) - 1)) * (self#getBuildingLevelCost ()))))))))) in ();
-        ignore ((self#logUtil)#putF (("Cost: " ^ java_string_of (Obj.repr (!downgradeCost))), self, "getDowngradeCost"));
+        ignore ((self#logUtil)#putF (("Cost: " ^ java_string_of (Obj.repr (!downgradeCost))), (Obj.magic self), "getDowngradeCost"));
         ((!downgradeCost * 9) / 10)
         end [@@warning "-7"]
     
@@ -271,12 +272,12 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         let surroundGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic 0) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         for index2 = ((!occupyList#size ()) - 1) downto 0 do
-            pathsList := (new BasicArrayListD.basicArrayListD ());
+            pathsList := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
             occupyGeographicMapCellPosition := (Obj.magic (!occupyList#get (index2)));
             for index = ((!surroundList#size ()) - 1) downto 0 do
                 surroundGeographicMapCellPosition := (Obj.magic (!surroundList#get (index)));
                 if ((Obj.repr (!geographicMapDirectionUtil#getEightDirectionFromCellPositionToAdjacentCellPosition (!surroundGeographicMapCellPosition, !occupyGeographicMapCellPosition))) != (Obj.repr !nO_DIRECTION)) then begin
-                    list := (new BasicArrayListS.basicArrayListS (1));
+                    list := ((new BasicArrayListS.basicArrayListS (1)) :> BasicArrayList.basicArrayList);
                     ignore (!list#add (!surroundGeographicMapCellPosition));
                     ignore (!pathsList#add (!list))
                 end
@@ -286,17 +287,17 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         end [@@warning "-7"]
     
 
-    method getMoveOutOfBuildAreaPath : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (geographicMapCellPosition) ->
+    method getMoveOutOfBuildAreaPath : 'any1 'return. 'any1 -> 'return = fun (geographicMapCellPosition) ->
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
         begin
         let pathsList : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((Obj.magic pathsHashtable)#get ((Obj.magic geographicMapCellPosition)))) :> BasicArrayList.basicArrayList)) in ();
-        (!pathsList :> BasicArrayList.basicArrayList)
+        (Obj.magic (!pathsList))
         end [@@warning "-7-20"]
     
 
-    method getEndGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getEndGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
-        (((self#geographicMapCellPositionAreaBase)#getSurroundingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)
+        (Obj.magic (((self#geographicMapCellPositionAreaBase)#getSurroundingGeographicMapCellPositionList ())))
         end [@@warning "-7"]
     
 
@@ -356,8 +357,8 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         begin
         ignore (super#setDestroyed (destroyed));
         if (self#isDestroyed ()) then begin
-            ignore ((DropCellPositionHistory.getInstance ())#removeAll (self));
-            ignore ((TrackingEventHandler.getInstance ())#removeListener (self));
+            ignore ((DropCellPositionHistory.getInstance ())#removeAll ((Obj.magic self)));
+            ignore ((TrackingEventHandler.getInstance ())#removeListener ((Obj.magic self)));
             if local then begin
                 (self#removeVisibility ())
             end;
@@ -381,25 +382,37 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         end [@@warning "-7"]
     
 
-    method createHudPaintable () : SelectionHudPaintable.selectionHudPaintable =
+    method createHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         let buildingInfoHudPaintable : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "BuildingInfoHudPaintable.getInstance" (Obj.repr ()))))) in ();
         ignore ((Obj.magic !buildingInfoHudPaintable)#setBasicColorP (((self#allBinaryGameLayerManagerP)#getForegroundBasicColor ())));
-        ignore ((Obj.magic !buildingInfoHudPaintable)#setRtsLayer (self));
-        ((Obj.magic !buildingInfoHudPaintable) :> SelectionHudPaintable.selectionHudPaintable)
+        ignore ((Obj.magic !buildingInfoHudPaintable)#setRtsLayer ((Obj.magic self)));
+        (Obj.magic ((Obj.magic !buildingInfoHudPaintable)))
         end [@@warning "-7"]
     
 
-    method getHudPaintable () : SelectionHudPaintable.selectionHudPaintable =
+    method getHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         let buildingInfoHudPaintable : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "BuildingInfoHudPaintable.getInstance" (Obj.repr ()))))) in ();
-        ((Obj.magic !buildingInfoHudPaintable) :> SelectionHudPaintable.selectionHudPaintable)
+        (Obj.magic ((Obj.magic !buildingInfoHudPaintable)))
         end [@@warning "-7"]
     
 
     method getType () : int =
         begin
         (getStaticType ())
+        end [@@warning "-7"]
+    
+
+    method getRotationAnimationInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getRotationAnimationInterface ())))
+        end [@@warning "-7"]
+    
+
+    method setFrame ((index : int)) : unit =
+        begin
+        ignore (super#setFrame (index))
         end [@@warning "-7"]
 
     initializer
@@ -418,27 +431,27 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         ();
         (* super(...) is the inherit clause *) ();
         ignore (self#setCollidableInferface ((new CollidableRTSBehavior.collidableRTSBehavior (true))));
-        ignore ((self#getWaypointBehavior ())#setWaypoint ((new Waypoint.waypoint (self, (SelectSound.getInstance ())))));
-        damageFloaters <- (buildingPropertiesFactory#getDamageFloaters (self));
-        damageFloatersPaintableInterface <- buildingPropertiesFactory#damageFloatersPaintableInterface;
-        healthBar <- (buildingPropertiesFactory#getHealthBar (self));
+        ignore ((self#getWaypointBehavior ())#setWaypoint ((Obj.obj (java_new "Waypoint" (Obj.repr ((Obj.magic self), (SelectSound.getInstance ())))))));
+        damageFloaters <- (buildingPropertiesFactory#getDamageFloaters ((Obj.magic self)));
+        damageFloatersPaintableInterface <- (Obj.magic buildingPropertiesFactory)#damageFloatersPaintableInterface;
+        healthBar <- (buildingPropertiesFactory#getHealthBar ((Obj.magic self)));
         pathsHashtable <- Obj.repr ((buildingPropertiesFactory#getHashtable ()));
         ignore (self#setMaxLevel (30));
         (self#setProductivity (1));
         (self#setEfficiency ((self#calculateEfficiency ())));
-        efficiencyPerLevel <- (buildingPropertiesFactory#getEfficiencyPerLevel (self));
+        efficiencyPerLevel <- (buildingPropertiesFactory#getEfficiencyPerLevel ((Obj.magic self)));
         efficiency <- efficiencyPerLevel;
         (self#generateMoveOutOfBuildAreaPaths ());
-        trackingEvent <- (buildingPropertiesFactory#getTrackingEvent (self))
+        trackingEvent <- (buildingPropertiesFactory#getTrackingEvent ((Obj.magic self)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "BuildingLayer" (fun arguments -> Obj.repr (new buildingLayer (Obj.obj arguments)))
 
-let createSimulated () =
+let createSimulated : 'return. unit -> 'return = fun () ->
         begin
         let nullAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface ref = ref (((NullAnimationFactory.getFactoryInstance ()) :> AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface)) in ();
         let nullIndexedAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface ref = ref (((NullIndexedAnimationFactory.getFactoryInstance ()) :> AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface)) in ();
-        (new buildingLayer ((Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (Obj.magic (java_call_static "SimulatedBuildingPropertiesFactory.getInstance" (Obj.repr ()))), (AdvancedRTSProperties.createPropertiesSimulated ()), (GroupFactory.getInstance ())#nULL_GROUP_ARRAY, (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, (Health.get_nULL_HEALTH ()), (NullRTSFormInputFactory.getInstance ()), !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, (NullIndexedAnimationFactory.getFactoryInstance ()), (RectangleFactory.get_sINGLETON ()), 0, 0))
+        (Obj.magic ((new buildingLayer ((Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (Obj.magic (java_call_static "SimulatedBuildingPropertiesFactory.getInstance" (Obj.repr ()))), (AdvancedRTSProperties.createPropertiesSimulated ()), (GroupFactory.getInstance ())#nULL_GROUP_ARRAY, (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, (Health.get_nULL_HEALTH ()), (NullRTSFormInputFactory.getInstance ()), !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, (NullIndexedAnimationFactory.getFactoryInstance ()), (RectangleFactory.get_sINGLETON ()), 0, 0))))
         end
 let () = java_register_static "BuildingLayer.createSimulated" (fun arguments -> Obj.repr (createSimulated (Obj.obj arguments)))
 

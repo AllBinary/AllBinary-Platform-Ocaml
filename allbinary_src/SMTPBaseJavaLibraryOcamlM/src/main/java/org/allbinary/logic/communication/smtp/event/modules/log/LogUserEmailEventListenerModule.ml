@@ -20,6 +20,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.communication.smtp.event.EmailEvent *)
 (* import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class logUserEmailEventListenerModule () =
   object (self)
@@ -32,9 +34,9 @@ class logUserEmailEventListenerModule () =
     method onEmailSendRequest : 'any1. 'any1 -> unit = fun (userEmailInfoEvent) ->
         let userEmailInfoEvent = Obj.repr userEmailInfoEvent in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let message : string ref = ref (("Logging EmailEvent - Temporary Listener for debugging.\n\n" ^ (java_string_of (Obj.repr (Obj.magic userEmailInfoEvent))))) in ();
-            ignore ((Obj.magic logUtil)#putF (!message, self, "onEmailSendRequest"))
+            ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "onEmailSendRequest"))
         end
         end [@@warning "-20"]
 

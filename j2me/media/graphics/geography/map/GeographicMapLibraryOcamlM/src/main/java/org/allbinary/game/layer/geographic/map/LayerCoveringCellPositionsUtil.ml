@@ -30,17 +30,17 @@ class layerCoveringCellPositionsUtil () =
     method set_cellPositionsUtil value' = cellPositionsUtil <- value'
     
 
-    method getAllXY : 'any1 'any2 'any5. 'any1 * 'any2 * int * int * 'any5 -> BasicArrayList.basicArrayList = fun (geographicMapInterface, layerInterface, (x : int), (y : int), reusableList) ->
+    method getAllXY : 'any1 'any2 'any5 'return. 'any1 * 'any2 * int * int * 'any5 -> 'return = fun (geographicMapInterface, layerInterface, (x : int), (y : int), reusableList) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         let layerInterface = Obj.repr layerInterface in
         let reusableList = Obj.repr reusableList in
         begin
         let topLeftGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((Obj.magic geographicMapInterface)#getCellPositionAtXY (x, y)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        ((self#getAll ((Obj.magic geographicMapInterface), !topLeftGeographicMapCellPosition, (Obj.magic layerInterface), (Obj.magic reusableList))) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((self#getAll ((Obj.magic geographicMapInterface), !topLeftGeographicMapCellPosition, (Obj.magic layerInterface), (Obj.magic reusableList)))))
         end [@@warning "-20"]
     
 
-    method getAll : 'any1 'any2 'any3 'any4. 'any1 * 'any2 * 'any3 * 'any4 -> BasicArrayList.basicArrayList = fun (geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList) ->
+    method getAll : 'any1 'any2 'any3 'any4 'return. 'any1 * 'any2 * 'any3 * 'any4 -> 'return = fun (geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         let topLeftGeographicMapCellPosition = Obj.repr topLeftGeographicMapCellPosition in
         let layerInterface = Obj.repr layerInterface in
@@ -55,7 +55,7 @@ class layerCoveringCellPositionsUtil () =
         if (!rows = 0) then begin
             rows := 1
         end;
-        ((cellPositionsUtil#getAll ((Obj.magic geographicMapInterface), (Obj.magic topLeftGeographicMapCellPosition), !columns, !rows, (Obj.magic reusableList))) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((cellPositionsUtil#getAll ((Obj.magic geographicMapInterface), (Obj.magic topLeftGeographicMapCellPosition), !columns, !rows, (Obj.magic reusableList)))))
         end [@@warning "-20"]
 
     initializer
@@ -70,9 +70,9 @@ let instance = (new layerCoveringCellPositionsUtil ())
 let get_instance () = instance
 let () = java_register_static "LayerCoveringCellPositionsUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "LayerCoveringCellPositionsUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -32,6 +32,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory *)
 (* import org.allbinary.logic.StdUtil *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class updateOrderHelper ((_hashMap : java_hash_map), pageContext) =
   object (self)
@@ -241,14 +243,14 @@ class updateOrderHelper ((_hashMap : java_hash_map), pageContext) =
             ignore (!orderHashMap#put ((OrderData.get_sTORECANCELCOMMENT ()), storeCancelComment));
             ignore (!whereHashMap#put ((OrderData.get_iD ()), orderId));
             ignore ((OrderHistoryEntityFactory.getInstance ())#update (!whereHashMap, !orderHashMap));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "update()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "update()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to update order table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "update()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
             end;
             !error
         end)

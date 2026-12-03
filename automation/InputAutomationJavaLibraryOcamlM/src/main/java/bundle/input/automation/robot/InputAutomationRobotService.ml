@@ -27,9 +27,9 @@ class inputAutomationRobotService ((inputRobotInterfaceArray_arg : InputRobotInt
     
     
 
-    method getInputRobotInterfaceArray () : InputRobotInterface.inputRobotInterface array =
+    method getInputRobotInterfaceArray : 'return. unit -> 'return = fun () ->
         begin
-        inputRobotInterfaceArray
+        (Obj.magic (inputRobotInterfaceArray))
         end
     
 

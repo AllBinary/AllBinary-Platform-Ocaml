@@ -41,10 +41,10 @@ class nativeLibraryHelperWrapper ((libraryName_arg : string)) =
         !params.(0) <- (Obj.repr ((self#getLibraryName ())));
         let classes : string array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
         !classes.(0) <- (java_get_class (Obj.repr (self#getLibraryName ())));
-        loader <- Obj.repr ((new NativeLibraryClassLoader.nativeLibraryClassLoader (((java_get_class (Obj.repr self))#getClassLoader ()))));
+        loader <- Obj.repr ((new NativeLibraryClassLoader.nativeLibraryClassLoader ((Obj.magic java_null))));
         let myClass : string ref = ref (((Obj.magic loader)#loadClass ("dynamic.NativeLibraryHelper"))) in ();
         let constructor : Obj.t ref = ref ((Obj.repr (!myClass#getConstructor (!classes)))) in ();
-        anyType <- ((Obj.magic !constructor)#newInstance (!params));
+        anyType <- (Obj.repr (((Obj.magic !constructor)#newInstance (!params))));
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr anyType))#getMethod (!commonStrings#lOAD, (Obj.magic 0))))) in ();
         ignore ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0)))
@@ -53,7 +53,7 @@ class nativeLibraryHelperWrapper ((libraryName_arg : string)) =
 
     method unload () : unit =
         begin
-        anyType <- (Obj.magic 0);
+        anyType <- (Obj.repr ((Obj.magic 0)));
         loader <- Obj.repr ((Obj.magic 0));
         ignore (Gc.full_major ());
         ignore (Gc.full_major ())

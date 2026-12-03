@@ -32,6 +32,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap *)
 (* import org.allbinary.util.ABHashtable *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "RTSLayerUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "RTSLayerUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class rTSLayerUtil () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -45,7 +50,7 @@ class rTSLayerUtil () =
     method set_mAX_RELOAD_TIME value' = mAX_RELOAD_TIME <- value'
     
 
-    method createWeaponProperties : 'any1. 'any1 * int * int -> WeaponProperties.weaponProperties = fun (weaponProperties, (currentLevel : int), (lastLevel : int)) ->
+    method createWeaponProperties : 'any1 'return. 'any1 * int * int -> 'return = fun (weaponProperties, (currentLevel : int), (lastLevel : int)) ->
         let weaponProperties = Obj.repr weaponProperties in
         begin
         let reloadTime : int ref = ref (((Obj.magic weaponProperties)#getReloadTime ())) in ();
@@ -55,7 +60,7 @@ class rTSLayerUtil () =
             reloadTime := (!reloadTime - 50)
         end;
         let newWeaponProperties : WeaponProperties.weaponProperties ref = ref (((new WeaponProperties.weaponProperties (!reloadTime, ((Obj.magic weaponProperties)#getTargetingTime ()), (((Obj.magic weaponProperties)#getSpeed ())#getUnscaled ()), ((((Obj.magic weaponProperties)#getDamage ()) / lastLevel) * currentLevel), ((Obj.magic weaponProperties)#getDissipation ()))) :> WeaponProperties.weaponProperties)) in ();
-        (!newWeaponProperties :> WeaponProperties.weaponProperties)
+        (Obj.magic (!newWeaponProperties))
         end [@@warning "-20"]
     
 
@@ -141,7 +146,7 @@ class rTSLayerUtil () =
             downgradeCost := (!downgradeCost + ((!currentWeaponCost - !downgradeWeaponCost)))
         done;
         downgradeCost := ((!downgradeCost * 9) / 10);
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Total Cost: "))#appendint (!downgradeCost)))), self, "getDowngradeCost"));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Total Cost: "))#appendint (!downgradeCost)))), (Obj.magic self), "getDowngradeCost"));
         !downgradeCost
         end [@@warning "-20"]
     
@@ -163,7 +168,7 @@ class rTSLayerUtil () =
             currentWeaponCost := (self#getWeaponPropertiesCost (!weaponProperties));
             upgradeCost := (!upgradeCost + ((!upgradedWeaponCost - !currentWeaponCost)))
         done;
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Total Cost: "))#appendint (!upgradeCost)))), self, "getUpgradeCost"));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Total Cost: "))#appendint (!upgradeCost)))), (Obj.magic self), "getUpgradeCost"));
         !upgradeCost
         end [@@warning "-20"]
     
@@ -202,14 +207,12 @@ class rTSLayerUtil () =
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayerUtil" (fun arguments -> Obj.repr (new rTSLayerUtil (Obj.obj arguments)))
 
-let instance = (new rTSLayerUtil ())
-let get_instance () = instance
-let () = java_register_static "RTSLayerUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "RTSLayerUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new rTSLayerUtil ())))
 
 

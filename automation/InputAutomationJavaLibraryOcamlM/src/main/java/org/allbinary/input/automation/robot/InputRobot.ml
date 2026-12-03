@@ -64,21 +64,53 @@ class inputRobot (graphicsDevice) =
         let point : Obj.t ref = ref ((Obj.repr (PointHelper.getCenterPoint ((Obj.magic rectangle))))) in ();
         ignore ((Obj.magic robot)#mouseMove (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
         let message : string ref = ref ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint ((java_to_int (Obj.repr ((Obj.magic !point)#x)))))#append (" y: "))#appendint ((java_to_int (Obj.repr ((Obj.magic !point)#y)))))#append (" in the middle of: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic rectangle)))))))) in ();
-        ignore ((Obj.magic logUtil)#putF (!message, self, "moveMouseToTarget"))
+        ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "moveMouseToTarget"))
+        end [@@warning "-20"]
+
+    method mouseMoveToTarget_j3 : 'any1. 'any1 * int * int -> unit = fun (rectangle, (x : int), (y : int)) ->
+        let rectangle = Obj.repr rectangle in
+        begin
+        let point : Obj.t ref = ref ((Obj.repr (PointHelper.getCenterPoint ((Obj.magic rectangle))))) in ();
+        ignore ((Obj.magic robot)#mouseMove (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
+        let message : string ref = ref ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint ((java_to_int (Obj.repr ((Obj.magic !point)#x)))))#append (" y: "))#appendint ((java_to_int (Obj.repr ((Obj.magic !point)#y)))))#append (" in the middle of: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic rectangle)))))))) in ();
+        ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "moveMouseToTarget"))
         end [@@warning "-20"]
     
 
-    method mouseMove : 'any1. 'any1 -> unit = fun (point) ->
+    method mouseMove_j1 : 'any1. 'any1 -> unit = fun (point) ->
         let point = Obj.repr point in
         begin
-        (self#mouseMove ((Obj.magic point)#x, (Obj.magic point)#y))
+        (self#mouseMove_j2 ((Obj.magic point)#x, (Obj.magic point)#y))
         end [@@warning "-20"]
     
 
-    (* Java overload mouseMove(INT, INT) is not converted: OCaml has one method per name *)
+    method mouseMove ((x : int), (y : int)) : unit =
+        begin
+        ignore ((Obj.magic robot)#mouseMove (x, y));
+        let message : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint (x))#append (" y: "))#appendint (y))))) in ();
+        ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "moveMouse"))
+        end
+
+    method mouseMove_j2 ((x : int), (y : int)) : unit =
+        begin
+        ignore ((Obj.magic robot)#mouseMove (x, y));
+        let message : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint (x))#append (" y: "))#appendint (y))))) in ();
+        ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "moveMouse"))
+        end
+
+    method mouseMove_j2_int_int ((x : int), (y : int)) : unit =
+        begin
+        ignore ((Obj.magic robot)#mouseMove (x, y));
+        let message : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint (x))#append (" y: "))#appendint (y))))) in ();
+        ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "moveMouse"))
+        end
     
 
-    (* Java overload mouseMoveToTarget(Rectangle) is not converted: OCaml has one method per name *)
+    method mouseMoveToTarget_j1 : 'any1. 'any1 -> unit = fun (rectangle) ->
+        let rectangle = Obj.repr rectangle in
+        begin
+        (self#mouseMoveToTarget_j3 ((Obj.magic rectangle), 0, 0))
+        end [@@warning "-20"]
     
 
     method createScreenCapture : 'any1 'return. 'any1 -> 'return = fun (screenRect) ->
@@ -124,7 +156,10 @@ class inputRobot (graphicsDevice) =
         end
     
 
-    (* Java overload mouseMove(Integer, Integer) is not converted: OCaml has one method per name *)
+    method mouseMove_j2_Integer_Integer ((x : int), (y : int)) : unit =
+        begin
+        ignore ((Obj.magic robot)#mouseMove (x, y))
+        end
     
 
     method mousePress ((buttons : int)) : unit =

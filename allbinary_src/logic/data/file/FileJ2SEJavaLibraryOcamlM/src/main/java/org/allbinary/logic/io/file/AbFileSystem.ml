@@ -61,10 +61,34 @@ class abFileSystem () =
         with Java_return value -> Obj.obj value
     
 
-    (* Java overload readAsString(String) is not converted: OCaml has one method per name *)
+    method readAsString_j1 ((fileName : string)) : string =
+        begin
+        let bytes : int array ref = ref ((Array.make (1000000) 0)) in ();
+        (self#readAsString_j2 (fileName, !bytes))
+        end
     
 
     method readAsString ((fileName : string), (bytes : int array)) : string =
+        try
+        begin
+        let closeable : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) in ();
+        Fun.protect ~finally:(fun () -> 
+            ignore (self#close (!closeable))
+        ) (fun () -> (try
+            let idFile : Obj.t ref = ref ((Obj.repr (new java_file_input_stream (Obj.repr (fileName))))) in ();
+            closeable := (Obj.repr ((Obj.magic !idFile)));
+            let size : int ref = ref (((Obj.magic !idFile)#read (bytes))) in ();
+            if (!size > 0) then begin
+                raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr (bytes, 0, !size)))))))
+            end
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "readAsString", e))
+        end));
+        (StringUtil.getInstance ())#eMPTY_STRING
+        end
+        with Java_return value -> Obj.obj value
+
+    method readAsString_j2 ((fileName : string), (bytes : int array)) : string =
         try
         begin
         let closeable : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) in ();

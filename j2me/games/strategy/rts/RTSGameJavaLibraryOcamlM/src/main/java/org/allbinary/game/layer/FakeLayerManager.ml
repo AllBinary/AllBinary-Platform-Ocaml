@@ -28,34 +28,34 @@ class fakeLayerManager ((gameInfo : GameInfo.gameInfo)) =
     val mutable geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array = (Obj.magic 0)
     method geographicMapInterfaceArray = geographicMapInterfaceArray
     method set_geographicMapInterfaceArray value' = geographicMapInterfaceArray <- value'
-    val mutable geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array = (Obj.magic 0)
-    method geographicMapCellTypeArray = geographicMapCellTypeArray
-    method set_geographicMapCellTypeArray value' = geographicMapCellTypeArray <- value'
+    val mutable cachedGeographicMapCellTypes : GeographicMapCellType.geographicMapCellType array = (Obj.magic 0)
+    method cachedGeographicMapCellTypes = cachedGeographicMapCellTypes
+    method set_cachedGeographicMapCellTypes value' = cachedGeographicMapCellTypes <- value'
     
     
 
-    method getGeographicMapInterface () : BasicGeographicMap.basicGeographicMap array =
+    method getGeographicMapInterface : 'return. unit -> 'return = fun () ->
         begin
-        geographicMapInterfaceArray
+        (Obj.magic (geographicMapInterfaceArray))
         end [@@warning "-7"]
     
 
     method setGeographicMapInterface ((geographicMapInterfaceArray_arg : BasicGeographicMap.basicGeographicMap array)) : unit =
         begin
         geographicMapInterfaceArray <- geographicMapInterfaceArray_arg;
-        geographicMapCellTypeArray <- (Array.make ((Array.length geographicMapInterfaceArray)) (Obj.magic 0))
+        cachedGeographicMapCellTypes <- (Array.make ((Array.length geographicMapInterfaceArray)) (Obj.magic 0))
         end [@@warning "-7"]
     
 
-    method geographicMapCellTypeArray () : GeographicMapCellType.geographicMapCellType array =
+    method geographicMapCellTypeArray : 'return. unit -> 'return = fun () ->
         begin
-        geographicMapCellTypeArray
+        (Obj.magic (cachedGeographicMapCellTypes))
         end [@@warning "-7"]
 
     initializer
       begin
         geographicMapInterfaceArray <- (BasicGeographicMap.get_nULL_BASIC_GEOGRAPHIC_MAP_ARRAY ());
-        geographicMapCellTypeArray <- (GeographicMapCellType.get_nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY ());
+        cachedGeographicMapCellTypes <- (GeographicMapCellType.get_nULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY ());
         ();
         (* super(...) is the inherit clause *) ()
       end

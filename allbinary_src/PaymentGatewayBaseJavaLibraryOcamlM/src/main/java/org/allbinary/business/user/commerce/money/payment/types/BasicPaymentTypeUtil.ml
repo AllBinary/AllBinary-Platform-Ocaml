@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.logic.StdUtil *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BasicPaymentTypeUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "BasicPaymentTypeUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class basicPaymentTypeUtil () =
   object
     val mutable paymentTypeVector : BasicArrayList.basicArrayList = (Obj.magic 0)
@@ -42,7 +47,7 @@ class basicPaymentTypeUtil () =
         let size : int ref = ref ((paymentTypeVector#size ())) in ();
         for i = 0 to !size - 1 do
             let paymentType : Obj.t ref = ref ((Obj.repr (Obj.magic (paymentTypeVector#get (i))))) in ();
-            if ((((Obj.magic !paymentType)#getName ())#compareTo (paymentTypeString)) == 0) then begin
+            if ((String.compare ((Obj.magic !paymentType)#getName ()) (paymentTypeString)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !paymentType))))
             end
         done;
@@ -58,7 +63,7 @@ class basicPaymentTypeUtil () =
         end [@@warning "-20"]
     
 
-    method difference : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (a_PaymentTypeVector) ->
+    method difference : 'any1 'return. 'any1 -> 'return = fun (a_PaymentTypeVector) ->
         let a_PaymentTypeVector = Obj.repr a_PaymentTypeVector in
         begin
         let diff : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -69,7 +74,7 @@ class basicPaymentTypeUtil () =
                 ignore (!diff#add ((Obj.magic !paymentType)))
             end
         done;
-        (!diff :> BasicArrayList.basicArrayList)
+        (Obj.magic (!diff))
         end [@@warning "-20"]
 
     initializer
@@ -81,15 +86,13 @@ class basicPaymentTypeUtil () =
   end
 let () = java_register_constructor "BasicPaymentTypeUtil" (fun arguments -> Obj.repr (new basicPaymentTypeUtil (Obj.obj arguments)))
 
-let instance = (new basicPaymentTypeUtil ())
-let get_instance () = instance
-let () = java_register_static "BasicPaymentTypeUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "BasicPaymentTypeUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new basicPaymentTypeUtil ())))
 
 let () =
         begin

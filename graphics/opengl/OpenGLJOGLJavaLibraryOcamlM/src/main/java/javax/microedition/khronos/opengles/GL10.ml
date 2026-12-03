@@ -2,9 +2,13 @@
 (* package javax.microedition.khronos.opengles *)
 
 open Allbinary_java [@@warning "-33"]
+(* import java.nio.Buffer *)
+(* import java.nio.FloatBuffer *)
+(* import java.nio.IntBuffer *)
 
 class virtual gL10 =
   object
+    inherit GL.gL
     method virtual glActiveTexture : int -> unit
     method virtual glAlphaFunc : int * float -> unit
     method virtual glBindTexture : int * int -> unit
@@ -23,7 +27,8 @@ class virtual gL10 =
     method virtual glCopyTexSubImage2D : int * int * int * int * int * int * int * int -> unit
     method virtual glCullFace : int -> unit
     method virtual glDeleteTextures : int * int array * int -> unit
-    (* Java overload glDeleteTextures(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method virtual glDeleteTextures_j3 : int * int array * int -> unit
+    method virtual glDeleteTextures_j2 : 'any2 . int * 'any2 -> unit
     method virtual glDepthFunc : int -> unit
     method virtual glDepthMask : bool -> unit
     method virtual glDepthRangef : float * float -> unit
@@ -37,33 +42,41 @@ class virtual gL10 =
     method virtual glFlush : unit -> unit
     method virtual glFogf : int * float -> unit
     method virtual glFogfv : int * float array * int -> unit
-    (* Java overload glFogfv(INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method virtual glFogfv_j3 : int * float array * int -> unit
+    method virtual glFogfv_j2 : 'any2 . int * 'any2 -> unit
     method virtual glFrontFace : int -> unit
     method virtual glFrustumf : float * float * float * float * float * float -> unit
     method virtual glGenTextures : int * int array * int -> unit
-    (* Java overload glGenTextures(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method virtual glGenTextures_j3 : int * int array * int -> unit
+    method virtual glGenTextures_j2 : 'any2 . int * 'any2 -> unit
     method virtual glGetError : unit -> int
     method virtual glGetIntegerv : int * int array * int -> unit
-    (* Java overload glGetIntegerv(INT, IntBuffer) is not converted: OCaml has one method per name *)
+    method virtual glGetIntegerv_j3 : int * int array * int -> unit
+    method virtual glGetIntegerv_j2 : 'any2 . int * 'any2 -> unit
     method virtual glGetString : int -> string
     method virtual glHint : int * int -> unit
     method virtual glLightModelf : int * float -> unit
     method virtual glLightModelfv : int * float array * int -> unit
-    (* Java overload glLightModelfv(INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method virtual glLightModelfv_j3 : int * float array * int -> unit
+    method virtual glLightModelfv_j2 : 'any2 . int * 'any2 -> unit
     method virtual glLightf : int * int * float -> unit
     method virtual glLightfv : int * int * float array * int -> unit
-    (* Java overload glLightfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method virtual glLightfv_j4 : int * int * float array * int -> unit
+    method virtual glLightfv_j3 : 'any3 . int * int * 'any3 -> unit
     method virtual glLineWidth : float -> unit
     method virtual glLoadIdentity : unit -> unit
     method virtual glLoadMatrixf : float array * int -> unit
-    (* Java overload glLoadMatrixf(FloatBuffer) is not converted: OCaml has one method per name *)
+    method virtual glLoadMatrixf_j2 : float array * int -> unit
+    method virtual glLoadMatrixf_j1 : 'any1 . 'any1 -> unit
     method virtual glLogicOp : int -> unit
     method virtual glMaterialf : int * int * float -> unit
     method virtual glMaterialfv : int * int * float array * int -> unit
-    (* Java overload glMaterialfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method virtual glMaterialfv_j4 : int * int * float array * int -> unit
+    method virtual glMaterialfv_j3 : 'any3 . int * int * 'any3 -> unit
     method virtual glMatrixMode : int -> unit
     method virtual glMultMatrixf : float array * int -> unit
-    (* Java overload glMultMatrixf(FloatBuffer) is not converted: OCaml has one method per name *)
+    method virtual glMultMatrixf_j2 : float array * int -> unit
+    method virtual glMultMatrixf_j1 : 'any1 . 'any1 -> unit
     method virtual glMultiTexCoord4f : int * float * float * float * float -> unit
     method virtual glNormal3f : float * float * float -> unit
     method virtual glNormalPointer : 'any3 . int * int * 'any3 -> unit
@@ -87,7 +100,8 @@ class virtual gL10 =
     method virtual glTexCoordPointer : 'any4 . int * int * int * 'any4 -> unit
     method virtual glTexEnvf : int * int * float -> unit
     method virtual glTexEnvfv : int * int * float array * int -> unit
-    (* Java overload glTexEnvfv(INT, INT, FloatBuffer) is not converted: OCaml has one method per name *)
+    method virtual glTexEnvfv_j4 : int * int * float array * int -> unit
+    method virtual glTexEnvfv_j3 : 'any3 . int * int * 'any3 -> unit
     method virtual glTexImage2D : 'any9 . int * int * int * int * int * int * int * int * 'any9 -> unit
     method virtual glTexParameterf : int * int * float -> unit
     method virtual glTexParameteri : int * int * int -> unit

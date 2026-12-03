@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual genericModuleConfigurationInterface =
   object
-    method virtual getSelectedGenericProfile : unit -> GenericProfile.genericProfile
+    method virtual getSelectedGenericProfile : 'return . unit -> 'return
     method virtual setSelectedGenericProfile : 'any1 . 'any1 -> unit
   end
 

@@ -54,7 +54,7 @@ class remoteHighScoresProcessor () =
         let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic abeClientInformation)#toHashtable ()))) in ();
         ignore ((HashtableUtil.getInstance ())#putAll (((Obj.magic gameInfo)#toHashtable ()), (Obj.magic !hashtable)));
         ignore ((Obj.magic !hashtable)#put (!gameInfoData#sOFTWARE_INFORMATION, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getSoftwareInformation ())))));
-        ignore ((Obj.magic !hashtable)#put ((Obj.magic remoteHighScores)#aSCENDING, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getAscending ())))));
+        ignore ((Obj.magic !hashtable)#put ((Obj.magic (Obj.magic remoteHighScores))#aSCENDING, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getAscending ())))));
         let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         ignore ((Obj.magic !hashtable)#put (!displayInfoSingleton#oRIENTATION, ((BooleanFactory.getInstance ())#toStringb ((!displayInfoSingleton#isPortrait ())))));
         ignore ((Obj.magic !hashtable)#put ((RemoteHighScoresData.getInstance ())#gAME_CONFIGURATION, (java_string_of (Obj.repr (GameConfigurationCentral.getInstance ())))));

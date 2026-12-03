@@ -45,7 +45,7 @@ class mIDPUtil () =
     method createImageFromInputStream : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
         let inputStream = Obj.repr inputStream in
         begin
-        (Obj.magic ((Obj.magic (java_call_static "Image.createImage" (Obj.repr ((Obj.magic inputStream)))))))
+        (Obj.magic ((Obj.magic (java_call_static "Image.createImage_j1" (Obj.repr ((Obj.magic inputStream)))))))
         end [@@warning "-20"]
     
 

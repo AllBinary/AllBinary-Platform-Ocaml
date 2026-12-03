@@ -49,15 +49,15 @@ class frameUtil () =
         begin
         let angleFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AngleFactory.getInstance" (Obj.repr ()))))) in ();
         if (!currentAngle > 359) then begin
-            currentAngle := ((!currentAngle - (Obj.magic !angleFactory)#tOTAL_ANGLE));
+            currentAngle := ((!currentAngle - (Obj.magic (Obj.magic !angleFactory))#tOTAL_ANGLE));
             while (!currentAngle > 359) do
-                currentAngle := ((!currentAngle - (Obj.magic !angleFactory)#tOTAL_ANGLE))
+                currentAngle := ((!currentAngle - (Obj.magic (Obj.magic !angleFactory))#tOTAL_ANGLE))
             done
         end;
         if (!currentAngle < 0) then begin
-            currentAngle := ((!currentAngle + (Obj.magic !angleFactory)#tOTAL_ANGLE));
+            currentAngle := ((!currentAngle + (Obj.magic (Obj.magic !angleFactory))#tOTAL_ANGLE));
             while (!currentAngle < 0) do
-                currentAngle := ((!currentAngle + (Obj.magic !angleFactory)#tOTAL_ANGLE))
+                currentAngle := ((!currentAngle + (Obj.magic (Obj.magic !angleFactory))#tOTAL_ANGLE))
             done
         end;
         !currentAngle

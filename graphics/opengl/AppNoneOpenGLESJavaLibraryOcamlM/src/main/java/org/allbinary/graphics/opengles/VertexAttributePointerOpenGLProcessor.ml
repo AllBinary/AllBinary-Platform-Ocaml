@@ -16,6 +16,7 @@
 (* package org.allbinary.graphics.opengles *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import javax.microedition.khronos.opengles.GL10 *)
 (* import org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor *)
 
@@ -42,9 +43,9 @@ let instance = (new vertexAttributePointerOpenGLProcessor ())
 let get_instance () = instance
 let () = java_register_static "VertexAttributePointerOpenGLProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "VertexAttributePointerOpenGLProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

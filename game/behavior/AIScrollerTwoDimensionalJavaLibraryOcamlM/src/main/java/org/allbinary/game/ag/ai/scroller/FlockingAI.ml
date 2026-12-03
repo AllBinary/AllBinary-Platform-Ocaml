@@ -47,7 +47,7 @@ class flockingAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLaye
         let size : int ref = ref ((!list#size ())) in ();
         let allBinaryLayer : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic 0) :> AllBinaryLayer.allBinaryLayer)) in ();
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic 0) :> AllBinaryLayer.allBinaryLayer)) in ();
-        for index = 0 to !size - 1 do
+        (try for index = 0 to !size - 1 do
             allBinaryLayer := (Obj.magic (!list#get (index)));
             if ((!allBinaryLayer#getType ()) <> (WeaponLayer.getStaticType ())) then begin
                 let distance : int ref = ref ((self#getXYDistance (!allBinaryLayer))) in ();
@@ -59,7 +59,7 @@ class flockingAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLaye
                     end
                 end
             end
-        done;
+        done with Java_break -> ());
         if (!maxDistance > allowedDistance) then begin
             if ((Obj.repr !farAllbinaryLayer) != (Obj.repr (AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()))) then begin
                 ownerLayerInterface := (self#getOwnerLayerInterface ());

@@ -23,6 +23,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.init.db.DbConnectionInfo *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.string.StringMaker *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abSqlColumn ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnectionInfo)) =
   object (self)
@@ -71,25 +73,25 @@ class abSqlColumn ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnect
                 end
             done;
             let largestAsString : string ref = ref ((java_string_of (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (!largest))))))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append ((self#sqlStrings)#sQL_STATEMENT_LABEL));
                 ignore (!stringBuffer#append (!sqlStatement));
                 ignore (!stringBuffer#append (lARGEST_INT_VALUE_IN_COLUMN));
                 ignore (!stringBuffer#append (!largestAsString));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD_GET_LARGETS_INTEGER_IN_COLUMN))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_GET_LARGETS_INTEGER_IN_COLUMN))
             end;
             !largestAsString
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ !sqlStatement), self, mETHOD_GET_LARGETS_INTEGER_IN_COLUMN, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_GET_LARGETS_INTEGER_IN_COLUMN, e))
             end;
             iNVALID_RESULT
         end)
         end [@@warning "-7"]
     
 
-    method getColumn ((columnName : string)) : BasicArrayList.basicArrayList =
+    method getColumn : 'return. string -> 'return = fun ((columnName : string)) ->
         begin
         let column : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -104,25 +106,25 @@ class abSqlColumn ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnect
                 let field : string ref = ref ((java_string_of (Obj.repr ((Obj.magic !rset)#getObject (columnName))))) in ();
                 ignore (!column#add (!field))
             done;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append ((self#sqlStrings)#sQL_STATEMENT_LABEL));
                 ignore (!stringBuffer#append (!sqlStatement));
                 ignore (!stringBuffer#append ((self#sqlStrings)#cOLUMN_VALUE));
                 ignore (!stringBuffer#append ((java_string_of (Obj.repr !column))));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD_GET_COLUMN))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_GET_COLUMN))
             end;
-            (!column :> BasicArrayList.basicArrayList)
+            (Obj.magic (!column))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ !sqlStatement), self, mETHOD_GET_COLUMN, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_GET_COLUMN, e))
             end;
-            (!column :> BasicArrayList.basicArrayList)
+            (Obj.magic (!column))
         end)
         end [@@warning "-7"]
     
 
-    method getColumnWhere ((columnName : string), (key : string), (value : string)) : BasicArrayList.basicArrayList =
+    method getColumnWhere : 'return. string * string * string -> 'return = fun ((columnName : string), (key : string), (value : string)) ->
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#append ((self#sqlStrings)#sELECT));
@@ -144,20 +146,20 @@ class abSqlColumn ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnect
                 field := (java_string_of (Obj.repr ((Obj.magic !rset)#getObject (columnName))));
                 ignore (!column#add (!field))
             done;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append ((self#sqlStrings)#sQL_STATEMENT_LABEL));
                 ignore (!stringBuffer#append (!sqlStatement));
                 ignore (!stringBuffer#append ((self#sqlStrings)#cOLUMN_VALUE));
                 ignore (!stringBuffer#append ((java_string_of (Obj.repr !column))));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD_GET_COLUMN_WHERE))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_GET_COLUMN_WHERE))
             end;
-            (!column :> BasicArrayList.basicArrayList)
+            (Obj.magic (!column))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ !sqlStatement), self, mETHOD_GET_COLUMN_WHERE, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_GET_COLUMN_WHERE, e))
             end;
-            (!column :> BasicArrayList.basicArrayList)
+            (Obj.magic (!column))
         end)
         end [@@warning "-7"]
 

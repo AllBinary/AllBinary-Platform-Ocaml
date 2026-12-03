@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 
 class capitalEvent ((anyType : Obj.t)) =
   object (self)
-    inherit AllBinaryEventObject.allBinaryEventObject (anyType)
+    inherit AllBinaryEventObject.allBinaryEventObject ((Obj.repr (anyType)))
     val mutable value : int = 0
     method value = value
     method set_value value' = value <- value'

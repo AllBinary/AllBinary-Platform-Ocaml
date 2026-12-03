@@ -21,13 +21,13 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual paymentTransactionInterfaceFactoryInterface =
   object
-    method virtual getInstance : 'any1 . 'any1 -> PaymentTransactionInterface.paymentTransactionInterface
-    method virtual getSaleTransaction : 'any1 . 'any1 -> PaymentTransactionInterface.paymentTransactionInterface
-    method virtual getCreditTransaction : 'any1 . 'any1 -> PaymentTransactionInterface.paymentTransactionInterface
-    method virtual getAuthorizationTransaction : 'any1 . 'any1 -> PaymentTransactionInterface.paymentTransactionInterface
-    method virtual getCaptureDelayedTransaction : 'any1 . 'any1 -> PaymentTransactionInterface.paymentTransactionInterface
-    method virtual getVoidTransaction : 'any1 . 'any1 -> PaymentTransactionInterface.paymentTransactionInterface
-    method virtual getInquiryTransaction : 'any1 . 'any1 -> PaymentTransactionInterface.paymentTransactionInterface
+    method virtual getInstance : 'any1 'return . 'any1 -> 'return
+    method virtual getSaleTransaction : 'any1 'return . 'any1 -> 'return
+    method virtual getCreditTransaction : 'any1 'return . 'any1 -> 'return
+    method virtual getAuthorizationTransaction : 'any1 'return . 'any1 -> 'return
+    method virtual getCaptureDelayedTransaction : 'any1 'return . 'any1 -> 'return
+    method virtual getVoidTransaction : 'any1 'return . 'any1 -> 'return
+    method virtual getInquiryTransaction : 'any1 'return . 'any1 -> 'return
   end
 
 

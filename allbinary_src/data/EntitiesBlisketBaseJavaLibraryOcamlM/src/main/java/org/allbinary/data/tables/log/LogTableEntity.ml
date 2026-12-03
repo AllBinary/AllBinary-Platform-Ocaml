@@ -16,15 +16,17 @@
 (* package org.allbinary.data.tables.log *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.business.entry.EntryData *)
 (* import org.allbinary.business.init.db.LogDbInitInfo *)
 (* import org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData *)
 (* import org.allbinary.logic.communication.sql.AbSqlBean *)
 (* import org.allbinary.logic.string.StringMaker *)
+(* import org.allbinary.util.BasicArrayList *)
 
 class logTableEntity () =
   object (self)
-    inherit AbSqlBean.abSqlBean ((new LogDbInitInfo.logDbInitInfo ())) as super
+    inherit AbSqlBean.abSqlBean (((new LogDbInitInfo.logDbInitInfo ()) : LogDbInitInfo.logDbInitInfo :> DbConnectionInfo.dbConnectionInfo)) as super
     val mutable tableName : string = ""
     method tableName = tableName
     method set_tableName value' = tableName <- value'
@@ -40,9 +42,33 @@ class logTableEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
+        end [@@warning "-7"]
+    
+
+    method deleteWhere ((key : string), (value : string)) : unit =
+        begin
+        ignore (super#deleteWhere_j2 (key, value))
+        end [@@warning "-7"]
+
+    method deleteWhere_j2 ((key : string), (value : string)) : unit =
+        begin
+        ignore (super#deleteWhere_j2 (key, value))
+        end [@@warning "-7"]
+    
+
+    method insert : 'any1. 'any1 -> unit = fun (values) ->
+        let values = Obj.repr values in
+        begin
+        ignore (super#insert ((Obj.magic values)))
+        end [@@warning "-7-20"]
+    
+
+    method dropTable () : string =
+        begin
+        (super#dropTable ())
         end [@@warning "-7"]
 
     initializer

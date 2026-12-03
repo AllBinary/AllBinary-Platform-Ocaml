@@ -30,6 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory *)
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSession *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
   object (self)
@@ -85,13 +87,13 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
                 end;
                 ignore (!basket#addItem (id, num))
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Successfully added item to Basket", self, "addItemToBasket()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Successfully added item to Basket", (Obj.magic self), "addItemToBasket()"))
             end;
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "addItemToBasket()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "addItemToBasket()", e))
             end;
             false
         end)
@@ -106,13 +108,13 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
                 let basket : BasketInterface.basketInterface ref = ref ((((weblisketSession#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
                 ignore (!basket#removeItem (id))
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Successfully removed item from Basket", self, "removeItemFromBasket()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Successfully removed item from Basket", (Obj.magic self), "removeItemFromBasket()"))
             end;
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "removeItemFromBasket()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "removeItemFromBasket()", e))
             end;
             false
         end)
@@ -126,13 +128,13 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
             if ((id <> (Obj.magic 0)) && (num <> (Obj.magic 0))) then begin
                 ignore (!basket#adjustItem (id, num))
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Successfull Adjusted Basket", self, "adjustBasket()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Successfull Adjusted Basket", (Obj.magic self), "adjustBasket()"))
             end;
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "adjustBasket()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "adjustBasket()", e))
             end;
             false
         end)
@@ -158,7 +160,7 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
         if (!storeName <> (Obj.magic 0)) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end else begin
-            storeFrontInterface <- (new StoreFront.storeFront ())
+            storeFrontInterface <- ((new StoreFront.storeFront ()) :> StoreFrontInterface.storeFrontInterface)
         end;
         weblisketSession <- (new WeblisketSession.weblisketSession (propertiesHashMap_arg, pageContext_arg));
         (self#getFormData ())

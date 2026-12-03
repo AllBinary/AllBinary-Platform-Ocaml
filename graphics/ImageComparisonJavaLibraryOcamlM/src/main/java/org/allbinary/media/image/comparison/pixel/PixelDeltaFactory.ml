@@ -32,16 +32,17 @@ let cacheInterface : AutomaticCacheInterface.automaticCacheInterface ref = ref (
 let get_cacheInterface () = !cacheInterface
 let set_cacheInterface value' = cacheInterface := value'
 let () = java_register_static "PixelDeltaFactory.get_cacheInterface" (fun _ -> Obj.repr (get_cacheInterface ()))
+let () = java_register_static "PixelDeltaFactory.set_cacheInterface" (fun value' -> set_cacheInterface (Obj.obj value'); Obj.repr ())
 
-let getInstance ((x : int), (y : int), (rgb1 : int), (rgb2 : int)) : PixelDelta.pixelDelta =
+let getInstance : 'return. int * int * int * int -> 'return = fun ((x : int), (y : int), (rgb1 : int), (rgb2 : int)) ->
         begin
-        let point : GPoint.gPoint ref = ref ((((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (x, y)) :> GPoint.gPoint)) in ();
+        let point : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (x, y)) :> GPoint.gPoint)) in ();
         let colorDelta : ColorDelta.colorDelta ref = ref (((ColorDeltaFactory.getInstance (rgb1, rgb2)) :> ColorDelta.colorDelta)) in ();
         let pixelDelta : PixelDelta.pixelDelta ref = ref (((Obj.magic (!cacheInterface#get ((PixelDelta.getKey (!point, !colorDelta))))) :> PixelDelta.pixelDelta)) in ();
         if (!pixelDelta == (Obj.magic 0)) then begin
             pixelDelta := (new PixelDelta.pixelDelta (!point, !colorDelta))
         end;
-        (!pixelDelta :> PixelDelta.pixelDelta)
+        (Obj.magic (!pixelDelta))
         end
 
 let () = java_register_static "PixelDeltaFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

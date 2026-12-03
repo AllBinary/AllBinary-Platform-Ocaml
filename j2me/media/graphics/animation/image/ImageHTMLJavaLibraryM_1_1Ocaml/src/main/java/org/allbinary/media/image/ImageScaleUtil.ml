@@ -58,7 +58,7 @@ class imageScaleUtil () =
         let originalImage = Obj.repr originalImage in
         try
         begin
-        let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH ((java_to_int (Obj.repr (((((Obj.magic originalImage)#getWidth ()) *. scaleX))))), (java_to_int (Obj.repr (((((Obj.magic originalImage)#getHeight ()) *. scaleY))))))))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH ((int_of_float ((((float_of_int (((Obj.magic originalImage)#getWidth ()))) *. scaleX)))), (int_of_float ((((float_of_int (((Obj.magic originalImage)#getHeight ()))) *. scaleY)))))))) in ();
         if ((Obj.magic !image)#isMutable ()) then begin
             let originalPlayNImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             if ((Obj.magic originalImage)#isMutable ()) then begin
@@ -91,9 +91,9 @@ let instance = (new imageScaleUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageScaleUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageScaleUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

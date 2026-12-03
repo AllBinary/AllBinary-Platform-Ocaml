@@ -37,7 +37,7 @@ class nullPathFindingLayer () =
         end
     
 
-    method getEndGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getEndGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -49,13 +49,13 @@ class nullPathFindingLayer () =
         end
     
 
-    method getGeographicMapCellPositionArea () : GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase =
+    method getGeographicMapCellPositionArea : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getHudPaintable () : SelectionHudPaintable.selectionHudPaintable =
+    method getHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -67,13 +67,13 @@ class nullPathFindingLayer () =
         end [@@warning "-20"]
     
 
-    method getParentLayer () : PathFindingLayerInterface.pathFindingLayerInterface =
+    method getParentLayer : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getRTSLayer2LogHelper () : RTSLayer2LogHelper.rTSLayer2LogHelper =
+    method getRTSLayer2LogHelper : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -91,7 +91,7 @@ class nullPathFindingLayer () =
         end [@@warning "-20"]
     
 
-    method getMoveOutOfBuildAreaPath : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (_geographicMapCellPosition) ->
+    method getMoveOutOfBuildAreaPath : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
@@ -115,7 +115,7 @@ class nullPathFindingLayer () =
         end
     
 
-    method getSurroundingGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getSurroundingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -157,7 +157,7 @@ class nullPathFindingLayer () =
         end [@@warning "-20"]
     
 
-    method getTrackingEvent () : TrackingEvent.trackingEvent =
+    method getTrackingEvent : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
@@ -175,43 +175,43 @@ class nullPathFindingLayer () =
         end
     
 
-    method getCurrentGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getCurrentGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getTopLeftGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getTopLeftGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getCaptionAnimationHelper () : CaptionAnimationHelperBase.captionAnimationHelperBase =
+    method getCaptionAnimationHelper : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getWaypointBehavior () : WaypointBehaviorBase.waypointBehaviorBase =
+    method getWaypointBehavior : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getWaypointLogHelper () : WaypointLogHelper.waypointLogHelper =
+    method getWaypointLogHelper : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getWaypoint2LogHelper () : Waypoint2LogHelper.waypoint2LogHelper =
+    method getWaypoint2LogHelper : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getWaypointRunnableLogHelper () : WaypointRunnableLogHelper.waypointRunnableLogHelper =
+    method getWaypointRunnableLogHelper : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end

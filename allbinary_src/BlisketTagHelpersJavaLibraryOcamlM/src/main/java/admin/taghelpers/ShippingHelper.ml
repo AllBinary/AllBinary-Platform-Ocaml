@@ -16,6 +16,7 @@
 (* package admin.taghelpers *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 (* import javax.servlet.http.HttpServletRequest *)
 (* import javax.servlet.jsp.PageContext *)
@@ -26,38 +27,40 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.commerce.shipping.ShippingMethodData *)
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSession *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
   object (self)
     inherit TagHelper.tagHelper ()
-    val mutable logUtil : LogUtil.logUtil = (Obj.magic 0)
-    method logUtil = logUtil
-    method set_logUtil value = logUtil <- value
+    val mutable logUtil : Obj.t = Obj.repr 0
+    method logUtil : 'r. 'r = Obj.magic logUtil
+    method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     val mutable weblisketSession : WeblisketSession.weblisketSession = (Obj.magic 0)
     method weblisketSession = weblisketSession
-    method set_weblisketSession value = weblisketSession <- value
+    method set_weblisketSession value' = weblisketSession <- value'
     val mutable storeFrontInterface : StoreFrontInterface.storeFrontInterface = (Obj.magic 0)
     method storeFrontInterface = storeFrontInterface
-    method set_storeFrontInterface value = storeFrontInterface <- value
+    method set_storeFrontInterface value' = storeFrontInterface <- value'
     val mutable propertiesHashMap : java_hash_map = (Obj.magic 0)
     method propertiesHashMap = propertiesHashMap
-    method set_propertiesHashMap value = propertiesHashMap <- value
-    val mutable pageContext = (Obj.magic 0)
-    method pageContext = pageContext
-    method set_pageContext value = pageContext <- value
-    val mutable request = (Obj.magic 0)
-    method request = request
-    method set_request value = request <- value
+    method set_propertiesHashMap value' = propertiesHashMap <- value'
+    val mutable pageContext : Obj.t = Obj.repr 0
+    method pageContext : 'r. 'r = Obj.magic pageContext
+    method set_pageContext : 'v. 'v -> unit = fun value' -> pageContext <- Obj.repr value'
+    val mutable request : Obj.t = Obj.repr 0
+    method request : 'r. 'r = Obj.magic request
+    method set_request : 'v. 'v -> unit = fun value' -> request <- Obj.repr value'
     val mutable shippingType : string = ""
     method shippingType = shippingType
-    method set_shippingType value = shippingType <- value
+    method set_shippingType value' = shippingType <- value'
     
     
 
-    method getFormData () =
+    method getFormData () : unit =
         begin
-        shippingType <- (request#getParameter (ShippingMethodData.nAME))
-        end
+        shippingType <- ((Obj.magic request)#getParameter ((ShippingMethodData.get_nAME ())))
+        end [@@warning "-7"]
     
 
     method setShippingType () : string =
@@ -66,22 +69,22 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
             let success : string ref = ref ("Successfully Set Shipping Type") in ();
             let order : OrderInterface.orderInterface ref = ref (((weblisketSession#getOrder ()) :> OrderInterface.orderInterface)) in ();
             ignore (!order#setShippingMethod (shippingType));
-            if (org.allbinary#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains ((org.allbinary#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore (logUtil#putF (!success, self, "setShippingType()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "setShippingType()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to view Shipping Type") in ();
-            if (org.allbinary#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains ((org.allbinary#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore (logUtil#put (commonStrings#eXCEPTION, self, "setShippingType()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setShippingType()", e))
             end;
             !error
         end)
-        end
+        end [@@warning "-7"]
 
     initializer
       begin
-        logUtil <- ((LogUtil.getInstance ()) :> LogUtil.logUtil);
+        logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
         propertiesHashMap <- ((Obj.magic 0) :> java_hash_map);
@@ -89,8 +92,8 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
         ();
         shippingType <- "";
         ();
-        pageContext <- pageContext_arg;
-        request <- (Obj.magic (pageContext_arg#getRequest ()));
+        pageContext <- Obj.repr (pageContext_arg);
+        request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         if (!storeName <> (Obj.magic 0)) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
@@ -98,6 +101,7 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
         weblisketSession <- (new WeblisketSession.weblisketSession (hashMap, pageContext_arg));
         (self#getFormData ())
       end
-  end
+  end [@@warning "-20"]
+let () = java_register_constructor "ShippingHelper" (fun arguments -> Obj.repr (new shippingHelper (Obj.obj arguments)))
 
 

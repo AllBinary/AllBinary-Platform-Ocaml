@@ -23,6 +23,21 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.media.image.InputImageType *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.Dimension *)
+(* import java.awt.Insets *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.AbstractListModel *)
+(* import javax.swing.BorderFactory *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JCheckBox *)
+(* import javax.swing.JDialog *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JList *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JScrollPane *)
+(* import javax.swing.LayoutStyle *)
 
 class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_arg) =
   object (self)
@@ -147,35 +162,37 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
         ignore ((Obj.magic capturedImageActionJDialog)#setMinimumSize ((new Dimension.dimension (250, 250))));
         ignore ((Obj.magic titleJLabel)#setText ("Image Output Options"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#okJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic saveJCheckBox)#setText ("Save To File"));
-        ignore ((Obj.magic saveJCheckBox)#setBorder (((javax.get_swing ())#borderFactory#createEmptyBorder (0, 0, 0, 0))));
+        ignore ((Obj.magic saveJCheckBox)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic saveJCheckBox)#setMargin ((new Insets.insets (0, 0, 0, 0))));
         ignore ((Obj.magic displayJCheckBox)#setText ("Display"));
-        ignore ((Obj.magic displayJCheckBox)#setBorder (((javax.get_swing ())#borderFactory#createEmptyBorder (0, 0, 0, 0))));
+        ignore ((Obj.magic displayJCheckBox)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic displayJCheckBox)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic displayJCheckBox)#addActionListener ((object (self)
+        ignore ((Obj.magic displayJCheckBox)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#displayJCheckBoxActionPerformed ((Obj.magic evt)))
+                (outer_self#displayJCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic itemTypesJList)#setModel ((object (self)
             inherit AbstractListModel.abstractListModel () as super
-            strings <- [| "Item 1"; "Item 2"; "Item 3"; "Item 4"; "Item 5" |]
+            val mutable strings : string array = (Obj.magic 0)
+            method strings = strings
+            method set_strings value' = strings <- value'
             
 
             method getSize () : int =
@@ -188,29 +205,30 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
                 begin
                 (Obj.repr (!strings.(i)))
                 end
+            initializer begin strings <- [| "Item 1"; "Item 2"; "Item 3"; "Item 4"; "Item 5" |]; () end
         end)));
         ignore ((Obj.magic jScrollPane1)#setViewportView ((Obj.magic itemTypesJList)));
         let capturedImageActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic capturedImageActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic capturedImageActionJDialog)#getContentPane ())#setLayout ((Obj.magic !capturedImageActionJDialogLayout)));
-        ignore ((Obj.magic !capturedImageActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGroup ((((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGap (61, 61, 61))#addComponent ((Obj.magic titleJLabel)))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic displayJCheckBox)))#addComponent ((Obj.magic saveJCheckBox), (javax.get_swing ())#groupLayout#alignment#tRAILING))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGap (84, 84, 84))#addComponent ((Obj.magic okJButton)))))))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jScrollPane1), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 216, 32767))))))#addContainerGap ())))));
-        ignore ((Obj.magic !capturedImageActionJDialogLayout)#setVerticalGroup ((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((((((((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addGap (5, 5, 5))#addComponent ((Obj.magic jScrollPane1), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 105, 32767))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic saveJCheckBox)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic displayJCheckBox)))#addGap (9, 9, 9))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
+        ignore ((Obj.magic !capturedImageActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGroup ((((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGap (61, 61, 61))#addComponent ((Obj.magic titleJLabel)))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic displayJCheckBox)))#addComponent ((Obj.magic saveJCheckBox), (GroupLayout.get_alignment ())#tRAILING))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGap (84, 84, 84))#addComponent ((Obj.magic okJButton)))))))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_dEFAULT_SIZE ()), 216, 32767))))))#addContainerGap ())))));
+        ignore ((Obj.magic !capturedImageActionJDialogLayout)#setVerticalGroup ((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addGap (5, 5, 5))#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_dEFAULT_SIZE ()), 105, 32767))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic saveJCheckBox)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic displayJCheckBox)))#addGap (9, 9, 9))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic capturedImageActionJButton)#setText ("Edit"));
-        ignore ((Obj.magic capturedImageActionJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic capturedImageActionJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#capturedImageActionJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#capturedImageActionJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel1)#setText ("Capture Image:"));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))#addComponent ((Obj.magic capturedImageActionJButton)))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic capturedImageActionJButton)))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic capturedImageActionJButton)))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic capturedImageActionJButton)))))))
         end [@@warning "-7"]
     
 
@@ -247,7 +265,7 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
         saveJCheckBox <- (Obj.repr (Obj.magic 0));
         titleJLabel <- (Obj.repr (Obj.magic 0));
         ();
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         capturedImageActionScriptOutputInterface <- Obj.repr (capturedImageActionScriptOutputInterface_arg);
         (self#set ())

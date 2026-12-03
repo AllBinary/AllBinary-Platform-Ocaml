@@ -93,14 +93,14 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
 
     method updateModules () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "updateModules"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "updateModules"));
         let list : BasicArrayList.basicArrayList ref = ref (((self#findNewModules ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!list#size ())) in ();
         let bundle : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             bundle := Obj.repr ((self#install ((Obj.magic (!list#get (index))))));
             if ((Obj.magic !bundle) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !bundle)#start (mODULES_START_LEVEL))
+                ignore ((Obj.magic !bundle)#start_j1 (mODULES_START_LEVEL))
             end
         done
         end
@@ -108,24 +108,24 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
 
     method getAllJarSymbolicNameHashMap () : java_hash_map =
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "getAllJarSymbolicNameHashMap"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getAllJarSymbolicNameHashMap"));
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let jarFileBasicArrayList : BasicArrayList.basicArrayList ref = ref (((self#getJarModuleFileBasicArrayList ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore ((Obj.magic logUtil)#putF (("Jar Module Files: " ^ java_string_of (Obj.repr (!jarFileBasicArrayList))), self, "getAllJarSymbolicNameHashMap"));
+        ignore ((Obj.magic logUtil)#putF (("Jar Module Files: " ^ java_string_of (Obj.repr (!jarFileBasicArrayList))), (Obj.magic self), "getAllJarSymbolicNameHashMap"));
         let size : int ref = ref ((!jarFileBasicArrayList#size ())) in ();
-        let file : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+        let file : java_file ref = ref (((Obj.magic 0) :> java_file)) in ();
         for index = 0 to !size - 1 do
-            file := Obj.repr ((Obj.magic (!jarFileBasicArrayList#get (index))));
-            if (not ((Obj.magic !file)#isDirectory ())) then begin
-                let fileInputStream : Obj.t ref = ref ((Obj.repr (new FileInputStream.fileInputStream ((Obj.magic !file))))) in ();
-                let jarInputStream : Obj.t ref = ref ((Obj.repr (new JarInputStream.jarInputStream ((Obj.magic !fileInputStream))))) in ();
+            file := (Obj.magic (!jarFileBasicArrayList#get (index)));
+            if (not (!file#isDirectory ())) then begin
+                let fileInputStream : java_file_input_stream ref = ref (((new java_file_input_stream (Obj.repr (!file))) :> java_file_input_stream)) in ();
+                let jarInputStream : Obj.t ref = ref ((Obj.repr (new JarInputStream.jarInputStream (!fileInputStream)))) in ();
                 let manifest : Obj.t ref = ref ((Obj.repr ((Obj.magic !jarInputStream)#getManifest ()))) in ();
                 if ((Obj.magic !manifest) == (Obj.magic 0)) then begin
                     ()
                 end else begin
                     let symbolicName : string ref = ref ((((Obj.magic !manifest)#getMainAttributes ())#getValue ((Constants.get_bUNDLE_SYMBOLICNAME ())))) in ();
                     if (!symbolicName <> (Obj.magic 0)) then begin
-                        ignore (!hashMap#put (!symbolicName, (new URL.uRL ((fILE + ((Obj.magic !file)#getAbsolutePath ()))))))
+                        ignore (!hashMap#put (!symbolicName, (new java_uri ((fILE + (!file#getAbsolutePath ()))))))
                     end
                 end
             end
@@ -134,43 +134,43 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
         end
     
 
-    method getJarModuleFileBasicArrayList () : BasicArrayList.basicArrayList =
+    method getJarModuleFileBasicArrayList : 'return. unit -> 'return = fun () ->
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "getJarModuleFileBasicArrayList"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getJarModuleFileBasicArrayList"));
         let baseJarPath : string ref = ref ((java_system_get_property (jAR_DIR_PROP))) in ();
         if (String.starts_with ~prefix:(fILE) !baseJarPath) then begin
-            baseJarPath := (String.sub !baseJarPath ((fILE#length ())) (String.length !baseJarPath - ((fILE#length ()))))
+            baseJarPath := (String.sub !baseJarPath ((String.length fILE)) (String.length !baseJarPath - ((String.length fILE))))
         end;
         let jarFileFilter : Obj.t ref = ref ((Obj.repr (BasicFileFilterUtil.getInstance (".jar")))) in ();
         let path : string ref = ref ((!baseJarPath ^ java_string_of (Obj.repr (iNPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH)))) in ();
-        ignore ((Obj.magic logUtil)#putF (("Path: " ^ !path), self, "getJarModuleFileBasicArrayList"));
-        let file : Obj.t ref = ref ((Obj.repr (new File.file (!path)))) in ();
-        ignore ((Obj.magic logUtil)#putF (((("File: " ^ java_string_of (Obj.repr (((Obj.magic !file)#getAbsolutePath ())))) ^ " isDirectory: ") ^ java_string_of (Obj.repr (((Obj.magic !file)#isDirectory ())))), self, "getJarModuleFileBasicArrayList"));
-        (((SubDirectory.getInstance ())#search ((Obj.magic !jarFileFilter), (Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr ((Obj.magic !file))))))) :> BasicArrayList.basicArrayList)
+        ignore ((Obj.magic logUtil)#putF (("Path: " ^ !path), (Obj.magic self), "getJarModuleFileBasicArrayList"));
+        let file : java_file ref = ref (((new java_file (Obj.repr (!path))) :> java_file)) in ();
+        ignore ((Obj.magic logUtil)#putF (((("File: " ^ java_string_of (Obj.repr ((!file#getAbsolutePath ())))) ^ " isDirectory: ") ^ java_string_of (Obj.repr ((!file#isDirectory ())))), (Obj.magic self), "getJarModuleFileBasicArrayList"));
+        (Obj.magic (((SubDirectory.getInstance ())#search ((Obj.magic !jarFileFilter), (Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (!file))))))))
         end
     
 
-    method getInstalledJarSymbolicNameBasicArrayList () : BasicArrayList.basicArrayList =
+    method getInstalledJarSymbolicNameBasicArrayList : 'return. unit -> 'return = fun () ->
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "getInstalledJarSymbolicNameBasicArrayList"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstalledJarSymbolicNameBasicArrayList"));
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let bundleContext : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "InputAutomationBundleActivator.getBundleContext" (Obj.repr ()))))) in ();
         let bundleArray : Obj.t ref = ref ((Obj.repr ((Obj.magic !bundleContext)#getBundles ()))) in ();
         if ((Obj.magic !bundleArray) != (Obj.magic 0)) then begin
-            ignore ((Obj.magic logUtil)#putF (("bundleArray: " ^ java_string_of (Obj.repr ((Array.length (Obj.magic !bundleArray))))), self, "getInputAutomationModuleServices"));
+            ignore ((Obj.magic logUtil)#putF (("bundleArray: " ^ java_string_of (Obj.repr ((Array.length (Obj.magic !bundleArray))))), (Obj.magic self), "getInputAutomationModuleServices"));
             for index = 0 to (Array.length (Obj.magic !bundleArray)) - 1 do
                 let bundle : Obj.t ref = ref ((Obj.repr (Obj.magic !bundleArray).(index))) in ();
                 ignore (!vector#add (((Obj.magic !bundle)#getSymbolicName ())))
             done
         end;
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
     
 
     method isInstalled ((symbolicName : string)) : bool =
         try
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((CommonLabels.getInstance ())#sTART)) ^ symbolicName), self, "isInstalled"));
+        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ symbolicName), (Obj.magic self), "isInstalled"));
         let list : BasicArrayList.basicArrayList ref = ref (((self#getInstalledJarSymbolicNameBasicArrayList ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!list#size ())) in ();
         let nextSymbolicName : string ref = ref ("") in ();
@@ -185,12 +185,12 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
         with Java_return value -> Obj.obj value
     
 
-    method findNewModules () : BasicArrayList.basicArrayList =
+    method findNewModules : 'return. unit -> 'return = fun () ->
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "findNewModules"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "findNewModules"));
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let hashMap : java_hash_map ref = ref (((self#getAllJarSymbolicNameHashMap ()) :> java_hash_map)) in ();
-        ignore ((Obj.magic logUtil)#putF (("All: " ^ java_string_of (Obj.repr (!hashMap))), self, "findNewModules"));
+        ignore ((Obj.magic logUtil)#putF (("All: " ^ java_string_of (Obj.repr (!hashMap))), (Obj.magic self), "findNewModules"));
         let set : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
         let symbolicNameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
         let size : int ref = ref ((Array.length !symbolicNameArray)) in ();
@@ -200,34 +200,33 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
                 ignore (!vector#add ((!hashMap#get (!symbolicName))))
             end
         done;
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
     
 
-    method install : 'any1 'return. 'any1 -> 'return = fun (url) ->
-        let url = Obj.repr url in
+    method install : 'return. java_uri -> 'return = fun ((url : java_uri)) ->
         begin
-        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART + (Obj.magic url)), self, "install"));
+        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ java_string_of (Obj.repr (url))), (Obj.magic self), "install"));
         let bundleContext : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "InputAutomationBundleActivator.getBundleContext" (Obj.repr ()))))) in ();
-        (Obj.magic (((Obj.magic !bundleContext)#installBundle ((java_string_of (Obj.repr (Obj.magic url)))))))
-        end [@@warning "-20"]
+        (Obj.magic (((Obj.magic !bundleContext)#installBundle ((java_string_of (Obj.repr url))))))
+        end
     
 
     method run () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             (try while (self#isRunning ()) do
                 ignore (!timeHelper#setStartTimeTNT ());
-                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED + (!timeHelper#getElapsedTNT ())), self, commonStrings#rUN));
+                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
                 (self#updateModules ());
                 raise Java_break
             done with Java_break -> ());
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, commonStrings#rUN))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end
 
@@ -240,7 +239,7 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
         ();
         ();
         inputAutomationBundleActivator <- Obj.repr (inputAutomationBundleActivator_arg);
-        fileBasicArrayList <- (new BasicArrayListD.basicArrayListD ())
+        fileBasicArrayList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationNewBundleRunnable" (fun arguments -> Obj.repr (new inputAutomationNewBundleRunnable (Obj.obj arguments)))

@@ -17,6 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
 
 class blankModuleConfigurationJPanel () =
   object (self)
@@ -31,10 +34,10 @@ class blankModuleConfigurationJPanel () =
         begin
         jLabel1 <- Obj.repr ((new JLabel.jLabel ()));
         ignore ((Obj.magic jLabel1)#setText ("No Configuration Available"));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING, (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap (231, 32767))#addComponent ((Obj.magic jLabel1)))#addGap (225, 225, 225))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jLabel1)))#addContainerGap (362, 32767))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap (231, 32767))#addComponent ((Obj.magic jLabel1)))#addGap (225, 225, 225))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jLabel1)))#addContainerGap (362, 32767))))))
         end [@@warning "-7"]
 
     initializer

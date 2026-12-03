@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 
 class autoValidationInventoryView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object
-    inherit InventoryView.inventoryView (transformInfoInterface)
+    inherit InventoryView.inventoryView (transformInfoInterface) as super
     
     
 
@@ -49,6 +49,12 @@ class autoValidationInventoryView ((transformInfoInterface : TransformInfoInterf
     method validationInfo () : string =
         begin
         (Obj.magic 0)
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

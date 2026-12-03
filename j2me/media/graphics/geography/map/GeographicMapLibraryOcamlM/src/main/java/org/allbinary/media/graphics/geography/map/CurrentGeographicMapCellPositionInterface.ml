@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual currentGeographicMapCellPositionInterface =
   object
-    method virtual getCurrentGeographicMapCellPosition : unit -> GeographicMapCellPosition.geographicMapCellPosition
+    method virtual getCurrentGeographicMapCellPosition : 'return . unit -> 'return
   end
 
 

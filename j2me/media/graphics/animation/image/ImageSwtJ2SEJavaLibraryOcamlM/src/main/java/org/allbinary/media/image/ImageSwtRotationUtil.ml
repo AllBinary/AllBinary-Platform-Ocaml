@@ -24,6 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.eclipse.swt.SWT *)
 (* import org.eclipse.swt.graphics.GC *)
 (* import org.eclipse.swt.graphics.ImageData *)
+(* import org.eclipse.swt.graphics.Image *)
 
 class imageSwtRotationUtil () =
   object (self)
@@ -53,7 +54,7 @@ class imageSwtRotationUtil () =
         try
         begin
         if (not (features#isFeature (gameFeatureFactory#pOST_IMAGE_LOADING_MODIFICATION))) then begin
-            ignore ((Obj.magic logUtil)#putF (nO_COPY, self, commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (nO_COPY, (Obj.magic self), commonStrings#cONSTRUCTOR));
             raise (Java_return (Obj.repr ((Obj.magic bufferedImage))))
         end;
         (Obj.magic ((Obj.magic bufferedImage)))
@@ -66,7 +67,7 @@ class imageSwtRotationUtil () =
         try
         begin
         if (not (features#isFeature (gameFeatureFactory#pOST_IMAGE_LOADING_MODIFICATION))) then begin
-            ignore ((Obj.magic logUtil)#putF (nO_COPY, self, commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (nO_COPY, (Obj.magic self), commonStrings#cONSTRUCTOR));
             raise (Java_return (Obj.repr ((Obj.magic bufferedImage))))
         end;
         (Obj.magic ((Obj.magic bufferedImage)))
@@ -106,11 +107,12 @@ class imageSwtRotationUtil () =
         end [@@warning "-20"]
     
 
-    method createSpriteImage : 'return. _ -> 'return = fun (bufferedImageArray) ->
+    method createSpriteImage : 'any1 'return. 'any1 -> 'return = fun (bufferedImageArray) ->
+        let bufferedImageArray = Obj.repr bufferedImageArray in
         begin
         let columns : int ref = ref (9) in ();
         let rows : int ref = ref (0) in ();
-        let size : int ref = ref ((Array.length bufferedImageArray)) in ();
+        let size : int ref = ref ((Array.length (Obj.magic bufferedImageArray))) in ();
         if (!size < !columns) then begin
             columns := !size
         end;
@@ -118,7 +120,7 @@ class imageSwtRotationUtil () =
         if ((!size mod !columns) <> 0) then begin
             rows := !rows + 1
         end;
-        let firstBufferedImage : Obj.t ref = ref ((Obj.repr bufferedImageArray.(0))) in ();
+        let firstBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic bufferedImageArray).(0))) in ();
         let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic !firstBufferedImage)#getImageData ()))) in ();
         let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic !imageData)#width * !columns), ((Obj.magic !imageData)#height * !rows))))) in ();
         let gc : Obj.t ref = ref ((Obj.repr (new GC.gC ((Obj.magic !bufferedImage))))) in ();
@@ -132,14 +134,14 @@ class imageSwtRotationUtil () =
                 rowIndex := !rowIndex + 1;
                 columnIndex := 0
             end;
-            nextBufferedImage := Obj.repr (bufferedImageArray.(index));
+            nextBufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
             imageData := Obj.repr (((Obj.magic !nextBufferedImage)#getImageData ()));
-            ignore ((Obj.magic !gc)#drawImage ((Obj.magic !bufferedImage), 0, 0, ((Obj.magic !bufferedImage)#getBounds ())#width, ((Obj.magic !bufferedImage)#getBounds ())#height, ((Obj.magic !imageData)#width * !columnIndex), ((Obj.magic !imageData)#height * !rowIndex), (Obj.magic !imageData)#width, (Obj.magic !imageData)#height));
+            ignore ((Obj.magic !gc)#drawImage_j9 ((Obj.magic !bufferedImage), 0, 0, ((Obj.magic !bufferedImage)#getBounds ())#width, ((Obj.magic !bufferedImage)#getBounds ())#height, ((Obj.magic !imageData)#width * !columnIndex), ((Obj.magic !imageData)#height * !rowIndex), (Obj.magic !imageData)#width, (Obj.magic !imageData)#height));
             columnIndex := !columnIndex + 1
         done;
         ignore ((Obj.magic !gc)#dispose ());
         (Obj.magic ((Obj.magic !bufferedImage)))
-        end
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -159,9 +161,9 @@ let instance = (new imageSwtRotationUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageSwtRotationUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageSwtRotationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

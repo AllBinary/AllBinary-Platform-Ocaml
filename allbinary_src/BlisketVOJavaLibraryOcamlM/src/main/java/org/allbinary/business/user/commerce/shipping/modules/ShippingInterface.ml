@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual shippingInterface =
   object
-    method virtual getCost : 'any1 . 'any1 -> Money.money
+    method virtual getCost : 'any1 'return . 'any1 -> 'return
     method virtual getName : unit -> string
     method virtual getDescription : unit -> string
   end

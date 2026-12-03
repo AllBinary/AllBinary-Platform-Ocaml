@@ -36,7 +36,7 @@ class desktopBundle () =
 
     method start () : unit =
         begin
-        ignore ((Obj.magic bundle)#start ())
+        ignore ((Obj.magic bundle)#start_j0 ())
         end
 
     initializer

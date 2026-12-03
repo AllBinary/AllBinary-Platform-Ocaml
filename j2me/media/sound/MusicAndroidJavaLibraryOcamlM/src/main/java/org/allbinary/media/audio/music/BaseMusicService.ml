@@ -46,24 +46,24 @@ class baseMusicService () =
     method set_rightVolume value' = rightVolume <- value'
     
 
-    method onBind : 'any1 'return. 'any1 -> 'return = fun (_intent) ->
+    method onBind : 'any1 'return. 'any1 -> 'return = fun (_intent_arg) ->
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStateStrings#bIND));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#bIND));
         (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7-20"]
     
 
     method onCreate () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStateStrings#cREATE))
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#cREATE))
         end [@@warning "-7"]
     
 
     method onDestroy () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStateStrings#dESTROY));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#dESTROY));
         if ((Obj.repr (Obj.magic player)) != (Obj.repr (NullAndroidCanvas.get_nULL_MEDIA_PLAYER ()))) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStateStrings#pAUSE));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#pAUSE));
             ignore ((Obj.magic player)#stop ());
             ignore ((Obj.magic player)#reset ());
             ignore ((Obj.magic player)#release ())
@@ -74,7 +74,7 @@ class baseMusicService () =
     method pause () : unit =
         begin
         if ((Obj.repr (Obj.magic player)) != (Obj.repr (NullAndroidCanvas.get_nULL_MEDIA_PLAYER ()))) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStateStrings#pAUSE));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#pAUSE));
             ignore ((Obj.magic player)#pause ())
         end
         end [@@warning "-7"]
@@ -83,7 +83,7 @@ class baseMusicService () =
     method resume () : unit =
         begin
         if (((Obj.repr (Obj.magic player)) != (Obj.repr (NullAndroidCanvas.get_nULL_MEDIA_PLAYER ()))) && (not ((Obj.magic player)#isPlaying ()))) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStateStrings#rESUME));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#rESUME));
             ignore ((Obj.magic player)#start ())
         end
         end [@@warning "-7"]
@@ -91,38 +91,38 @@ class baseMusicService () =
 
     method start () : unit =
         begin
-        player <- Obj.repr ((MediaPlayer.create (self, songId)));
+        player <- Obj.repr ((MediaPlayer.create ((Obj.magic self), songId)));
         ignore ((Obj.magic player)#setVolume ((((float_of_int (leftVolume))) /. 100.0), (((float_of_int (rightVolume))) /. 100.0)));
         ignore ((Obj.magic player)#setLooping (false));
         ignore ((Obj.magic player)#start ())
         end [@@warning "-7"]
     
 
-    method onStart : 'any1. 'any1 * int -> unit = fun (intent, (_startid : int)) ->
-        let intent = Obj.repr intent in
+    method onStart : 'any1. 'any1 * int -> unit = fun (intent_arg, (_startid : int)) ->
+        let intent_arg = Obj.repr intent_arg in
         begin
-        (self#onStartCommandIntent ((Obj.magic intent)));
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStateStrings#sTART))
+        (self#onStartCommandIntent ((Obj.magic intent_arg)));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#sTART))
         end [@@warning "-7-20"]
     
 
-    method onStartCommand : 'any1. 'any1 * int * int -> int = fun (intent, (_flags : int), (_startId : int)) ->
-        let intent = Obj.repr intent in
+    method onStartCommand : 'any1. 'any1 * int * int -> int = fun (intent_arg, (_flags : int), (_startId : int)) ->
+        let intent_arg = Obj.repr intent_arg in
         begin
-        (self#onStartCommandIntent ((Obj.magic intent)));
+        (self#onStartCommandIntent ((Obj.magic intent_arg)));
         (Service.get_sTART_STICKY ())
         end [@@warning "-7-20"]
     
 
-    method onStartCommandIntent : 'any1. 'any1 -> unit = fun (intent) ->
-        let intent = Obj.repr intent in
+    method onStartCommandIntent : 'any1. 'any1 -> unit = fun (intent_arg) ->
+        let intent_arg = Obj.repr intent_arg in
         try
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStateStrings#oN_START_COMMAND));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#oN_START_COMMAND));
         let musicStrings : MusicStrings.musicStrings ref = ref (((MusicStrings.getInstance ()) :> MusicStrings.musicStrings)) in ();
-        if ((Obj.magic intent) != (Obj.magic 0)) then begin
-            let command : int ref = ref (((Obj.magic intent)#getIntExtra (commonStateStrings#oN_START_COMMAND, (-1)))) in ();
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#cOMMAND_LABEL + !command), self, commonStateStrings#oN_START_COMMAND));
+        if ((Obj.magic intent_arg) != (Obj.magic 0)) then begin
+            let command : int ref = ref (((Obj.magic intent_arg)#getIntExtra (commonStateStrings#oN_START_COMMAND, (- 1)))) in ();
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#cOMMAND_LABEL ^ java_string_of (Obj.repr (!command))), (Obj.magic self), commonStateStrings#oN_START_COMMAND));
             if (!command = 1) then begin
                 (self#pause ());
                 raise (Java_return (Obj.repr (())))
@@ -130,20 +130,19 @@ class baseMusicService () =
                 (self#resume ());
                 raise (Java_return (Obj.repr (())))
             end else begin
-                songId <- ((Obj.magic intent)#getIntExtra (!musicStrings#sONG_EXTRA, (-1)));
-                leftVolume <- ((Obj.magic intent)#getIntExtra (!musicStrings#lEFT_VOLUME, (-1)));
-                rightVolume <- ((Obj.magic intent)#getIntExtra (!musicStrings#rIGHT_VOLUME, (-1)))
+                songId <- ((Obj.magic intent_arg)#getIntExtra (!musicStrings#sONG_EXTRA, (- 1)));
+                leftVolume <- ((Obj.magic intent_arg)#getIntExtra (!musicStrings#lEFT_VOLUME, (- 1)));
+                rightVolume <- ((Obj.magic intent_arg)#getIntExtra (!musicStrings#rIGHT_VOLUME, (- 1)))
             end
         end else begin
             raise (Failure ("Started service without intent"))
         end;
-        if (songId <> (-1)) then begin
+        if (songId <> (- 1)) then begin
             ignore (Gc.full_major ());
             if (((Obj.repr (Obj.magic player)) != (Obj.repr (NullAndroidCanvas.get_nULL_MEDIA_PLAYER ()))) && ((Obj.magic player)#isPlaying ())) then begin
                 let player_arg : Obj.t ref = ref ((Obj.repr (Obj.magic player))) in ();
-                ignore ((Obj.magic logUtil)#putF (aLREADY_PLAYING, self, commonStateStrings#oN_START_COMMAND));
-                (* Java nested class MusicRunnable: move it to its own module *) ();
-                let runnable : java_runnable ref = ref (((new MusicRunnable.musicRunnable (self)) :> java_runnable)) in ();
+                ignore ((Obj.magic logUtil)#putF (aLREADY_PLAYING, (Obj.magic self), commonStateStrings#oN_START_COMMAND));
+                let runnable : java_runnable ref = ref (((new MusicRunnable.musicRunnable ((Obj.magic self), (Obj.magic !player_arg), (Obj.magic intent_arg))) :> java_runnable)) in ();
                 let thread : java_thread ref = ref (((Obj.obj (java_new "Thread" (Obj.repr (!runnable)))) :> java_thread)) in ();
                 ignore (!thread#start ());
                 raise (Java_return (Obj.repr (())))
@@ -161,9 +160,9 @@ class baseMusicService () =
         aLREADY_PLAYING <- "This is one song per music service";
         wAITING_FOR_MUSIC_TO_END <- "Waiting for music to end";
         player <- (Obj.repr (NullAndroidCanvas.get_nULL_MEDIA_PLAYER ()));
-        songId <- (-1);
-        leftVolume <- (-1);
-        rightVolume <- (-1);
+        songId <- (- 1);
+        leftVolume <- (- 1);
+        rightVolume <- (- 1);
         ()
       end
   end [@@warning "-20"]

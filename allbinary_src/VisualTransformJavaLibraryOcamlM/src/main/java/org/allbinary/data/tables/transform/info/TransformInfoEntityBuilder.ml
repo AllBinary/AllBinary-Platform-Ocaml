@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory *)
 
 
-let getInstance () : TransformInfoEntity.transformInfoEntity =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        ((TransformInfoEntityFactory.getInstance ((TransformInfoObjectConfigGeneratorFactory.getInstance ()), (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (Obj.magic (java_call_static "TransformInfoHttpStoreFactory.getInstance" (Obj.repr ()))))) :> TransformInfoEntity.transformInfoEntity)
+        (Obj.magic ((TransformInfoEntityFactory.getInstance ((TransformInfoObjectConfigGeneratorFactory.getInstance ()), (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (Obj.magic (java_call_static "TransformInfoHttpStoreFactory.getInstance" (Obj.repr ())))))))
         end
 
 let () = java_register_static "TransformInfoEntityBuilder.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

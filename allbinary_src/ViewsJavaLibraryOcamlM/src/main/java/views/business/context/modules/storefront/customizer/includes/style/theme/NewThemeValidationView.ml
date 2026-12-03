@@ -27,10 +27,13 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 (* import views.business.context.modules.storefront.customizer.CustomizerUtil *)
 (* import views.business.context.modules.storefront.customizer.includes.style.css.CssCustomizerView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
+(* import views.ValidationOnlyTempUtil *)
 
 class newThemeValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit CssCustomizerView.cssCustomizerView (transformInfoInterface)
+    inherit CssCustomizerView.cssCustomizerView (transformInfoInterface) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -49,8 +52,8 @@ class newThemeValidationView ((transformInfoInterface : TransformInfoInterface.t
             ignore ((CustomizerUtil.getInstance ())#insert ((self#getTransformInfoInterface ()), (Obj.magic (self#styleValidationInterface))));
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -64,8 +67,8 @@ class newThemeValidationView ((transformInfoInterface : TransformInfoInterface.t
             ignore (!stringBuffer#append (((self#styleValidationInterface)#validationInfo ())));
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Getting Validation Info"
         end)
@@ -86,7 +89,13 @@ class newThemeValidationView ((transformInfoInterface : TransformInfoInterface.t
 
     method view () : string =
         begin
-        ((views#validationOnlyTempUtil#getInstance ())#view (self))
+        ((ValidationOnlyTempUtil.getInstance ())#view ((Obj.magic self)))
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

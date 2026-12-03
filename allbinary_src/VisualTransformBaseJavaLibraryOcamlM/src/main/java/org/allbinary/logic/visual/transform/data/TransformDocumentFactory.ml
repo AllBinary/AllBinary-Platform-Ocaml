@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
 
-let getInstance () : TransformDocumentInterface.transformDocumentInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic (new TransformDocument.transformDocument ())) :> TransformDocumentInterface.transformDocumentInterface)
+        (Obj.magic ((Obj.magic (new TransformDocument.transformDocument ()))))
         end
 
 let () = java_register_static "TransformDocumentFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

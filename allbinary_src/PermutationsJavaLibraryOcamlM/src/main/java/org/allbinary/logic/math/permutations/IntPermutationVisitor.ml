@@ -23,15 +23,31 @@ class intPermutationVisitor ((data_arg : int array)) =
     method visit : 'any1. 'any1 -> Obj.t = fun (_anyType) ->
         begin
         ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-        (self#print (data, stringBuilder));
+        (self#print_j2 (data, stringBuilder));
         (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT))
         end [@@warning "-7"]
     
 
-    (* Java overload print(ArrayType) is not converted: OCaml has one method per name *)
+    method print_j1 ((data_arg : int array)) : unit =
+        begin
+        let stringBuilder_arg : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        (self#print_j2 (data_arg, !stringBuilder_arg))
+        end [@@warning "-7"]
     
 
     method print : 'any2. int array * 'any2 -> unit = fun ((data_arg : int array), stringBuilder_arg) ->
+        let stringBuilder_arg = Obj.repr stringBuilder_arg in
+        begin
+        let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
+        let size : int ref = ref ((Array.length data_arg)) in ();
+        for i = 0 to !size - 1 do
+            ignore ((Obj.magic stringBuilder_arg)#appendint (data_arg.(i)));
+            ignore ((Obj.magic stringBuilder_arg)#append (!commonSeps#sPACE))
+        done;
+        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (Obj.magic stringBuilder_arg)))))))
+        end [@@warning "-7-20"]
+
+    method print_j2 : 'any2. int array * 'any2 -> unit = fun ((data_arg : int array), stringBuilder_arg) ->
         let stringBuilder_arg = Obj.repr stringBuilder_arg in
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();

@@ -16,6 +16,7 @@
 (* package org.allbinary.data.generator *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.globals.PATH_GLOBALS *)
 (* import org.allbinary.globals.URLGLOBALS *)
 (* import org.allbinary.logic.string.StringMaker *)
@@ -36,7 +37,7 @@ class quoteRequestIdGenerator () =
         ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
         ignore (!stringBuffer#append ((PATH_GLOBALS.getInstance ())#iNIT_PATH));
         ignore (!stringBuffer#append (iDFILE));
-        ignore (!stringBuffer#append ((UniqueIdGenerator.get_eXT ())));
+        ignore (!stringBuffer#append ((Obj.magic (java_call_static "UniqueIdGenerator.get_eXT" (Obj.repr ())))));
         ignore (super#setFile ((java_string_of (Obj.repr !stringBuffer)), iDFILE))
       end
   end

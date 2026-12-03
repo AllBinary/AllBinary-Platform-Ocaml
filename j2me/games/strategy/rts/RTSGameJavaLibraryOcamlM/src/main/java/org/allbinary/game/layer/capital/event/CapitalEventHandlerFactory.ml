@@ -19,14 +19,15 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.game.identification.Group *)
 
-let capitalEventHandlerArray : CapitalEventHandler.capitalEventHandler array = (Obj.magic 0)
+let capitalEventHandlerArray : CapitalEventHandler.capitalEventHandler array = (Array.make (10) (Obj.magic 0))
 let get_capitalEventHandlerArray () = capitalEventHandlerArray
 let () = java_register_static "CapitalEventHandlerFactory.get_capitalEventHandlerArray" (fun _ -> Obj.repr (get_capitalEventHandlerArray ()))
 
-let getInstance : 'any1. 'any1 -> CapitalEventHandler.capitalEventHandler = fun (groupInterface) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (groupInterface) ->
         let groupInterface = Obj.repr groupInterface in
         begin
-        (capitalEventHandlerArray.((java_to_int (Obj.repr (((Obj.magic groupInterface)#getGroupId ()))))) :> CapitalEventHandler.capitalEventHandler)
+        let groupId : int ref = ref (((Obj.magic groupInterface)#getGroupId ())) in ();
+        (Obj.magic (capitalEventHandlerArray.(!groupId)))
         end [@@warning "-20"]
 
 and removeAll () : unit =
@@ -50,7 +51,6 @@ let () = java_register_constructor "CapitalEventHandlerFactory" (fun arguments -
 
 let () =
         begin
-        capitalEventHandlerArray <- (Array.make (10) (Obj.magic 0));
         for index = ((Array.length capitalEventHandlerArray) - 1) downto 0 do
             capitalEventHandlerArray.(index) <- (new CapitalEventHandler.capitalEventHandler ())
         done

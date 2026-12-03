@@ -34,6 +34,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.role.UserRoleData *)
 (* import org.allbinary.logic.java.bool.BooleanFactory *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
   object (self)
@@ -72,6 +73,11 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         begin
         ignore ((Obj.magic session)#setAttribute ((WeblisketSessionData.get_aUTHENTICATED ()), (BooleanFactory.getInstance ())#tRUE_STRING))
         end
+
+    method setAuthenticated_j0 () : unit =
+        begin
+        ignore ((Obj.magic session)#setAttribute ((WeblisketSessionData.get_aUTHENTICATED ()), (BooleanFactory.getInstance ())#tRUE_STRING))
+        end
     
 
     method setRole : 'any1. 'any1 -> unit = fun (aRole) ->
@@ -101,7 +107,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
 
     method getWebAppPath () : string =
         begin
-        (Obj.magic ((Obj.magic session)#getAttribute ((org.get_allbinary ())#globals#gLOBALS2#wEBAPPPATH)))
+        (Obj.magic ((Obj.magic session)#getAttribute ((GLOBALS2.get_wEBAPPPATH ()))))
         end
     
 
@@ -147,7 +153,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         end
     
 
-    method getRole () : UserRole.userRole =
+    method getRole : 'return. unit -> 'return = fun () ->
         try
         begin
         let userRole : UserRole.userRole ref = ref (((Obj.magic ((Obj.magic session)#getAttribute ((java_string_of (Obj.repr (UserRoleData.get_nAME ())))))) :> UserRole.userRole)) in ();
@@ -160,7 +166,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         with Java_return value -> Obj.obj value
     
 
-    method getOrder () : OrderInterface.orderInterface =
+    method getOrder : 'return. unit -> 'return = fun () ->
         try
         begin
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance ((self#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
@@ -168,7 +174,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!basketName))) then begin
             let orderInterface : OrderInterface.orderInterface ref = ref (((Obj.magic ((Obj.magic session)#getAttribute (!basketName))) :> OrderInterface.orderInterface)) in ();
             if (!orderInterface == (Obj.magic 0)) then begin
-                orderInterface := (Obj.magic (new Order.order ((new Basket.basket ()))))
+                orderInterface := (Obj.magic (new Order.order (((new Basket.basket ()) : Basket.basket :> BasketInterface.basketInterface))))
             end;
             ignore ((Obj.magic session)#setAttribute (!basketName, !orderInterface));
             raise (Java_return (Obj.repr (!orderInterface)))
@@ -179,7 +185,10 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         with Java_return value -> Obj.obj value
     
 
-    (* Java overload setAuthenticated(BOOLEAN) is not converted: OCaml has one method per name *)
+    method setAuthenticated_j1 ((_value : bool)) : unit =
+        begin
+        ignore ((Obj.magic session)#setAttribute ((WeblisketSessionData.get_aUTHENTICATED ()), (BooleanFactory.getInstance ())#fALSE_STRING))
+        end
     
 
     method clear () : unit =

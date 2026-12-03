@@ -16,6 +16,7 @@
 (* package org.allbinary.game.layer *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class rTSGameStrings () =
   object
@@ -95,9 +96,9 @@ let instance = (new rTSGameStrings ())
 let get_instance () = instance
 let () = java_register_static "RTSGameStrings.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "RTSGameStrings.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

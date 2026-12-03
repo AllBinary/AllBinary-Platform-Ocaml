@@ -64,7 +64,7 @@ class multiSelectPaintable () =
         end [@@warning "-7-20"]
     
 
-    method update : 'any1. 'any1 -> unit = fun (list) ->
+    method update_j1 : 'any1. 'any1 -> unit = fun (list) ->
         let list = Obj.repr list in
         begin
         (self#clear ());
@@ -112,7 +112,7 @@ class multiSelectPaintable () =
         totalCharArray <- (NullUtil.getInstance ())#nULL_CHAR_ARRAY;
         rootNamesString <- (StringUtil.getInstance ())#eMPTY_STRING;
         tOTAL <- "Total Selected: ";
-        backgroundColor <- ((BasicColorFactory.getInstance ())#gREY#intValue ());
+        backgroundColor <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#gREY));
         totalWidth <- 0;
         textLine2Y <- 0;
         ();

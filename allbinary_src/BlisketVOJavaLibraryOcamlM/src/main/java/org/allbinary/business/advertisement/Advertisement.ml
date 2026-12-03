@@ -139,9 +139,9 @@ class advertisement () =
         end
     
 
-    method getListPrice () : Money.money =
+    method getListPrice : 'return. unit -> 'return = fun () ->
         begin
-        (listPrice :> Money.money)
+        (Obj.magic (listPrice))
         end
     
 
@@ -152,9 +152,9 @@ class advertisement () =
         end [@@warning "-20"]
     
 
-    method getOurPrice () : Money.money =
+    method getOurPrice : 'return. unit -> 'return = fun () ->
         begin
-        (ourPrice :> Money.money)
+        (Obj.magic (ourPrice))
         end
     
 
@@ -177,9 +177,9 @@ class advertisement () =
         end
     
 
-    method getImage () : AdvertisementImageInterface.advertisementImageInterface =
+    method getImage : 'return. unit -> 'return = fun () ->
         begin
-        (image :> AdvertisementImageInterface.advertisementImageInterface)
+        (Obj.magic (image))
         end
     
 
@@ -190,9 +190,9 @@ class advertisement () =
         end [@@warning "-20"]
     
 
-    method getProduct () : AdvertisementProductInterface.advertisementProductInterface =
+    method getProduct : 'return. unit -> 'return = fun () ->
         begin
-        (product :> AdvertisementProductInterface.advertisementProductInterface)
+        (Obj.magic (product))
         end
     
 
@@ -203,9 +203,9 @@ class advertisement () =
         end [@@warning "-20"]
     
 
-    method getThumbnail () : AdvertisementThumbnailInterface.advertisementThumbnailInterface =
+    method getThumbnail : 'return. unit -> 'return = fun () ->
         begin
-        (thumbnail :> AdvertisementThumbnailInterface.advertisementThumbnailInterface)
+        (Obj.magic (thumbnail))
         end
     
 
@@ -216,9 +216,9 @@ class advertisement () =
         end [@@warning "-20"]
     
 
-    method getDisplayInBrowserContraintsInterface () : DisplayInBrowserContraintsInterface.displayInBrowserContraintsInterface =
+    method getDisplayInBrowserContraintsInterface : 'return. unit -> 'return = fun () ->
         begin
-        (displayInBrowserContraintsInterface :> DisplayInBrowserContraintsInterface.displayInBrowserContraintsInterface)
+        (Obj.magic (displayInBrowserContraintsInterface))
         end
 
     initializer

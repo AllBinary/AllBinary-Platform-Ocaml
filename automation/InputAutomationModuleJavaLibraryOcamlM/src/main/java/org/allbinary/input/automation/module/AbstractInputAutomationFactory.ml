@@ -63,8 +63,8 @@ class abstractInputAutomationFactory ((name_arg : string), jPanel_arg) =
         ();
         name <- name_arg;
         jPanel <- Obj.repr (jPanel_arg);
-        let url : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr self))#getResource ("/help/Help.hs")))) in ();
-        helpSet <- Obj.repr (((JavaHelpUtil.getInstance ())#getHelpSet ((Obj.magic !url))))
+        let url : java_uri ref = ref ((((java_get_class (Obj.repr self))#getResource ("/help/Help.hs")) :> java_uri)) in ();
+        helpSet <- Obj.repr (((JavaHelpUtil.getInstance ())#getHelpSet (!url)))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)

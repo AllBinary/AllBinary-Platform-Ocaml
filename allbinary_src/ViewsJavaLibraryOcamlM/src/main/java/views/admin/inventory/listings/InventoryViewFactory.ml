@@ -22,20 +22,22 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import org.allbinary.string.CommonStrings *)
 (* import views.generic.inventory.InventorySearch *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance : 'any1. 'any1 -> InventoryViewSearchInterface.inventoryViewSearchInterface = fun (searchRequest) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (searchRequest) ->
         let searchRequest = Obj.repr searchRequest in
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            ((new InventorySearch.inventorySearch ((Obj.magic searchRequest))) :> InventoryViewSearchInterface.inventoryViewSearchInterface)
+            (Obj.magic ((new InventorySearch.inventorySearch ((Obj.magic searchRequest)))))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERFACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "InventoryViewFactory", "getInstance(SearchRequest)", e))
             end;
-            ((Obj.magic 0) :> InventoryViewSearchInterface.inventoryViewSearchInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-20"]
 

@@ -37,14 +37,14 @@ class geographicMapCellPositionTracking () =
     
     
 
-    method getCurrentOverCellType : 'any1. 'any1 -> GeographicMapCellType.geographicMapCellType = fun (geographicMap) ->
+    method getCurrentOverCellType : 'any1 'return. 'any1 -> 'return = fun (geographicMap) ->
         let geographicMap = Obj.repr geographicMap in
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((currentGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if ((Obj.repr !geographicMapCellPosition) != (Obj.repr previousGeographicMapCellPosition)) then begin
             currentCellType <- ((Obj.magic geographicMap)#getCellTypeAt (!geographicMapCellPosition))
         end;
-        (currentCellType :> GeographicMapCellType.geographicMapCellType)
+        (Obj.magic (currentCellType))
         end [@@warning "-20"]
     
 
@@ -79,15 +79,15 @@ class geographicMapCellPositionTracking () =
         with Java_return value -> Obj.obj value
     
 
-    method getPreviousGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getPreviousGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (previousGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (previousGeographicMapCellPosition))
         end
     
 
-    method getCurrentGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getCurrentGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (currentGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (currentGeographicMapCellPosition))
         end
 
     initializer

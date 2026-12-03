@@ -26,6 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.StdUtil *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.string.StringMaker *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class sqlConnectionPool () =
   object (self)
@@ -76,26 +78,26 @@ class sqlConnectionPool () =
         begin
         if (connectionHashMap == (Obj.magic 0)) then begin
             connectionHashMap <- ((Obj.magic stdUtil)#createHashMap ());
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGPOOL)) then begin
-                ignore ((Obj.magic logUtil)#putF ((fIRST_NEW_CONNECTION_CREATED ^ url), self, mETHOD_GET))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
+                ignore ((Obj.magic logUtil)#putF ((fIRST_NEW_CONNECTION_CREATED ^ url), (Obj.magic self), mETHOD_GET))
             end;
             raise (Java_return (Obj.repr ((DriverManager.getConnection (url)))))
         end else begin
             let connectionVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic (connectionHashMap#get (url))) :> BasicArrayList.basicArrayList)) in ();
             if (!connectionVector == (Obj.magic 0)) then begin
-                connectionVector := (new BasicArrayListD.basicArrayListD ());
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGPOOL)) then begin
+                connectionVector := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append (fIRST));
                     ignore (!stringBuffer#append (nEW_CONNECTION_FOR));
                     ignore (!stringBuffer#append (url));
                     ignore (!stringBuffer#append (cREATED));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD_GET))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_GET))
                 end;
                 raise (Java_return (Obj.repr ((DriverManager.getConnection (url)))))
             end else if ((!connectionVector#size ()) = 0) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGPOOL)) then begin
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (nEW_CONNECTION_FOR))#append (url))#append (cREATED)))), self, mETHOD_GET))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (nEW_CONNECTION_FOR))#append (url))#append (cREATED)))), (Obj.magic self), mETHOD_GET))
                 end;
                 raise (Java_return (Obj.repr ((DriverManager.getConnection (url)))))
             end else begin
@@ -106,26 +108,26 @@ class sqlConnectionPool () =
                     if (not ((Obj.magic !sqlConnection)#isClosed ())) then begin
                         ignore (!connectionVector#remove ((Obj.magic !sqlConnection)));
                         ignore (connectionHashMap#put (url, !connectionVector));
-                        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGPOOL)) then begin
+                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
                             ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                             ignore (!stringBuffer#append (nUMBER_OF_SQL_CONNECTIONS_FOR));
                             ignore (!stringBuffer#append (url));
                             ignore (!stringBuffer#append (iS));
                             ignore (!stringBuffer#appendint ((!connectionVector#size ())));
-                            ignore ((Obj.magic logUtil)#putF ((nUMBER_OF_SQL_CONNECTION_VECTORS ^ java_string_of (Obj.repr ((connectionHashMap#size ())))), self, mETHOD_GET));
-                            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD_GET))
+                            ignore ((Obj.magic logUtil)#putF ((nUMBER_OF_SQL_CONNECTION_VECTORS ^ java_string_of (Obj.repr ((connectionHashMap#size ())))), (Obj.magic self), mETHOD_GET));
+                            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_GET))
                         end;
                         raise (Java_return (Obj.repr ((Obj.magic (Obj.magic !sqlConnection)))))
                     end
                 done
             end
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGPOOL)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append (nEW_CONNECTION_FOR));
             ignore (!stringBuffer#append (url));
             ignore (!stringBuffer#append (cREATED));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD_GET))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_GET))
         end;
         (Obj.magic ((DriverManager.getConnection (url))))
         end
@@ -139,28 +141,28 @@ class sqlConnectionPool () =
             let connectionVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
             if (connectionHashMap == (Obj.magic 0)) then begin
                 connectionHashMap <- ((Obj.magic stdUtil)#createHashMap ());
-                connectionVector := (new BasicArrayListD.basicArrayListD ());
+                connectionVector := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
                 ignore (!connectionVector#add ((Obj.magic sqlConnection)))
             end else begin
                 connectionVector := (Obj.magic (connectionHashMap#get (url)));
                 if (!connectionVector == (Obj.magic 0)) then begin
-                    connectionVector := (new BasicArrayListD.basicArrayListD ())
+                    connectionVector := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
                 end;
                 ignore (!connectionVector#add ((Obj.magic sqlConnection)));
                 ignore (connectionHashMap#put (url, !connectionVector))
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGPOOL)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append (nUMBER_OF_SQL_CONNECTIONS_FOR));
                 ignore (!stringBuffer#append (url));
                 ignore (!stringBuffer#append (iS));
                 ignore (!stringBuffer#appendint ((!connectionVector#size ())));
-                ignore ((Obj.magic logUtil)#putF ((nUMBER_OF_SQL_CONNECTION_VECTORS ^ java_string_of (Obj.repr ((connectionHashMap#size ())))), self, mETHOD_ADD));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD_ADD))
+                ignore ((Obj.magic logUtil)#putF ((nUMBER_OF_SQL_CONNECTION_VECTORS ^ java_string_of (Obj.repr ((connectionHashMap#size ())))), (Obj.magic self), mETHOD_ADD));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_ADD))
             end
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGPOOL)) then begin
-            ignore ((Obj.magic logUtil)#putF (cONNECTION_ALLREADY_CLOSED, self, mETHOD_ADD))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
+            ignore ((Obj.magic logUtil)#putF (cONNECTION_ALLREADY_CLOSED, (Obj.magic self), mETHOD_ADD))
         end
         end [@@warning "-20"]
 
@@ -189,9 +191,9 @@ let instance = (new sqlConnectionPool ())
 let get_instance () = instance
 let () = java_register_static "SqlConnectionPool.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "SqlConnectionPool.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

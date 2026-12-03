@@ -37,7 +37,7 @@ class inventoryItemViewParentTagHelper () =
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
             let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic !validationViewHelper)#getViewObject ()) :> TransformInterface.transformInterface)) in ();
-            if ((Obj.repr (!viewObject#getTypeId ())) != (Obj.repr (InventoryItemView.get_tYPE_ID ()))) then begin
+            if ((!viewObject#getTypeId ()) <> (InventoryItemView.get_tYPE_ID ())) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Must have "));
                 ignore (!stringBuffer#append ("InventoryItemView and not: "));
@@ -60,7 +60,7 @@ class inventoryItemViewParentTagHelper () =
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
             let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic !validationViewHelper)#getViewObject ()) :> TransformInterface.transformInterface)) in ();
-            if ((Obj.repr (!viewObject#getTypeId ())) != (Obj.repr (DownloadableInventoryItemView.get_tYPE_ID ()))) then begin
+            if ((!viewObject#getTypeId ()) <> (DownloadableInventoryItemView.get_tYPE_ID ())) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Must have "));
                 ignore (!stringBuffer#append ("DownloadableInventoryItemView and not: "));
@@ -75,7 +75,7 @@ class inventoryItemViewParentTagHelper () =
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getRequestMapInterface : 'any1. 'any1 -> RequestMapInterface.requestMapInterface = fun (inventoryTag) ->
+    method getRequestMapInterface : 'any1 'return. 'any1 -> 'return = fun (inventoryTag) ->
         let inventoryTag = Obj.repr inventoryTag in
         try
         begin
@@ -83,7 +83,7 @@ class inventoryItemViewParentTagHelper () =
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
             let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic !validationViewHelper)#getViewObject ()) :> TransformInterface.transformInterface)) in ();
-            if (((Obj.repr (!viewObject#getTypeId ())) != (Obj.repr (InventoryItemView.get_tYPE_ID ()))) && ((Obj.repr (!viewObject#getTypeId ())) != (Obj.repr (DownloadableInventoryItemView.get_tYPE_ID ())))) then begin
+            if (((!viewObject#getTypeId ()) <> (InventoryItemView.get_tYPE_ID ())) && ((!viewObject#getTypeId ()) <> (DownloadableInventoryItemView.get_tYPE_ID ()))) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Must have "));
                 ignore (!stringBuffer#append ("specific TYPE_ID and not: "));
@@ -122,9 +122,9 @@ let instance = (new inventoryItemViewParentTagHelper ())
 let get_instance () = instance
 let () = java_register_static "InventoryItemViewParentTagHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "InventoryItemViewParentTagHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

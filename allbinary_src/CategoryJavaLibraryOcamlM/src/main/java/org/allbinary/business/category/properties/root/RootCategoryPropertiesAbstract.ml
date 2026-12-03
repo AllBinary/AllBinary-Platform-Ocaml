@@ -61,12 +61,20 @@ class rootCategoryPropertiesAbstract () =
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
+
+    method setRootFilePath_j1_AbPath : 'any1. 'any1 -> unit = fun (_value) ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end [@@warning "-20"]
     
 
-    (* Java overload setRootFilePath(String) is not converted: OCaml has one method per name *)
+    method setRootFilePath_j1_String ((_value : string)) : unit =
+        begin
+        raise (Failure ("No Value Allowed"))
+        end
     
 
-    method getRootFilePath () : AbPath.abPath =
+    method getRootFilePath : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("No Value Allowed"))
         end
@@ -90,9 +98,9 @@ class rootCategoryPropertiesAbstract () =
         end [@@warning "-20"]
     
 
-    method getPath : 'any1. 'any1 -> AbPath.abPath = fun (_categoryHierarchyInterface) ->
+    method getPath : 'any1 'return. 'any1 -> 'return = fun (_categoryHierarchyInterface) ->
         begin
-        ((AbPath.createAbPath ()) :> AbPath.abPath)
+        (Obj.magic ((AbPath.createAbPath ())))
         end [@@warning "-20"]
     
 
@@ -116,11 +124,11 @@ class rootCategoryPropertiesAbstract () =
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let categoryVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!categoryVector#add (category));
-        (!categoryVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!categoryVector))
         end
     
 
@@ -144,7 +152,7 @@ class rootCategoryPropertiesAbstract () =
     initializer
       begin
         category <- (CategoryData.getInstance ())#rOOTCATEGORY;
-        fileName <- ((category ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP))) ^ java_string_of (Obj.repr ((CategoryData.getInstance ())#uNCRYPTED_EXTENSION)));
+        fileName <- ((category ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ (CategoryData.getInstance ())#uNCRYPTED_EXTENSION);
         ();
         ()
       end

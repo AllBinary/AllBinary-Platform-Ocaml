@@ -42,6 +42,7 @@ let instance : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)
 let get_instance () = !instance
 let set_instance value' = instance := value'
 let () = java_register_static "OpenGLConfiguration.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "OpenGLConfiguration.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class openGLConfiguration () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -79,8 +80,8 @@ class openGLConfiguration () =
         let openGLFeatureFactory : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
         let fileInputStreamFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))) in ();
         let fileInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !fileInputStreamFactory)#getFileInputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, fILE)))) in ();
-        let dataInputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "DataInputStream" (Obj.repr ((Obj.magic !fileInputStream))))))) in ();
-        let openGLValue : int ref = ref (((Obj.magic !dataInputStream)#readInt ())) in ();
+        let dataInputStream : java_data_input_stream ref = ref (((Obj.obj (java_new "DataInputStream" (Obj.repr ((Obj.magic !fileInputStream))))) :> java_data_input_stream)) in ();
+        let openGLValue : int ref = ref ((!dataInputStream#readInt ())) in ();
         if (!openGLValue = 0) then begin
             (self#setOpenGL (false))
         end else if (!openGLValue = 1) then begin
@@ -88,43 +89,43 @@ class openGLConfiguration () =
         end else begin
             raise (Failure ("Invalid OpenGL Setting"))
         end;
-        let version : string ref = ref (((Obj.magic !dataInputStream)#readUTF ())) in ();
-        if (((Obj.magic tsUtil)#compareTo (!version, (!openGLFeatureFactory#oPENGL_AUTO_SELECT#getName ()))) == 0) then begin
+        let version : string ref = ref ((!dataInputStream#readUTF ())) in ();
+        if (((Obj.magic tsUtil)#compareTo (!version, (!openGLFeatureFactory#oPENGL_AUTO_SELECT#getName ()))) = 0) then begin
             (self#setVersionSelector (!openGLFeatureFactory#oPENGL_AUTO_SELECT))
-        end else if (((Obj.magic tsUtil)#compareTo (!version, (!openGLFeatureFactory#oPENGL_MINIMUM#getName ()))) == 0) then begin
+        end else if (((Obj.magic tsUtil)#compareTo (!version, (!openGLFeatureFactory#oPENGL_MINIMUM#getName ()))) = 0) then begin
             (self#setVersionSelector (!openGLFeatureFactory#oPENGL_MINIMUM))
         end else begin
             raise (Failure (("OpenGLConfiguration: Error reading version selector: " ^ !version)))
         end;
-        let type__arg : string ref = ref (((Obj.magic !dataInputStream)#readUTF ())) in ();
-        if (((Obj.magic tsUtil)#compareTo (!type__arg, (!openGLFeatureFactory#oPENGL_AS_GAME_THREAD#getName ()))) == 0) then begin
+        let type__arg : string ref = ref ((!dataInputStream#readUTF ())) in ();
+        if (((Obj.magic tsUtil)#compareTo (!type__arg, (!openGLFeatureFactory#oPENGL_AS_GAME_THREAD#getName ()))) = 0) then begin
             (self#setType (!openGLFeatureFactory#oPENGL_AS_GAME_THREAD))
-        end else if (((Obj.magic tsUtil)#compareTo (!type__arg, (!openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS#getName ()))) == 0) then begin
+        end else if (((Obj.magic tsUtil)#compareTo (!type__arg, (!openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS#getName ()))) = 0) then begin
             (self#setType (!openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS))
         end else begin
             raise (Failure ("OpenGLConfiguration: Error reading image color"))
         end;
-        let imageColor_arg : string ref = ref (((Obj.magic !dataInputStream)#readUTF ())) in ();
-        if (((Obj.magic tsUtil)#compareTo (!imageColor_arg, (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444#getName ()))) == 0) then begin
+        let imageColor_arg : string ref = ref ((!dataInputStream#readUTF ())) in ();
+        if (((Obj.magic tsUtil)#compareTo (!imageColor_arg, (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444#getName ()))) = 0) then begin
             (self#setImageColor (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444))
-        end else if (((Obj.magic tsUtil)#compareTo (!imageColor_arg, (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444#getName ()))) == 0) then begin
+        end else if (((Obj.magic tsUtil)#compareTo (!imageColor_arg, (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444#getName ()))) = 0) then begin
             (self#setImageColor (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444))
-        end else if (((Obj.magic tsUtil)#compareTo (!imageColor_arg, (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444#getName ()))) == 0) then begin
+        end else if (((Obj.magic tsUtil)#compareTo (!imageColor_arg, (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444#getName ()))) = 0) then begin
             (self#setImageColor (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444))
         end else begin
-            raise (Failure (("OpenGLConfiguration: Error reading image color: " ^ java_string_of (Obj.repr (!imageColor_arg)))))
+            raise (Failure (("OpenGLConfiguration: Error reading image color: " ^ !imageColor_arg)))
         end;
-        let color_arg : string ref = ref (((Obj.magic !dataInputStream)#readUTF ())) in ();
-        if (((Obj.magic tsUtil)#compareTo (!color_arg, (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_4444#getName ()))) == 0) then begin
+        let color_arg : string ref = ref ((!dataInputStream#readUTF ())) in ();
+        if (((Obj.magic tsUtil)#compareTo (!color_arg, (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_4444#getName ()))) = 0) then begin
             (self#setColor (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_4444))
-        end else if (((Obj.magic tsUtil)#compareTo (!color_arg, (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_565#getName ()))) == 0) then begin
+        end else if (((Obj.magic tsUtil)#compareTo (!color_arg, (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_565#getName ()))) = 0) then begin
             (self#setColor (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_565))
-        end else if (((Obj.magic tsUtil)#compareTo (!color_arg, (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_8888#getName ()))) == 0) then begin
+        end else if (((Obj.magic tsUtil)#compareTo (!color_arg, (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_8888#getName ()))) = 0) then begin
             (self#setColor (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_8888))
         end else begin
-            raise (Failure (("OpenGLConfiguration: Error reading color: " ^ java_string_of (Obj.repr (!color_arg)))))
+            raise (Failure (("OpenGLConfiguration: Error reading color: " ^ !color_arg)))
         end;
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Read Configuration: " ^ (java_string_of (Obj.repr self))), self, "read"))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Read Configuration: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), "read"))))
         end
     
 
@@ -134,7 +135,7 @@ class openGLConfiguration () =
         Fun.protect ~finally:(fun () -> 
             ignore ((StreamUtil.getInstance ())#close ((Obj.magic !closeable)))
         ) (fun () -> (try
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Write Configuration: " ^ (java_string_of (Obj.repr self))), self, "write"))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Write Configuration: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), "write"))));
             let fileInputStreamFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))) in ();
             let fileOutputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !fileInputStreamFactory)#getFileOutputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, fILE)))) in ();
             let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref (((new AbDataOutputStream.abDataOutputStream ((Obj.magic !fileOutputStream))) :> AbDataOutputStream.abDataOutputStream)) in ();
@@ -163,29 +164,29 @@ class openGLConfiguration () =
             if (self#isOpenGL ()) then begin
                 if (((!features#isFeature (!openGLFeatureFactory#oPENGL_2D)) || (!features#isFeature (!openGLFeatureFactory#oPENGL_3D))) || (!features#isFeature (!openGLFeatureFactory#oPENGL_2D_AND_3D))) then begin
                     if (not (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) then begin
-                        ignore ((Obj.magic logUtil)#putF ("Turning on OpenGL as Default", self, commonStrings#iNIT));
+                        ignore ((Obj.magic logUtil)#putF ("Turning on OpenGL as Default", (Obj.magic self), commonStrings#iNIT));
                         ignore (!features#addDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL));
-                        ignore ((Obj.magic logUtil)#putF (("Using OpenGL Type Feature: " ^ java_string_of (Obj.repr ((self#getType ())))), self, commonStrings#iNIT));
+                        ignore ((Obj.magic logUtil)#putF (("Using OpenGL Type Feature: " ^ java_string_of (Obj.repr ((self#getType ())))), (Obj.magic self), commonStrings#iNIT));
                         ignore (!features#addDefault ((self#getType ())));
-                        ignore ((Obj.magic logUtil)#putF (("Using OpenGL ImageColor Feature: " ^ java_string_of (Obj.repr ((self#getImageColor ())))), self, commonStrings#iNIT));
+                        ignore ((Obj.magic logUtil)#putF (("Using OpenGL ImageColor Feature: " ^ java_string_of (Obj.repr ((self#getImageColor ())))), (Obj.magic self), commonStrings#iNIT));
                         ignore (!features#addDefault ((self#getImageColor ())));
-                        ignore ((Obj.magic logUtil)#putF (("Using OpenGL Color Feature: " ^ java_string_of (Obj.repr ((self#getColor ())))), self, commonStrings#iNIT));
+                        ignore ((Obj.magic logUtil)#putF (("Using OpenGL Color Feature: " ^ java_string_of (Obj.repr ((self#getColor ())))), (Obj.magic self), commonStrings#iNIT));
                         ignore (!features#addDefault ((self#getColor ())));
-                        ignore ((Obj.magic logUtil)#putF (("Using OpenGL Version Selector Feature: " ^ java_string_of (Obj.repr ((self#getVersionSelector ())))), self, commonStrings#iNIT));
+                        ignore ((Obj.magic logUtil)#putF (("Using OpenGL Version Selector Feature: " ^ java_string_of (Obj.repr ((self#getVersionSelector ())))), (Obj.magic self), commonStrings#iNIT));
                         ignore (!features#addDefault ((self#getVersionSelector ())))
                     end
                 end else begin
-                    ignore ((Obj.magic logUtil)#putF ("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", self, commonStrings#iNIT))
+                    ignore ((Obj.magic logUtil)#putF ("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", (Obj.magic self), commonStrings#iNIT))
                 end
             end else begin
-                ignore ((Obj.magic logUtil)#putF ("OpenGL is Off", self, commonStrings#iNIT))
+                ignore ((Obj.magic logUtil)#putF ("OpenGL is Off", (Obj.magic self), commonStrings#iNIT))
             end
         end else begin
             if ((self#isOpenGL ()) && (not (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", self, commonStrings#iNIT))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", (Obj.magic self), commonStrings#iNIT))))
             end
         end;
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr self)), self, commonStrings#iNIT))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr self)), (Obj.magic self), commonStrings#iNIT))))
         end
     
 
@@ -272,9 +273,9 @@ class openGLConfiguration () =
         end [@@warning "-20"]
     
 
-    method getImageColor () : OpenGLFeature.openGLFeature =
+    method getImageColor : 'return. unit -> 'return = fun () ->
         begin
-        (imageColor :> OpenGLFeature.openGLFeature)
+        (Obj.magic (imageColor))
         end
     
 
@@ -285,9 +286,9 @@ class openGLConfiguration () =
         end [@@warning "-20"]
     
 
-    method getColor () : OpenGLFeature.openGLFeature =
+    method getColor : 'return. unit -> 'return = fun () ->
         begin
-        (color :> OpenGLFeature.openGLFeature)
+        (Obj.magic (color))
         end
     
 
@@ -298,9 +299,9 @@ class openGLConfiguration () =
         end [@@warning "-20"]
     
 
-    method getVersionSelector () : OpenGLFeature.openGLFeature =
+    method getVersionSelector : 'return. unit -> 'return = fun () ->
         begin
-        (versionSelector :> OpenGLFeature.openGLFeature)
+        (Obj.magic (versionSelector))
         end
     
 
@@ -311,9 +312,9 @@ class openGLConfiguration () =
         end [@@warning "-20"]
     
 
-    method getType () : OpenGLFeature.openGLFeature =
+    method getType : 'return. unit -> 'return = fun () ->
         begin
-        (type_ :> OpenGLFeature.openGLFeature)
+        (Obj.magic (type_))
         end
     
 
@@ -353,18 +354,18 @@ class openGLConfiguration () =
                 (self#write ())
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLConfiguration" (fun arguments -> Obj.repr (new openGLConfiguration (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !instance) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            instance := (new openGLConfiguration ())
+            instance := (Obj.repr ((new openGLConfiguration ())))
         end;
-        (Obj.magic !instance)
+        (Obj.magic ((Obj.magic !instance)))
         end
 let () = java_register_static "OpenGLConfiguration.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -21,14 +21,17 @@ let nAME : string ref = ref ("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_NAME")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "GenericProfileActionScriptInputData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "GenericProfileActionScriptInputData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 let tYPE : string ref = ref ("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_TYPE")
 let get_tYPE () = !tYPE
 let set_tYPE value' = tYPE := value'
 let () = java_register_static "GenericProfileActionScriptInputData.get_tYPE" (fun _ -> Obj.repr (get_tYPE ()))
+let () = java_register_static "GenericProfileActionScriptInputData.set_tYPE" (fun value' -> set_tYPE (Obj.obj value'); Obj.repr ())
 let dELAY : string ref = ref ("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_DELAY")
 let get_dELAY () = !dELAY
 let set_dELAY value' = dELAY := value'
 let () = java_register_static "GenericProfileActionScriptInputData.get_dELAY" (fun _ -> Obj.repr (get_dELAY ()))
+let () = java_register_static "GenericProfileActionScriptInputData.set_dELAY" (fun value' -> set_dELAY (Obj.obj value'); Obj.repr ())
 class genericProfileActionScriptInputData () =
   object
     

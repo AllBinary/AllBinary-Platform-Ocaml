@@ -183,12 +183,12 @@ class meteredGameObject (bufferedImage, (minX_arg : int), (maxX_arg : int), (y_a
             let nominator : float ref = ref ((GraphicsAnalysisUtil.getNominator (bufferedImage.(index), (self#getMinX ()), (self#getMaxX ()), (self#getY ())))) in ();
             (self#getRatios ()).(index) <- (!nominator /. (self#getSize ()))
         done;
-        if (((self#getRatios ()).(((Array.length bufferedImage) - 1))#doubleValue ()) > 0.93) then begin
+        if ((java_double_value (Obj.repr (self#getRatios ()).(((Array.length bufferedImage) - 1)))) > 0.93) then begin
             (self#setGood (true))
         end else begin
             (self#setGood (false))
         end;
-        if (((self#getRatios ()).(((Array.length bufferedImage) - 1))#doubleValue ()) < ((self#getRatios ()).(0)#doubleValue ())) then begin
+        if ((java_double_value (Obj.repr (self#getRatios ()).(((Array.length bufferedImage) - 1)))) < (java_double_value (Obj.repr (self#getRatios ()).(0)))) then begin
             (self#setDropping (true))
         end else begin
             (self#setDropping (false))

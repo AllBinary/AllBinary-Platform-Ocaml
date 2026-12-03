@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual transactionResultInterface =
   object
     method virtual toString : unit -> string
-    method virtual getValues : unit -> BasicArrayList.basicArrayList
+    method virtual getValues : 'return . unit -> 'return
     method virtual getResult : unit -> string
     method virtual getPnRef : unit -> string
     method virtual getRespMsg : unit -> string

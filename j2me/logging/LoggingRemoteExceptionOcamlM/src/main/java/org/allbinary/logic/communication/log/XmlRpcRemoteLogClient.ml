@@ -17,6 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
+(* import org.allbinary.logic.string.StringUtil *)
 (* import java.io.IOException *)
 (* import org.apache.xmlrpc.XmlRpcClient *)
 (* import org.apache.xmlrpc.XmlRpcException *)
@@ -49,11 +50,11 @@ class xmlRpcRemoteLogClient ((clientInfo : AbeClientInformationInterface.abeClie
             serverUrl := ((String.sub !serverUrl (0) (((!index + 1)) - (0))) ^ "logservssl.php");
             let xmlRpcClient : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "XmlRpcClient" (Obj.repr (!serverUrl)))))) in ();
             ignore (self#setClient ((Obj.magic !xmlRpcClient)));
-            ignore ((Obj.magic !xmlRpcClient)#setBasicAuthentication ((Obj.magic 0), (Obj.magic 0)));
+            ignore ((Obj.magic !xmlRpcClient)#setBasicAuthentication ((StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING));
             let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic anyType))) in ();
             ignore (!param#add ((Obj.magic !hashtable)));
-            let result : Obj.t ref = ref ((Obj.repr ((Obj.magic !xmlRpcClient)#execute ((self#getRemoteMethod ()), !param, noCrypt)))) in ();
-            (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (((CommonLabels.getInstance ())#rESULT_ + (CommonSeps.getInstance ())#nEW_LINE))) ^ (java_string_of (Obj.repr !result)))))));
+            let result : Obj.t ref = ref ((Obj.repr ((Obj.magic !xmlRpcClient)#executeWithCrypt ((self#getRemoteMethod ()), !param, noCrypt)))) in ();
+            (print_endline (java_string_of (Obj.repr ((((CommonLabels.getInstance ())#rESULT_ ^ (CommonSeps.getInstance ())#nEW_LINE) ^ (java_string_of (Obj.repr !result)))))));
             (Obj.repr (!result))
         with e -> begin
             (print_endline (java_string_of (Obj.repr ("IOException Trying Other Servers"))));

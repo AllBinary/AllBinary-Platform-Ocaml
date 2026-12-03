@@ -91,7 +91,7 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
         begin
         if (not (self#isAnyDataWorkerRunning ())) then begin
             captureThread <- (Obj.obj (java_new "Thread" (Obj.repr ((self#getCaptureWorker ())))));
-            ignore ((Obj.magic logUtil)#putF (("Starting CaptureWorkers - Need more images - Thread State: " ^ (java_string_of (Obj.repr (captureThread#getState ())))), self, "startCaptureWorkers"));
+            ignore ((Obj.magic logUtil)#putF (("Starting CaptureWorkers - Need more images - Thread State: " ^ (java_string_of (Obj.repr (captureThread#getState ())))), (Obj.magic self), "startCaptureWorkers"));
             ignore (captureThread#start ())
         end
         end
@@ -100,7 +100,7 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
     method waitForDataWorkers () : unit =
         begin
         while (self#isAnyDataWorkerRunning ()) do
-            ignore ((Obj.magic logUtil)#putF ("Waiting", self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF ("Waiting", (Obj.magic self), commonStrings#rUN));
             ignore (Unix.sleepf (Float.of_int (250) /. 1000.0))
         done
         end
@@ -121,27 +121,27 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
     method run () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             while (self#isRunning ()) do
                 ignore (!timeHelper#setStartTimeTNT ());
                 (self#process ());
                 index <- index + 1;
-                ignore ((Obj.magic logUtil)#putF (((java_string_of (Obj.repr (((CommonLabels.getInstance ())#eLAPSED + (!timeHelper#getElapsedTNT ())))) ^ " Index: ") ^ java_string_of (Obj.repr (index))), self, commonStrings#rUN))
+                ignore ((Obj.magic logUtil)#putF (((((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))) ^ " Index: ") ^ java_string_of (Obj.repr (index))), (Obj.magic self), commonStrings#rUN))
             done;
             (self#stopDataWorkers ());
             (self#waitForDataWorkers ());
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, commonStrings#rUN))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end
     
 
-    method getInputAutomationActionInterface () : InputAutomationActionInterface.inputAutomationActionInterface =
+    method getInputAutomationActionInterface : 'return. unit -> 'return = fun () ->
         begin
-        (inputAutomationActionInterface :> InputAutomationActionInterface.inputAutomationActionInterface)
+        (Obj.magic (inputAutomationActionInterface))
         end
     
 
@@ -152,9 +152,9 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
         end [@@warning "-20"]
     
 
-    method getCaptureWorker () : CaptureWorkerInterface.captureWorkerInterface =
+    method getCaptureWorker : 'return. unit -> 'return = fun () ->
         begin
-        (captureWorkerInterface :> CaptureWorkerInterface.captureWorkerInterface)
+        (Obj.magic (captureWorkerInterface))
         end
     
 
@@ -165,9 +165,9 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
         end [@@warning "-20"]
     
 
-    method getImageComparisonWorker () : ImageComparisonWorker.imageComparisonWorker =
+    method getImageComparisonWorker : 'return. unit -> 'return = fun () ->
         begin
-        (imageComparisonWorker :> ImageComparisonWorker.imageComparisonWorker)
+        (Obj.magic (imageComparisonWorker))
         end
     
 
@@ -178,9 +178,9 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
         end [@@warning "-20"]
     
 
-    method getMotionRectanglesWorker () : MotionRectanglesWorker.motionRectanglesWorker =
+    method getMotionRectanglesWorker : 'return. unit -> 'return = fun () ->
         begin
-        (motionRectanglesWorker :> MotionRectanglesWorker.motionRectanglesWorker)
+        (Obj.magic (motionRectanglesWorker))
         end
     
 

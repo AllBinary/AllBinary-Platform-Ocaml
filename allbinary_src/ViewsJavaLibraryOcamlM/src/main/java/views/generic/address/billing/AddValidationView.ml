@@ -25,14 +25,14 @@ open Allbinary_java [@@warning "-33"]
 
 class addValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit BillingAddressView.billingAddressView (transformInfoInterface)
+    inherit BillingAddressView.billingAddressView (transformInfoInterface) as super
     
     
 
     method isValid () : bool =
         try
         begin
-        (self#set_streetAddress) ((new StreetAddress.streetAddress ((self#getRequest ()))));
+        (self#set_streetAddress) ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ()))));
         if ((Obj.repr ((self#streetAddress)#isValid ())) == (Obj.repr false)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
@@ -57,6 +57,12 @@ class addValidationView ((transformInfoInterface : TransformInfoInterface.transf
         begin
         (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7-20"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
+        end [@@warning "-7"]
 
     initializer
       begin

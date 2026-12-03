@@ -29,6 +29,7 @@ let index : int ref = ref (0)
 let get_index () = !index
 let set_index value' = index := value'
 let () = java_register_static "ScreenCaptureImagesWorker.get_index" (fun _ -> Obj.repr (get_index ()))
+let () = java_register_static "ScreenCaptureImagesWorker.set_index" (fun value' -> set_index (Obj.obj value'); Obj.repr ())
 class screenCaptureImagesWorker () =
   object (self)
     inherit BasicEventHandler.basicEventHandler ()
@@ -68,7 +69,7 @@ class screenCaptureImagesWorker () =
     method run () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             while (self#isRunning ()) do
@@ -77,14 +78,14 @@ class screenCaptureImagesWorker () =
                 let frame : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (!index))))) in ();
                 index := !index + 1;
                 ignore ((CapturedBufferedImagesCacheSingleton.getInstance ())#add ((new BufferedImageFrameCacheable.bufferedImageFrameCacheable ((Obj.magic !bufferedImage), !frame))));
-                let capturedImageEvent : CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ref = ref (((new CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent (self, !frame, (Obj.magic !bufferedImage))) :> CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent)) in ();
+                let capturedImageEvent : CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ref = ref (((new CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ((Obj.magic self), !frame, (Obj.magic !bufferedImage))) :> CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent)) in ();
                 ignore (self#fireEvent (!capturedImageEvent));
-                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED + (!timeHelper#getElapsedTNT ())), self, commonStrings#rUN));
+                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
                 (self#setRunning (false))
             done;
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, commonStrings#rUN))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end [@@warning "-7"]
 

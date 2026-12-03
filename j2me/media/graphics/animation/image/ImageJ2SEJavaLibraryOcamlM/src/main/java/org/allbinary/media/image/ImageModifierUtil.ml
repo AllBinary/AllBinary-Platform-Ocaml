@@ -61,7 +61,7 @@ class imageModifierUtil () =
         for index = 0 to !width - 1 do
             for index2 = 0 to !height - 1 do
                 colorModel := Obj.repr (((Obj.magic !newBufferedImage)#getColorModel ()));
-                dataElements := (((Obj.magic !newBufferedImage)#getRaster ())#getDataElements (index, index2, (Obj.magic 0)));
+                dataElements := (Obj.repr ((((Obj.magic !newBufferedImage)#getRaster ())#getDataElements (index, index2, (Obj.magic 0)))));
                 ax := ((Obj.magic !colorModel)#getAlpha (!dataElements));
                 rx := ((Obj.magic !colorModel)#getRed (!dataElements));
                 gx := ((Obj.magic !colorModel)#getGreen (!dataElements));
@@ -80,9 +80,9 @@ class imageModifierUtil () =
         begin
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#getBufferedImage ((Obj.magic image))))) in ();
         let mAX : float ref = ref (255.) in ();
-        let r : float ref = ref ((((java_to_float (Obj.repr ((Obj.magic basicColor)#red)))) /. !mAX)) in ();
-        let g : float ref = ref ((((java_to_float (Obj.repr ((Obj.magic basicColor)#green)))) /. !mAX)) in ();
-        let b : float ref = ref ((((java_to_float (Obj.repr ((Obj.magic basicColor)#blue)))) /. !mAX)) in ();
+        let r : float ref = ref ((((float_of_int ((Obj.magic basicColor)#red))) /. !mAX)) in ();
+        let g : float ref = ref ((((float_of_int ((Obj.magic basicColor)#green))) /. !mAX)) in ();
+        let b : float ref = ref ((((float_of_int ((Obj.magic basicColor)#blue))) /. !mAX)) in ();
         let width : int ref = ref (((Obj.magic image)#getWidth ())) in ();
         let height : int ref = ref (((Obj.magic image)#getHeight ())) in ();
         let colorModel : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
@@ -94,7 +94,7 @@ class imageModifierUtil () =
         for index = 0 to !width - 1 do
             for index2 = 0 to !height - 1 do
                 colorModel := Obj.repr (((Obj.magic !newBufferedImage)#getColorModel ()));
-                dataElements := (((Obj.magic !newBufferedImage)#getRaster ())#getDataElements (index, index2, (Obj.magic 0)));
+                dataElements := (Obj.repr ((((Obj.magic !newBufferedImage)#getRaster ())#getDataElements (index, index2, (Obj.magic 0)))));
                 ax := ((Obj.magic !colorModel)#getAlpha (!dataElements));
                 rx := ((Obj.magic !colorModel)#getRed (!dataElements));
                 gx := ((Obj.magic !colorModel)#getGreen (!dataElements));
@@ -126,14 +126,15 @@ class imageModifierUtil () =
         end [@@warning "-20"]
     
 
-    method getImageArray : 'return. _ -> 'return = fun (originalImageArray) ->
+    method getImageArray : 'any1 'return. 'any1 -> 'return = fun (originalImageArray) ->
+        let originalImageArray = Obj.repr originalImageArray in
         begin
         (try
-            let newImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length originalImageArray)) (Obj.magic 0)))) in ();
+            let newImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic originalImageArray))) (Obj.magic 0)))) in ();
             let size : int ref = ref ((Array.length (Obj.magic !newImageArray))) in ();
             let originalImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             for index = 0 to !size - 1 do
-                originalImage := Obj.repr (originalImageArray.(index));
+                originalImage := Obj.repr ((Obj.magic originalImageArray).(index));
                 let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH (((Obj.magic !originalImage)#getWidth ()), ((Obj.magic !originalImage)#getHeight ()))))) in ();
                 ignore (((Obj.magic !image)#getGraphics ())#drawImage ((Obj.magic !originalImage), 0, 0, (Anchor.get_tOP_LEFT ())));
                 (Obj.magic !newImageArray).(index) <- (Obj.magic !image)
@@ -141,13 +142,13 @@ class imageModifierUtil () =
             (Obj.magic ((Obj.magic !newImageArray)))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, self, "getImageArray", e))));
-            (Obj.magic (originalImageArray))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), "getImageArray", e))));
+            (Obj.magic ((Obj.magic originalImageArray)))
         end)
-        end
+        end [@@warning "-20"]
     
 
-    method handleImage : 'any3. _ * int * 'any3 -> unit = fun (_imageArray, (_index : int), _image) ->
+    method handleImage : 'any1 'any3. 'any1 * int * 'any3 -> unit = fun (_imageArray, (_index : int), _image) ->
         begin
         ()
         end [@@warning "-20"]
@@ -171,9 +172,9 @@ let instance = (new imageModifierUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageModifierUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstanceOrCreate () =
+let getInstanceOrCreate : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageModifierUtil.getInstanceOrCreate" (fun arguments -> Obj.repr (getInstanceOrCreate (Obj.obj arguments)))
 

@@ -34,6 +34,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface *)
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSession *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class orderHistoryHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
   object (self)
@@ -104,14 +106,14 @@ class orderHistoryHelper ((propertiesHashMap_arg : java_hash_map), pageContext_a
                 ignore (!orderHistoryEntityInterface#setStatus (id, newStatus));
                 raise (Java_return (Obj.repr ((("Order " ^ id) ^ " has been cancelled.<br/>"))))
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "setOrderStatus()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "setOrderStatus()"))
             end;
             "Error Setting Order Status"
         with e -> begin
             let error : string ref = ref ("Failed to set order status") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "setOrderStatus()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setOrderStatus()", e))
             end;
             ((((!error ^ "<br/>") ^ "Exception: ") ^ java_string_of (Obj.repr (e))) ^ "<br/>")
         end)

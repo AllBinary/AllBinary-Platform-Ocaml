@@ -45,9 +45,9 @@ class lapWidget ((location : int), (direction : int), (basicColor : BasicColor.b
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
         ignore (!stringBuffer#append (lAP_STR));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic lapInfo)#getCurrentLap ()))))));
+        ignore (!stringBuffer#appendint (((Obj.magic lapInfo)#getCurrentLap ())));
         ignore (!stringBuffer#append (oF_STR));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic lapInfo)#getTotalLaps ()))))));
+        ignore (!stringBuffer#appendint (((Obj.magic lapInfo)#getTotalLaps ())));
         string <- (java_string_of (Obj.repr !stringBuffer))
         end [@@warning "-7-20"]
     

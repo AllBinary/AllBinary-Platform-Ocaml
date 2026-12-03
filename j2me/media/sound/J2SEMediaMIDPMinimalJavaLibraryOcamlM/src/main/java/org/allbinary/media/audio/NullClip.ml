@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.sound.sampled.Clip *)
 (* import javax.sound.sampled.Control *)
 (* import javax.sound.sampled.Control.Type *)
-(* import javax.sound.sampled.Line.Info *)
+(* import javax.sound.sampled.DataLine.Info *)
 (* import javax.sound.sampled.LineListener *)
 (* import javax.sound.sampled.LineUnavailableException *)
 
@@ -39,9 +39,17 @@ class nullClip () =
         begin
         ()
         end [@@warning "-20"]
+
+    method open__j4 : 'any1. 'any1 * int array * int * int -> unit = fun (_format, (_data : int array), (_offset : int), (_bufferSize : int)) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
-    (* Java overload open(AudioInputStream) is not converted: OCaml has one method per name *)
+    method open__j1 : 'any1. 'any1 -> unit = fun (_stream) ->
+        begin
+        ()
+        end [@@warning "-20"]
     
 
     method getFrameLength () : int =
@@ -164,7 +172,10 @@ class nullClip () =
         end
     
 
-    (* Java overload open() is not converted: OCaml has one method per name *)
+    method open__j0 () : unit =
+        begin
+        ()
+        end
     
 
     method close () : unit =

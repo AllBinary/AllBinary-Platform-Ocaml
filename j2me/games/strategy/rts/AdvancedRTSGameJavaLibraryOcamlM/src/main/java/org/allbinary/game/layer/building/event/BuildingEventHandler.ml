@@ -48,10 +48,11 @@ let eventHandler = ref ((new buildingEventHandler ()))
 let get_eventHandler () = !eventHandler
 let set_eventHandler value' = eventHandler := value'
 let () = java_register_static "BuildingEventHandler.get_eventHandler" (fun _ -> Obj.repr (get_eventHandler ()))
+let () = java_register_static "BuildingEventHandler.set_eventHandler" (fun value' -> set_eventHandler (Obj.obj value'); Obj.repr ())
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        !eventHandler
+        (Obj.magic (!eventHandler))
         end
 let () = java_register_static "BuildingEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

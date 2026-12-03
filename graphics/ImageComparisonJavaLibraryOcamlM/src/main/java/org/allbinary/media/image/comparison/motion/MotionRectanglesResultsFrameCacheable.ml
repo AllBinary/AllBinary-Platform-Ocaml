@@ -37,9 +37,9 @@ class motionRectanglesResultsFrameCacheable ((motionRectangles_arg : MotionRecta
         end
     
 
-    method getMotionRectangles () : MotionRectangles.motionRectangles =
+    method getMotionRectangles : 'return. unit -> 'return = fun () ->
         begin
-        (motionRectangles :> MotionRectangles.motionRectangles)
+        (Obj.magic (motionRectangles))
         end
     
 

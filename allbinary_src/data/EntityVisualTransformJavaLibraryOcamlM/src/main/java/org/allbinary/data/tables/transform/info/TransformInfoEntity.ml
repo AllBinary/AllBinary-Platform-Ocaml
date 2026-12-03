@@ -37,6 +37,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_arg : TransformInfoObjectConfigGeneratorFactoryInterface.transformInfoObjectConfigGeneratorFactoryInterface), (transformInfoObjectConfigAndManipulatorFactoryInterface_arg : TransformInfoObjectConfigAndManipulatorFactoryBase.transformInfoObjectConfigAndManipulatorFactoryBase), (transformInfoFactoryInterface_arg : TransformInfoFactoryInterface.transformInfoFactoryInterface)) =
   object (self)
@@ -67,12 +69,12 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         begin
         (try
             ignore (super#insert ((Obj.magic values)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, iNSERT))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, iNSERT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
@@ -81,19 +83,19 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
     method delete ((value : string)) : unit =
         begin
         (try
-            ignore (super#deleteWhere ((TransformInfoData.getInstance ())#nAME, value));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, (self#commonStrings)#delete))
+            ignore (super#deleteWhere_j2 ((TransformInfoData.getInstance ())#nAME, value));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#delete, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
         end)
         end [@@warning "-7"]
     
 
-    method get : 'any3. string * java_hash_map * 'any3 -> TransformInfoInterface.transformInfoInterface = fun ((name : string), (propertiesHashMap : java_hash_map), pageContext) ->
+    method get : 'any3 'return. string * java_hash_map * 'any3 -> 'return = fun ((name : string), (propertiesHashMap : java_hash_map), pageContext) ->
         let pageContext = Obj.repr pageContext in
         try
         begin
@@ -120,7 +122,7 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
-    method getObjectConfigs ((storeName : string)) : BasicArrayList.basicArrayList =
+    method getObjectConfigs : 'return. string -> 'return = fun ((storeName : string)) ->
         begin
         let objectConfigVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let objectConfigColumnVector : BasicArrayList.basicArrayList ref = ref (((self#getColumnWhere ((TransformInfoData.getInstance ())#oBJECTCONFIG, (StoreFrontData.getInstance ())#nAME, storeName)) :> BasicArrayList.basicArrayList)) in ();
@@ -128,13 +130,13 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         for i = 0 to !size - 1 do
             let objectConfigString : string ref = ref ((Obj.magic (!objectConfigColumnVector#get (i)))) in ();
             objectConfigString := (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!objectConfigString))))))));
-            ignore (!objectConfigVector#add ((transformInfoObjectConfigAndManipulatorFactoryInterface#getInstance (abeClientInformation, (Obj.magic self), (DomDocumentHelper.create (!objectConfigString))))))
+            ignore (!objectConfigVector#add ((transformInfoObjectConfigAndManipulatorFactoryInterface#getInstance_j3 (abeClientInformation, (Obj.magic (Obj.magic self)), (DomDocumentHelper.create_j1_String (!objectConfigString))))))
         done;
-        (!objectConfigVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!objectConfigVector))
         end [@@warning "-7"]
     
 
-    method getNames ((storeName : string)) : BasicArrayList.basicArrayList =
+    method getNames : 'return. string -> 'return = fun ((storeName : string)) ->
         begin
         let viewNameVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let columnVector : BasicArrayList.basicArrayList ref = ref (((self#getColumnWhere ((TransformInfoData.getInstance ())#nAME, (StoreFrontData.getInstance ())#nAME, storeName)) :> BasicArrayList.basicArrayList)) in ();
@@ -143,7 +145,7 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
             let viewNameString : string ref = ref ((Obj.magic (!columnVector#get (i)))) in ();
             ignore (!viewNameVector#add (!viewNameString))
         done;
-        (!viewNameVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!viewNameVector))
         end [@@warning "-7"]
     
 
@@ -184,7 +186,7 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
         end [@@warning "-7"]
@@ -192,7 +194,7 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
 
     method update ((updatedValues : java_hash_map)) : unit =
         begin
-        ignore (super#updateWhere ((TransformInfoData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((TransformInfoData.getInstance ())#nAME))), updatedValues))
+        ignore (super#updateWhere_j3 ((TransformInfoData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((TransformInfoData.getInstance ())#nAME))), updatedValues))
         end [@@warning "-7"]
     
 

@@ -57,7 +57,7 @@ class transactionResult ((result_arg : string)) =
         end
     
 
-    method getAllPossibleKeys () : BasicArrayList.basicArrayList =
+    method getAllPossibleKeys : 'return. unit -> 'return = fun () ->
         begin
         let paymentTransactionKeysFactory : PaymentTransactionKeysFactory.paymentTransactionKeysFactory ref = ref (((PaymentTransactionKeysFactory.getInstance ()) :> PaymentTransactionKeysFactory.paymentTransactionKeysFactory)) in ();
         let verisignResponseKeys : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -83,11 +83,11 @@ class transactionResult ((result_arg : string)) =
         ignore (!verisignResponseKeys#add ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION5))));
         ignore (!verisignResponseKeys#add ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION6))));
         ignore (!verisignResponseKeys#add ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION7))));
-        (!verisignResponseKeys :> BasicArrayList.basicArrayList)
+        (Obj.magic (!verisignResponseKeys))
         end
     
 
-    method getValues () : BasicArrayList.basicArrayList =
+    method getValues : 'return. unit -> 'return = fun () ->
         begin
         let keyVector : BasicArrayList.basicArrayList ref = ref (((self#getAllPossibleKeys ()) :> BasicArrayList.basicArrayList)) in ();
         let valueVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -101,7 +101,7 @@ class transactionResult ((result_arg : string)) =
                 ignore (!valueVector#add (!stringUtil#eMPTY_STRING))
             end
         done;
-        (!valueVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!valueVector))
         end
     
 
@@ -243,10 +243,10 @@ class transactionResult ((result_arg : string)) =
             let tokens : BasicArrayList.basicArrayList ref = ref (((!tokenizer#getTokensFromString (result_arg, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
             let tokenizer2 : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((CommonSeps.getInstance ())#eQUALS)) :> Tokenizer.tokenizer)) in ();
             let hashtable : Obj.t ref = ref ((Obj.repr (!tokenizer2#getTokens (!tokens)))) in ();
-            ignore (keyValuePairs#putAll ((Obj.magic !hashtable)))
+            ignore (let target : java_hashtable = Obj.magic (keyValuePairs) in let source : java_hashtable = Obj.magic ((Obj.magic !hashtable)) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done)
         with e -> begin
             let exceptionMessage : string ref = ref ("TransactionResult Constructor Failed") in ();
-            ignore ((Obj.magic logUtil)#putF (!exceptionMessage, self, commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (!exceptionMessage, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end)
       end
   end [@@warning "-20"]

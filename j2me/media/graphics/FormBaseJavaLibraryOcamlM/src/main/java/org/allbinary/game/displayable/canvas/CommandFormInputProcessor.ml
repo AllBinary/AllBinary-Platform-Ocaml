@@ -123,7 +123,7 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
             let size : int ref = ref ((!list#size ())) in ();
             let key : int ref = ref (0) in ();
             let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
-            for index = 0 to !size - 1 do
+            (try for index = 0 to !size - 1 do
                 gameKeyEvent := (Obj.magic !list#objectArray.(index));
                 key := (!gameKeyEvent#getKey ());
                 if ((!gameKeyEvent#getSourceId ()) <> mOTION_GESTURE_SOURCE_ID) then begin
@@ -131,7 +131,7 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
                         raise Java_break
                     end
                 end
-            done;
+            done with Java_break -> ());
             ignore (self#clear ());
             if ((!size > 0) || (!motionInputsIndex >= 0)) then begin
                 raise (Java_return (Obj.repr (1)))
@@ -163,7 +163,7 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
         begin
         let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
         let motionGestureInput : MotionGestureInput.motionGestureInput ref = ref ((((Obj.magic motionGestureEvent)#getMotionGesture ()) :> MotionGestureInput.motionGestureInput)) in ();
-        if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic !touchMotionGestureFactory)#rELEASED)) then begin
+        if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic !touchMotionGestureFactory))#rELEASED)) then begin
             let point : GPoint.gPoint ref = ref ((((Obj.magic motionGestureEvent)#getCurrentPoint ()) :> GPoint.gPoint)) in ();
             if (form#isInForm (!point)) then begin
                 let index : int ref = ref ((form#getSelectedIndexForPoint (!point))) in ();
@@ -189,7 +189,7 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
                 ignore (doubleClickTimeHelper#setStartTimeTNT ())
             end;
             hasPressed <- false
-        end else if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic !touchMotionGestureFactory)#pRESSED)) then begin
+        end else if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic !touchMotionGestureFactory))#pRESSED)) then begin
             doubleClickTimeHelper#set_delay (0);
             hasPressed <- true
         end

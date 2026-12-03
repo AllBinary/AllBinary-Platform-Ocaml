@@ -72,9 +72,9 @@ class selectionHudPaintable () =
     val mutable name : string = ""
     method name = name
     method set_name value' = name <- value'
-    val mutable animationInterface : Obj.t = Obj.repr 0
-    method animationInterface : 'r. 'r = Obj.magic animationInterface
-    method set_animationInterface : 'v. 'v -> unit = fun value' -> animationInterface <- Obj.repr value'
+    val mutable animationInterface : Animation.animation = (Obj.magic 0)
+    method animationInterface = animationInterface
+    method set_animationInterface value' = animationInterface <- value'
     val mutable backgroundColor : int = 0
     method backgroundColor = backgroundColor
     method set_backgroundColor value' = backgroundColor <- value'
@@ -116,22 +116,22 @@ class selectionHudPaintable () =
         end [@@warning "-7"]
     
 
-    method getPrimitiveLongUtil () : PrimitiveLongUtil.primitiveLongUtil =
+    method getPrimitiveLongUtil : 'return. unit -> 'return = fun () ->
         begin
-        (primitiveLongUtil :> PrimitiveLongUtil.primitiveLongUtil)
+        (Obj.magic (primitiveLongUtil))
         end [@@warning "-7"]
     
 
     method setAnimationInterface : 'any1. 'any1 -> unit = fun (animationInterface_arg) ->
         let animationInterface_arg = Obj.repr animationInterface_arg in
         begin
-        animationInterface <- Obj.repr ((Obj.magic animationInterface_arg))
+        animationInterface <- (Obj.magic animationInterface_arg)
         end [@@warning "-7-20"]
     
 
     method getAnimationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic animationInterface)))
+        (Obj.magic (animationInterface))
         end [@@warning "-7"]
     
 
@@ -155,9 +155,9 @@ class selectionHudPaintable () =
         end [@@warning "-7-20"]
     
 
-    method getBasicColorP () : BasicColor.basicColor =
+    method getBasicColorP : 'return. unit -> 'return = fun () ->
         begin
-        (basicColor :> BasicColor.basicColor)
+        (Obj.magic (basicColor))
         end [@@warning "-7"]
     
 
@@ -211,7 +211,7 @@ class selectionHudPaintable () =
       begin
         y <- ((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE + 17);
         ();
-        updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor (self)) :> MyFontProcessor.myFontProcessor);
+        updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
         x <- 0;
         textX <- 0;
@@ -221,13 +221,13 @@ class selectionHudPaintable () =
         width <- 0;
         height <- 0;
         name <- (StringUtil.getInstance ())#eMPTY_STRING;
-        animationInterface <- (Obj.repr ((NullAnimationFactory.getFactoryInstance ())#getInstance (0)));
-        backgroundColor <- ((BasicColorFactory.getInstance ())#gREY#intValue ());
+        animationInterface <- (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation);
+        backgroundColor <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#gREY));
         ();
         (self#update ());
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (10000))
       end
-  end [@@warning "-20"]
+  end
 let () = java_register_constructor "SelectionHudPaintable" (fun arguments -> Obj.repr (new selectionHudPaintable (Obj.obj arguments)))
 
 

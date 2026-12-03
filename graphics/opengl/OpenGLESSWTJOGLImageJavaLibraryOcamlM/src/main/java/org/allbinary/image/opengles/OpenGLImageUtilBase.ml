@@ -29,9 +29,17 @@ class openGLImageUtilBase () =
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
+
+    method paint_j3 : 'any1 'any2 'return. 'any1 * 'any2 * int -> 'return = fun (_alphaBitmap, _originalBitmap, (_index : int)) ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end [@@warning "-20"]
     
 
-    (* Java overload paint(OpenGLBitmap, OpenGLBitmap, INT, BasicColor) is not converted: OCaml has one method per name *)
+    method paint_j4 : 'any1 'any2 'any4 'return. 'any1 * 'any2 * int * 'any4 -> 'return = fun (_colorBitmap, _originalBitmap, (_alpha : int), _basicColor) ->
+        begin
+        raise (Failure ("RuntimeException"))
+        end [@@warning "-20"]
     
 
     method createImage : 'return. string -> 'return = fun ((_name : string)) ->

@@ -52,7 +52,7 @@ open Allbinary_java [@@warning "-33"]
 
 class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCanvas), (inputList_arg : BasicArrayList.basicArrayList), (playerInputId : int), (towerInfoPaintable_arg : RTSLayerInfoPaintable.rTSLayerInfoPaintable), (rtsPlayerLayerInterface_arg : RTSPlayerLayerInterface.rTSPlayerLayerInterface), (layerPositionFinderInterface_arg : LayerPositionFinderInterface.layerPositionFinderInterface), selectRTSLayerVisitorFactoryInterface) =
   object (self)
-    inherit PlayerGameInput.playerGameInput (inputList_arg, (new BasicArrayListD.basicArrayListD ()), playerInputId)
+    inherit PlayerGameInput.playerGameInput (inputList_arg, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId)
     val mutable inputProcessorArray : GameInputProcessor.gameInputProcessor array = (Obj.magic 0)
     method inputProcessorArray = inputProcessorArray
     method set_inputProcessorArray value' = inputProcessorArray <- value'
@@ -74,9 +74,9 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
     val mutable scrollPlayerGameInput : ScrollMapPlayerGameInput.scrollMapPlayerGameInput = (Obj.magic 0)
     method scrollPlayerGameInput = scrollPlayerGameInput
     method set_scrollPlayerGameInput value' = scrollPlayerGameInput <- value'
-    val mutable selectedRTSLayerPlayerGameInput : SelectedRTSLayersPlayerGameInput.selectedRTSLayersPlayerGameInput = (Obj.magic 0)
-    method selectedRTSLayerPlayerGameInput = selectedRTSLayerPlayerGameInput
-    method set_selectedRTSLayerPlayerGameInput value' = selectedRTSLayerPlayerGameInput <- value'
+    val mutable selectedRTSLayerPlayerGameInput : Obj.t = Obj.repr 0
+    method selectedRTSLayerPlayerGameInput : 'r. 'r = Obj.magic selectedRTSLayerPlayerGameInput
+    method set_selectedRTSLayerPlayerGameInput : 'v. 'v -> unit = fun value' -> selectedRTSLayerPlayerGameInput <- Obj.repr value'
     val mutable towerInfoPaintable : RTSLayerInfoPaintable.rTSLayerInfoPaintable = (Obj.magic 0)
     method towerInfoPaintable = towerInfoPaintable
     method set_towerInfoPaintable value' = towerInfoPaintable <- value'
@@ -95,7 +95,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
     method setAllBinaryGameLayerManager : 'any1. 'any1 -> unit = fun (allBinaryGameLayerManager) ->
         let allBinaryGameLayerManager = Obj.repr allBinaryGameLayerManager in
         begin
-        ignore (selectedRTSLayerPlayerGameInput#setAllBinaryGameLayerManager ((Obj.magic allBinaryGameLayerManager)));
+        ignore ((Obj.magic selectedRTSLayerPlayerGameInput)#setAllBinaryGameLayerManager ((Obj.magic allBinaryGameLayerManager)));
         if ((Obj.repr selectedRtsFormInput) != (Obj.repr (NullRTSFormInputFactory.getInstance ()))) then begin
             ignore (selectedRtsFormInput#setAllBinaryGameLayerManager ((Obj.magic allBinaryGameLayerManager)))
         end
@@ -105,10 +105,10 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
     method onDisplayChangeEvent : 'any1. 'any1 -> unit = fun (_displayChangeEvent) ->
         begin
         (try
-            ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, self, "onDisplayChangeEvent"));
+            ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "onDisplayChangeEvent"));
             ignore ((self#getRTSLayerInfoPaintable ())#update ())
         with e -> begin
-            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, "onDisplayChangeEvent", e))
+            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "onDisplayChangeEvent", e))
         end)
         end [@@warning "-7-20"]
     
@@ -127,11 +127,11 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
 
     method initInputProcessors () : unit =
         begin
-        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) <- ((Obj.obj (java_new "RTSPlayerLeftGameInputProcessor" (Obj.repr (self)))) :> GameInputProcessor.gameInputProcessor);
+        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) <- ((Obj.obj (java_new "RTSPlayerLeftGameInputProcessor" (Obj.repr ((Obj.magic self))))) :> GameInputProcessor.gameInputProcessor);
         inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM0" (Obj.repr ())))) <- (inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) :> GameInputProcessor.gameInputProcessor);
-        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))) <- ((Obj.obj (java_new "RTSPlayerRightGameInputProcessor" (Obj.repr (self)))) :> GameInputProcessor.gameInputProcessor);
+        inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))) <- ((Obj.obj (java_new "RTSPlayerRightGameInputProcessor" (Obj.repr ((Obj.magic self))))) :> GameInputProcessor.gameInputProcessor);
         inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_POUND" (Obj.repr ())))) <- (inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))) :> GameInputProcessor.gameInputProcessor);
-        removeInputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM1" (Obj.repr ())))) <- ((Obj.obj (java_new "RTSPlayerFireGameInputProcessor" (Obj.repr (self)))) :> GameInputProcessor.gameInputProcessor);
+        removeInputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM1" (Obj.repr ())))) <- ((Obj.obj (java_new "RTSPlayerFireGameInputProcessor" (Obj.repr ((Obj.magic self))))) :> GameInputProcessor.gameInputProcessor);
         removeInputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM3" (Obj.repr ())))) <- (removeInputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM1" (Obj.repr ())))) :> GameInputProcessor.gameInputProcessor);
         removeInputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM3" (Obj.repr ())))) <- (removeInputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM1" (Obj.repr ())))) :> GameInputProcessor.gameInputProcessor);
         removeInputProcessorArray.((Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) <- (removeInputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM1" (Obj.repr ())))) :> GameInputProcessor.gameInputProcessor);
@@ -164,7 +164,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
                 ignore (self#update ())
             end
         with e -> begin
-            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#gameInputStrings)#pROCESS_INPUT, e))
+            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#pROCESS_INPUT, e))
         end)
         end [@@warning "-7-20"]
     
@@ -197,7 +197,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
             (self#setSelectedRTSLayer (!foundRTSLayer, !geographicMapCellPosition))
         end else begin
             let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ("Off Of Map -"))#append (!commonLabels#wIDTH_LABEL))#appendint ((java_to_int (Obj.repr ((!allBinaryTiledLayer#getWidth ()))))))#append (!commonLabels#hEIGHT_LABEL))#appendint ((java_to_int (Obj.repr ((!allBinaryTiledLayer#getHeight ())))))))), self, "select"))
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ("Off Of Map -"))#append (!commonLabels#wIDTH_LABEL))#appendint ((java_to_int (Obj.repr ((!allBinaryTiledLayer#getWidth ()))))))#append (!commonLabels#hEIGHT_LABEL))#appendint ((java_to_int (Obj.repr ((!allBinaryTiledLayer#getHeight ())))))))), (Obj.magic self), "select"))
         end
         end [@@warning "-7-20"]
     
@@ -216,7 +216,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (gameCanvas#getLayerManager ())) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
         let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        ignore ((Obj.magic graphics)#setColor (((BasicColorFactory.getInstance ())#gREEN#intValue ())));
+        ignore ((Obj.magic graphics)#setColor ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#gREEN))));
         let list : BasicArrayList.basicArrayList ref = ref ((((self#getSelectedBuildingPlayerGameInput ())#getPaintSelectedRTSLayersList ()) :> BasicArrayList.basicArrayList)) in ();
         let width : int ref = ref (0) in ();
         let height : int ref = ref (0) in ();
@@ -242,47 +242,47 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         end [@@warning "-7"]
     
 
-    method getSelectedBuildingPlayerGameInput () : SelectedRTSLayersPlayerGameInput.selectedRTSLayersPlayerGameInput =
+    method getSelectedBuildingPlayerGameInput : 'return. unit -> 'return = fun () ->
         begin
-        (selectedRTSLayerPlayerGameInput :> SelectedRTSLayersPlayerGameInput.selectedRTSLayersPlayerGameInput)
+        (Obj.magic ((Obj.magic selectedRTSLayerPlayerGameInput)))
         end [@@warning "-7"]
     
 
-    method getSelectedRtsFormInput () : RTSFormInput.rTSFormInput =
+    method getSelectedRtsFormInput : 'return. unit -> 'return = fun () ->
         begin
-        (selectedRtsFormInput :> RTSFormInput.rTSFormInput)
+        (Obj.magic (selectedRtsFormInput))
         end [@@warning "-7"]
     
 
     method setSelectedRtsFormInput : 'any1. 'any1 -> unit = fun (selectedRtsFormInput_arg) ->
         let selectedRtsFormInput_arg = Obj.repr selectedRtsFormInput_arg in
         begin
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("RTSFormInput: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic selectedRtsFormInput_arg))))))), self, "setSelectedRtsFormInput"));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("RTSFormInput: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic selectedRtsFormInput_arg))))))), (Obj.magic self), "setSelectedRtsFormInput"));
         selectedRtsFormInput <- (Obj.magic selectedRtsFormInput_arg)
         end [@@warning "-7-20"]
     
 
-    method getRtsPlayerLayerInterface () : RTSPlayerLayerInterface.rTSPlayerLayerInterface =
+    method getRtsPlayerLayerInterface : 'return. unit -> 'return = fun () ->
         begin
-        (rtsPlayerLayerInterface :> RTSPlayerLayerInterface.rTSPlayerLayerInterface)
+        (Obj.magic (rtsPlayerLayerInterface))
         end [@@warning "-7"]
     
 
-    method getRTSLayerInfoPaintable () : RTSLayerInfoPaintable.rTSLayerInfoPaintable =
+    method getRTSLayerInfoPaintable : 'return. unit -> 'return = fun () ->
         begin
-        (towerInfoPaintable :> RTSLayerInfoPaintable.rTSLayerInfoPaintable)
+        (Obj.magic (towerInfoPaintable))
         end [@@warning "-7"]
     
 
-    method getMotionGestureInputList () : BasicArrayList.basicArrayList =
+    method getMotionGestureInputList : 'return. unit -> 'return = fun () ->
         begin
-        (motionGestureInputList :> BasicArrayList.basicArrayList)
+        (Obj.magic (motionGestureInputList))
         end [@@warning "-7"]
     
 
-    method getGameCanvas () : AllBinaryGameCanvas.allBinaryGameCanvas =
+    method getGameCanvas : 'return. unit -> 'return = fun () ->
         begin
-        (gameCanvas :> AllBinaryGameCanvas.allBinaryGameCanvas)
+        (Obj.magic (gameCanvas))
         end [@@warning "-7"]
     
 
@@ -292,9 +292,9 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         end [@@warning "-7"]
     
 
-    method getScrollPlayerGameInput () : ScrollMapPlayerGameInput.scrollMapPlayerGameInput =
+    method getScrollPlayerGameInput : 'return. unit -> 'return = fun () ->
         begin
-        (scrollPlayerGameInput :> ScrollMapPlayerGameInput.scrollMapPlayerGameInput)
+        (Obj.magic (scrollPlayerGameInput))
         end [@@warning "-7"]
 
     initializer
@@ -318,7 +318,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         inputList <- inputList_arg;
         towerInfoPaintable <- towerInfoPaintable_arg;
         rtsPlayerLayerInterface <- rtsPlayerLayerInterface_arg;
-        selectedRTSLayerPlayerGameInput <- (new SelectedRTSLayersPlayerGameInput.selectedRTSLayersPlayerGameInput ((self#getRTSLayerInfoPaintable ()), (self#getRtsPlayerLayerInterface ()), inputList, playerInputId, selectRTSLayerVisitorFactoryInterface));
+        selectedRTSLayerPlayerGameInput <- Obj.repr ((Obj.obj (java_new "SelectedRTSLayersPlayerGameInput" (Obj.repr ((self#getRTSLayerInfoPaintable ()), (self#getRtsPlayerLayerInterface ()), inputList, playerInputId, selectRTSLayerVisitorFactoryInterface)))));
         if ((Obj.repr rtsPlayerLayerInterface) != (Obj.repr (NullRTSLayer.get_nULL_RTS_LAYER ()))) then begin
             (self#setSelectedRtsFormInput ((rtsPlayerLayerInterface#getRTSFormInput ())))
         end;
@@ -327,7 +327,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         scrollPlayerGameInput <- (new ScrollMapPlayerGameInput.scrollMapPlayerGameInput (!geographicMapInterface, inputList, playerInputId));
         layerPositionFinderInterface <- layerPositionFinderInterface_arg
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "RTSPlayerGameInput" (fun arguments -> Obj.repr (new rTSPlayerGameInput (Obj.obj arguments)))
 
 

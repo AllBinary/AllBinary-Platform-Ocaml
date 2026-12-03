@@ -32,7 +32,10 @@ class compositeShaderUpdater ((_uniformBlockArray : string array), (_uniformArra
     
     
 
-    (* Java overload onSurfaceCreated(GL10, EGLConfig, INT) is not converted: OCaml has one method per name *)
+    method onSurfaceCreated_j3 : 'any1 'any2. 'any1 * 'any2 * int -> unit = fun (_gl, _eglConfig, (_programHandle : int)) ->
+        begin
+        ()
+        end [@@warning "-7-20"]
     
 
     method onSurfaceDestroyed : 'any1. 'any1 -> unit = fun (_gl) ->

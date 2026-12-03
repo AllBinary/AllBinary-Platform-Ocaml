@@ -40,9 +40,9 @@ let fILENAME : string = "InputAutomationConfig.xml"
 let get_fILENAME () = fILENAME
 let () = java_register_static "InputAutomationConfiguration.get_fILENAME" (fun _ -> Obj.repr (get_fILENAME ()))
 
-let getFile : 'return. unit -> 'return = fun () ->
+let getFile () : java_file =
         begin
-        (Obj.magic ((new File.file (fILENAME))))
+        ((new java_file (Obj.repr (fILENAME))) :> java_file)
         end
 
 let () = java_register_static "InputAutomationConfiguration.getFile" (fun arguments -> Obj.repr (getFile (Obj.obj arguments)))
@@ -69,7 +69,7 @@ class inputAutomationConfiguration () =
     method setInstalled ((installed_arg : bool)) : unit =
         begin
         installed <- installed_arg;
-        ignore ((Obj.magic logUtil)#putF (("Installed: " ^ java_string_of (Obj.repr (installed_arg))), self, "setIntalled"))
+        ignore ((Obj.magic logUtil)#putF (("Installed: " ^ java_string_of (Obj.repr (installed_arg))), (Obj.magic self), "setIntalled"))
         end
     
 
@@ -81,14 +81,14 @@ class inputAutomationConfiguration () =
 
     method save () : unit =
         begin
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create ()))) in ();
-        let file : Obj.t ref = ref ((Obj.repr (new File.file (fILENAME)))) in ();
-        ignore ((FileUtil.getInstance ())#copy ((new AbPath.abPath (((Obj.magic !file)#getAbsolutePath ()), (StringUtil.getInstance ())#eMPTY_STRING)), (new AbPath.abPath ((java_string_of (Obj.repr (((Obj.magic !file)#getAbsolutePath ()))) ^ ".bak.xml"), (StringUtil.getInstance ())#eMPTY_STRING))));
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
+        let file : java_file ref = ref (((new java_file (Obj.repr (fILENAME))) :> java_file)) in ();
+        ignore ((FileUtil.getInstance ())#copy ((new AbPath.abPath ((!file#getAbsolutePath ()), (StringUtil.getInstance ())#eMPTY_STRING)), (new AbPath.abPath ((java_string_of (Obj.repr ((!file#getAbsolutePath ()))) ^ ".bak.xml"), (StringUtil.getInstance ())#eMPTY_STRING))));
         let jaxbContext : Obj.t ref = ref ((Obj.repr (JAXBContext.newInstance ("InputAutomationConfiguration")))) in ();
         let marshaller : Obj.t ref = ref ((Obj.repr ((Obj.magic !jaxbContext)#createMarshaller ()))) in ();
         ignore ((Obj.magic !marshaller)#setProperty ((Marshaller.get_jAXB_FORMATTED_OUTPUT ()), true));
-        ignore ((Obj.magic !marshaller)#marshal (self, (Obj.magic !document)));
-        ignore (DomDocumentFileHelper.save ((Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr ((Obj.magic !file))))), (Obj.magic !document)))
+        ignore ((Obj.magic !marshaller)#marshal ((Obj.magic self), (Obj.magic !document)));
+        ignore (DomDocumentFileHelper.save ((Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (!file)))), (Obj.magic !document)))
         end
 
     initializer

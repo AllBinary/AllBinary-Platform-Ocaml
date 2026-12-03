@@ -57,14 +57,14 @@ class advancedRTSProperties ((shakeListener_arg : ShakeAnimationListener.shakeAn
   end
 let () = java_register_constructor "AdvancedRTSProperties" (fun arguments -> Obj.repr (new advancedRTSProperties (Obj.obj arguments)))
 
-let createPropertiesSimulated () =
+let createPropertiesSimulated : 'return. unit -> 'return = fun () ->
         begin
-        (new advancedRTSProperties ((NoShakeAnimationListener.get_nO_SHAKE_ANIMATION_LISTENER ()), (AllBinaryNoVibration.get_nO_VIBRATION ()), 0, (new WaypointBehaviorBase.waypointBehaviorBase ())))
+        (Obj.magic ((new advancedRTSProperties ((NoShakeAnimationListener.get_nO_SHAKE_ANIMATION_LISTENER ()), (AllBinaryNoVibration.get_nO_VIBRATION ()), 0, ((new WaypointBehaviorBase.waypointBehaviorBase ()) : WaypointBehaviorBase.waypointBehaviorBase :> TickableInterface.tickableInterface)))))
         end
 
-and createProperties () =
+and createProperties : 'return. unit -> 'return = fun () ->
         begin
-        (new advancedRTSProperties ((ShakeAnimationListenerFactory.getInstance ()), (Obj.magic (java_call_static "AllBinaryVibration.getInstance" (Obj.repr ()))), ((((GameConfigurationCentral.getInstance ())#vIBRATION#getValue ())#intValue ()) * 100), (new WaypointBehaviorBase.waypointBehaviorBase ())))
+        (Obj.magic ((new advancedRTSProperties ((ShakeAnimationListenerFactory.getInstance ()), (Obj.magic (java_call_static "AllBinaryVibration.getInstance" (Obj.repr ()))), ((java_int_value (Obj.repr ((GameConfigurationCentral.getInstance ())#vIBRATION#getValue ()))) * 100), ((new WaypointBehaviorBase.waypointBehaviorBase ()) : WaypointBehaviorBase.waypointBehaviorBase :> TickableInterface.tickableInterface)))))
         end
 let () = java_register_static "AdvancedRTSProperties.createPropertiesSimulated" (fun arguments -> Obj.repr (createPropertiesSimulated (Obj.obj arguments)))
 let () = java_register_static "AdvancedRTSProperties.createProperties" (fun arguments -> Obj.repr (createProperties (Obj.obj arguments)))

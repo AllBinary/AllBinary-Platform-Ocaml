@@ -44,11 +44,11 @@ class platformFormInputMappingFactory () =
                 let pcKeyFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))) in ();
                 let inputToGameKeyMapping_arg : InputToGameKeyMapping.inputToGameKeyMapping ref = ref (((new InputToGameKeyMapping.inputToGameKeyMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping)) in ();
                 let gameKeyFactory : GameKeyFactory.gameKeyFactory ref = ref (((GameKeyFactory.getInstance ()) :> GameKeyFactory.gameKeyFactory)) in ();
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#uP, (Obj.magic !pcKeyFactory)#dPAD_UP));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#dOWN, (Obj.magic !pcKeyFactory)#dPAD_DOWN));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#lEFT, (Obj.magic !pcKeyFactory)#dPAD_LEFT));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#rIGHT, (Obj.magic !pcKeyFactory)#dPAD_RIGHT));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#kEY_NUM1, (Obj.magic !pcKeyFactory)#eNTER));
+                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#uP, (Obj.magic (Obj.magic !pcKeyFactory))#dPAD_UP));
+                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#dOWN, (Obj.magic (Obj.magic !pcKeyFactory))#dPAD_DOWN));
+                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#lEFT, (Obj.magic (Obj.magic !pcKeyFactory))#dPAD_LEFT));
+                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#rIGHT, (Obj.magic (Obj.magic !pcKeyFactory))#dPAD_RIGHT));
+                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#kEY_NUM1, (Obj.magic (Obj.magic !pcKeyFactory))#eNTER));
                 inputToGameKeyMapping <- !inputToGameKeyMapping_arg
             end
         with e -> begin

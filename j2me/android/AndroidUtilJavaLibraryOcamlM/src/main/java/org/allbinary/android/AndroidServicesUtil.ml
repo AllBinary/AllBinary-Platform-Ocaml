@@ -61,7 +61,7 @@ class androidServicesUtil () =
                 raise (Java_return (Obj.repr (true)))
             end
         done;
-        ignore ((Obj.magic logUtil)#putF ((sERVICE_NOT_FOUND_RUNNING ^ name), self, iS_SERVICE_RUNNING));
+        ignore ((Obj.magic logUtil)#putF ((sERVICE_NOT_FOUND_RUNNING ^ name), (Obj.magic self), iS_SERVICE_RUNNING));
         false
         end
         with Java_return value -> Obj.obj value
@@ -82,9 +82,9 @@ let instance = (new androidServicesUtil ())
 let get_instance () = instance
 let () = java_register_static "AndroidServicesUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AndroidServicesUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

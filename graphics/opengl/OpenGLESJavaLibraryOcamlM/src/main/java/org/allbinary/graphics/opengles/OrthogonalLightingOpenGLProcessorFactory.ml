@@ -40,9 +40,9 @@ let instance = (new orthogonalLightingOpenGLProcessorFactory ())
 let get_instance () = instance
 let () = java_register_static "OrthogonalLightingOpenGLProcessorFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "OrthogonalLightingOpenGLProcessorFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

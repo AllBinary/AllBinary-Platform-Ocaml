@@ -49,9 +49,9 @@ class imageComparisonResultFrameCacheable ((imageComparisonResult_arg : ImageCom
         end
     
 
-    method getImageComparisonResult () : ImageComparisonResult.imageComparisonResult =
+    method getImageComparisonResult : 'return. unit -> 'return = fun () ->
         begin
-        (imageComparisonResult :> ImageComparisonResult.imageComparisonResult)
+        (Obj.magic (imageComparisonResult))
         end
     
 

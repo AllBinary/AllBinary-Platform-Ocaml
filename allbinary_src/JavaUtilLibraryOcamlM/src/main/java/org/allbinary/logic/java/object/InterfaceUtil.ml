@@ -63,8 +63,33 @@ and isImplemented : 'any2. string * 'any2 -> bool = fun ((clazz : string), anyTy
         false
         end
         with Java_return value -> Obj.obj value
+and isImplemented_j2_Class_Object : 'any2. string * 'any2 -> bool = fun ((clazz : string), anyType) ->
+        let anyType = Obj.repr anyType in
+        try
+        begin
+        let classes : string array ref = ref (((java_get_class (Obj.repr anyType))#getInterfaces ())) in ();
+        for index = 0 to (Array.length !classes) - 1 do
+            if ((clazz#compareTo ((!classes.(index)#getName ()))) == 0) then begin
+                raise (Java_return (Obj.repr (true)))
+            end
+        done;
+        false
+        end
+        with Java_return value -> Obj.obj value
 
-(* Java overload isImplemented(String, Any) is not converted: OCaml has one method per name *)
+and isImplemented_j2_String_Object : 'any2. string * 'any2 -> bool = fun ((className : string), anyType) ->
+        let anyType = Obj.repr anyType in
+        try
+        begin
+        let classes : string array ref = ref (((java_get_class (Obj.repr anyType))#getInterfaces ())) in ();
+        for index = 0 to (Array.length !classes) - 1 do
+            if (((!classes.(index)#getName ())#indexOf (className)) == 0) then begin
+                raise (Java_return (Obj.repr (true)))
+            end
+        done;
+        false
+        end
+        with Java_return value -> Obj.obj value
 
 and isImplementedView : 'any2. string * 'any2 -> string = fun ((clazz : string), anyType) ->
         let anyType = Obj.repr anyType in
@@ -85,6 +110,8 @@ and isImplementedView : 'any2. string * 'any2 -> string = fun ((clazz : string),
 let () = java_register_static "InterfaceUtil.viewAll" (fun arguments -> Obj.repr (viewAll (Obj.obj arguments)))
 let () = java_register_static "InterfaceUtil.getClass" (fun arguments -> Obj.repr (getClass (Obj.obj arguments)))
 let () = java_register_static "InterfaceUtil.isImplemented" (fun arguments -> Obj.repr (isImplemented (Obj.obj arguments)))
+let () = java_register_static "InterfaceUtil.isImplemented_j2_Class_Object" (fun arguments -> Obj.repr (isImplemented_j2_Class_Object (Obj.obj arguments)))
+let () = java_register_static "InterfaceUtil.isImplemented_j2_String_Object" (fun arguments -> Obj.repr (isImplemented_j2_String_Object (Obj.obj arguments)))
 let () = java_register_static "InterfaceUtil.isImplementedView" (fun arguments -> Obj.repr (isImplementedView (Obj.obj arguments)))
 class interfaceUtil () =
   object

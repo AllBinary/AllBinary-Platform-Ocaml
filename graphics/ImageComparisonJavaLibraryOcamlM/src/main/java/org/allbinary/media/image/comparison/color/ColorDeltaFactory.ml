@@ -28,14 +28,15 @@ let cacheInterface : AutomaticCacheInterface.automaticCacheInterface ref = ref (
 let get_cacheInterface () = !cacheInterface
 let set_cacheInterface value' = cacheInterface := value'
 let () = java_register_static "ColorDeltaFactory.get_cacheInterface" (fun _ -> Obj.repr (get_cacheInterface ()))
+let () = java_register_static "ColorDeltaFactory.set_cacheInterface" (fun value' -> set_cacheInterface (Obj.obj value'); Obj.repr ())
 
-let getInstance ((rgb1 : int), (rgb2 : int)) : ColorDelta.colorDelta =
+let getInstance : 'return. int * int -> 'return = fun ((rgb1 : int), (rgb2 : int)) ->
         begin
         let colorDelta : ColorDelta.colorDelta ref = ref (((Obj.magic (!cacheInterface#get ((ColorDelta.getKey (rgb1, rgb2))))) :> ColorDelta.colorDelta)) in ();
         if (!colorDelta == (Obj.magic 0)) then begin
             colorDelta := (new ColorDelta.colorDelta (rgb1, rgb2))
         end;
-        (!colorDelta :> ColorDelta.colorDelta)
+        (Obj.magic (!colorDelta))
         end
 
 let () = java_register_static "ColorDeltaFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

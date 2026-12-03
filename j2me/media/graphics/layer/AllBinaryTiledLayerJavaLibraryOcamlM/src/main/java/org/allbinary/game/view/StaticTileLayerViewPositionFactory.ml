@@ -16,6 +16,7 @@
 (* package org.allbinary.game.view *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.view.ViewPositionBase *)
 (* import org.allbinary.view.ViewPositionFactoryInterface *)
 
@@ -23,9 +24,9 @@ class staticTileLayerViewPositionFactory () =
   object
     
 
-    method getInstance () : ViewPositionBase.viewPositionBase =
+    method getInstance : 'return. unit -> 'return = fun () ->
         begin
-        ((new StaticTileLayerIntoPositionViewPosition.staticTileLayerIntoPositionViewPosition ()) :> ViewPositionBase.viewPositionBase)
+        (Obj.magic ((new StaticTileLayerIntoPositionViewPosition.staticTileLayerIntoPositionViewPosition ())))
         end
 
     initializer

@@ -40,6 +40,7 @@ let index : int ref = ref (0)
 let get_index () = !index
 let set_index value' = index := value'
 let () = java_register_static "SavedCaptureImagesWorker.get_index" (fun _ -> Obj.repr (get_index ()))
+let () = java_register_static "SavedCaptureImagesWorker.set_index" (fun value' -> set_index (Obj.obj value'); Obj.repr ())
 class savedCaptureImagesWorker ((savedCaptureGenericProfileDataWorkerType_arg : SavedCaptureGenericProfileDataWorkerType.savedCaptureGenericProfileDataWorkerType)) =
   object (self)
     inherit BasicEventHandler.basicEventHandler ()
@@ -82,7 +83,7 @@ class savedCaptureImagesWorker ((savedCaptureGenericProfileDataWorkerType_arg : 
     method run () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             while (self#isRunning ()) do
@@ -93,23 +94,23 @@ class savedCaptureImagesWorker ((savedCaptureGenericProfileDataWorkerType_arg : 
                 ignore (!filePathStringBuffer#append ((LongUtil.fillIn ((string_of_int !frame)))));
                 ignore (!filePathStringBuffer#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
                 let filePath : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer))) in ();
-                ignore ((Obj.magic logUtil)#putF (("Loading Image File Path: " ^ !filePath), self, commonStrings#rUN));
-                let file : Obj.t ref = ref ((Obj.repr (new File.file (!filePath)))) in ();
-                if ((Obj.magic !file)#isFile ()) then begin
-                    let bufferedImage : Obj.t ref = ref ((Obj.repr (ImageIO.read ((Obj.magic !file))))) in ();
+                ignore ((Obj.magic logUtil)#putF (("Loading Image File Path: " ^ !filePath), (Obj.magic self), commonStrings#rUN));
+                let file : java_file ref = ref (((new java_file (Obj.repr (!filePath))) :> java_file)) in ();
+                if (!file#isFile ()) then begin
+                    let bufferedImage : Obj.t ref = ref ((Obj.repr (ImageIO.read (!file)))) in ();
                     index := !index + 1;
                     ignore ((CapturedBufferedImagesCacheSingleton.getInstance ())#add ((new BufferedImageFrameCacheable.bufferedImageFrameCacheable ((Obj.magic !bufferedImage), !frame))));
-                    let capturedImageEvent : CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ref = ref (((new CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent (self, !frame, (Obj.magic !bufferedImage))) :> CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent)) in ();
+                    let capturedImageEvent : CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ref = ref (((new CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ((Obj.magic self), !frame, (Obj.magic !bufferedImage))) :> CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent)) in ();
                     ignore (self#fireEvent (!capturedImageEvent))
                 end else begin
-                    ignore ((Obj.magic logUtil)#putF (("Could Not Load File: " ^ !filePath), self, commonStrings#rUN))
+                    ignore ((Obj.magic logUtil)#putF (("Could Not Load File: " ^ !filePath), (Obj.magic self), commonStrings#rUN))
                 end;
-                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED + (!timeHelper#getElapsedTNT ())), self, commonStrings#rUN));
+                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
                 (self#setRunning (false))
             done;
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, commonStrings#rUN))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end [@@warning "-7"]
 

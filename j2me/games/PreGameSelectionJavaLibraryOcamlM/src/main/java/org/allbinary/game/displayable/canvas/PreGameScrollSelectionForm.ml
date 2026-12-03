@@ -30,7 +30,7 @@ class preGameScrollSelectionForm ((title : string), items, (formPaintableFactory
     
     
 
-    method init : 'any1. 'any1 -> unit = fun (rectangle) ->
+    method init_j1 : 'any1. 'any1 -> unit = fun (rectangle) ->
         let rectangle = Obj.repr rectangle in
         begin
         ignore (super#init ((Obj.magic rectangle), (FormTypeFactory.getInstance ())#tEMP_HORIZONTAL_FORM))

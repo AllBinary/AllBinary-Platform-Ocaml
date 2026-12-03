@@ -31,6 +31,7 @@ let instance : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)
 let get_instance () = !instance
 let set_instance value' = instance := value'
 let () = java_register_static "GameInputMotionEventProcessorAPI5.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "GameInputMotionEventProcessorAPI5.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class gameInputMotionEventProcessorAPI5 () =
   object (self)
     inherit BaseGameInputMotionEventProcessor.baseGameInputMotionEventProcessor ()
@@ -54,7 +55,7 @@ class gameInputMotionEventProcessorAPI5 () =
         begin
         if (pointerId > tOTAL_MINUS_ONE) then begin
             let message : string ref = ref ("Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: ") in ();
-            ignore (ForcedLogUtil.log ((!message ^ java_string_of (Obj.repr (pointerId))), self));
+            ignore (ForcedLogUtil.log ((!message ^ java_string_of (Obj.repr (pointerId))), (Obj.magic self)));
             raise (Java_return (Obj.repr (false)))
         end else begin
             raise (Java_return (Obj.repr (true)))
@@ -73,7 +74,7 @@ class gameInputMotionEventProcessorAPI5 () =
                 total := ((Obj.magic motionEvent)#getPointerCount ())
             end else begin
                 let message : string ref = ref ("Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): ") in ();
-                ignore (ForcedLogUtil.log ((!message ^ java_string_of (Obj.repr (((Obj.magic motionEvent)#getPointerCount ())))), self))
+                ignore (ForcedLogUtil.log ((!message ^ java_string_of (Obj.repr (((Obj.magic motionEvent)#getPointerCount ())))), (Obj.magic self)))
             end;
             let totalMinusOne : int ref = ref ((!total - 1)) in ();
             if (!action = (MotionEvent.get_aCTION_DOWN ())) then begin
@@ -81,8 +82,8 @@ class gameInputMotionEventProcessorAPI5 () =
                     let pointerId : int ref = ref (((Obj.magic motionEvent)#getPointerId (pointerIndex))) in ();
                     if (self#isValid (!pointerId)) then begin
                         let scalableListener : ScalableListener.scalableListener ref = ref (((displayInfo#getScalableListener ()) :> ScalableListener.scalableListener)) in ();
-                        let x : int ref = ref ((java_to_int (Obj.repr (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) / (!scalableListener#getRatio ((displayInfo#getRatio ()))))))))) in ();
-                        let y : int ref = ref ((java_to_int (Obj.repr (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) / (!scalableListener#getRatio ((displayInfo#getRatio ()))))))))) in ();
+                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
                         ignore (motionRecognizerArray.(!pointerId)#processStartMotionEvent (!x, !y, ((Obj.magic motionEvent)#getDeviceId ()), 0))
                     end
                 done
@@ -91,8 +92,8 @@ class gameInputMotionEventProcessorAPI5 () =
                     let pointerId : int ref = ref (((Obj.magic motionEvent)#getPointerId (pointerIndex))) in ();
                     if (self#isValid (!pointerId)) then begin
                         let scalableListener : ScalableListener.scalableListener ref = ref (((displayInfo#getScalableListener ()) :> ScalableListener.scalableListener)) in ();
-                        let x : int ref = ref ((java_to_int (Obj.repr (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) / (!scalableListener#getRatio ((displayInfo#getRatio ()))))))))) in ();
-                        let y : int ref = ref ((java_to_int (Obj.repr (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) / (!scalableListener#getRatio ((displayInfo#getRatio ()))))))))) in ();
+                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
                         ignore (motionRecognizerArray.(!pointerId)#processEndMotionEvent (!x, !y, ((Obj.magic motionEvent)#getDeviceId ()), 0))
                     end
                 done
@@ -101,14 +102,14 @@ class gameInputMotionEventProcessorAPI5 () =
                     let pointerId : int ref = ref (((Obj.magic motionEvent)#getPointerId (pointerIndex))) in ();
                     if (self#isValid (!pointerId)) then begin
                         let scalableListener : ScalableListener.scalableListener ref = ref (((displayInfo#getScalableListener ()) :> ScalableListener.scalableListener)) in ();
-                        let x : int ref = ref ((java_to_int (Obj.repr (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) / (!scalableListener#getRatio ((displayInfo#getRatio ()))))))))) in ();
-                        let y : int ref = ref ((java_to_int (Obj.repr (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) / (!scalableListener#getRatio ((displayInfo#getRatio ()))))))))) in ();
+                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
                         ignore (motionRecognizerArray.(!pointerId)#processDraggedMotionEvent (!x, !y, ((Obj.magic motionEvent)#getDeviceId ()), 0))
                     end
                 done
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#pROCESS, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
 
@@ -129,12 +130,12 @@ class gameInputMotionEventProcessorAPI5 () =
   end [@@warning "-20"]
 let () = java_register_constructor "GameInputMotionEventProcessorAPI5" (fun arguments -> Obj.repr (new gameInputMotionEventProcessorAPI5 (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !instance) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            instance := (new gameInputMotionEventProcessorAPI5 ())
+            instance := (Obj.repr ((new gameInputMotionEventProcessorAPI5 ())))
         end;
-        (Obj.magic !instance)
+        (Obj.magic ((Obj.magic !instance)))
         end
 let () = java_register_static "GameInputMotionEventProcessorAPI5.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

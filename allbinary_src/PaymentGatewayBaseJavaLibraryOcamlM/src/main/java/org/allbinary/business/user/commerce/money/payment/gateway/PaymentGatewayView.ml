@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class paymentGatewayView ((paymentGatewayInterface_arg : PaymentGatewayInterface.paymentGatewayInterface)) =
   object (self)
@@ -40,9 +42,9 @@ class paymentGatewayView ((paymentGatewayInterface_arg : PaymentGatewayInterface
     
     
 
-    method getPaymentGatewayInterface () : PaymentGatewayInterface.paymentGatewayInterface =
+    method getPaymentGatewayInterface : 'return. unit -> 'return = fun () ->
         begin
-        (paymentGatewayInterface :> PaymentGatewayInterface.paymentGatewayInterface)
+        (Obj.magic (paymentGatewayInterface))
         end
     
 
@@ -57,16 +59,16 @@ class paymentGatewayView ((paymentGatewayInterface_arg : PaymentGatewayInterface
         let document = Obj.repr document in
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "toXmlNode"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toXmlNode"))
             end;
             let hashMap : java_hash_map ref = ref ((((new PaymentGatewayMapping.paymentGatewayMapping (paymentGatewayInterface))#toHashMap ()) :> java_hash_map)) in ();
-            ignore (!hashMap#putAll ((self#toHashMap ())));
-            let paymentGatewayNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), !hashMap)))) in ();
+            ignore (let target : java_hashtable = Obj.magic (!hashMap) in let source : java_hashtable = Obj.magic ((self#toHashMap ())) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done);
+            let paymentGatewayNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), !hashMap)))) in ();
             (Obj.magic ((Obj.magic !paymentGatewayNode)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xSLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "toXmlNode", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlNode", e))
             end;
             raise e
         end)

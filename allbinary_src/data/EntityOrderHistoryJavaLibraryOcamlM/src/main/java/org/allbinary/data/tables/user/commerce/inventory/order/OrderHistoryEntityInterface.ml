@@ -30,10 +30,11 @@ class virtual orderHistoryEntityInterface =
     method virtual insert : 'any2 . string * 'any2 -> unit
     method virtual setStatus : string * string -> unit
     method virtual setPaymentMethod : string * string -> unit
-    method virtual getStoreOrders : 'any1 . 'any1 -> BasicArrayList.basicArrayList
-    method virtual getOrders : string -> BasicArrayList.basicArrayList
-    (* Java overload getOrders(String, String, String) is not converted: OCaml has one method per name *)
-    method virtual getOrder : string -> OrderHistory.orderHistory
+    method virtual getStoreOrders : 'any1 'return . 'any1 -> 'return
+    method virtual getOrders : 'return . string -> 'return
+    method virtual getOrders_j1 : 'return . string -> 'return
+    method virtual getOrders_j3 : 'return . string * string * string -> 'return
+    method virtual getOrder : 'return . string -> 'return
     method virtual update : java_hash_map * java_hash_map -> unit
   end
 

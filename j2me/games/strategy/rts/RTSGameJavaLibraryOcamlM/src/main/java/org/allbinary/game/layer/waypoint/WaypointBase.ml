@@ -31,14 +31,19 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-class waypointBase (sound_arg) =
+let nULL_WAYPOINT_BASE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_WAYPOINT_BASE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_WAYPOINT_BASE_cell with Lazy.Undefined -> java_null)
+let set_nULL_WAYPOINT_BASE value' = nULL_WAYPOINT_BASE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "WaypointBase.get_nULL_WAYPOINT_BASE" (fun _ -> Obj.repr (get_nULL_WAYPOINT_BASE ()))
+let () = java_register_static "WaypointBase.set_nULL_WAYPOINT_BASE" (fun value' -> set_nULL_WAYPOINT_BASE value'; Obj.repr ())
+class waypointBase ((sound_arg : Sound.sound)) =
   object (self)
     val mutable connectedWaypointList : BasicArrayList.basicArrayList = (Obj.magic 0)
     method connectedWaypointList = connectedWaypointList
     method set_connectedWaypointList value' = connectedWaypointList <- value'
-    val mutable sound : Obj.t = Obj.repr 0
-    method sound : 'r. 'r = Obj.magic sound
-    method set_sound : 'v. 'v -> unit = fun value' -> sound <- Obj.repr value'
+    val mutable sound : Sound.sound = (Obj.magic 0)
+    method sound = sound
+    method set_sound value' = sound <- value'
     val mutable allBinaryGameLayerManagerP : AllBinaryGameLayerManager.allBinaryGameLayerManager = (Obj.magic 0)
     method allBinaryGameLayerManagerP = allBinaryGameLayerManagerP
     method set_allBinaryGameLayerManagerP value' = allBinaryGameLayerManagerP <- value'
@@ -47,7 +52,7 @@ class waypointBase (sound_arg) =
 
     method getSound : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic sound)))
+        (Obj.magic (sound))
         end
     
 
@@ -58,37 +63,37 @@ class waypointBase (sound_arg) =
         end [@@warning "-20"]
     
 
-    method getConnectedWaypointList () : BasicArrayList.basicArrayList =
+    method getConnectedWaypointList : 'return. unit -> 'return = fun () ->
         begin
-        (connectedWaypointList :> BasicArrayList.basicArrayList)
+        (Obj.magic (connectedWaypointList))
         end
     
 
     method onEvent : 'any1. 'any1 -> unit = fun (_eventObject) ->
         begin
-        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, self))
+        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, (Obj.magic self)))
         end [@@warning "-20"]
     
 
-    method getPathFindingInfo : 'any1. 'any1 -> PathFindingInfo.pathFindingInfo = fun (_geographicMapCellPosition) ->
+    method getPathFindingInfo : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
     
 
-    method getPathsList : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> BasicArrayList.basicArrayList = fun (_geographicMapCellPosition, _pathFindingInfo, _multipassState) ->
+    method getPathsList : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_geographicMapCellPosition, _pathFindingInfo, _multipassState) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
     
 
-    method getPathsListRunnable : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (_geographicMapCellPosition) ->
+    method getPathsListRunnable : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
     
 
-    method getPathsListFromCacheOnly : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (_geographicMapCellPosition) ->
+    method getPathsListFromCacheOnly : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]
@@ -117,14 +122,11 @@ class waypointBase (sound_arg) =
         ();
         allBinaryGameLayerManagerP <- ((AllBinaryGameLayerManager.getNullInstance ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager);
         ();
-        sound <- Obj.repr (sound_arg)
+        sound <- sound_arg
       end
-  end [@@warning "-20"]
+  end
 let () = java_register_constructor "WaypointBase" (fun arguments -> Obj.repr (new waypointBase (Obj.obj arguments)))
 
-let nULL_WAYPOINT_BASE = ref ((new waypointBase ((NoSound.getInstance ()))))
-let get_nULL_WAYPOINT_BASE () = !nULL_WAYPOINT_BASE
-let set_nULL_WAYPOINT_BASE value' = nULL_WAYPOINT_BASE := value'
-let () = java_register_static "WaypointBase.get_nULL_WAYPOINT_BASE" (fun _ -> Obj.repr (get_nULL_WAYPOINT_BASE ()))
+let () = nULL_WAYPOINT_BASE_cell := lazy (Obj.repr ((new waypointBase ((NoSound.getInstance ())))))
 
 

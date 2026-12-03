@@ -48,13 +48,13 @@ class webCommandProcessor () =
         begin
         (try
             let context : Obj.t ref = ref ((Obj.repr (Obj.magic (aboutCommandProcessor#getContext ())))) in ();
-            let intent : Obj.t ref = ref ((Obj.repr (new Intent.intent ((Obj.magic !context), (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getClassClassLoader (self))#loadClass (wEB_VIEW_ACTIVITY)))))) in ();
+            let intent : Obj.t ref = ref ((Obj.repr (new Intent.intent ((Obj.magic !context), (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getClassClassLoader ((Obj.magic self)))#loadClass (wEB_VIEW_ACTIVITY)))))) in ();
             ignore ((Obj.magic !intent)#putExtra (aboutCommandProcessor#uRL, (Obj.magic (list#removeAt (0)))));
             ignore ((Obj.magic !intent)#setFlags ((Intent.get_fLAG_ACTIVITY_NEW_TASK ())));
             ignore ((Obj.magic !context)#startActivity ((Obj.magic !intent)))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "process", e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "process", e))
         end)
         end [@@warning "-20"]
 
@@ -73,9 +73,9 @@ let instance = (new webCommandProcessor ())
 let get_instance () = instance
 let () = java_register_static "WebCommandProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "WebCommandProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -23,6 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class paymentGatewayTag () =
   object (self)
@@ -38,11 +41,11 @@ class paymentGatewayTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new PaymentGatewayHelperFactory.paymentGatewayHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), (self#pageContext))))) in ();
             let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod (commonStrings#pROCESS, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ((Obj.magic commonStrings)#pROCESS, (Obj.magic 0))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("LicensingException", self, (self#commonStrings)#pROCESS, e));
+            ignore ((Obj.magic logUtil)#put ("LicensingException", (Obj.magic self), (self#commonStrings)#pROCESS, e));
             raise e
         end)
         end [@@warning "-7"]
@@ -53,12 +56,12 @@ class paymentGatewayTag () =
         begin
         (try
             if (self#isEnabled ()) then begin
-                if (((((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#aUTHORIZEORDEREVALBODYONERROR)) == 0) || (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#aUTHORIZEORDERANDEVALBODY)) == 0)) || (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#aUTHORIZEFORMEVALBODYONERROR)) == 0)) then begin
+                if (((((self#getCommand ())#compareTo ((GLOBALS2.get_aUTHORIZEORDEREVALBODYONERROR ()))) == 0) || (((self#getCommand ())#compareTo ((GLOBALS2.get_aUTHORIZEORDERANDEVALBODY ()))) == 0)) || (((self#getCommand ())#compareTo ((GLOBALS2.get_aUTHORIZEFORMEVALBODYONERROR ()))) == 0)) then begin
                     let output : string ref = ref ((self#process ())) in ();
                     begin
                         ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                     end;
-                    if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#aUTHORIZEORDEREVALBODYONERROR)) == 0) then begin
+                    if (((self#getCommand ())#compareTo ((GLOBALS2.get_aUTHORIZEORDEREVALBODYONERROR ()))) == 0) then begin
                         raise (Java_return (Obj.repr ((self#sKIP_BODY))))
                     end else begin
                         raise (Java_return (Obj.repr ((self#eVAL_BODY_INCLUDE))))

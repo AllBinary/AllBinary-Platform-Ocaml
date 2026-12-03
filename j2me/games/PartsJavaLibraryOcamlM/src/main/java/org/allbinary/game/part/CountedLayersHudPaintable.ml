@@ -69,7 +69,7 @@ class countedLayersHudPaintable ((partInterfaceArray_arg : PartInterface.partInt
         if (dropSize > ((Obj.magic !font)#getHeight ())) then begin
             height <- dropSize
         end;
-        if (!xXStringWidth == 0) then begin
+        if (!xXStringWidth = 0) then begin
             let xXString : string ref = ref ("XX") in ();
             xXStringWidth := ((Obj.magic !font)#stringWidth (!xXString))
         end;

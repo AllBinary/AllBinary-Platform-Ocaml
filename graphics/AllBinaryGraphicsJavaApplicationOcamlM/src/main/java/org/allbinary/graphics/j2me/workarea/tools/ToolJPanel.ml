@@ -17,6 +17,13 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
+(* import java.awt.Font *)
+(* import java.awt.GridLayout *)
+(* import java.awt.event.MouseAdapter *)
+(* import java.awt.event.MouseEvent *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JList *)
+(* import javax.swing.JPanel *)
 
 class toolJPanel () =
   object (self)
@@ -101,209 +108,209 @@ class toolJPanel () =
         ignore (self#setLayout ((new GridLayout.gridLayout (17, 1))));
         ignore ((Obj.magic lineJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic lineJButton)#setText ((Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ())))));
-        ignore ((Obj.magic lineJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic lineJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mouseClicked : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#lineJButtonMouseClicked ((Obj.magic evt)))
+                (outer_self#lineJButtonMouseClicked ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic lineJButton)));
         ignore ((Obj.magic rectJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic rectJButton)#setText ("Rect"));
-        ignore ((Obj.magic rectJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic rectJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mouseClicked : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#rectJButtonMouseClicked ((Obj.magic evt)))
+                (outer_self#rectJButtonMouseClicked ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic rectJButton)));
         ignore ((Obj.magic arcJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic arcJButton)#setText ("Arc"));
-        ignore ((Obj.magic arcJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic arcJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#arcJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#arcJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic arcJButton)));
         ignore ((Obj.magic stringJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic stringJButton)#setText ("String"));
-        ignore ((Obj.magic stringJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic stringJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#stringJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#stringJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic stringJButton)));
         ignore ((Obj.magic charJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic charJButton)#setText ("Char"));
-        ignore ((Obj.magic charJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic charJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#charJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#charJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic charJButton)));
         ignore ((Obj.magic roundRectJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic roundRectJButton)#setText ("Round Rect"));
-        ignore ((Obj.magic roundRectJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic roundRectJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#roundRectJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#roundRectJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic roundRectJButton)));
         ignore ((Obj.magic imageJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic imageJButton)#setText ("Image"));
-        ignore ((Obj.magic imageJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic imageJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#imageJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#imageJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic imageJButton)));
         ignore ((Obj.magic fillArcJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic fillArcJButton)#setText ("Fill Arc"));
-        ignore ((Obj.magic fillArcJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic fillArcJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#fillArcJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#fillArcJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic fillArcJButton)));
         ignore ((Obj.magic fillRectJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic fillRectJButton)#setText ("Fill Rect"));
-        ignore ((Obj.magic fillRectJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic fillRectJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#fillRectJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#fillRectJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic fillRectJButton)));
         ignore ((Obj.magic fillRoundRectJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic fillRoundRectJButton)#setText ("Fill Rnd Rect"));
-        ignore ((Obj.magic fillRoundRectJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic fillRoundRectJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#fillRoundRectJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#fillRoundRectJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic fillRoundRectJButton)));
         ignore ((Obj.magic dottedLineJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic dottedLineJButton)#setText ("Dot Line"));
-        ignore ((Obj.magic dottedLineJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic dottedLineJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#dottedLineJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#dottedLineJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic dottedLineJButton)));
         ignore ((Obj.magic dottedRectButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic dottedRectButton)#setText ("Dot Rect"));
-        ignore ((Obj.magic dottedRectButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic dottedRectButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#dottedRectButtonMousePressed ((Obj.magic evt)))
+                (outer_self#dottedRectButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic dottedRectButton)));
         ignore ((Obj.magic dottedArcJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic dottedArcJButton)#setText ("Dot Arc"));
-        ignore ((Obj.magic dottedArcJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic dottedArcJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#dottedArcJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#dottedArcJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic dottedArcJButton)));
         ignore ((Obj.magic dottedFillRectJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic dottedFillRectJButton)#setText ("Dot Fill Rect"));
-        ignore ((Obj.magic dottedFillRectJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic dottedFillRectJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#dottedFillRectJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#dottedFillRectJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic dottedFillRectJButton)));
         ignore ((Obj.magic dottedFillArcJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic dottedFillArcJButton)#setText ("Dot Fill Arc"));
-        ignore ((Obj.magic dottedFillArcJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic dottedFillArcJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#dottedFillArcJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#dottedFillArcJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic dottedFillArcJButton)));
         ignore ((Obj.magic dottedFillRountRectJButton)#setFont ((Obj.obj (java_new "Font" (Obj.repr ("Dialog", 0, 10))))));
         ignore ((Obj.magic dottedFillRountRectJButton)#setText ("Dot Fill Rnd Rect"));
-        ignore ((Obj.magic dottedFillRountRectJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic dottedFillRountRectJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#dottedFillRountRectJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#dottedFillRountRectJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore (self#add ((Obj.magic dottedFillRountRectJButton)));

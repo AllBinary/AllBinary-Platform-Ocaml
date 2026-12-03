@@ -23,6 +23,25 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.data.tables.TableMappingInterface *)
 (* import org.allbinary.logic.communication.http.request.RequestParams *)
 
+
+let getInstance : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
+        begin
+        (Obj.magic ((Obj.magic (new Item.item (hashMap)))))
+        end
+and getInstance_j1_HashMap : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
+        begin
+        (Obj.magic ((Obj.magic (new Item.item (hashMap)))))
+        end
+
+and getInstance_j1_HttpServletRequest : 'any1 'return. 'any1 -> 'return = fun (request) ->
+        let request = Obj.repr request in
+        begin
+        (Obj.magic ((Obj.magic (new Item.item (((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic request)))#toHashMap ()))))))
+        end [@@warning "-20"]
+
+let () = java_register_static "ItemFactoryUnused.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "ItemFactoryUnused.getInstance_j1_HashMap" (fun arguments -> Obj.repr (getInstance_j1_HashMap (Obj.obj arguments)))
+let () = java_register_static "ItemFactoryUnused.getInstance_j1_HttpServletRequest" (fun arguments -> Obj.repr (getInstance_j1_HttpServletRequest (Obj.obj arguments)))
 class itemFactoryUnused () =
   object
     
@@ -34,13 +53,5 @@ class itemFactoryUnused () =
       end
   end
 let () = java_register_constructor "ItemFactoryUnused" (fun arguments -> Obj.repr (new itemFactoryUnused (Obj.obj arguments)))
-
-let getInstance ((hashMap : java_hash_map)) : TableMappingInterface.tableMappingInterface =
-        begin
-        ((Obj.magic (Obj.obj (java_new "Item" (Obj.repr (hashMap))))) :> TableMappingInterface.tableMappingInterface)
-        end
-
-(* Java overload getInstance(HttpServletRequest) is not converted: OCaml has one method per name *)
-let () = java_register_static "ItemFactoryUnused.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
 

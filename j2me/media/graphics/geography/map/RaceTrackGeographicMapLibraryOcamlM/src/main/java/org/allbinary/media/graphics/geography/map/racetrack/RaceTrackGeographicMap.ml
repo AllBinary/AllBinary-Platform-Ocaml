@@ -32,9 +32,9 @@ class raceTrackGeographicMap ((raceTrackInfo : RaceTrackInfo.raceTrackInfo), (ra
     
     
 
-    method getCustomMapGenerator () : CustomMapGeneratorBase.customMapGeneratorBase =
+    method getCustomMapGenerator : 'return. unit -> 'return = fun () ->
         begin
-        (customMapGenerator :> CustomMapGeneratorBase.customMapGeneratorBase)
+        (Obj.magic (customMapGenerator))
         end [@@warning "-7"]
     
 
@@ -49,7 +49,7 @@ class raceTrackGeographicMap ((raceTrackInfo : RaceTrackInfo.raceTrackInfo), (ra
             ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic geographicMapCellPosition)#getColumn ()))))));
             ignore (!stringBuffer#append (" not in: "));
             ignore (!stringBuffer#appendint ((Array.length !customMapArray.(0))));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, (self#commonStrings)#iS_VALID));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID));
             if (((Obj.magic geographicMapCellPosition)#getColumn ()) == (Array.length !customMapArray.(0))) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
@@ -61,7 +61,7 @@ class raceTrackGeographicMap ((raceTrackInfo : RaceTrackInfo.raceTrackInfo), (ra
             ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic geographicMapCellPosition)#getRow ()))))));
             ignore (!stringBuffer#append (" not in: "));
             ignore (!stringBuffer#appendint ((Array.length !customMapArray)));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, (self#commonStrings)#iS_VALID));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID));
             if (((Obj.magic geographicMapCellPosition)#getRow ()) == (Array.length !customMapArray)) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
@@ -77,7 +77,7 @@ class raceTrackGeographicMap ((raceTrackInfo : RaceTrackInfo.raceTrackInfo), (ra
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        customMapGenerator <- (customMapGeneratorBaseFactory#create (self))
+        customMapGenerator <- (customMapGeneratorBaseFactory#create ((Obj.magic self)))
       end
   end
 let () = java_register_constructor "RaceTrackGeographicMap" (fun arguments -> Obj.repr (new raceTrackGeographicMap (Obj.obj arguments)))

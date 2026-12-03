@@ -19,6 +19,8 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class xmlOptionItemsEntityFactory () =
   object (self)
@@ -28,16 +30,16 @@ class xmlOptionItemsEntityFactory () =
     
     
 
-    method getXmlOptionItemsEntityInstance () : XmlOptionItemsEntity.xmlOptionItemsEntity =
+    method getXmlOptionItemsEntityInstance : 'return. unit -> 'return = fun () ->
         begin
         (try
-            ((new XmlOptionItemsEntity.xmlOptionItemsEntity ()) :> XmlOptionItemsEntity.xmlOptionItemsEntity)
+            (Obj.magic ((new XmlOptionItemsEntity.xmlOptionItemsEntity ())))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eNTITYFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#gET_INSTANCE, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
             end;
-            ((Obj.magic 0) :> XmlOptionItemsEntity.xmlOptionItemsEntity)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
 
@@ -54,9 +56,9 @@ let instance = (new xmlOptionItemsEntityFactory ())
 let get_instance () = instance
 let () = java_register_static "XmlOptionItemsEntityFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "XmlOptionItemsEntityFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -24,6 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class paymentProcessTag () =
   object (self)
@@ -39,12 +42,12 @@ class paymentProcessTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new PaymentProcessHelperFactory.paymentProcessHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), (self#pageContext))))) in ();
             let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod (commonStrings#pROCESS, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ((Obj.magic commonStrings)#pROCESS, (Obj.magic 0))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#lICENSINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("LicensingException", self, (self#commonStrings)#pROCESS, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lICENSINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("LicensingException", (Obj.magic self), (self#commonStrings)#pROCESS, e))
             end;
             raise e
         end)
@@ -52,11 +55,12 @@ class paymentProcessTag () =
     
 
     method doStartTag () : int =
+        try
         begin
         (try
-            if (((((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#aUTHORIZEORDEREVALBODYONERROR)) == 0) || (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#aUTHORIZEORDERANDEVALBODY)) == 0)) || (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#aUTHORIZEFORMEVALBODYONERROR)) == 0)) then begin
+            if (((((self#getCommand ())#compareTo ((GLOBALS2.get_aUTHORIZEORDEREVALBODYONERROR ()))) == 0) || (((self#getCommand ())#compareTo ((GLOBALS2.get_aUTHORIZEORDERANDEVALBODY ()))) == 0)) || (((self#getCommand ())#compareTo ((GLOBALS2.get_aUTHORIZEFORMEVALBODYONERROR ()))) == 0)) then begin
                 ignore (((self#pageContext)#getOut ())#print ((java_string_of (Obj.repr ((self#process ()))) ^ "<br />")));
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#aUTHORIZEORDEREVALBODYONERROR)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_aUTHORIZEORDEREVALBODYONERROR ()))) == 0) then begin
                     raise (Java_return (Obj.repr ((self#sKIP_BODY))))
                 end else begin
                     raise (Java_return (Obj.repr ((self#eVAL_BODY_INCLUDE))))
@@ -68,7 +72,8 @@ class paymentProcessTag () =
             ignore (AbResponseHandler.sendJspTagRedirect ((self#pageContext), e));
             sKIP_BODY
         end)
-        end [@@warning "-7"]
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7"]
 
     initializer
       begin

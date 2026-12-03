@@ -23,6 +23,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonStrings *)
 
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AndroidSystemProperties.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "AndroidSystemProperties.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class androidSystemProperties (_context) =
   object
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
@@ -111,13 +116,13 @@ class androidSystemProperties (_context) =
 
     method getNetworkType () : int =
         begin
-        (-1)
+        (- 1)
         end
     
 
     method getPhoneType () : int =
         begin
-        (-1)
+        (- 1)
         end
     
 
@@ -201,14 +206,12 @@ class androidSystemProperties (_context) =
   end
 let () = java_register_constructor "AndroidSystemProperties" (fun arguments -> Obj.repr (new androidSystemProperties (Obj.obj arguments)))
 
-let sINGLETON = (new androidSystemProperties (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())))
-let get_sINGLETON () = sINGLETON
-let () = java_register_static "AndroidSystemProperties.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        sINGLETON
+        (Obj.magic ((Obj.magic (get_sINGLETON ()))))
         end
 let () = java_register_static "AndroidSystemProperties.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new androidSystemProperties (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())))))
 
 

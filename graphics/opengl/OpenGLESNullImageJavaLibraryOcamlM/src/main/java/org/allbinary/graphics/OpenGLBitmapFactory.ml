@@ -18,7 +18,10 @@ class openGLBitmapFactory () =
     method set_aRGB_8888 : 'v. 'v -> unit = fun value' -> aRGB_8888 <- Obj.repr value'
     
 
-    (* Java overload createBitmap(INT, INT, Config) is not converted: OCaml has one method per name *)
+    method createBitmap_j3 : 'any3 'return. int * int * 'any3 -> 'return = fun ((_width : int), (_height : int), _config) ->
+        begin
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT))))))))
+        end [@@warning "-7-20"]
     
 
     method decodeStream : 'any1 'return. 'any1 -> 'return = fun (_inputStream) ->
@@ -27,11 +30,19 @@ class openGLBitmapFactory () =
         end [@@warning "-7-20"]
     
 
-    (* Java overload createBitmap(Image) is not converted: OCaml has one method per name *)
+    method createBitmap : 'any1 'return. 'any1 -> 'return = fun (_image) ->
+        begin
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT))))))))
+        end [@@warning "-7-20"]
+
+    method createBitmap_j1 : 'any1 'return. 'any1 -> 'return = fun (_image) ->
+        begin
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT))))))))
+        end [@@warning "-7-20"]
 
     initializer
       begin
-        aRGB_8888 <- (Obj.repr (Obj.obj (java_new "Config" (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)))));
+        aRGB_8888 <- (Obj.repr (Obj.obj (java_new "OpenGLBitmapConfig" (Obj.repr ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)))))));
         ()
       end
   end [@@warning "-20"]

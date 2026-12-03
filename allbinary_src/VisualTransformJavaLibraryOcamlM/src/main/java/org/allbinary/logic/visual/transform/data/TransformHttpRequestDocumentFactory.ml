@@ -21,11 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSession *)
 
 
-let getInstance : 'any1 'any2. 'any1 * 'any2 -> TransformDocumentInterface.transformDocumentInterface = fun (pageContext, weblisketSession) ->
+let getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (pageContext, weblisketSession) ->
         let pageContext = Obj.repr pageContext in
         let weblisketSession = Obj.repr weblisketSession in
         begin
-        ((Obj.magic (new TransformHttpRequestDocument.transformHttpRequestDocument ((Obj.magic pageContext), (Obj.magic weblisketSession)))) :> TransformDocumentInterface.transformDocumentInterface)
+        (Obj.magic ((Obj.magic (new TransformHttpRequestDocument.transformHttpRequestDocument ((Obj.magic pageContext), (Obj.magic weblisketSession))))))
         end [@@warning "-20"]
 
 let () = java_register_static "TransformHttpRequestDocumentFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

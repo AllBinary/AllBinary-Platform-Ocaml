@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 
 class graphicsException ((msg : string), (obj : Obj.t), (method_ : string)) =
   object (self)
-    inherit Exception.exception (msg)
+    inherit java_throwable (Obj.repr (msg))
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -40,7 +40,7 @@ class graphicsException ((msg : string), (obj : Obj.t), (method_ : string)) =
         (* super(...) is the inherit clause *) ();
         (try
             ignore (guiLog#showDialog (msg));
-            ignore ((Obj.magic logUtil)#put (msg, obj, method_, self))
+            ignore ((Obj.magic logUtil)#put (msg, obj, method_, (Obj.magic self)))
         with e -> begin
             ()
         end)

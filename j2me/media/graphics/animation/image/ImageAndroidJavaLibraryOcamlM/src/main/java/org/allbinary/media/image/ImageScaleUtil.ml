@@ -81,8 +81,8 @@ class imageScaleUtil () =
         begin
         let originalAndroidImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
         let originalBitmap : Obj.t ref = ref ((Obj.repr ((Obj.magic !originalAndroidImage)#getBitmap ()))) in ();
-        let width : int ref = ref ((java_to_int (Obj.repr (((((Obj.magic !originalBitmap)#getWidth ()) *. scaleX)))))) in ();
-        let height : int ref = ref ((java_to_int (Obj.repr (((((Obj.magic !originalBitmap)#getHeight ()) *. scaleY)))))) in ();
+        let width : int ref = ref ((int_of_float (((((Obj.magic !originalBitmap)#getWidth ()) *. scaleX))))) in ();
+        let height : int ref = ref ((int_of_float (((((Obj.magic !originalBitmap)#getHeight ()) *. scaleY))))) in ();
         let index : int ref = ref ((imageBasicArrayList#indexOf ((Obj.magic originalImage)))) in ();
         let alreadyAvailable : bool ref = ref (false) in ();
         if (!index >= 0) then begin
@@ -159,9 +159,9 @@ let instance = (new imageScaleUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageScaleUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageScaleUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

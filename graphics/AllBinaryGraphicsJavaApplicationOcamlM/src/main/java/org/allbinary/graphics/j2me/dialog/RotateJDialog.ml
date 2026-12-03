@@ -23,6 +23,21 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.StdUtil *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.EventQueue *)
+(* import java.awt.Frame *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import java.awt.event.WindowAdapter *)
+(* import java.awt.event.WindowEvent *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JDialog *)
+(* import javax.swing.JFrame *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTextField *)
+(* import javax.swing.LayoutStyle *)
+(* import javax.swing.WindowConstants *)
 
 class rotateJDialog (parent, (modal : bool)) =
   object (self)
@@ -62,30 +77,30 @@ class rotateJDialog (parent, (modal : bool)) =
         jLabel2 <- Obj.repr ((new JLabel.jLabel ()));
         jPanel1 <- Obj.repr ((new JPanel.jPanel ()));
         jButton1 <- Obj.repr ((new JButton.jButton ()));
-        ignore (self#setDefaultCloseOperation ((javax.get_swing ())#windowConstants#dISPOSE_ON_CLOSE));
+        ignore (self#setDefaultCloseOperation ((WindowConstants.get_dISPOSE_ON_CLOSE ())));
         ignore ((Obj.magic angleIncrementJTextField)#setText ("36"));
         ignore ((Obj.magic jLabel1)#setText ("Angle Increment:"));
         ignore ((Obj.magic totalRotationJTextField)#setText ("360"));
         ignore ((Obj.magic jLabel2)#setText ("Total Angular Rotation:"));
         ignore ((Obj.magic jButton1)#setText ("OK"));
-        ignore ((Obj.magic jButton1)#addActionListener ((object (self)
+        ignore ((Obj.magic jButton1)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#jButton1ActionPerformed ((Obj.magic evt)))
+                (outer_self#jButton1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
         ignore ((Obj.magic jPanel1)#setLayout ((Obj.magic !jPanel1Layout)));
-        ignore ((Obj.magic !jPanel1Layout)#setHorizontalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addGap (62, 62, 62))#addComponent ((Obj.magic jButton1)))#addContainerGap (62, 32767))))));
-        ignore ((Obj.magic !jPanel1Layout)#setVerticalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic jButton1)))));
+        ignore ((Obj.magic !jPanel1Layout)#setHorizontalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addGap (62, 62, 62))#addComponent ((Obj.magic jButton1)))#addContainerGap (62, 32767))))));
+        ignore ((Obj.magic !jPanel1Layout)#setVerticalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jButton1)))));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((self#getContentPane ()))))) in ();
         ignore ((self#getContentPane ())#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jLabel2)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#uNRELATED))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic totalRotationJTextField), (javax.get_swing ())#groupLayout#alignment#tRAILING, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 31, 32767))#addComponent ((Obj.magic angleIncrementJTextField), (javax.get_swing ())#groupLayout#alignment#tRAILING, (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 31, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))#addContainerGap ())))#addComponent ((Obj.magic jPanel1), (javax.get_swing ())#groupLayout#alignment#tRAILING, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic angleIncrementJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic jLabel1)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic totalRotationJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic jLabel2)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED, 16, 32767))#addComponent ((Obj.magic jPanel1), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addContainerGap ())))));
+        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jLabel2)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#uNRELATED))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic totalRotationJTextField), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 31, 32767))#addComponent ((Obj.magic angleIncrementJTextField), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_pREFERRED_SIZE ()), 31, (GroupLayout.get_pREFERRED_SIZE ())))))#addContainerGap ())))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), 32767))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic angleIncrementJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel1)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic totalRotationJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel2)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 16, 32767))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ())))));
         ignore (self#pack ())
         end [@@warning "-7"]
     
@@ -93,13 +108,13 @@ class rotateJDialog (parent, (modal : bool)) =
     method jButton1ActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore (hashMap#put ((string_of_int (0)), (string_of_int (((Obj.magic angleIncrementJTextField)#getText ())))));
-            ignore (hashMap#put ((string_of_int (1)), (string_of_int (((Obj.magic totalRotationJTextField)#getText ())))));
+            ignore (hashMap#put ((0), (((Obj.magic angleIncrementJTextField)#getText ()))));
+            ignore (hashMap#put ((1), (((Obj.magic totalRotationJTextField)#getText ()))));
             ignore (((Obj.magic (self#getParent ())))#onHashMap (hashMap));
             ignore (self#setVisible (false))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#eXCEPTION, self, "jButton1ActionPerformed"))
+            ignore ((Obj.magic logUtil)#putF (!commonStrings#eXCEPTION, (Obj.magic self), "jButton1ActionPerformed"))
         end)
         end [@@warning "-7-20"]
 
@@ -122,7 +137,7 @@ let () = java_register_constructor "RotateJDialog" (fun arguments -> Obj.repr (n
 
 let main ((_args : string array)) : unit =
         begin
-        ignore ((java.get_awt ())#eventQueue#invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((object (self)
             inherit ARunnable.aRunnable () as super
             
 

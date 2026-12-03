@@ -27,6 +27,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.apache.commons.fileupload.FileItem *)
 (* import org.apache.commons.fileupload.FileUploadBase.InvalidContentTypeException *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class multipartRequestParams (request) =
   object (self)
@@ -54,8 +56,8 @@ class multipartRequestParams (request) =
             let specialRequest : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             let multipartRequestList : Obj.t ref = ref ((Obj.repr ((AbFileUploadFactory.getInstance ())#getFileItemStreamList ((Obj.magic request))))) in ();
             if ((Obj.magic !multipartRequestList) != (Obj.magic 0)) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("FileItem List Size: " ^ java_string_of (Obj.repr (((Obj.magic !multipartRequestList)#size ())))), self, "processMultipartRequest()"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("FileItem List Size: " ^ java_string_of (Obj.repr (((Obj.magic !multipartRequestList)#size ())))), (Obj.magic self), "processMultipartRequest()"))
                 end;
                 let fileItemArray : Obj.t array ref = ref (((Obj.magic !multipartRequestList)#toArray ())) in ();
                 let size : int ref = ref ((Array.length !fileItemArray)) in ();
@@ -68,15 +70,15 @@ class multipartRequestParams (request) =
                         ignore (!specialRequest#put (((Obj.magic !fileItem)#getFieldName ()), (Obj.magic !fileItem)))
                     end
                 done;
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Special Request Data: " ^ (java_string_of (Obj.repr !specialRequest))), self, "processMultipartRequest()"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("Special Request Data: " ^ (java_string_of (Obj.repr !specialRequest))), (Obj.magic self), "processMultipartRequest()"))
                 end;
                 (self#setSpecial ());
                 ignore (self#setMap (!specialRequest))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Using Normal RequestParams", self, "processMultipartRequest()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Using Normal RequestParams", (Obj.magic self), "processMultipartRequest()"))
             end;
             ignore (super#setMap (((Obj.magic request)#getParameterMap ())))
         end)

@@ -38,11 +38,11 @@ class abstractInputRobot (helpSet_arg) =
         end
     
 
-    method mouseMove : 'any1. 'any1 -> unit = fun (point) ->
+    method mouseMove_j1 : 'any1. 'any1 -> unit = fun (point) ->
         let point = Obj.repr point in
         begin
-        (self#mouseMove ((Obj.magic point)#x, (Obj.magic point)#y));
-        ignore ((Obj.magic logUtil)#putF (((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic point)#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic point)#y))), self, "moveMouse"))
+        (self#mouseMove_j2 ((Obj.magic point)#x, (Obj.magic point)#y));
+        ignore ((Obj.magic logUtil)#putF (((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic point)#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic point)#y))), (Obj.magic self), "moveMouse"))
         end [@@warning "-20"]
     
 
@@ -50,15 +50,35 @@ class abstractInputRobot (helpSet_arg) =
         let rectangle = Obj.repr rectangle in
         begin
         let point : Obj.t ref = ref ((Obj.repr (PointHelper.getCenterPoint ((Obj.magic rectangle))))) in ();
-        (self#mouseMove (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
-        ignore ((Obj.magic logUtil)#putF (((((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic !point)#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic !point)#y))) ^ " in the middle of: ") ^ java_string_of (Obj.repr ((Obj.magic rectangle)))), self, "moveMouseToTarget"))
+        (self#mouseMove_j2 (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
+        ignore ((Obj.magic logUtil)#putF (((((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic !point)#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic !point)#y))) ^ " in the middle of: ") ^ java_string_of (Obj.repr ((Obj.magic rectangle)))), (Obj.magic self), "moveMouseToTarget"))
+        end [@@warning "-20"]
+
+    method mouseMoveToTarget_j3 : 'any1. 'any1 * int * int -> unit = fun (rectangle, (x : int), (y : int)) ->
+        let rectangle = Obj.repr rectangle in
+        begin
+        let point : Obj.t ref = ref ((Obj.repr (PointHelper.getCenterPoint ((Obj.magic rectangle))))) in ();
+        (self#mouseMove_j2 (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
+        ignore ((Obj.magic logUtil)#putF (((((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic !point)#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic !point)#y))) ^ " in the middle of: ") ^ java_string_of (Obj.repr ((Obj.magic rectangle)))), (Obj.magic self), "moveMouseToTarget"))
         end [@@warning "-20"]
     
 
-    (* Java overload mouseMoveToTarget(Rectangle) is not converted: OCaml has one method per name *)
+    method mouseMoveToTarget_j1 : 'any1. 'any1 -> unit = fun (rectangle) ->
+        let rectangle = Obj.repr rectangle in
+        begin
+        (self#mouseMoveToTarget_j3 ((Obj.magic rectangle), 0, 0))
+        end [@@warning "-20"]
     
 
-    (* Java overload mouseMove(Integer, Integer) is not converted: OCaml has one method per name *)
+    method mouseMove ((_x : int), (_y : int)) : unit =
+        begin
+        raise (Failure ("RuntimeException"))
+        end
+
+    method mouseMove_j2 ((_x : int), (_y : int)) : unit =
+        begin
+        raise (Failure ("RuntimeException"))
+        end
     
 
     method setHelpSet : 'any1. 'any1 -> unit = fun (helpSet_arg) ->

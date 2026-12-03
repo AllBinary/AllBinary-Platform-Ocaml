@@ -37,7 +37,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
 
-let dEFAULT_PROFILE_ACTIONS_PATH : string = (java_string_of (Obj.repr ((GenericProfiles.get_dEFAULT_PROFILES_PATH ()))) ^ "actions/")
+let dEFAULT_PROFILE_ACTIONS_PATH : string = ((Obj.magic (java_call_static "GenericProfiles.get_dEFAULT_PROFILES_PATH" (Obj.repr ()))) ^ "actions/")
 let get_dEFAULT_PROFILE_ACTIONS_PATH () = dEFAULT_PROFILE_ACTIONS_PATH
 let () = java_register_static "GenericProfileActions.get_dEFAULT_PROFILE_ACTIONS_PATH" (fun _ -> Obj.repr (get_dEFAULT_PROFILE_ACTIONS_PATH ()))
 class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string)) =
@@ -76,53 +76,52 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
 
     method save () : unit =
         begin
-        let idFile : Obj.t ref = ref ((Obj.repr (new FileOutputStream.fileOutputStream (((java_string_of (Obj.repr (dEFAULT_PROFILE_ACTIONS_PATH)) ^ (self#getName ())) ^ java_string_of (Obj.repr (commonFileStrings#_XML))))))) in ();
-        let idOutData : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "DataOutputStream" (Obj.repr ((Obj.magic !idFile))))))) in ();
-        ignore ((Obj.magic !idOutData)#writeBytes ((XmlDocumentHelper.toString ((self#toXmlDoc ())))))
+        let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (((dEFAULT_PROFILE_ACTIONS_PATH ^ (self#getName ())) ^ commonFileStrings#_XML)))) :> java_file_output_stream)) in ();
+        let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
+        ignore (!idOutData#writeBytes ((XmlDocumentHelper.toString ((self#toXmlDoc ())))))
         end
     
 
-    method getFile : 'return. string -> 'return = fun ((name_arg : string)) ->
+    method getFile ((name_arg : string)) : java_file =
         begin
-        let fileName : string ref = ref (((dEFAULT_PROFILE_ACTIONS_PATH ^ name_arg) ^ java_string_of (Obj.repr (commonFileStrings#_XML)))) in ();
-        (Obj.magic ((new File.file (!fileName))))
+        let fileName : string ref = ref (((dEFAULT_PROFILE_ACTIONS_PATH ^ name_arg) ^ commonFileStrings#_XML)) in ();
+        ((new java_file (Obj.repr (!fileName))) :> java_file)
         end
     
 
     method load () : unit =
         begin
-        let file : Obj.t ref = ref ((Obj.repr (self#getFile ((self#getName ()))))) in ();
-        if ((Obj.magic !file)#isFile ()) then begin
-            let idFile : Obj.t ref = ref ((Obj.repr (new FileInputStream.fileInputStream ((Obj.magic !file))))) in ();
-            (self#fileInit ((Obj.magic !idFile)))
+        let file : java_file ref = ref (((self#getFile ((self#getName ()))) :> java_file)) in ();
+        if (!file#isFile ()) then begin
+            let idFile : java_file_input_stream ref = ref (((new java_file_input_stream (Obj.repr (!file))) :> java_file_input_stream)) in ();
+            (self#fileInit (!idFile))
         end else begin
-            ignore ((Obj.magic logUtil)#putF (("No Profile: " ^ java_string_of (Obj.repr (((Obj.magic !file)#getAbsolutePath ())))), self, "Contructor"))
+            ignore ((Obj.magic logUtil)#putF (("No Profile: " ^ java_string_of (Obj.repr ((!file#getAbsolutePath ())))), (Obj.magic self), "Contructor"))
         end
         end
     
 
-    method fileInit : 'any1. 'any1 -> unit = fun (fileInputStream) ->
-        let fileInputStream = Obj.repr fileInputStream in
+    method fileInit ((fileInputStream : java_file_input_stream)) : unit =
         begin
         let bytes : int array ref = ref ((Array.make (100000) 0)) in ();
-        let length : int ref = ref (((Obj.magic fileInputStream)#read (!bytes))) in ();
+        let length : int ref = ref ((fileInputStream#read (!bytes))) in ();
         let data : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (!bytes))))) in ();
         let endIndex : int ref = ref ((java_string_last_index_of !data (Obj.repr ('>')))) in ();
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create ((String.sub !data (0) (((!endIndex + 1)) - (0))))))) in ();
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String ((String.sub !data (0) (((!endIndex + 1)) - (0))))))) in ();
         let nameNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((GenericProfileActionsData.get_nAME ()))))) in ();
-        ignore ((Obj.magic logUtil)#putF (("Number Of Profiles Specified: " ^ java_string_of (Obj.repr (((Obj.magic !nameNodeList)#getLength ())))), self, "Contructor"));
+        ignore ((Obj.magic logUtil)#putF (("Number Of Profiles Specified: " ^ java_string_of (Obj.repr (((Obj.magic !nameNodeList)#getLength ())))), (Obj.magic self), "Contructor"));
         for index = 0 to ((Obj.magic !nameNodeList)#getLength ()) - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !nameNodeList)#item (index)))) in ();
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !node)#getChildNodes ()))) in ();
             if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
                 (self#initActions ((Obj.magic !nodeList)))
             end else begin
-                raise (Failure ((java_string_of (Obj.repr ((GenericProfileActionData.get_nAME ()))) ^ " Name Node Node Children")))
+                raise (Failure (((GenericProfileActionData.get_nAME ()) ^ " Name Node Node Children")))
             end
         done;
-        ignore ((Obj.magic logUtil)#putF ((("Loaded: " ^ java_string_of (Obj.repr (((self#getHashMap ())#size ())))) ^ " Configuration Profile Action(s)"), self, "Contructor"));
+        ignore ((Obj.magic logUtil)#putF ((("Loaded: " ^ java_string_of (Obj.repr (((self#getHashMap ())#size ())))) ^ " Configuration Profile Action(s)"), (Obj.magic self), "Contructor"));
         ignore ((self#getDefaultListModelHelper ())#initDefaultModelList ())
-        end [@@warning "-20"]
+        end
     
 
     method initActions : 'any1. 'any1 -> unit = fun (nodeList) ->
@@ -135,21 +134,21 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
                 ignore ((self#getHashMap ())#put ((!genericConfigurationProfileAction#getName ()), !genericConfigurationProfileAction));
                 ignore ((self#getDefaultListModelHelper ())#add ((!genericConfigurationProfileAction#getName ())))
             end else begin
-                raise (Failure ((java_string_of (Obj.repr ((GenericProfileActionData.get_nAME ()))) ^ " Node Null")))
+                raise (Failure (((GenericProfileActionData.get_nAME ()) ^ " Node Null")))
             end
         done
         end [@@warning "-20"]
     
 
-    method getDefaultListModelHelper () : DefaultListModelHelper.defaultListModelHelper =
+    method getDefaultListModelHelper : 'return. unit -> 'return = fun () ->
         begin
-        (actionsDefaultListModelHelper :> DefaultListModelHelper.defaultListModelHelper)
+        (Obj.magic (actionsDefaultListModelHelper))
         end
     
 
-    method getAction ((string : string)) : GenericProfileAction.genericProfileAction =
+    method getAction : 'return. string -> 'return = fun ((string : string)) ->
         begin
-        ((Obj.magic ((self#getHashMap ())#get (string))) :> GenericProfileAction.genericProfileAction)
+        (Obj.magic ((Obj.magic ((self#getHashMap ())#get (string)))))
         end
     
 
@@ -175,7 +174,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
     method toHashMap () : java_hash_map =
         begin
         let hashMap_arg : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap_arg))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap_arg))), (Obj.magic self), "toHashMap()"));
         (!hashMap_arg :> java_hash_map)
         end
     
@@ -198,7 +197,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
 
     method toXmlDoc : 'return. unit -> 'return = fun () ->
         begin
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create ()))) in ();
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
         let node : Obj.t ref = ref ((Obj.repr (self#toXmlNode ((Obj.magic !document))))) in ();
         ignore ((Obj.magic !document)#appendChild ((Obj.magic !node)));
         (Obj.magic ((Obj.magic !document)))

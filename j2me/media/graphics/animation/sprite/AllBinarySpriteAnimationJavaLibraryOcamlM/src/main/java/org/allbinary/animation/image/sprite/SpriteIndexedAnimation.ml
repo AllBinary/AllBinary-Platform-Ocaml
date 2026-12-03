@@ -53,12 +53,12 @@ class spriteIndexedAnimation (sprite_arg, image_arg, (basicColorArray_arg : Basi
     method setBasicColorP : 'any1. 'any1 -> unit = fun (basicColor) ->
         let basicColor = Obj.repr basicColor in
         begin
-        for index = 0 to (Array.length basicColorArray) - 1 do
+        (try for index = 0 to (Array.length basicColorArray) - 1 do
             if ((Obj.repr (Obj.magic basicColor)) == (Obj.repr basicColorArray.(index))) then begin
                 (self#setFrame (index));
                 raise Java_break
             end
-        done
+        done with Java_break -> ())
         end [@@warning "-7-20"]
     
 

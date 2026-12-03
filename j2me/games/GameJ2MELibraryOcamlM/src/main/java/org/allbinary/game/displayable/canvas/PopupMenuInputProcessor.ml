@@ -80,7 +80,7 @@ class popupMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList
             let size : int ref = ref ((!list#size ())) in ();
             let key : int ref = ref (0) in ();
             let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
-            for index = 0 to !size - 1 do
+            (try for index = 0 to !size - 1 do
                 gameKeyEvent := (Obj.magic !list#objectArray.(index));
                 if (!gameKeyEvent != (Obj.magic 0)) then begin
                     key := (!gameKeyEvent#getKey ());
@@ -88,7 +88,7 @@ class popupMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList
                         raise Java_break
                     end
                 end
-            done;
+            done with Java_break -> ());
             ignore (self#clear ());
             if ((!size > 0) || (!motionInputsIndex >= 0)) then begin
                 raise (Java_return (Obj.repr (1)))
@@ -125,7 +125,7 @@ class popupMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList
         end;
         let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
         let motionGestureInput : MotionGestureInput.motionGestureInput ref = ref ((((Obj.magic motionGestureEvent)#getMotionGesture ()) :> MotionGestureInput.motionGestureInput)) in ();
-        if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic !touchMotionGestureFactory)#rELEASED)) then begin
+        if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic !touchMotionGestureFactory))#rELEASED)) then begin
             let point : GPoint.gPoint ref = ref ((((Obj.magic motionGestureEvent)#getCurrentPoint ()) :> GPoint.gPoint)) in ();
             let rectPoint : GPoint.gPoint ref = ref (((rectangle#getPoint ()) :> GPoint.gPoint)) in ();
             if (rectangleCollisionUtil#isInside ((!rectPoint#getX ()), (!rectPoint#getY ()), ((rectangle#getMaxX ()) + 20), (rectangle#getMaxY ()), (!point#getX ()), (!point#getY ()))) then begin

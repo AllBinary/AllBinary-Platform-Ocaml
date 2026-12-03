@@ -45,9 +45,9 @@ class raceTrackAdjacentDropLayerFactory () =
         end
     
 
-    method getRandomInstance () : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface =
+    method getRandomInstance : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic (basicArrayListUtil#getRandom (list))) :> LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface)
+        (Obj.magic ((Obj.magic (basicArrayListUtil#getRandom (list)))))
         end
     
 
@@ -71,10 +71,11 @@ let dROP_LAYER_FACTORY = ref ((new raceTrackAdjacentDropLayerFactory ()))
 let get_dROP_LAYER_FACTORY () = !dROP_LAYER_FACTORY
 let set_dROP_LAYER_FACTORY value' = dROP_LAYER_FACTORY := value'
 let () = java_register_static "RaceTrackAdjacentDropLayerFactory.get_dROP_LAYER_FACTORY" (fun _ -> Obj.repr (get_dROP_LAYER_FACTORY ()))
+let () = java_register_static "RaceTrackAdjacentDropLayerFactory.set_dROP_LAYER_FACTORY" (fun value' -> set_dROP_LAYER_FACTORY (Obj.obj value'); Obj.repr ())
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        !dROP_LAYER_FACTORY
+        (Obj.magic (!dROP_LAYER_FACTORY))
         end
 let () = java_register_static "RaceTrackAdjacentDropLayerFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

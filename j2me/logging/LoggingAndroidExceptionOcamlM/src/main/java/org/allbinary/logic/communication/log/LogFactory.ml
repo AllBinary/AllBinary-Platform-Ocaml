@@ -19,16 +19,16 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
 
-let getInstance : 'any2 'any4. string * 'any2 * string * 'any4 -> Log.log = fun ((specialMessage : string), anyType, (functionName : string), exception_) ->
+let getInstance : 'any2 'any4 'return. string * 'any2 * string * 'any4 -> 'return = fun ((specialMessage : string), anyType, (functionName : string), exception_) ->
         let anyType = Obj.repr anyType in
         let exception_ = Obj.repr exception_ in
         begin
-        ((new Log.log (specialMessage, anyType, functionName, exception_)) :> Log.log)
+        (Obj.magic ((new Log.log (specialMessage, (Obj.repr (anyType)), functionName, (Obj.repr (exception_))))))
         end
 
-and getInstanceF : 'any2. string * 'any2 * string -> Log.log = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
+and getInstanceF : 'any2 'return. string * 'any2 * string -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
         begin
-        ((Obj.magic 0) :> Log.log)
+        (Obj.magic ((Obj.magic 0)))
         end
 
 let () = java_register_static "LogFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
@@ -43,10 +43,10 @@ class logFactory () =
   end
 let () = java_register_constructor "LogFactory" (fun arguments -> Obj.repr (new logFactory (Obj.obj arguments)))
 
-let getInstanceSE : 'any4. string * string * string * 'any4 -> Log.log = fun ((specialMessage : string), (className : string), (functionName : string), exception_) ->
+let getInstanceSE : 'any4 'return. string * string * string * 'any4 -> 'return = fun ((specialMessage : string), (className : string), (functionName : string), exception_) ->
         let exception_ = Obj.repr exception_ in
         begin
-        ((getInstance (specialMessage, className, functionName, exception_)) :> Log.log)
+        (Obj.magic ((getInstance (specialMessage, className, functionName, exception_))))
         end
 let () = java_register_static "LogFactory.getInstanceSE" (fun arguments -> Obj.repr (getInstanceSE (Obj.obj arguments)))
 

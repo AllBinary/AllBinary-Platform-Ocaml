@@ -34,7 +34,7 @@ class mediaPlayerUtil () =
         let mETHOD_NAME : string ref = ref ("wait") in ();
         let index : int ref = ref (0) in ();
         while (((Obj.magic mediaPlayer)#isPlaying ()) && (!index < 50)) do
-            ignore ((Obj.magic logUtil)#putF (!mESSAGE, self, !mETHOD_NAME));
+            ignore ((Obj.magic logUtil)#putF (!mESSAGE, (Obj.magic self), !mETHOD_NAME));
             ignore (Unix.sleepf (Float.of_int (100) /. 1000.0));
             index := !index + 1
         done
@@ -52,9 +52,9 @@ let instance = (new mediaPlayerUtil ())
 let get_instance () = instance
 let () = java_register_static "MediaPlayerUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "MediaPlayerUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

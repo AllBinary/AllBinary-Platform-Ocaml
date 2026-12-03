@@ -37,9 +37,9 @@ class imageTypes () =
     
     
 
-    method getVector () : BasicArrayList.basicArrayList =
+    method getVector : 'return. unit -> 'return = fun () ->
         begin
-        (vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (vector))
         end
     
 
@@ -80,15 +80,29 @@ class imageTypes () =
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "ImageTypes" (fun arguments -> Obj.repr (new imageTypes (Obj.obj arguments)))
+let rec new_imageTypes_1 (node) =
+  let self = new imageTypes () in
+        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
+            let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
+            if ((((Obj.magic !childNode)#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPE ()))) == 0) then begin
+                let nextImageTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                ignore ((self#getVector ())#add ((InputImageType.getInstance (!nextImageTypeString))))
+            end else begin
+                raise (Failure ("ImageTypes Unknown Node"))
+            end
+        done;
+  self
+let () = java_register_constructor "ImageTypes:1" (fun arguments -> Obj.repr (new_imageTypes_1 (Obj.obj arguments)))
 
-let valueOf ((anyType : Obj.t array)) =
+let valueOf : 'return. Obj.t array -> 'return = fun ((anyType : Obj.t array)) ->
         begin
         let imageTypes : Obj.t ref = ref ((Obj.repr (new imageTypes ()))) in ();
         for index = 0 to (Array.length anyType) - 1 do
             let imageType : InputImageType.inputImageType ref = ref (((InputImageType.getInstance ((Obj.magic anyType.(index)))) :> InputImageType.inputImageType)) in ();
             ignore (((Obj.magic !imageTypes)#getVector ())#add (!imageType))
         done;
-        (Obj.magic !imageTypes)
+        (Obj.magic ((Obj.magic !imageTypes)))
         end
 let () = java_register_static "ImageTypes.valueOf" (fun arguments -> Obj.repr (valueOf (Obj.obj arguments)))
 

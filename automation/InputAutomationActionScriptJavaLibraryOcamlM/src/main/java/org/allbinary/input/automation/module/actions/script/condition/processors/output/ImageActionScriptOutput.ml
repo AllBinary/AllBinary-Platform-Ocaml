@@ -53,9 +53,9 @@ class imageActionScriptOutput () =
     
     
 
-    method getActionScriptOutputJPanel () : ImageActionScriptOutputJPanel.imageActionScriptOutputJPanel =
+    method getActionScriptOutputJPanel : 'return. unit -> 'return = fun () ->
         begin
-        (actionScriptOutputJPanel :> ImageActionScriptOutputJPanel.imageActionScriptOutputJPanel)
+        (Obj.magic (actionScriptOutputJPanel))
         end [@@warning "-7"]
     
 
@@ -64,7 +64,7 @@ class imageActionScriptOutput () =
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!hashMap#put ((ImageActionScriptOutputData.get_dISPLAY ()), (string_of_bool ((self#isDisplay ())))));
         ignore (!hashMap#put ((ImageActionScriptOutputData.get_sAVE ()), (string_of_bool ((self#isSaved ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -73,7 +73,7 @@ class imageActionScriptOutput () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        let newNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (ImageActionScriptOutputData.get_nAME ()), (self#toHashMap ()))))) in ();
+        let newNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (ImageActionScriptOutputData.get_nAME ()), (self#toHashMap ()))))) in ();
         ignore ((Obj.magic !newNode)#appendChild (((self#getImageTypes ())#toXmlNode ((Obj.magic document)))));
         ignore ((Obj.magic !node)#appendChild ((Obj.magic !newNode)));
         (Obj.magic ((Obj.magic !node)))
@@ -82,7 +82,7 @@ class imageActionScriptOutput () =
 
     method process ((frame : int)) : unit =
         begin
-        ignore (ImageActionScriptOutputProcessor.process (self, frame))
+        ignore (ImageActionScriptOutputProcessor.process ((Obj.magic self), frame))
         end [@@warning "-7"]
     
 
@@ -131,13 +131,13 @@ class imageActionScriptOutput () =
 
     method log () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF ((self#future_toString ()), self, "log"))
+        ignore ((Obj.magic logUtil)#putF ((self#future_toString ()), (Obj.magic self), "log"))
         end [@@warning "-7"]
     
 
-    method getImageTypes () : ImageTypes.imageTypes =
+    method getImageTypes : 'return. unit -> 'return = fun () ->
         begin
-        (imageTypes :> ImageTypes.imageTypes)
+        (Obj.magic (imageTypes))
         end [@@warning "-7"]
     
 
@@ -158,7 +158,7 @@ class imageActionScriptOutput () =
         (* super(...) is the inherit clause *) ();
         (self#setImageTypes ((new ImageTypes.imageTypes ())));
         ignore (self#setAllowsChildren (false));
-        actionScriptOutputJPanel <- (new ImageActionScriptOutputJPanel.imageActionScriptOutputJPanel (self))
+        actionScriptOutputJPanel <- (new ImageActionScriptOutputJPanel.imageActionScriptOutputJPanel ((Obj.magic self)))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)

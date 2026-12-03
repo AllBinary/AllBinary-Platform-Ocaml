@@ -62,23 +62,23 @@ class deleteCloud () =
                 ignore (!stringBuffer#appendint (!start));
                 ignore (!stringBuffer#append (" - "));
                 ignore (!stringBuffer#appendint (!end_));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "initialize()"));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "initialize()"));
                 let nextFile : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
                 for index = !start to !end_ - 1 do
                     nextFile := Obj.repr ((Obj.magic (!fileBasicArrayList#get (index))));
                     (try
-                        if ((((Obj.magic !nextFile)#getPath ())#indexOf ((FileUploadData.getInstance ())#fILE)) < 0) then begin
+                        if ((java_string_index_of ((Obj.magic !nextFile)#getPath ()) (Obj.repr ((FileUploadData.getInstance ())#fILE))) < 0) then begin
                             ignore ((Obj.magic !nextFile)#delete ())
                         end
                     with e -> begin
                         ()
                     end)
                 done;
-                ignore ((Obj.magic logUtil)#putF ("Deleted Files From Cloud", self, "initialize()"))
+                ignore ((Obj.magic logUtil)#putF ("Deleted Files From Cloud", (Obj.magic self), "initialize()"))
             end;
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("Unable to copy installer files into cloud", self, "initialize()", e));
+            ignore ((Obj.magic logUtil)#put ("Unable to copy installer files into cloud", (Obj.magic self), "initialize()", e));
             false
         end)
         end

@@ -38,18 +38,18 @@ class mirrorImageUtil () =
         let bufferedImage = Obj.repr bufferedImage in
         let bufferedImage = ref bufferedImage in
         begin
-        ignore ((Obj.magic logUtil)#putF ("Starting", self, "getImage"));
+        ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "getImage"));
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic !bufferedImage)#getWidth ((Obj.magic 0))), ((Obj.magic !bufferedImage)#getHeight ((Obj.magic 0))))))) in ();
         let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
         if verticle then begin
-            let tx : Obj.t ref = ref ((Obj.repr (AffineTransform.getScaleInstance (1, (-1))))) in ();
-            ignore ((Obj.magic !tx)#translate (0, (-((Obj.magic !bufferedImage)#getHeight ((Obj.magic 0))))));
+            let tx : Obj.t ref = ref ((Obj.repr (AffineTransform.getScaleInstance (1, (- 1))))) in ();
+            ignore ((Obj.magic !tx)#translate (0, (- ((Obj.magic !bufferedImage)#getHeight ((Obj.magic 0))))));
             let op : Obj.t ref = ref ((Obj.repr (new AffineTransformOp.affineTransformOp ((Obj.magic !tx), (AffineTransformOp.get_tYPE_NEAREST_NEIGHBOR ()))))) in ();
             bufferedImage := Obj.repr (((Obj.magic !op)#filter ((Obj.magic !bufferedImage), (Obj.magic 0))))
         end;
         if horizontal then begin
-            let tx : Obj.t ref = ref ((Obj.repr (AffineTransform.getScaleInstance ((-1), 1)))) in ();
-            ignore ((Obj.magic !tx)#translate ((-((Obj.magic !bufferedImage)#getWidth ((Obj.magic 0)))), 0));
+            let tx : Obj.t ref = ref ((Obj.repr (AffineTransform.getScaleInstance ((- 1), 1)))) in ();
+            ignore ((Obj.magic !tx)#translate ((- ((Obj.magic !bufferedImage)#getWidth ((Obj.magic 0)))), 0));
             let op : Obj.t ref = ref ((Obj.repr (new AffineTransformOp.affineTransformOp ((Obj.magic !tx), (AffineTransformOp.get_tYPE_NEAREST_NEIGHBOR ()))))) in ();
             bufferedImage := Obj.repr (((Obj.magic !op)#filter ((Obj.magic !bufferedImage), (Obj.magic 0))))
         end;
@@ -74,7 +74,7 @@ class mirrorImageUtil () =
         if horizontal then begin
             numberOfFrames := (!numberOfFrames * 2)
         end;
-        ignore ((Obj.magic logUtil)#putF (((("numberOfFramesPerOrientation: " ^ java_string_of (Obj.repr (!numberOfFramesPerOrientation))) ^ " numberOfFrames: ") ^ java_string_of (Obj.repr (!numberOfFrames))), self, "getImages"));
+        ignore ((Obj.magic logUtil)#putF (((("numberOfFramesPerOrientation: " ^ java_string_of (Obj.repr (!numberOfFramesPerOrientation))) ^ " numberOfFrames: ") ^ java_string_of (Obj.repr (!numberOfFrames))), (Obj.magic self), "getImages"));
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (!numberOfFrames) (Obj.magic 0)))) in ();
         let y : int ref = ref (0) in ();
         for index = 0 to !numberOfFramesPerOrientation - 1 do
@@ -101,9 +101,9 @@ let instance = (new mirrorImageUtil ())
 let get_instance () = instance
 let () = java_register_static "MirrorImageUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "MirrorImageUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

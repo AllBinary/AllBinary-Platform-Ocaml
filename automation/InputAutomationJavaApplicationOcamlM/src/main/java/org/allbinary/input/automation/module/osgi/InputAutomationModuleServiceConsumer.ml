@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 
 class inputAutomationModuleServiceConsumer (bundleContext) =
   object
-    inherit InputAutomationServiceConsumer.inputAutomationServiceConsumer (("InputAutomationModuleServiceInterface"#getName ()), bundleContext, (new InputAutomationModuleOSGIServiceVisitor.inputAutomationModuleOSGIServiceVisitor ()))
+    inherit InputAutomationServiceConsumer.inputAutomationServiceConsumer ("InputAutomationModuleServiceInterface", bundleContext, (Obj.obj (java_new "InputAutomationModuleOSGIServiceVisitor" (Obj.repr ()))))
     
 
     initializer

@@ -38,6 +38,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicWorkFlow () =
   object (self)
@@ -79,7 +81,7 @@ class basicWorkFlow () =
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!values#add (workFlowName));
@@ -89,7 +91,7 @@ class basicWorkFlow () =
         let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
         ignore (!values#add (!time));
         ignore (!values#add (!time));
-        (!values :> BasicArrayList.basicArrayList)
+        (Obj.magic (!values))
         end
     
 
@@ -118,12 +120,12 @@ class basicWorkFlow () =
             for index = 0 to !size - 1 do
                 let name : string ref = ref ((Obj.magic !nameArray.(index))) in ();
                 let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
-                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), !name, !value))))
+                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
             done;
             (Obj.magic ((Obj.magic !node)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "toXmlNode()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlNode()", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -135,8 +137,8 @@ class basicWorkFlow () =
         (try
             (Obj.magic ((Obj.magic workFlowDoc)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "toXmlDoc()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlDoc()", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -152,8 +154,8 @@ class basicWorkFlow () =
             end;
             !returnBoolean
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate", self, commonStrings#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), commonStrings#iS_VALID, e))
             end;
             false
         end)
@@ -169,8 +171,8 @@ class basicWorkFlow () =
             end;
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Getting Validation Info"
         end)
@@ -197,12 +199,28 @@ class basicWorkFlow () =
         ();
         ();
         workFlowName <- (StringUtil.getInstance ())#eMPTY_STRING;
-        workFlowDoc <- Obj.repr ((DomDocumentHelper.create ()));
+        workFlowDoc <- Obj.repr ((DomDocumentHelper.create_j0 ()));
         let workFlowNode : Obj.t ref = ref ((Obj.repr ((Obj.magic workFlowDoc)#createElement ((WorkFlowData.getInstance ())#wORKFLOW)))) in ();
         ignore ((Obj.magic workFlowDoc)#appendChild ((Obj.magic !workFlowNode)))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "BasicWorkFlow" (fun arguments -> Obj.repr (new basicWorkFlow (Obj.obj arguments)))
+let rec new_basicWorkFlow_2 ((hashMap : java_hash_map), pageContext) =
+  let self = new basicWorkFlow () in
+        let weblisketSession : WeblisketSession.weblisketSession ref = ref (((new WeblisketSession.weblisketSession (hashMap, pageContext)) :> WeblisketSession.weblisketSession)) in ();
+        self#set_storeName ((!weblisketSession#getStoreName ()));
+        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (pageContext))#toHashMap ()) :> java_hash_map)) in ();
+        self#set_workFlowName ((Obj.magic (!requestHashMap#get ((WorkFlowData.getInstance ())#nAME))));
+        self#set_workFlowDoc ((DomDocumentHelper.create_j1 ((Obj.magic (!requestHashMap#get ((WorkFlowData.getInstance ())#dATA))))));
+  self
+and new_basicWorkFlow_1 ((hashMap : java_hash_map)) =
+  let self = new basicWorkFlow () in
+        self#set_workFlowName ((Obj.magic (hashMap#get ((WorkFlowData.getInstance ())#nAME))));
+        self#set_storeName ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME))));
+        self#set_workFlowDoc ((DomDocumentHelper.create_j1 ((Obj.magic (hashMap#get ((WorkFlowData.getInstance ())#dATA))))));
+  self
+let () = java_register_constructor "BasicWorkFlow:2" (fun arguments -> Obj.repr (new_basicWorkFlow_2 (Obj.obj arguments)))
+let () = java_register_constructor "BasicWorkFlow:1" (fun arguments -> Obj.repr (new_basicWorkFlow_1 (Obj.obj arguments)))
 
 

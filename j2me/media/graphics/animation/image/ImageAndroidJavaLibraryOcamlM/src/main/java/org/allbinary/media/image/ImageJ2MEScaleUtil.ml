@@ -25,20 +25,21 @@ class imageJ2MEScaleUtil () =
     
     
 
-    method scaleArray : 'return. _ * int * int -> 'return = fun (images, (width : int), (height : int)) ->
+    method scaleArray : 'any1 'return. 'any1 * int * int -> 'return = fun (images, (width : int), (height : int)) ->
+        let images = Obj.repr images in
         begin
-        for index = 0 to (Array.length images) - 1 do
-            let image : Obj.t ref = ref ((Obj.repr images.(index))) in ();
-            images.(index) <- ((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((GameFeatureImageCacheFactory.getInstance ()), (Obj.magic !image), ((float_of_int (width)) /. 2.), (java_to_float (Obj.repr (((Obj.magic !image)#getWidth ())))), (float_of_int (height)), (java_to_float (Obj.repr (((Obj.magic !image)#getHeight ())))), false))
+        for index = 0 to (Array.length (Obj.magic images)) - 1 do
+            let image : Obj.t ref = ref ((Obj.repr (Obj.magic images).(index))) in ();
+            (Obj.magic images).(index) <- ((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((GameFeatureImageCacheFactory.getInstance ()), (Obj.magic !image), ((float_of_int (width)) /. 2.), (float_of_int (((Obj.magic !image)#getWidth ()))), (float_of_int (height)), (float_of_int (((Obj.magic !image)#getHeight ()))), false))
         done;
-        (Obj.magic (images))
-        end
+        (Obj.magic ((Obj.magic images)))
+        end [@@warning "-20"]
     
 
     method scale : 'any1 'return. 'any1 * int * int -> 'return = fun (image, (width : int), (height : int)) ->
         let image = Obj.repr image in
         begin
-        (Obj.magic (((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((GameFeatureImageCacheFactory.getInstance ()), (Obj.magic image), (float_of_int (width)), (java_to_float (Obj.repr (((Obj.magic image)#getWidth ())))), (float_of_int (height)), (java_to_float (Obj.repr (((Obj.magic image)#getHeight ())))), false))))
+        (Obj.magic (((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((GameFeatureImageCacheFactory.getInstance ()), (Obj.magic image), (float_of_int (width)), (float_of_int (((Obj.magic image)#getWidth ()))), (float_of_int (height)), (float_of_int (((Obj.magic image)#getHeight ()))), false))))
         end [@@warning "-20"]
 
     initializer
@@ -53,9 +54,9 @@ let instance = (new imageJ2MEScaleUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageJ2MEScaleUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageJ2MEScaleUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

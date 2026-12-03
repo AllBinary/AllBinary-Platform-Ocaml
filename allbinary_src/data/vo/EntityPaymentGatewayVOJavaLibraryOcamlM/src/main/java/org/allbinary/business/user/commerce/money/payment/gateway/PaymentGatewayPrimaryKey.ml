@@ -19,6 +19,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.context.modules.storefront.StoreFront *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
+(* import java.io.Serializable *)
 
 class paymentGatewayPrimaryKey ((storeName_arg : string), (gatewayName : string)) =
   object (self)
@@ -58,12 +59,12 @@ class paymentGatewayPrimaryKey ((storeName_arg : string), (gatewayName : string)
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (("PaymentGatewayPrimaryKey"#getName ())));
-        ignore (!stringBuffer#append (("StoreFront"#getName ())));
+        ignore (!stringBuffer#append ("PaymentGatewayPrimaryKey"));
+        ignore (!stringBuffer#append ("StoreFront"));
         ignore (!stringBuffer#append (" ="));
         ignore (!stringBuffer#append ((self#getStoreName ())));
         ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append (("PaymentGateway"#getName ())));
+        ignore (!stringBuffer#append ("PaymentGateway"));
         ignore (!stringBuffer#append ("="));
         ignore (!stringBuffer#append ((self#getName ())));
         (java_string_of (Obj.repr !stringBuffer))

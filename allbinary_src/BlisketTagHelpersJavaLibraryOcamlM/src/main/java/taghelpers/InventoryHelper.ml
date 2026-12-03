@@ -36,6 +36,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoData *)
 (* import views.admin.inventory.listings.InventoryViewFactory *)
 (* import views.admin.inventory.listings.InventoryViewSearchInterface *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
   object (self)
@@ -78,14 +80,14 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
         (try
             let inventoryViewSearchInterface : Obj.t ref = ref ((Obj.repr (InventoryViewFactory.getInstance (searchRequest)))) in ();
             let result : string ref = ref (((Obj.magic !inventoryViewSearchInterface)#getProduct (id))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Successfull Inventory View Summary", self, "viewSummary()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Successfull Inventory View Summary", (Obj.magic self), "viewSummary()"))
             end;
             !result
         with e -> begin
             let error : string ref = ref ("Failed to View Summary") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "viewSummary()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "viewSummary()", e))
             end;
             ((((!error ^ "<br>") ^ "Exception: ") ^ java_string_of (Obj.repr (e))) ^ "<br>")
         end)
@@ -103,14 +105,14 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
             end;
             let inventoryViewSearchInterface : Obj.t ref = ref ((Obj.repr (InventoryViewFactory.getInstance (searchRequest)))) in ();
             let result : string ref = ref (((Obj.magic !inventoryViewSearchInterface)#searchSingleDynamicPage ())) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Successful Inventory Dynamic Search", self, "searchSingleDynamicPage()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Successful Inventory Dynamic Search", (Obj.magic self), "searchSingleDynamicPage()"))
             end;
             !result
         with e -> begin
             let error : string ref = ref ("Failed to search Inventory by keyword") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "searchSingleDynamicPage()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "searchSingleDynamicPage()", e))
             end;
             ((((!error ^ "<br>") ^ "Exception: ") ^ java_string_of (Obj.repr (e))) ^ "<br>")
         end)

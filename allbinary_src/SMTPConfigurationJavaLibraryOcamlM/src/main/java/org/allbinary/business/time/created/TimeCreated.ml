@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 
 class timeCreated ((time : string)) =
   object
-    inherit Time.time (time)
+    inherit Time.time ((int_of_string (time)))
     
     
 

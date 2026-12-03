@@ -27,7 +27,7 @@ open Allbinary_java [@@warning "-33"]
 
 class storeThemeCategoryPathView ((categoryInterface : StoreThemeCategoryInterface.storeThemeCategoryInterface)) =
   object (self)
-    inherit CategoryView.categoryView ((Obj.magic categoryInterface)) as super
+    inherit CategoryView.categoryView (((Obj.magic categoryInterface) : StoreThemeCategoryInterface.storeThemeCategoryInterface :> CategoryInterface.categoryInterface)) as super
     
     
 

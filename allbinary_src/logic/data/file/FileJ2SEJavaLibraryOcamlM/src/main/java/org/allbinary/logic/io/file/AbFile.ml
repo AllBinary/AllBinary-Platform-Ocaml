@@ -59,7 +59,7 @@ class abFile ((file_arg : java_file)) =
 
     method getParentFile () : Obj.t =
         begin
-        (Obj.repr ((file#getParentFile ())))
+        (Obj.repr (((Obj.magic ((file)#getParentFile ())) : java_file)))
         end
     
 
@@ -83,7 +83,7 @@ class abFile ((file_arg : java_file)) =
 
     method getAbsoluteFile () : Obj.t =
         begin
-        (Obj.repr ((file#getAbsoluteFile ())))
+        (Obj.repr (((Obj.magic ((file)#getAbsoluteFile ())) : java_file)))
         end
     
 
@@ -95,7 +95,7 @@ class abFile ((file_arg : java_file)) =
 
     method getCanonicalFile () : Obj.t =
         begin
-        (Obj.repr ((file#getCanonicalFile ())))
+        (Obj.repr (((Obj.magic ((file)#getCanonicalFile ())) : java_file)))
         end
     
 
@@ -239,27 +239,51 @@ class abFile ((file_arg : java_file)) =
         begin
         (file#setExecutable (writable, ownerOnly))
         end
+
+    method setWritable_j2 ((writable : bool), (ownerOnly : bool)) : bool =
+        begin
+        (file#setExecutable (writable, ownerOnly))
+        end
     
 
-    (* Java overload setWritable(BOOLEAN) is not converted: OCaml has one method per name *)
+    method setWritable_j1 ((writable : bool)) : bool =
+        begin
+        (file#setWritable (writable))
+        end
     
 
     method setReadable ((readable : bool), (ownerOnly : bool)) : bool =
         begin
         (file#setReadable (readable, ownerOnly))
         end
+
+    method setReadable_j2 ((readable : bool), (ownerOnly : bool)) : bool =
+        begin
+        (file#setReadable (readable, ownerOnly))
+        end
     
 
-    (* Java overload setReadable(BOOLEAN) is not converted: OCaml has one method per name *)
+    method setReadable_j1 ((readable : bool)) : bool =
+        begin
+        (file#setReadable (readable))
+        end
     
 
     method setExecutable ((executable : bool), (ownerOnly : bool)) : bool =
         begin
         (file#setExecutable (executable, ownerOnly))
         end
+
+    method setExecutable_j2 ((executable : bool), (ownerOnly : bool)) : bool =
+        begin
+        (file#setExecutable (executable, ownerOnly))
+        end
     
 
-    (* Java overload setExecutable(BOOLEAN) is not converted: OCaml has one method per name *)
+    method setExecutable_j1 ((executable : bool)) : bool =
+        begin
+        (file#setExecutable (executable))
+        end
     
 
     method canExecute () : bool =

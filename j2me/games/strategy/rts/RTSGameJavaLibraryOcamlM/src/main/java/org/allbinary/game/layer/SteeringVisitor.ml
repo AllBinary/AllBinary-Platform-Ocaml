@@ -29,9 +29,9 @@ class steeringVisitor () =
     method set_list value' = list <- value'
     
 
-    method getList () : BasicArrayList.basicArrayList =
+    method getList : 'return. unit -> 'return = fun () ->
         begin
-        (list :> BasicArrayList.basicArrayList)
+        (Obj.magic (list))
         end [@@warning "-7"]
 
     initializer

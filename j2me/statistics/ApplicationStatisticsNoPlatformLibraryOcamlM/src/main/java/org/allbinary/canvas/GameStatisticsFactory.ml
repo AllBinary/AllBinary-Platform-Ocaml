@@ -16,6 +16,7 @@
 (* package org.allbinary.canvas *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class gameStatisticsFactory () =
   object
@@ -44,9 +45,9 @@ let instance = (new gameStatisticsFactory ())
 let get_instance () = instance
 let () = java_register_static "GameStatisticsFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "GameStatisticsFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

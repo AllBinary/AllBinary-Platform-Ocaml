@@ -124,7 +124,7 @@ class htmlSelect ((before_arg : string), (size_arg : string), (name_arg : string
         let optionsSize : int ref = ref ((Array.length !optionsArray)) in ();
         for i = 0 to !optionsSize - 1 do
             let value : string ref = ref ((Obj.magic !optionsArray.(i))) in ();
-            if ((!value != (Obj.magic 0)) && ((!value#compareTo (!stringUtil#eMPTY_STRING)) != 0)) then begin
+            if ((!value <> (Obj.magic 0)) && ((String.compare !value (!stringUtil#eMPTY_STRING)) != 0)) then begin
                 result := (!result ^ java_string_of (Obj.repr (sTARTOPTION)));
                 result := (!result ^ java_string_of (Obj.repr (eND)));
                 result := (!result ^ java_string_of (Obj.repr (!value)));
@@ -151,8 +151,8 @@ class htmlSelect ((before_arg : string), (size_arg : string), (name_arg : string
         result := (!result ^ java_string_of (Obj.repr ("\" ")));
         for i = 0 to !attributeSize - 1 do
             let key : string ref = ref ((Obj.magic !attributeKeys.(i))) in ();
-            let value : string ref = ref ((Obj.magic (otherAttributes#get (!key)))) in ();
-            if ((!value != (Obj.magic 0)) && ((!value#compareTo (!stringUtil#eMPTY_STRING)) != 0)) then begin
+            let value : string ref = ref ((Obj.magic ((Obj.magic otherAttributes)#get (!key)))) in ();
+            if ((!value <> (Obj.magic 0)) && ((String.compare !value (!stringUtil#eMPTY_STRING)) != 0)) then begin
                 result := (!result ^ java_string_of (Obj.repr (!key)));
                 result := (!result ^ java_string_of (Obj.repr ("=\"")));
                 result := (!result ^ java_string_of (Obj.repr (!value)));
@@ -192,7 +192,7 @@ class htmlSelect ((before_arg : string), (size_arg : string), (name_arg : string
         size <- size_arg;
         name <- name_arg;
         after <- after_arg;
-        options <- (new BasicArrayListD.basicArrayListD ())
+        options <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end
 let () = java_register_constructor "HtmlSelect" (fun arguments -> Obj.repr (new htmlSelect (Obj.obj arguments)))

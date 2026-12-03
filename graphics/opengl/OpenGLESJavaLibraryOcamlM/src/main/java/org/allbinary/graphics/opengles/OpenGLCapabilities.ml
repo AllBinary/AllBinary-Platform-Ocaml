@@ -166,7 +166,7 @@ class openGLCapabilities () =
                 end
             with e -> begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !mETHOD_NAME, e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))
             end);
             glRenderer <- ((Obj.magic gl)#glGetString ((Obj.magic (java_call_static "GL10.get_gL_RENDERER" (Obj.repr ())))));
             glVendor <- ((Obj.magic gl)#glGetString ((Obj.magic (java_call_static "GL10.get_gL_VENDOR" (Obj.repr ())))));
@@ -214,12 +214,12 @@ class openGLCapabilities () =
                 glExtensions <- stringUtil#eMPTY_STRING
             end;
             if possiblyAccelerated then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("VBO:?"))#appendboolean (((glInstanceVersion = vERSION_1_1))))#append ("||"))#appendboolean ((self#isExtension (!openGLFeatureFactory#oPENGL_VERTEX_BUFFER_OBJECT)))))), self, !mETHOD_NAME))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("VBO:?"))#appendboolean (((glInstanceVersion = vERSION_1_1))))#append ("||"))#appendboolean ((self#isExtension (!openGLFeatureFactory#oPENGL_VERTEX_BUFFER_OBJECT)))))), (Obj.magic self), !mETHOD_NAME))));
                 if (((glInstanceVersion = vERSION_1_1) || (self#isExtension (!openGLFeatureFactory#oPENGL_VERTEX_BUFFER_OBJECT)))) then begin
                     if (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) then begin
-                        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("VBO implementation was detected, but disabled by default for Android", self, !mETHOD_NAME))))
+                        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("VBO implementation was detected, but disabled by default for Android", (Obj.magic self), !mETHOD_NAME))))
                     end else begin
-                        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("VBO implementation was detected, but disabled for now", self, !mETHOD_NAME))))
+                        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("VBO implementation was detected, but disabled for now", (Obj.magic self), !mETHOD_NAME))))
                     end
                 end
             end;
@@ -231,13 +231,13 @@ class openGLCapabilities () =
                     ignore (!stringBuffer#append ("OpenGL is on but "));
                     ignore (!stringBuffer#append ((!stringUtil_arg#toString (!openGLFeatureFactory#oPENGL_DRAW_TEXTURE))));
                     ignore (!stringBuffer#append (" was not available"));
-                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), self, !mETHOD_NAME))));
+                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME))));
                     ignore ((Obj.magic !openGLImageSpecificFactory)#setImageFactory ((new OpenGLESGL10ImageFactory.openGLESGL10ImageFactory ())))
                 end
             end else begin
                 ignore (!stringBuffer#append ((!stringUtil_arg#toString (!openGLFeatureFactory#oPENGL_AUTO_SELECT))));
                 ignore (!stringBuffer#append (" is not on"));
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), self, !mETHOD_NAME))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME))));
                 ignore ((Obj.magic !openGLImageSpecificFactory)#setImageFactory ((new OpenGLESGL10ImageFactory.openGLESGL10ImageFactory ())))
             end;
             let maxTextureSizeArray : int array ref = ref ((Array.make (1) 0)) in ();
@@ -246,7 +246,7 @@ class openGLCapabilities () =
             initialized <- true
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !mETHOD_NAME, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))
         end)
         end [@@warning "-20"]
     
@@ -372,7 +372,7 @@ class openGLCapabilities () =
             done
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, self, !commonStrings#tOSTRING, e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#tOSTRING, e))))
         end);
         (java_string_of (Obj.repr !stringBuffer))
         end
@@ -419,9 +419,9 @@ let instance = (new openGLCapabilities ())
 let get_instance () = instance
 let () = java_register_static "OpenGLCapabilities.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "OpenGLCapabilities.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

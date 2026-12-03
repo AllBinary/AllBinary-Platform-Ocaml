@@ -52,7 +52,7 @@ class tokenizer ((sep_arg : string)) =
         let tokenList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let index : int ref = ref (0) in ();
         let size : int ref = ref ((String.length string)) in ();
-        while (!index < !size) do
+        (try while (!index < !size) do
             index := (java_string_index_of_from string (Obj.repr (sep)) (!index));
             if (!index <> (- 1)) then begin
                 let end_ : int ref = ref ((java_string_index_of_from string (Obj.repr (endSep)) ((!index + (String.length sep))))) in ();
@@ -65,7 +65,7 @@ class tokenizer ((sep_arg : string)) =
             end else begin
                 raise Java_break
             end
-        done;
+        done with Java_break -> ());
         (Obj.magic (!tokenList))
         end
     
@@ -75,7 +75,7 @@ class tokenizer ((sep_arg : string)) =
         begin
         let index : int ref = ref (0) in ();
         let end_ : int ref = ref (0) in ();
-        while (!index < (String.length string)) do
+        (try while (!index < (String.length string)) do
             end_ := (java_string_index_of_from string (Obj.repr (sep)) (!index));
             if (!end_ <> (- 1)) then begin
                 ignore ((Obj.magic tokenVector)#add ((String.sub string (!index) ((!end_) - (!index)))));
@@ -84,7 +84,7 @@ class tokenizer ((sep_arg : string)) =
                 ignore ((Obj.magic tokenVector)#add ((String.sub string (!index) (((String.length string)) - (!index)))));
                 raise Java_break
             end
-        done;
+        done with Java_break -> ());
         (Obj.magic ((Obj.magic tokenVector)))
         end [@@warning "-20"]
     

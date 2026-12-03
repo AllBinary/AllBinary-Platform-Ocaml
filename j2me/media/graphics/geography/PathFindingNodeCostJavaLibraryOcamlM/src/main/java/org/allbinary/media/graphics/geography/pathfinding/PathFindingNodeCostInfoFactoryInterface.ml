@@ -21,9 +21,11 @@ open Allbinary_java [@@warning "-33"]
 class virtual pathFindingNodeCostInfoFactoryInterface =
   object
     inherit PathFindingNodeCostInfoFactoryBaseInterface.pathFindingNodeCostInfoFactoryBaseInterface
-    method virtual getInstance : 'any1 'any2 . 'any1 * 'any2 * int * int -> PathFindingNodeCostInfo.pathFindingNodeCostInfo
-    (* Java overload getInstance(GeographicMapCellPosition, GeographicMapCellPosition) is not converted: OCaml has one method per name *)
+    method virtual getInstance : 'any1 'any2 'return . 'any1 * 'any2 * int * int -> 'return
+    method virtual getInstance_j4 : 'any1 'any2 'return . 'any1 * 'any2 * int * int -> 'return
+    method virtual getInstance_j2 : 'any1 'any2 'return . 'any1 * 'any2 -> 'return
     method virtual getTotalCost : 'any1 'any2 . 'any1 * 'any2 -> int
+    method virtual getTotalCost_j2 : 'any1 'any2 . 'any1 * 'any2 -> int
   end
 
 

@@ -47,7 +47,7 @@ class imageRotationUtil () =
             let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic !htmlImage)#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
             ignore ((Obj.magic !canvasSurface)#translate ((((Obj.magic !originalPlayNImage)#width ()) / 2), (((Obj.magic !originalPlayNImage)#height ()) / 2)));
             ignore ((Obj.magic !canvasSurface)#rotate ((java_to_float (Obj.repr (((rotationInDegrees) *. Float.pi /. 180.0))))));
-            ignore ((Obj.magic !canvasSurface)#drawImage ((Obj.magic !originalPlayNImage), ((-((Obj.magic !originalPlayNImage)#width ())) / 2), ((-((Obj.magic !originalPlayNImage)#height ())) / 2)));
+            ignore ((Obj.magic !canvasSurface)#drawImage ((Obj.magic !originalPlayNImage), ((- ((Obj.magic !originalPlayNImage)#width ())) / 2), ((- ((Obj.magic !originalPlayNImage)#height ())) / 2)));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
             raise (Failure ("Not Mutable"))
@@ -67,9 +67,9 @@ let instance = (new imageRotationUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageRotationUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageRotationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

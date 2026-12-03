@@ -16,14 +16,15 @@
 (* package org.allbinary.logic.system.security.licensing *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 let instance : TestClientInformation.testClientInformation = ((new TestClientInformation.testClientInformation ()) :> TestClientInformation.testClientInformation)
 let get_instance () = instance
 let () = java_register_static "ServiceClientInformationInterfaceFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () : AbeClientInformationInterface.abeClientInformationInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (instance :> AbeClientInformationInterface.abeClientInformationInterface)
+        (Obj.magic (instance))
         end
 
 let () = java_register_static "ServiceClientInformationInterfaceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

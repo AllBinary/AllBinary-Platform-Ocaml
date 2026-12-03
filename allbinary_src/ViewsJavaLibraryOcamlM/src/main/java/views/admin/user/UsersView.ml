@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import views.business.context.HttpContextView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class usersView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -48,18 +50,18 @@ class usersView ((transformInfoInterface : TransformInfoInterface.transformInfoI
             let usersNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((UsersData.get_nAME ()))))) in ();
             let size : int ref = ref ((userVector#size ())) in ();
             for index = 0 to !size - 1 do
-                let userInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (userVector#get (index))))) in ();
-                if ((Obj.magic !userInterface) != (Obj.magic 0)) then begin
-                    let node : Obj.t ref = ref ((Obj.repr ((new UserDomNode.userDomNode ((Obj.magic !userInterface)))#toXmlNode ((Obj.magic document))))) in ();
+                let userInterface : User.user ref = ref (((Obj.magic (userVector#get (index))) :> User.user)) in ();
+                if (!userInterface != (Obj.magic 0)) then begin
+                    let node : Obj.t ref = ref ((Obj.repr ((new UserDomNode.userDomNode ((!userInterface : User.user :> TableMappingInterface.tableMappingInterface)))#toXmlNode ((Obj.magic document))))) in ();
                     ignore ((Obj.magic !usersNode)#appendChild ((Obj.magic !node)))
                 end else begin
-                    ignore ((Obj.magic logUtil)#putF ("UserHelper", self, "toXmlNode"))
+                    ignore ((Obj.magic logUtil)#putF ("UserHelper", (Obj.magic self), "toXmlNode"))
                 end
             done;
             (Obj.magic ((Obj.magic !usersNode)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xSLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "toXmlNode", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -68,7 +70,7 @@ class usersView ((transformInfoInterface : TransformInfoInterface.transformInfoI
 
     method addDomNodeInterfaces () : unit =
         begin
-        ignore (self#addDomNodeInterface ((Obj.magic self)))
+        ignore (self#addDomNodeInterface ((Obj.magic (Obj.magic self))))
         end [@@warning "-7"]
     
 
@@ -78,8 +80,8 @@ class usersView ((transformInfoInterface : TransformInfoInterface.transformInfoI
             (self#addDomNodeInterfaces ());
             (super#view ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)

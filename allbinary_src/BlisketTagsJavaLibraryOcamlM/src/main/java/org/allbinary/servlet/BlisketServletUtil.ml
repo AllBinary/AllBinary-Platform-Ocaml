@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.loader.WebappClassLoaderInfo *)
 
 class blisketServletUtil () =
-  object (self)
+  object
     
 
     method init : 'any1. 'any1 -> unit = fun (request) ->
@@ -33,7 +33,7 @@ class blisketServletUtil () =
         let urlGlobals : AppUrlGlobals.appUrlGlobals ref = ref (((new AppUrlGlobals.appUrlGlobals ()) :> AppUrlGlobals.appUrlGlobals)) in ();
         ignore (!urlGlobals#setWebappPath ((((Obj.magic request)#getServletContext ())#getRealPath ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR))));
         ignore (URLGLOBALS.init (!urlGlobals));
-        ignore (WebappClassLoaderInfo.setLoader (((java_get_class (Obj.repr self))#getClassLoader ())))
+        ignore (WebappClassLoaderInfo.setLoader ((Obj.magic java_null)))
         end [@@warning "-20"]
 
     initializer
@@ -47,9 +47,9 @@ let instance = (new blisketServletUtil ())
 let get_instance () = instance
 let () = java_register_static "BlisketServletUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "BlisketServletUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

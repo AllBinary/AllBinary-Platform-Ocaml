@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory *)
 (* import org.allbinary.logic.visual.transform.TransformFactory *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
   object (self)
@@ -73,15 +75,15 @@ class basicWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
     method process () : int =
         try
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#wORKFLOW)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#pROCESS))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#wORKFLOW)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#pROCESS))
         end;
-        if ((validationDomNodeInterface#isValid ())#booleanValue ()) then begin
+        if (java_boolean_value (Obj.repr (validationDomNodeInterface#isValid ()))) then begin
             ignore (((Obj.magic pageContext)#getOut ())#print ((validationDomNodeInterface#view ())));
-            raise (Java_return (Obj.repr ((string_of_int ((TagSupport.get_eVAL_BODY_INCLUDE ()))))))
+            raise (Java_return (Obj.repr (((TagSupport.get_eVAL_BODY_INCLUDE ())))))
         end else begin
             ignore (((Obj.magic pageContext)#getOut ())#print ((validationDomNodeInterface#validationInfo ())));
-            raise (Java_return (Obj.repr ((string_of_int ((TagSupport.get_sKIP_BODY ()))))))
+            raise (Java_return (Obj.repr (((TagSupport.get_sKIP_BODY ())))))
         end
         end
         with Java_return value -> Obj.obj value
@@ -95,8 +97,8 @@ class basicWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         ();
         ();
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#wORKFLOW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Properties: " ^ (java_string_of (Obj.repr propertiesHashMap_arg))), self, "BasicWorkFlow()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#wORKFLOW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Properties: " ^ (java_string_of (Obj.repr propertiesHashMap_arg))), (Obj.magic self), "BasicWorkFlow()"))
         end;
         propertiesHashMap <- propertiesHashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);

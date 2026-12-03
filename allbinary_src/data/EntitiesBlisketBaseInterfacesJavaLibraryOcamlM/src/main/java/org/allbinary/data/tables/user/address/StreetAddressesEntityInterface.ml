@@ -26,7 +26,7 @@ class virtual streetAddressesEntityInterface =
     method virtual add : 'any1 . 'any1 -> unit
     method virtual update : 'any1 . 'any1 -> unit
     method virtual getLastId : unit -> string
-    method virtual getDefault : unit -> StreetAddress.streetAddress
+    method virtual getDefault : 'return . unit -> 'return
     method virtual setDefault : string -> unit
   end
 

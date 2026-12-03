@@ -35,9 +35,9 @@ class jarUtil ((jarURL_arg : java_uri)) =
         begin
         let cache : int array ref = ref ((Array.make (1024) 0)) in ();
         (try
-            let conn : Obj.t ref = ref ((Obj.repr (jarURL#openConnection ()))) in ();
+            let conn : Obj.t ref = ref ((Obj.repr (Java_url_connection.java_open_connection (Obj.repr (jarURL))))) in ();
             let jis : Obj.t ref = ref ((Obj.repr (new JarInputStream.jarInputStream (((Obj.magic !conn)#getInputStream ()))))) in ();
-            while true do
+            (try while true do
                 let entry : Obj.t ref = ref ((Obj.repr ((Obj.magic !jis)#getNextJarEntry ()))) in ();
                 if ((Obj.magic !entry) != (Obj.magic 0)) then begin
                     if (not ((Obj.magic !entry)#isDirectory ())) then begin
@@ -58,7 +58,7 @@ class jarUtil ((jarURL_arg : java_uri)) =
                 end else begin
                     raise Java_break
                 end
-            done
+            done with Java_break -> ())
         with ex -> begin
             (print_endline (java_string_of (Obj.repr (ex))));
             ignore (prerr_endline (Printexc.to_string ex))

@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let language : string = "en"
 let get_language () = language
@@ -89,7 +91,7 @@ class transformHttpRequestDocument ((searchRequest : SearchRequest.searchRequest
         ();
         (try
             let contentType : string ref = ref ((searchRequest#getContentType ())) in ();
-            document <- Obj.repr ((DomDocumentHelper.create ()));
+            document <- Obj.repr ((DomDocumentHelper.create_j0 ()));
             let contentTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement (!contentType)))) in ();
             let languageTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement (language)))) in ();
             let localTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement (local)))) in ();
@@ -98,8 +100,8 @@ class transformHttpRequestDocument ((searchRequest : SearchRequest.searchRequest
             ignore ((Obj.magic !contentTypeNode)#appendChild ((Obj.magic !languageTypeNode)));
             ignore ((Obj.magic document)#appendChild ((Obj.magic !contentTypeNode)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#cONSTRUCTOR, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;
             raise e
         end)

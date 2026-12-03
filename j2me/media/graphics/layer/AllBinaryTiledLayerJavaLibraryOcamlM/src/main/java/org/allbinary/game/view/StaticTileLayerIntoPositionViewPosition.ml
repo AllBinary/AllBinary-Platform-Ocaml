@@ -23,19 +23,21 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.NullLayer *)
 (* import org.allbinary.view.ViewPosition *)
 
-let tiledLayer : Obj.t ref = ref ((Obj.repr (NullLayer.getInstance ())))
-let get_tiledLayer () = Obj.magic !tiledLayer
-let set_tiledLayer value' = tiledLayer := Obj.repr value'
+let tiledLayer : Layer.layer ref = ref (((NullLayer.getInstance ()) :> Layer.layer))
+let get_tiledLayer () = !tiledLayer
+let set_tiledLayer value' = tiledLayer := value'
 let () = java_register_static "StaticTileLayerIntoPositionViewPosition.get_tiledLayer" (fun _ -> Obj.repr (get_tiledLayer ()))
+let () = java_register_static "StaticTileLayerIntoPositionViewPosition.set_tiledLayer" (fun value' -> set_tiledLayer (Obj.obj value'); Obj.repr ())
 let layer : AllBinaryLayer.allBinaryLayer ref = ref (((AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()) :> AllBinaryLayer.allBinaryLayer))
 let get_layer () = !layer
 let set_layer value' = layer := value'
 let () = java_register_static "StaticTileLayerIntoPositionViewPosition.get_layer" (fun _ -> Obj.repr (get_layer ()))
+let () = java_register_static "StaticTileLayerIntoPositionViewPosition.set_layer" (fun value' -> set_layer (Obj.obj value'); Obj.repr ())
 
 let setTiledLayer : 'any1. 'any1 -> unit = fun (tiledLayer_arg) ->
         let tiledLayer_arg = Obj.repr tiledLayer_arg in
         begin
-        tiledLayer := Obj.repr ((Obj.magic tiledLayer_arg))
+        tiledLayer := ((Obj.magic tiledLayer_arg) :> Layer.layer)
         end [@@warning "-20"]
 
 let () = java_register_static "StaticTileLayerIntoPositionViewPosition.setTiledLayer" (fun arguments -> Obj.repr (setTiledLayer (Obj.obj arguments)))
@@ -47,19 +49,19 @@ class staticTileLayerIntoPositionViewPosition () =
 
     method getX () : int =
         begin
-        ((super#getX ()) - ((Obj.magic !tiledLayer)#getXP ()))
+        ((super#getX ()) - (!tiledLayer#getXP ()))
         end [@@warning "-7"]
     
 
     method getY () : int =
         begin
-        ((super#getY ()) - ((Obj.magic !tiledLayer)#getYP ()))
+        ((super#getY ()) - (!tiledLayer#getYP ()))
         end [@@warning "-7"]
     
 
     method getZ () : int =
         begin
-        ((super#getZ ()) - ((Obj.magic !tiledLayer)#getZP ()))
+        ((super#getZ ()) - (!tiledLayer#getZP ()))
         end [@@warning "-7"]
 
     initializer

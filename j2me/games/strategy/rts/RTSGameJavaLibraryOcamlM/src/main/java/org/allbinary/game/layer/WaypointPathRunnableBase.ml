@@ -79,9 +79,9 @@ class waypointPathRunnableBase () =
         end
     
 
-    method getTargetLayer () : PathFindingLayerInterface.pathFindingLayerInterface =
+    method getTargetLayer : 'return. unit -> 'return = fun () ->
         begin
-        (targetPathFindingLayer :> PathFindingLayerInterface.pathFindingLayerInterface)
+        (Obj.magic (targetPathFindingLayer))
         end
     
 

@@ -16,14 +16,15 @@
 (* package org.allbinary.android.input.motion *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 let sINGLETON : MotionEventProcessor.motionEventProcessor = ((new MotionEventProcessor.motionEventProcessor ()) :> MotionEventProcessor.motionEventProcessor)
 let get_sINGLETON () = sINGLETON
 let () = java_register_static "NoMotionEventProcessor.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
 
-let getInstance () : MotionEventProcessor.motionEventProcessor =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (sINGLETON :> MotionEventProcessor.motionEventProcessor)
+        (Obj.magic (sINGLETON))
         end
 
 let () = java_register_static "NoMotionEventProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

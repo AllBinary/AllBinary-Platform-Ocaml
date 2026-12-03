@@ -24,10 +24,10 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual advertisementSearchInterface =
   object
-    method virtual getWebSite : unit -> AdvertisementWebsiteInterface.advertisementWebsiteInterface
-    method virtual getCategory : unit -> AdvertisementCategoryInterface.advertisementCategoryInterface
-    method virtual getSizeConstraints : unit -> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface
-    method virtual getPricingConstraints : unit -> PriceConstraintInterface.priceConstraintInterface
+    method virtual getWebSite : 'return . unit -> 'return
+    method virtual getCategory : 'return . unit -> 'return
+    method virtual getSizeConstraints : 'return . unit -> 'return
+    method virtual getPricingConstraints : 'return . unit -> 'return
     method virtual getPageNumber : unit -> int
     method virtual getProductsPerPage : unit -> int
     method virtual getSearchParams : unit -> java_hash_map

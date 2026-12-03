@@ -88,7 +88,7 @@ class mouseActionScriptInput () =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!hashMap#put ((MouseActionScriptInputData.get_bUTTONS ()), (string_of_int ((self#getButtonClicks ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -97,19 +97,19 @@ class mouseActionScriptInput () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        let mouseNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (MouseActionScriptInputData.get_nAME ()), (self#toHashMap ()))))) in ();
+        let mouseNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (MouseActionScriptInputData.get_nAME ()), (self#toHashMap ()))))) in ();
         ignore ((Obj.magic !node)#appendChild ((Obj.magic !mouseNode)));
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!hashMap#put ((MouseActionScriptInputData.get_mOVE_X ()), (string_of_int ((self#getPoint ())#x))));
         ignore (!hashMap#put ((MouseActionScriptInputData.get_mOVE_Y ()), (string_of_int ((self#getPoint ())#y))));
-        ignore ((Obj.magic !mouseNode)#appendChild ((ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (MouseActionScriptInputData.get_mOVE ()), !hashMap))));
+        ignore ((Obj.magic !mouseNode)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (MouseActionScriptInputData.get_mOVE ()), !hashMap))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
 
     method process ((_frame : int)) : unit =
         begin
-        ignore (MouseInputAutomationProcessor.process (self))
+        ignore (MouseInputAutomationProcessor.process ((Obj.magic self)))
         end [@@warning "-7"]
     
 
@@ -135,7 +135,7 @@ class mouseActionScriptInput () =
         end else begin
             ignore (!buttonStringBuffer#append (!booleanFactory#fALSE_STRING))
         end;
-        ignore ((Obj.magic logUtil)#putF (((((("Input Type: " ^ ((self#getInputRobotInterface ())#getName ())) ^ " Point: ") ^ java_string_of (Obj.repr ((self#getPoint ())))) ^ " Buttons Clicked: ") ^ (java_string_of (Obj.repr !buttonStringBuffer))), self, "log"))
+        ignore ((Obj.magic logUtil)#putF (((((("Input Type: " ^ ((self#getInputRobotInterface ())#getName ())) ^ " Point: ") ^ java_string_of (Obj.repr ((self#getPoint ())))) ^ " Buttons Clicked: ") ^ (java_string_of (Obj.repr !buttonStringBuffer))), (Obj.magic self), "log"))
         end [@@warning "-7"]
 
     initializer
@@ -146,9 +146,9 @@ class mouseActionScriptInput () =
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        point <- Obj.repr ((Obj.obj (java_new "Point" (Obj.repr ()))));
+        point <- Obj.repr ((new Point.point ()));
         ignore (self#setAllowsChildren (false));
-        mouseActionScriptInputJPanel <- Obj.repr ((new MouseActionScriptInputJPanel.mouseActionScriptInputJPanel (self)))
+        mouseActionScriptInputJPanel <- Obj.repr ((new MouseActionScriptInputJPanel.mouseActionScriptInputJPanel ((Obj.magic self))))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)

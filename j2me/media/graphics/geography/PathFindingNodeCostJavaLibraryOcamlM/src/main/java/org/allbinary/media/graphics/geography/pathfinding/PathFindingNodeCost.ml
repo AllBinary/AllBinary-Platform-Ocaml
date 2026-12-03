@@ -27,7 +27,7 @@ let get_nULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY () = Obj.magic nULL_PATH_FINDING
 let () = java_register_static "PathFindingNodeCost.get_nULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY" (fun _ -> Obj.repr (get_nULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY ()))
 class pathFindingNodeCost ((parent : Obj.t), (geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition), (pathFindingNodeCostInfo : PathFindingNodeCostInfo.pathFindingNodeCostInfo)) =
   object (self)
-    inherit PathFindingNode.pathFindingNode (parent, geographicMapCellPosition)
+    inherit PathFindingNode.pathFindingNode ((Obj.repr (parent)), geographicMapCellPosition)
     val mutable commonSeps : CommonSeps.commonSeps = (Obj.magic 0)
     method commonSeps = commonSeps
     method set_commonSeps value' = commonSeps <- value'
@@ -37,9 +37,9 @@ class pathFindingNodeCost ((parent : Obj.t), (geographicMapCellPosition : Geogra
     
     
 
-    method getPathFindingNodeCostInfo () : PathFindingNodeCostInfo.pathFindingNodeCostInfo =
+    method getPathFindingNodeCostInfo : 'return. unit -> 'return = fun () ->
         begin
-        (pathFindingNodeCostInfoP :> PathFindingNodeCostInfo.pathFindingNodeCostInfo)
+        (Obj.magic (pathFindingNodeCostInfoP))
         end [@@warning "-7"]
     
 

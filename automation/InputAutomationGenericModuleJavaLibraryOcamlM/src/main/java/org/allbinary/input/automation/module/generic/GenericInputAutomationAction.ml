@@ -31,9 +31,9 @@ class genericInputAutomationAction () =
         end
     
 
-    method getInputRobotInterfaceArray () : InputRobotInterface.inputRobotInterface array =
+    method getInputRobotInterfaceArray : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic 0)
+        (Obj.magic ((Obj.magic 0)))
         end
 
     initializer

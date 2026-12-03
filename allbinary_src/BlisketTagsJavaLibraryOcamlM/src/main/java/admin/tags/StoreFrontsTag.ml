@@ -26,6 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeFrontsTag () =
   object (self)
@@ -87,7 +89,7 @@ class storeFrontsTag () =
                     end else if (((self#getCommand ())#compareTo (!storeFrontData#iNSTALL)) == 0) then begin
                         ignore ((self#getPropertiesHashMap ())#put ("current", (self#getCurrent ())));
                         ignore ((self#getPropertiesHashMap ())#put ("total", (self#getTotal ())));
-                        if ((Obj.repr ((self#getCurrent ())#intValue ())) == (Obj.repr ((self#getTotal ())#intValue ()))) then begin
+                        if ((Obj.repr (java_int_value (Obj.repr (self#getCurrent ())))) == (Obj.repr (java_int_value (Obj.repr (self#getTotal ()))))) then begin
                             raise (Java_return (Obj.repr ((TagSupport.get_eVAL_BODY_INCLUDE ()))))
                         end;
                         ignore (self#install ())

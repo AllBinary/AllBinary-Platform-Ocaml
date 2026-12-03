@@ -41,13 +41,13 @@ class numberOnOwnGroupSequenceAIFactory () =
         begin
         let integerArray : int array ref = ref ((NumberInSameGroupSequence.getInstance ())#nUMBER_ON_SAME_TEAM_SEQUENCE) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        for index = 0 to (Array.length !integerArray) - 1 do
+        (try for index = 0 to (Array.length !integerArray) - 1 do
             let integerCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get ((Obj.magic !integerArray.(index)))))) in ();
             if (!integerCanBeNull == (Obj.magic 0)) then begin
                 raise Java_break
             end;
             ignore (!list#add (!integerCanBeNull))
-        done;
+        done with Java_break -> ());
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#append ("Total AI Properties: "));
         ignore (!stringBuffer#appendint ((!list#size ())));

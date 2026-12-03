@@ -16,6 +16,7 @@
 (* package org.allbinary.media.graphics.geography.map.racetrack.threed *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.game.layer.AllBinaryTiledLayer *)
 (* import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData *)
 (* import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo *)
@@ -24,7 +25,10 @@ class allBinaryThreedTiledLayerFactory () =
   object
     
 
-    (* Java overload getInstance(RaceTrackInfo, RaceTrackData) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (_raceTrackInfo, _raceTrackData) ->
+        begin
+        raise (Failure ("No Threed"))
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -37,9 +41,9 @@ let instance = (new allBinaryThreedTiledLayerFactory ())
 let get_instance () = instance
 let () = java_register_static "AllBinaryThreedTiledLayerFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AllBinaryThreedTiledLayerFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

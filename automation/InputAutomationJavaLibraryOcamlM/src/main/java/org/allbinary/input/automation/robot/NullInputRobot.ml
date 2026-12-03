@@ -32,7 +32,7 @@ let get_nAME () = nAME
 let () = java_register_static "NullInputRobot.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
 class nullInputRobot () =
   object (self)
-    inherit AbstractInputRobot.abstractInputRobot ((Obj.magic 0))
+    inherit AbstractInputRobot.abstractInputRobot ((Obj.magic 0)) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -53,37 +53,42 @@ class nullInputRobot () =
 
     method getMousePoint : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr (0, 0))))))
+        (Obj.magic ((PointFactory.getInstance (0, 0))))
         end [@@warning "-7"]
     
 
     method keyPress ((keycode : int)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (("KeyCode: " ^ java_string_of (Obj.repr (keycode))), self, "keyPress"))
+        ignore ((Obj.magic logUtil)#putF (("KeyCode: " ^ java_string_of (Obj.repr (keycode))), (Obj.magic self), "keyPress"))
         end [@@warning "-7"]
     
 
     method keyRelease ((keycode : int)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (("KeyCode: " ^ java_string_of (Obj.repr (keycode))), self, "keyRelease"))
+        ignore ((Obj.magic logUtil)#putF (("KeyCode: " ^ java_string_of (Obj.repr (keycode))), (Obj.magic self), "keyRelease"))
         end [@@warning "-7"]
     
 
     method mouseMove ((x : int), (y : int)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (((("X: " ^ java_string_of (Obj.repr (x))) ^ " Y: ") ^ java_string_of (Obj.repr (y))), self, "mouseMove"))
+        ignore ((Obj.magic logUtil)#putF (((("X: " ^ java_string_of (Obj.repr (x))) ^ " Y: ") ^ java_string_of (Obj.repr (y))), (Obj.magic self), "mouseMove"))
+        end [@@warning "-7"]
+
+    method mouseMove_j2 ((x : int), (y : int)) : unit =
+        begin
+        ignore ((Obj.magic logUtil)#putF (((("X: " ^ java_string_of (Obj.repr (x))) ^ " Y: ") ^ java_string_of (Obj.repr (y))), (Obj.magic self), "mouseMove"))
         end [@@warning "-7"]
     
 
     method mousePress ((buttons : int)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (("Buttons: " ^ java_string_of (Obj.repr (buttons))), self, "mousePress"))
+        ignore ((Obj.magic logUtil)#putF (("Buttons: " ^ java_string_of (Obj.repr (buttons))), (Obj.magic self), "mousePress"))
         end [@@warning "-7"]
     
 
     method mouseRelease ((buttons : int)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (("Buttons: " ^ java_string_of (Obj.repr (buttons))), self, "mouseRelease"))
+        ignore ((Obj.magic logUtil)#putF (("Buttons: " ^ java_string_of (Obj.repr (buttons))), (Obj.magic self), "mouseRelease"))
         end [@@warning "-7"]
     
 
@@ -101,7 +106,7 @@ class nullInputRobot () =
 
     method getAutoDelay () : int =
         begin
-        (-1)
+        (- 1)
         end [@@warning "-7"]
     
 
@@ -145,6 +150,33 @@ class nullInputRobot () =
         begin
         ()
         end [@@warning "-7"]
+    
+
+    method mouseMove_j1 : 'any1. 'any1 -> unit = fun (point) ->
+        let point = Obj.repr point in
+        begin
+        ignore (super#mouseMove_j1 ((Obj.magic point)))
+        end [@@warning "-7-20"]
+    
+
+    method mouseMoveToTarget_j1 : 'any1. 'any1 -> unit = fun (rectangle) ->
+        let rectangle = Obj.repr rectangle in
+        begin
+        ignore (super#mouseMoveToTarget_j1 ((Obj.magic rectangle)))
+        end [@@warning "-7-20"]
+    
+
+    method mouseMoveToTarget : 'any1. 'any1 * int * int -> unit = fun (rectangle, (x : int), (y : int)) ->
+        let rectangle = Obj.repr rectangle in
+        begin
+        ignore (super#mouseMoveToTarget_j3 ((Obj.magic rectangle), x, y))
+        end [@@warning "-7-20"]
+
+    method mouseMoveToTarget_j3 : 'any1. 'any1 * int * int -> unit = fun (rectangle, (x : int), (y : int)) ->
+        let rectangle = Obj.repr rectangle in
+        begin
+        ignore (super#mouseMoveToTarget_j3 ((Obj.magic rectangle), x, y))
+        end [@@warning "-7-20"]
 
     initializer
       begin

@@ -44,17 +44,17 @@ class weblisketFinder () =
     
     
 
-    method findAll ((path : string)) : BasicArrayList.basicArrayList =
+    method findAll : 'return. string -> 'return = fun ((path : string)) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "findAll"));
-            ((subDirectory#search (kEY, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "findAll"));
+            (Obj.magic ((subDirectory#search_j2 (kEY, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path))))))))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "findAll", e));
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "findAll", e));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "findAll", e))
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "findAll", e))
             end;
-            ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
     
@@ -71,8 +71,8 @@ class weblisketFinder () =
             end;
             (String.sub !filePath (0) ((!end_) - (0)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRELOADERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "getInstallationPath", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstallationPath", e))
             end;
             (Obj.magic 0)
         end)
@@ -94,9 +94,9 @@ let instance = (new weblisketFinder ())
 let get_instance () = instance
 let () = java_register_static "WeblisketFinder.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let rec getInstance () =
+let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 
 and main ((_args : string array)) : unit =

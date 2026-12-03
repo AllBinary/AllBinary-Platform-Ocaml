@@ -32,10 +32,10 @@ class virtual transformInfoInterface =
     method virtual getStoreName : unit -> string
     method virtual getObjectFile : unit -> string
     method virtual getObject : unit -> Obj.t
-    method virtual getTemplateFilePath : unit -> AbPath.abPath
+    method virtual getTemplateFilePath : 'return . unit -> 'return
     method virtual getTemplateFile : unit -> string
     method virtual getTemplate : unit -> string
-    method virtual getDataFilePath : unit -> AbPath.abPath
+    method virtual getDataFilePath : 'return . unit -> 'return
     method virtual getDataFile : unit -> string
     method virtual getDataDocument : 'return . unit -> 'return
     method virtual setName : string -> unit

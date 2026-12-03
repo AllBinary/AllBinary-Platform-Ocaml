@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import org.allbinary.string.CommonSeps *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abeFactory () =
   object (self)
@@ -37,10 +39,63 @@ class abeFactory () =
     
     
 
-    (* Java overload getInstance(AbeClientInformationInterface, String) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1. 'any1 * string -> Obj.t = fun (abeClientInformation, (className : string)) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        begin
+        (try
+            (Obj.repr (((self#getClass ((Obj.magic abeClientInformation), className))#newInstance ())))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (("Failure for: " ^ className), (Obj.magic self), "getInstance(classname)", e))
+            end;
+            raise e
+        end)
+        end [@@warning "-20"]
+
+    method getInstance_j2 : 'any1. 'any1 * string -> Obj.t = fun (abeClientInformation, (className : string)) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        begin
+        (try
+            (Obj.repr (((self#getClass ((Obj.magic abeClientInformation), className))#newInstance ())))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (("Failure for: " ^ className), (Obj.magic self), "getInstance(classname)", e))
+            end;
+            raise e
+        end)
+        end [@@warning "-20"]
     
 
-    (* Java overload getInstance(AbeClientInformationInterface, String, ArrayType, ArrayType) is not converted: OCaml has one method per name *)
+    method getInstance_j4 : 'any1. 'any1 * string * string array * Obj.t array -> Obj.t = fun (abeClientInformation, (className : string), (classes : string array), (params : Obj.t array)) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        try
+        begin
+        let constructor : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+        (try
+            let parent : Obj.t ref = ref ((Obj.repr (WebappClassLoaderInfo.getLoader ()))) in ();
+            if useCustomLoader then begin
+                let loader : Obj.t ref = ref ((Obj.repr (new AbeClassLoader.abeClassLoader ((Obj.magic !parent), ((AbKeys.getInstance ())#getKey ((Obj.magic abeClientInformation), className)))))) in ();
+                let myClass : string ref = ref (((Obj.magic !loader)#loadClass (className))) in ();
+                constructor := Obj.repr ((!myClass#getConstructor (classes)));
+                raise (Java_return (Obj.repr (((Obj.magic !constructor)#newInstance (params)))))
+            end else begin
+                let myClass : string ref = ref (((Obj.magic !parent)#loadClass (className))) in ();
+                constructor := Obj.repr ((!myClass#getConstructor (classes)));
+                raise (Java_return (Obj.repr (((Obj.magic !constructor)#newInstance (params)))))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
+                let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                ignore (!stringBuffer#append ("Failure for: "));
+                ignore (!stringBuffer#append (className));
+                ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
+                ignore (!stringBuffer#append ((ConstructorUtil.view ((Obj.magic !constructor), (CommonSeps.getInstance ())#nEW_LINE))));
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getInstance(className,params)", e))
+            end;
+            raise e
+        end)
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
     method getClass : 'any1. 'any1 * string -> string = fun (abeClientInformation, (className : string)) ->
@@ -58,8 +113,8 @@ class abeFactory () =
                 raise (Java_return (Obj.repr (!c)))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#lOADERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (("Failure for: " ^ className), self, "getClass(className)", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (("Failure for: " ^ className), (Obj.magic self), "getClass(className)", e))
             end;
             raise e
         end)
@@ -80,9 +135,9 @@ let instance = (new abeFactory ())
 let get_instance () = instance
 let () = java_register_static "AbeFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AbeFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

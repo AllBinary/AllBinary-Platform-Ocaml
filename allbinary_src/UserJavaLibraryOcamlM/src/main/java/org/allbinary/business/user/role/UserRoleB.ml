@@ -27,11 +27,12 @@ let roleVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.
 let get_roleVector () = !roleVector
 let set_roleVector value' = roleVector := value'
 let () = java_register_static "UserRoleB.get_roleVector" (fun _ -> Obj.repr (get_roleVector ()))
+let () = java_register_static "UserRoleB.set_roleVector" (fun value' -> set_roleVector (Obj.obj value'); Obj.repr ())
 
-let getAll () : BasicArrayList.basicArrayList =
+let getAll : 'return. unit -> 'return = fun () ->
         begin
         ignore (Obj.magic (java_call_static "UserRoleFactory.getInstance" (Obj.repr ())));
-        (!roleVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!roleVector))
         end
 
 let () = java_register_static "UserRoleB.getAll" (fun arguments -> Obj.repr (getAll (Obj.obj arguments)))
@@ -44,12 +45,12 @@ class userRoleB ((aBasicUserRole : BasicUserRole.basicUserRole), (aUserFactoryIn
       begin
         ();
         (* super(...) is the inherit clause *) ();
-        ignore (!roleVector#add (self))
+        ignore (!roleVector#add ((Obj.magic self)))
       end
   end
 let () = java_register_constructor "UserRoleB" (fun arguments -> Obj.repr (new userRoleB (Obj.obj arguments)))
 
-let getRole ((role : string)) : UserRole.userRole =
+let getRole : 'return. string -> 'return = fun ((role : string)) ->
         try
         begin
         ignore (Obj.magic (java_call_static "UserRoleFactory.getInstance" (Obj.repr ())));

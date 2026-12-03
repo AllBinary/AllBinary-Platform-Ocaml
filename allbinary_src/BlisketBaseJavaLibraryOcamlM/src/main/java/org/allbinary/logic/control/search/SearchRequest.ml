@@ -78,15 +78,15 @@ class searchRequest ((storeFront_arg : StoreFrontInterface.storeFrontInterface),
         end [@@warning "-7"]
     
 
-    method getStoreFront () : StoreFrontInterface.storeFrontInterface =
+    method getStoreFront : 'return. unit -> 'return = fun () ->
         begin
-        (storeFront :> StoreFrontInterface.storeFrontInterface)
+        (Obj.magic (storeFront))
         end [@@warning "-7"]
     
 
-    method getParams () : SearchParams.searchParams =
+    method getParams : 'return. unit -> 'return = fun () ->
         begin
-        (searchParams :> SearchParams.searchParams)
+        (Obj.magic (searchParams))
         end [@@warning "-7"]
     
 
@@ -111,7 +111,7 @@ class searchRequest ((storeFront_arg : StoreFrontInterface.storeFrontInterface),
     method getFileBaseNameNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        (Obj.magic ((ModDomHelper.createNameValueNodes ((Obj.magic document), (SearchData.get_fILENAME ()), (self#getFileBaseName ())))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (SearchData.get_fILENAME ()), (self#getFileBaseName ())))))
         end [@@warning "-7-20"]
 
     initializer

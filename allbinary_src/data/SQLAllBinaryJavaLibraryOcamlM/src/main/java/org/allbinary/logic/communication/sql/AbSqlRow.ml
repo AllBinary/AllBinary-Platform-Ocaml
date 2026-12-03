@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.logic.string.regex.replace.Replace *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnectionInfo)) =
   object (self)
@@ -126,18 +128,118 @@ class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnection
             ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), self, mETHOD_UPDATE_WHERE))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_UPDATE_WHERE))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), self, mETHOD_UPDATE_WHERE, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_UPDATE_WHERE, e))
+            end
+        end)
+        end [@@warning "-7"]
+
+    method updateWhere_j3 ((key : string), (value : string), (updatedKeyValuePairs : java_hash_map)) : unit =
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((self#sqlStrings)#uPDATE));
+        ignore (!stringBuffer#append ((self#getTableName ())));
+        ignore (!stringBuffer#append ((self#sqlStrings)#sET));
+        (try
+            let keyArray : Obj.t array ref = ref (((updatedKeyValuePairs#keySet ())#toArray ())) in ();
+            let size : int ref = ref ((Array.length !keyArray)) in ();
+            for i = 0 to !size - 1 do
+                let columnName : string ref = ref ((java_string_of (Obj.repr !keyArray.(i)))) in ();
+                ignore (!stringBuffer#append ((self#commonSeps)#sPACE));
+                ignore (!stringBuffer#append (!columnName));
+                ignore (!stringBuffer#append (eQUAL_QUOTE));
+                let columnValue : string ref = ref ((Obj.magic (updatedKeyValuePairs#get (!columnName)))) in ();
+                if (!columnValue = (Obj.magic 0)) then begin
+                    columnValue := (self#stringUtil)#eMPTY_STRING
+                end else begin
+                    columnValue := ((new Replace.replace ((self#sqlStrings)#cLOSE_QUOTE, eSCAPE_QUOTES))#all (!columnValue))
+                end;
+                ignore (!stringBuffer#append ((self#getValue (!columnValue))));
+                ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+                if (i < (!size - 1)) then begin
+                    ignore (!stringBuffer#append ((self#commonSeps)#cOMMA))
+                end
+            done;
+            ignore (!stringBuffer#append ((self#sqlStrings)#wHERE));
+            ignore (!stringBuffer#append (key));
+            ignore (!stringBuffer#append ((self#sqlStrings)#eQUAL_QUOTE));
+            ignore (!stringBuffer#append ((self#getValue (value))));
+            ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore (self#executeSQLStatement (!sqlStatement));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_UPDATE_WHERE))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_UPDATE_WHERE, e))
             end
         end)
         end [@@warning "-7"]
     
 
-    (* Java overload updateWhere(HashMap, HashMap) is not converted: OCaml has one method per name *)
+    method updateWhere_j2 ((whereKeyValuePairs : java_hash_map), (updatedKeyValuePairs : java_hash_map)) : unit =
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((self#sqlStrings)#uPDATE));
+        ignore (!stringBuffer#append ((self#getTableName ())));
+        ignore (!stringBuffer#append ((self#sqlStrings)#sET));
+        (try
+            let keyArray : Obj.t array ref = ref (((updatedKeyValuePairs#keySet ())#toArray ())) in ();
+            let size : int ref = ref ((Array.length !keyArray)) in ();
+            for i = 0 to !size - 1 do
+                let columnName : string ref = ref ((java_string_of (Obj.repr !keyArray.(i)))) in ();
+                ignore (!stringBuffer#append ((self#commonSeps)#sPACE));
+                ignore (!stringBuffer#append (!columnName));
+                ignore (!stringBuffer#append (eQUAL_QUOTE));
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((cOLUMN_NAME_LABEL ^ !columnName), (Obj.magic self), mETHOD_UPDATE_WHERE))
+                end;
+                let columnValue : string ref = ref ((Obj.magic (updatedKeyValuePairs#get (!columnName)))) in ();
+                if (!columnValue = (Obj.magic 0)) then begin
+                    columnValue := (self#stringUtil)#eMPTY_STRING
+                end else begin
+                    columnValue := ((new Replace.replace ((self#sqlStrings)#cLOSE_QUOTE, eSCAPE_QUOTES))#all (!columnValue))
+                end;
+                ignore (!stringBuffer#append ((self#getValue (!columnValue))));
+                ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+                if (i < (!size - 1)) then begin
+                    ignore (!stringBuffer#append ((self#commonSeps)#cOMMA))
+                end
+            done;
+            ignore (!stringBuffer#append ((self#sqlStrings)#wHERE));
+            let set : Obj.t ref = ref ((Obj.repr (whereKeyValuePairs#keySet ()))) in ();
+            let keyArray2 : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
+            let size2 : int ref = ref ((Array.length !keyArray2)) in ();
+            for i = 0 to !size2 - 1 do
+                let key : string ref = ref ((Obj.magic !keyArray2.(i))) in ();
+                let value : string ref = ref ((Obj.magic (whereKeyValuePairs#get (!key)))) in ();
+                begin
+                    ignore (!stringBuffer#append (!key));
+                    ignore (!stringBuffer#append ((self#sqlStrings)#eQUAL_QUOTE));
+                    ignore (!stringBuffer#append ((self#getValue (!value))));
+                    ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+                    if (i < (!size2 - 1)) then begin
+                        ignore (!stringBuffer#append ((self#sqlStrings)#aND))
+                    end
+                end
+            done;
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore (self#executeSQLStatement (!sqlStatement));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_UPDATE_WHERE))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_UPDATE_WHERE, e))
+            end;
+            raise e
+        end)
+        end [@@warning "-7"]
     
 
     method deleteWhere ((key : string), (value : string)) : unit =
@@ -154,18 +256,74 @@ class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnection
         (try
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), self, mETHOD_DELETE_WHERE))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_DELETE_WHERE))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ (java_string_of (Obj.repr !stringBuffer))), self, mETHOD_DELETE_WHERE, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), mETHOD_DELETE_WHERE, e))
+            end
+        end)
+        end [@@warning "-7"]
+
+    method deleteWhere_j2 ((key : string), (value : string)) : unit =
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((self#sqlStrings)#dELETE));
+        ignore (!stringBuffer#append ((self#sqlStrings)#fROM));
+        ignore (!stringBuffer#append ((self#getTableName ())));
+        ignore (!stringBuffer#append ((self#sqlStrings)#wHERE));
+        ignore (!stringBuffer#append (key));
+        ignore (!stringBuffer#append ((self#sqlStrings)#eQUAL_QUOTE));
+        ignore (!stringBuffer#append (value));
+        ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+        (try
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore (self#executeSQLStatement (!sqlStatement));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_DELETE_WHERE))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), mETHOD_DELETE_WHERE, e))
             end
         end)
         end [@@warning "-7"]
     
 
-    (* Java overload deleteWhere(HashMap) is not converted: OCaml has one method per name *)
+    method deleteWhere_j1 ((keysAndValues : java_hash_map)) : unit =
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((self#sqlStrings)#dELETE));
+        ignore (!stringBuffer#append ((self#sqlStrings)#fROM));
+        ignore (!stringBuffer#append ((self#getTableName ())));
+        ignore (!stringBuffer#append ((self#sqlStrings)#wHERE));
+        (try
+            let set : Obj.t ref = ref ((Obj.repr (keysAndValues#keySet ()))) in ();
+            let keyArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
+            let size : int ref = ref ((Array.length !keyArray)) in ();
+            for i = 0 to !size - 1 do
+                let key : string ref = ref ((Obj.magic !keyArray.(i))) in ();
+                let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
+                ignore (!stringBuffer#append (!key));
+                ignore (!stringBuffer#append ((self#sqlStrings)#eQUAL_QUOTE));
+                ignore (!stringBuffer#append ((self#getValue (!value))));
+                ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+                if (i < (!size - 1)) then begin
+                    ignore (!stringBuffer#append ((self#sqlStrings)#aND))
+                end
+            done;
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore (self#executeSQLStatement (!sqlStatement));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_DELETE_WHERE))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), mETHOD_DELETE_WHERE, e))
+            end
+        end)
+        end [@@warning "-7"]
     
 
     method insert : 'any1. 'any1 -> unit = fun (values) ->
@@ -188,18 +346,19 @@ class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnection
             ignore (!stringBuffer#append (iNSERT_END));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), self, (self#iNSERT)))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), (self#iNSERT)))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ (java_string_of (Obj.repr !stringBuffer))), self, iNSERT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
     
 
     method getRow ((keysAndValues : java_hash_map)) : java_hash_map =
+        try
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#append ((self#sqlStrings)#sELECT_ALL_FROM));
@@ -222,8 +381,8 @@ class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnection
                 end
             done;
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sqlStrings)#sQL_STATEMENT_LABEL)) ^ !sqlStatement), self, mETHOD_GET_ROW))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ !sqlStatement), (Obj.magic self), mETHOD_GET_ROW))
             end;
             let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
             let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
@@ -235,41 +394,144 @@ class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnection
                     let field : string ref = ref (((Obj.magic !rset)#getString (!columnName))) in ();
                     ignore (!result#put (!columnName, !field))
                 done;
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                    ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr !result))), self, mETHOD_GET_ROW))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr !result))), (Obj.magic self), mETHOD_GET_ROW))
                 end;
-                (!result :> java_hash_map)
+                raise (Java_return (Obj.repr (!result)))
             done;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#putF (nO_RESULTS_IN_RESULT_SET, self, mETHOD_GET_ROW))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#putF (nO_RESULTS_IN_RESULT_SET, (Obj.magic self), mETHOD_GET_ROW))
             end;
             ((Obj.magic 0) :> java_hash_map)
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), self, mETHOD_GET_ROW, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_GET_ROW, e))
             end;
             ((Obj.magic 0) :> java_hash_map)
+        end)
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7"]
+    
+
+    method getRows_j1 : 'return. java_hash_map -> 'return = fun ((keysAndValues : java_hash_map)) ->
+        begin
+        (Obj.magic ((self#getRows_j2 (keysAndValues, (StringUtil.getInstance ())#eMPTY_STRING))))
+        end [@@warning "-7"]
+    
+
+    method getRows : 'return. java_hash_map * string -> 'return = fun ((keysAndValues : java_hash_map), (more : string)) ->
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((self#sqlStrings)#sELECT_ALL_FROM));
+        ignore (!stringBuffer#append ((self#getTableName ())));
+        ignore (!stringBuffer#append ((self#sqlStrings)#wHERE));
+        (try
+            let rows : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            let set : Obj.t ref = ref ((Obj.repr (keysAndValues#keySet ()))) in ();
+            let keyArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
+            let size : int ref = ref ((Array.length !keyArray)) in ();
+            for index = 0 to !size - 1 do
+                let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
+                let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
+                ignore (!stringBuffer#append (!key));
+                ignore (!stringBuffer#append ((self#sqlStrings)#eQUAL_QUOTE));
+                ignore (!stringBuffer#append ((self#getValue (!value))));
+                ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+                if (index < (!size - 1)) then begin
+                    ignore (!stringBuffer#append ((self#sqlStrings)#aND))
+                end
+            done;
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS))
+            end;
+            ignore (!stringBuffer#append (more));
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
+            let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
+            while ((Obj.magic !rset)#next ()) do
+                let result : java_hash_map ref = ref ((((self#stdUtil)#createHashMap ()) :> java_hash_map)) in ();
+                let columnCount : int ref = ref (((Obj.magic !resultSetMetaData)#getColumnCount ())) in ();
+                for index = 1 to !columnCount do
+                    let columnName : string ref = ref (((Obj.magic !resultSetMetaData)#getColumnName (index))) in ();
+                    let field : string ref = ref (((Obj.magic !rset)#getString (!columnName))) in ();
+                    ignore (!result#put (!columnName, !field))
+                done;
+                let resultAsString : string ref = ref ((java_string_of (Obj.repr !result))) in ();
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((gET_ROW ^ !resultAsString), (Obj.magic self), mETHOD_GET_ROWS))
+                end;
+                ignore (!rows#add (!result))
+            done;
+            (Obj.magic (!rows))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_GET_ROWS, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7"]
+
+    method getRows_j2 : 'return. java_hash_map * string -> 'return = fun ((keysAndValues : java_hash_map), (more : string)) ->
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((self#sqlStrings)#sELECT_ALL_FROM));
+        ignore (!stringBuffer#append ((self#getTableName ())));
+        ignore (!stringBuffer#append ((self#sqlStrings)#wHERE));
+        (try
+            let rows : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            let set : Obj.t ref = ref ((Obj.repr (keysAndValues#keySet ()))) in ();
+            let keyArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
+            let size : int ref = ref ((Array.length !keyArray)) in ();
+            for index = 0 to !size - 1 do
+                let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
+                let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
+                ignore (!stringBuffer#append (!key));
+                ignore (!stringBuffer#append ((self#sqlStrings)#eQUAL_QUOTE));
+                ignore (!stringBuffer#append ((self#getValue (!value))));
+                ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+                if (index < (!size - 1)) then begin
+                    ignore (!stringBuffer#append ((self#sqlStrings)#aND))
+                end
+            done;
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS))
+            end;
+            ignore (!stringBuffer#append (more));
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
+            let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
+            while ((Obj.magic !rset)#next ()) do
+                let result : java_hash_map ref = ref ((((self#stdUtil)#createHashMap ()) :> java_hash_map)) in ();
+                let columnCount : int ref = ref (((Obj.magic !resultSetMetaData)#getColumnCount ())) in ();
+                for index = 1 to !columnCount do
+                    let columnName : string ref = ref (((Obj.magic !resultSetMetaData)#getColumnName (index))) in ();
+                    let field : string ref = ref (((Obj.magic !rset)#getString (!columnName))) in ();
+                    ignore (!result#put (!columnName, !field))
+                done;
+                let resultAsString : string ref = ref ((java_string_of (Obj.repr !result))) in ();
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((gET_ROW ^ !resultAsString), (Obj.magic self), mETHOD_GET_ROWS))
+                end;
+                ignore (!rows#add (!result))
+            done;
+            (Obj.magic (!rows))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_GET_ROWS, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-7"]
     
 
-    method getRows ((keysAndValues : java_hash_map)) : BasicArrayList.basicArrayList =
-        begin
-        ((self#getRows (keysAndValues, (StringUtil.getInstance ())#eMPTY_STRING)) :> BasicArrayList.basicArrayList)
-        end [@@warning "-7"]
-    
-
-    (* Java overload getRows(HashMap, String) is not converted: OCaml has one method per name *)
-    
-
-    method getAllRows () : BasicArrayList.basicArrayList =
+    method getAllRows : 'return. unit -> 'return = fun () ->
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#append ((self#sqlStrings)#sELECT_ALL_FROM));
         ignore (!stringBuffer#append ((self#getTableName ())));
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL + !stringBuffer), self, mETHOD_GET_ALL_ROWS))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ALL_ROWS))
             end;
             let rows : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
@@ -283,22 +545,22 @@ class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnection
                     let field : string ref = ref (((Obj.magic !rset)#getString (!columnName))) in ();
                     ignore (!result#put (!columnName, !field))
                 done;
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                    ignore ((Obj.magic logUtil)#putF ((rOW_VALUES_LABEL ^ (java_string_of (Obj.repr !result))), self, mETHOD_GET_ALL_ROWS))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((rOW_VALUES_LABEL ^ (java_string_of (Obj.repr !result))), (Obj.magic self), mETHOD_GET_ALL_ROWS))
                 end;
                 ignore (!rows#add (!result))
             done;
-            (!rows :> BasicArrayList.basicArrayList)
+            (Obj.magic (!rows))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), self, mETHOD_GET_ALL_ROWS, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_GET_ALL_ROWS, e))
             end;
-            ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-7"]
     
 
-    method getRowsWhereBetween ((whereKeyValuePairs : java_hash_map), (betweenColumn : string), (smallest : string), (largest : string)) : BasicArrayList.basicArrayList =
+    method getRowsWhereBetween : 'return. java_hash_map * string * string * string -> 'return = fun ((whereKeyValuePairs : java_hash_map), (betweenColumn : string), (smallest : string), (largest : string)) ->
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringBuffer#append ((self#sqlStrings)#sELECT_ALL_FROM));
@@ -330,8 +592,8 @@ class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnection
             ignore (!stringBuffer#append (largest));
             ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sqlStrings)#sQL_STATEMENT_LABEL)) ^ !sqlStatement), self, mETHOD_GET_ROWS_WHERE_BETWEEN))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ !sqlStatement), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
             end;
             let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
             let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
@@ -342,29 +604,143 @@ class abSqlRow ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnection
             let field : string ref = ref ("") in ();
             while ((Obj.magic !rset)#next ()) do
                 result := ((self#stdUtil)#createHashMap ());
-                columnNames := (new BasicArrayListD.basicArrayListD ());
+                columnNames := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
                 columnCount := ((Obj.magic !resultSetMetaData)#getColumnCount ());
                 for index = 1 to !columnCount do
                     columnName := ((Obj.magic !resultSetMetaData)#getColumnName (index));
                     field := ((Obj.magic !rset)#getString (!columnName));
                     ignore (!result#put (!columnName, !field))
                 done;
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                    ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr !result))), self, mETHOD_GET_ROWS_WHERE_BETWEEN))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr !result))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
                 end;
                 ignore (!rows#add (!result))
             done;
-            (!rows :> BasicArrayList.basicArrayList)
+            (Obj.magic (!rows))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), self, mETHOD_GET_ROWS_WHERE_BETWEEN, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN, e))
             end;
-            ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7"]
+
+    method getRowsWhereBetween_j4 : 'return. java_hash_map * string * string * string -> 'return = fun ((whereKeyValuePairs : java_hash_map), (betweenColumn : string), (smallest : string), (largest : string)) ->
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((self#sqlStrings)#sELECT_ALL_FROM));
+        ignore (!stringBuffer#append ((self#getTableName ())));
+        (try
+            let rows : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            ignore (!stringBuffer#append ((self#sqlStrings)#wHERE));
+            let set : Obj.t ref = ref ((Obj.repr (whereKeyValuePairs#keySet ()))) in ();
+            let key : string ref = ref ("") in ();
+            let value : string ref = ref ("") in ();
+            let keyArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
+            let size : int ref = ref ((Array.length !keyArray)) in ();
+            for index = 0 to !size - 1 do
+                key := (Obj.magic !keyArray.(index));
+                value := (Obj.magic (whereKeyValuePairs#get (!key)));
+                ignore (!stringBuffer#append (!key));
+                ignore (!stringBuffer#append ((self#sqlStrings)#eQUAL_QUOTE));
+                ignore (!stringBuffer#append ((self#getValue (!value))));
+                ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+                ignore (!stringBuffer#append ((self#sqlStrings)#aND))
+            done;
+            ignore (!stringBuffer#append (betweenColumn));
+            ignore (!stringBuffer#append ((self#sqlStrings)#mORE_THAN_QUOTE));
+            ignore (!stringBuffer#append (smallest));
+            ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+            ignore (!stringBuffer#append ((self#sqlStrings)#aND));
+            ignore (!stringBuffer#append (betweenColumn));
+            ignore (!stringBuffer#append ((self#sqlStrings)#lESS_THAN_QUOTE));
+            ignore (!stringBuffer#append (largest));
+            ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ !sqlStatement), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
+            end;
+            let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
+            let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
+            let result : java_hash_map ref = ref (((Obj.magic 0) :> java_hash_map)) in ();
+            let columnNames : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
+            let columnCount : int ref = ref (0) in ();
+            let columnName : string ref = ref ("") in ();
+            let field : string ref = ref ("") in ();
+            while ((Obj.magic !rset)#next ()) do
+                result := ((self#stdUtil)#createHashMap ());
+                columnNames := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+                columnCount := ((Obj.magic !resultSetMetaData)#getColumnCount ());
+                for index = 1 to !columnCount do
+                    columnName := ((Obj.magic !resultSetMetaData)#getColumnName (index));
+                    field := ((Obj.magic !rset)#getString (!columnName));
+                    ignore (!result#put (!columnName, !field))
+                done;
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr !result))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
+                end;
+                ignore (!rows#add (!result))
+            done;
+            (Obj.magic (!rows))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-7"]
     
 
-    (* Java overload getRowsWhereBetween(String, String, String) is not converted: OCaml has one method per name *)
+    method getRowsWhereBetween_j3 : 'return. string * string * string -> 'return = fun ((betweenColumn : string), (smallest : string), (largest : string)) ->
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append ((self#sqlStrings)#sELECT_ALL_FROM));
+        ignore (!stringBuffer#append ((self#getTableName ())));
+        (try
+            let rows : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            ignore (!stringBuffer#append ((self#sqlStrings)#wHERE));
+            ignore (!stringBuffer#append (betweenColumn));
+            ignore (!stringBuffer#append ((self#sqlStrings)#mORE_THAN_QUOTE));
+            ignore (!stringBuffer#append (smallest));
+            ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+            ignore (!stringBuffer#append ((self#sqlStrings)#aND));
+            ignore (!stringBuffer#append (betweenColumn));
+            ignore (!stringBuffer#append ((self#sqlStrings)#lESS_THAN_QUOTE));
+            ignore (!stringBuffer#append (largest));
+            ignore (!stringBuffer#append ((self#sqlStrings)#cLOSE_QUOTE));
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ !sqlStatement), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
+            end;
+            let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
+            let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
+            let columnName : string ref = ref ("") in ();
+            let field : string ref = ref ("") in ();
+            let result : java_hash_map ref = ref (((Obj.magic 0) :> java_hash_map)) in ();
+            let columnNames : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
+            let columnCount : int ref = ref (0) in ();
+            while ((Obj.magic !rset)#next ()) do
+                result := ((self#stdUtil)#createHashMap ());
+                columnNames := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+                columnCount := ((Obj.magic !resultSetMetaData)#getColumnCount ());
+                for index = 1 to !columnCount do
+                    columnName := ((Obj.magic !resultSetMetaData)#getColumnName (index));
+                    field := ((Obj.magic !rset)#getString (!columnName));
+                    ignore (!result#put (!columnName, !field))
+                done;
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr !result))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
+                end;
+                ignore (!rows#add (!result))
+            done;
+            (Obj.magic (!rows))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) + !stringBuffer), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7"]
 
     initializer
       begin

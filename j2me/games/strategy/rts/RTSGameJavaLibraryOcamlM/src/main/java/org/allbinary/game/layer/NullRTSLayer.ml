@@ -16,6 +16,7 @@
 (* package org.allbinary.game.layer *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud *)
 (* import org.allbinary.game.combat.destroy.event.DestroyedEvent *)
 (* import org.allbinary.game.input.PlayerGameInput *)
@@ -50,13 +51,13 @@ class nullRTSLayer () =
         end [@@warning "-7"]
     
 
-    method getGameNotificationHud () : GameNotificationHud.gameNotificationHud =
+    method getGameNotificationHud : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
     
 
-    method getCurrentScrollSelectionForm () : ScrollSelectionForm.scrollSelectionForm =
+    method getCurrentScrollSelectionForm : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
@@ -68,13 +69,13 @@ class nullRTSLayer () =
         end [@@warning "-7-20"]
     
 
-    method getBuildingScrollSelectionForm () : ScrollSelectionForm.scrollSelectionForm =
+    method getBuildingScrollSelectionForm : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
     
 
-    method getPlayerGameInput () : PlayerGameInput.playerGameInput =
+    method getPlayerGameInput : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
@@ -98,15 +99,15 @@ class nullRTSLayer () =
         end [@@warning "-7-20"]
     
 
-    method getCapital () : Capital.capital =
+    method getCapital : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
     
 
-    method getRTSFormInput () : RTSFormInput.rTSFormInput =
+    method getRTSFormInput : 'return. unit -> 'return = fun () ->
         begin
-        ((NullRTSFormInputFactory.getInstance ()) :> RTSFormInput.rTSFormInput)
+        (Obj.magic ((NullRTSFormInputFactory.getInstance ())))
         end [@@warning "-7"]
     
 
@@ -116,7 +117,7 @@ class nullRTSLayer () =
         end [@@warning "-7-20"]
     
 
-    method getPlayerOwnedRTSLayers () : PlayerOwnedRTSLayers.playerOwnedRTSLayers =
+    method getPlayerOwnedRTSLayers : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]

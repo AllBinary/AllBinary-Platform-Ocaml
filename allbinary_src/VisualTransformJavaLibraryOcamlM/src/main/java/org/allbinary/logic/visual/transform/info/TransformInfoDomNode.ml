@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.NamedNodeMap *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfoDomNode (node) =
   object (self)
@@ -43,9 +45,9 @@ class transformInfoDomNode (node) =
     
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        (transformInfoInterface :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic (transformInfoInterface))
         end
     
 
@@ -62,8 +64,8 @@ class transformInfoDomNode (node) =
         ignore (!stringBuffer#append ("body"));
         ignore (!stringBuffer#append ("\"/>"));
         let key : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Component Key: " ^ !key), self, "getReplaceKey()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Component Key: " ^ !key), (Obj.magic self), "getReplaceKey()"))
         end;
         !key
         end
@@ -74,8 +76,8 @@ class transformInfoDomNode (node) =
         ();
         ();
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Constructing TransformInfo From TransformInfoDomNode: " ^ java_string_of (Obj.repr ((node#getNodeName ())))), self, "TransformInfoDomNode(Node node)"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Constructing TransformInfo From TransformInfoDomNode: " ^ java_string_of (Obj.repr ((node#getNodeName ())))), (Obj.magic self), "TransformInfoDomNode(Node node)"))
         end;
         let transformInfoData : TransformInfoData.transformInfoData ref = ref (((TransformInfoData.getInstance ()) :> TransformInfoData.transformInfoData)) in ();
         let attributes : Obj.t ref = ref ((Obj.repr (node#getAttributes ()))) in ();
@@ -83,35 +85,35 @@ class transformInfoDomNode (node) =
         let name : string ref = ref (((Obj.magic !attrNode)#getValue ())) in ();
         let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
         if (((Obj.magic !nodeList)#getLength ()) > 1) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Constructing Complete TransformInfo Node For: "));
                 ignore (!stringBuffer#append (!name));
                 ignore (!stringBuffer#append (" with "));
                 ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic !nodeList)#getLength ()))))));
                 ignore (!stringBuffer#append (" children"));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "TransformInfoObjectConfigComponent(Node node)"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "TransformInfoObjectConfigComponent(Node node)"))
             end;
             let objectFileNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!transformInfoData#oBJECTFILENAME, (Obj.magic !nodeList))))) in ();
-            let objectFileName : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !objectFileNameNode)))) in ();
+            let objectFileName : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !objectFileNameNode)))) in ();
             let objectConfigFileNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!transformInfoData#oBJECTCONFIGFILENAME, (Obj.magic !nodeList))))) in ();
-            let objectConfigFileName : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !objectConfigFileNameNode)))) in ();
+            let objectConfigFileName : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !objectConfigFileNameNode)))) in ();
             let templateFileNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!transformInfoData#tEMPLATEFILENAME, (Obj.magic !nodeList))))) in ();
-            let templateFileName : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !templateFileNameNode)))) in ();
+            let templateFileName : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !templateFileNameNode)))) in ();
             let dataFileNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!transformInfoData#dATAFILENAME, (Obj.magic !nodeList))))) in ();
-            let dataFileName : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !dataFileNameNode)))) in ();
-            transformInfoInterface <- (Obj.magic (new TransformInfo.transformInfo (!name, !objectFileName, !objectConfigFileName, !templateFileName, !dataFileName)))
+            let dataFileName : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !dataFileNameNode)))) in ();
+            transformInfoInterface <- (Obj.magic (Obj.obj (java_new "TransformInfo:5" (Obj.repr (!name, !objectFileName, !objectConfigFileName, !templateFileName, !dataFileName)))))
         end else begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Constructing Partial TransformInfo Node For: "));
                 ignore (!stringBuffer#append (!name));
                 ignore (!stringBuffer#append (" with "));
                 ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic !nodeList)#getLength ()))))));
                 ignore (!stringBuffer#append (" children"));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "TransformInfoObjectConfigComponent(Node node)"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "TransformInfoObjectConfigComponent(Node node)"))
             end;
-            transformInfoInterface <- (Obj.magic (new TransformInfo.transformInfo (!name)))
+            transformInfoInterface <- (Obj.magic (Obj.obj (java_new "TransformInfo:1" (Obj.repr (!name)))))
         end;
         let templateAttrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !attributes)#getNamedItem (!transformInfoData#mAPPED))))) in ();
         if ((Obj.magic !templateAttrNode) != (Obj.magic 0)) then begin

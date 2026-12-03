@@ -26,9 +26,18 @@ class fileFactory () =
         begin
         (Obj.magic ((Obj.magic (java_call_static "AbFile.createAbFileFromRawPath" (Obj.repr (filePath))))))
         end
+
+    method getInstance_j1 : 'return. string -> 'return = fun ((filePath : string)) ->
+        begin
+        (Obj.magic ((Obj.magic (java_call_static "AbFile.createAbFileFromRawPath" (Obj.repr (filePath))))))
+        end
     
 
-    (* Java overload getInstance(AbFile, String) is not converted: OCaml has one method per name *)
+    method getInstance_j2 : 'any1 'return. 'any1 * string -> 'return = fun (file, (childFilePath : string)) ->
+        let file = Obj.repr file in
+        begin
+        (Obj.magic ((Obj.magic (java_call_static "AbFile.createAbFileWithChild" (Obj.repr ((Obj.magic file), childFilePath))))))
+        end [@@warning "-20"]
     
 
     method isFile ((path : string)) : bool =

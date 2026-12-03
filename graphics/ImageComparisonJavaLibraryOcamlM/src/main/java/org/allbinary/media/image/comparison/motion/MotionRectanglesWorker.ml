@@ -84,28 +84,28 @@ class motionRectanglesWorker ((motionRectangleConstraintsInterface_arg : MotionR
     method run () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             ignore (!timeHelper#setStartTimeTNT ());
             let imageComparisonResultsEvent : ImageComparisonResultsEvent.imageComparisonResultsEvent ref = ref (((Obj.magic (imageComparisonInfoVector#get (0))) :> ImageComparisonResultsEvent.imageComparisonResultsEvent)) in ();
             let imageComparisonInfo : ImageComparisonResult.imageComparisonResult ref = ref (((Obj.magic (!imageComparisonResultsEvent#getImageComparisonResult ())) :> ImageComparisonResult.imageComparisonResult)) in ();
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !imageComparisonInfo)), self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !imageComparisonInfo)), (Obj.magic self), commonStrings#rUN));
             let allMotionRectangles : AllMotionRectangles.allMotionRectangles ref = ref (((new AllMotionRectangles.allMotionRectangles (!imageComparisonInfo)) :> AllMotionRectangles.allMotionRectangles)) in ();
-            ignore ((AllMotionRectanglesResultsCacheSingleton.getInstance ())#add ((new MotionRectanglesResultsFrameCacheable.motionRectanglesResultsFrameCacheable (!allMotionRectangles, (!imageComparisonInfo#getFrameTwo ())))));
-            let consolidatedMotionRectangles : ConsolidateMotionRectangles.consolidateMotionRectangles ref = ref (((new ConsolidateMotionRectangles.consolidateMotionRectangles (!allMotionRectangles)) :> ConsolidateMotionRectangles.consolidateMotionRectangles)) in ();
-            ignore ((ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance ())#add ((new MotionRectanglesResultsFrameCacheable.motionRectanglesResultsFrameCacheable (!consolidatedMotionRectangles, (!imageComparisonInfo#getFrameTwo ())))));
-            let constrainedMotionRectangles : ConstrainedMotionRectangles.constrainedMotionRectangles ref = ref (((new ConstrainedMotionRectangles.constrainedMotionRectangles (motionRectangleConstraintsInterface, !consolidatedMotionRectangles)) :> ConstrainedMotionRectangles.constrainedMotionRectangles)) in ();
+            ignore ((AllMotionRectanglesResultsCacheSingleton.getInstance ())#add ((new MotionRectanglesResultsFrameCacheable.motionRectanglesResultsFrameCacheable ((!allMotionRectangles : AllMotionRectangles.allMotionRectangles :> MotionRectangles.motionRectangles), (!imageComparisonInfo#getFrameTwo ())))));
+            let consolidatedMotionRectangles : ConsolidateMotionRectangles.consolidateMotionRectangles ref = ref (((new ConsolidateMotionRectangles.consolidateMotionRectangles ((!allMotionRectangles : AllMotionRectangles.allMotionRectangles :> MotionRectangles.motionRectangles))) :> ConsolidateMotionRectangles.consolidateMotionRectangles)) in ();
+            ignore ((ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance ())#add ((new MotionRectanglesResultsFrameCacheable.motionRectanglesResultsFrameCacheable ((!consolidatedMotionRectangles : ConsolidateMotionRectangles.consolidateMotionRectangles :> MotionRectangles.motionRectangles), (!imageComparisonInfo#getFrameTwo ())))));
+            let constrainedMotionRectangles : ConstrainedMotionRectangles.constrainedMotionRectangles ref = ref (((new ConstrainedMotionRectangles.constrainedMotionRectangles (motionRectangleConstraintsInterface, (!consolidatedMotionRectangles : ConsolidateMotionRectangles.consolidateMotionRectangles :> MotionRectangles.motionRectangles))) :> ConstrainedMotionRectangles.constrainedMotionRectangles)) in ();
             ignore (!constrainedMotionRectangles#applyMotionRectangleConstraints (!consolidatedMotionRectangles));
-            ignore ((ConstrainedMotionRectanglesResultsCacheSingleton.getInstance ())#add ((new MotionRectanglesResultsFrameCacheable.motionRectanglesResultsFrameCacheable (!constrainedMotionRectangles, (!imageComparisonInfo#getFrameTwo ())))));
-            ignore (self#fireEvent ((new MotionRectanglesResultsEvent.motionRectanglesResultsEvent (self, (!imageComparisonInfo#getFrameTwo ()), (Obj.magic !constrainedMotionRectangles)))));
+            ignore ((ConstrainedMotionRectanglesResultsCacheSingleton.getInstance ())#add ((new MotionRectanglesResultsFrameCacheable.motionRectanglesResultsFrameCacheable ((!constrainedMotionRectangles : ConstrainedMotionRectangles.constrainedMotionRectangles :> MotionRectangles.motionRectangles), (!imageComparisonInfo#getFrameTwo ())))));
+            ignore (self#fireEvent ((new MotionRectanglesResultsEvent.motionRectanglesResultsEvent ((Obj.magic self), (!imageComparisonInfo#getFrameTwo ()), (Obj.magic !constrainedMotionRectangles)))));
             ignore (imageComparisonInfoVector#remove (!imageComparisonResultsEvent));
             index <- index + 1;
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED + (!timeHelper#getElapsedTNT ())), self, commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
             (self#setRunning (false));
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, self, commonStrings#rUN))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end [@@warning "-7"]
 

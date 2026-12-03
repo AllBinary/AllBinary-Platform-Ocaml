@@ -16,6 +16,7 @@
 (* package org.allbinary.media.graphics.geography.map.racetrack *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData *)
 
@@ -39,9 +40,9 @@ let instanceC = (new emptyRaceRaceTrackGeographicMapCellTypeFactory ())
 let get_instanceC () = instanceC
 let () = java_register_static "EmptyRaceRaceTrackGeographicMapCellTypeFactory.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -27,6 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.CustomTagSupport *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeFrontTag () =
   object (self)
@@ -90,10 +93,10 @@ class storeFrontTag () =
             if (command <> (Obj.magic 0)) then begin
                 propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
                 ignore (propertiesHashMap#put ((StoreFrontData.getInstance ())#nAME, storeName));
-                if ((String.compare command ((org.get_allbinary ())#globals#gLOBALS2#gETCURRENTLOCATION)) == 0) then begin
-                    ignore ((pageContext#getOut ())#print ((self#getCurrentLocation ())))
-                end else if ((String.compare command ((org.get_allbinary ())#globals#gLOBALS2#gETCURRENTHOMELOCATION)) == 0) then begin
-                    ignore ((pageContext#getOut ())#print ((self#getCurrentHomeLocation ())))
+                if ((String.compare command ((GLOBALS2.get_gETCURRENTLOCATION ()))) == 0) then begin
+                    ignore (((Obj.magic pageContext)#getOut ())#print ((self#getCurrentLocation ())))
+                end else if ((String.compare command ((GLOBALS2.get_gETCURRENTHOMELOCATION ()))) == 0) then begin
+                    ignore (((Obj.magic pageContext)#getOut ())#print ((self#getCurrentHomeLocation ())))
                 end
             end;
             sKIP_BODY

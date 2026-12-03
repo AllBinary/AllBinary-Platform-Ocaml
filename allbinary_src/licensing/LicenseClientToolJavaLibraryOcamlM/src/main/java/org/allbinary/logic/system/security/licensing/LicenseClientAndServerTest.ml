@@ -27,6 +27,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient *)
 (* import org.allbinary.globals.PATH_GLOBALS *)
 (* import org.allbinary.util.BasicArrayList *)
+(* import org.allbinary.string.CommonStrings *)
 
 class licenseClientAndServerTest ((options : string array)) =
   object (self)
@@ -64,16 +65,16 @@ class licenseClientAndServerTest ((options : string array)) =
                         ignore (!stringBuffer#append ((java_string_of (Obj.repr !abeLicenseInterface))))
                     end;
                     ignore (!stringBuffer#append (!eND));
-                    ignore ((Obj.magic logUtil)#putF ((!rESULT ^ (java_string_of (Obj.repr !stringBuffer))), self, "test"));
+                    ignore ((Obj.magic logUtil)#putF ((!rESULT ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), "test"));
                     ignore (!stringBuffer#delete (0, (!stringBuffer#length ())))
                 with e -> begin
                     ignore (!list#add (!serverName));
-                    ignore ((Obj.magic logUtil)#put (("Test Error: " ^ (java_string_of (Obj.repr !stringBuffer))), self, "test", e))
+                    ignore ((Obj.magic logUtil)#put (("Test Error: " ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), "test", e))
                 end)
             done;
-            ignore ((Obj.magic logUtil)#putF (((("Total Servers Failed: " ^ java_string_of (Obj.repr ((!list#size ())))) ^ " Failed Servers: ") ^ (java_string_of (Obj.repr !list))), self, "test"))
+            ignore ((Obj.magic logUtil)#putF (((("Total Servers Failed: " ^ java_string_of (Obj.repr ((!list#size ())))) ^ " Failed Servers: ") ^ (java_string_of (Obj.repr !list))), (Obj.magic self), "test"))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (("Test Error: " ^ (java_string_of (Obj.repr !stringBuffer))), self, "test", e))
+            ignore ((Obj.magic logUtil)#put (("Test Error: " ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), "test", e))
         end)
         end
 
@@ -82,21 +83,16 @@ class licenseClientAndServerTest ((options : string array)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath (((PrintLicenseInitInfo.get_pATH ()) + (PATH_GLOBALS.getInstance ())#iNIT_PATH)));
+        ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath (((PrintLicenseInitInfo.get_pATH ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))));
         for index = 1 to (Array.length options) - 1 do
             ignore (vector#add (options.(index)))
         done;
         if ((Array.length options) < 2) then begin
-            let file : Obj.t ref = ref ((Obj.repr (new File.file ((java_string_of (Obj.repr ((PrintLicenseInitInfo.get_pATH ()))) ^ "testlicenseservers.txt"))))) in ();
-            let reader : Obj.t ref = ref ((Obj.repr (new FileReader.fileReader ((Obj.magic !file))))) in ();
-            let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader ((Obj.magic !reader))))) in ();
-            while true do
-                let line : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
-                if (!line <> (Obj.magic 0)) then begin
-                    ignore (vector#add (!line))
-                end else begin
-                    raise Java_break
-                end
+            let file : java_file ref = ref (((new java_file (Obj.repr (((PrintLicenseInitInfo.get_pATH ()) ^ "testlicenseservers.txt")))) :> java_file)) in ();
+            let reader : java_file_reader ref = ref (((new java_file_reader (Obj.repr (!file))) :> java_file_reader)) in ();
+            let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader (!reader)))) in ();
+            while ((Obj.magic !lineNumberReader)#ready ()) do
+                ignore (vector#add (((Obj.magic !lineNumberReader)#readLine ())))
             done
         end
       end
@@ -110,7 +106,7 @@ let main ((args : string array)) : unit =
             ignore ((Obj.magic !licensingTest)#test ())
         with e -> begin
             let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, "main()", "main()", e))
+            ignore ((Obj.magic !logUtil_arg)#put ((CommonStrings.getInstance ())#eXCEPTION, "main()", "main()", e))
         end)
         end
 let () = java_register_static "LicenseClientAndServerTest.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

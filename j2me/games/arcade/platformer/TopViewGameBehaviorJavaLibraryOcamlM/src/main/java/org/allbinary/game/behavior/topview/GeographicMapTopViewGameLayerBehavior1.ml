@@ -52,7 +52,7 @@ class geographicMapTopViewGameLayerBehavior1 ((maxGravityActionIndex : int), (au
     
     
 
-    method gravity : 'any1 'any4. 'any1 * BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any4 -> unit = fun (velocityProperties, (geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), geographicMapCellPosition) ->
+    method gravity_j4 : 'any1 'any4. 'any1 * BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any4 -> unit = fun (velocityProperties, (geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), geographicMapCellPosition) ->
         let velocityProperties = Obj.repr velocityProperties in
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
         begin
@@ -70,34 +70,34 @@ class geographicMapTopViewGameLayerBehavior1 ((maxGravityActionIndex : int), (au
         end [@@warning "-7-20"]
     
 
-    method getPosition : 'any2. BasicGeographicMap.basicGeographicMap array * 'any2 * int * int -> GeographicMapCellPosition.geographicMapCellPosition = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), layer, (x : int), (y : int)) ->
+    method getPosition : 'any2 'return. BasicGeographicMap.basicGeographicMap array * 'any2 * int * int -> 'return = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), layer, (x : int), (y : int)) ->
         let layer = Obj.repr layer in
         begin
-        let xCellPosition : int ref = ref (((((Obj.magic layer)#getXP ()) + (-x)) + ((Obj.magic layer)#getWidth ()))) in ();
-        let yCellPosition : int ref = ref (((((Obj.magic layer)#getYP ()) + (-y)) + ((Obj.magic layer)#getHeight ()))) in ();
-        ((geographicMapInterfaceArray.(0)#getCellPositionAtXYNoThrow (!xCellPosition, !yCellPosition)) :> GeographicMapCellPosition.geographicMapCellPosition)
+        let xCellPosition : int ref = ref (((((Obj.magic layer)#getXP ()) + (- x)) + ((Obj.magic layer)#getWidth ()))) in ();
+        let yCellPosition : int ref = ref (((((Obj.magic layer)#getYP ()) + (- y)) + ((Obj.magic layer)#getHeight ()))) in ();
+        (Obj.magic ((geographicMapInterfaceArray.(0)#getCellPositionAtXYNoThrow (!xCellPosition, !yCellPosition))))
         end [@@warning "-7-20"]
     
 
-    method getLeftPosition : 'any2. BasicGeographicMap.basicGeographicMap array * 'any2 -> GeographicMapCellPosition.geographicMapCellPosition = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), layer) ->
+    method getLeftPosition : 'any2 'return. BasicGeographicMap.basicGeographicMap array * 'any2 -> 'return = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), layer) ->
         let layer = Obj.repr layer in
         begin
         let xCellPosition : int ref = ref (((Obj.magic layer)#getXP ())) in ();
         let yCellPosition : int ref = ref ((((Obj.magic layer)#getYP ()) + ((Obj.magic layer)#getHeight ()))) in ();
-        ((geographicMapInterfaceArray.(0)#getCellPositionAtXYNoThrow (!xCellPosition, !yCellPosition)) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((geographicMapInterfaceArray.(0)#getCellPositionAtXYNoThrow (!xCellPosition, !yCellPosition))))
         end [@@warning "-7-20"]
     
 
-    method getRightPosition : 'any2. BasicGeographicMap.basicGeographicMap array * 'any2 -> GeographicMapCellPosition.geographicMapCellPosition = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), layer) ->
+    method getRightPosition : 'any2 'return. BasicGeographicMap.basicGeographicMap array * 'any2 -> 'return = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), layer) ->
         let layer = Obj.repr layer in
         begin
         let xCellPosition : int ref = ref ((((Obj.magic layer)#getXP ()) + ((Obj.magic layer)#getWidth ()))) in ();
         let yCellPosition : int ref = ref ((((Obj.magic layer)#getYP ()) + ((Obj.magic layer)#getHeight ()))) in ();
-        ((geographicMapInterfaceArray.(0)#getCellPositionAtXYNoThrow (!xCellPosition, !yCellPosition)) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((geographicMapInterfaceArray.(0)#getCellPositionAtXYNoThrow (!xCellPosition, !yCellPosition))))
         end [@@warning "-7-20"]
     
 
-    method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation : 'any3 'any4. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 * 'any4 * int * int -> GeographicMapCellPosition.geographicMapCellPosition = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), velocityProperties, layer, (x : int), (y : int)) ->
+    method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation : 'any3 'any4 'return. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 * 'any4 * int * int -> 'return = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), velocityProperties, layer, (x : int), (y : int)) ->
         let velocityProperties = Obj.repr velocityProperties in
         let layer = Obj.repr layer in
         try
@@ -120,7 +120,7 @@ class geographicMapTopViewGameLayerBehavior1 ((maxGravityActionIndex : int), (au
             end
         end;
         previousGeographicMapCellPosition <- (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ());
-        ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ())))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     

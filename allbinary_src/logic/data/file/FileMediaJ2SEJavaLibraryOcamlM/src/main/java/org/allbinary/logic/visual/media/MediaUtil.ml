@@ -46,19 +46,19 @@ class mediaUtil () =
         if (((Obj.magic originalImageFile) == (Obj.magic 0)) || (not ((Obj.magic originalImageFile)#isFile ()))) then begin
             raise (Failure ("Original Image File Does Not Exist."))
         end;
-        let bufferedImage : Obj.t ref = ref ((Obj.repr (ImageIOUtil.read ((Obj.magic originalImageFile))))) in ();
+        let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageIOUtil.read" (Obj.repr ((Obj.magic originalImageFile))))))) in ();
         if ((Obj.magic !bufferedImage) == (Obj.magic 0)) then begin
             raise (Failure ("Unable to find ImageReader for this file."))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let hashMap : java_hash_map ref = ref (((self#getImageBufferPropertyHashMap ((Obj.magic !bufferedImage))) :> java_hash_map)) in ();
-            ignore ((Obj.magic logUtil)#putF (("Image Properties: " ^ (java_string_of (Obj.repr !hashMap))), self, "saveImageFile()"))
+            ignore ((Obj.magic logUtil)#putF (("Image Properties: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "saveImageFile()"))
         end;
         let imageFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((category ^ newImageFileName))))))) in ();
         ignore ((Obj.magic !imageFile)#createNewFile ());
         let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic !imageUtil)#createBufferedImageForSave ((Obj.magic !bufferedImage), newWidth, newHeight)))) in ();
-        let isWritten : bool ref = ref ((ImageIOUtil.write ((Obj.magic (Obj.magic !newBufferedImage)), ((Obj.magic mediaData)#getName ()), (Obj.magic !imageFile)))) in ();
+        let isWritten : bool ref = ref ((Obj.magic (java_call_static "ImageIOUtil.write" (Obj.repr ((Obj.magic (Obj.magic !newBufferedImage)), ((Obj.magic mediaData)#getName ()), (Obj.magic !imageFile)))))) in ();
         if (not !isWritten) then begin
             raise (Failure ("Unable to write."))
         end;
@@ -81,7 +81,7 @@ class mediaUtil () =
             ignore (!stringBuffer#appendlong (((Obj.magic originalImageFile)#length ())));
             ignore (!stringBuffer#append ("\nNew File Length: "));
             ignore (!stringBuffer#appendlong (((Obj.magic !imageFile)#length ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "saveImageFile()"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "saveImageFile()"))
         end
         end [@@warning "-20"]
 
@@ -98,9 +98,9 @@ let instance = (new mediaUtil ())
 let get_instance () = instance
 let () = java_register_static "MediaUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "MediaUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

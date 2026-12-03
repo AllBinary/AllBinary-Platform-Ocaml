@@ -191,13 +191,13 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
                         let list : BasicArrayList.basicArrayList ref = ref (((self#getList ()) :> BasicArrayList.basicArrayList)) in ();
                         let size : int ref = ref ((!list#size ())) in ();
                         let lastIndex : int ref = ref (!size) in ();
-                        for index = 0 to !size - 1 do
+                        (try for index = 0 to !size - 1 do
                             let highScore : Obj.t ref = ref ((Obj.repr (Obj.magic !list#objectArray.(index)))) in ();
                             if (((Obj.magic recordComparatorInterface)#compare (((Obj.magic !newHighScore)#getAsBytes ()), ((Obj.magic !highScore)#getAsBytes ()))) = (Obj.magic (java_call_static "RecordComparator.get_pRECEDES" (Obj.repr ())))) then begin
                                 lastIndex := index;
                                 raise Java_break
                             end
-                        done;
+                        done with Java_break -> ());
                         ignore (!list#addAt (!lastIndex, (Obj.magic !newHighScore)))
                     with e -> begin
                         ignore ((Obj.magic logUtil)#put ("EOF", (Obj.magic self), commonStrings#lOAD, e));

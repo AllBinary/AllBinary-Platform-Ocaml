@@ -25,8 +25,9 @@ let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.g
 let get_hashMap () = !hashMap
 let set_hashMap value' = hashMap := value'
 let () = java_register_static "BufferedImageInfoFactory.get_hashMap" (fun _ -> Obj.repr (get_hashMap ()))
+let () = java_register_static "BufferedImageInfoFactory.set_hashMap" (fun value' -> set_hashMap (Obj.obj value'); Obj.repr ())
 
-let getInstance ((width : int), (height : int), (type_ : int)) : BufferedImageInfo.bufferedImageInfo =
+let getInstance : 'return. int * int * int -> 'return = fun ((width : int), (height : int), (type_ : int)) ->
         begin
         let stringbuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore (!stringbuffer#appendint (width));
@@ -38,7 +39,7 @@ let getInstance ((width : int), (height : int), (type_ : int)) : BufferedImageIn
             bufferedImageInfo := (new BufferedImageInfo.bufferedImageInfo (width, height, type_));
             ignore (!hashMap#put (!key, !bufferedImageInfo))
         end;
-        (!bufferedImageInfo :> BufferedImageInfo.bufferedImageInfo)
+        (Obj.magic (!bufferedImageInfo))
         end
 
 let () = java_register_static "BufferedImageInfoFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

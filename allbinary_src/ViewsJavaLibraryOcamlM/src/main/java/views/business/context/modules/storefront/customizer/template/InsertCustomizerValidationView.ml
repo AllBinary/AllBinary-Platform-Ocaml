@@ -39,10 +39,13 @@ open Allbinary_java [@@warning "-33"]
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
 (* import views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig *)
 (* import views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
+(* import views.ValidationOnlyTempUtil *)
 
 class insertCustomizerValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface)
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -55,8 +58,8 @@ class insertCustomizerValidationView ((transformInfoInterface : TransformInfoInt
     method isValid () : bool =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Started Validation", self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Started Validation", (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             let isValid : bool ref = ref (true) in ();
             if ((StringValidationUtil.getInstance ())#isEmpty (viewName)) then begin
@@ -65,18 +68,18 @@ class insertCustomizerValidationView ((transformInfoInterface : TransformInfoInt
                 let objectConfig : Obj.t ref = ref ((Obj.repr (new NoTemplateTransformInfoObjectConfig.noTemplateTransformInfoObjectConfig ((self#getTransformInfoInterface ()), (((self#getTransformInfoInterface ())#getObjectConfigInterface ())#toXmlDoc ()))))) in ();
                 let componentVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic !objectConfig)#getGroupTransforms ()) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref ((!componentVector#size ())) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append ("Pointing "));
                     ignore (!stringBuffer#appendint ((!componentVector#size ())));
                     ignore (!stringBuffer#append (" Components"));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, (self#commonStrings)#iS_VALID))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 for index = 0 to !size - 1 do
                     let transformInfo : TransformInfo.transformInfo ref = ref (((Obj.magic (!componentVector#get (index))) :> TransformInfo.transformInfo)) in ();
                     let transformInfoName : string ref = ref ((!transformInfo#getName ())) in ();
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                        ignore ((Obj.magic logUtil)#putF (("Setting Template Component with ViewName: " ^ !transformInfoName), self, (self#commonStrings)#iS_VALID))
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                        ignore ((Obj.magic logUtil)#putF (("Setting Template Component with ViewName: " ^ !transformInfoName), (Obj.magic self), (self#commonStrings)#iS_VALID))
                     end;
                     let componentInterface : TransformInterface.transformInterface ref = ref ((((TransformFactory.getInstance ())#getInstance ((self#abeClientInformation), !transformInfoName, (self#getTransformInfoInterface ()))) :> TransformInterface.transformInterface)) in ();
                     let templateViewObjectConfig : Obj.t ref = ref ((Obj.repr (new InsertTemplateCustomizerTransformInfoObjectConfig.insertTemplateCustomizerTransformInfoObjectConfig ((!componentInterface#getTransformInfoInterface ()), (((!componentInterface#getTransformInfoInterface ())#getObjectConfigInterface ())#toXmlDoc ()))))) in ();
@@ -102,22 +105,22 @@ class insertCustomizerValidationView ((transformInfoInterface : TransformInfoInt
                         ignore (!newViewNameStringBuffer#append ((GeneratorTransformInfoData.get_nAME ())))
                     end;
                     let newViewName : string ref = ref ((java_string_of (Obj.repr !newViewNameStringBuffer))) in ();
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                         ignore (!stringBuffer#append ("Template Component: "));
                         ignore (!stringBuffer#append (!transformInfoName));
                         ignore (!stringBuffer#append ("\n Now Pointing To View Name: "));
                         ignore (!stringBuffer#append (!newViewName));
-                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, (self#commonStrings)#iS_VALID))
+                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
                     end;
                     ignore ((Obj.magic !templateViewObjectConfig)#set (!newViewName));
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                         ignore (!stringBuffer#append ("Template Component: "));
                         ignore (!stringBuffer#append (!transformInfoName));
                         ignore (!stringBuffer#append ("\n with ObjectConfig: "));
                         ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic !templateViewObjectConfig)))));
-                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, (self#commonStrings)#iS_VALID))
+                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
                     end;
                     ignore ((!componentInterface#getTransformInfoInterface ())#setObjectConfigInterface ((Obj.magic !templateViewObjectConfig)));
                     let updatedTransformInfoHashMap : java_hash_map ref = ref ((((!componentInterface#getTransformInfoInterface ())#toHashMap ()) :> java_hash_map)) in ();
@@ -126,8 +129,8 @@ class insertCustomizerValidationView ((transformInfoInterface : TransformInfoInt
             end;
             !isValid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -141,8 +144,8 @@ class insertCustomizerValidationView ((transformInfoInterface : TransformInfoInt
             ignore (!stringBuffer#append ("Error: Template Name Is Empty."));
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Getting Validation Info"
         end)
@@ -163,7 +166,13 @@ class insertCustomizerValidationView ((transformInfoInterface : TransformInfoInt
 
     method view () : string =
         begin
-        ((views#validationOnlyTempUtil#getInstance ())#view (self))
+        ((ValidationOnlyTempUtil.getInstance ())#view ((Obj.magic self)))
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer
@@ -172,10 +181,10 @@ class insertCustomizerValidationView ((transformInfoInterface : TransformInfoInt
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface#getName ())), self, (self#commonStrings)#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface#getName ())), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
-        let requestHashMap : java_hash_map ref = ref ((((new RequestParams.requestParams ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
+        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
         viewName <- (Obj.magic (!requestHashMap#get ((TransformInfoData.getInstance ())#nAME)))
       end
   end [@@warning "-20"]

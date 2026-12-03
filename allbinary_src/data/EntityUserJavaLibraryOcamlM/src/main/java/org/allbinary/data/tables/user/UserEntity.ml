@@ -38,6 +38,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.control.crypt.SuperCrypt *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class userEntity () =
   object (self)
@@ -77,85 +79,85 @@ class userEntity () =
         begin
         (try
             ignore (super#insert ((Obj.magic values)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, iNSERT))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, iNSERT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
     
 
-    method getAdministrators () : BasicArrayList.basicArrayList =
+    method getAdministrators : 'return. unit -> 'return = fun () ->
         begin
-        ((self#getUsersWithRole ((UserRoleFactory.getInstance ())#aDMINISTRATOR)) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((self#getUsersWithRole ((UserRoleFactory.getInstance ())#aDMINISTRATOR))))
         end [@@warning "-7"]
     
 
-    method getStoreManagers : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (storeFrontInterface) ->
+    method getStoreManagers : 'any1 'return. 'any1 -> 'return = fun (storeFrontInterface) ->
         let storeFrontInterface = Obj.repr storeFrontInterface in
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let usersVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!keysAndValues#put ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))), (java_string_of (Obj.repr (UserRoleFactory.getInstance ())#sTOREMANAGER))));
         ignore (!keysAndValues#put ((UserData.get_pERMISSIONS ()), ((Obj.magic storeFrontInterface)#getName ())));
-        let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
+        let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!usersHashMapVector#size ())) in ();
         for i = 0 to !size - 1 do
             let userHashMap : java_hash_map ref = ref (((Obj.magic (!usersHashMapVector#get (i))) :> java_hash_map)) in ();
             if (!userHashMap != (Obj.magic 0)) then begin
-                ignore (!usersVector#add ((Obj.obj (java_new "User" (Obj.repr (!userHashMap))))))
+                ignore (!usersVector#add ((User.new_user_1_HttpServletRequest (!userHashMap))))
             end
         done;
-        (!usersVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!usersVector))
         end [@@warning "-7-20"]
     
 
-    method getCustomers () : BasicArrayList.basicArrayList =
+    method getCustomers : 'return. unit -> 'return = fun () ->
         begin
-        ((self#getUsersWithRole ((UserRoleFactory.getInstance ())#cUSTOMER)) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((self#getUsersWithRole ((UserRoleFactory.getInstance ())#cUSTOMER))))
         end [@@warning "-7"]
     
 
-    method getUsersWithRole : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (userRole) ->
+    method getUsersWithRole : 'any1 'return. 'any1 -> 'return = fun (userRole) ->
         let userRole = Obj.repr userRole in
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let usersVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!keysAndValues#put ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))), (java_string_of (Obj.repr (Obj.magic userRole)))));
-        let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
+        let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!usersHashMapVector#size ())) in ();
         for index = 0 to !size - 1 do
             let userHashMap : java_hash_map ref = ref (((Obj.magic (!usersHashMapVector#get (index))) :> java_hash_map)) in ();
             if (!userHashMap != (Obj.magic 0)) then begin
-                ignore (!usersVector#add ((Obj.obj (java_new "User" (Obj.repr (!userHashMap))))))
+                ignore (!usersVector#add ((User.new_user_1_HttpServletRequest (!userHashMap))))
             end
         done;
-        (!usersVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!usersVector))
         end [@@warning "-7-20"]
     
 
-    method getUsers : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (storeFrontInterface) ->
+    method getUsers : 'any1 'return. 'any1 -> 'return = fun (storeFrontInterface) ->
         let storeFrontInterface = Obj.repr storeFrontInterface in
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let usersVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, ((Obj.magic storeFrontInterface)#getName ())));
-        let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
+        let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!usersHashMapVector#size ())) in ();
         for index = 0 to !size - 1 do
             let userHashMap : java_hash_map ref = ref (((Obj.magic (!usersHashMapVector#get (index))) :> java_hash_map)) in ();
             if (!userHashMap != (Obj.magic 0)) then begin
-                ignore (!usersVector#add ((Obj.obj (java_new "User" (Obj.repr (!userHashMap))))))
+                ignore (!usersVector#add ((User.new_user_1_HttpServletRequest (!userHashMap))))
             end
         done;
-        (!usersVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!usersVector))
         end [@@warning "-7-20"]
     
 
-    method getUser ((userName : string)) : UserInterface.userInterface =
+    method getUser : 'return. string -> 'return = fun ((userName : string)) ->
         try
         begin
         let row : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
@@ -173,13 +175,27 @@ class userEntity () =
     method deleteWhere ((key : string), (value : string)) : unit =
         begin
         (try
-            ignore (super#deleteWhere (key, value));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "deleteWhere"))
+            ignore (super#deleteWhere_j2 (key, value));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "deleteWhere"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "deleteWhere", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "deleteWhere", e))
+            end
+        end)
+        end [@@warning "-7"]
+
+    method deleteWhere_j2 ((key : string), (value : string)) : unit =
+        begin
+        (try
+            ignore (super#deleteWhere_j2 (key, value));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "deleteWhere"))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "deleteWhere", e))
             end
         end)
         end [@@warning "-7"]
@@ -190,18 +206,18 @@ class userEntity () =
         begin
         (try
             let isUserNameAndPasswordCorrect : int ref = ref (0) in ();
-            let result : string ref = ref ((super#getField ((UserData.get_uSERNAME ()), userName, (UserData.get_pASSWORD ())))) in ();
-            let encryption : string ref = ref ((super#getField ((UserData.get_uSERNAME ()), userName, (EntryData.getInstance ())#eNCRYPTION))) in ();
+            let result : string ref = ref ((super#getField_j3 ((UserData.get_uSERNAME ()), userName, (UserData.get_pASSWORD ())))) in ();
+            let encryption : string ref = ref ((super#getField_j3 ((UserData.get_uSERNAME ()), userName, (EntryData.getInstance ())#eNCRYPTION))) in ();
             if ((!encryption <> (Obj.magic 0)) && ((String.compare !encryption ((self#stringUtil)#eMPTY_STRING)) != 0)) then begin
-                isUserNameAndPasswordCorrect := (String.compare !result (((Obj.obj (java_new "SuperCrypt" (Obj.repr (((Obj.obj (java_new "Integer" (Obj.repr (!encryption))))#intValue ())))))#encrypt (password))))
+                isUserNameAndPasswordCorrect := (String.compare !result (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))))#encrypt (password))))
             end else begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                    ignore ((Obj.magic logUtil)#putF ((("Command Success but login failed for user: " ^ userName) ^ " because user did not exist"), self, "login"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((("Command Success but login failed for user: " ^ userName) ^ " because user did not exist"), (Obj.magic self), "login"))
                 end;
                 raise (Java_return (Obj.repr ((GLOBALS2.get_lOGINFAILED ()))))
             end;
             if (!isUserNameAndPasswordCorrect = 0) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append (cOMMAND_SUCCESS_FOR_USER));
                     ignore (!stringBuffer#append (userName));
@@ -209,26 +225,26 @@ class userEntity () =
                     ignore (!stringBuffer#append (password));
                     ignore (!stringBuffer#append (eQUALS));
                     ignore (!stringBuffer#append (!result));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "login"))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "login"))
                 end;
                 raise (Java_return (Obj.repr ((GLOBALS2.get_lOGINSUCCESS ()))))
             end else begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append (cOMMAND_SUCCESS_BUT_LOGIN_FAILED));
                     ignore (!stringBuffer#append (userName));
                     ignore (!stringBuffer#append (iNVALID_PASSWORD_LABEL));
-                    ignore (!stringBuffer#append (((Obj.obj (java_new "SuperCrypt" (Obj.repr (((Obj.obj (java_new "Integer" (Obj.repr (!encryption))))#intValue ())))))#encrypt (password))));
+                    ignore (!stringBuffer#append (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))))#encrypt (password))));
                     ignore (!stringBuffer#append (nOT_EQUAL));
                     ignore (!stringBuffer#append (!result));
                     ignore (!stringBuffer#append (eND_QUOTES));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "login"))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "login"))
                 end;
                 raise (Java_return (Obj.repr ((GLOBALS2.get_lOGINFAILED ()))))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "login", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "login", e))
             end;
             "Error"
         end)
@@ -238,7 +254,7 @@ class userEntity () =
 
     method update ((userName : string), (updatedValues : java_hash_map)) : unit =
         begin
-        ignore (super#updateWhere ((UserData.get_uSERNAME ()), userName, updatedValues))
+        ignore (super#updateWhere_j3 ((UserData.get_uSERNAME ()), userName, updatedValues))
         end [@@warning "-7"]
     
 
@@ -257,9 +273,15 @@ class userEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
+        end [@@warning "-7"]
+    
+
+    method dropTable () : string =
+        begin
+        (super#dropTable ())
         end [@@warning "-7"]
 
     initializer

@@ -16,6 +16,7 @@
 (* package org.allbinary.graphics.canvas.transition.progress *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.canvas.Processor *)
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.graphics.paint.NullPaintable *)
@@ -37,13 +38,13 @@ class lazyProgressCanvas ((title : string), (backgroundBasicColor : BasicColor.b
     method end_ () : unit =
         begin
         (try
-            ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#eND_METHOD_NAME));
+            ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#eND_METHOD_NAME));
             ignore (self#endActual ());
             (self#set_paintable) ((self#gAUGE_PAINTABLE));
             ignore ((ImageCacheFactory.getInstance ())#runTask ());
             ignore ((ImageCacheFactory.getInstance ())#progressEnded ())
         with e -> begin
-            ignore ((self#logUtil)#putF ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#eND_METHOD_NAME))
+            ignore ((self#logUtil)#putF ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#eND_METHOD_NAME))
         end)
         end [@@warning "-7"]
     

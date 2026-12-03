@@ -30,7 +30,7 @@ class dynamicInitDb ((abeClientInformation : AbeClientInformationInterface.abeCl
     initializer
       begin
         ();
-        ignore (self#setHelper ((InitDbHelperFactory.getInstance (abeClientInformation))))
+        ignore (self#setHelper ((InitDbHelperFactory.getInstance_j1 (abeClientInformation))))
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)

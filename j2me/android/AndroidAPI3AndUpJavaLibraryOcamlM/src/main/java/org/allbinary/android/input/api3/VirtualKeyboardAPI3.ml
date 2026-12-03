@@ -30,10 +30,12 @@ let mAX_API : int ref = ref (2147483647)
 let get_mAX_API () = !mAX_API
 let set_mAX_API value' = mAX_API := value'
 let () = java_register_static "VirtualKeyboardAPI3.get_mAX_API" (fun _ -> Obj.repr (get_mAX_API ()))
+let () = java_register_static "VirtualKeyboardAPI3.set_mAX_API" (fun value' -> set_mAX_API (Obj.obj value'); Obj.repr ())
 let mIN_API : int ref = ref (3)
 let get_mIN_API () = !mIN_API
 let set_mIN_API value' = mIN_API := value'
 let () = java_register_static "VirtualKeyboardAPI3.get_mIN_API" (fun _ -> Obj.repr (get_mIN_API ()))
+let () = java_register_static "VirtualKeyboardAPI3.set_mIN_API" (fun value' -> set_mIN_API (Obj.obj value'); Obj.repr ())
 class virtualKeyboardAPI3 (activity_arg) =
   object (self)
     inherit VirtualKeyboard.virtualKeyboard ()
@@ -54,7 +56,7 @@ class virtualKeyboardAPI3 (activity_arg) =
 
     method onEvent : 'any1. 'any1 -> unit = fun (_eventObject) ->
         begin
-        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, self))
+        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, (Obj.magic self)))
         end [@@warning "-7-20"]
     
 
@@ -106,11 +108,11 @@ class virtualKeyboardAPI3 (activity_arg) =
         ();
         (* super(...) is the inherit clause *) ();
         activity <- Obj.repr (activity_arg);
-        showVirtualKeyboardRunnable <- (new ShowVirtualKeyboardRunnable.showVirtualKeyboardRunnable ((Obj.magic activity)));
-        hideVirtualKeyboardRunnable <- (new HideVirtualKeyboardRunnable.hideVirtualKeyboardRunnable ((Obj.magic activity)));
+        showVirtualKeyboardRunnable <- ((new ShowVirtualKeyboardRunnable.showVirtualKeyboardRunnable ((Obj.magic activity))) :> java_runnable);
+        hideVirtualKeyboardRunnable <- ((new HideVirtualKeyboardRunnable.hideVirtualKeyboardRunnable ((Obj.magic activity))) :> java_runnable);
         let virtualKeyboardEventHandler : VirtualKeyboardEventHandler.virtualKeyboardEventHandler ref = ref (((VirtualKeyboardEventHandler.getInstance ()) :> VirtualKeyboardEventHandler.virtualKeyboardEventHandler)) in ();
         ignore (!virtualKeyboardEventHandler#removeAllListeners ());
-        ignore (!virtualKeyboardEventHandler#addListenerInterface (self))
+        ignore (!virtualKeyboardEventHandler#addListenerInterface ((Obj.magic self)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "VirtualKeyboardAPI3" (fun arguments -> Obj.repr (new virtualKeyboardAPI3 (Obj.obj arguments)))

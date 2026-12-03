@@ -34,6 +34,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.smtp.info.StoreEmailInfo *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (orderHistory_arg : OrderHistory.orderHistory)) =
   object (self)
@@ -68,8 +70,8 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
     method notifyStoreAdmin () : unit =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Order Email", self, "emailStoreAdmin"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Order Email", (Obj.magic self), "emailStoreAdmin"))
             end;
             let adminEmailSubject : string ref = ref ((("Order " ^ java_string_of (Obj.repr ((orderHistory#getStatus ())))) ^ " Attempt")) in ();
             let adminEmailTextBody : string ref = ref (((("Order attempt: " ^ java_string_of (Obj.repr ((orderHistory#getId ())))) ^ " Preprocessing by: ") ^ java_string_of (Obj.repr ((user#getUserName ()))))) in ();
@@ -83,8 +85,8 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             ignore (!storeAdminUserEmailEventHandler#receiveEmailInfo (!userEmailEventNameData, !storeAdminEmailInfo));
             ignore (!adminUserEmailEventHandler#receiveEmailInfo (!userEmailEventNameData, !adminEmailInfo))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "emailAdmin", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "emailAdmin", e))
             end
         end)
         end
@@ -93,8 +95,8 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
     method notifyUser () : unit =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Email User", self, "notifyUser()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Email User", (Obj.magic self), "notifyUser()"))
             end;
             let subject : string ref = ref ((("Order " ^ java_string_of (Obj.repr ((orderHistory#getStatus ())))) ^ " Attempt")) in ();
             let textBody : string ref = ref (((("Order attempt: " ^ java_string_of (Obj.repr ((orderHistory#getId ())))) ^ " Preprocessing by: ") ^ java_string_of (Obj.repr ((user#getUserName ()))))) in ();
@@ -104,8 +106,8 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((UserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, !userEmailEventNameData, user)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
             ignore (!userEmailEventHandler#receiveEmailInfo (!userEmailEventNameData, !emailInfo))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "notifyUser", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "notifyUser", e))
             end;
             raise e
         end)

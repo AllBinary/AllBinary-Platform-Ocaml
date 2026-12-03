@@ -40,25 +40,25 @@ class paymentType ((basicPaymentType_arg : BasicPaymentType.basicPaymentType)) =
     
     
 
-    method getPaymentTransactionInterfaceFactoryInterface () : PaymentTransactionInterfaceFactoryInterface.paymentTransactionInterfaceFactoryInterface =
+    method getPaymentTransactionInterfaceFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
         if (paymentTransactionInterfaceFactoryInterface == (Obj.magic 0)) then begin
             raise (Failure ("PaymentTransactionInterfaceFactoryInterface is Null"))
         end;
-        (paymentTransactionInterfaceFactoryInterface :> PaymentTransactionInterfaceFactoryInterface.paymentTransactionInterfaceFactoryInterface)
+        (Obj.magic (paymentTransactionInterfaceFactoryInterface))
         end
     
 
-    method getPaymentProcessorInterfaceFactoryInterface () : PaymentProcessorInterfaceFactoryInterface.paymentProcessorInterfaceFactoryInterface =
+    method getPaymentProcessorInterfaceFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
         if (paymentProcessorInterfaceFactoryInterface == (Obj.magic 0)) then begin
             raise (Failure ("PaymentProcessorInterfaceFactoryInterface is Null"))
         end;
-        (paymentProcessorInterfaceFactoryInterface :> PaymentProcessorInterfaceFactoryInterface.paymentProcessorInterfaceFactoryInterface)
+        (Obj.magic (paymentProcessorInterfaceFactoryInterface))
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!vector#addAllList (((self#getBasicPaymentType ())#toVector ())));
@@ -68,14 +68,14 @@ class paymentType ((basicPaymentType_arg : BasicPaymentType.basicPaymentType)) =
         if (paymentProcessorInterfaceFactoryInterface != (Obj.magic 0)) then begin
             ignore (!vector#add ((java_get_class (Obj.repr paymentProcessorInterfaceFactoryInterface))))
         end;
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
     
 
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#putAll (((self#getBasicPaymentType ())#toHashMap ())));
+        ignore (let target : java_hashtable = Obj.magic (!hashMap) in let source : java_hashtable = Obj.magic (((self#getBasicPaymentType ())#toHashMap ())) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done);
         if (paymentTransactionInterfaceFactoryInterface != (Obj.magic 0)) then begin
             ignore (!hashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE ()))), (java_get_class (Obj.repr paymentTransactionInterfaceFactoryInterface))))
         end;
@@ -86,9 +86,9 @@ class paymentType ((basicPaymentType_arg : BasicPaymentType.basicPaymentType)) =
         end
     
 
-    method getBasicPaymentType () : BasicPaymentType.basicPaymentType =
+    method getBasicPaymentType : 'return. unit -> 'return = fun () ->
         begin
-        (basicPaymentType :> BasicPaymentType.basicPaymentType)
+        (Obj.magic (basicPaymentType))
         end
 
     initializer
@@ -100,7 +100,7 @@ class paymentType ((basicPaymentType_arg : BasicPaymentType.basicPaymentType)) =
         basicPaymentType <- basicPaymentType_arg;
         paymentTransactionInterfaceFactoryInterface <- (Obj.magic 0);
         paymentProcessorInterfaceFactoryInterface <- (Obj.magic 0);
-        ignore ((PaymentTypeUtil.getInstance ())#add (self))
+        ignore ((Obj.magic (java_call_static "PaymentTypeUtil.getInstance" (Obj.repr ())))#add ((Obj.magic self)))
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)

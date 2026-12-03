@@ -75,7 +75,7 @@ class topViewGameLayerBehavior ((maxGravityActionIndex_arg : int)) =
         begin
         if (not isJumpOver) then begin
             if (gravityActionIndex < maxGravityActionIndex) then begin
-                let acceleration2 : int ref = ref (((-((Obj.magic acceleration)#getForward ())) * accelerationMultiplier)) in ();
+                let acceleration2 : int ref = ref (((- ((Obj.magic acceleration)#getForward ())) * accelerationMultiplier)) in ();
                 ignore (((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ())#addint (!acceleration2));
                 ignore ((Obj.magic velocityProperties)#limitXYToForwardAndReverseMaxVelocity ());
                 gravityActionIndex <- gravityActionIndex + 1

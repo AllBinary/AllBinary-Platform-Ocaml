@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual timeIntervalActionScriptConditionInterface =
   object
-    method virtual getTimeDelayHelper : unit -> TimeDelayHelper.timeDelayHelper
+    method virtual getTimeDelayHelper : 'return . unit -> 'return
     method virtual log : unit -> unit
   end
 

@@ -26,6 +26,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.role.BasicUserRole *)
 (* import org.allbinary.business.user.role.BasicUserRoleData *)
 (* import org.allbinary.logic.java.bool.BooleanFactory *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class basicWeblisketSession (pageContext_arg) =
   object
@@ -45,9 +46,9 @@ class basicWeblisketSession (pageContext_arg) =
         end [@@warning "-20"]
     
 
-    method getRole () : BasicUserRole.basicUserRole =
+    method getRole : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic ((Obj.magic session)#getAttribute ((java_string_of (Obj.repr (BasicUserRoleData.get_nAME ())))))) :> BasicUserRole.basicUserRole)
+        (Obj.magic ((Obj.magic ((Obj.magic session)#getAttribute ((java_string_of (Obj.repr (BasicUserRoleData.get_nAME ()))))))))
         end
     
 
@@ -73,6 +74,11 @@ class basicWeblisketSession (pageContext_arg) =
         begin
         ignore ((Obj.magic session)#setAttribute ((WeblisketSessionData.get_aUTHENTICATED ()), (BooleanFactory.getInstance ())#tRUE_STRING))
         end
+
+    method setAuthenticated_j0 () : unit =
+        begin
+        ignore ((Obj.magic session)#setAttribute ((WeblisketSessionData.get_aUTHENTICATED ()), (BooleanFactory.getInstance ())#tRUE_STRING))
+        end
     
 
     method setAttempts ((value : int)) : unit =
@@ -95,7 +101,7 @@ class basicWeblisketSession (pageContext_arg) =
 
     method getWebAppPath () : string =
         begin
-        (Obj.magic ((Obj.magic session)#getAttribute ((org.get_allbinary ())#globals#gLOBALS2#wEBAPPPATH)))
+        (Obj.magic ((Obj.magic session)#getAttribute ((GLOBALS2.get_wEBAPPPATH ()))))
         end
     
 
@@ -141,7 +147,10 @@ class basicWeblisketSession (pageContext_arg) =
         end
     
 
-    (* Java overload setAuthenticated(BOOLEAN) is not converted: OCaml has one method per name *)
+    method setAuthenticated_j1 ((_value : bool)) : unit =
+        begin
+        ignore ((Obj.magic session)#setAttribute ((WeblisketSessionData.get_aUTHENTICATED ()), (BooleanFactory.getInstance ())#fALSE_STRING))
+        end
     
 
     method clear () : unit =

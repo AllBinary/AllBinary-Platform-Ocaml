@@ -34,10 +34,12 @@ let moduleManagementThread : java_thread ref = ref (((Obj.magic 0) :> java_threa
 let get_moduleManagementThread () = !moduleManagementThread
 let set_moduleManagementThread value' = moduleManagementThread := value'
 let () = java_register_static "InputAutomationBundleActivator.get_moduleManagementThread" (fun _ -> Obj.repr (get_moduleManagementThread ()))
+let () = java_register_static "InputAutomationBundleActivator.set_moduleManagementThread" (fun value' -> set_moduleManagementThread (Obj.obj value'); Obj.repr ())
 let bundleContext : Obj.t ref = ref ((Obj.repr (Obj.magic 0)))
 let get_bundleContext () = Obj.magic !bundleContext
 let set_bundleContext value' = bundleContext := Obj.repr value'
 let () = java_register_static "InputAutomationBundleActivator.get_bundleContext" (fun _ -> Obj.repr (get_bundleContext ()))
+let () = java_register_static "InputAutomationBundleActivator.set_bundleContext" (fun value' -> set_bundleContext (Obj.obj value'); Obj.repr ())
 
 let getBundleContext : 'return. unit -> 'return = fun () ->
         begin
@@ -59,13 +61,13 @@ class inputAutomationBundleActivator () =
         let bundleContext_arg = Obj.repr bundleContext_arg in
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#sTART));
-            bundleContext <- (Obj.magic bundleContext_arg);
-            moduleManagementThread := (Obj.obj (java_new "Thread" (Obj.repr ((Obj.obj (java_new "InputAutomationNewBundleRunnable" (Obj.repr (self))))))));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#sTART));
+            bundleContext := Obj.repr ((Obj.magic bundleContext_arg));
+            moduleManagementThread := (Obj.obj (java_new "Thread" (Obj.repr ((Obj.obj (java_new "InputAutomationNewBundleRunnable" (Obj.repr ((Obj.magic self)))))))));
             ignore (!moduleManagementThread#start ());
-            ignore (Obj.magic (java_call_static "InputAutomationJFrame.create" (Obj.repr (self))))
+            ignore (Obj.magic (java_call_static "InputAutomationJFrame.create" (Obj.repr ((Obj.magic self)))))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#sTART, e));
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sTART, e));
             raise e
         end)
         end [@@warning "-20"]
@@ -73,8 +75,8 @@ class inputAutomationBundleActivator () =
 
     method registerAsService () : unit =
         begin
-        ignore (OSGIActivatorUtil.registerAsService ((self#getBundleContext ()), (Obj.magic (java_call_static "InputAutomationServiceFactory.getInstance" (Obj.repr ()))), ("InputAutomationConfigurationModuleChangeListener"#getName ())));
-        ignore (OSGIActivatorUtil.registerAsService ((self#getBundleContext ()), (Obj.magic (java_call_static "InputAutomationServiceFactory.getInstance" (Obj.repr ()))), ("InputAutomationRobotChangeListener"#getName ())))
+        ignore (OSGIActivatorUtil.registerAsService_j3 ((self#getBundleContext ()), (Obj.magic (java_call_static "InputAutomationServiceFactory.getInstance" (Obj.repr ()))), "InputAutomationConfigurationModuleChangeListener"));
+        ignore (OSGIActivatorUtil.registerAsService_j3 ((self#getBundleContext ()), (Obj.magic (java_call_static "InputAutomationServiceFactory.getInstance" (Obj.repr ()))), "InputAutomationRobotChangeListener"))
         end
     
 
@@ -87,11 +89,11 @@ class inputAutomationBundleActivator () =
 
     method stop : 'any1. 'any1 -> unit = fun (_context) ->
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "stop"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "stop"));
         if ((Obj.magic (java_call_static "InputAutomationJFrame.getInstance" (Obj.repr ()))) != (Obj.magic 0)) then begin
             ignore (Obj.magic (java_call_static "InputAutomationJFrame.destroy" (Obj.repr ())))
         end else begin
-            ignore ((Obj.magic logUtil)#putF ("Nothing to stop", self, "stop"))
+            ignore ((Obj.magic logUtil)#putF ("Nothing to stop", (Obj.magic self), "stop"))
         end
         end [@@warning "-20"]
 

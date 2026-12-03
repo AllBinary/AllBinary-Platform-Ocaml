@@ -46,9 +46,9 @@ class motionRectangle (rectangle_arg) =
         end [@@warning "-20"]
     
 
-    method getPixelDeltaVector () : BasicArrayList.basicArrayList =
+    method getPixelDeltaVector : 'return. unit -> 'return = fun () ->
         begin
-        (pixelDeltaVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (pixelDeltaVector))
         end
     
 

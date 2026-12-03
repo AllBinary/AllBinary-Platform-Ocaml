@@ -96,11 +96,12 @@ class imageJ2SERotationUtil () =
         end [@@warning "-20"]
     
 
-    method createSpriteImage : 'return. _ -> 'return = fun (bufferedImageArray) ->
+    method createSpriteImage : 'any1 'return. 'any1 -> 'return = fun (bufferedImageArray) ->
+        let bufferedImageArray = Obj.repr bufferedImageArray in
         begin
         let columns : int ref = ref (9) in ();
         let rows : int ref = ref (0) in ();
-        let size : int ref = ref ((Array.length bufferedImageArray)) in ();
+        let size : int ref = ref ((Array.length (Obj.magic bufferedImageArray))) in ();
         if (!size < !columns) then begin
             columns := !size
         end;
@@ -108,7 +109,7 @@ class imageJ2SERotationUtil () =
         if ((!size mod !columns) <> 0) then begin
             rows := !rows + 1
         end;
-        let firstBufferedImage : Obj.t ref = ref ((Obj.repr bufferedImageArray.(0))) in ();
+        let firstBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic bufferedImageArray).(0))) in ();
         let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create ((((Obj.magic !firstBufferedImage)#getWidth ((Obj.magic 0))) * !columns), (((Obj.magic !firstBufferedImage)#getHeight ((Obj.magic 0))) * !rows))))) in ();
         let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !bufferedImage)#createGraphics ()))) in ();
         let columnIndex : int ref = ref (0) in ();
@@ -119,13 +120,13 @@ class imageJ2SERotationUtil () =
                 rowIndex := !rowIndex + 1;
                 columnIndex := 0
             end;
-            nextBufferedImage := Obj.repr (bufferedImageArray.(index));
+            nextBufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
             ignore ((Obj.magic !g)#drawImage ((Obj.magic !nextBufferedImage), (((Obj.magic !nextBufferedImage)#getWidth ((Obj.magic 0))) * !columnIndex), (((Obj.magic !nextBufferedImage)#getHeight ((Obj.magic 0))) * !rowIndex), ((Obj.magic !nextBufferedImage)#getWidth ((Obj.magic 0))), ((Obj.magic !nextBufferedImage)#getHeight ((Obj.magic 0))), (Obj.magic 0)));
             columnIndex := !columnIndex + 1
         done;
         ignore ((Obj.magic !g)#dispose ());
         (Obj.magic ((Obj.magic !bufferedImage)))
-        end
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -142,9 +143,9 @@ let instance = (new imageJ2SERotationUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageJ2SERotationUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageJ2SERotationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

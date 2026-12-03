@@ -23,6 +23,7 @@ let instance : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)
 let get_instance () = !instance
 let set_instance value' = instance := value'
 let () = java_register_static "RaceGameStateFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "RaceGameStateFactory.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class raceGameStateFactory () =
   object
     val mutable sTART_GAME_STATE : GameState.gameState = (Obj.magic 0)
@@ -45,12 +46,12 @@ class raceGameStateFactory () =
   end
 let () = java_register_constructor "RaceGameStateFactory" (fun arguments -> Obj.repr (new raceGameStateFactory (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !instance) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            instance := (new raceGameStateFactory ())
+            instance := (Obj.repr ((new raceGameStateFactory ())))
         end;
-        (Obj.magic !instance)
+        (Obj.magic ((Obj.magic !instance)))
         end
 let () = java_register_static "RaceGameStateFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

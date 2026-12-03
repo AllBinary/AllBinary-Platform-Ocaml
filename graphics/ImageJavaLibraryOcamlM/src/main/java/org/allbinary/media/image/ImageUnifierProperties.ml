@@ -34,13 +34,13 @@ class imageUnifierProperties () =
 
     method getWidth () : int =
         begin
-        (((self#getColumns ())#intValue ()) * (((self#getImageUnifierCell ())#getWidth ())#intValue ()))
+        ((self#getColumns ()) * (java_int_value (Obj.repr ((self#getImageUnifierCell ())#getWidth ()))))
         end
     
 
     method getHeight () : int =
         begin
-        (((self#getRows ())#intValue ()) * (((self#getImageUnifierCell ())#getHeight ())#intValue ()))
+        ((self#getRows ()) * (java_int_value (Obj.repr ((self#getImageUnifierCell ())#getHeight ()))))
         end
     
 
@@ -68,9 +68,9 @@ class imageUnifierProperties () =
         end
     
 
-    method getImageUnifierCell () : ImageUnifierCell.imageUnifierCell =
+    method getImageUnifierCell : 'return. unit -> 'return = fun () ->
         begin
-        (imageUnifierCell :> ImageUnifierCell.imageUnifierCell)
+        (Obj.magic (imageUnifierCell))
         end
     
 

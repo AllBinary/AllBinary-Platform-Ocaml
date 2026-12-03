@@ -20,6 +20,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.servlet.jsp.JspTagException *)
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class userNameOrderHistoryTag () =
   object (self)
@@ -43,7 +44,7 @@ class userNameOrderHistoryTag () =
             ignore (self#setName ("Range Order History View"));
             ignore (self#setObjectFile ("views.admin.orderhistory.UserNameOrderHistoryView"));
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ()
                 end else begin
                     raise (Failure (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ()))))))

@@ -64,9 +64,51 @@ class bufferedWriterUtil () =
         end;
         (self#write ((Obj.magic !abFile), data))
         end
+
+    method overwrite_j2_String_String ((path : string), (data : string)) : unit =
+        begin
+        let abFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) in ();
+        if ((Obj.magic !abFile)#exists ()) then begin
+            ignore ((Obj.magic logUtil)#putF ((rEMOVING_OLD ^ path), (Obj.magic self), commonStrings#cREATE));
+            ignore ((Obj.magic !abFile)#delete ())
+        end else begin
+            let name : string ref = ref (((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#removeNameFromPath (path))) in ();
+            let abFileDirectory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!name)))))) in ();
+            if ((Obj.magic !abFileDirectory)#exists ()) then begin
+                ()
+            end else begin
+                let stringBuilder : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((!stringBuilder#append (commonStrings#cREATE))#append (commonLabels#cOLON_SEP))#append (!name)))), (Obj.magic self), commonStrings#cREATE));
+                let result : bool ref = ref (((Obj.magic !abFileDirectory)#mkdirs ())) in ();
+                ignore (!stringBuilder#delete (0, (!stringBuilder#length ())));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((!stringBuilder#append (commonLabels#rESULT_))#appendboolean (!result)))), (Obj.magic self), commonStrings#cREATE))
+            end
+        end;
+        (self#write ((Obj.magic !abFile), data))
+        end
     
 
-    (* Java overload overwrite(AbFile, String) is not converted: OCaml has one method per name *)
+    method overwrite_j2_AbFile_String : 'any1. 'any1 * string -> unit = fun (abFile, (data : string)) ->
+        let abFile = Obj.repr abFile in
+        begin
+        if ((Obj.magic abFile)#exists ()) then begin
+            ignore ((Obj.magic logUtil)#putF ((rEMOVING_OLD ^ java_string_of (Obj.repr (((Obj.magic abFile)#getPath ())))), (Obj.magic self), commonStrings#cREATE));
+            ignore ((Obj.magic abFile)#delete ())
+        end else begin
+            let name : string ref = ref (((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#removeNameFromPath (((Obj.magic abFile)#getAbsolutePath ())))) in ();
+            let abFileDirectory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!name)))))) in ();
+            if ((Obj.magic !abFileDirectory)#exists ()) then begin
+                ()
+            end else begin
+                let stringBuilder : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((!stringBuilder#append (commonStrings#cREATE))#append (commonLabels#cOLON_SEP))#append (!name)))), (Obj.magic self), commonStrings#cREATE));
+                let result : bool ref = ref (((Obj.magic !abFileDirectory)#mkdirs ())) in ();
+                ignore (!stringBuilder#delete (0, (!stringBuilder#length ())));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((!stringBuilder#append (commonLabels#rESULT_))#appendboolean (!result)))), (Obj.magic self), commonStrings#cREATE))
+            end
+        end;
+        (self#write ((Obj.magic abFile), data))
+        end [@@warning "-20"]
     
 
     method write : 'any1. 'any1 * string -> unit = fun (abFile, (data : string)) ->

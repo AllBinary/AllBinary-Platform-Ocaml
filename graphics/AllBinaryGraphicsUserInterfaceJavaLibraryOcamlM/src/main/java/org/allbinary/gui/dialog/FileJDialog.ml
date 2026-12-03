@@ -20,6 +20,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.thread.ARunnable *)
 (* import java.io.File *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import java.awt.EventQueue *)
+(* import java.awt.Frame *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.JDialog *)
+(* import javax.swing.JFileChooser *)
+(* import javax.swing.JFrame *)
+(* import javax.swing.WindowConstants *)
 
 class fileJDialog () =
   object (self)
@@ -47,7 +55,7 @@ class fileJDialog () =
     method initComponents () : unit =
         begin
         jFileChooser1 <- Obj.repr ((new JFileChooser.jFileChooser ()));
-        ignore (self#setDefaultCloseOperation ((javax.get_swing ())#windowConstants#dISPOSE_ON_CLOSE));
+        ignore (self#setDefaultCloseOperation ((WindowConstants.get_dISPOSE_ON_CLOSE ())));
         ignore ((Obj.magic jFileChooser1)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
@@ -60,8 +68,8 @@ class fileJDialog () =
         end)));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((self#getContentPane ()))))) in ();
         ignore ((self#getContentPane ())#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((org.get_jdesktop ())#layout#groupLayout#tRAILING, (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ((org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))#add ((Obj.magic jFileChooser1), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addContainerGap ())))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#add ((Obj.magic jFileChooser1), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, 357, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addContainerGap ((org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))));
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ((Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))#add ((Obj.magic jFileChooser1), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addContainerGap ())))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#add ((Obj.magic jFileChooser1), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, 357, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addContainerGap ((Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))));
         ignore (self#pack ())
         end [@@warning "-7"]
     
@@ -110,7 +118,7 @@ let () = java_register_constructor "FileJDialog" (fun arguments -> Obj.repr (new
 
 let main ((_args : string array)) : unit =
         begin
-        ignore ((java.get_awt ())#eventQueue#invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((object (self)
             inherit ARunnable.aRunnable () as super
             
 

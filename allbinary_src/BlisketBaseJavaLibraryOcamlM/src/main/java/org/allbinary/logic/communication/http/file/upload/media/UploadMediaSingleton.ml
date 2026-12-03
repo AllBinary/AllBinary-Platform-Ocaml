@@ -26,11 +26,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.media.MediaIOUtil *)
 (* import org.allbinary.logic.visual.media.MediaTypeData *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-let uploadMedia = ref ((Obj.magic 0))
-let get_uploadMedia () = !uploadMedia
-let set_uploadMedia value' = uploadMedia := value'
+let uploadMedia : Obj.t ref = ref ((Obj.repr (Obj.magic 0)))
+let get_uploadMedia () = Obj.magic !uploadMedia
+let set_uploadMedia value' = uploadMedia := Obj.repr value'
 let () = java_register_static "UploadMediaSingleton.get_uploadMedia" (fun _ -> Obj.repr (get_uploadMedia ()))
+let () = java_register_static "UploadMediaSingleton.set_uploadMedia" (fun value' -> set_uploadMedia (Obj.obj value'); Obj.repr ())
 class uploadMediaSingleton () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -70,21 +73,40 @@ class uploadMediaSingleton () =
         begin
         ((self#isReaderMedia (mediaFileType, aMediaType)) && (self#isWriterMedia (mediaFileType, aMediaType)))
         end
+
+    method isMedia_j2 ((mediaFileType : string), (aMediaType : string)) : bool =
+        begin
+        ((self#isReaderMedia (mediaFileType, aMediaType)) && (self#isWriterMedia (mediaFileType, aMediaType)))
+        end
     
 
     method isReaderMedia ((mediaFileType : string), (aMediaType : string)) : bool =
         begin
-        (self#isMedia (mediaFileType, aMediaType, readerFileTypesHashMap))
+        (self#isMedia_j3 (mediaFileType, aMediaType, readerFileTypesHashMap))
         end
     
 
     method isWriterMedia ((mediaFileType : string), (aMediaType : string)) : bool =
         begin
-        (self#isMedia (mediaFileType, aMediaType, writerFileTypesHashMap))
+        (self#isMedia_j3 (mediaFileType, aMediaType, writerFileTypesHashMap))
         end
     
 
-    (* Java overload isMedia(String, String, HashMap) is not converted: OCaml has one method per name *)
+    method isMedia_j3 ((mediaFileType : string), (aMediaType : string), (hashMap : java_hash_map)) : bool =
+        try
+        begin
+        if (hashMap#containsKey (mediaFileType)) then begin
+            let mediaType : string ref = ref ((Obj.magic (hashMap#get (mediaFileType)))) in ();
+            if ((String.compare !mediaType (aMediaType)) == 0) then begin
+                raise (Java_return (Obj.repr (true)))
+            end else begin
+                raise (Java_return (Obj.repr (false)))
+            end
+        end else begin
+            raise (Java_return (Obj.repr (false)))
+        end
+        end
+        with Java_return value -> Obj.obj value
 
     initializer
       begin
@@ -114,24 +136,24 @@ class uploadMediaSingleton () =
         for index = 0 to (Array.length !writerFileTypes) - 1 do
             ignore (writerFileTypesHashMap#put (!writerFileTypes.(index), !rESIZABLE_MEDIA))
         done;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("Supported Media Readers: "));
             ignore (!stringBuffer#append ((java_string_of (Obj.repr readerFileTypesHashMap))));
             ignore (!stringBuffer#append (" Writers: "));
             ignore (!stringBuffer#append ((java_string_of (Obj.repr writerFileTypesHashMap))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]
 let () = java_register_constructor "UploadMediaSingleton" (fun arguments -> Obj.repr (new uploadMediaSingleton (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        if (!uploadMedia == (Obj.magic 0)) then begin
-            uploadMedia := (new uploadMediaSingleton ())
+        if ((Obj.magic !uploadMedia) == (Obj.magic 0)) then begin
+            uploadMedia := Obj.repr ((new uploadMediaSingleton ()))
         end;
-        !uploadMedia
+        (Obj.magic ((Obj.magic !uploadMedia)))
         end
 let () = java_register_static "UploadMediaSingleton.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

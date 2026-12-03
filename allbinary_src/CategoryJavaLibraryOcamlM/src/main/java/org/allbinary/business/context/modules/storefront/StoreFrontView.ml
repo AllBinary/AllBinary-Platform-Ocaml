@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeFrontView ((storeFrontInterface_arg : StoreFrontInterface.storeFrontInterface)) =
   object (self)
@@ -47,7 +49,7 @@ class storeFrontView ((storeFrontInterface_arg : StoreFrontInterface.storeFrontI
         ignore (!hashMap#put (!storeFrontData#cURRENTHOSTNAME, (storeFrontInterface#getCurrentHostName ())));
         ignore (!hashMap#put (!storeFrontData#cURRENTHOSTNAMEPATH, (storeFrontInterface#getCurrentHostNamePath ())));
         ignore (!hashMap#put ((BasketData.get_nAME ()), (storeFrontInterface#getBasketName ())));
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), !storeFrontData#nAME, !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), !storeFrontData#nAME, !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 
@@ -56,9 +58,9 @@ class storeFrontView ((storeFrontInterface_arg : StoreFrontInterface.storeFrontI
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (("Constructing: StoreFrontView for: " ^ (storeFrontInterface_arg#getName ())), self, !commonStrings#gET_INSTANCE))
+            ignore ((Obj.magic logUtil)#putF (("Constructing: StoreFrontView for: " ^ (storeFrontInterface_arg#getName ())), (Obj.magic self), !commonStrings#gET_INSTANCE))
         end;
         storeFrontInterface <- storeFrontInterface_arg
       end

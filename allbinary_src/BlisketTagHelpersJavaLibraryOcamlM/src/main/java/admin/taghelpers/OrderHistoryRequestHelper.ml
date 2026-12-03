@@ -31,6 +31,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory *)
 (* import org.allbinary.string.CommonPhoneStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class orderHistoryRequestHelper ((_hashMap : java_hash_map), pageContext) =
   object (self)
@@ -76,21 +78,68 @@ class orderHistoryRequestHelper ((_hashMap : java_hash_map), pageContext) =
             end;
             let success : string ref = ref (("Status successfully set to: " ^ status)) in ();
             ignore ((OrderHistoryEntityFactory.getInstance ())#setStatus (id, status));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Success", self, "setOrderStatus()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Success", (Obj.magic self), "setOrderStatus()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to set order status") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "setOrderStatus()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setOrderStatus()", e))
+            end;
+            !error
+        end)
+        end [@@warning "-7"]
+
+    method setOrderStatus_j0 () : string =
+        begin
+        (try
+            if ((String.compare groupId ((CommonPhoneStrings.getInstance ())#zERO)) != 0) then begin
+                if ((OrderItemsEntityFactory.getInstance ())#isEverythingShipped (id)) then begin
+                    status <- (OrderHistoryData.get_sHIPPED ())
+                end else begin
+                    status <- (OrderHistoryData.get_pARTIALLYSHIPPED ())
+                end
+            end;
+            let success : string ref = ref (("Status successfully set to: " ^ status)) in ();
+            ignore ((OrderHistoryEntityFactory.getInstance ())#setStatus (id, status));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Success", (Obj.magic self), "setOrderStatus()"))
+            end;
+            !success
+        with e -> begin
+            let error : string ref = ref ("Failed to set order status") in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setOrderStatus()", e))
             end;
             !error
         end)
         end [@@warning "-7"]
     
 
-    (* Java overload setOrderStatus(String) is not converted: OCaml has one method per name *)
+    method setOrderStatus_j1 ((newStatus : string)) : string =
+        let newStatus = ref newStatus in
+        begin
+        (try
+            if (!newStatus = (Obj.magic 0)) then begin
+                newStatus := status
+            end;
+            let success : string ref = ref (("Status successfully set to: " ^ !newStatus)) in ();
+            ignore ((OrderHistoryEntityFactory.getInstance ())#setStatus (id, !newStatus));
+            let orderHistory : OrderHistory.orderHistory ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrder (id)) :> OrderHistory.orderHistory)) in ();
+            ignore ((new OrderStatusEmail.orderStatusEmail (abeClientInformation, !orderHistory))#process ());
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Success", (Obj.magic self), "setOrderStatus()"))
+            end;
+            !success
+        with e -> begin
+            let error : string ref = ref ("Failed to view order table") in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setOrderStatus(newStatus)", e))
+            end;
+            !error
+        end)
+        end [@@warning "-7"]
 
     initializer
       begin

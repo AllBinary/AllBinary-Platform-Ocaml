@@ -108,9 +108,9 @@ class raceTrackData ((id_arg : int), (cellWidth_arg : int), (cellHeight_arg : in
         end
     
 
-    method getOverPassGeographicMapCellPositionArray () : CellPosition.cellPosition array =
+    method getOverPassGeographicMapCellPositionArray : 'return. unit -> 'return = fun () ->
         begin
-        overPassGeographicMapCellPositionArray
+        (Obj.magic (overPassGeographicMapCellPositionArray))
         end
     
 

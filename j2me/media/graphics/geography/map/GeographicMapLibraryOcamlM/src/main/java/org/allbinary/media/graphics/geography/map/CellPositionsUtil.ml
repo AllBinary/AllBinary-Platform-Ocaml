@@ -31,7 +31,7 @@ class cellPositionsUtil () =
     method set_surroundArray value' = surroundArray <- value'
     
 
-    method getAll : 'any1 'any2 'any5. 'any1 * 'any2 * int * int * 'any5 -> BasicArrayList.basicArrayList = fun (geographicMapInterface, topRightGeographicMapCellPosition, (columns : int), (rows : int), reusableList) ->
+    method getAll : 'any1 'any2 'any5 'return. 'any1 * 'any2 * int * int * 'any5 -> 'return = fun (geographicMapInterface, topRightGeographicMapCellPosition, (columns : int), (rows : int), reusableList) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         let topRightGeographicMapCellPosition = Obj.repr topRightGeographicMapCellPosition in
         let reusableList = Obj.repr reusableList in
@@ -50,12 +50,12 @@ class cellPositionsUtil () =
                 ignore ((Obj.magic reusableList)#add (!geographicMapCellPosition))
             done
         done;
-        ((Obj.magic reusableList) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic reusableList)))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getAllSurrounding : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> BasicArrayList.basicArrayList = fun (geographicMapInterface, occupyList, reusableList) ->
+    method getAllSurrounding : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (geographicMapInterface, occupyList, reusableList) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         let occupyList = Obj.repr occupyList in
         let reusableList = Obj.repr reusableList in
@@ -71,11 +71,11 @@ class cellPositionsUtil () =
                 end
             done
         done;
-        ((Obj.magic reusableList) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic reusableList)))
         end [@@warning "-20"]
     
 
-    method getAllSurroundingAt : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> BasicArrayList.basicArrayList = fun (geographicMapInterface, layerGeographicMapCellPosition, reusableSurroundingList) ->
+    method getAllSurroundingAt : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (geographicMapInterface, layerGeographicMapCellPosition, reusableSurroundingList) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         let layerGeographicMapCellPosition = Obj.repr layerGeographicMapCellPosition in
         let reusableSurroundingList = Obj.repr reusableSurroundingList in
@@ -93,13 +93,13 @@ class cellPositionsUtil () =
                 ignore ((Obj.magic reusableSurroundingList)#add (!geographicMapCellPosition))
             end
         done;
-        ((Obj.magic reusableSurroundingList) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic reusableSurroundingList)))
         end [@@warning "-20"]
 
     initializer
       begin
         reusableSingleThreadedSurroundingList <- ((new BasicArrayListS.basicArrayListS (8)) :> BasicArrayList.basicArrayList);
-        surroundArray <- [| [| (-1); (-1) |]; [| 0; (-1) |]; [| 1; (-1) |]; [| (-1); 1 |]; [| 0; 1 |]; [| 1; 1 |]; [| 1; 0 |]; [| (-1); 0 |] |];
+        surroundArray <- [| [| (- 1); (- 1) |]; [| 0; (- 1) |]; [| 1; (- 1) |]; [| (- 1); 1 |]; [| 0; 1 |]; [| 1; 1 |]; [| 1; 0 |]; [| (- 1); 0 |] |];
         ()
       end
   end
@@ -109,9 +109,9 @@ let instance = (new cellPositionsUtil ())
 let get_instance () = instance
 let () = java_register_static "CellPositionsUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "CellPositionsUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

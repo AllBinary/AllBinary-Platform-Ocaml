@@ -29,10 +29,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.control.search.SearchData *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class staticPagesEntity () =
   object (self)
-    inherit AbSqlBean.abSqlBean ((new StaticPagesDbInitInfo.staticPagesDbInitInfo ())) as super
+    inherit AbSqlBean.abSqlBean (((new StaticPagesDbInitInfo.staticPagesDbInitInfo ()) : StaticPagesDbInitInfo.staticPagesDbInitInfo :> DbConnectionInfo.dbConnectionInfo)) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -50,12 +52,12 @@ class staticPagesEntity () =
         begin
         (try
             ignore (super#insert ((Obj.magic values)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, iNSERT))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, iNSERT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
@@ -66,14 +68,14 @@ class staticPagesEntity () =
         let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!whereHashMap#put ((StoreFrontData.getInstance ())#nAME, store));
         ignore (!whereHashMap#put (basicItemData#kEYWORDS, keywords));
-        let file : string ref = ref ((super#getField (!whereHashMap, (SearchData.get_pAGE ())))) in ();
+        let file : string ref = ref ((super#getField_j2 (!whereHashMap, (SearchData.get_pAGE ())))) in ();
         !file
         end [@@warning "-7"]
     
 
     method delete ((keywords : string)) : unit =
         begin
-        ignore (super#deleteWhere (basicItemData#kEYWORDS, keywords))
+        ignore (super#deleteWhere_j2 (basicItemData#kEYWORDS, keywords))
         end [@@warning "-7"]
     
 
@@ -86,7 +88,7 @@ class staticPagesEntity () =
 
     method update ((updatedValues : java_hash_map)) : unit =
         begin
-        ignore (super#updateWhere (basicItemData#kEYWORDS, (Obj.magic (updatedValues#get (basicItemData#kEYWORDS))), updatedValues))
+        ignore (super#updateWhere_j3 (basicItemData#kEYWORDS, (Obj.magic (updatedValues#get (basicItemData#kEYWORDS))), updatedValues))
         end [@@warning "-7"]
     
 
@@ -98,7 +100,7 @@ class staticPagesEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
         end [@@warning "-7"]

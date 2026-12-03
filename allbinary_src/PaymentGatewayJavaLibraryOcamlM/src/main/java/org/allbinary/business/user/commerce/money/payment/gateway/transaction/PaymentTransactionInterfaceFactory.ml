@@ -22,16 +22,39 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class paymentTransactionInterfaceFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
     
 
-    (* Java overload getInstance(OrderHistory) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (orderReview) ->
+        let orderReview = Obj.repr orderReview in
+        try
+        begin
+        (try
+            let gatewayName : string ref = ref (((Obj.magic orderReview)#getPaymentMethod ())) in ();
+            if (!gatewayName <> (Obj.magic 0)) then begin
+                let paymentType : PaymentType.paymentType ref = ref ((((PaymentTypeUtil.getInstance ())#get (!gatewayName)) :> PaymentType.paymentType)) in ();
+                let paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface.paymentTransactionInterfaceFactoryInterface ref = ref (((!paymentType#getPaymentTransactionInterfaceFactoryInterface ()) :> PaymentTransactionInterfaceFactoryInterface.paymentTransactionInterfaceFactoryInterface)) in ();
+                let paymentTransactionInterface : PaymentTransactionInterface.paymentTransactionInterface ref = ref (((!paymentTransactionInterfaceFactoryInterface#getInstance ((Obj.magic orderReview))) :> PaymentTransactionInterface.paymentTransactionInterface)) in ();
+                raise (Java_return (Obj.repr (!paymentTransactionInterface)))
+            end;
+            raise (Failure ((("Failed to create PaymentTransactionInterface: " ^ "GatewayName is: ") ^ !gatewayName)))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
+                let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+                ignore ((Obj.magic logUtil)#put ("Failed to generate test data", (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            end;
+            raise e
+        end)
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
 
     initializer
       begin
@@ -46,9 +69,9 @@ let instance = (new paymentTransactionInterfaceFactory ())
 let get_instance () = instance
 let () = java_register_static "PaymentTransactionInterfaceFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PaymentTransactionInterfaceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

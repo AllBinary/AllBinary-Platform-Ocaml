@@ -27,9 +27,10 @@ class virtual orderItemsEntityInterface =
     inherit BasicDataTableInterface.basicDataTableInterface
     method virtual setStatus : string * string * string -> unit
     method virtual isEverythingShipped : string -> bool
-    method virtual getBasketReview : string -> BasketReview.basketReview
+    method virtual getBasketReview : 'return . string -> 'return
     method virtual insert : 'any2 . string * 'any2 -> unit
-    (* Java overload insert(BasicArrayList) is not converted: OCaml has one method per name *)
+    method virtual insert_j2 : 'any2 . string * 'any2 -> unit
+    method virtual insert_j1 : 'any1 . 'any1 -> unit
   end
 
 

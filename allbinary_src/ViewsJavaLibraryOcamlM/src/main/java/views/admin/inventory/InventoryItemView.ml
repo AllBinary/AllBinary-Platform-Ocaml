@@ -43,11 +43,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.apache.commons.fileupload.FileItem *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let tYPE_ID : int ref = ref (10)
 let get_tYPE_ID () = !tYPE_ID
 let set_tYPE_ID value' = tYPE_ID := value'
 let () = java_register_static "InventoryItemView.get_tYPE_ID" (fun _ -> Obj.repr (get_tYPE_ID ()))
+let () = java_register_static "InventoryItemView.set_tYPE_ID" (fun value' -> set_tYPE_ID (Obj.obj value'); Obj.repr ())
 class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
     inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
@@ -97,13 +100,13 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
                 let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();
                 mediaData <- (MediaData.get (((Obj.magic !pathData)#getExtension (imageFileName))));
                 imageFileName <- (!pathUtil#getWithoutExtension (imageFileName));
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append ("Uploaded File Data: "));
                     ignore (!stringBuffer#append (imageFileName));
                     ignore (!stringBuffer#append (" Extension: "));
                     ignore (!stringBuffer#append ((mediaData#getName ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "getFormData()"))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getFormData()"))
                 end
             end
         end;
@@ -124,9 +127,9 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
         end [@@warning "-7"]
     
 
-    method getItemInterface () : ItemInterface.itemInterface =
+    method getItemInterface : 'return. unit -> 'return = fun () ->
         begin
-        (itemInterface :> ItemInterface.itemInterface)
+        (Obj.magic (itemInterface))
         end [@@warning "-7"]
     
 
@@ -136,8 +139,8 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
             (self#addDomNodeInterfaces ());
             (super#view ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)

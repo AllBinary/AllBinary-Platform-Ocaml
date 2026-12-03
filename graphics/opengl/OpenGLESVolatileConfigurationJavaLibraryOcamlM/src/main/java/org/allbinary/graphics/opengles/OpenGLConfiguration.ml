@@ -32,6 +32,7 @@ let instance : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)
 let get_instance () = !instance
 let set_instance value' = instance := value'
 let () = java_register_static "OpenGLConfiguration.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "OpenGLConfiguration.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class openGLConfiguration () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -70,26 +71,26 @@ class openGLConfiguration () =
         if ((ChangedGameFeatureListener.getInstance ())#isChangedFeature ((MainFeatureFactory.getInstance ())#sTATIC)) then begin
             if (self#isOpenGL ()) then begin
                 if (not (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Turning on OpenGL", self, commonStrings#iNIT));
+                    ignore ((Obj.magic logUtil)#putF ("Turning on OpenGL", (Obj.magic self), commonStrings#iNIT));
                     ignore (!features#addDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL));
-                    ignore ((Obj.magic logUtil)#putF (("Using OpenGL Type Feature: " ^ java_string_of (Obj.repr ((self#getType ())))), self, commonStrings#iNIT));
+                    ignore ((Obj.magic logUtil)#putF (("Using OpenGL Type Feature: " ^ java_string_of (Obj.repr ((self#getType ())))), (Obj.magic self), commonStrings#iNIT));
                     ignore (!features#addDefault ((self#getType ())));
-                    ignore ((Obj.magic logUtil)#putF (("Using OpenGL ImageColor Feature: " ^ java_string_of (Obj.repr ((self#getImageColor ())))), self, commonStrings#iNIT));
+                    ignore ((Obj.magic logUtil)#putF (("Using OpenGL ImageColor Feature: " ^ java_string_of (Obj.repr ((self#getImageColor ())))), (Obj.magic self), commonStrings#iNIT));
                     ignore (!features#addDefault ((self#getImageColor ())));
-                    ignore ((Obj.magic logUtil)#putF (("Using OpenGL Color Feature: " ^ java_string_of (Obj.repr ((self#getColor ())))), self, commonStrings#iNIT));
+                    ignore ((Obj.magic logUtil)#putF (("Using OpenGL Color Feature: " ^ java_string_of (Obj.repr ((self#getColor ())))), (Obj.magic self), commonStrings#iNIT));
                     ignore (!features#addDefault ((self#getColor ())));
-                    ignore ((Obj.magic logUtil)#putF (("Using OpenGL Version Selector Feature: " ^ java_string_of (Obj.repr ((self#getVersionSelector ())))), self, commonStrings#iNIT));
+                    ignore ((Obj.magic logUtil)#putF (("Using OpenGL Version Selector Feature: " ^ java_string_of (Obj.repr ((self#getVersionSelector ())))), (Obj.magic self), commonStrings#iNIT));
                     ignore (!features#addDefault ((self#getVersionSelector ())))
                 end
             end else begin
-                ignore ((Obj.magic logUtil)#putF ("OpenGL is Off", self, commonStrings#iNIT))
+                ignore ((Obj.magic logUtil)#putF ("OpenGL is Off", (Obj.magic self), commonStrings#iNIT))
             end
         end else begin
             if ((self#isOpenGL ()) && (not (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", self, commonStrings#iNIT))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", (Obj.magic self), commonStrings#iNIT))))
             end
         end;
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr self)), self, commonStrings#iNIT))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr self)), (Obj.magic self), commonStrings#iNIT))))
         end
     
 
@@ -173,9 +174,9 @@ class openGLConfiguration () =
         end [@@warning "-20"]
     
 
-    method getImageColor () : OpenGLFeature.openGLFeature =
+    method getImageColor : 'return. unit -> 'return = fun () ->
         begin
-        (imageColor :> OpenGLFeature.openGLFeature)
+        (Obj.magic (imageColor))
         end
     
 
@@ -186,9 +187,9 @@ class openGLConfiguration () =
         end [@@warning "-20"]
     
 
-    method getColor () : OpenGLFeature.openGLFeature =
+    method getColor : 'return. unit -> 'return = fun () ->
         begin
-        (color :> OpenGLFeature.openGLFeature)
+        (Obj.magic (color))
         end
     
 
@@ -199,9 +200,9 @@ class openGLConfiguration () =
         end [@@warning "-20"]
     
 
-    method getVersionSelector () : OpenGLFeature.openGLFeature =
+    method getVersionSelector : 'return. unit -> 'return = fun () ->
         begin
-        (versionSelector :> OpenGLFeature.openGLFeature)
+        (Obj.magic (versionSelector))
         end
     
 
@@ -212,9 +213,9 @@ class openGLConfiguration () =
         end [@@warning "-20"]
     
 
-    method getType () : OpenGLFeature.openGLFeature =
+    method getType : 'return. unit -> 'return = fun () ->
         begin
-        (type_ :> OpenGLFeature.openGLFeature)
+        (Obj.magic (type_))
         end
     
 
@@ -250,12 +251,12 @@ class openGLConfiguration () =
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLConfiguration" (fun arguments -> Obj.repr (new openGLConfiguration (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !instance) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            instance := (new openGLConfiguration ())
+            instance := (Obj.repr ((new openGLConfiguration ())))
         end;
-        (Obj.magic !instance)
+        (Obj.magic ((Obj.magic !instance)))
         end
 let () = java_register_static "OpenGLConfiguration.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

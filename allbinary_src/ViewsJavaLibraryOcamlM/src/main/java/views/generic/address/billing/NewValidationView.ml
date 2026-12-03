@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 
 class newValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit BillingAddressView.billingAddressView (transformInfoInterface)
+    inherit BillingAddressView.billingAddressView (transformInfoInterface) as super
     
     
 
@@ -52,6 +52,12 @@ class newValidationView ((transformInfoInterface : TransformInfoInterface.transf
         begin
         (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7-20"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
+        end [@@warning "-7"]
 
     initializer
       begin

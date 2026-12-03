@@ -20,20 +20,22 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.servlet.ServletRequest *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance : 'any1. 'any1 -> PaymentInterface.paymentInterface = fun (request) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (request) ->
         let request = Obj.repr request in
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            ((Obj.magic (new Payment.payment ((Obj.magic request)))) :> PaymentInterface.paymentInterface)
+            (Obj.magic ((Obj.magic (Payment.new_payment_1_HashMap ((Obj.magic request))))))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#fACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                 ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "PaymentFactory", !commonStrings#gET_INSTANCE, e))
             end;
-            ((Obj.magic 0) :> PaymentInterface.paymentInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-20"]
 

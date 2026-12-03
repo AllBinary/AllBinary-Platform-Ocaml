@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import javax.swing *)
+(* import java.awt.Font *)
+(* import java.awt.GridLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTextField *)
 
 class propertiesJPanel () =
   object (self)

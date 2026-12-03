@@ -73,7 +73,7 @@ class abeHttpRequestInfo ((hashMap : java_hash_map)) =
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!vector#add (httpUserAgent));
@@ -82,7 +82,7 @@ class abeHttpRequestInfo ((hashMap : java_hash_map)) =
         ignore (!vector#add (remoteHostByAddr));
         ignore (!vector#add (remotePort));
         ignore (!vector#add (requestedFilePath));
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
     
 

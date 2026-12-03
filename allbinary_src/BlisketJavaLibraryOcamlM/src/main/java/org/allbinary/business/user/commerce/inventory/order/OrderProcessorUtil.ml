@@ -34,8 +34,8 @@ class orderProcessorUtil () =
         let orderItems : OrderItemsEntity.orderItemsEntity ref = ref (((new OrderItemsEntity.orderItemsEntity ()) :> OrderItemsEntity.orderItemsEntity)) in ();
         let orderHistory : OrderHistoryEntity.orderHistoryEntity ref = ref (((new OrderHistoryEntity.orderHistoryEntity ()) :> OrderHistoryEntity.orderHistoryEntity)) in ();
         ignore ((Obj.magic order)#setId (((new OrderIdGenerator.orderIdGenerator ())#getNext ())));
-        ignore (!orderItems#insert (userName, (Obj.magic order)));
-        ignore (!orderHistory#insert (userName, (Obj.magic order)));
+        ignore (!orderItems#insert_j2 (userName, (Obj.magic order)));
+        ignore (!orderHistory#insert_j2 (userName, (Obj.magic order)));
         oRDER_PROCESSED
         end [@@warning "-20"]
 
@@ -51,9 +51,9 @@ let instance = (new orderProcessorUtil ())
 let get_instance () = instance
 let () = java_register_static "OrderProcessorUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "OrderProcessorUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

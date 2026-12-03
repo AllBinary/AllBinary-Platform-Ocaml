@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.logic.system.security.crypt.DatabaseEncoder *)
 (* import org.allbinary.logic.system.security.crypt.WeakCrypt *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let iNITFILENAME : string = "installerdata.dat"
 let get_iNITFILENAME () = iNITFILENAME
@@ -40,14 +42,17 @@ let userName : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING)
 let get_userName () = !userName
 let set_userName value' = userName := value'
 let () = java_register_static "InstallerInfo.get_userName" (fun _ -> Obj.repr (get_userName ()))
+let () = java_register_static "InstallerInfo.set_userName" (fun value' -> set_userName (Obj.obj value'); Obj.repr ())
 let password : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING)
 let get_password () = !password
 let set_password value' = password := value'
 let () = java_register_static "InstallerInfo.get_password" (fun _ -> Obj.repr (get_password ()))
+let () = java_register_static "InstallerInfo.set_password" (fun value' -> set_password (Obj.obj value'); Obj.repr ())
 let hasRead : bool ref = ref (false)
 let get_hasRead () = !hasRead
 let set_hasRead value' = hasRead := value'
 let () = java_register_static "InstallerInfo.get_hasRead" (fun _ -> Obj.repr (get_hasRead ()))
+let () = java_register_static "InstallerInfo.set_hasRead" (fun value' -> set_hasRead (Obj.obj value'); Obj.repr ())
 
 let setHasRead ((value : bool)) : unit =
         begin
@@ -76,8 +81,8 @@ class installerInfo () =
             ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedPassword))));
             hasRead := false
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRELOADERERROR)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Failed", self, "write"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "write"))
             end;
             raise e
         end)
@@ -97,13 +102,13 @@ class installerInfo () =
                 (self#setUserName (((new WeakCrypt.weakCrypt (1))#decrypt (!decryptedUserName))));
                 (self#setPassword (((new WeakCrypt.weakCrypt (2))#decrypt (!decryptedPassword))))
             end else begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRELOADER)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), self, "read"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), (Obj.magic self), "read"))
                 end
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRELOADERERROR)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Failed", self, "read"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "read"))
             end
         end)
         end
@@ -127,8 +132,8 @@ class installerInfo () =
             hasRead := true;
             (self#read ());
             if ((!userName == (Obj.magic 0)) || (!password == (Obj.magic 0))) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRELOADER)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Failed", self, "updateIfNeeded"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "updateIfNeeded"))
                 end
             end
         end
@@ -153,7 +158,7 @@ class installerInfo () =
         try
         begin
         (self#updateIfNeeded ());
-        if ((((userName <> (Obj.magic 0)) && ((String.compare userName (userName_arg)) == 0)) && (password <> (Obj.magic 0))) && ((String.compare password (password_arg)) == 0)) then begin
+        if ((((!userName <> (Obj.magic 0)) && ((String.compare !userName (userName_arg)) == 0)) && (!password <> (Obj.magic 0))) && ((String.compare !password (password_arg)) == 0)) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false

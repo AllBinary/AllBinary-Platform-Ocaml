@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual transformInfoFactoryInterface =
   object
-    method virtual getInstance : 'any3 . java_hash_map * java_hash_map * 'any3 -> TransformInfoInterface.transformInfoInterface
+    method virtual getInstance : 'any3 'return . java_hash_map * java_hash_map * 'any3 -> 'return
   end
 
 

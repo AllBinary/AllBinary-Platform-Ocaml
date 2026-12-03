@@ -35,7 +35,7 @@ class storeFrontAdvertisementsStatisticsView ((storeFrontAdvertisementsStatistic
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((storeFrontAdvertisementsStatisticsInterface#toHashMap ()) :> java_hash_map)) in ();
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (StoreFrontAdvertisementsStatisticsData.getInstance ())#nAME, !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (StoreFrontAdvertisementsStatisticsData.getInstance ())#nAME, !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 

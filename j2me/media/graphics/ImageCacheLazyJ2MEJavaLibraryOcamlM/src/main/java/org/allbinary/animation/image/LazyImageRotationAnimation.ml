@@ -73,7 +73,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
             animation <- (Obj.magic (animationInterfaceFactoryInterface#getInstance (instanceId)));
             ignore (animation#setState (!animation_arg))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, sET_REAL_ANIMATION, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), sET_REAL_ANIMATION, e))
         end)
         end [@@warning "-7"]
     
@@ -84,9 +84,9 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         end [@@warning "-7"]
     
 
-    method getAnimationBehavior () : AnimationBehavior.animationBehavior =
+    method getAnimationBehavior : 'return. unit -> 'return = fun () ->
         begin
-        ((animation#getAnimationBehavior ()) :> AnimationBehavior.animationBehavior)
+        (Obj.magic ((animation#getAnimationBehavior ())))
         end [@@warning "-7"]
     
 
@@ -170,15 +170,15 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         end [@@warning "-7-20"]
     
 
-    method getBasicColorP () : BasicColor.basicColor =
+    method getBasicColorP : 'return. unit -> 'return = fun () ->
         begin
-        ((animation#getBasicColorP ()) :> BasicColor.basicColor)
+        (Obj.magic ((animation#getBasicColorP ())))
         end [@@warning "-7"]
     
 
-    method getChangeBasicColor () : BasicColor.basicColor =
+    method getChangeBasicColor : 'return. unit -> 'return = fun () ->
         begin
-        ((animation#getChangeBasicColor ()) :> BasicColor.basicColor)
+        (Obj.magic ((animation#getChangeBasicColor ())))
         end [@@warning "-7"]
     
 
@@ -284,7 +284,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         (try
             ignore (animation#paintXY ((Obj.magic graphics), x, y))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#pROCESS, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
     
@@ -295,7 +295,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         (try
             ignore (animation#paintThreedXYZ ((Obj.magic graphics), x, y, z))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#pROCESS, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
     
@@ -304,7 +304,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let image : Obj.t ref = ref ((Obj.repr (animationInterfaceFactoryInterface#getImage ()))) in ();
-        (java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append ((super#toString ())))#append (!commonSeps#sPACE))#append (((Obj.magic !image)#getName ())))#append (!commonSeps#sPACE))#appendint ((java_to_int (Obj.repr (((Obj.magic !image)#getWidth ()))))))#append (!commonSeps#sPACE))#appendint ((java_to_int (Obj.repr (((Obj.magic !image)#getHeight ()))))))))
+        (java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append ((super#toString ())))#append (!commonSeps#sPACE))#append (((Obj.magic !image)#getName ())))#append (!commonSeps#sPACE))#appendint (((Obj.magic !image)#getWidth ())))#append (!commonSeps#sPACE))#appendint (((Obj.magic !image)#getHeight ())))))
         end [@@warning "-7"]
 
     initializer
@@ -322,11 +322,11 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         instanceId <- instanceId_arg;
         animationInterfaceFactoryInterface <- animationInterfaceFactoryInterface_arg;
         let imageCache : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !imageCache)#add (self));
+        ignore ((Obj.magic !imageCache)#add ((Obj.magic self)));
         scaleProperties <- scaleProperties_arg;
         nULL_INDEX_ANIMATION <- (Obj.magic ((NullRotationAnimationFactory.getFactoryInstance ())#getInstance (0)));
         (* Java nested class ActualRotationAnimation: move it to its own module *) ();
-        animation <- (new ActualRotationAnimation.actualRotationAnimation (self))
+        animation <- ((new ActualRotationAnimation.actualRotationAnimation ((Obj.magic self))) :> IndexedAnimation.indexedAnimation)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "LazyImageRotationAnimation" (fun arguments -> Obj.repr (new lazyImageRotationAnimation (Obj.obj arguments)))

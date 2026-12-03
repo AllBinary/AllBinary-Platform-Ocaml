@@ -72,9 +72,9 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
     val mutable gameStateFactory : GameStateFactory.gameStateFactory = (Obj.magic 0)
     method gameStateFactory = gameStateFactory
     method set_gameStateFactory value' = gameStateFactory <- value'
-    val mutable rectangleCollisionUtil : Obj.t = Obj.repr 0
-    method rectangleCollisionUtil : 'r. 'r = Obj.magic rectangleCollisionUtil
-    method set_rectangleCollisionUtil : 'v. 'v -> unit = fun value' -> rectangleCollisionUtil <- Obj.repr value'
+    val mutable rectangleCollisionUtil : RectangleCollisionUtil.rectangleCollisionUtil = (Obj.magic 0)
+    method rectangleCollisionUtil = rectangleCollisionUtil
+    method set_rectangleCollisionUtil value' = rectangleCollisionUtil <- value'
     val mutable touchMotionGestureFactory : Obj.t = Obj.repr 0
     method touchMotionGestureFactory : 'r. 'r = Obj.magic touchMotionGestureFactory
     method set_touchMotionGestureFactory : 'v. 'v -> unit = fun value' -> touchMotionGestureFactory <- Obj.repr value'
@@ -156,7 +156,7 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
             end;
             ignore (!rtsFormInput#setStickyItemSelected (false));
             ignore (!rtsFormInput#setSelectedStickyItem ((Obj.magic (java_call_static "ABCustomItem.getNullInstance" (Obj.repr ())))));
-            ignore (!rtsFormInput#setSelectedStickyItemIndex ((-1)));
+            ignore (!rtsFormInput#setSelectedStickyItemIndex ((- 1)));
             raise (Java_return (Obj.repr (true)))
         end;
         false
@@ -188,7 +188,7 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
         ignore (!stringBuffer#appendint (!rectX2));
         ignore (!stringBuffer#append (sPACE));
         ignore (!stringBuffer#appendint (!rectY2));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD));
         let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic 0) :> RTSLayer.rTSLayer)) in ();
         for index = ((!rtsLayerList#size ()) - 1) downto 0 do
             rtsLayer := (Obj.magic (!rtsLayerList#get (index)));
@@ -201,9 +201,9 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
             ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((((!viewPosition#getX ()) + (!rtsLayer#getHalfWidth ()))))))));
             ignore (!stringBuffer#append (sPACE));
             ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((((!viewPosition#getY ()) + (!rtsLayer#getHalfHeight ()))))))));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, mETHOD));
-            if ((Obj.magic rectangleCollisionUtil)#isInside (!rectX1, !rectY1, !rectX2, !rectY2, ((!viewPosition#getX ()) + (!rtsLayer#getHalfWidth ())), ((!viewPosition#getY ()) + (!rtsLayer#getHalfHeight ())))) then begin
-                ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (aDDING))#append ((!rtsLayer#getName ()))))), self, mETHOD));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD));
+            if (rectangleCollisionUtil#isInside (!rectX1, !rectY1, !rectX2, !rectY2, ((!viewPosition#getX ()) + (!rtsLayer#getHalfWidth ())), ((!viewPosition#getY ()) + (!rtsLayer#getHalfHeight ())))) then begin
+                ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (aDDING))#append ((!rtsLayer#getName ()))))), (Obj.magic self), mETHOD));
                 ignore (!rtsLayer#select ());
                 ignore ((self#getSelectedBuildingPlayerGameInput ())#addSelectedRTSLayer (!rtsLayer))
             end
@@ -232,8 +232,8 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
             end else if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic touchMotionGestureFactory)#rELEASED)) then begin
                 endPoint <- !point;
                 (self#makeSelection ());
-                startPoint <- (Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#zERO_ZERO;
-                endPoint <- (Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#zERO_ZERO
+                startPoint <- (PointFactory.getInstance ())#zERO_ZERO;
+                endPoint <- (PointFactory.getInstance ())#zERO_ZERO
             end else begin
                 endPoint <- !point
             end
@@ -261,7 +261,7 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
         let selectedRtsFormInput = Obj.repr selectedRtsFormInput in
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#sTART))#append (((StringUtil.getInstance ())#toString ((Obj.magic selectedRtsFormInput))))))), self, "setSelectedRtsFormInput"));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#sTART))#append (((StringUtil.getInstance ())#toString ((Obj.magic selectedRtsFormInput))))))), (Obj.magic self), "setSelectedRtsFormInput"));
         ignore (super#setSelectedRtsFormInput ((Obj.magic selectedRtsFormInput)));
         (self#setSelectedRtsLayer ((CollidableDestroyableDamageableLayer.getNullInstance ())))
         end [@@warning "-7-20"]
@@ -322,7 +322,7 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
                 ignore (!gameCanvas#updateCurrentTouchInputFactory (!endLevelTouchButtonsBuilder))
             end
         end else begin
-            ignore ((self#logUtil)#putF ("Set Player Default Form", self, "setSelectedRTSLayer"));
+            ignore ((self#logUtil)#putF ("Set Player Default Form", (Obj.magic self), "setSelectedRTSLayer"));
             ignore ((self#getRtsPlayerLayerInterface ())#setCurrentScrollSelectionForm (((self#getRtsPlayerLayerInterface ())#getBuildingScrollSelectionForm ())));
             (self#setSelectedRtsFormInput (((self#getRtsPlayerLayerInterface ())#getRTSFormInput ())));
             ignore ((self#getSelectedBuildingPlayerGameInput ())#setSelectedRTSLayer ((CollidableDestroyableDamageableLayer.getNullInstance ())));
@@ -350,7 +350,7 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
             let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#getGameCanvas ())) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
             let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
             ignore (multiSelectPaintable#setBasicColorP ((!geographicMapInterface#getForegroundBasicColor ())));
-            ignore (multiSelectPaintable#update (!list));
+            ignore (multiSelectPaintable#update_j1 (!list));
             ignore ((self#getRTSLayerInfoPaintable ())#updateRTSLayerInfoSelection (multiSelectPaintable))
         end else if ((!list#size ()) = 1) then begin
             let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (!list#get (0))) :> RTSLayer.rTSLayer)) in ();
@@ -365,8 +365,8 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
         let graphics = Obj.repr graphics in
         begin
         ignore (super#paint ((Obj.magic graphics)));
-        if (((Obj.repr startPoint) != (Obj.repr (Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#zERO_ZERO)) && ((Obj.repr endPoint) != (Obj.repr (Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#zERO_ZERO))) then begin
-            ignore ((Obj.magic graphics)#setColor (((BasicColorFactory.getInstance ())#rED#intValue ())));
+        if (((Obj.repr startPoint) != (Obj.repr (PointFactory.getInstance ())#zERO_ZERO)) && ((Obj.repr endPoint) != (Obj.repr (PointFactory.getInstance ())#zERO_ZERO))) then begin
+            ignore ((Obj.magic graphics)#setColor ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED))));
             let rectX1 : int ref = ref ((startPoint#getX ())) in ();
             let rectY1 : int ref = ref ((startPoint#getY ())) in ();
             let rectX2 : int ref = ref ((endPoint#getX ())) in ();
@@ -397,9 +397,9 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
         end [@@warning "-7-20"]
     
 
-    method getSelectedRtsLayer () : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer =
+    method getSelectedRtsLayer : 'return. unit -> 'return = fun () ->
         begin
-        (selectedRtsLayer :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)
+        (Obj.magic (selectedRtsLayer))
         end [@@warning "-7"]
     
 
@@ -413,15 +413,15 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
       begin
         isDragging <- false;
         gameStateFactory <- ((GameStateFactory.getInstance ()) :> GameStateFactory.gameStateFactory);
-        rectangleCollisionUtil <- (Obj.repr (Obj.magic (java_call_static "RectangleCollisionUtil.getInstance" (Obj.repr ()))));
+        rectangleCollisionUtil <- ((RectangleCollisionUtil.getInstance ()) :> RectangleCollisionUtil.rectangleCollisionUtil);
         touchMotionGestureFactory <- (Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))));
         pRESSED <- ((Obj.magic touchMotionGestureFactory)#pRESSED :> MotionGestureInput.motionGestureInput);
         rELEASED <- ((Obj.magic touchMotionGestureFactory)#rELEASED :> MotionGestureInput.motionGestureInput);
         ();
         ();
         selectedRtsLayer <- ((CollidableDestroyableDamageableLayer.getNullInstance ()) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer);
-        startPoint <- ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#zERO_ZERO :> GPoint.gPoint);
-        endPoint <- ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#zERO_ZERO :> GPoint.gPoint);
+        startPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
+        endPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         pOSSIBLE <- "Possible: ";
         aT <- "At: ";
         mETHOD <- "makeSelection";
@@ -432,8 +432,8 @@ class humanRTSPlayerGameInput ((gameCanvas : AllBinaryGameCanvas.allBinaryGameCa
         (* super(...) is the inherit clause *) ();
         touchButtonsBuilderFactory <- touchButtonsBuilderFactory_arg;
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        notYoursGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#nOT_YOURS, ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#addListenerInterface (self))
+        notYoursGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nOT_YOURS, ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#addListenerInterface ((Obj.magic self)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "HumanRTSPlayerGameInput" (fun arguments -> Obj.repr (new humanRTSPlayerGameInput (Obj.obj arguments)))

@@ -67,7 +67,7 @@ class editCssStyleValidation () =
         ignore ((Obj.magic !styleNode)#appendChild (((new ColorsView.colorsView ())#toXmlNode ((Obj.magic document)))));
         let size : int ref = ref (((self#cssStyleElementVector)#size ())) in ();
         for i = 0 to !size - 1 do
-            let styleDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic (cssStyleElementVector#get (i))) :> DomNodeInterface.domNodeInterface)) in ();
+            let styleDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic ((Obj.magic cssStyleElementVector)#get (i))) :> DomNodeInterface.domNodeInterface)) in ();
             ignore ((Obj.magic !styleNode)#appendChild ((!styleDomNodeInterface#toXmlNode ((Obj.magic document)))))
         done;
         (Obj.magic ((Obj.magic !node)))

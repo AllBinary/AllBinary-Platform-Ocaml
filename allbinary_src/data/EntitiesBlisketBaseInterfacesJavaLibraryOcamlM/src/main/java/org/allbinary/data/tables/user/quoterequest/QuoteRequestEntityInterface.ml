@@ -25,8 +25,8 @@ open Allbinary_java [@@warning "-33"]
 class virtual quoteRequestEntityInterface =
   object
     inherit BasicDataTableInterface.basicDataTableInterface
-    method virtual get : string * int -> QuoteRequest.quoteRequest
-    method virtual getIds : string -> BasicArrayList.basicArrayList
+    method virtual get : 'return . string * int -> 'return
+    method virtual getIds : 'return . string -> 'return
     method virtual deleteWhere : string * string -> unit
     method virtual insert : 'any1 . 'any1 -> unit
     method virtual update : string * java_hash_map -> unit

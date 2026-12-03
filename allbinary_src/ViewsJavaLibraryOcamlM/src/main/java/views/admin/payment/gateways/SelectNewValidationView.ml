@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 
 class selectNewValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface)
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
     
     
 
@@ -68,6 +68,12 @@ class selectNewValidationView ((transformInfoInterface : TransformInfoInterface.
     method view () : string =
         begin
         ((new SelectNewView.selectNewView ((self#getTransformInfoInterface ())))#view ())
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

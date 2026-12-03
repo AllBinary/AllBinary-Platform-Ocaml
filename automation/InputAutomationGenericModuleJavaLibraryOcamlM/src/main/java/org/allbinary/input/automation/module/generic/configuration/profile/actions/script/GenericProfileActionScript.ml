@@ -59,7 +59,7 @@ class genericProfileActionScript (genericProfileActionJPanel_arg) =
     method addCondition : 'any1. 'any1 -> unit = fun (profileActionScriptNodeInterface) ->
         let profileActionScriptNodeInterface = Obj.repr profileActionScriptNodeInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "addCondition"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "addCondition"));
         ignore ((self#getProfileActionConditionInterfaceVector ())#add ((Obj.magic profileActionScriptNodeInterface)));
         ignore (self#add ((Obj.magic profileActionScriptNodeInterface)))
         end [@@warning "-7-20"]
@@ -68,7 +68,7 @@ class genericProfileActionScript (genericProfileActionJPanel_arg) =
     method removeCondition : 'any1. 'any1 -> unit = fun (profileActionScriptNodeInterface) ->
         let profileActionScriptNodeInterface = Obj.repr profileActionScriptNodeInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "removeCondition"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "removeCondition"));
         ignore ((self#getProfileActionConditionInterfaceVector ())#remove ((Obj.magic profileActionScriptNodeInterface)));
         ignore (self#remove ((Obj.magic profileActionScriptNodeInterface)))
         end [@@warning "-7-20"]
@@ -77,14 +77,14 @@ class genericProfileActionScript (genericProfileActionJPanel_arg) =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
 
-    method getProfileActionConditionInterfaceVector () : BasicArrayList.basicArrayList =
+    method getProfileActionConditionInterfaceVector : 'return. unit -> 'return = fun () ->
         begin
-        (profileActionConditionInterfaceVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (profileActionConditionInterfaceVector))
         end [@@warning "-7"]
     
 

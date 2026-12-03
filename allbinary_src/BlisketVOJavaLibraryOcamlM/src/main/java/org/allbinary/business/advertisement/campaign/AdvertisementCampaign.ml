@@ -54,9 +54,9 @@ class advertisementCampaign ((hashMap_arg : java_hash_map)) =
         end
     
 
-    method search : 'any1. 'any1 -> AdvertisementsInterface.advertisementsInterface = fun (_advertisementSearchInterface) ->
+    method search : 'any1 'return. 'any1 -> 'return = fun (_advertisementSearchInterface) ->
         begin
-        ((Obj.magic 0) :> AdvertisementsInterface.advertisementsInterface)
+        (Obj.magic ((Obj.magic 0)))
         end [@@warning "-20"]
 
     initializer

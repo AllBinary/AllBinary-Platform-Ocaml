@@ -31,6 +31,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class cssPropertyValues () =
   object (self)
@@ -70,11 +72,11 @@ class cssPropertyValues () =
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-            ignore ((Obj.magic logUtil)#putF (("CssPropertyValues HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toXmlNode()"))
+            ignore ((Obj.magic logUtil)#putF (("CssPropertyValues HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toXmlNode()"))
         end;
-        (Obj.magic ((ModDomHelper.createNameValueIndexNodes ((Obj.magic document), (CssPropertyData.getInstance ())#vALUES, (CssPropertyValueData.getInstance ())#nAME, propertyValueVector))))
+        (Obj.magic ((ModDomHelper.createNameValueIndexNodes_j4_Document_String_String_BasicArrayList ((Obj.magic document), (CssPropertyData.getInstance ())#vALUES, (CssPropertyValueData.getInstance ())#nAME, propertyValueVector))))
         end [@@warning "-20"]
 
     initializer
@@ -82,10 +84,38 @@ class cssPropertyValues () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
-        propertyValueVector <- (new BasicArrayListD.basicArrayListD ())
+        propertyValueVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "CssPropertyValues" (fun arguments -> Obj.repr (new cssPropertyValues (Obj.obj arguments)))
+let rec new_cssPropertyValues_1 (node) =
+  let self = new cssPropertyValues () in
+        let indexPropertyValueHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        self#set_propertyValueVector (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList));
+        let cssPropertyNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssPropertyValueData.getInstance ())#nAME, (node#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (("Number Of Properties: " ^ java_string_of (Obj.repr ((!cssPropertyNodeVector#size ())))), (Obj.magic self), "CssProperties()"))
+        end;
+        let size : int ref = ref ((!cssPropertyNodeVector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let cssPropertyValueNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!cssPropertyNodeVector#get (index))))) in ();
+            let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic !cssPropertyValueNode)#getChildNodes ()))))) in ();
+            let propertyValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode)))) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
+                ignore ((Obj.magic self#logUtil)#putF (("Property Value: " ^ !propertyValue), (Obj.magic self), "CssProperties()"))
+            end;
+            let indexNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_iNDEX ()), ((Obj.magic !cssPropertyValueNode)#getChildNodes ()))))) in ();
+            let indexValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !indexNode)))) in ();
+            ignore (!indexPropertyValueHashMap#put (!indexValue, !propertyValue))
+        done;
+        let size2 : int ref = ref (((!indexPropertyValueHashMap#keySet ())#size ())) in ();
+        for index = 0 to !size2 - 1 do
+            let indexInt : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (index))))) in ();
+            let propertyValue : string ref = ref ((Obj.magic (!indexPropertyValueHashMap#get ((string_of_int !indexInt))))) in ();
+            ignore (self#propertyValueVector#add (!propertyValue))
+        done;
+  self
+let () = java_register_constructor "CssPropertyValues:1" (fun arguments -> Obj.repr (new_cssPropertyValues_1 (Obj.obj arguments)))
 
 

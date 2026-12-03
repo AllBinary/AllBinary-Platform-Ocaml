@@ -31,9 +31,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.apache.commons.fileupload.FileItem *)
 (* import org.apache.commons.fileupload.FileItemHeaders *)
 (* import org.apache.commons.fileupload.FileItemUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abFileItem ((name_arg : string), (fieldName_arg : string), (byteArray_arg : int array)) =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -92,18 +94,41 @@ class abFileItem ((name_arg : string), (fieldName_arg : string), (byteArray_arg 
         begin
         (Obj.obj (java_new "String" (Obj.repr (byteArray, encoding))))
         end
+
+    method getString_j1 ((encoding : string)) : string =
+        begin
+        (Obj.obj (java_new "String" (Obj.repr (byteArray, encoding))))
+        end
     
 
-    (* Java overload getString() is not converted: OCaml has one method per name *)
+    method getString_j0 () : string =
+        begin
+        (try
+            ((Obj.magic (java_call_static "FileItemUtil.getInstance" (Obj.repr ())))#getString (byteArray))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getString", e))
+            end;
+            (StringUtil.getInstance ())#eMPTY_STRING
+        end)
+        end
     
 
-    method write : 'any1. 'any1 -> unit = fun (_file) ->
+    method write ((_file : java_file)) : unit =
+        begin
+        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        end
+
+    method write_j1_File ((_file : java_file)) : unit =
+        begin
+        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        end
+    
+
+    method write_j1_AbFile : 'any1. 'any1 -> unit = fun (_file) ->
         begin
         raise (Failure (commonStrings#nOT_IMPLEMENTED))
         end [@@warning "-20"]
-    
-
-    (* Java overload write(AbFile) is not converted: OCaml has one method per name *)
     
 
     method delete () : unit =

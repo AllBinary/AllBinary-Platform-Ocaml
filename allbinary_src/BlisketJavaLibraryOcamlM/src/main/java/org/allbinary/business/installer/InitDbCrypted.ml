@@ -79,7 +79,7 @@ class initDbCrypted ((databaseConnectionInfoInterface : DatabaseConnectionInfoIn
         try
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#mETHOD_ADD_USERS)));
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#mETHOD_ADD_USERS)));
             userDbInitInfo <- Obj.repr ((Obj.obj (java_new "UserDbInitInfo" (Obj.repr ()))));
             inventoryDbInitInfo <- (new InventoryDbInitInfo.inventoryDbInitInfo ());
             historyDbInitInfo <- (new HistoryDbInitInfo.historyDbInitInfo ());
@@ -88,42 +88,42 @@ class initDbCrypted ((databaseConnectionInfoInterface : DatabaseConnectionInfoIn
             let cUSTOMERDB : string ref = ref (((Obj.magic userDbInitInfo)#getName ())) in ();
             let cUSTOMERDBUSER : string ref = ref (((Obj.magic userDbInitInfo)#getUserName ())) in ();
             let cUSTOMERDBPASSWORD : string ref = ref (((Obj.magic userDbInitInfo)#getPassword ())) in ();
-            if (not (self#addDbUser (!cUSTOMERDB, !cUSTOMERDBUSER, !cUSTOMERDBPASSWORD))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !cUSTOMERDBUSER), self, (self#mETHOD_ADD_USERS)));
+            if (not (self#addDbUser_j3 (!cUSTOMERDB, !cUSTOMERDBUSER, !cUSTOMERDBPASSWORD))) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !cUSTOMERDBUSER), (Obj.magic self), (self#mETHOD_ADD_USERS)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let iNVENTORYDB : string ref = ref ((inventoryDbInitInfo#getName ())) in ();
             let iNVENTORYDBUSER : string ref = ref ((inventoryDbInitInfo#getUserName ())) in ();
             let iNVENTORYDBPASSWORD : string ref = ref ((inventoryDbInitInfo#getPassword ())) in ();
-            if (not (self#addDbUser (!iNVENTORYDB, !iNVENTORYDBUSER, !iNVENTORYDBPASSWORD))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !iNVENTORYDBUSER), self, (self#mETHOD_ADD_USERS)));
+            if (not (self#addDbUser_j3 (!iNVENTORYDB, !iNVENTORYDBUSER, !iNVENTORYDBPASSWORD))) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !iNVENTORYDBUSER), (Obj.magic self), (self#mETHOD_ADD_USERS)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let hISTORYDB : string ref = ref ((historyDbInitInfo#getName ())) in ();
             let hISTORYDBUSER : string ref = ref ((historyDbInitInfo#getUserName ())) in ();
             let hISTORYDBPASSWORD : string ref = ref ((historyDbInitInfo#getPassword ())) in ();
-            if (not (self#addDbUser (!hISTORYDB, !hISTORYDBUSER, !hISTORYDBPASSWORD))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !hISTORYDBUSER), self, (self#mETHOD_ADD_USERS)));
+            if (not (self#addDbUser_j3 (!hISTORYDB, !hISTORYDBUSER, !hISTORYDBPASSWORD))) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !hISTORYDBUSER), (Obj.magic self), (self#mETHOD_ADD_USERS)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let sTATICPAGESDB : string ref = ref ((staticpagesDbInitInfo#getName ())) in ();
             let sTATICPAGESDBUSER : string ref = ref ((staticpagesDbInitInfo#getUserName ())) in ();
             let sTATICPAGESDBPASSWORD : string ref = ref ((staticpagesDbInitInfo#getPassword ())) in ();
-            if (not (self#addDbUser (!sTATICPAGESDB, !sTATICPAGESDBUSER, !sTATICPAGESDBPASSWORD))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !sTATICPAGESDBUSER), self, (self#mETHOD_ADD_USERS)));
+            if (not (self#addDbUser_j3 (!sTATICPAGESDB, !sTATICPAGESDBUSER, !sTATICPAGESDBPASSWORD))) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !sTATICPAGESDBUSER), (Obj.magic self), (self#mETHOD_ADD_USERS)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let lOGDB : string ref = ref ((logDbInitInfo#getName ())) in ();
             let lOGDBUSER : string ref = ref ((logDbInitInfo#getUserName ())) in ();
             let lOGDBPASSWORD : string ref = ref ((logDbInitInfo#getPassword ())) in ();
-            if (not (self#addDbUser (!lOGDB, !lOGDBUSER, !lOGDBPASSWORD))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !lOGDBUSER), self, (self#mETHOD_ADD_USERS)));
+            if (not (self#addDbUser_j3 (!lOGDB, !lOGDBUSER, !lOGDBPASSWORD))) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_USER))) ^ !lOGDBUSER), (Obj.magic self), (self#mETHOD_ADD_USERS)));
                 raise (Java_return (Obj.repr (false)))
             end;
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#eND, self, (self#mETHOD_ADD_USERS)));
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#eND, (Obj.magic self), (self#mETHOD_ADD_USERS)));
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#mETHOD_ADD_USERS), e));
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#mETHOD_ADD_USERS), e));
             true
         end)
         end
@@ -134,7 +134,7 @@ class initDbCrypted ((databaseConnectionInfoInterface : DatabaseConnectionInfoIn
         try
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#mETHOD_ADD_DATABASES)));
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#mETHOD_ADD_DATABASES)));
             userDbInitInfo <- Obj.repr ((Obj.obj (java_new "UserDbInitInfo" (Obj.repr ()))));
             inventoryDbInitInfo <- (new InventoryDbInitInfo.inventoryDbInitInfo ());
             historyDbInitInfo <- (new HistoryDbInitInfo.historyDbInitInfo ());
@@ -142,27 +142,27 @@ class initDbCrypted ((databaseConnectionInfoInterface : DatabaseConnectionInfoIn
             logDbInitInfo <- (new LogDbInitInfo.logDbInitInfo ());
             let cUSTOMERDB : string ref = ref (((Obj.magic userDbInitInfo)#getName ())) in ();
             if (not (self#addDb (!cUSTOMERDB))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !cUSTOMERDB), self, (self#mETHOD_ADD_DATABASES)));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !cUSTOMERDB), (Obj.magic self), (self#mETHOD_ADD_DATABASES)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let iNVENTORYDB : string ref = ref ((inventoryDbInitInfo#getName ())) in ();
             if (not (self#addDb (!iNVENTORYDB))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !iNVENTORYDB), self, (self#mETHOD_ADD_DATABASES)));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !iNVENTORYDB), (Obj.magic self), (self#mETHOD_ADD_DATABASES)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let hISTORYDB : string ref = ref ((historyDbInitInfo#getName ())) in ();
             if (not (self#addDb (!hISTORYDB))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !hISTORYDB), self, (self#mETHOD_ADD_DATABASES)));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !hISTORYDB), (Obj.magic self), (self#mETHOD_ADD_DATABASES)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let sTATICPAGESDB : string ref = ref ((staticpagesDbInitInfo#getName ())) in ();
             if (not (self#addDb (!sTATICPAGESDB))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !sTATICPAGESDB), self, (self#mETHOD_ADD_DATABASES)));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !sTATICPAGESDB), (Obj.magic self), (self#mETHOD_ADD_DATABASES)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let lOGDB : string ref = ref ((logDbInitInfo#getName ())) in ();
             if (not (self#addDb (!lOGDB))) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !lOGDB), self, (self#mETHOD_ADD_DATABASES)));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#uNABLE_TO_CREATE_DATABASE))) ^ !lOGDB), (Obj.magic self), (self#mETHOD_ADD_DATABASES)));
                 raise (Java_return (Obj.repr (false)))
             end;
             let file : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (sQL_FILE)))) in ();
@@ -171,7 +171,7 @@ class initDbCrypted ((databaseConnectionInfoInterface : DatabaseConnectionInfoIn
             ignore (!idOutData#writeBytes ((java_string_of (Obj.repr (self#sqlCommandLog)))));
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#mETHOD_ADD_DATABASES), e));
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#mETHOD_ADD_DATABASES), e));
             true
         end)
         end
@@ -182,7 +182,7 @@ class initDbCrypted ((databaseConnectionInfoInterface : DatabaseConnectionInfoIn
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#mETHOD_ADD_TABLES)));
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#mETHOD_ADD_TABLES)));
             ignore (!stringBuffer#append (((UserEntityFactory.getInstance ())#createTable ())));
             ignore (!stringBuffer#append ((((StoreFrontsEntityFactory.getInstance ())#getStoreFrontsEntityInstance ())#createTable ())));
             ignore (!stringBuffer#append ((((BillingAddressesEntityFactory.getInstance ())#getInstance ((self#stringUtil)#eMPTY_STRING))#createTable ())));
@@ -199,10 +199,10 @@ class initDbCrypted ((databaseConnectionInfoInterface : DatabaseConnectionInfoIn
             ignore (!stringBuffer#append ((((LogTableEntityFactory.getInstance ())#getLogTableEntityInstance ())#createTable ())));
             ignore (!stringBuffer#append ((((StaticPagesEntityFactory.getInstance ())#getStaticPagesEntityInstance ())#createTable ())));
             ignore (!stringBuffer#append (((TransformInfoEntityBuilder.getInstance ())#createTable ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (aDD_TABLES_RESULTS_LABEL)) ^ (java_string_of (Obj.repr !stringBuffer))), self, (self#mETHOD_ADD_TABLES)));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (aDD_TABLES_RESULTS_LABEL)) ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), (self#mETHOD_ADD_TABLES)));
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#mETHOD_ADD_TABLES), e));
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#mETHOD_ADD_TABLES), e));
             false
         end)
         end [@@warning "-7"]

@@ -77,9 +77,9 @@ class ownershipPaintable () =
         end [@@warning "-7-20"]
     
 
-    method getBasicColorP () : BasicColor.basicColor =
+    method getBasicColorP : 'return. unit -> 'return = fun () ->
         begin
-        (basicColor :> BasicColor.basicColor)
+        (Obj.magic (basicColor))
         end [@@warning "-7"]
     
 
@@ -96,7 +96,7 @@ class ownershipPaintable () =
     initializer
       begin
         displayInfo <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
-        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor (self)) :> MyFontProcessor.myFontProcessor);
+        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         cOPYRIGHT <- "AllBinary Copyright (c) 2011";
         basicColor <- ((BasicColorFactory.getInstance ())#wHITE :> BasicColor.basicColor);
         color <- (basicColor#intValue ());
@@ -109,9 +109,9 @@ class ownershipPaintable () =
   end
 let () = java_register_constructor "OwnershipPaintable" (fun arguments -> Obj.repr (new ownershipPaintable (Obj.obj arguments)))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (new ownershipPaintable ())
+        (Obj.magic ((new ownershipPaintable ())))
         end
 let () = java_register_static "OwnershipPaintable.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

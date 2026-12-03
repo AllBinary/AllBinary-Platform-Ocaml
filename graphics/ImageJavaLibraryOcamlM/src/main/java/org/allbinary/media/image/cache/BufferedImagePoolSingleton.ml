@@ -28,10 +28,11 @@ let poolInterface : PoolInterface.poolInterface ref = ref (((Obj.magic 0) :> Poo
 let get_poolInterface () = !poolInterface
 let set_poolInterface value' = poolInterface := value'
 let () = java_register_static "BufferedImagePoolSingleton.get_poolInterface" (fun _ -> Obj.repr (get_poolInterface ()))
+let () = java_register_static "BufferedImagePoolSingleton.set_poolInterface" (fun value' -> set_poolInterface (Obj.obj value'); Obj.repr ())
 
-let getInstance () : PoolInterface.poolInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (!poolInterface :> PoolInterface.poolInterface)
+        (Obj.magic (!poolInterface))
         end
 
 let () = java_register_static "BufferedImagePoolSingleton.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

@@ -43,7 +43,7 @@ let cLEAR_INT_ARRAY : int array = (Array.make ((1800 * 1600)) 0)
 let get_cLEAR_INT_ARRAY () = cLEAR_INT_ARRAY
 let () = java_register_static "ChangedPixelsUtil.get_cLEAR_INT_ARRAY" (fun _ -> Obj.repr (get_cLEAR_INT_ARRAY ()))
 
-let generateBufferedImageChacheables : 'any1. 'any1 -> BufferedImageCacheable.bufferedImageCacheable array = fun (imageComparisonInfo) ->
+let generateBufferedImageChacheables : 'any1 'return. 'any1 -> 'return = fun (imageComparisonInfo) ->
         let imageComparisonInfo = Obj.repr imageComparisonInfo in
         begin
         let bufferedImageCacheables : BufferedImageCacheable.bufferedImageCacheable array ref = ref ((Obj.magic 0)) in ();
@@ -67,7 +67,7 @@ let generateBufferedImageChacheables : 'any1. 'any1 -> BufferedImageCacheable.bu
             ignore ((!bufferedImageCacheables.(0)#getBufferedImage ())#setRGB (((!pixelDelta#getPoint ())#getX ()), ((!pixelDelta#getPoint ())#getY ()), ((!pixelDelta#getColorDelta ())#getRgb1 ())));
             ignore ((!bufferedImageCacheables.(1)#getBufferedImage ())#setRGB (((!pixelDelta#getPoint ())#getX ()), ((!pixelDelta#getPoint ())#getY ()), ((!pixelDelta#getColorDelta ())#getRgb2 ())))
         done;
-        !bufferedImageCacheables
+        (Obj.magic (!bufferedImageCacheables))
         end [@@warning "-20"]
 
 let () = java_register_static "ChangedPixelsUtil.generateBufferedImageChacheables" (fun arguments -> Obj.repr (generateBufferedImageChacheables (Obj.obj arguments)))

@@ -32,9 +32,9 @@ class imageColorRangeResults () =
     
     
 
-    method getColorRangeInterface () : ColorRangeInterface.colorRangeInterface =
+    method getColorRangeInterface : 'return. unit -> 'return = fun () ->
         begin
-        (colorRangeInterface :> ColorRangeInterface.colorRangeInterface)
+        (Obj.magic (colorRangeInterface))
         end
     
 

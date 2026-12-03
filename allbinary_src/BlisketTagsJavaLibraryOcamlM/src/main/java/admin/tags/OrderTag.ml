@@ -29,6 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import tags.CustomTagSupport *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class orderTag () =
   object (self)
@@ -65,7 +68,7 @@ class orderTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new OrderHelperFactory.orderHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod (commonStrings#pROCESS, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ((Obj.magic commonStrings)#pROCESS, (Obj.magic 0))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
         with e -> begin
@@ -95,7 +98,7 @@ class orderTag () =
             if (command <> (Obj.magic 0)) then begin
                 propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
                 ignore (propertiesHashMap#put ((StoreFrontData.getInstance ())#nAME, storeName));
-                if ((String.compare command ((org.get_allbinary ())#globals#gLOBALS2#pROCESS)) == 0) then begin
+                if ((String.compare command ((GLOBALS2.get_pROCESS ()))) == 0) then begin
                     ignore (self#process ())
                 end else if ((String.compare command ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))))) == 0) then begin
                     if ((Obj.repr (self#setPaymentGateway ())) == (Obj.repr true)) then begin

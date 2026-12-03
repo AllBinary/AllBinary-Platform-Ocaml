@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual vehiclePropertiesCompositeInterface =
   object
-    method virtual getVehicleProperties : unit -> VehicleProperties.vehicleProperties
+    method virtual getVehicleProperties : 'return . unit -> 'return
   end
 
 

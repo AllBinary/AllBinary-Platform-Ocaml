@@ -27,7 +27,7 @@ open Allbinary_java [@@warning "-33"]
 
 class deleteValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit ShippingAddressView.shippingAddressView (transformInfoInterface)
+    inherit ShippingAddressView.shippingAddressView (transformInfoInterface) as super
     val mutable value : string = ""
     method value = value
     method set_value value' = value <- value'
@@ -41,7 +41,7 @@ class deleteValidationView ((transformInfoInterface : TransformInfoInterface.tra
             raise (Java_return (Obj.repr (false)))
         end;
         let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
-        (self#set_streetAddress) ((!billingAddressesEntity#get ((Obj.obj (java_new "Integer" (Obj.repr (value)))))));
+        (self#set_streetAddress) ((!billingAddressesEntity#get_j1 ((Obj.obj (java_new "Integer" (Obj.repr (value)))))));
         if ((self#streetAddress) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
@@ -66,6 +66,12 @@ class deleteValidationView ((transformInfoInterface : TransformInfoInterface.tra
         begin
         (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7-20"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
+        end [@@warning "-7"]
 
     initializer
       begin

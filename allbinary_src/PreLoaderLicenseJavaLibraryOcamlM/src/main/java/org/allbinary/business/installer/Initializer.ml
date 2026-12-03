@@ -30,6 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let mAXDB : int = 30
 let get_mAXDB () = mAXDB
@@ -197,7 +199,7 @@ class initializer (map) =
             staticPagesServer <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESSERVER)));
             staticPagesPort <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESPORT)))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("Unable to get form data", self, "getFormData()", e))
+            ignore ((Obj.magic logUtil)#put ("Unable to get form data", (Obj.magic self), "getFormData()", e))
         end)
         end
     
@@ -208,9 +210,9 @@ class initializer (map) =
             ignore ((Obj.magic (java_call_static "Class.forName" (Obj.repr (jdbcDriverClassPathString))))#newInstance ());
             true
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRELOADERERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#iS_VALID, e))
             end;
             false
         end)
@@ -390,7 +392,7 @@ class initializer (map) =
 
     method set () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF ("Creating DB connection files", self, "set()"));
+        ignore ((Obj.magic logUtil)#putF ("Creating DB connection files", (Obj.magic self), "set()"));
         let userDbInitInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "UserDbInitInfo" (Obj.repr (false)))))) in ();
         ignore ((Obj.magic !userDbInitInfo)#setJdbcDriver (userJdbcDriver));
         ignore ((Obj.magic !userDbInitInfo)#setName (userName));
@@ -441,7 +443,7 @@ class initializer (map) =
         ignore (!inventoryDbInitInfo#setPort (inventoryPort));
         ignore (!inventoryDbInitInfo#setHasRead (true));
         ignore (!inventoryDbInitInfo#write ());
-        ignore ((Obj.magic logUtil)#putF ("Created DB connection files", self, "set()"))
+        ignore ((Obj.magic logUtil)#putF ("Created DB connection files", (Obj.magic self), "set()"))
         end
 
     initializer
@@ -497,7 +499,7 @@ class initializer (map) =
             ignore (!stringBuffer#append (!key));
             ignore (!stringBuffer#append (" Value: "));
             ignore (!stringBuffer#append (!values.(0)));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "getFormData()"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getFormData()"))
         done;
         (self#getFormData (!hashMap))
       end

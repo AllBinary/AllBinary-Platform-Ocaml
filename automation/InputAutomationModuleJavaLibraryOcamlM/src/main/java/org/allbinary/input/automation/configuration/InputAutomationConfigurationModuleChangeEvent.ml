@@ -27,9 +27,9 @@ class inputAutomationConfigurationModuleChangeEvent ((inputAutomationModuleConfi
     
     
 
-    method getInputAutomationModuleConfiguration () : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration =
+    method getInputAutomationModuleConfiguration : 'return. unit -> 'return = fun () ->
         begin
-        (inputAutomationModuleConfiguration :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)
+        (Obj.magic (inputAutomationModuleConfiguration))
         end
     
 

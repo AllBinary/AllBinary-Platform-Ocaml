@@ -24,19 +24,19 @@ class geographicMapCellPositionAreaBase () =
   object
     
 
-    method getNextSurroundingGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getNextSurroundingGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getOccupyingGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getOccupyingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end
     
 
-    method getSurroundingGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getSurroundingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end

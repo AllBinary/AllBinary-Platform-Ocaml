@@ -26,9 +26,9 @@ let () = java_register_static "PointHelper.get_two" (fun _ -> Obj.repr (get_two 
 let getCenterPoint : 'any1 'return. 'any1 -> 'return = fun (rectangle) ->
         let rectangle = Obj.repr rectangle in
         begin
-        let x : float ref = ref ((((Obj.magic rectangle)#getX ()) + (((Obj.magic rectangle)#getWidth ()) / two))) in ();
-        let y : float ref = ref ((((Obj.magic rectangle)#getY ()) + (((Obj.magic rectangle)#getHeight ()) / two))) in ();
-        (Obj.magic ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ((int_of_float (!x)), (int_of_float (!y))))))))
+        let x : float ref = ref ((((Obj.magic rectangle)#getX ()) +. (((Obj.magic rectangle)#getWidth ()) /. two))) in ();
+        let y : float ref = ref ((((Obj.magic rectangle)#getY ()) +. (((Obj.magic rectangle)#getHeight ()) /. two))) in ();
+        (Obj.magic ((PointFactory.getInstance ((int_of_float (!x)), (int_of_float (!y))))))
         end [@@warning "-20"]
 
 let () = java_register_static "PointHelper.getCenterPoint" (fun arguments -> Obj.repr (getCenterPoint (Obj.obj arguments)))

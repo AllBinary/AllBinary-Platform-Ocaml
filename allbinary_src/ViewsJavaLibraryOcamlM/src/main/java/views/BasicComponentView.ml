@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -59,9 +61,9 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
         end
     
 
-    method getTransformDocumentInterface () : TransformDocumentInterface.transformDocumentInterface =
+    method getTransformDocumentInterface : 'return. unit -> 'return = fun () ->
         begin
-        (transformDocumentInterface :> TransformDocumentInterface.transformDocumentInterface)
+        (Obj.magic (transformDocumentInterface))
         end
     
 
@@ -72,9 +74,9 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
         end [@@warning "-20"]
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        (transformInfoInterface :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic (transformInfoInterface))
         end
     
 
@@ -109,8 +111,8 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
             let result : string ref = ref (((new BasicTransformer.basicTransformer (abeClientInformation, (self#getTransformInfoInterface ())))#translate (!success))) in ();
             !result
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)
@@ -125,8 +127,8 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
         transformInfoInterface <- ((Obj.magic 0) :> TransformInfoInterface.transformInfoInterface);
         nO_TYPE <- 0;
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface_arg#getName ())), self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface_arg#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         (self#setTransformInfoInterface (transformInfoInterface_arg));
         (self#setTransformDocumentInterface ((TransformDocumentFactory.getInstance ())))

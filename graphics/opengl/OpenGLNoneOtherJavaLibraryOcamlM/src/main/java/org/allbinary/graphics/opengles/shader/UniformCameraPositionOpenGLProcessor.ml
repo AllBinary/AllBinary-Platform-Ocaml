@@ -29,6 +29,11 @@ class uniformCameraPositionOpenGLProcessor ((_shaderComposite : ShaderComposite.
         ()
         end [@@warning "-7-20"]
 
+    method process_j2 : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_gl, _anyType) ->
+        begin
+        ()
+        end [@@warning "-7-20"]
+
     initializer
       begin
         ();

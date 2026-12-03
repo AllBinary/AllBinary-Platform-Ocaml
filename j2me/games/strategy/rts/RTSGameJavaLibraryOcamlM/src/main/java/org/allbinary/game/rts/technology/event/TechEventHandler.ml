@@ -46,9 +46,9 @@ let eventHandler = (new techEventHandler ())
 let get_eventHandler () = eventHandler
 let () = java_register_static "TechEventHandler.get_eventHandler" (fun _ -> Obj.repr (get_eventHandler ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        eventHandler
+        (Obj.magic (eventHandler))
         end
 let () = java_register_static "TechEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

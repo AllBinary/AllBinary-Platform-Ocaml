@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.communication.sql.AbSqlBean *)
 (* import org.allbinary.logic.string.StringMaker *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeFrontsEntity () =
   object (self)
@@ -46,12 +48,12 @@ class storeFrontsEntity () =
         begin
         (try
             ignore (super#insert ((Obj.magic values)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, iNSERT))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, iNSERT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
@@ -60,26 +62,26 @@ class storeFrontsEntity () =
     method delete ((value : string)) : unit =
         begin
         (try
-            ignore (super#deleteWhere ((StoreFrontData.getInstance ())#nAME, value));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, (self#commonStrings)#delete))
+            ignore (super#deleteWhere_j2 ((StoreFrontData.getInstance ())#nAME, value));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#delete, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
         end)
         end [@@warning "-7"]
     
 
-    method getStoreFrontInterface ((name : string)) : StoreFront.storeFront =
+    method getStoreFrontInterface : 'return. string -> 'return = fun ((name : string)) ->
         try
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, name));
         let storeHashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
         if (!storeHashMap != (Obj.magic 0)) then begin
-            raise (Java_return (Obj.repr ((new StoreFront.storeFront (!storeHashMap)))))
+            raise (Java_return (Obj.repr ((StoreFront.new_storeFront_1_HttpServletRequest (!storeHashMap)))))
         end else begin
             raise (Java_return (Obj.repr ((new StoreFront.storeFront ()))))
         end
@@ -87,16 +89,16 @@ class storeFrontsEntity () =
         with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
-    method getStoreFrontNames () : BasicArrayList.basicArrayList =
+    method getStoreFrontNames : 'return. unit -> 'return = fun () ->
         begin
         let storeFrontNames : BasicArrayList.basicArrayList ref = ref (((super#getColumn ((StoreFrontData.getInstance ())#nAME)) :> BasicArrayList.basicArrayList)) in ();
-        (!storeFrontNames :> BasicArrayList.basicArrayList)
+        (Obj.magic (!storeFrontNames))
         end [@@warning "-7"]
     
 
     method update ((updatedValues : java_hash_map)) : unit =
         begin
-        ignore (super#updateWhere ((StoreFrontData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((StoreFrontData.getInstance ())#nAME))), updatedValues))
+        ignore (super#updateWhere_j3 ((StoreFrontData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((StoreFrontData.getInstance ())#nAME))), updatedValues))
         end [@@warning "-7"]
     
 
@@ -168,7 +170,7 @@ class storeFrontsEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
         end [@@warning "-7"]

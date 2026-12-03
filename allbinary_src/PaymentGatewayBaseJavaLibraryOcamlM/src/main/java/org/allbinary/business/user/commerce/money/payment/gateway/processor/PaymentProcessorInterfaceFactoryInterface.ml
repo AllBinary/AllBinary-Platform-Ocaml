@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual paymentProcessorInterfaceFactoryInterface =
   object
-    method virtual getInstance : 'any1 'any2 . 'any1 * 'any2 -> PaymentProcessorInterface.paymentProcessorInterface
+    method virtual getInstance : 'any1 'any2 'return . 'any1 * 'any2 -> 'return
   end
 
 

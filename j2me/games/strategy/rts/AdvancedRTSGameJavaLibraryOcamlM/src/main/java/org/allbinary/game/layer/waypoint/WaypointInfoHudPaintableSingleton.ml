@@ -16,14 +16,15 @@
 (* package org.allbinary.game.layer.waypoint *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 let instance : WaypointInfoHudPaintable.waypointInfoHudPaintable = ((new WaypointInfoHudPaintable.waypointInfoHudPaintable ()) :> WaypointInfoHudPaintable.waypointInfoHudPaintable)
 let get_instance () = instance
 let () = java_register_static "WaypointInfoHudPaintableSingleton.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () : WaypointInfoHudPaintable.waypointInfoHudPaintable =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (instance :> WaypointInfoHudPaintable.waypointInfoHudPaintable)
+        (Obj.magic (instance))
         end
 
 let () = java_register_static "WaypointInfoHudPaintableSingleton.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

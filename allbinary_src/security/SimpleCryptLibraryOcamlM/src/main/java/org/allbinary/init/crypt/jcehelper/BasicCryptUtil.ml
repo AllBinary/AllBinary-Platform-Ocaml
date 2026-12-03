@@ -42,13 +42,13 @@ class basicCryptUtil () =
         begin
         let buffer : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
         let ch : int ref = ref (0) in ();
-        while true do
+        (try while true do
             ch := ((Obj.magic inputStream)#read ());
             if (!ch = (- 1)) then begin
                 raise Java_break
             end;
             ignore (!buffer#write (!ch))
-        done;
+        done with Java_break -> ());
         let decrypted : int array ref = ref (((Obj.magic cryptInterface)#decrypt ((!buffer#toByteArray ())))) in ();
         let decryptedString : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (!decrypted))))) in ();
         let index : int ref = ref ((java_string_index_of !decryptedString (Obj.repr (xML_START)))) in ();

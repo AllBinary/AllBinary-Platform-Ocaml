@@ -40,17 +40,14 @@ class weaponLayerArrayLayerCircularStaticPool () =
 
     method init () : unit =
         begin
-        let wEAPONLAYER_ARRAY_arg : WeaponLayer.weaponLayer array array ref = ref ((Array.make ((mAX * 2)) [||])) in ();
-        let tWO_WEAPONLAYER_ARRAY_arg : WeaponLayer.weaponLayer array array ref = ref ((Array.make (mAX) [||])) in ();
-        let tHREE_WEAPONLAYER_ARRAY_arg : WeaponLayer.weaponLayer array array ref = ref ((Array.make (mAX) [||])) in ();
         for index = 0 to mAX - 1 do
-            !wEAPONLAYER_ARRAY_arg.(index) <- (Array.make (1) (Obj.magic 0));
-            !tWO_WEAPONLAYER_ARRAY_arg.(index) <- (Array.make (2) (Obj.magic 0));
-            !tHREE_WEAPONLAYER_ARRAY_arg.(index) <- (Array.make (3) (Obj.magic 0))
+            wEAPONLAYER_ARRAY.(index) <- (Array.make (1) (Obj.magic 0));
+            tWO_WEAPONLAYER_ARRAY.(index) <- (Array.make (2) (Obj.magic 0));
+            tHREE_WEAPONLAYER_ARRAY.(index) <- (Array.make (3) (Obj.magic 0))
         done;
-        wEAPONLAYER_ARRAY <- !wEAPONLAYER_ARRAY_arg;
-        tWO_WEAPONLAYER_ARRAY <- !tWO_WEAPONLAYER_ARRAY_arg;
-        tHREE_WEAPONLAYER_ARRAY <- !tHREE_WEAPONLAYER_ARRAY_arg
+        wEAPONLAYER_ARRAY <- wEAPONLAYER_ARRAY;
+        tWO_WEAPONLAYER_ARRAY <- tWO_WEAPONLAYER_ARRAY;
+        tHREE_WEAPONLAYER_ARRAY <- tHREE_WEAPONLAYER_ARRAY
         end
     
 
@@ -80,9 +77,9 @@ class weaponLayerArrayLayerCircularStaticPool () =
       begin
         mAX <- 5;
         circularIndexUtil <- ((CircularIndexUtil.createInstance (mAX)) :> CircularIndexUtil.circularIndexUtil);
-        wEAPONLAYER_ARRAY <- (Obj.magic 0);
-        tWO_WEAPONLAYER_ARRAY <- (Obj.magic 0);
-        tHREE_WEAPONLAYER_ARRAY <- (Obj.magic 0);
+        wEAPONLAYER_ARRAY <- (Array.make ((mAX * 2)) [||]);
+        tWO_WEAPONLAYER_ARRAY <- (Array.make (mAX) [||]);
+        tHREE_WEAPONLAYER_ARRAY <- (Array.make (mAX) [||]);
         ()
       end
   end

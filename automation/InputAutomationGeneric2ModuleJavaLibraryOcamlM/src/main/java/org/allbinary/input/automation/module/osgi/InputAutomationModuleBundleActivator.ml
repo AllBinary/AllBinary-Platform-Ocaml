@@ -57,7 +57,7 @@ class inputAutomationModuleBundleActivator () =
         let context = Obj.repr context in
         try
         begin
-        let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic context)#getServiceReference (("InputAutomationConfigurationModuleChangeListener"#getName ()))))) in ();
+        let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic context)#getServiceReference ("InputAutomationConfigurationModuleChangeListener")))) in ();
         if ((Obj.magic !serviceReference) != (Obj.magic 0)) then begin
             let inputAutomationConfigurationModuleChangeListener : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic context)#getService ((Obj.magic !serviceReference)))))) in ();
             if ((Obj.magic !inputAutomationConfigurationModuleChangeListener) == (Obj.magic 0)) then begin
@@ -65,7 +65,7 @@ class inputAutomationModuleBundleActivator () =
             end;
             raise (Java_return (Obj.repr ((Obj.magic !inputAutomationConfigurationModuleChangeListener))))
         end else begin
-            ignore ((Obj.magic logUtil)#putF (("No ServiceReference: " ^ ("InputAutomationConfigurationModuleChangeListener"#getName ())), self, "addModules"));
+            ignore ((Obj.magic logUtil)#putF (("No ServiceReference: " ^ "InputAutomationConfigurationModuleChangeListener"), (Obj.magic self), "addModules"));
             raise (Java_return (Obj.repr ((Obj.magic 0))))
         end
         end
@@ -76,7 +76,7 @@ class inputAutomationModuleBundleActivator () =
         let context = Obj.repr context in
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "addModules"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "addModules"));
             let inputAutomationConfigurationModuleChangeListener : Obj.t ref = ref ((Obj.repr (self#getInputAutomationConfigurationModuleChangeListener ((Obj.magic context))))) in ();
             if ((Obj.magic !inputAutomationConfigurationModuleChangeListener) != (Obj.magic 0)) then begin
                 for index = 0 to (Array.length (self#getInputAutomationModuleInterface ())) - 1 do
@@ -85,7 +85,7 @@ class inputAutomationModuleBundleActivator () =
                 done
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, self, "addModules"))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "addModules"))
         end)
         end [@@warning "-20"]
     
@@ -93,7 +93,7 @@ class inputAutomationModuleBundleActivator () =
     method registerAsService : 'any1. 'any1 -> unit = fun (bundleContext) ->
         let bundleContext = Obj.repr bundleContext in
         begin
-        ignore (OSGIActivatorUtil.registerAsService ((Obj.magic bundleContext), (self#getServiceFactory ()), ("InputAutomationModuleServiceInterface"#getName ())))
+        ignore (OSGIActivatorUtil.registerAsService_j3 ((Obj.magic bundleContext), (self#getServiceFactory ()), "InputAutomationModuleServiceInterface"))
         end [@@warning "-20"]
     
 
@@ -101,7 +101,7 @@ class inputAutomationModuleBundleActivator () =
         let context = Obj.repr context in
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "removeModules"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "removeModules"));
             let inputAutomationConfigurationModuleChangeListener : Obj.t ref = ref ((Obj.repr (self#getInputAutomationConfigurationModuleChangeListener ((Obj.magic context))))) in ();
             if ((Obj.magic !inputAutomationConfigurationModuleChangeListener) != (Obj.magic 0)) then begin
                 for index = 0 to (Array.length (self#getInputAutomationModuleInterface ())) - 1 do
@@ -110,7 +110,7 @@ class inputAutomationModuleBundleActivator () =
                 done
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, self, "removeModules"))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "removeModules"))
         end)
         end [@@warning "-20"]
     
@@ -118,7 +118,7 @@ class inputAutomationModuleBundleActivator () =
     method start : 'any1. 'any1 -> unit = fun (context) ->
         let context = Obj.repr context in
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#sTART));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#sTART));
         (self#addModules ((Obj.magic context)));
         (self#registerAsService ((Obj.magic context)))
         end [@@warning "-20"]
@@ -127,14 +127,14 @@ class inputAutomationModuleBundleActivator () =
     method stop : 'any1. 'any1 -> unit = fun (context) ->
         let context = Obj.repr context in
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "stop"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "stop"));
         (self#removeModules ((Obj.magic context)))
         end [@@warning "-20"]
     
 
-    method getInputAutomationModuleInterface () : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface array =
+    method getInputAutomationModuleInterface : 'return. unit -> 'return = fun () ->
         begin
-        inputAutomationModuleInterface
+        (Obj.magic (inputAutomationModuleInterface))
         end
     
 

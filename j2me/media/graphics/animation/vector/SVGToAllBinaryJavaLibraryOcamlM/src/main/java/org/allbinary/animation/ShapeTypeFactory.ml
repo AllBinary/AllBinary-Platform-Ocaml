@@ -41,6 +41,7 @@ class shapeTypeFactory () =
     val mutable rECTANGLE : ShapeType.shapeType = (Obj.magic 0)
     method rECTANGLE = rECTANGLE
     method set_rECTANGLE value' = rECTANGLE <- value'
+    
 
     initializer
       begin
@@ -48,10 +49,13 @@ class shapeTypeFactory () =
         kEY_CIRCLE <- "circle";
         kEY_RECTANGLE <- "rectangle";
         kEY_RECT <- "rect";
-        lINE <- ((new ShapeType.shapeType (kEY_LINE)) :> ShapeType.shapeType);
-        cIRCLE <- ((new ShapeType.shapeType (kEY_CIRCLE)) :> ShapeType.shapeType);
-        rECTANGLE <- ((new ShapeType.shapeType (kEY_RECTANGLE)) :> ShapeType.shapeType);
-        ()
+        ();
+        ();
+        ();
+        ();
+        lINE <- (new ShapeType.shapeType (kEY_LINE));
+        cIRCLE <- (new ShapeType.shapeType (kEY_CIRCLE));
+        rECTANGLE <- (new ShapeType.shapeType (kEY_RECTANGLE))
       end
   end
 let () = java_register_constructor "ShapeTypeFactory" (fun arguments -> Obj.repr (new shapeTypeFactory (Obj.obj arguments)))
@@ -60,9 +64,9 @@ let instance = (new shapeTypeFactory ())
 let get_instance () = instance
 let () = java_register_static "ShapeTypeFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ShapeTypeFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

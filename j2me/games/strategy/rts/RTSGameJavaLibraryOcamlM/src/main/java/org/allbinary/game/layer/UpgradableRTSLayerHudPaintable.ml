@@ -25,6 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.font.MyFontProcessor *)
 (* import org.allbinary.input.motion.button.CommonButtons *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "UpgradableRTSLayerHudPaintable.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "UpgradableRTSLayerHudPaintable.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class upgradableRTSLayerHudPaintable () =
   object (self)
     inherit SelectionHudPaintable.selectionHudPaintable () as super
@@ -86,9 +91,9 @@ class upgradableRTSLayerHudPaintable () =
         percentCompleteX2 <- (((self#imageX) + !commonButtons#sTANDARD_BUTTON_SIZE) - charWidth);
         let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         if ((!displayInfoSingleton#getLastWidth ()) > 320) then begin
-            rtsLayerCompositePaintableLateInit <- Obj.repr ((Obj.obj (java_new "UpgradableWideRTSLayerPaintable" (Obj.repr (self)))))
+            rtsLayerCompositePaintableLateInit <- Obj.repr ((Obj.obj (java_new "UpgradableWideRTSLayerPaintable" (Obj.repr ((Obj.magic self))))))
         end else begin
-            rtsLayerCompositePaintableLateInit <- Obj.repr ((Obj.obj (java_new "RTSLayerCompositePaintable" (Obj.repr (self)))))
+            rtsLayerCompositePaintableLateInit <- Obj.repr ((Obj.obj (java_new "RTSLayerCompositePaintable" (Obj.repr ((Obj.magic self))))))
         end
         end [@@warning "-7"]
     
@@ -132,13 +137,13 @@ class upgradableRTSLayerHudPaintable () =
     method setRtsLayer : 'any1. 'any1 -> unit = fun (rtsLayer_arg) ->
         let rtsLayer_arg = Obj.repr rtsLayer_arg in
         begin
-        rtsLayer <- (Obj.magic rtsLayer_arg)
+        rtsLayer <- ((Obj.magic rtsLayer_arg) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)
         end [@@warning "-7-20"]
     
 
-    method getRtsLayer () : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer =
+    method getRtsLayer : 'return. unit -> 'return = fun () ->
         begin
-        (rtsLayer :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)
+        (Obj.magic (rtsLayer))
         end [@@warning "-7"]
 
     initializer
@@ -161,14 +166,12 @@ class upgradableRTSLayerHudPaintable () =
   end [@@warning "-20"]
 let () = java_register_constructor "UpgradableRTSLayerHudPaintable" (fun arguments -> Obj.repr (new upgradableRTSLayerHudPaintable (Obj.obj arguments)))
 
-let instance = (new upgradableRTSLayerHudPaintable ())
-let get_instance () = instance
-let () = java_register_static "UpgradableRTSLayerHudPaintable.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "UpgradableRTSLayerHudPaintable.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new upgradableRTSLayerHudPaintable ())))
 
 

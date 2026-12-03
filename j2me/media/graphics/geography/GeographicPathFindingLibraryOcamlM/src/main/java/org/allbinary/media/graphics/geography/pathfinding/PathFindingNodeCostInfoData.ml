@@ -16,6 +16,7 @@
 (* package org.allbinary.media.graphics.geography.pathfinding *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class pathFindingNodeCostInfoData () =
   object
@@ -41,9 +42,9 @@ let instance = (new pathFindingNodeCostInfoData ())
 let get_instance () = instance
 let () = java_register_static "PathFindingNodeCostInfoData.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PathFindingNodeCostInfoData.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -21,10 +21,12 @@ let nAME : string ref = ref ("GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_NAME")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "GenericProfileActionScriptOutputData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "GenericProfileActionScriptOutputData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 let tYPE : string ref = ref ("GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_TYPE")
 let get_tYPE () = !tYPE
 let set_tYPE value' = tYPE := value'
 let () = java_register_static "GenericProfileActionScriptOutputData.get_tYPE" (fun _ -> Obj.repr (get_tYPE ()))
+let () = java_register_static "GenericProfileActionScriptOutputData.set_tYPE" (fun value' -> set_tYPE (Obj.obj value'); Obj.repr ())
 class genericProfileActionScriptOutputData () =
   object
     

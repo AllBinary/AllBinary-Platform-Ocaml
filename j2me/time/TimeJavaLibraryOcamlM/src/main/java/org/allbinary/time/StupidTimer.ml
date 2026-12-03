@@ -45,7 +45,7 @@ class stupidTimer () =
         let wAITING_FOR : string ref = ref ("Waiting for: ") in ();
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!wAITING_FOR))#append (((StringUtil.getInstance ())#toString ((Obj.magic visitorInterface))))))), (Obj.magic self), commonStrings#vISIT))));
         let index : int ref = ref (0) in ();
-        while (self#visitBool ((Obj.magic visitorInterface))) do
+        (try while (self#visitBool ((Obj.magic visitorInterface))) do
             if ((!index mod 10) = 0) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!wAITING_FOR))#appendint (!index)))), (Obj.magic self), commonStrings#vISIT))))
             end;
@@ -57,7 +57,7 @@ class stupidTimer () =
                 tookTooLong := true;
                 raise Java_break
             end
-        done;
+        done with Java_break -> ());
         if !tookTooLong then begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#vISIT, (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Took Too Long: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic visitorInterface)))))))))))
         end else begin

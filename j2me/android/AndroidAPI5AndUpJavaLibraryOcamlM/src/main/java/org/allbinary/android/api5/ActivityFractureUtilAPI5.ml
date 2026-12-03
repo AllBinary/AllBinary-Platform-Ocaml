@@ -48,7 +48,7 @@ class activityFractureUtilAPI5 () =
         ignore ((Obj.magic !touchScreenFactory)#setMultiTouchDistinct ((self#isMultiTouchDistinct ((Obj.magic activity)))));
         ignore ((Obj.magic !touchScreenTypeFactory)#update ((Obj.magic activity)));
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (Obj.magic !touchScreenFactory))), self, !commonStrings#pROCESS))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (Obj.magic !touchScreenFactory))), (Obj.magic self), !commonStrings#pROCESS))))
         end [@@warning "-7-20"]
     
 
@@ -93,9 +93,9 @@ let instance5 = (new activityFractureUtilAPI5 ())
 let get_instance5 () = instance5
 let () = java_register_static "ActivityFractureUtilAPI5.get_instance5" (fun _ -> Obj.repr (get_instance5 ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance5
+        (Obj.magic (instance5))
         end
 let () = java_register_static "ActivityFractureUtilAPI5.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

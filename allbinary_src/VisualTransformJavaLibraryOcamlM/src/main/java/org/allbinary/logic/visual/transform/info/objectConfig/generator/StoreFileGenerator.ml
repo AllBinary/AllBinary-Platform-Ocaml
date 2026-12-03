@@ -39,6 +39,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfosData *)
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -63,20 +65,20 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
 
     method process ((input : string)) : string =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF ("Processing", self, commonStrings#pROCESS))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF ("Processing", (Obj.magic self), commonStrings#pROCESS))
         end;
         if (not ((Obj.magic file)#exists ())) then begin
             ignore ((Obj.magic file)#createNewFile ())
         end;
         if ((Obj.magic file)#exists ()) then begin
-            let inputStream : Obj.t ref = ref ((Obj.repr (new ByteArrayInputStream.byteArrayInputStream ((java_string_get_bytes input))))) in ();
+            let inputStream : Obj.t ref = ref ((Obj.repr (new java_byte_array_input_stream ((java_string_get_bytes input))))) in ();
             ignore ((FileUtil.getInstance ())#write ((Obj.magic !inputStream), (Obj.magic file)))
         end else begin
             raise (Failure (("Could Not Create: " ^ (java_string_of (Obj.repr fileAbPath)))))
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF ("Processed", self, commonStrings#pROCESS))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF ("Processed", (Obj.magic self), commonStrings#pROCESS))
         end;
         (StringUtil.getInstance ())#eMPTY_STRING
         end [@@warning "-7"]
@@ -100,7 +102,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
         if (!stringValidationUtil#isEmpty (!fileName)) then begin
             let transformInfoHttpStoreInterface : TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface)) in ();
-            fileName := ((transformInfoInterface#getName ())#substring ((((!transformInfoHttpStoreInterface#getStoreName ())#length ()) + 1)));
+            fileName := (String.sub (transformInfoInterface#getName ()) (((String.length (!transformInfoHttpStoreInterface#getStoreName ())) + 1)) (String.length (transformInfoInterface#getName ()) - (((String.length (!transformInfoHttpStoreInterface#getStoreName ())) + 1))));
             let outputMappingHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!outputMappingHashMap#put ((TransformInfosData.getInstance ())#pREVIEW, "Preview"));
             ignore (!outputMappingHashMap#put ((TransformInfosData.getInstance ())#sMALL_PREVIEW, "SmallPreview"));
@@ -126,8 +128,8 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         abPath := (new AbPath.abPath ((java_string_of (Obj.repr !abPath)), (java_string_of (Obj.repr !stringBuffer))));
         fileAbPath <- !abPath;
         file <- Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (fileAbPath)))));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("File: " ^ (java_string_of (Obj.repr fileAbPath))), self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("File: " ^ (java_string_of (Obj.repr fileAbPath))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

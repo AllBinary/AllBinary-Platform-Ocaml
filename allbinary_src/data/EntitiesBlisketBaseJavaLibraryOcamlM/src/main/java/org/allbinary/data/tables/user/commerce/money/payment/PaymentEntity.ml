@@ -35,6 +35,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.control.crypt.SuperCrypt *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class paymentEntity () =
   object (self)
@@ -64,48 +66,48 @@ class paymentEntity () =
             if (!paymentInterface != (Obj.magic 0)) then begin
                 ignore (!updateKeyAndValue#put ((EntryData.getInstance ())#dEFAULT, (StringUtil.getInstance ())#eMPTY_STRING));
                 ignore (!whereKeyAndValue#put ((PaymentData.get_iD ()), (!paymentInterface#getId ())));
-                ignore (super#updateWhere (!whereKeyAndValue, !updateKeyAndValue))
+                ignore (super#updateWhere_j2 (!whereKeyAndValue, !updateKeyAndValue))
             end;
             ignore (!updateKeyAndValue#put ((EntryData.getInstance ())#dEFAULT, (EntryData.getInstance ())#dEFAULT));
             ignore (!whereKeyAndValue#put ((PaymentData.get_iD ()), (string_of_int index)));
-            ignore (super#updateWhere (!whereKeyAndValue, !updateKeyAndValue));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "setDefault"))
+            ignore (super#updateWhere_j2 (!whereKeyAndValue, !updateKeyAndValue));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "setDefault"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "setDefault", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "setDefault", e))
             end
         end)
         end [@@warning "-7"]
     
 
-    method get ((userName : string)) : BasicArrayList.basicArrayList =
+    method get : 'return. string -> 'return = fun ((userName : string)) ->
         begin
         (try
             let paymentVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!keyAndValue#put ((UserData.get_uSERNAME ()), userName));
-            let paymentList : BasicArrayList.basicArrayList ref = ref (((super#getRows (!keyAndValue)) :> BasicArrayList.basicArrayList)) in ();
+            let paymentList : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keyAndValue)) :> BasicArrayList.basicArrayList)) in ();
             let size : int ref = ref ((!paymentList#size ())) in ();
             for index = 0 to !size - 1 do
                 let paymentHashMap : java_hash_map ref = ref (((Obj.magic (!paymentList#get (index))) :> java_hash_map)) in ();
-                let payment : Payment.payment ref = ref (((new Payment.payment (!paymentHashMap)) :> Payment.payment)) in ();
+                let payment : Payment.payment ref = ref (((Payment.new_payment_1_HashMap (!paymentHashMap)) :> Payment.payment)) in ();
                 if (!payment != (Obj.magic 0)) then begin
                     ignore (!paymentVector#add (!payment))
                 end
             done;
-            (!paymentVector :> BasicArrayList.basicArrayList)
+            (Obj.magic (!paymentVector))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#gET, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
-            ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-7"]
     
 
-    method getDefault ((userName : string)) : PaymentInterface.paymentInterface =
+    method getDefault : 'return. string -> 'return = fun ((userName : string)) ->
         try
         begin
         (try
@@ -115,19 +117,19 @@ class paymentEntity () =
             ignore (!updateKeyAndValue#put ((UserData.get_uSERNAME ()), userName));
             paymentHashMap := (super#getRow (!updateKeyAndValue));
             if (!paymentHashMap != (Obj.magic 0)) then begin
-                let payment : Payment.payment ref = ref (((new Payment.payment (!paymentHashMap)) :> Payment.payment)) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                    ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "getDefault"))
+                let payment : Payment.payment ref = ref (((Payment.new_payment_1_HashMap (!paymentHashMap)) :> Payment.payment)) in ();
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "getDefault"))
                 end;
                 raise (Java_return (Obj.repr ((Obj.magic !payment))))
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "getDefault", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "getDefault", e))
             end;
-            ((Obj.magic 0) :> PaymentInterface.paymentInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
@@ -139,13 +141,13 @@ class paymentEntity () =
             let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!whereHashMap#put ((UserData.get_uSERNAME ()), userName));
             ignore (!whereHashMap#put ((PaymentData.get_iD ()), (Obj.magic (string_of_int index))));
-            ignore (super#deleteWhere (!whereHashMap));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "remove"))
+            ignore (super#deleteWhere_j1 (!whereHashMap));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "remove"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "remove", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "remove", e))
             end
         end)
         end [@@warning "-7"]
@@ -169,12 +171,12 @@ class paymentEntity () =
             let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
             ignore (!vector#add (!time));
             ignore (super#insert (!vector));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "add"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "add"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "add", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "add", e))
             end
         end)
         end [@@warning "-7-20"]
@@ -189,13 +191,26 @@ class paymentEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
         end [@@warning "-7"]
     
 
     method drop () : string =
+        begin
+        (super#dropTable ())
+        end [@@warning "-7"]
+    
+
+    method insert : 'any1. 'any1 -> unit = fun (values) ->
+        let values = Obj.repr values in
+        begin
+        ignore (super#insert ((Obj.magic values)))
+        end [@@warning "-7-20"]
+    
+
+    method dropTable () : string =
         begin
         (super#dropTable ())
         end [@@warning "-7"]

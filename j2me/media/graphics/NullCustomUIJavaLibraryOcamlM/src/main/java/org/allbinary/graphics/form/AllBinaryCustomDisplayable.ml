@@ -3,7 +3,7 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class customDisplayable () =
+class allBinaryCustomDisplayable () =
   object
     
 
@@ -17,6 +17,6 @@ class customDisplayable () =
         ()
       end
   end
-let () = java_register_constructor "CustomDisplayable" (fun arguments -> Obj.repr (new customDisplayable (Obj.obj arguments)))
+let () = java_register_constructor "AllBinaryCustomDisplayable" (fun arguments -> Obj.repr (new allBinaryCustomDisplayable (Obj.obj arguments)))
 
 

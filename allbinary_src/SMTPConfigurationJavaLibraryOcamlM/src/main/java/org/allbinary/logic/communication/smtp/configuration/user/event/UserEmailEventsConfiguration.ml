@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class userEmailEventsConfiguration () =
   object (self)
@@ -44,8 +46,8 @@ class userEmailEventsConfiguration () =
     method init () : unit =
         begin
         emailEventHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, self, " Constructor"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), " Constructor"))
         end
         end
     
@@ -59,20 +61,20 @@ class userEmailEventsConfiguration () =
     method addUserEmailEventConfiguration : 'any1. 'any1 -> unit = fun (userEmailEventConfigurationInterface) ->
         let userEmailEventConfigurationInterface = Obj.repr userEmailEventConfigurationInterface in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Adding: " ^ java_string_of (Obj.repr (((Obj.magic userEmailEventConfigurationInterface)#log ())))), self, "addUserEmailEventConfiguration"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Adding: " ^ java_string_of (Obj.repr (((Obj.magic userEmailEventConfigurationInterface)#log ())))), (Obj.magic self), "addUserEmailEventConfiguration"))
         end;
         ignore (emailEventHashMap#put (((Obj.magic userEmailEventConfigurationInterface)#getName ()), (Obj.magic userEmailEventConfigurationInterface)))
         end [@@warning "-20"]
     
 
-    method getEventListener : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> UserEmailEventListenerInterface.userEmailEventListenerInterface = fun (abeClientInformation, userEmailEventNameData, userInterface) ->
+    method getEventListener : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (abeClientInformation, userEmailEventNameData, userInterface) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         let userEmailEventNameData = Obj.repr userEmailEventNameData in
         let userInterface = Obj.repr userInterface in
         begin
         let userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface.userEmailEventConfigurationInterface ref = ref (((Obj.magic (emailEventHashMap#get ((java_string_of (Obj.repr (Obj.magic userEmailEventNameData)))))) :> UserEmailEventConfigurationInterface.userEmailEventConfigurationInterface)) in ();
-        ((UserEmailEventListenerFactory.getInstance ((Obj.magic abeClientInformation), !userEmailEventConfigurationInterface, (Obj.magic userInterface))) :> UserEmailEventListenerInterface.userEmailEventListenerInterface)
+        (Obj.magic ((UserEmailEventListenerFactory.getInstance ((Obj.magic abeClientInformation), !userEmailEventConfigurationInterface, (Obj.magic userInterface)))))
         end [@@warning "-20"]
 
     initializer
@@ -86,5 +88,10 @@ class userEmailEventsConfiguration () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "UserEmailEventsConfiguration" (fun arguments -> Obj.repr (new userEmailEventsConfiguration (Obj.obj arguments)))
+let rec new_userEmailEventsConfiguration_1 ((_hashMap : java_hash_map)) =
+  let self = new userEmailEventsConfiguration () in
+        (self#init ());
+  self
+let () = java_register_constructor "UserEmailEventsConfiguration:1" (fun arguments -> Obj.repr (new_userEmailEventsConfiguration_1 (Obj.obj arguments)))
 
 

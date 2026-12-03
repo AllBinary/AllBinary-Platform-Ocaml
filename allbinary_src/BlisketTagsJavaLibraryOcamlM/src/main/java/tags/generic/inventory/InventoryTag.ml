@@ -24,6 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import taghelpers.InventoryHelperFactory *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class inventoryTag () =
   object (self)
@@ -41,7 +44,7 @@ class inventoryTag () =
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
             let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("search", (Obj.magic 0))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            ignore ((pageContext#getOut ())#print (!result))
+            ignore (((Obj.magic pageContext)#getOut ())#print (!result))
         with e -> begin
             raise e
         end)
@@ -55,7 +58,7 @@ class inventoryTag () =
             let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
             let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("viewSummary", (Obj.magic 0))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            ignore ((pageContext#getOut ())#print (!result))
+            ignore (((Obj.magic pageContext)#getOut ())#print (!result))
         with e -> begin
             raise e
         end)
@@ -67,17 +70,17 @@ class inventoryTag () =
         begin
         (try
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#sEARCH)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_sEARCH ()))) == 0) then begin
                     ignore (self#setName ("Basic Search Inventory View"));
                     ignore (self#setObjectFile ("views.generic.inventory.AutoSearchValidationInventoryView"));
                     (self#search ());
                     raise (Java_return (Obj.repr (eVAL_BODY_INCLUDE)))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEWSUMMARY)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEWSUMMARY ()))) == 0) then begin
                     ignore (self#setName ("Basic Inventory View"));
                     ignore (self#setObjectFile ("views.generic.inventory.AutoValidationInventoryView"));
                     (self#viewSummary ());
                     raise (Java_return (Obj.repr (eVAL_BODY_INCLUDE)))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ignore (self#setName ("Basic Inventory View"));
                     ignore (self#setObjectFile ("views.generic.inventory.AutoValidationInventoryView"));
                     raise (Java_return (Obj.repr ((super#doStartTag ()))))

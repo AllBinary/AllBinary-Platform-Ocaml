@@ -40,9 +40,13 @@ and putSE : 'any4. string * string * string * 'any4 -> unit = fun ((specialMessa
         ignore ((PlayN.log ())#error ((java_string_of (Obj.repr (lOG_SUCCESS)) ^ !message), (Obj.magic exception_)))
         end
 
+and getClassName : 'any1. 'any1 -> string = fun (anyType) ->
+        failwith "native method org.allbinary.logic.communication.log.PreLogUtil.getClassName has no OCaml binding"
+
 let () = java_register_static "PreLogUtil.putS" (fun arguments -> Obj.repr (putS (Obj.obj arguments)))
 let () = java_register_static "PreLogUtil.putSE" (fun arguments -> Obj.repr (putSE (Obj.obj arguments)))
-class virtual preLogUtil () =
+let () = java_register_static "PreLogUtil.getClassName" (fun arguments -> Obj.repr (getClassName (Obj.obj arguments)))
+class preLogUtil () =
   object
     
 
@@ -52,6 +56,7 @@ class virtual preLogUtil () =
         ()
       end
   end
+let () = java_register_constructor "PreLogUtil" (fun arguments -> Obj.repr (new preLogUtil (Obj.obj arguments)))
 
 let put : 'any2. string * 'any2 * string -> unit = fun ((specialMessage : string), anyType, (functionName : string)) ->
         let anyType = Obj.repr anyType in

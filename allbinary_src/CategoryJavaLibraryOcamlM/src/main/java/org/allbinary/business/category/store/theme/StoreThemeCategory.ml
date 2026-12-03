@@ -47,9 +47,9 @@ class storeThemeCategory ((transformInfoInterface_arg : TransformInfoInterface.t
     
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        (transformInfoInterface :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic (transformInfoInterface))
         end [@@warning "-7"]
     
 
@@ -61,7 +61,7 @@ class storeThemeCategory ((transformInfoInterface_arg : TransformInfoInterface.t
         for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
             let themeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
             if ((((Obj.magic !themeNode)#getNodeName ())#compareTo ((ThemeData.getInstance ())#nAME)) == 0) then begin
-                ignore (themeVector#add ((Obj.obj (java_new "ThemeValidation" (Obj.repr (self, (Obj.magic !themeNode)))))))
+                ignore (themeVector#add ((Obj.obj (java_new "ThemeValidation" (Obj.repr ((Obj.magic self), (Obj.magic !themeNode)))))))
             end
         done
         end [@@warning "-7-20"]
@@ -74,16 +74,16 @@ class storeThemeCategory ((transformInfoInterface_arg : TransformInfoInterface.t
         end [@@warning "-7-20"]
     
 
-    method getThemes () : BasicArrayList.basicArrayList =
+    method getThemes : 'return. unit -> 'return = fun () ->
         begin
-        (themeVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (themeVector))
         end [@@warning "-7"]
     
 
     method isValid () : bool =
         try
         begin
-        if (not ((super#isValid ())#booleanValue ())) then begin
+        if (not (java_boolean_value (Obj.repr (super#isValid ())))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         true
@@ -99,10 +99,10 @@ class storeThemeCategory ((transformInfoInterface_arg : TransformInfoInterface.t
         end [@@warning "-7"]
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let categoryVector : BasicArrayList.basicArrayList ref = ref (((super#toVector ()) :> BasicArrayList.basicArrayList)) in ();
-        (!categoryVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!categoryVector))
         end [@@warning "-7"]
 
     initializer
@@ -112,7 +112,7 @@ class storeThemeCategory ((transformInfoInterface_arg : TransformInfoInterface.t
         ();
         (* super(...) is the inherit clause *) ();
         transformInfoInterface <- transformInfoInterface_arg;
-        themeVector <- (new BasicArrayListD.basicArrayListD ())
+        themeVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)

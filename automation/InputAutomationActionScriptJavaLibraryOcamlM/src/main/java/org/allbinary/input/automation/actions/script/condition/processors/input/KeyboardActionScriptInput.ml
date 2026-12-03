@@ -38,7 +38,23 @@ let nAME : string = "Keyboard"
 let get_nAME () = nAME
 let () = java_register_static "KeyboardActionScriptInput.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
 
-(* Java overload getText(ArrayType) is not converted: OCaml has one method per name *)
+let getText ((integerArray : int array)) : string =
+        begin
+        let index : int ref = ref (0) in ();
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        while (!index < (Array.length integerArray)) do
+            let nextInteger : int ref = ref (integerArray.(!index)) in ();
+            if (KeyUtil.isNormallyDisplayed (!nextInteger)) then begin
+                ignore (!stringBuffer#append ((KeyEvent.getKeyText (!nextInteger))))
+            end else begin
+                ignore (!stringBuffer#append ((("&#" ^ java_string_of (Obj.repr (!nextInteger))) ^ ";")))
+            end;
+            index := !index + 1
+        done;
+        (java_string_of (Obj.repr !stringBuffer))
+        end
+
+let () = java_register_static "KeyboardActionScriptInput.getText" (fun arguments -> Obj.repr (getText (Obj.obj arguments)))
 class keyboardActionScriptInput () =
   object (self)
     inherit BasicProfileActionScriptInput.basicProfileActionScriptInput (nAME) as super
@@ -122,7 +138,7 @@ class keyboardActionScriptInput () =
     method setKeyArray ((keyArray_arg : int array)) : unit =
         begin
         if (keyArray_arg != (Obj.magic 0)) then begin
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART + (Array.length keyArray_arg)), self, "setKeyArray"))
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ java_string_of (Obj.repr ((Array.length keyArray_arg)))), (Obj.magic self), "setKeyArray"))
         end;
         keyArray <- keyArray_arg
         end [@@warning "-7"]
@@ -142,7 +158,7 @@ class keyboardActionScriptInput () =
 
     method setText ((text : string)) : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((CommonLabels.getInstance ())#sTART)) ^ text), self, "setText"));
+        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ text), (Obj.magic self), "setText"));
         let integerArray : int array ref = ref ((self#integerArrayValue (text))) in ();
         (self#setKeyArray (!integerArray))
         end [@@warning "-7"]
@@ -150,7 +166,7 @@ class keyboardActionScriptInput () =
 
     method integerArrayValue ((text : string)) : int array =
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((CommonLabels.getInstance ())#sTART)) ^ text), self, "integerArrayValue"));
+        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ text), (Obj.magic self), "integerArrayValue"));
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let index : int ref = ref (0) in ();
         while (!index < (String.length text)) do
@@ -159,10 +175,10 @@ class keyboardActionScriptInput () =
             if (!aChar = '&') then begin
                 if ((String.get text ((!index + 1))) == '#') then begin
                     let endIndex : int ref = ref ((java_string_index_of_from text (Obj.repr (';')) ((!index + 1)))) in ();
-                    if (!endIndex <> (-1)) then begin
+                    if (!endIndex <> (- 1)) then begin
                         let nextCharString : string ref = ref ((String.sub text ((!index + 2)) ((!endIndex) - ((!index + 2))))) in ();
-                        ignore ((Obj.magic logUtil)#putF (((java_string_of (Obj.repr ((CommonLabels.getInstance ())#nEXT)) ^ " Char String: ") ^ !nextCharString), self, "integerArrayValue"));
-                        ignore (!vector#add ((string_of_int ((String.sub !nextCharString (!index) (((String.length !nextCharString)) - (!index)))))));
+                        ignore ((Obj.magic logUtil)#putF ((((CommonLabels.getInstance ())#nEXT ^ " Char String: ") ^ !nextCharString), (Obj.magic self), "integerArrayValue"));
+                        ignore (!vector#add ((int_of_string (Stdlib.String.trim ((String.sub !nextCharString (!index) (((String.length !nextCharString)) - (!index))))))));
                         index := ((!index + (String.length !nextCharString)) + 3);
                         raise Java_continue
                     end
@@ -181,12 +197,12 @@ class keyboardActionScriptInput () =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         for index = 0 to (Array.length (self#getKeyArray ())) - 1 do
-            ignore (!hashMap#put (((KeyboardActionScriptInputData.get_kEY ()) + index), (string_of_int ((self#getKeyArray ()).(index)))))
+            ignore (!hashMap#put (((KeyboardActionScriptInputData.get_kEY ()) ^ java_string_of (Obj.repr (index))), (string_of_int ((self#getKeyArray ()).(index)))))
         done;
         ignore (!hashMap#put ((KeyboardActionScriptInputData.get_dELAY_BETWEEN_KEYS ()), (string_of_int ((self#getDelayBetweenKeys ())))));
         ignore (!hashMap#put ((KeyboardActionScriptInputData.get_pRESS ()), (string_of_bool ((self#isPress ())))));
         ignore (!hashMap#put ((KeyboardActionScriptInputData.get_rELEASE ()), (string_of_bool ((self#isRelease ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -195,20 +211,20 @@ class keyboardActionScriptInput () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (KeyboardActionScriptInputData.get_nAME ()), (self#toHashMap ())))));
+        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (KeyboardActionScriptInputData.get_nAME ()), (self#toHashMap ())))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
 
     method process ((_frame : int)) : unit =
         begin
-        ignore (KeyboardInputAutomationProcessor.process (self))
+        ignore (KeyboardInputAutomationProcessor.process ((Obj.magic self)))
         end [@@warning "-7"]
     
 
     method log () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr self)), self, "log"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr self)), (Obj.magic self), "log"))
         end [@@warning "-7"]
     
 
@@ -242,7 +258,7 @@ class keyboardActionScriptInput () =
         end;
         ignore (self#setAllowsChildren (false));
         ignore (self#setTime (120));
-        keyboardActionScriptInputJPanel <- (new KeyboardActionScriptInputJPanel.keyboardActionScriptInputJPanel (self))
+        keyboardActionScriptInputJPanel <- (new KeyboardActionScriptInputJPanel.keyboardActionScriptInputJPanel ((Obj.magic self)))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)

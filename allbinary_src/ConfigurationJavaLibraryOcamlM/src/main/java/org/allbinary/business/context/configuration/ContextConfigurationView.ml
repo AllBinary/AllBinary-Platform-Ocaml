@@ -35,9 +35,9 @@ class contextConfigurationView (node) =
     
     
 
-    method getContextConfigurationInterface () : ContextConfigurationInterface.contextConfigurationInterface =
+    method getContextConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (contextConfigurationInterface :> ContextConfigurationInterface.contextConfigurationInterface)
+        (Obj.magic (contextConfigurationInterface))
         end
     
 
@@ -55,7 +55,7 @@ class contextConfigurationView (node) =
         ();
         ();
         let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
-        contextConfigurationInterface <- (new ContextConfiguration.contextConfiguration ());
+        contextConfigurationInterface <- ((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface);
         let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EmailServerConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
         let emailServerConfigurationView : EmailServerConfigurationView.emailServerConfigurationView ref = ref (((new EmailServerConfigurationView.emailServerConfigurationView ((Obj.magic !emailConfigurationNode))) :> EmailServerConfigurationView.emailServerConfigurationView)) in ();
         ignore (contextConfigurationInterface#setEmailServerConfigurationInterface ((Obj.magic (!emailServerConfigurationView#getEmailConfigurationInterface ()))))

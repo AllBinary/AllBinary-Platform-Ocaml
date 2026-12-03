@@ -82,8 +82,8 @@ class profileActionScriptItem ((label : string)) =
         (self#setJPopupMenu ((new JPopupMenu.jPopupMenu ())));
         let jMenuItemEdit : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (eDIT)))) in ();
         let jMenuItemDelete : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (dELETE)))) in ();
-        ignore ((Obj.magic !jMenuItemEdit)#addActionListener (self));
-        ignore ((Obj.magic !jMenuItemDelete)#addActionListener (self));
+        ignore ((Obj.magic !jMenuItemEdit)#addActionListener ((Obj.magic self)));
+        ignore ((Obj.magic !jMenuItemDelete)#addActionListener ((Obj.magic self)));
         ignore ((self#getJPopupMenu ())#add ((Obj.magic !jMenuItemEdit)));
         ignore ((self#getJPopupMenu ())#add ((Obj.magic !jMenuItemDelete)))
         end [@@warning "-7"]
@@ -130,7 +130,7 @@ class profileActionScriptItem ((label : string)) =
         ();
         (* super(...) is the inherit clause *) ();
         (self#init ());
-        ignore ((Obj.magic logUtil)#putF (("Label: " ^ label), self, commonStrings#cONSTRUCTOR))
+        ignore ((Obj.magic logUtil)#putF (("Label: " ^ label), (Obj.magic self), commonStrings#cONSTRUCTOR))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)

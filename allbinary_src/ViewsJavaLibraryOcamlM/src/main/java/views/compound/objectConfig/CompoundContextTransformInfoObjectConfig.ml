@@ -37,6 +37,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig *)
 (* import org.allbinary.string.CommonSeps *)
 (* import org.w3c.dom.Document *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class compoundContextTransformInfoObjectConfig ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -60,9 +62,9 @@ class compoundContextTransformInfoObjectConfig ((abeClientInformation : AbeClien
         ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
         ignore (!stringBuffer#append ((RootTransformInfoData.get_nAME ())));
         let rootComponentInterface : TransformInterface.transformInterface ref = ref ((((TransformFactory.getInstance ())#getInstance (abeClientInformation, (java_string_of (Obj.repr !stringBuffer)), (self#getTransformInfoInterface ()))) :> TransformInterface.transformInterface)) in ();
-        let viewVector : BasicArrayList.basicArrayList ref = ref (((self#getTransformDomNodes ()) :> BasicArrayList.basicArrayList)) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Root View Called with: " ^ java_string_of (Obj.repr ((!viewVector#size ())))), self, "get(transformInfoInterface)"))
+        let viewVector : BasicArrayList.basicArrayList ref = ref (((self#getTransformDomNodes_j0 ()) :> BasicArrayList.basicArrayList)) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Root View Called with: " ^ java_string_of (Obj.repr ((!viewVector#size ())))), (Obj.magic self), "get(transformInfoInterface)"))
         end;
         let rootView : string ref = ref ((!rootComponentInterface#view ())) in ();
         let startXMLHeader : string ref = ref ("<xsl:text disable-output-escaping=\"yes\" ><![CDATA[") in ();
@@ -79,19 +81,19 @@ class compoundContextTransformInfoObjectConfig ((abeClientInformation : AbeClien
             ignore (!stringBuffer#append (!replacementViewString));
             ignore (!stringBuffer#append (!endXMLHeader));
             let templateValue : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append ("Replacing: "));
                 ignore (!stringBuffer#append (!templateKey));
                 ignore (!stringBuffer#append (" with "));
                 ignore (!stringBuffer#append (!templateValue));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "get()"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "get()"))
             end;
             let replace : Replace.replace ref = ref (((new Replace.replace (!templateKey, !templateValue)) :> Replace.replace)) in ();
             rootView := (!replace#all (!rootView))
         done;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("End: Result of a compound view: " ^ !rootView), self, "get()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("End: Result of a compound view: " ^ !rootView), (Obj.magic self), "get()"))
         end;
         !rootView
         end [@@warning "-7"]
@@ -99,12 +101,12 @@ class compoundContextTransformInfoObjectConfig ((abeClientInformation : AbeClien
 
     method createInputStream : 'return. unit -> 'return = fun () ->
         begin
-        let completeTemplateViewBytes : int array ref = ref (((self#get ())#getBytes ())) in ();
-        let bais : Obj.t ref = ref ((Obj.repr (new ByteArrayInputStream.byteArrayInputStream (!completeTemplateViewBytes)))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Template: " ^ (java_string_of (Obj.repr (Obj.obj (java_new "String" (Obj.repr (!completeTemplateViewBytes))))))), self, "createInputStream()"))
+        let completeTemplateViewBytes : int array ref = ref ((java_string_get_bytes (self#get ()))) in ();
+        let bais : java_byte_array_input_stream ref = ref (((new java_byte_array_input_stream (!completeTemplateViewBytes)) :> java_byte_array_input_stream)) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Template: " ^ (java_string_of (Obj.repr (Obj.obj (java_new "String" (Obj.repr (!completeTemplateViewBytes))))))), (Obj.magic self), "createInputStream()"))
         end;
-        (Obj.magic ((Obj.magic !bais)))
+        (Obj.magic (!bais))
         end [@@warning "-7"]
 
     initializer

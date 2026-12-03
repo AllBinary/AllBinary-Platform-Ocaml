@@ -26,6 +26,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.Dimension *)
+(* import java.awt.GridLayout *)
+(* import java.awt.event.MouseAdapter *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JScrollPane *)
+(* import javax.swing.JTree *)
 
 class genericProfileActionScriptJPanel () =
   object (self)
@@ -56,7 +62,7 @@ class genericProfileActionScriptJPanel () =
         let defaultTreeModel : Obj.t ref = ref ((Obj.repr (new DefaultTreeModel.defaultTreeModel ((self#getGenericProfileActionScript ()))))) in ();
         ignore ((self#getActionScriptJTree ())#setModel ((Obj.magic !defaultTreeModel)));
         ignore (self#repaint ());
-        ignore ((Obj.magic logUtil)#putF ("Updated UI", self, "updateJTree"))
+        ignore ((Obj.magic logUtil)#putF ("Updated UI", (Obj.magic self), "updateJTree"))
         end [@@warning "-7"]
     
 
@@ -92,21 +98,21 @@ class genericProfileActionScriptJPanel () =
         actionScriptJTree <- Obj.repr ((new JTree.jTree ()));
         ignore (self#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic actionScriptJTree)#setPreferredSize ((new Dimension.dimension (500, 500))));
-        ignore ((Obj.magic actionScriptJTree)#addMouseListener ((object (self)
+        ignore ((Obj.magic actionScriptJTree)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mouseClicked : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#actionScriptJTreeMouseClicked ((Obj.magic evt)))
+                (outer_self#actionScriptJTreeMouseClicked ((Obj.magic evt)))
                 end [@@warning "-20"]
             
 
             method mouseReleased : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#actionScriptJTreeMouseReleased ((Obj.magic evt)))
+                (outer_self#actionScriptJTreeMouseReleased ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jScrollPane1)#setViewportView ((Obj.magic actionScriptJTree)));
@@ -146,7 +152,7 @@ class genericProfileActionScriptJPanel () =
         actionScriptJTree <- (Obj.repr (Obj.magic 0));
         jScrollPane1 <- (Obj.repr (Obj.magic 0));
         ();
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ())
       end
   end [@@warning "-20"]

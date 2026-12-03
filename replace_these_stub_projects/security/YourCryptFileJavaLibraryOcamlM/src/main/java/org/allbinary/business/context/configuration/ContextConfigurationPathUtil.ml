@@ -12,9 +12,9 @@ let getAbFile : 'return. string -> 'return = fun ((_contextName : string)) ->
         (Obj.magic ((Obj.magic 0)))
         end
 
-and getAbPath ((_contextName : string)) : AbPath.abPath =
+and getAbPath : 'return. string -> 'return = fun ((_contextName : string)) ->
         begin
-        ((Obj.magic 0) :> AbPath.abPath)
+        (Obj.magic ((Obj.magic 0)))
         end
 
 and getPath () : string =

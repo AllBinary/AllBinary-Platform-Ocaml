@@ -16,15 +16,25 @@
 (* package org.allbinary.logic.visual.transform.info *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.HashMap *)
 (* import javax.servlet.jsp.PageContext *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "TransformInfoHttpStoreFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "TransformInfoHttpStoreFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class transformInfoHttpStoreFactory () =
   object
     
     
 
-    (* Java overload getInstance(HashMap, HashMap, PageContext) is not converted: OCaml has one method per name *)
+    method getInstance : 'any3 'return. java_hash_map * java_hash_map * 'any3 -> 'return = fun ((databaseHashMap : java_hash_map), (propertiesHashMap : java_hash_map), pageContext) ->
+        let pageContext = Obj.repr pageContext in
+        begin
+        (Obj.magic ((Obj.obj (java_new "TransformInfoHttpStore" (Obj.repr (databaseHashMap, propertiesHashMap, (Obj.magic pageContext)))))))
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -34,14 +44,12 @@ class transformInfoHttpStoreFactory () =
   end
 let () = java_register_constructor "TransformInfoHttpStoreFactory" (fun arguments -> Obj.repr (new transformInfoHttpStoreFactory (Obj.obj arguments)))
 
-let instance = (new transformInfoHttpStoreFactory ())
-let get_instance () = instance
-let () = java_register_static "TransformInfoHttpStoreFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "TransformInfoHttpStoreFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new transformInfoHttpStoreFactory ())))
 
 

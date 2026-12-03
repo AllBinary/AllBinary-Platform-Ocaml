@@ -37,16 +37,43 @@ class booleanFileVisitor ((filterStringBasicArrayList_arg : BasicArrayList.basic
     method visit : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        (Obj.repr ((Obj.magic (self#visit ((Obj.magic anyType))))))
+        (Obj.repr ((Obj.magic (self#visit_j1 ((Obj.magic anyType))))))
+        end
+
+    method visit_j1 : 'any1. 'any1 -> Obj.t = fun (anyType) ->
+        let anyType = Obj.repr anyType in
+        begin
+        (Obj.repr ((Obj.magic (self#visit_j1 ((Obj.magic anyType))))))
+        end
+
+    method visit_j1_Object : 'any1. 'any1 -> Obj.t = fun (anyType) ->
+        let anyType = Obj.repr anyType in
+        begin
+        (Obj.repr ((Obj.magic (self#visit_j1 ((Obj.magic anyType))))))
         end
     
 
-    (* Java overload visit(AbFile) is not converted: OCaml has one method per name *)
+    method visit_j1_AbFile : 'any1. 'any1 -> bool = fun (file) ->
+        let file = Obj.repr file in
+        try
+        begin
+        let list : BasicArrayList.basicArrayList ref = ref (((self#getFilterStringBasicArrayList ()) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!list#size ())) in ();
+        let nextFileFilterString : string ref = ref ("") in ();
+        for index = 0 to !size - 1 do
+            nextFileFilterString := (Obj.magic (!list#get (index)));
+            if (self#visit_j2 ((Obj.magic file), !nextFileFilterString)) then begin
+                raise (Java_return (Obj.repr (true)))
+            end
+        done;
+        false
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getFilterStringBasicArrayList () : BasicArrayList.basicArrayList =
+    method getFilterStringBasicArrayList : 'return. unit -> 'return = fun () ->
         begin
-        (filterStringBasicArrayList :> BasicArrayList.basicArrayList)
+        (Obj.magic (filterStringBasicArrayList))
         end
     
 
@@ -57,7 +84,10 @@ class booleanFileVisitor ((filterStringBasicArrayList_arg : BasicArrayList.basic
         end [@@warning "-20"]
     
 
-    (* Java overload visit(AbFile, String) is not converted: OCaml has one method per name *)
+    method visit_j2 : 'any1. 'any1 * string -> bool = fun (_file, (_fileNameString : string)) ->
+        begin
+        false
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -65,7 +95,7 @@ class booleanFileVisitor ((filterStringBasicArrayList_arg : BasicArrayList.basic
         filterStringBasicArrayList <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
         (self#setFilterStringBasicArrayList (filterStringBasicArrayList_arg));
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Filter BasicArrayList: " ^ (java_string_of (Obj.repr (self#getFilterStringBasicArrayList ())))), self, commonStrings#cONSTRUCTOR))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Filter BasicArrayList: " ^ (java_string_of (Obj.repr (self#getFilterStringBasicArrayList ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))))
       end
   end
 let () = java_register_constructor "BooleanFileVisitor" (fun arguments -> Obj.repr (new booleanFileVisitor (Obj.obj arguments)))

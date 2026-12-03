@@ -16,16 +16,18 @@
 (* package org.allbinary.media.graphics.geography.map.racetrack *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory *)
 
 let geographicMapCellHistory : GeographicMapCellHistory.geographicMapCellHistory ref = ref (((new GeographicMapCellHistory.geographicMapCellHistory ()) :> GeographicMapCellHistory.geographicMapCellHistory))
 let get_geographicMapCellHistory () = !geographicMapCellHistory
 let set_geographicMapCellHistory value' = geographicMapCellHistory := value'
 let () = java_register_static "RaceTrackRoadsGeographicMapCellHistoryFactory.get_geographicMapCellHistory" (fun _ -> Obj.repr (get_geographicMapCellHistory ()))
+let () = java_register_static "RaceTrackRoadsGeographicMapCellHistoryFactory.set_geographicMapCellHistory" (fun value' -> set_geographicMapCellHistory (Obj.obj value'); Obj.repr ())
 
-let getInstance () : GeographicMapCellHistory.geographicMapCellHistory =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (!geographicMapCellHistory :> GeographicMapCellHistory.geographicMapCellHistory)
+        (Obj.magic (!geographicMapCellHistory))
         end
 
 let () = java_register_static "RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

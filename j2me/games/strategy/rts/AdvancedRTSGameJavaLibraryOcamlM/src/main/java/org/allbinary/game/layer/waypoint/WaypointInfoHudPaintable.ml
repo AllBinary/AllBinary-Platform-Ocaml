@@ -61,13 +61,13 @@ class waypointInfoHudPaintable () =
     method setRtsLayer : 'any1. 'any1 -> unit = fun (rtsLayer) ->
         let rtsLayer = Obj.repr rtsLayer in
         begin
-        rtsLayerP <- (Obj.magic rtsLayer)
+        rtsLayerP <- ((Obj.magic rtsLayer) :> PathFindingLayerInterface.pathFindingLayerInterface)
         end [@@warning "-7-20"]
     
 
-    method getRtsLayer () : PathFindingLayerInterface.pathFindingLayerInterface =
+    method getRtsLayer : 'return. unit -> 'return = fun () ->
         begin
-        (rtsLayerP :> PathFindingLayerInterface.pathFindingLayerInterface)
+        (Obj.magic (rtsLayerP))
         end [@@warning "-7"]
     
 

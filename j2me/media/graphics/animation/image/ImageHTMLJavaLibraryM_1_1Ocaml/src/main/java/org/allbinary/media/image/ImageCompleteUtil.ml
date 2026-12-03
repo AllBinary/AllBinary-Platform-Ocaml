@@ -52,11 +52,11 @@ class imageCompleteUtil () =
         if (not ((Obj.magic image)#isReady ())) then begin
             ignore ((Obj.magic image)#init (((Obj.magic image)#getImage ())));
             if (not ((Obj.magic image)#isReady ())) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Waiting for Not Ready Image: " ^ ((Obj.magic image)#getName ())), self, iSREADY))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Waiting for Not Ready Image: " ^ ((Obj.magic image)#getName ())), (Obj.magic self), iSREADY))))
             end
         end;
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((cOMPLETE ^ ((Obj.magic image)#getName ())), self, !commonStrings#sUCCESS))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((cOMPLETE ^ ((Obj.magic image)#getName ())), (Obj.magic self), !commonStrings#sUCCESS))));
         true
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -86,9 +86,9 @@ let instance = (new imageCompleteUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageCompleteUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageCompleteUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

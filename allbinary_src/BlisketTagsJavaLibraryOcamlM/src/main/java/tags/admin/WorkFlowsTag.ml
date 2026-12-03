@@ -20,6 +20,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.servlet.jsp.JspTagException *)
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class workFlowsTag () =
   object (self)
@@ -32,16 +33,16 @@ class workFlowsTag () =
         begin
         (try
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#nEW)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_nEW ()))) == 0) then begin
                     ignore (self#setName ("New WorkFlow View"));
                     ignore (self#setObjectFile ("views.admin.workflow.NewView"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) then begin
                     ignore (self#setName ("Add Validation WorkFlow View"));
                     ignore (self#setObjectFile ("views.admin.workflow.AddValidationView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ignore (self#setName ("Validation WorkFlow View"));
                     ignore (self#setObjectFile ("views.admin.workflow.WorkflowsValidationView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#eDIT)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_eDIT ()))) == 0) then begin
                     ignore (self#setName ("Validation WorkFlow View"));
                     ignore (self#setObjectFile ("views.admin.workflow.EditValidationView"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#uPDATE)) == 0) then begin
@@ -50,9 +51,9 @@ class workFlowsTag () =
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#dELETE)) == 0) then begin
                     ignore (self#setName ("Delete Validation WorkFlow View"));
                     ignore (self#setObjectFile ("views.admin.workflow.DeleteValidationView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#bACKUP)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_bACKUP ()))) == 0) then begin
                     raise (Failure ("View not implemented"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#rESTORE)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_rESTORE ()))) == 0) then begin
                     raise (Failure ("View not implemented"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#dROP)) == 0) then begin
                     raise (Failure ("View not implemented"))

@@ -27,7 +27,7 @@ class layerPartialCellPositionsUtil () =
   object
     
 
-    method getAll : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> BasicArrayList.basicArrayList = fun (geographicMapInterface, layerInterface, reusableList) ->
+    method getAll : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (geographicMapInterface, layerInterface, reusableList) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         let layerInterface = Obj.repr layerInterface in
         let reusableList = Obj.repr reusableList in
@@ -49,11 +49,11 @@ class layerPartialCellPositionsUtil () =
         if (((Obj.repr !bottomRightGeographicMapCellPosition) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) && (not ((Obj.magic reusableList)#contains (!bottomRightGeographicMapCellPosition)))) then begin
             ignore ((Obj.magic reusableList)#add (!bottomRightGeographicMapCellPosition))
         end;
-        ((Obj.magic reusableList) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic reusableList)))
         end [@@warning "-20"]
     
 
-    method getAllDXY : 'any1 'any2 'any5. 'any1 * 'any2 * int * int * 'any5 -> BasicArrayList.basicArrayList = fun (geographicMapInterface, layerInterface, (dx : int), (dy : int), reusableList) ->
+    method getAllDXY : 'any1 'any2 'any5 'return. 'any1 * 'any2 * int * int * 'any5 -> 'return = fun (geographicMapInterface, layerInterface, (dx : int), (dy : int), reusableList) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         let layerInterface = Obj.repr layerInterface in
         let reusableList = Obj.repr reusableList in
@@ -75,7 +75,7 @@ class layerPartialCellPositionsUtil () =
         if (((Obj.repr !bottomRightGeographicMapCellPosition) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) && (not ((Obj.magic reusableList)#contains (!bottomRightGeographicMapCellPosition)))) then begin
             ignore ((Obj.magic reusableList)#add (!bottomRightGeographicMapCellPosition))
         end;
-        ((Obj.magic reusableList) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic reusableList)))
         end [@@warning "-20"]
 
     initializer
@@ -89,9 +89,9 @@ let instance = (new layerPartialCellPositionsUtil ())
 let get_instance () = instance
 let () = java_register_static "LayerPartialCellPositionsUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "LayerPartialCellPositionsUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

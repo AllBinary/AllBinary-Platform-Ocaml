@@ -27,7 +27,7 @@ class virtual weblisketSessionInterface =
     method virtual getCreationTime : unit -> int
     method virtual getId : unit -> string
     method virtual getLastAccessedTime : unit -> int
-    method virtual getOrder : unit -> OrderInterface.orderInterface
+    method virtual getOrder : 'return . unit -> 'return
     method virtual getPassword : unit -> string
     method virtual getPaymentMethod : unit -> string
     method virtual getRole : 'return . unit -> 'return
@@ -38,7 +38,8 @@ class virtual weblisketSessionInterface =
     method virtual removeBasket : unit -> unit
     method virtual setAttempts : int -> unit
     method virtual setAuthenticated : unit -> unit
-    (* Java overload setAuthenticated(BOOLEAN) is not converted: OCaml has one method per name *)
+    method virtual setAuthenticated_j0 : unit -> unit
+    method virtual setAuthenticated_j1 : bool -> unit
     method virtual setPassword : string -> unit
     method virtual setPaymentMethod : string -> unit
     method virtual setRole : 'any1 . 'any1 -> unit

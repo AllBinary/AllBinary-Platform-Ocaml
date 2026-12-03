@@ -72,14 +72,14 @@ class licenseServerInitFileUtil () =
             fileOutputStream := Obj.repr (((Obj.magic !fileStreamFactory)#getFileOutputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, !filePath)));
             let b : int ref = ref (0) in ();
             let index : int ref = ref (0) in ();
-            while true do
+            (try while true do
                 b := ((Obj.magic !inputStream)#read ());
                 if (!b = (- 1)) then begin
                     raise Java_break
                 end;
                 ignore ((Obj.magic !fileOutputStream)#write (!b));
                 index := !index + 1
-            done;
+            done with Java_break -> ());
             ignore ((Obj.magic logUtil)#putF (("Wrote Bytes: " ^ java_string_of (Obj.repr (!index))), (Obj.magic self), commonStrings#iNIT));
             ignore ((Obj.magic !fileOutputStream)#flush ())
         with e -> begin

@@ -73,7 +73,7 @@ class initializeCloud () =
                 ignore (!stringBuffer#appendint (!start));
                 ignore (!stringBuffer#append (" - "));
                 ignore (!stringBuffer#appendint (!end_));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "initialize()"));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "initialize()"));
                 let nextFile : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
                 for index = !start to !end_ - 1 do
                     nextFile := Obj.repr ((Obj.magic (!fileBasicArrayList#get (index))));
@@ -83,11 +83,11 @@ class initializeCloud () =
                         ignore ((FileUtil.getInstance ())#copyToCloud ((Obj.magic !nextFile), !path, !realPath, cloud, overwriteNewer, overwriteAll))
                     end
                 done;
-                ignore ((Obj.magic logUtil)#putF ("Copied Files To Cloud", self, "initialize()"))
+                ignore ((Obj.magic logUtil)#putF ("Copied Files To Cloud", (Obj.magic self), "initialize()"))
             end;
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ("Unable to copy installer files into cloud", self, "initialize()", e));
+            ignore ((Obj.magic logUtil)#put ("Unable to copy installer files into cloud", (Obj.magic self), "initialize()", e));
             false
         end)
         end

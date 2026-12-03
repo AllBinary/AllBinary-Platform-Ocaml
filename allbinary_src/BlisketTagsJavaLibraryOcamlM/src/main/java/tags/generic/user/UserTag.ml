@@ -21,6 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.role.UserRoleData *)
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import tags.StoreValidationTransformTag *)
+(* import org.allbinary.globals.GLOBALS2 *)
 
 class userTag () =
   object (self)
@@ -43,20 +44,20 @@ class userTag () =
         begin
         (try
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo (((org.get_allbinary ())#globals#gLOBALS2#eDIT + (org.get_allbinary ())#globals#gLOBALS2#eDIT))) == 0) then begin
+                if (((self#getCommand ())#compareTo (((GLOBALS2.get_eDIT ()) + (GLOBALS2.get_eDIT ())))) == 0) then begin
                     ignore (self#setName ("Edit Session Validation User View - i.e. User Profile Edit"));
                     ignore (self#setObjectFile ("views.generic.user.EditValidationView"))
                 end;
-                if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#nEW)) == 0) then begin
+                if (((self#getCommand ())#compareTo ((GLOBALS2.get_nEW ()))) == 0) then begin
                     ignore (self#setName ("New User View"));
                     ignore (self#setObjectFile ("views.generic.user.NewUserView"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) then begin
                     ignore (self#setName ("Add Validation User View"));
                     ignore (self#setObjectFile ("views.generic.user.AddValidationUserView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#vIEW)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ignore (self#setName ("Validation User View"));
                     ignore (self#setObjectFile ("views.generic.user.ViewValidationUserView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#eDIT)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_eDIT ()))) == 0) then begin
                     ignore (self#setName ("Validation User View"));
                     ignore (self#setObjectFile ("views.generic.user.EditValidationUserView"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#uPDATE)) == 0) then begin
@@ -65,9 +66,9 @@ class userTag () =
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#dELETE)) == 0) then begin
                     ignore (self#setName ("Delete Validation User View"));
                     ignore (self#setObjectFile ("views.generic.user.DeleteValidationUserView"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#bACKUP)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_bACKUP ()))) == 0) then begin
                     raise (Failure ("View not implemented"))
-                end else if (((self#getCommand ())#compareTo ((org.get_allbinary ())#globals#gLOBALS2#rESTORE)) == 0) then begin
+                end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_rESTORE ()))) == 0) then begin
                     raise (Failure ("View not implemented"))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#dROP)) == 0) then begin
                     raise (Failure ("View not implemented"))

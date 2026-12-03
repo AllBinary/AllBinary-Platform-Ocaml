@@ -47,10 +47,10 @@ class openGLESGL11ExtImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
     method onDisplayChangeEvent : 'any1. 'any1 -> unit = fun (_displayChangeEvent) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, "onResize"));
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "onResize"));
             a <- (((DisplayInfoSingleton.getInstance ())#getLastHeight ()) - (self#getHeight ()))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "onResize", e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "onResize", e))
         end)
         end [@@warning "-7-20"]
     
@@ -61,10 +61,10 @@ class openGLESGL11ExtImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
         (self#onDisplayChangeEvent ((DisplayInfoSingleton.getInstance ())#displayChangeEvent));
         let gl11 : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic gl)))) in ();
         if (super#initTexture ((Obj.magic !gl11))) then begin
-            ignore ((self#textureFactory)#load ((Obj.magic !gl11), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, self, 0, true));
+            ignore ((self#textureFactory)#load ((Obj.magic !gl11), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, (Obj.magic self), 0, true));
             ignore ((Obj.magic !gl11)#glTexParameteriv ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), (Obj.magic (java_call_static "GL11Ext.get_gL_TEXTURE_CROP_RECT_OES" (Obj.repr ()))), rectangle, 0));
             ignore ((Obj.magic !gl11)#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
-            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl11), self))
+            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl11), (Obj.magic self)))
         end
         end [@@warning "-7-20"]
     
@@ -87,7 +87,7 @@ class openGLESGL11ExtImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
         ();
         (* super(...) is the inherit clause *) ();
         (self#onDisplayChangeEvent ((DisplayInfoSingleton.getInstance ())#displayChangeEvent));
-        rectangle <- [| 0; (self#getHeight ()); (self#getWidth ()); (-(self#getHeight ())) |]
+        rectangle <- [| 0; (self#getHeight ()); (self#getWidth ()); (- (self#getHeight ())) |]
       end
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLESGL11ExtImage" (fun arguments -> Obj.repr (new openGLESGL11ExtImage (Obj.obj arguments)))

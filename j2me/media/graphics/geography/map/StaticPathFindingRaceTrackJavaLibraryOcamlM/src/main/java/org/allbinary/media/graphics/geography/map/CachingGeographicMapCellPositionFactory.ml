@@ -26,17 +26,17 @@ class cachingGeographicMapCellPositionFactory ((geographicMapInterface : BasicGe
     
     
 
-    method createInstance ((i_column : int), (i_row : int), (width : int), (height : int)) : GeographicMapCellPosition.geographicMapCellPosition =
+    method createInstance : 'return. int * int * int * int -> 'return = fun ((i_column : int), (i_row : int), (width : int), (height : int)) ->
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr (GeographicMapCellPositionFactory.getHashtable ()))) in ();
         let cellPositionKey : string ref = ref ((CellPosition.toStringColRow (i_column, i_row))) in ();
         let cellPositionCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic !hashtable)#get (!cellPositionKey)))) in ();
         if (!cellPositionCanBeNull == (Obj.magic 0)) then begin
-            cellPositionCanBeNull := ((self#geographicMapCellPositionFactoryInterface)#getInstance ((self#geographicMapInterface), i_column, i_row, (self#getColumns ()), (self#getRows ()), width, height));
+            cellPositionCanBeNull := (Obj.repr (((self#geographicMapCellPositionFactoryInterface)#getInstance ((self#geographicMapInterface), i_column, i_row, (self#getColumns ()), (self#getRows ()), width, height))));
             (self#geographicMapCellPositionArray).(i_row).(i_column) <- (Obj.magic !cellPositionCanBeNull);
             ignore ((Obj.magic !hashtable)#put (!cellPositionKey, !cellPositionCanBeNull))
         end;
-        ((Obj.magic !cellPositionCanBeNull) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((Obj.magic !cellPositionCanBeNull)))
         end [@@warning "-7"]
 
     initializer

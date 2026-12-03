@@ -45,9 +45,9 @@ let instance19 = (new activityFractureUtilAPI19 ())
 let get_instance19 () = instance19
 let () = java_register_static "ActivityFractureUtilAPI19.get_instance19" (fun _ -> Obj.repr (get_instance19 ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance19
+        (Obj.magic (instance19))
         end
 let () = java_register_static "ActivityFractureUtilAPI19.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

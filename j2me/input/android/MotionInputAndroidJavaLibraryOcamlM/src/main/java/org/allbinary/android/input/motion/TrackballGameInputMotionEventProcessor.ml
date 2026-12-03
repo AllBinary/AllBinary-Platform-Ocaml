@@ -58,7 +58,7 @@ class trackballGameInputMotionEventProcessor () =
                 ignore (listener#onCompleteMotionGestureInputEvent ((DownTrackballInputToGameKeyEventAction.getInstance ())))
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#pROCESS, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#pROCESS, e))
         end)
         end [@@warning "-7-20"]
 
@@ -77,10 +77,11 @@ let pROCESSOR = ref ((new trackballGameInputMotionEventProcessor ()))
 let get_pROCESSOR () = !pROCESSOR
 let set_pROCESSOR value' = pROCESSOR := value'
 let () = java_register_static "TrackballGameInputMotionEventProcessor.get_pROCESSOR" (fun _ -> Obj.repr (get_pROCESSOR ()))
+let () = java_register_static "TrackballGameInputMotionEventProcessor.set_pROCESSOR" (fun value' -> set_pROCESSOR (Obj.obj value'); Obj.repr ())
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        !pROCESSOR
+        (Obj.magic (!pROCESSOR))
         end
 let () = java_register_static "TrackballGameInputMotionEventProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

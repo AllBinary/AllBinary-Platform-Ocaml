@@ -25,10 +25,8 @@ class grid () =
     method grid = grid
     method set_grid value' = grid <- value'
     val mutable isGridOn : bool = false
-    method isGridOn = isGridOn
     method set_isGridOn value' = isGridOn <- value'
     val mutable isGridPossible : bool = false
-    method isGridPossible = isGridPossible
     method set_isGridPossible value' = isGridPossible <- value'
     val mutable zoom : int = 0
     method zoom = zoom
@@ -52,9 +50,9 @@ class grid () =
         end
     
 
-    method getGrid () : GPoint.gPoint =
+    method getGrid : 'return. unit -> 'return = fun () ->
         begin
-        (grid :> GPoint.gPoint)
+        (Obj.magic (grid))
         end
     
 
@@ -93,5 +91,13 @@ class grid () =
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "Grid" (fun arguments -> Obj.repr (new grid (Obj.obj arguments)))
+let rec new_grid_1 (grid_arg) =
+  let self = new grid () in
+        self#set_grid (grid_arg#grid);
+        (self#showGrid (grid_arg#isGridOn));
+        self#set_isGridPossible (grid_arg#isGridPossible);
+        (self#setZoom ((grid_arg#getZoom ())));
+  self
+let () = java_register_constructor "Grid:1" (fun arguments -> Obj.repr (new_grid_1 (Obj.obj arguments)))
 
 

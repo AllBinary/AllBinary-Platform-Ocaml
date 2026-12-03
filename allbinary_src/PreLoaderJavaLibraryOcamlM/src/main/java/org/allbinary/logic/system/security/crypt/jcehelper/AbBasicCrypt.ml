@@ -26,6 +26,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.init.crypt.jcehelper.CryptInterface *)
 (* import org.allbinary.logic.communication.log.PreLogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import com.sun.crypto.provider.SunJCE *)
 
 class abBasicCrypt ((algorithm_arg : string), (key_arg : string)) =
   object (self)

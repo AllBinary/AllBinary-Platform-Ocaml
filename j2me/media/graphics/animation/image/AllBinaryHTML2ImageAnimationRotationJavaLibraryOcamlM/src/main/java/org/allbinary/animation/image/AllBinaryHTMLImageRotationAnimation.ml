@@ -68,7 +68,8 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image, (angleInfo 
         let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
         let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
         let playN : Obj.t ref = ref ((Obj.repr (PlayN.getInstance ()))) in ();
-        let canvas : Obj.t ref = ref ((Obj.repr (((Obj.magic ((Obj.magic !playN)#graphics ())))#get ((Obj.magic (Obj.magic !canvasImage)))))) in ();
+        let htmlGraphics : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !playN)#graphics ())))) in ();
+        let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic !htmlGraphics)#get ((Obj.magic (Obj.magic !canvasImage)))))) in ();
         ignore ((Obj.magic !canvas)#translate ((((Obj.magic originalImage)#getWidth ()) / 2), (((Obj.magic originalImage)#getHeight ()) / 2)));
         (Obj.magic ((Obj.magic !canvas)))
         end [@@warning "-7-20"]
@@ -78,7 +79,7 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image, (angleInfo 
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((Obj.repr ((self#getBasicColorP ())#intValue ())) != (Obj.repr ((Obj.magic basicColor)#intValue ())))) then begin
+        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) != ((Obj.magic basicColor)#intValue ()))) then begin
             changed := true
         end;
         ignore (super#setBasicColorP ((Obj.magic basicColor)));

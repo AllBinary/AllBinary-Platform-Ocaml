@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.dhtml.html.name.HtmlNameMathData *)
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
   object (self)
@@ -43,12 +45,12 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
     
     
 
-    method getPackages () : BasicArrayList.basicArrayList =
+    method getPackages : 'return. unit -> 'return = fun () ->
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-            ignore ((Obj.magic logUtil)#putF (("NameSpace: " ^ (java_string_of (Obj.repr nameSpaceVector))), self, "getPackages()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+            ignore ((Obj.magic logUtil)#putF (("NameSpace: " ^ (java_string_of (Obj.repr nameSpaceVector))), (Obj.magic self), "getPackages()"))
         end;
-        (nameSpaceVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (nameSpaceVector))
         end
     
 
@@ -58,8 +60,8 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
         if (!packagePropertiesHashMap == (Obj.magic 0)) then begin
             packagePropertiesHashMap := ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Package Properties: " ^ (java_string_of (Obj.repr !packagePropertiesHashMap))), self, "getPackagesProperties()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Package Properties: " ^ (java_string_of (Obj.repr !packagePropertiesHashMap))), (Obj.magic self), "getPackagesProperties()"))
         end;
         (!packagePropertiesHashMap :> java_hash_map)
         end
@@ -67,8 +69,8 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
 
     method getValue () : string =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-            ignore ((Obj.magic logUtil)#putF (("\nValue: " ^ value), self, "getValue()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+            ignore ((Obj.magic logUtil)#putF (("\nValue: " ^ value), (Obj.magic self), "getValue()"))
         end;
         value
         end
@@ -92,8 +94,8 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
                 let propertyName : string ref = ref ((Obj.magic (!propertyNameValueVector#get ((let value = !index2 in index2 := !index2 + 1; value))))) in ();
                 if ((!propertyNameValueVector#size ()) > 1) then begin
                     let propertyValue : string ref = ref ((Obj.magic (!propertyNameValueVector#get ((let value = !index2 in index2 := !index2 + 1; value))))) in ();
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-                        ignore ((Obj.magic logUtil)#putF (((("\nProperty Name: " ^ !propertyName) ^ "\nProperty Value: ") ^ !propertyValue), self, "generatePackagePropertiesHashMap()"))
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+                        ignore ((Obj.magic logUtil)#putF (((("\nProperty Name: " ^ !propertyName) ^ "\nProperty Value: ") ^ !propertyValue), (Obj.magic self), "generatePackagePropertiesHashMap()"))
                     end;
                     ignore (!packagePropertiesHashMap#put (!propertyName, !propertyValue))
                 end else begin
@@ -111,7 +113,7 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
         ();
         ();
         ();
-        nameSpaceVector <- (new BasicArrayListD.basicArrayListD ());
+        nameSpaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         nameSpacePropertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         value <- value_arg;
         let beginIndex : int ref = ref ((java_string_index_of nameSpace (Obj.repr ((NameSpaceRequestParamData.get_nAME ()))))) in ();
@@ -121,8 +123,8 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
         let packages : string ref = ref ((String.sub nameSpace (((!beginIndex + ((NameSpaceRequestParamData.get_nAME ())#length ())) + ((NameSpaceRequestParamData.get_sEP ())#length ()))) (String.length nameSpace - (((!beginIndex + ((NameSpaceRequestParamData.get_nAME ())#length ())) + ((NameSpaceRequestParamData.get_sEP ())#length ())))))) in ();
         let sepTokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((NameSpaceRequestParamData.get_sEP ()))) :> Tokenizer.tokenizer)) in ();
         let nameSpaceWithPropertiesVector : BasicArrayList.basicArrayList ref = ref (((!sepTokenizer#getTokensFromString (!packages, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-            ignore ((Obj.magic logUtil)#putF (("\nSep Tokens: " ^ (java_string_of (Obj.repr !nameSpaceWithPropertiesVector))), self, "NameSpaceRequestParam()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+            ignore ((Obj.magic logUtil)#putF (("\nSep Tokens: " ^ (java_string_of (Obj.repr !nameSpaceWithPropertiesVector))), (Obj.magic self), "NameSpaceRequestParam()"))
         end;
         let nameSpaceAndPropertiesTokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((NameSpaceRequestParamData.get_pROPERTIES ()))) :> Tokenizer.tokenizer)) in ();
         let packageIndex : int ref = ref (0) in ();
@@ -133,8 +135,8 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
             let nameSpaceWithProperties : string ref = ref ((Obj.magic (!nameSpaceWithPropertiesVector#get ((let value = !index in index := !index + 1; value))))) in ();
             ignore (!list#clear ());
             let nameSpaceAndPropertiesVector : BasicArrayList.basicArrayList ref = ref (((!nameSpaceAndPropertiesTokenizer#getTokensFromString (!nameSpaceWithProperties, !list)) :> BasicArrayList.basicArrayList)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-                ignore ((Obj.magic logUtil)#putF (("\nPackageName and PackageName Properties Tokens: " ^ (java_string_of (Obj.repr !nameSpaceAndPropertiesVector))), self, "NameSpaceRequestParam()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+                ignore ((Obj.magic logUtil)#putF (("\nPackageName and PackageName Properties Tokens: " ^ (java_string_of (Obj.repr !nameSpaceAndPropertiesVector))), (Obj.magic self), "NameSpaceRequestParam()"))
             end;
             if ((!nameSpaceAndPropertiesVector#size ()) > 0) then begin
                 let packageName : string ref = ref ((Obj.magic (!nameSpaceAndPropertiesVector#get (0)))) in ();
@@ -150,8 +152,8 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
                 packageIndex := !packageIndex + 1
             end
         done;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPREQUEST)) then begin
-            ignore ((Obj.magic logUtil)#putF (("NameSpace: " ^ (java_string_of (Obj.repr nameSpaceVector))), self, "NameSpaceRequestParam()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+            ignore ((Obj.magic logUtil)#putF (("NameSpace: " ^ (java_string_of (Obj.repr nameSpaceVector))), (Obj.magic self), "NameSpaceRequestParam()"))
         end
       end
   end [@@warning "-20"]

@@ -28,7 +28,6 @@ open Allbinary_java [@@warning "-33"]
 class logConfig (node) =
   object
     val mutable isEnabled : bool = false
-    method isEnabled = isEnabled
     method set_isEnabled value' = isEnabled <- value'
     val mutable name : string = ""
     method name = name
@@ -121,15 +120,15 @@ class logConfig (node) =
         ();
         ();
         let enabledValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#eNABLE, (node#getChildNodes ()))))) in ();
-        let isEnabledString : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !enabledValueNode)))) in ();
+        let isEnabledString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !enabledValueNode)))) in ();
         isEnabled <- ((BooleanUtil.getInstance ())#getFromString (!isEnabledString));
         let logConfigData : LogConfigData.logConfigData ref = ref (((LogConfigData.getInstance ()) :> LogConfigData.logConfigData)) in ();
         let nameValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!logConfigData#nAME, (node#getChildNodes ()))))) in ();
-        name <- (DomNodeHelper.getTextNodeValue ((Obj.magic !nameValueNode)));
+        name <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !nameValueNode)));
         let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!logConfigData#dESCRIPTION, (node#getChildNodes ()))))) in ();
-        description <- (DomNodeHelper.getTextNodeValue ((Obj.magic !descriptionValueNode)));
+        description <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode)));
         let fileValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!logConfigData#fILE, (node#getChildNodes ()))))) in ();
-        fileName <- (DomNodeHelper.getTextNodeValue ((Obj.magic !fileValueNode)))
+        fileName <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !fileValueNode)))
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)

@@ -43,7 +43,7 @@ class basePathFinderGraphVisitor ((geographicMapInterface_arg : BasicGeographicM
     
     
 
-    method visit : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> unit = fun (_graph, _startPathFindingNodeList, _endPathFindingNodeList) ->
+    method visit_j3_SimpleWeightedGraph_BasicArrayList_BasicArrayList : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> unit = fun (_graph, _startPathFindingNodeList, _endPathFindingNodeList) ->
         begin
         ()
         end [@@warning "-7-20"]
@@ -61,7 +61,7 @@ class basePathFinderGraphVisitor ((geographicMapInterface_arg : BasicGeographicM
         end [@@warning "-7-20"]
     
 
-    method isValid : 'any1. 'any1 -> bool = fun (graphPath) ->
+    method isValid_j1_GraphPath : 'any1. 'any1 -> bool = fun (graphPath) ->
         let graphPath = Obj.repr graphPath in
         try
         begin
@@ -74,7 +74,7 @@ class basePathFinderGraphVisitor ((geographicMapInterface_arg : BasicGeographicM
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
-    method getInvalidReason : 'any1. 'any1 -> string = fun (graphPath) ->
+    method getInvalidReason_j1_GraphPath : 'any1. 'any1 -> string = fun (graphPath) ->
         let graphPath = Obj.repr graphPath in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();

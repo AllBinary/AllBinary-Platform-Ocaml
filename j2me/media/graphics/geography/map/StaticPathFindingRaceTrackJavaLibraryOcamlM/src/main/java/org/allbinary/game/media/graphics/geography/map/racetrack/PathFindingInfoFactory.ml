@@ -32,15 +32,15 @@ class pathFindingInfoFactory () =
     
     
 
-    method getInstancePathFindingInfo : 'any1. 'any1 * int array array -> PathFindingInfo.pathFindingInfo = fun (geographicMapInterface, (graphArray : int array array)) ->
+    method getInstancePathFindingInfo : 'any1 'return. 'any1 * int array array -> 'return = fun (geographicMapInterface, (graphArray : int array array)) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (!commonStrings#sTART, self, !commonStrings#gET_INSTANCE))));
-        let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref (((new PathFindingInfo.pathFindingInfo ((new PathFindingNodeCostInfoFactoryBase.pathFindingNodeCostInfoFactoryBase ()), (new BasicArrayListS.basicArrayListS (1)), (new BasicArrayListS.basicArrayListS (1)))) :> PathFindingInfo.pathFindingInfo)) in ();
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (!commonStrings#sTART, (Obj.magic self), !commonStrings#gET_INSTANCE))));
+        let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref (((new PathFindingInfo.pathFindingInfo ((new PathFindingNodeCostInfoFactoryBase.pathFindingNodeCostInfoFactoryBase ()), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList))) :> PathFindingInfo.pathFindingInfo)) in ();
         ignore ((RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ())#init ());
         ignore (self#init ((Obj.magic geographicMapInterface), !pathFindingInfo, graphArray));
-        (!pathFindingInfo :> PathFindingInfo.pathFindingInfo)
+        (Obj.magic (!pathFindingInfo))
         end [@@warning "-7-20"]
 
     initializer
@@ -55,9 +55,9 @@ let instance = (new pathFindingInfoFactory ())
 let get_instance () = instance
 let () = java_register_static "PathFindingInfoFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PathFindingInfoFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

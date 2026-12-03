@@ -44,7 +44,7 @@ class hitPointGameObject (bufferedImage, (minX : int), (maxX : int), (y : int)) 
     method isMoreThan ((aFloat : float)) : bool =
         try
         begin
-        if (((self#getRatios ()).(((Array.length (self#getRatios ())) - 1))#doubleValue ()) > aFloat) then begin
+        if ((java_double_value (Obj.repr (self#getRatios ()).(((Array.length (self#getRatios ())) - 1)))) > aFloat) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -101,12 +101,12 @@ class hitPointGameObject (bufferedImage, (minX : int), (maxX : int), (y : int)) 
         iS_CLOSE_DEATH_LABEL <- "isCloseDeath: ";
         ();
         (* super(...) is the inherit clause *) ();
-        if (((self#getRatios ()).(((Array.length bufferedImage) - 1))#doubleValue ()) < 1.0) then begin
+        if ((java_double_value (Obj.repr (self#getRatios ()).(((Array.length bufferedImage) - 1)))) < 1.0) then begin
             (self#setDamaged (true))
         end else begin
             (self#setDamaged (false))
         end;
-        if (((self#getRatios ()).(((Array.length bufferedImage) - 1))#doubleValue ()) > 0.25) then begin
+        if ((java_double_value (Obj.repr (self#getRatios ()).(((Array.length bufferedImage) - 1)))) > 0.25) then begin
             closeDeath <- false
         end else begin
             closeDeath <- true

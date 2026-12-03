@@ -45,6 +45,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.logic.ABSystemWrapper *)
 
+let nULL_IMAGE_CACHE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_IMAGE_CACHE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_IMAGE_CACHE_cell with Lazy.Undefined -> java_null)
+let set_nULL_IMAGE_CACHE value' = nULL_IMAGE_CACHE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ImageCache.get_nULL_IMAGE_CACHE" (fun _ -> Obj.repr (get_nULL_IMAGE_CACHE ()))
+let () = java_register_static "ImageCache.set_nULL_IMAGE_CACHE" (fun value' -> set_nULL_IMAGE_CACHE value'; Obj.repr ())
 class imageCache () =
   object (self)
     inherit ImageCacheBase.imageCacheBase ()
@@ -91,7 +96,6 @@ class imageCache () =
     method totalLoaded = totalLoaded
     method set_totalLoaded value' = totalLoaded <- value'
     val mutable progressEnded : bool = false
-    method progressEnded = progressEnded
     method set_progressEnded value' = progressEnded <- value'
     val mutable hasAnyLazyAnimationFactories : bool = false
     method hasAnyLazyAnimationFactories = hasAnyLazyAnimationFactories
@@ -114,14 +118,14 @@ class imageCache () =
         let isHTML : bool ref = ref ((J2MEUtil.isHTML ())) in ();
         if !isHTML then begin
             processor <- (Processor.getInstance ());
-            endProcessor <- (new HTMLEndProcessor.hTMLEndProcessor ())
+            endProcessor <- ((new HTMLEndProcessor.hTMLEndProcessor (Obj.repr self) ()) :> Processor.processor)
         end else begin
-            processor <- (new NotHTMLProcessor.notHTMLProcessor ());
-            endProcessor <- (new NotHTMLEndProcessor.notHTMLEndProcessor ());
+            processor <- ((new NotHTMLProcessor.notHTMLProcessor (Obj.repr self) ()) :> Processor.processor);
+            endProcessor <- ((new NotHTMLEndProcessor.notHTMLEndProcessor (Obj.repr self) ()) :> Processor.processor);
             (try
                 (self#runTask ())
             with e -> begin
-                ignore ((Obj.magic !logUtil)#putF (commonStrings#eXCEPTION, self, commonStrings#eND_METHOD_NAME))
+                ignore ((Obj.magic !logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#eND_METHOD_NAME))
             end)
         end
         end [@@warning "-7"]
@@ -183,7 +187,7 @@ class imageCache () =
             begin (* synchronized *)
                 ignore (loadNowList#remove ((Obj.magic !lazyImageRotationAnimation)))
             end;
-            if ((Obj.magic !lazyImageRotationAnimation)#layoutIndex != 0) then begin
+            if ((Obj.magic (Obj.magic !lazyImageRotationAnimation))#layoutIndex <> 0) then begin
                 let list : BasicArrayList.basicArrayList ref = ref (((self#getAssociated ((Obj.magic !lazyImageRotationAnimation))) :> BasicArrayList.basicArrayList)) in ();
                 begin (* synchronized *)
                     let size : int ref = ref ((!list#size ())) in ();
@@ -246,7 +250,7 @@ class imageCache () =
         let lazyImageRotationAnimation = Obj.repr lazyImageRotationAnimation in
         try
         begin
-        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic lazyImageRotationAnimation)#animationInterfaceFactoryInterface#getImage ()))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic lazyImageRotationAnimation))#animationInterfaceFactoryInterface#getImage ()))) in ();
         if (self#loadImage ((Obj.magic !image))) then begin
             ignore ((Obj.magic lazyImageRotationAnimation)#setRealAnimation ());
             raise (Java_return (Obj.repr (true)))
@@ -289,7 +293,7 @@ class imageCache () =
                 let key : string ref = ref (((Obj.magic image)#getName ())) in ();
                 let image2 : Obj.t ref = ref ((Obj.repr (self#creatImage (!key)))) in ();
                 if ((Obj.magic !image2)#isReady ()) then begin
-                    (self#init ((Obj.magic image), (Obj.magic !image2)));
+                    (self#init_j2 ((Obj.magic image), (Obj.magic !image2)));
                     raise (Java_return (Obj.repr (true)))
                 end else begin
                     ignore ((Obj.magic image)#setImage (((Obj.magic !image2)#getImage ())))
@@ -301,7 +305,7 @@ class imageCache () =
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
-    method init : 'any1 'any2. 'any1 * 'any2 -> unit = fun (image, image2) ->
+    method init_j2 : 'any1 'any2. 'any1 * 'any2 -> unit = fun (image, image2) ->
         let image = Obj.repr image in
         let image2 = Obj.repr image2 in
         begin
@@ -330,7 +334,7 @@ class imageCache () =
             end;
             image := Obj.repr ((self#createImage (caller, width, height)));
             if ((self#nextIndex) > ((Array.length (self#widths)) - 1)) then begin
-                if (!foundIndex = (-1)) then begin
+                if (!foundIndex = (- 1)) then begin
                     foundIndex := (self#nextIndex);
                     (self#widths).((self#nextIndex)) <- (Obj.magic (width));
                     (self#heights).((self#nextIndex)) <- (Obj.magic (height));
@@ -352,11 +356,11 @@ class imageCache () =
             (try
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !inputStream))))
             with e -> begin
-                ignore ((self#logUtil)#put ("Exception: Trying Again After GC", self, commonStrings#gET, e));
-                ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic !inputStream))))))), self, commonStrings#gET));
+                ignore ((self#logUtil)#put ("Exception: Trying Again After GC", (Obj.magic self), commonStrings#gET, e));
+                ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic !inputStream))))))), (Obj.magic self), commonStrings#gET));
                 ignore ((Obj.magic tsUtil)#gc ());
                 ignore ((Obj.magic tsUtil)#gc ());
-                ignore ((self#logUtil)#putF ((Memory.getInfo ()), self, commonStrings#gET));
+                ignore ((self#logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
                 ignore (Unix.sleepf (Float.of_int (100) /. 1000.0));
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !inputStream))))
             end);
@@ -374,11 +378,11 @@ class imageCache () =
         let resourceStringArray : string array ref = ref (!gdResources_arg#resourceStringArray) in ();
         let size : int ref = ref ((Array.length !resourceStringArray)) in ();
         for index = 0 to !size - 1 do
-            if (!resourceStringArray.(index) == key) then begin
+            if ((Obj.repr !resourceStringArray.(index)) == (Obj.repr key)) then begin
                 raise (Java_return (Obj.repr (index)))
             end
         done;
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("unable to find key: "))#append (((StringUtil.getInstance ())#toString (key)))))), self, commonStrings#rUN));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("unable to find key: "))#append (((StringUtil.getInstance ())#toString (key)))))), (Obj.magic self), commonStrings#rUN));
         raise (Failure ("RuntimeException"))
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
@@ -392,7 +396,7 @@ class imageCache () =
         let resourceStringArray : string array ref = ref (!gdLazyResources#requiredResourcesBeforeLoadingArray) in ();
         let size : int ref = ref ((Array.length !resourceStringArray)) in ();
         for index = 0 to !size - 1 do
-            if (key = !resourceStringArray.(index)) then begin
+            if ((Obj.repr key) == (Obj.repr !resourceStringArray.(index))) then begin
                 raise (Java_return (Obj.repr ((self#creatImage ((Obj.magic key))))))
             end
         done;
@@ -415,7 +419,7 @@ class imageCache () =
         end [@@warning "-7"]
     
 
-    method getAssociated : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (lazyImageRotationAnimation) ->
+    method getAssociated : 'any1 'return. 'any1 -> 'return = fun (lazyImageRotationAnimation) ->
         let lazyImageRotationAnimation = Obj.repr lazyImageRotationAnimation in
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -424,7 +428,7 @@ class imageCache () =
             let size : int ref = ref ((loadAfterList#size ())) in ();
             for index = 0 to !size - 1 do
                 lazyImageRotationAnimation2 := Obj.repr ((Obj.magic (loadAfterList#get (index))));
-                if ((Obj.repr (Obj.magic !lazyImageRotationAnimation2)#instanceId) == (Obj.repr (Obj.magic lazyImageRotationAnimation)#instanceId)) then begin
+                if ((Obj.magic (Obj.magic !lazyImageRotationAnimation2))#instanceId = (Obj.magic (Obj.magic lazyImageRotationAnimation))#instanceId) then begin
                     ignore (!list#add ((Obj.magic !lazyImageRotationAnimation2)))
                 end
             done;
@@ -433,7 +437,7 @@ class imageCache () =
                 ignore (loadAfterList#remove ((!list#get (index))))
             done
         end;
-        (!list :> BasicArrayList.basicArrayList)
+        (Obj.magic (!list))
         end [@@warning "-7-20"]
     
 
@@ -489,7 +493,7 @@ class imageCache () =
     initializer
       begin
         tsUtil <- (Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))));
-        concurrentImageLoadingProcessor <- ((new ConcurrentImageLoadingProcessor.concurrentImageLoadingProcessor (self)) :> BaseImageLoadingProcessor.baseImageLoadingProcessor);
+        concurrentImageLoadingProcessor <- ((Obj.obj (java_new "ConcurrentImageLoadingProcessor" (Obj.repr ((Obj.magic self))))) :> BaseImageLoadingProcessor.baseImageLoadingProcessor);
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         resourceUtil <- (Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))));
@@ -504,7 +508,7 @@ class imageCache () =
         totalLoaded <- 0;
         progressEnded <- false;
         hasAnyLazyAnimationFactories <- false;
-        processor <- ((new FirstProcessor.firstProcessor ()) :> Processor.processor);
+        processor <- ((new FirstProcessor.firstProcessor (Obj.repr self) ()) :> Processor.processor);
         endProcessor <- ((Processor.getInstance ()) :> Processor.processor);
         lOAD_IMAGE_FOR_ANIMATION <- "Load Image Animation";
         ();
@@ -513,8 +517,6 @@ class imageCache () =
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCache" (fun arguments -> Obj.repr (new imageCache (Obj.obj arguments)))
 
-let nULL_IMAGE_CACHE = (new imageCache ())
-let get_nULL_IMAGE_CACHE () = nULL_IMAGE_CACHE
-let () = java_register_static "ImageCache.get_nULL_IMAGE_CACHE" (fun _ -> Obj.repr (get_nULL_IMAGE_CACHE ()))
+let () = nULL_IMAGE_CACHE_cell := lazy (Obj.repr ((new imageCache ())))
 
 

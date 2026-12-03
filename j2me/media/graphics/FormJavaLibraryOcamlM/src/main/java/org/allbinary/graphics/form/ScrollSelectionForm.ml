@@ -212,7 +212,7 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
         let width : int ref = ref (0) in ();
         let height : int ref = ref (0) in ();
         let diffX : int ref = ref (0) in ();
-        for index = !start to !size - 1 do
+        (try for index = !start to !size - 1 do
             item := Obj.repr ((self#get (index)));
             width := ((Obj.magic !item)#getMinimumWidth ());
             height := ((Obj.magic !item)#getMinimumHeight ());
@@ -242,7 +242,7 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
             end else begin
                 raise (Failure (!formTypeFactory#uNK))
             end
-        done;
+        done with Java_break -> ());
         (- 1)
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]

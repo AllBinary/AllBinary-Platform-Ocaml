@@ -23,6 +23,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import views.business.context.HttpContextView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class userView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -38,7 +40,7 @@ class userView ((transformInfoInterface : TransformInfoInterface.transformInfoIn
 
     method addDomNodeInterfaces () : unit =
         begin
-        ignore (self#addDomNodeInterface ((Obj.magic (new UserDomNode.userDomNode (user)))))
+        ignore (self#addDomNodeInterface ((Obj.magic (new UserDomNode.userDomNode ((user : UserInterface.userInterface :> TableMappingInterface.tableMappingInterface))))))
         end [@@warning "-7"]
     
 
@@ -48,8 +50,8 @@ class userView ((transformInfoInterface : TransformInfoInterface.transformInfoIn
             (self#addDomNodeInterfaces ());
             (super#view ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)

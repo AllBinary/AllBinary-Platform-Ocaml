@@ -25,67 +25,78 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.file.AbFile *)
 (* import org.allbinary.logic.io.file.AbFileNativeUtil *)
 
-class abFileOutputStream (fileOutputStream_arg) =
+class abFileOutputStream ((fileOutputStream_arg : java_file_output_stream)) =
   object
-    inherit OutputStream.outputStream ()
-    val mutable fileOutputStream : Obj.t = Obj.repr 0
-    method fileOutputStream : 'r. 'r = Obj.magic fileOutputStream
-    method set_fileOutputStream : 'v. 'v -> unit = fun value' -> fileOutputStream <- Obj.repr value'
+    inherit java_output_stream ()
+    val mutable fileOutputStream : java_file_output_stream = (Obj.magic 0)
+    method fileOutputStream = fileOutputStream
+    method set_fileOutputStream value' = fileOutputStream <- value'
     
     
 
     method close () : unit =
         begin
-        ignore ((Obj.magic fileOutputStream)#close ())
+        ignore (fileOutputStream#close ())
         end [@@warning "-7"]
     
 
     method getChannel : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (((Obj.magic fileOutputStream)#getChannel ())))
+        (Obj.magic ((fileOutputStream#getChannel ())))
         end [@@warning "-7"]
     
 
-    method write ((buffer : int array)) : unit =
+    method write_j1_byteArr ((buffer : int array)) : unit =
         begin
-        ignore ((Obj.magic fileOutputStream)#write (buffer))
+        ignore (fileOutputStream#write (buffer))
         end [@@warning "-7"]
     
 
-    (* Java overload write(ArrayType, INT, INT) is not converted: OCaml has one method per name *)
+    method write_j3 ((buffer : int array), (offset : int), (count : int)) : unit =
+        begin
+        ignore (fileOutputStream#write (buffer, offset, count))
+        end [@@warning "-7"]
     
 
-    (* Java overload write(INT) is not converted: OCaml has one method per name *)
+    method write ((b : int)) : unit =
+        begin
+        ignore (fileOutputStream#write (b))
+        end [@@warning "-7"]
+
+    method write_j1_int ((b : int)) : unit =
+        begin
+        ignore (fileOutputStream#write (b))
+        end [@@warning "-7"]
 
     initializer
       begin
         ();
         ();
-        fileOutputStream <- Obj.repr (fileOutputStream_arg)
+        fileOutputStream <- fileOutputStream_arg
       end
-  end [@@warning "-20"]
+  end
 let () = java_register_constructor "AbFileOutputStream" (fun arguments -> Obj.repr (new abFileOutputStream (Obj.obj arguments)))
 
-let createFromAbFile : 'any1. 'any1 -> _ = fun (file) ->
+let createFromAbFile : 'any1 'return. 'any1 -> 'return = fun (file) ->
         let file = Obj.repr file in
         begin
-        (new abFileOutputStream ((new FileOutputStream.fileOutputStream ((AbFileNativeUtil.get ((Obj.magic file)))))))
+        (Obj.magic ((new abFileOutputStream ((new java_file_output_stream (Obj.repr ((AbFileNativeUtil.get ((Obj.magic file))))))))))
         end [@@warning "-20"]
 
-and createFromAbFileAppend : 'any1. 'any1 * bool -> _ = fun (file, (_append : bool)) ->
+and createFromAbFileAppend : 'any1 'return. 'any1 * bool -> 'return = fun (file, (_append : bool)) ->
         let file = Obj.repr file in
         begin
-        (new abFileOutputStream ((new FileOutputStream.fileOutputStream (((Obj.magic file)#getPath ())))))
+        (Obj.magic ((new abFileOutputStream ((new java_file_output_stream (Obj.repr (((Obj.magic file)#getPath ()))))))))
         end [@@warning "-20"]
 
-and createFromFilePath ((name : string)) =
+and createFromFilePath : 'return. string -> 'return = fun ((name : string)) ->
         begin
-        (new abFileOutputStream ((new FileOutputStream.fileOutputStream (name))))
+        (Obj.magic ((new abFileOutputStream ((new java_file_output_stream (Obj.repr (name)))))))
         end
 
-and createFromFilePathAppend ((name : string), (_append : bool)) =
+and createFromFilePathAppend : 'return. string * bool -> 'return = fun ((name : string), (_append : bool)) ->
         begin
-        (new abFileOutputStream ((new FileOutputStream.fileOutputStream (name))))
+        (Obj.magic ((new abFileOutputStream ((new java_file_output_stream (Obj.repr (name)))))))
         end
 let () = java_register_static "AbFileOutputStream.createFromAbFile" (fun arguments -> Obj.repr (createFromAbFile (Obj.obj arguments)))
 let () = java_register_static "AbFileOutputStream.createFromAbFileAppend" (fun arguments -> Obj.repr (createFromAbFileAppend (Obj.obj arguments)))

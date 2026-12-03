@@ -24,6 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
 
+let inputAutomationServiceFactory_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_inputAutomationServiceFactory : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !inputAutomationServiceFactory_cell with Lazy.Undefined -> java_null)
+let set_inputAutomationServiceFactory value' = inputAutomationServiceFactory_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "InputAutomationServiceFactory.get_inputAutomationServiceFactory" (fun _ -> Obj.repr (get_inputAutomationServiceFactory ()))
+let () = java_register_static "InputAutomationServiceFactory.set_inputAutomationServiceFactory" (fun value' -> set_inputAutomationServiceFactory value'; Obj.repr ())
 class inputAutomationServiceFactory () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -37,7 +42,7 @@ class inputAutomationServiceFactory () =
 
     method getService : 'any1 'any2. 'any1 * 'any2 -> Obj.t = fun (_bundle, _registration) ->
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "getService"));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getService"));
         (Obj.repr ((Obj.magic (java_call_static "InputAutomationJFrame.getInstance" (Obj.repr ())))))
         end [@@warning "-20"]
     
@@ -57,14 +62,12 @@ class inputAutomationServiceFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationServiceFactory" (fun arguments -> Obj.repr (new inputAutomationServiceFactory (Obj.obj arguments)))
 
-let inputAutomationServiceFactory = (new inputAutomationServiceFactory ())
-let get_inputAutomationServiceFactory () = inputAutomationServiceFactory
-let () = java_register_static "InputAutomationServiceFactory.get_inputAutomationServiceFactory" (fun _ -> Obj.repr (get_inputAutomationServiceFactory ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        inputAutomationServiceFactory
+        (Obj.magic ((Obj.magic (get_inputAutomationServiceFactory ()))))
         end
 let () = java_register_static "InputAutomationServiceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = inputAutomationServiceFactory_cell := lazy (Obj.repr ((new inputAutomationServiceFactory ())))
 
 

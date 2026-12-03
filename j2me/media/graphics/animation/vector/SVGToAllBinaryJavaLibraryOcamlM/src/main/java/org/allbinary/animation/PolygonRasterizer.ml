@@ -20,9 +20,10 @@ class polygonRasterizer () =
     
 
     method fillPolygon ((polyX : int array), (polyY : int array), (numPoints : int), (buffer : int array), (width : int), (height : int), (colorRGB : int)) : unit =
+        try
         begin
         if (numPoints < 3) then begin
-            ()
+            raise (Java_return (Obj.repr (())))
         end;
         let fixedPoint : FixedPoint.fixedPoint ref = ref (((FixedPoint.getInstance ()) :> FixedPoint.fixedPoint)) in ();
         let x : int array ref = ref ((Array.make (numPoints) 0)) in ();
@@ -71,12 +72,12 @@ class polygonRasterizer () =
                 done
             done;
             let i : int ref = ref (0) in ();
-            while (i < !intersectCount) do
-                if ((i + 1) >= !intersectCount) then begin
+            while (!i < !intersectCount) do
+                if ((!i + 1) >= !intersectCount) then begin
                     raise Java_break
                 end;
-                let startX : int ref = ref (!scanlineX.(i)) in ();
-                let endX : int ref = ref (!scanlineX.((i + 1))) in ();
+                let startX : int ref = ref (!scanlineX.(!i)) in ();
+                let endX : int ref = ref (!scanlineX.((!i + 1))) in ();
                 if (!startX < 0) then begin
                     startX := 0
                 end;
@@ -87,10 +88,11 @@ class polygonRasterizer () =
                 for pixelX = !startX to !endX do
                     buffer.((!rowOffset + pixelX)) <- colorRGB
                 done;
-                i <- (i + 2)
+                i := (!i + 2)
             done
         done
         end
+        with Java_return value -> Obj.obj value
     
 
     method main ((_args : string array)) : unit =
@@ -115,9 +117,9 @@ let instance = (new polygonRasterizer ())
 let get_instance () = instance
 let () = java_register_static "PolygonRasterizer.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PolygonRasterizer.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

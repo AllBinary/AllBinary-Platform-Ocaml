@@ -65,7 +65,7 @@ class rTSLayerTextAnimation ((text_arg : string), image_arg) =
       begin
         ();
         ();
-        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor (self)) :> MyFontProcessor.myFontProcessor);
+        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         fontHeight <- 0;
         ();
         text <- text_arg;

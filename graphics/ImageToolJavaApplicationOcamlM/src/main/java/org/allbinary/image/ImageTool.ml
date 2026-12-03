@@ -21,11 +21,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.image.gui.ImageToolJFrame *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.EventQueue *)
 
 
 let main ((_args : string array)) : unit =
         begin
-        ignore ((java.get_awt ())#eventQueue#invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -34,10 +35,10 @@ let main ((_args : string array)) : unit =
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 (try
-                    ignore ((Obj.magic !logUtil_arg)#putF (!commonStrings#sTART, self, !commonStrings#rUN));
+                    ignore ((Obj.magic !logUtil_arg)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#rUN));
                     ignore ((new ImageToolJFrame.imageToolJFrame ())#setVisible (true))
                 with e -> begin
-                    ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e))
+                    ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
                 end)
                 end
         end)))

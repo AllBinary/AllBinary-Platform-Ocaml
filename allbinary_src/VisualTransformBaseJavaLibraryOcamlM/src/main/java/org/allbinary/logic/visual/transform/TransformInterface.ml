@@ -26,7 +26,7 @@ class virtual transformInterface =
     inherit CompositeTransformInfoInterface.compositeTransformInfoInterface
     method virtual getTypeId : unit -> int
     method virtual setTransformDocumentInterface : 'any1 . 'any1 -> unit
-    method virtual getTransformDocumentInterface : unit -> TransformDocumentInterface.transformDocumentInterface
+    method virtual getTransformDocumentInterface : 'return . unit -> 'return
     method virtual view : unit -> string
   end
 

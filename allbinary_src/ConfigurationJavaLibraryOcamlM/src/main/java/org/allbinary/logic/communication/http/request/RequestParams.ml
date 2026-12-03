@@ -82,12 +82,12 @@ class requestParams () =
                 ignore (!stringBuffer#append (!key));
                 ignore (!stringBuffer#append (vALUE));
                 ignore (!stringBuffer#append (!values.(0)));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "toXmlNode(document)"));
-                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), (RequestData.get_pARAMETER ()), (Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "toXmlNode(document)"));
+                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j4_Document_String_String_String ((Obj.magic document), (RequestData.get_pARAMETER ()), (Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))))
             done;
             (Obj.magic ((Obj.magic !node)))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "toXmlNode(document)", e));
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlNode(document)", e));
             (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-20"]
@@ -110,7 +110,7 @@ class requestParams () =
         ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic map)))));
         ignore (!stringBuffer#append ("\ntoHashMap: "));
         ignore (!stringBuffer#append ((java_string_of (Obj.repr !hashMap))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end
 
@@ -122,10 +122,20 @@ class requestParams () =
         kEY <- "Key: ";
         vALUE <- " Value: ";
         ();
-        ignore ((Obj.magic logUtil)#putF ("New RequestParams Size: 0", self, commonStrings#cONSTRUCTOR))
+        ignore ((Obj.magic logUtil)#putF ("New RequestParams Size: 0", (Obj.magic self), commonStrings#cONSTRUCTOR))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "RequestParams" (fun arguments -> Obj.repr (new requestParams (Obj.obj arguments)))
+let new_requestParams_1_HttpServletRequest (request) =
+  let self = new requestParams () in
+        self#set_map ((request#getParameterMap ()));
+        ignore ((Obj.magic self#logUtil)#putF (("RequestParams Size: " ^ java_string_of (Obj.repr ((((self#getMap ())#keySet ())#size ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+  self [@@warning "-26-27"]
+let new_requestParams_1_PageContext (pageContext) =
+  let self = new requestParams () in
+        self#set_map (((pageContext#getRequest ())#getParameterMap ()));
+        ignore ((Obj.magic self#logUtil)#putF (("Request Params Size: " ^ java_string_of (Obj.repr ((((self#getMap ())#keySet ())#size ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+  self [@@warning "-26-27"]
 
 

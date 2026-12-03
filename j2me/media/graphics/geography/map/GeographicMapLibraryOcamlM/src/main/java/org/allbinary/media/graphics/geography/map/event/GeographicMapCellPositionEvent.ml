@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 
 class geographicMapCellPositionEvent ((anyType : Obj.t), (geographicMapCellPosition_arg : CellPosition.cellPosition)) =
   object (self)
-    inherit AllBinaryEventObject.allBinaryEventObject (anyType)
+    inherit AllBinaryEventObject.allBinaryEventObject ((Obj.repr (anyType)))
     val mutable geographicMapCellPosition : CellPosition.cellPosition = (Obj.magic 0)
     method geographicMapCellPosition = geographicMapCellPosition
     method set_geographicMapCellPosition value' = geographicMapCellPosition <- value'
@@ -43,13 +43,13 @@ class geographicMapCellPositionEvent ((anyType : Obj.t), (geographicMapCellPosit
     method setGeographicMapCellPosition : 'any1. 'any1 -> unit = fun (geographicMapCellPosition_arg) ->
         let geographicMapCellPosition_arg = Obj.repr geographicMapCellPosition_arg in
         begin
-        geographicMapCellPosition <- (Obj.magic geographicMapCellPosition_arg)
+        geographicMapCellPosition <- ((Obj.magic geographicMapCellPosition_arg) :> CellPosition.cellPosition)
         end [@@warning "-7-20"]
     
 
-    method getGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic geographicMapCellPosition) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((Obj.magic geographicMapCellPosition)))
         end [@@warning "-7"]
     
 

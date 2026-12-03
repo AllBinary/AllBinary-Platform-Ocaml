@@ -52,7 +52,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory *)
 (* import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory *)
 
-class buildingRTSFormInput (groupInterface, (isUnitProducer_arg : bool)) =
+class buildingRTSFormInput ((groupInterface : Group.group array), (isUnitProducer_arg : bool)) =
   object (self)
     inherit RTSFormInput.rTSFormInput (groupInterface) as super
     val mutable isUnitProducer : bool = false
@@ -147,7 +147,7 @@ class buildingRTSFormInput (groupInterface, (isUnitProducer_arg : bool)) =
         try
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((self#logUtil)#putF (!commonStrings#sTART, self, "buildFromMotionInput"));
+        ignore ((self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), "buildFromMotionInput"));
         if ((Obj.magic layerManager) == (Obj.magic 0)) then begin
             raise (Failure ("RuntimeException"))
         end;
@@ -167,10 +167,10 @@ class buildingRTSFormInput (groupInterface, (isUnitProducer_arg : bool)) =
                     if ((Obj.repr (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex)) == (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ()))) then begin
                         (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex) <- (Obj.magic ((self#getInstance ((Obj.magic layerManager), (Obj.magic item), !geographicMapCellPosition))))
                     end else begin
-                        let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex)) :> RTSLayer.rTSLayer)) in ();
+                        let positionedLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex)) :> RTSLayer.rTSLayer)) in ();
                         let cellPoint : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
-                        ignore (!rtsLayer#setPosition ((!cellPoint#getX ()), (!cellPoint#getY ()), (!cellPoint#getZ ())));
-                        ignore (!rtsLayer#geographicMapCellPositionAreaBase#update (!geographicMapInterface))
+                        ignore (!positionedLayer#setPosition ((!cellPoint#getX ()), (!cellPoint#getY ()), (!cellPoint#getZ ())));
+                        ignore (!positionedLayer#geographicMapCellPositionAreaBase#update (!geographicMapInterface))
                     end;
                     let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex)) :> RTSLayer.rTSLayer)) in ();
                     ignore (self#attemptBuild ((Obj.magic rtsPlayerLayerInterface), (Obj.magic layerManager), !rtsLayer, itemIndex))
@@ -202,7 +202,7 @@ class buildingRTSFormInput (groupInterface, (isUnitProducer_arg : bool)) =
         let layerInterface = Obj.repr layerInterface in
         try
         begin
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Layer: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic layerInterface))))))), self, "attemptBuild"));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Layer: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic layerInterface))))))), (Obj.magic self), "attemptBuild"));
         let geographicMapCellPositionArea : GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase ref = ref (((Obj.magic layerInterface)#geographicMapCellPositionAreaBase :> GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase)) in ();
         let occupyList : BasicArrayList.basicArrayList ref = ref (((!geographicMapCellPositionArea#getOccupyingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)) in ();
         if (not (self#isBuildAttemptValid ((Obj.magic rtsPlayerLayerInterface), (Obj.magic layerInterface)))) then begin
@@ -230,8 +230,8 @@ class buildingRTSFormInput (groupInterface, (isUnitProducer_arg : bool)) =
         ignore (!stringBuffer#append (" for: $"));
         ignore (!stringBuffer#appendint (!cost));
         ignore (!stringBuffer#append (" with "));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((!capital#getTotalMoney ()))))));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "attemptBuild"));
+        ignore (!stringBuffer#appendint ((!capital#getTotalMoney ())));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "attemptBuild"));
         if (!cost <= (!capital#getTotalMoney ())) then begin
             ignore ((Obj.magic layerInterface)#construct ((Obj.magic rtsPlayerLayerInterface)));
             (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex) <- (Obj.magic ((CollidableDestroyableDamageableLayer.getNullInstance ())));
@@ -317,7 +317,7 @@ class buildingRTSFormInput (groupInterface, (isUnitProducer_arg : bool)) =
         ignore (!stringBuffer#appendint (!surroundSize));
         ignore (!stringBuffer#append (" surroundList: "));
         ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (!surroundList))));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "isSurroundingCellsOffMap"));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "isSurroundingCellsOffMap"));
         let isSurroundOffMap : bool ref = ref (false) in ();
         if ((!occupySize = 1) && (!surroundSize <> 8)) then begin
             isSurroundOffMap := true
@@ -350,15 +350,15 @@ class buildingRTSFormInput (groupInterface, (isUnitProducer_arg : bool)) =
         isUnitProducer <- isUnitProducer_arg;
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        buildOnPathGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#bUILD_ON_PATH, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        spotTakenGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#sPOT_TAKEN, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        selectBuildSpotGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#sELECT_BUILD_SPOT, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        roadCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#rOAD_COLLISION, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#nO_MONEY, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        buildingCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#bUILDING_COLLISION, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        structureToCloseCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#sTRUCTURE_TO_CLOSE, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        buildingGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#bUILDING, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        mapEdgeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent (self, (RTSGameStrings.getInstance ())#mAP_EDGE, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE))
+        buildOnPathGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#bUILD_ON_PATH, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        spotTakenGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#sPOT_TAKEN, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        selectBuildSpotGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#sELECT_BUILD_SPOT, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        roadCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#rOAD_COLLISION, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        buildingCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#bUILDING_COLLISION, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        structureToCloseCollisionGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#sTRUCTURE_TO_CLOSE, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        buildingGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#bUILDING, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
+        mapEdgeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#mAP_EDGE, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE))
       end
   end
 let () = java_register_constructor "BuildingRTSFormInput" (fun arguments -> Obj.repr (new buildingRTSFormInput (Obj.obj arguments)))

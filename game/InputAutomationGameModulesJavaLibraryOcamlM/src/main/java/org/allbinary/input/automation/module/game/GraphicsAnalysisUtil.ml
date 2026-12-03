@@ -31,16 +31,18 @@ let getNominator : 'any1. 'any1 * int * int * int -> float = fun (bufferedImage,
         let bufferedImage = Obj.repr bufferedImage in
         try
         begin
-        for index = max_x downto min_x + 1 do
-            let colorInteger : int ref = ref ((string_of_int (((Obj.magic bufferedImage)#getRGB (index, y))))) in ();
+        let index : int ref = ref (max_x) in ();
+        while (!index > min_x) do
+            let colorInteger : int ref = ref ((((Obj.magic bufferedImage)#getRGB (!index, y)))) in ();
             let automaticCacheInterface : AutomaticCacheInterface.automaticCacheInterface ref = ref (((ColorCacheFactory.getInstance ()) :> AutomaticCacheInterface.automaticCacheInterface)) in ();
             let colorCacheable : ColorCacheable.colorCacheable ref = ref (((Obj.magic (!automaticCacheInterface#get (!colorInteger))) :> ColorCacheable.colorCacheable)) in ();
             let color : Obj.t ref = ref ((Obj.repr (!colorCacheable#getColor ()))) in ();
             if (((((Obj.magic !color)#getRed ()) < mAX) && (((Obj.magic !color)#getGreen ()) < mAX)) && (((Obj.magic !color)#getBlue ()) < mAX)) then begin
                 ()
             end else begin
-                raise (Java_return (Obj.repr ((index - min_x))))
-            end
+                raise (Java_return (Obj.repr ((!index - min_x))))
+            end;
+            index := (!index - 1)
         done;
         0.
         end

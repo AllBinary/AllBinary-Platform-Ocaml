@@ -23,6 +23,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.init.db.UserDbInitInfo *)
 (* import org.allbinary.logic.StdUtil *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicStoreFrontsEntity () =
   object (self)
@@ -36,7 +38,7 @@ class basicStoreFrontsEntity () =
     
     
 
-    method getStoreFrontInterface ((name : string)) : BasicStoreFrontInterface.basicStoreFrontInterface =
+    method getStoreFrontInterface : 'return. string -> 'return = fun ((name : string)) ->
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, name));
@@ -44,10 +46,10 @@ class basicStoreFrontsEntity () =
         if (!storeHashMap == (Obj.magic 0)) then begin
             raise (Failure (("No Such Store: " ^ name)))
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#fACTORYERROR)) then begin
-            ignore ((Obj.magic logUtil)#putF (("StoreFront: " ^ (java_string_of (Obj.repr !storeHashMap))), self, "getStore()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
+            ignore ((Obj.magic logUtil)#putF (("StoreFront: " ^ (java_string_of (Obj.repr !storeHashMap))), (Obj.magic self), "getStore()"))
         end;
-        ((Obj.magic (new BasicStoreFront.basicStoreFront (!storeHashMap))) :> BasicStoreFrontInterface.basicStoreFrontInterface)
+        (Obj.magic ((Obj.magic (BasicStoreFront.new_basicStoreFront_1 (!storeHashMap)))))
         end [@@warning "-7"]
 
     initializer

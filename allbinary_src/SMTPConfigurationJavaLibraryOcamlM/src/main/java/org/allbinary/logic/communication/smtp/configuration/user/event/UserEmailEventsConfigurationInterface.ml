@@ -26,7 +26,7 @@ class virtual userEmailEventsConfigurationInterface =
   object
     method virtual getEventConfigurationHashMap : unit -> java_hash_map
     method virtual addUserEmailEventConfiguration : 'any1 . 'any1 -> unit
-    method virtual getEventListener : 'any1 'any2 'any3 . 'any1 * 'any2 * 'any3 -> UserEmailEventListenerInterface.userEmailEventListenerInterface
+    method virtual getEventListener : 'any1 'any2 'any3 'return . 'any1 * 'any2 * 'any3 -> 'return
   end
 
 

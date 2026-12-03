@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual compositeTransformInfoInterface =
   object
-    method virtual getTransformInfoInterface : unit -> TransformInfoInterface.transformInfoInterface
+    method virtual getTransformInfoInterface : 'return . unit -> 'return
   end
 
 

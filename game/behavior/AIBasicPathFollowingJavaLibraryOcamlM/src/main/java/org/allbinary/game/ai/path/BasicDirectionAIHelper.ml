@@ -36,7 +36,7 @@ class basicDirectionAIHelper ((name_arg : string), (angleInfo_arg : AngleInfo.an
 
     method turnAI ((frame : int)) : int =
         begin
-        let keyDirection : int ref = ref ((-1)) in ();
+        let keyDirection : int ref = ref ((- 1)) in ();
         let directionAngle : int ref = ref (((angleInfo#getAngleIncrementInfo ())#getFrameAngle (frame))) in ();
         let angle : int ref = ref ((angleInfo#getAngle ())) in ();
         let degrees : int ref = ref ((abs ((!directionAngle - !angle)))) in ();
@@ -60,9 +60,9 @@ class basicDirectionAIHelper ((name_arg : string), (angleInfo_arg : AngleInfo.an
     method getAIKeyPressed ((frame : int)) : int =
         try
         begin
-        let angle : int ref = ref ((java_to_int (Obj.repr (((angleInfo#getAngleIncrementInfo ())#getFrameAngle ((frame#intValue ()))))))) in ();
-        if ((angleInfo#getAngle ()) != !angle) then begin
-            raise (Java_return (Obj.repr ((self#turnAI ((frame#intValue ()))))))
+        let angle : int ref = ref ((java_to_int (Obj.repr (((angleInfo#getAngleIncrementInfo ())#getFrameAngle (frame)))))) in ();
+        if ((angleInfo#getAngle ()) <> !angle) then begin
+            raise (Java_return (Obj.repr ((self#turnAI (frame)))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ()))))))
         end
@@ -73,7 +73,7 @@ class basicDirectionAIHelper ((name_arg : string), (angleInfo_arg : AngleInfo.an
     method getAIKeyPressedFromDirection : 'any1. 'any1 -> int = fun (geographicMapDirectionData) ->
         let geographicMapDirectionData = Obj.repr geographicMapDirectionData in
         begin
-        let keyDirection : int ref = ref ((-1)) in ();
+        let keyDirection : int ref = ref ((- 1)) in ();
         let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref (((angleInfo#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
         let directionFactory : DirectionFactory.directionFactory ref = ref (((DirectionFactory.getInstance ()) :> DirectionFactory.directionFactory)) in ();
         if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr !directionFactory#dOWN)) then begin
@@ -89,9 +89,9 @@ class basicDirectionAIHelper ((name_arg : string), (angleInfo_arg : AngleInfo.an
         end [@@warning "-20"]
     
 
-    method getAngleInfoP () : AngleInfo.angleInfo =
+    method getAngleInfoP : 'return. unit -> 'return = fun () ->
         begin
-        (angleInfo :> AngleInfo.angleInfo)
+        (Obj.magic (angleInfo))
         end
     
 

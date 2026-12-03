@@ -66,7 +66,7 @@ class storeFrontHelper ((hashMap : java_hash_map), _pageContext) =
             currentHomeLocation <- ((new Replace.replace ((CommonSeps.getInstance ())#sPACE, "%20"))#all (((storeFrontInterface#getCurrentHomeHostName ()) + (storeFrontInterface#getCurrentHomeHostNamePath ()))))
         end else begin
             let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-            storeFrontInterface <- (new StoreFront.storeFront ());
+            storeFrontInterface <- ((new StoreFront.storeFront ()) :> StoreFrontInterface.storeFrontInterface);
             currentLocation <- !stringUtil#eMPTY_STRING;
             currentHomeLocation <- !stringUtil#eMPTY_STRING
         end

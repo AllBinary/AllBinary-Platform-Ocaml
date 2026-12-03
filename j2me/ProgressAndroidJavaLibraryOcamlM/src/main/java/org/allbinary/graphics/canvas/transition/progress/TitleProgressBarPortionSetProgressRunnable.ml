@@ -34,10 +34,10 @@ class titleProgressBarPortionSetProgressRunnable (midletActivity, (progressCanva
         begin
         (try
             let progressCanvas : Obj.t ref = ref ((Obj.repr (Obj.magic (self#progressCanvas)))) in ();
-            ignore ((self#midletActivity)#onSetProgress ((java_to_int (Obj.repr (((((self#progressCanvas)#getValue ()) + (((self#progressCanvas)#getMaxValue ()) / ((Obj.magic !progressCanvas)#getPortion ()))))))), ((self#progressCanvas)#getText ())))
+            ignore ((self#midletActivity)#onSetProgress ((int_of_float (((((self#progressCanvas)#getValue ()) +. (((self#progressCanvas)#getMaxValue ()) /. (float_of_int (((Obj.magic !progressCanvas)#getPortion ())))))))), ((self#progressCanvas)#getText ())))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
         end)
         end [@@warning "-7"]
 

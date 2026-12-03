@@ -60,7 +60,7 @@ class imageScaleUtil () =
         try
         begin
         if (not (features#isFeature (gameFeatureFactory#pOST_IMAGE_LOADING_MODIFICATION))) then begin
-            ignore ((Obj.magic logUtil)#putF (nO_COPY, self, commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (nO_COPY, (Obj.magic self), commonStrings#cONSTRUCTOR));
             raise (Java_return (Obj.repr ((Obj.magic originalImage))))
         end;
         let width : int ref = ref (((Obj.magic originalImage)#getWidth ())) in ();
@@ -73,20 +73,23 @@ class imageScaleUtil () =
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method scale2 : 'any1. 'any1 * _ * _ * int * float * float * float * float -> unit = fun (originalImage, originalImageArray, ximageToShowArray, (unused : int), (scaleX : float), (scaleY : float), (maxScaleX : float), (maxScaleY : float)) ->
+    method scale2 : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 * int * float * float * float * float -> unit = fun (originalImage, originalImageArray, ximageToShowArray, (unused : int), (scaleX : float), (scaleY : float), (maxScaleX : float), (maxScaleY : float)) ->
         let originalImage = Obj.repr originalImage in
+        let originalImageArray = Obj.repr originalImageArray in
+        let ximageToShowArray = Obj.repr ximageToShowArray in
         begin
-        (self#scale ((Obj.magic originalImage), originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true))
+        (self#scale ((Obj.magic originalImage), (Obj.magic originalImageArray), (Obj.magic ximageToShowArray), unused, scaleX, scaleY, maxScaleX, maxScaleY, true))
         end [@@warning "-20"]
     
 
-    method scale : 'any1. 'any1 * _ * _ * int * float * float * float * float * bool -> unit = fun (originalImage, originalImageArray, _ximageToShowArray, (_unused : int), (scaleX : float), (scaleY : float), (_maxScaleX : float), (_maxScaleY : float), (mutable_ : bool)) ->
+    method scale : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 * int * float * float * float * float * bool -> unit = fun (originalImage, originalImageArray, _ximageToShowArray, (_unused : int), (scaleX : float), (scaleY : float), (_maxScaleX : float), (_maxScaleY : float), (mutable_ : bool)) ->
         let originalImage = Obj.repr originalImage in
+        let originalImageArray = Obj.repr originalImageArray in
         begin
         let width : int ref = ref (((Obj.magic originalImage)#getWidth ())) in ();
         let height : int ref = ref (((Obj.magic originalImage)#getHeight ())) in ();
         let scaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageCopyUtil)#createImageWH ((Obj.magic originalImage), (int_of_float (((scaleX *. (float_of_int (!width)))))), (int_of_float (((scaleY *. (float_of_int (!height)))))), mutable_)))) in ();
-        originalImageArray.(0) <- (Obj.magic !scaledImage)
+        (Obj.magic originalImageArray).(0) <- (Obj.magic !scaledImage)
         end [@@warning "-20"]
 
     initializer
@@ -107,9 +110,9 @@ let instance = (new imageScaleUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageScaleUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageScaleUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

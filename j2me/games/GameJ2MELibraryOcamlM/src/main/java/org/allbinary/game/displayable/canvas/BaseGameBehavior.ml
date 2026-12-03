@@ -47,7 +47,7 @@ class baseGameBehavior () =
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         if (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL_AS_GAME_THREAD)) then begin
             let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !currentDisplayableFactory)#setRunnable ((Obj.magic allBinaryGameCanvas)#gamePauseRunnable))
+            ignore ((Obj.magic !currentDisplayableFactory)#setRunnable ((Obj.magic (Obj.magic allBinaryGameCanvas))#gamePauseRunnable))
         end
         end [@@warning "-7-20"]
     
@@ -57,7 +57,7 @@ class baseGameBehavior () =
         begin
         if ((Features.getInstance ())#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL_AS_GAME_THREAD)) then begin
             let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !currentDisplayableFactory)#setRunnable ((Obj.magic allBinaryGameCanvas)#gameRunnable));
+            ignore ((Obj.magic !currentDisplayableFactory)#setRunnable ((Obj.magic (Obj.magic allBinaryGameCanvas))#gameRunnable));
             ignore ((Obj.magic !currentDisplayableFactory)#setDisplayable ((Obj.magic allBinaryGameCanvas)))
         end
         end [@@warning "-7-20"]

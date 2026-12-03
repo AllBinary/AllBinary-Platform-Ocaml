@@ -27,6 +27,17 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.ImageProcessorInputCompositeInterface *)
 (* import org.allbinary.media.image.ImageUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.Dimension *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.DefaultComboBoxModel *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JComboBox *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTextField *)
+(* import javax.swing.LayoutStyle *)
 
 class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput)) =
   object (self)
@@ -100,9 +111,9 @@ class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         end [@@warning "-7"]
     
 
-    method getImageProcessorInput () : ImageProcessorInput.imageProcessorInput =
+    method getImageProcessorInput : 'return. unit -> 'return = fun () ->
         begin
-        (imageProcessorInput :> ImageProcessorInput.imageProcessorInput)
+        (Obj.magic (imageProcessorInput))
         end [@@warning "-7"]
     
 
@@ -129,57 +140,57 @@ class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         ignore ((Obj.magic jLabel1)#setText ("Percent:"));
         ignore ((Obj.magic jComboBox1)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| "Item 1"; "Item 2"; "Item 3"; "Item 4" |]))));
         ignore ((Obj.magic aboveJButton)#setText ("Process"));
-        ignore ((Obj.magic aboveJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic aboveJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#aboveJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#aboveJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel2)#setText ("Width:"));
         ignore ((Obj.magic jLabel3)#setText ("Height:"));
         ignore ((Obj.magic updateJButton)#setText ("Update"));
-        ignore ((Obj.magic updateJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic updateJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#updateJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#updateJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic floatPercentJTextField)#setText ("-1.000000"));
         ignore ((Obj.magic floatPercentJTextField)#setMinimumSize ((new Dimension.dimension (120, 22))));
         ignore ((Obj.magic adjustFor16AboveJButton)#setText ("Adjust for 16 Above"));
-        ignore ((Obj.magic adjustFor16AboveJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic adjustFor16AboveJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#adjustFor16AboveJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#adjustFor16AboveJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic adjustFor16BelowJButton)#setText ("Adjust for 16 Below"));
-        ignore ((Obj.magic adjustFor16BelowJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic adjustFor16BelowJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#adjustFor16BelowJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#adjustFor16BelowJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup ((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic jLabel3)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup ((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING, false))#addComponent ((Obj.magic jComboBox1), 0, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))#addComponent ((Obj.magic jTextField1)))#addComponent ((Obj.magic jTextField2)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#uNRELATED))#addGroup ((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic floatPercentJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic adjustFor16AboveJButton)))#addComponent ((Obj.magic adjustFor16BelowJButton)))))#addContainerGap ((javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))))#addGroup (((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic updateJButton)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic aboveJButton)))#addGap (0, 250, 32767))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup ((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jComboBox1), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic floatPercentJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup ((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jTextField1), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic adjustFor16AboveJButton)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup ((((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic jTextField2), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic adjustFor16BelowJButton)))))#addGap (18, 18, 18))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic aboveJButton)))#addComponent ((Obj.magic updateJButton)))))#addContainerGap (175, 32767))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup ((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic jLabel3)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup ((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING, false))#addComponent ((Obj.magic jComboBox1), 0, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic jTextField1)))#addComponent ((Obj.magic jTextField2)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#uNRELATED))#addGroup ((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic floatPercentJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic adjustFor16AboveJButton)))#addComponent ((Obj.magic adjustFor16BelowJButton)))))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))#addGroup (((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic updateJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic aboveJButton)))#addGap (0, 250, 32767))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup ((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jComboBox1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic floatPercentJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup ((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jTextField1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic adjustFor16AboveJButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup ((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic jTextField2), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic adjustFor16BelowJButton)))))#addGap (18, 18, 18))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic aboveJButton)))#addComponent ((Obj.magic updateJButton)))))#addContainerGap (175, 32767))))))
         end [@@warning "-7"]
     
 
@@ -227,7 +238,7 @@ class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg;
         let numberStringArray : string array ref = ref ((Array.make (101) (Obj.magic 0))) in ();
-        !numberStringArray.(0) <- (string_of_int ((-1)));
+        !numberStringArray.(0) <- (string_of_int ((- 1)));
         for index = 1 to 100 - 1 do
             !numberStringArray.(index) <- (string_of_int (index))
         done;

@@ -42,5 +42,10 @@ class basicProfileActionScriptInputNode () =
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "BasicProfileActionScriptInputNode" (fun arguments -> Obj.repr (new basicProfileActionScriptInputNode (Obj.obj arguments)))
+let rec new_basicProfileActionScriptInputNode_1 (node) =
+  let self = new basicProfileActionScriptInputNode () in
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_nAME ()), (node#getChildNodes ()))))) in ();
+  self
+let () = java_register_constructor "BasicProfileActionScriptInputNode:1" (fun arguments -> Obj.repr (new_basicProfileActionScriptInputNode_1 (Obj.obj arguments)))
 
 

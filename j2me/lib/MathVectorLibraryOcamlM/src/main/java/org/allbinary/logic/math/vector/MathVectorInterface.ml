@@ -21,8 +21,8 @@ open Allbinary_java [@@warning "-33"]
 class virtual mathVectorInterface =
   object
     method virtual getDirection : unit -> int
-    method virtual getMagnitude : unit -> BasicDecimal.basicDecimal
-    method virtual getResult : unit -> BasicDecimal.basicDecimal
+    method virtual getMagnitude : 'return . unit -> 'return
+    method virtual getResult : 'return . unit -> 'return
   end
 
 

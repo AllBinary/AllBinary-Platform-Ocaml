@@ -35,8 +35,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.font.UpdateMyFontProcessor *)
 (* import org.allbinary.logic.math.BasicDecimal *)
 
-let nULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = (Array.make (0) (Obj.magic 0))
-let get_nULL_GEOGRPAHIC_MAP_HISTORY_ARRAY () = nULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
+let nULL_GEOGRPAHIC_MAP_HISTORY_ARRAY : Obj.t = (Obj.repr (Array.make (0) (Obj.magic 0)))
+let get_nULL_GEOGRPAHIC_MAP_HISTORY_ARRAY () = Obj.magic nULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
 let () = java_register_static "GeographicMapCellHistory.get_nULL_GEOGRPAHIC_MAP_HISTORY_ARRAY" (fun _ -> Obj.repr (get_nULL_GEOGRPAHIC_MAP_HISTORY_ARRAY ()))
 class geographicMapCellHistory () =
   object (self)
@@ -55,9 +55,9 @@ class geographicMapCellHistory () =
     val mutable mISSED_INFO : string = ""
     method mISSED_INFO = mISSED_INFO
     method set_mISSED_INFO value' = mISSED_INFO <- value'
-    val mutable animation : Obj.t = Obj.repr 0
-    method animation : 'r. 'r = Obj.magic animation
-    method set_animation : 'v. 'v -> unit = fun value' -> animation <- Obj.repr value'
+    val mutable animation : Animation.animation = (Obj.magic 0)
+    method animation = animation
+    method set_animation value' = animation <- value'
     val mutable myFontProcessor : MyFontProcessor.myFontProcessor = (Obj.magic 0)
     method myFontProcessor = myFontProcessor
     method set_myFontProcessor value' = myFontProcessor <- value'
@@ -127,19 +127,19 @@ class geographicMapCellHistory () =
         end [@@warning "-20"]
     
 
-    method getTracked () : BasicArrayList.basicArrayList =
+    method getTracked : 'return. unit -> 'return = fun () ->
         begin
-        (list :> BasicArrayList.basicArrayList)
+        (Obj.magic (list))
         end
     
 
-    method getVisited () : BasicArrayList.basicArrayList =
+    method getVisited : 'return. unit -> 'return = fun () ->
         begin
-        (visitedList :> BasicArrayList.basicArrayList)
+        (Obj.magic (visitedList))
         end
     
 
-    method getAfterIfNotLast : 'any1. 'any1 -> GeographicMapCellPosition.geographicMapCellPosition = fun (geographicMapCellPosition) ->
+    method getAfterIfNotLast : 'any1 'return. 'any1 -> 'return = fun (geographicMapCellPosition) ->
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
         try
         begin
@@ -148,12 +148,12 @@ class geographicMapCellHistory () =
         if ((!localList#size ()) > (!index + 1)) then begin
             raise (Java_return (Obj.repr ((Obj.magic (!localList#get ((!index + 1)))))))
         end;
-        ((Obj.magic geographicMapCellPosition) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((Obj.magic geographicMapCellPosition)))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getFirstUnvisited () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getFirstUnvisited : 'return. unit -> 'return = fun () ->
         try
         begin
         let localList : BasicArrayList.basicArrayList ref = ref ((list :> BasicArrayList.basicArrayList)) in ();
@@ -166,7 +166,7 @@ class geographicMapCellHistory () =
                 raise (Java_return (Obj.repr ((Obj.magic (!localList#get (index))))))
             end
         done;
-        ((Obj.magic (!localList#get (0))) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((Obj.magic (!localList#get (0)))))
         end
         with Java_return value -> Obj.obj value
     
@@ -188,7 +188,7 @@ class geographicMapCellHistory () =
         with Java_return value -> Obj.obj value
     
 
-    method getInPathButNotTracked : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (pathList) ->
+    method getInPathButNotTracked : 'any1 'return. 'any1 -> 'return = fun (pathList) ->
         let pathList = Obj.repr pathList in
         begin
         let inPathButNotTrackedList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -201,7 +201,7 @@ class geographicMapCellHistory () =
                 ignore (!inPathButNotTrackedList#add (!geographicMapCellPosition))
             end
         done;
-        (!inPathButNotTrackedList :> BasicArrayList.basicArrayList)
+        (Obj.magic (!inPathButNotTrackedList))
         end [@@warning "-20"]
     
 
@@ -210,7 +210,7 @@ class geographicMapCellHistory () =
         try
         begin
         let index : int ref = ref ((list#indexOf ((Obj.magic geographicMapCellPosition)))) in ();
-        if (!index <> (-1)) then begin
+        if (!index <> (- 1)) then begin
             let value : bool ref = ref ((Obj.magic (visitedList#get (!index)))) in ();
             if ((Obj.repr !value) == (Obj.repr booleanFactory#tRUE)) then begin
                 raise (Java_return (Obj.repr (true)))
@@ -229,7 +229,7 @@ class geographicMapCellHistory () =
         begin
         let index : int ref = ref ((list#indexOf ((Obj.magic geographicMapCellPosition)))) in ();
         let value : bool ref = ref ((Obj.magic 0)) in ();
-        if (!index <> (-1)) then begin
+        if (!index <> (- 1)) then begin
             value := (Obj.magic (visitedList#get (!index)));
             let tRUE : bool ref = ref (booleanFactory#tRUE) in ();
             if ((Obj.repr !value) != (Obj.repr !tRUE)) then begin
@@ -274,7 +274,7 @@ class geographicMapCellHistory () =
         try
         begin
         let size : int ref = ref ((self#getSize ())) in ();
-        let numberRequired : int ref = ref ((((!size lsl ((Obj.magic basicDecimal)#getScaledFactor ()))) / (java_to_int (Obj.repr (((Obj.magic basicDecimal)#getUnscaled ())))))) in ();
+        let numberRequired : int ref = ref ((((!size lsl ((Obj.magic basicDecimal)#getScaledFactor ()))) / ((Obj.magic basicDecimal)#getUnscaled ()))) in ();
         let numberNotVisited : int ref = ref ((((self#getSize ()) - 1) - totalVisited)) in ();
         if ((!size - !numberNotVisited) > !numberRequired) then begin
             raise (Java_return (Obj.repr (true)))
@@ -308,7 +308,7 @@ class geographicMapCellHistory () =
             halfWidth <- (((((Obj.magic graphics)#getFont ())#stringWidth (mISSED_INFO)) asr 1))
         end;
         let height : int ref = ref ((2 * fontHeight)) in ();
-        ignore ((Obj.magic animation)#paintXY ((Obj.magic graphics), (!x + halfWidth), (!y + (!height))))
+        ignore (animation#paintXY ((Obj.magic graphics), (!x + halfWidth), (!y + (!height))))
         end [@@warning "-20"]
     
 
@@ -333,7 +333,7 @@ class geographicMapCellHistory () =
             done
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "paintNotVisited", e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "paintNotVisited", e))
         end)
         end [@@warning "-20"]
     
@@ -352,15 +352,15 @@ class geographicMapCellHistory () =
         ();
         ();
         mISSED_INFO <- "Missed";
-        animation <- (Obj.repr (new TextAnimation.textAnimation (mISSED_INFO, (AnimationBehavior.getInstance ()))));
-        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor (self)) :> MyFontProcessor.myFontProcessor);
+        animation <- ((new TextAnimation.textAnimation (mISSED_INFO, (AnimationBehavior.getInstance ()))) :> Animation.animation);
+        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         totalVisited <- 0;
         halfWidth <- 0;
         fontHeight <- 0;
-        rED <- ((BasicColorFactory.getInstance ())#rED#intValue ());
+        rED <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED));
         ();
-        list <- (new BasicArrayListD.basicArrayListD ());
-        visitedList <- (new BasicArrayListD.basicArrayListD ());
+        list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+        visitedList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         (self#init ())
       end
   end [@@warning "-20"]

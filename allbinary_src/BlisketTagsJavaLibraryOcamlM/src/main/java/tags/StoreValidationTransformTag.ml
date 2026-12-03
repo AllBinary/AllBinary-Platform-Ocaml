@@ -21,6 +21,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.context.modules.storefront.StoreFrontData *)
 (* import org.allbinary.logic.communication.http.request.AbResponseHandler *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeValidationTransformTag () =
   object (self)
@@ -44,8 +46,8 @@ class storeValidationTransformTag () =
     method doStartTag () : int =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPTAG)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Tag Start", self, tagStrings#dO_START_TAG))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Tag Start", (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             (super#doStartTag ())
         with e -> begin

@@ -68,9 +68,9 @@ let instance = (new htmlInputData ())
 let get_instance () = instance
 let () = java_register_static "HtmlInputData.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "HtmlInputData.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

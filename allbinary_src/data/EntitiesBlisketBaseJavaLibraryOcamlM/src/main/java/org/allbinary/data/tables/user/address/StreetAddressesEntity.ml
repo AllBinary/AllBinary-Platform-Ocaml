@@ -32,6 +32,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.sql.AbSqlBean *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class streetAddressesEntity () =
   object (self)
@@ -52,26 +54,82 @@ class streetAddressesEntity () =
             let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!whereHashMap#put ((UserData.get_uSERNAME ()), userName));
             ignore (!whereHashMap#put ((StreetAddressData.get_iD ()), (Obj.magic (string_of_int index))));
-            ignore (super#deleteWhere (!whereHashMap));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "remove"))
+            ignore (super#deleteWhere_j1 (!whereHashMap));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "remove"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "remove", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "remove", e))
             end
         end)
         end [@@warning "-7"]
     
 
-    method add : 'any1. 'any1 -> unit = fun (address) ->
+    method add_j1 : 'any1. 'any1 -> unit = fun (address) ->
         let address = Obj.repr address in
         begin
-        (self#add ((Obj.magic address), (TableDataFactory.getInstance ())#iNTEGER_MAX_VALUE_STRING))
+        (self#add_j2 ((Obj.magic address), (TableDataFactory.getInstance ())#iNTEGER_MAX_VALUE_STRING))
         end [@@warning "-7-20"]
     
 
-    (* Java overload add(StreetAddress, String) is not converted: OCaml has one method per name *)
+    method add : 'any1. 'any1 * string -> unit = fun (address, (index : string)) ->
+        let address = Obj.repr address in
+        begin
+        (try
+            let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            ignore (!values#add (index));
+            ignore (!values#add (userName));
+            ignore (!values#add ((StringUtil.getInstance ())#eMPTY_STRING));
+            ignore (!values#add (((Obj.magic address)#getName ())));
+            ignore (!values#add (((Obj.magic address)#getStreet ())));
+            ignore (!values#add (((Obj.magic address)#getCity ())));
+            ignore (!values#add (((Obj.magic address)#getState ())));
+            ignore (!values#add (((Obj.magic address)#getCode ())));
+            ignore (!values#add (((Obj.magic address)#getCountry ())));
+            let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
+            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
+            ignore (!values#add (!time));
+            ignore (super#insert (!values));
+            (self#setDefault ((self#getLastId ())));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "add"))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "add", e))
+            end
+        end)
+        end [@@warning "-7-20"]
+
+    method add_j2 : 'any1. 'any1 * string -> unit = fun (address, (index : string)) ->
+        let address = Obj.repr address in
+        begin
+        (try
+            let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            ignore (!values#add (index));
+            ignore (!values#add (userName));
+            ignore (!values#add ((StringUtil.getInstance ())#eMPTY_STRING));
+            ignore (!values#add (((Obj.magic address)#getName ())));
+            ignore (!values#add (((Obj.magic address)#getStreet ())));
+            ignore (!values#add (((Obj.magic address)#getCity ())));
+            ignore (!values#add (((Obj.magic address)#getState ())));
+            ignore (!values#add (((Obj.magic address)#getCode ())));
+            ignore (!values#add (((Obj.magic address)#getCountry ())));
+            let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
+            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
+            ignore (!values#add (!time));
+            ignore (super#insert (!values));
+            (self#setDefault ((self#getLastId ())));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "add"))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "add", e))
+            end
+        end)
+        end [@@warning "-7-20"]
     
 
     method update : 'any1. 'any1 -> unit = fun (address) ->
@@ -82,14 +140,14 @@ class streetAddressesEntity () =
             let whereKeyValuePairs : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!whereKeyValuePairs#put ((StreetAddressData.get_iD ()), ((Obj.magic address)#getId ())));
             ignore (!whereKeyValuePairs#put ((UserData.get_uSERNAME ()), userName));
-            ignore (super#updateWhere (!whereKeyValuePairs, !addressHashMap));
+            ignore (super#updateWhere_j2 (!whereKeyValuePairs, !addressHashMap));
             (self#setDefault (((Obj.magic address)#getId ())));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "update"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "update"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "add", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "add", e))
             end
         end)
         end [@@warning "-7-20"]
@@ -101,35 +159,79 @@ class streetAddressesEntity () =
         end [@@warning "-7"]
     
 
-    method get () : BasicArrayList.basicArrayList =
+    method get : 'return. unit -> 'return = fun () ->
         begin
         (try
             let streetAddressVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!keyAndValue#put ((UserData.get_uSERNAME ()), userName));
-            let addressList : BasicArrayList.basicArrayList ref = ref (((super#getRows (!keyAndValue)) :> BasicArrayList.basicArrayList)) in ();
+            let addressList : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keyAndValue)) :> BasicArrayList.basicArrayList)) in ();
             let size : int ref = ref ((!addressList#size ())) in ();
             for index = 0 to !size - 1 do
                 let addressHashMap : java_hash_map ref = ref (((Obj.magic (!addressList#get (index))) :> java_hash_map)) in ();
-                let streetAddress : StreetAddress.streetAddress ref = ref (((new StreetAddress.streetAddress (!addressHashMap)) :> StreetAddress.streetAddress)) in ();
+                let streetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_Node (!addressHashMap)) :> StreetAddress.streetAddress)) in ();
                 if (!streetAddress != (Obj.magic 0)) then begin
                     ignore (!streetAddressVector#add (!streetAddress))
                 end
             done;
-            (!streetAddressVector :> BasicArrayList.basicArrayList)
+            (Obj.magic (!streetAddressVector))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#gET, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
-            ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7"]
+
+    method get_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        (try
+            let streetAddressVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            ignore (!keyAndValue#put ((UserData.get_uSERNAME ()), userName));
+            let addressList : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keyAndValue)) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref ((!addressList#size ())) in ();
+            for index = 0 to !size - 1 do
+                let addressHashMap : java_hash_map ref = ref (((Obj.magic (!addressList#get (index))) :> java_hash_map)) in ();
+                let streetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_Node (!addressHashMap)) :> StreetAddress.streetAddress)) in ();
+                if (!streetAddress != (Obj.magic 0)) then begin
+                    ignore (!streetAddressVector#add (!streetAddress))
+                end
+            done;
+            (Obj.magic (!streetAddressVector))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-7"]
     
 
-    (* Java overload get(Integer) is not converted: OCaml has one method per name *)
+    method get_j1 : 'return. int -> 'return = fun ((index : int)) ->
+        try
+        begin
+        (try
+            let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            ignore (!keyAndValue#put ((UserData.get_uSERNAME ()), userName));
+            ignore (!keyAndValue#put ((StreetAddressData.get_iD ()), (string_of_int index)));
+            let addressHashMap : java_hash_map ref = ref (((super#getRow (!keyAndValue)) :> java_hash_map)) in ();
+            if (!addressHashMap != (Obj.magic 0)) then begin
+                raise (Java_return (Obj.repr ((StreetAddress.new_streetAddress_1_Node (!addressHashMap)))))
+            end else begin
+                raise (Java_return (Obj.repr ((Obj.magic 0))))
+            end
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
-    method getDefault () : StreetAddress.streetAddress =
+    method getDefault : 'return. unit -> 'return = fun () ->
         try
         begin
         (try
@@ -139,22 +241,22 @@ class streetAddressesEntity () =
             ignore (!updateKeyAndValue#put ((UserData.get_uSERNAME ()), userName));
             addressHashMap := (super#getRow (!updateKeyAndValue));
             if (!addressHashMap != (Obj.magic 0)) then begin
-                let streetAddress : StreetAddress.streetAddress ref = ref (((new StreetAddress.streetAddress (!addressHashMap)) :> StreetAddress.streetAddress)) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                    ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "getDefault"))
+                let streetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_Node (!addressHashMap)) :> StreetAddress.streetAddress)) in ();
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "getDefault"))
                 end;
                 raise (Java_return (Obj.repr (!streetAddress)))
             end else begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("No Default Address Found", self, "getDefault"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    ignore ((Obj.magic logUtil)#putF ("No Default Address Found", (Obj.magic self), "getDefault"))
                 end;
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "getDefault", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "getDefault", e))
             end;
-            ((Obj.magic 0) :> StreetAddress.streetAddress)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
@@ -170,17 +272,17 @@ class streetAddressesEntity () =
             if (!streetAddress != (Obj.magic 0)) then begin
                 ignore (!updateKeyAndValue#put ((StreetAddressData.get_dEFAULT ()), (StringUtil.getInstance ())#eMPTY_STRING));
                 ignore (!whereKeyAndValue#put ((StreetAddressData.get_iD ()), (!streetAddress#getId ())));
-                ignore (super#updateWhere (!whereKeyAndValue, !updateKeyAndValue))
+                ignore (super#updateWhere_j2 (!whereKeyAndValue, !updateKeyAndValue))
             end;
             ignore (!whereKeyAndValue#put ((StreetAddressData.get_iD ()), value));
             ignore (!updateKeyAndValue#put ((StreetAddressData.get_dEFAULT ()), (StreetAddressData.get_dEFAULT ())));
-            ignore (super#updateWhere (!whereKeyAndValue, !updateKeyAndValue));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, "setDefault"))
+            ignore (super#updateWhere_j2 (!whereKeyAndValue, !updateKeyAndValue));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "setDefault"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "setShippingAddress", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "setShippingAddress", e))
             end
         end)
         end [@@warning "-7"]
@@ -200,13 +302,19 @@ class streetAddressesEntity () =
         end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         (super#createTable ((self#createTableStatement ())))
         end [@@warning "-7"]
     
 
     method drop () : string =
+        begin
+        (super#dropTable ())
+        end [@@warning "-7"]
+    
+
+    method dropTable () : string =
         begin
         (super#dropTable ())
         end [@@warning "-7"]

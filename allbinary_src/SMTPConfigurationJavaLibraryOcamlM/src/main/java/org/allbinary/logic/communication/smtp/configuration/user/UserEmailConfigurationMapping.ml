@@ -44,10 +44,10 @@ class userEmailConfigurationMapping ((userEmailConfigurationInterface_arg : User
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
 
     initializer

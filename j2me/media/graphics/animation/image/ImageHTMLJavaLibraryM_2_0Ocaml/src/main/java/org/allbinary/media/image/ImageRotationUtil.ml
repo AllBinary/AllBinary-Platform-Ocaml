@@ -63,7 +63,7 @@ class imageRotationUtil () =
         try
         begin
         if ((Obj.magic image)#isMutable ()) then begin
-            ignore ((Obj.magic canvasSurface)#translate (((-((Obj.magic originalImage)#getWidth ())) / 2), ((-((Obj.magic originalImage)#getHeight ())) / 2)));
+            ignore ((Obj.magic canvasSurface)#translate (((- ((Obj.magic originalImage)#getWidth ())) / 2), ((- ((Obj.magic originalImage)#getHeight ())) / 2)));
             ignore ((Obj.magic canvasSurface)#clear ());
             ignore ((Obj.magic canvasSurface)#translate ((((Obj.magic originalImage)#getWidth ()) / 2), (((Obj.magic originalImage)#getHeight ()) / 2)));
             raise (Java_return (Obj.repr ((self#rotateImageCanvasSurface ((Obj.magic originalImage), (Obj.magic image), (Obj.magic canvasSurface), totalAngle)))))
@@ -101,7 +101,7 @@ class imageRotationUtil () =
             let originalHTMLImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
             originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic !originalHTMLImage)#getImage ())))
         end;
-        ignore ((Obj.magic canvasSurface)#draw ((Obj.magic !originalPlayNImage), ((-((Obj.magic originalImage)#getWidth ())) / 2), ((-((Obj.magic originalImage)#getHeight ())) / 2)))
+        ignore ((Obj.magic canvasSurface)#draw ((Obj.magic !originalPlayNImage), ((- ((Obj.magic originalImage)#getWidth ())) / 2), ((- ((Obj.magic originalImage)#getHeight ())) / 2)))
         end [@@warning "-20"]
     
 
@@ -129,9 +129,9 @@ let instance = (new imageRotationUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageRotationUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageRotationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

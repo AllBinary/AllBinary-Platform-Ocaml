@@ -112,75 +112,75 @@ class windowsHardware () =
         with Java_return value -> Obj.obj value
     
 
-    method getMultimedia ((index : int)) : MediaInterface.mediaInterface =
+    method getMultimedia : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (multimediaInterfaceVector#get (index))) :> MediaInterface.mediaInterface)
+        (Obj.magic ((Obj.magic (multimediaInterfaceVector#get (index)))))
         end
     
 
-    method getBridge ((index : int)) : BridgeInterface.bridgeInterface =
+    method getBridge : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (bridgeInterfaceVector#get (index))) :> BridgeInterface.bridgeInterface)
+        (Obj.magic ((Obj.magic (bridgeInterfaceVector#get (index)))))
         end
     
 
-    method getCpu ((index : int)) : CpuInterface.cpuInterface =
+    method getCpu : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (cpuInterfaceVector#get (index))) :> CpuInterface.cpuInterface)
+        (Obj.magic ((Obj.magic (cpuInterfaceVector#get (index)))))
         end
     
 
-    method getEthernet ((index : int)) : EthernetInterface.ethernetInterface =
+    method getEthernet : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (ethernetInterfaceVector#get (index))) :> EthernetInterface.ethernetInterface)
+        (Obj.magic ((Obj.magic (ethernetInterfaceVector#get (index)))))
         end
     
 
-    method getFireWire ((index : int)) : FireWireInterface.fireWireInterface =
+    method getFireWire : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (fireWireInterfaceVector#get (index))) :> FireWireInterface.fireWireInterface)
+        (Obj.magic ((Obj.magic (fireWireInterfaceVector#get (index)))))
         end
     
 
-    method getHardDriveController ((index : int)) : HardDriveControllerInterface.hardDriveControllerInterface =
+    method getHardDriveController : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (hardDriveControllerInterfaceVector#get (index))) :> HardDriveControllerInterface.hardDriveControllerInterface)
+        (Obj.magic ((Obj.magic (hardDriveControllerInterfaceVector#get (index)))))
         end
     
 
-    method getHardDrive ((index : int)) : HardDriveInterface.hardDriveInterface =
+    method getHardDrive : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (hardDriveInterfaceVector#get (index))) :> HardDriveInterface.hardDriveInterface)
+        (Obj.magic ((Obj.magic (hardDriveInterfaceVector#get (index)))))
         end
     
 
-    method getMachineAccessControlAddress ((index : int)) : MachineAccessControlAddressInterface.machineAccessControlAddressInterface =
+    method getMachineAccessControlAddress : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (macInterfaceVector#get (index))) :> MachineAccessControlAddressInterface.machineAccessControlAddressInterface)
+        (Obj.magic ((Obj.magic (macInterfaceVector#get (index)))))
         end
     
 
-    method getMonitor ((index : int)) : MonitorInterface.monitorInterface =
+    method getMonitor : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (monitorInterfaceVector#get (index))) :> MonitorInterface.monitorInterface)
+        (Obj.magic ((Obj.magic (monitorInterfaceVector#get (index)))))
         end
     
 
-    method getUsb ((index : int)) : UsbInterface.usbInterface =
+    method getUsb : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (usbInterfaceVector#get (index))) :> UsbInterface.usbInterface)
+        (Obj.magic ((Obj.magic (usbInterfaceVector#get (index)))))
         end
     
 
-    method getVideo ((index : int)) : VideoInterface.videoInterface =
+    method getVideo : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (videoInterfaceVector#get (index))) :> VideoInterface.videoInterface)
+        (Obj.magic ((Obj.magic (videoInterfaceVector#get (index)))))
         end
     
 
-    method getComponent ((index : int)) : HardwareComponentInterface.hardwareComponentInterface =
+    method getComponent : 'return. int -> 'return = fun ((index : int)) ->
         begin
-        ((Obj.magic (componentInterfaceVector#get (index))) :> HardwareComponentInterface.hardwareComponentInterface)
+        (Obj.magic ((Obj.magic (componentInterfaceVector#get (index)))))
         end
     
 
@@ -227,18 +227,18 @@ class windowsHardware () =
         componentFactory <- ((ComponentFactory.getInstance ()) :> ComponentFactory.componentFactory);
         ();
         (try
-            componentInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            videoInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            hardDriveControllerInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            cpuInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            usbInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            ethernetInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            multimediaInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            fireWireInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            bridgeInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            hardDriveInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            macInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
-            monitorInterfaceVector <- (new BasicArrayListD.basicArrayListD ());
+            componentInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            videoInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            hardDriveControllerInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            cpuInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            usbInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            ethernetInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            multimediaInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            fireWireInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            bridgeInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            hardDriveInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            macInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+            monitorInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
             if ((componentInterfaceVector#size ()) < mINHARDWARE) then begin
                 raise (Failure ("Not Enough Data For A Valid License On Windows"))
             end

@@ -21,6 +21,7 @@ let nAME : string ref = ref ("GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "GenericProfileActionScriptConditionData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "GenericProfileActionScriptConditionData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 class genericProfileActionScriptConditionData () =
   object
     

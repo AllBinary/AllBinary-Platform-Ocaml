@@ -37,7 +37,7 @@ class streamUtil () =
         let outputStream = Obj.repr outputStream in
         begin
         let len : int ref = ref (0) in ();
-        while true do
+        (try while true do
             len := ((Obj.magic inputStream)#read (buffer, 0, (Array.length buffer)));
             if (!len <> (- 1)) then begin
                 ()
@@ -45,7 +45,7 @@ class streamUtil () =
                 raise Java_break
             end;
             ignore ((Obj.magic outputStream)#write (buffer, 0, !len))
-        done;
+        done with Java_break -> ());
         (Obj.magic ((Obj.magic outputStream)))
         end [@@warning "-20"]
     

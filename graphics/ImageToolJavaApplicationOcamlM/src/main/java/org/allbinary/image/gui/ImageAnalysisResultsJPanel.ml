@@ -16,208 +16,218 @@
 (* package org.allbinary.image.gui *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.media.image.analysis.ImageAnalysisResults *)
 (* import org.allbinary.media.image.analysis.ImageColorRangeResults *)
 (* import org.allbinary.media.image.analysis.ImageColorResults *)
 (* import org.allbinary.string.CommonPhoneStrings *)
+(* import javax.swing.DefaultComboBoxModel *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JComboBox *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTextField *)
+(* import javax.swing.LayoutStyle *)
 
-class imageAnalysisResultsJPanel (imageAnalysisResultsArray) =
+class imageAnalysisResultsJPanel ((imageAnalysisResultsArray : ImageAnalysisResults.imageAnalysisResults array)) =
   object (self)
     inherit JPanel.jPanel ()
-    val mutable avgBlueJTextField = (Obj.magic 0)
-    method avgBlueJTextField = avgBlueJTextField
-    method set_avgBlueJTextField value = avgBlueJTextField <- value
-    val mutable avgGreenJTextField = (Obj.magic 0)
-    method avgGreenJTextField = avgGreenJTextField
-    method set_avgGreenJTextField value = avgGreenJTextField <- value
-    val mutable avgRedJTextField = (Obj.magic 0)
-    method avgRedJTextField = avgRedJTextField
-    method set_avgRedJTextField value = avgRedJTextField <- value
-    val mutable jComboBox1 = (Obj.magic 0)
-    method jComboBox1 = jComboBox1
-    method set_jComboBox1 value = jComboBox1 <- value
-    val mutable jLabel1 = (Obj.magic 0)
-    method jLabel1 = jLabel1
-    method set_jLabel1 value = jLabel1 <- value
-    val mutable jLabel10 = (Obj.magic 0)
-    method jLabel10 = jLabel10
-    method set_jLabel10 value = jLabel10 <- value
-    val mutable jLabel11 = (Obj.magic 0)
-    method jLabel11 = jLabel11
-    method set_jLabel11 value = jLabel11 <- value
-    val mutable jLabel12 = (Obj.magic 0)
-    method jLabel12 = jLabel12
-    method set_jLabel12 value = jLabel12 <- value
-    val mutable jLabel13 = (Obj.magic 0)
-    method jLabel13 = jLabel13
-    method set_jLabel13 value = jLabel13 <- value
-    val mutable jLabel2 = (Obj.magic 0)
-    method jLabel2 = jLabel2
-    method set_jLabel2 value = jLabel2 <- value
-    val mutable jLabel3 = (Obj.magic 0)
-    method jLabel3 = jLabel3
-    method set_jLabel3 value = jLabel3 <- value
-    val mutable jLabel4 = (Obj.magic 0)
-    method jLabel4 = jLabel4
-    method set_jLabel4 value = jLabel4 <- value
-    val mutable jLabel5 = (Obj.magic 0)
-    method jLabel5 = jLabel5
-    method set_jLabel5 value = jLabel5 <- value
-    val mutable jLabel6 = (Obj.magic 0)
-    method jLabel6 = jLabel6
-    method set_jLabel6 value = jLabel6 <- value
-    val mutable jLabel7 = (Obj.magic 0)
-    method jLabel7 = jLabel7
-    method set_jLabel7 value = jLabel7 <- value
-    val mutable jLabel8 = (Obj.magic 0)
-    method jLabel8 = jLabel8
-    method set_jLabel8 value = jLabel8 <- value
-    val mutable jLabel9 = (Obj.magic 0)
-    method jLabel9 = jLabel9
-    method set_jLabel9 value = jLabel9 <- value
-    val mutable matchingPixelsJTextField = (Obj.magic 0)
-    method matchingPixelsJTextField = matchingPixelsJTextField
-    method set_matchingPixelsJTextField value = matchingPixelsJTextField <- value
-    val mutable maxBlueJTextField = (Obj.magic 0)
-    method maxBlueJTextField = maxBlueJTextField
-    method set_maxBlueJTextField value = maxBlueJTextField <- value
-    val mutable maxGreenJTextField = (Obj.magic 0)
-    method maxGreenJTextField = maxGreenJTextField
-    method set_maxGreenJTextField value = maxGreenJTextField <- value
-    val mutable maxRedJTextField = (Obj.magic 0)
-    method maxRedJTextField = maxRedJTextField
-    method set_maxRedJTextField value = maxRedJTextField <- value
-    val mutable minBlueJTextField = (Obj.magic 0)
-    method minBlueJTextField = minBlueJTextField
-    method set_minBlueJTextField value = minBlueJTextField <- value
-    val mutable minGreenJTextField = (Obj.magic 0)
-    method minGreenJTextField = minGreenJTextField
-    method set_minGreenJTextField value = minGreenJTextField <- value
-    val mutable minRedJTextField = (Obj.magic 0)
-    method minRedJTextField = minRedJTextField
-    method set_minRedJTextField value = minRedJTextField <- value
-    val mutable percentMatchingJTextField = (Obj.magic 0)
-    method percentMatchingJTextField = percentMatchingJTextField
-    method set_percentMatchingJTextField value = percentMatchingJTextField <- value
-    val mutable totalPixelsJTextField = (Obj.magic 0)
-    method totalPixelsJTextField = totalPixelsJTextField
-    method set_totalPixelsJTextField value = totalPixelsJTextField <- value
+    val mutable avgBlueJTextField : Obj.t = Obj.repr 0
+    method avgBlueJTextField : 'r. 'r = Obj.magic avgBlueJTextField
+    method set_avgBlueJTextField : 'v. 'v -> unit = fun value' -> avgBlueJTextField <- Obj.repr value'
+    val mutable avgGreenJTextField : Obj.t = Obj.repr 0
+    method avgGreenJTextField : 'r. 'r = Obj.magic avgGreenJTextField
+    method set_avgGreenJTextField : 'v. 'v -> unit = fun value' -> avgGreenJTextField <- Obj.repr value'
+    val mutable avgRedJTextField : Obj.t = Obj.repr 0
+    method avgRedJTextField : 'r. 'r = Obj.magic avgRedJTextField
+    method set_avgRedJTextField : 'v. 'v -> unit = fun value' -> avgRedJTextField <- Obj.repr value'
+    val mutable jComboBox1 : Obj.t = Obj.repr 0
+    method jComboBox1 : 'r. 'r = Obj.magic jComboBox1
+    method set_jComboBox1 : 'v. 'v -> unit = fun value' -> jComboBox1 <- Obj.repr value'
+    val mutable jLabel1 : Obj.t = Obj.repr 0
+    method jLabel1 : 'r. 'r = Obj.magic jLabel1
+    method set_jLabel1 : 'v. 'v -> unit = fun value' -> jLabel1 <- Obj.repr value'
+    val mutable jLabel10 : Obj.t = Obj.repr 0
+    method jLabel10 : 'r. 'r = Obj.magic jLabel10
+    method set_jLabel10 : 'v. 'v -> unit = fun value' -> jLabel10 <- Obj.repr value'
+    val mutable jLabel11 : Obj.t = Obj.repr 0
+    method jLabel11 : 'r. 'r = Obj.magic jLabel11
+    method set_jLabel11 : 'v. 'v -> unit = fun value' -> jLabel11 <- Obj.repr value'
+    val mutable jLabel12 : Obj.t = Obj.repr 0
+    method jLabel12 : 'r. 'r = Obj.magic jLabel12
+    method set_jLabel12 : 'v. 'v -> unit = fun value' -> jLabel12 <- Obj.repr value'
+    val mutable jLabel13 : Obj.t = Obj.repr 0
+    method jLabel13 : 'r. 'r = Obj.magic jLabel13
+    method set_jLabel13 : 'v. 'v -> unit = fun value' -> jLabel13 <- Obj.repr value'
+    val mutable jLabel2 : Obj.t = Obj.repr 0
+    method jLabel2 : 'r. 'r = Obj.magic jLabel2
+    method set_jLabel2 : 'v. 'v -> unit = fun value' -> jLabel2 <- Obj.repr value'
+    val mutable jLabel3 : Obj.t = Obj.repr 0
+    method jLabel3 : 'r. 'r = Obj.magic jLabel3
+    method set_jLabel3 : 'v. 'v -> unit = fun value' -> jLabel3 <- Obj.repr value'
+    val mutable jLabel4 : Obj.t = Obj.repr 0
+    method jLabel4 : 'r. 'r = Obj.magic jLabel4
+    method set_jLabel4 : 'v. 'v -> unit = fun value' -> jLabel4 <- Obj.repr value'
+    val mutable jLabel5 : Obj.t = Obj.repr 0
+    method jLabel5 : 'r. 'r = Obj.magic jLabel5
+    method set_jLabel5 : 'v. 'v -> unit = fun value' -> jLabel5 <- Obj.repr value'
+    val mutable jLabel6 : Obj.t = Obj.repr 0
+    method jLabel6 : 'r. 'r = Obj.magic jLabel6
+    method set_jLabel6 : 'v. 'v -> unit = fun value' -> jLabel6 <- Obj.repr value'
+    val mutable jLabel7 : Obj.t = Obj.repr 0
+    method jLabel7 : 'r. 'r = Obj.magic jLabel7
+    method set_jLabel7 : 'v. 'v -> unit = fun value' -> jLabel7 <- Obj.repr value'
+    val mutable jLabel8 : Obj.t = Obj.repr 0
+    method jLabel8 : 'r. 'r = Obj.magic jLabel8
+    method set_jLabel8 : 'v. 'v -> unit = fun value' -> jLabel8 <- Obj.repr value'
+    val mutable jLabel9 : Obj.t = Obj.repr 0
+    method jLabel9 : 'r. 'r = Obj.magic jLabel9
+    method set_jLabel9 : 'v. 'v -> unit = fun value' -> jLabel9 <- Obj.repr value'
+    val mutable matchingPixelsJTextField : Obj.t = Obj.repr 0
+    method matchingPixelsJTextField : 'r. 'r = Obj.magic matchingPixelsJTextField
+    method set_matchingPixelsJTextField : 'v. 'v -> unit = fun value' -> matchingPixelsJTextField <- Obj.repr value'
+    val mutable maxBlueJTextField : Obj.t = Obj.repr 0
+    method maxBlueJTextField : 'r. 'r = Obj.magic maxBlueJTextField
+    method set_maxBlueJTextField : 'v. 'v -> unit = fun value' -> maxBlueJTextField <- Obj.repr value'
+    val mutable maxGreenJTextField : Obj.t = Obj.repr 0
+    method maxGreenJTextField : 'r. 'r = Obj.magic maxGreenJTextField
+    method set_maxGreenJTextField : 'v. 'v -> unit = fun value' -> maxGreenJTextField <- Obj.repr value'
+    val mutable maxRedJTextField : Obj.t = Obj.repr 0
+    method maxRedJTextField : 'r. 'r = Obj.magic maxRedJTextField
+    method set_maxRedJTextField : 'v. 'v -> unit = fun value' -> maxRedJTextField <- Obj.repr value'
+    val mutable minBlueJTextField : Obj.t = Obj.repr 0
+    method minBlueJTextField : 'r. 'r = Obj.magic minBlueJTextField
+    method set_minBlueJTextField : 'v. 'v -> unit = fun value' -> minBlueJTextField <- Obj.repr value'
+    val mutable minGreenJTextField : Obj.t = Obj.repr 0
+    method minGreenJTextField : 'r. 'r = Obj.magic minGreenJTextField
+    method set_minGreenJTextField : 'v. 'v -> unit = fun value' -> minGreenJTextField <- Obj.repr value'
+    val mutable minRedJTextField : Obj.t = Obj.repr 0
+    method minRedJTextField : 'r. 'r = Obj.magic minRedJTextField
+    method set_minRedJTextField : 'v. 'v -> unit = fun value' -> minRedJTextField <- Obj.repr value'
+    val mutable percentMatchingJTextField : Obj.t = Obj.repr 0
+    method percentMatchingJTextField : 'r. 'r = Obj.magic percentMatchingJTextField
+    method set_percentMatchingJTextField : 'v. 'v -> unit = fun value' -> percentMatchingJTextField <- Obj.repr value'
+    val mutable totalPixelsJTextField : Obj.t = Obj.repr 0
+    method totalPixelsJTextField : 'r. 'r = Obj.magic totalPixelsJTextField
+    method set_totalPixelsJTextField : 'v. 'v -> unit = fun value' -> totalPixelsJTextField <- Obj.repr value'
     
     
 
-    method initComponents () =
+    method initComponents () : unit =
         begin
-        jLabel1 <- (new JLabel.jLabel ());
-        jLabel2 <- (new JLabel.jLabel ());
-        jLabel3 <- (new JLabel.jLabel ());
-        percentMatchingJTextField <- (new JTextField.jTextField ());
-        totalPixelsJTextField <- (new JTextField.jTextField ());
-        matchingPixelsJTextField <- (new JTextField.jTextField ());
-        jComboBox1 <- (new JComboBox.jComboBox ());
-        jLabel4 <- (new JLabel.jLabel ());
-        jLabel5 <- (new JLabel.jLabel ());
-        jLabel6 <- (new JLabel.jLabel ());
-        jLabel7 <- (new JLabel.jLabel ());
-        avgRedJTextField <- (new JTextField.jTextField ());
-        avgGreenJTextField <- (new JTextField.jTextField ());
-        avgBlueJTextField <- (new JTextField.jTextField ());
-        minGreenJTextField <- (new JTextField.jTextField ());
-        jLabel8 <- (new JLabel.jLabel ());
-        jLabel9 <- (new JLabel.jLabel ());
-        jLabel10 <- (new JLabel.jLabel ());
-        minRedJTextField <- (new JTextField.jTextField ());
-        minBlueJTextField <- (new JTextField.jTextField ());
-        jLabel11 <- (new JLabel.jLabel ());
-        jLabel12 <- (new JLabel.jLabel ());
-        jLabel13 <- (new JLabel.jLabel ());
-        maxRedJTextField <- (new JTextField.jTextField ());
-        maxGreenJTextField <- (new JTextField.jTextField ());
-        maxBlueJTextField <- (new JTextField.jTextField ());
-        ignore (jLabel1#setText ("Matching Pixels:"));
-        ignore (jLabel2#setText ("Total Pixels:"));
-        ignore (jLabel3#setText ("Percent Matching:"));
-        ignore (percentMatchingJTextField#setEditable (false));
-        ignore (totalPixelsJTextField#setEditable (false));
-        ignore (matchingPixelsJTextField#setEditable (false));
-        ignore (jComboBox1#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| (CommonPhoneStrings.getInstance ())#oNE |]))));
-        ignore (jComboBox1#setEnabled (false));
-        ignore (jLabel4#setText ("Image:"));
-        ignore (jLabel5#setText ("Average Red:"));
-        ignore (jLabel6#setText ("Average Green:"));
-        ignore (jLabel7#setText ("Average Blue:"));
-        ignore (avgRedJTextField#setEditable (false));
-        ignore (avgGreenJTextField#setEditable (false));
-        ignore (avgBlueJTextField#setEditable (false));
-        ignore (minGreenJTextField#setEditable (false));
-        ignore (jLabel8#setText ("Min Red:"));
-        ignore (jLabel9#setText ("Min Green:"));
-        ignore (jLabel10#setText ("Min Blue:"));
-        ignore (minRedJTextField#setEditable (false));
-        ignore (minBlueJTextField#setEditable (false));
-        ignore (jLabel11#setText ("Max Red:"));
-        ignore (jLabel12#setText ("Max Green:"));
-        ignore (jLabel13#setText ("Max Blue:"));
-        ignore (maxRedJTextField#setEditable (false));
-        ignore (maxGreenJTextField#setEditable (false));
-        ignore (maxBlueJTextField#setEditable (false));
-        let layout = ref ((new GroupLayout.groupLayout (self))) in ();
-        ignore (self#setLayout (!layout));
-        ignore (!layout#setHorizontalGroup (((!layout#createParallelGroup (javax.swing#groupLayout#alignment#lEADING))#addGroup (((((((((((!layout#createSequentialGroup ())#addContainerGap ())#addGroup (((((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#lEADING))#addComponent (jLabel3))#addComponent (jLabel2))#addComponent (jLabel1))#addComponent (jLabel5))#addComponent (jLabel6))#addComponent (jLabel7))#addComponent (jLabel4))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup (((((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#lEADING))#addComponent (jComboBox1, javax.swing#groupLayout#pREFERRED_SIZE, 81, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (avgBlueJTextField, javax.swing#groupLayout#dEFAULT_SIZE, 81, Short.mAX_VALUE))#addComponent (avgGreenJTextField, javax.swing#groupLayout#dEFAULT_SIZE, 81, Short.mAX_VALUE))#addComponent (avgRedJTextField, javax.swing#groupLayout#dEFAULT_SIZE, 81, Short.mAX_VALUE))#addComponent (totalPixelsJTextField, javax.swing#groupLayout#dEFAULT_SIZE, 81, Short.mAX_VALUE))#addComponent (percentMatchingJTextField, javax.swing#groupLayout#dEFAULT_SIZE, 81, Short.mAX_VALUE))#addComponent (matchingPixelsJTextField, javax.swing#groupLayout#dEFAULT_SIZE, 81, Short.mAX_VALUE))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup ((((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#lEADING))#addComponent (jLabel12))#addComponent (jLabel13))#addComponent (jLabel8))#addComponent (jLabel9))#addComponent (jLabel10))#addComponent (jLabel11))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup ((((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#lEADING))#addComponent (minRedJTextField, javax.swing#groupLayout#pREFERRED_SIZE, 82, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (maxGreenJTextField, javax.swing#groupLayout#pREFERRED_SIZE, 82, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (minGreenJTextField, javax.swing#groupLayout#pREFERRED_SIZE, 82, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (minBlueJTextField, javax.swing#groupLayout#pREFERRED_SIZE, 82, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (maxRedJTextField, javax.swing#groupLayout#pREFERRED_SIZE, 82, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (maxBlueJTextField, javax.swing#groupLayout#pREFERRED_SIZE, 82, javax.swing#groupLayout#pREFERRED_SIZE))))#addContainerGap (18, Short.mAX_VALUE))))));
-        ignore (!layout#setVerticalGroup (((!layout#createParallelGroup (javax.swing#groupLayout#alignment#lEADING))#addGroup (((((((((((((((!layout#createSequentialGroup ())#addGroup ((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#bASELINE))#addComponent (jLabel4))#addComponent (jComboBox1, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup ((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#bASELINE))#addComponent (jLabel1))#addComponent (matchingPixelsJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (jLabel8))#addComponent (minRedJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup ((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#bASELINE))#addComponent (jLabel2))#addComponent (totalPixelsJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (jLabel9))#addComponent (minGreenJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup ((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#bASELINE))#addComponent (jLabel3))#addComponent (percentMatchingJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (jLabel10))#addComponent (minBlueJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup ((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#bASELINE))#addComponent (jLabel5))#addComponent (avgRedJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (jLabel11))#addComponent (maxRedJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup ((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#bASELINE))#addComponent (jLabel6))#addComponent (avgGreenJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (maxGreenJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (jLabel12))))#addPreferredGap (javax.swing#layoutStyle#componentPlacement#rELATED))#addGroup ((((((!layout#createParallelGroup (javax.swing#groupLayout#alignment#bASELINE))#addComponent (jLabel7))#addComponent (avgBlueJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))#addComponent (jLabel13))#addComponent (maxBlueJTextField, javax.swing#groupLayout#pREFERRED_SIZE, javax.swing#groupLayout#dEFAULT_SIZE, javax.swing#groupLayout#pREFERRED_SIZE))))))))
-        end
+        jLabel1 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel2 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel3 <- Obj.repr ((new JLabel.jLabel ()));
+        percentMatchingJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        totalPixelsJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        matchingPixelsJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        jComboBox1 <- Obj.repr ((new JComboBox.jComboBox ()));
+        jLabel4 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel5 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel6 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel7 <- Obj.repr ((new JLabel.jLabel ()));
+        avgRedJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        avgGreenJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        avgBlueJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        minGreenJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        jLabel8 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel9 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel10 <- Obj.repr ((new JLabel.jLabel ()));
+        minRedJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        minBlueJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        jLabel11 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel12 <- Obj.repr ((new JLabel.jLabel ()));
+        jLabel13 <- Obj.repr ((new JLabel.jLabel ()));
+        maxRedJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        maxGreenJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        maxBlueJTextField <- Obj.repr ((new JTextField.jTextField ()));
+        ignore ((Obj.magic jLabel1)#setText ("Matching Pixels:"));
+        ignore ((Obj.magic jLabel2)#setText ("Total Pixels:"));
+        ignore ((Obj.magic jLabel3)#setText ("Percent Matching:"));
+        ignore ((Obj.magic percentMatchingJTextField)#setEditable (false));
+        ignore ((Obj.magic totalPixelsJTextField)#setEditable (false));
+        ignore ((Obj.magic matchingPixelsJTextField)#setEditable (false));
+        ignore ((Obj.magic jComboBox1)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| (CommonPhoneStrings.getInstance ())#oNE |]))));
+        ignore ((Obj.magic jComboBox1)#setEnabled (false));
+        ignore ((Obj.magic jLabel4)#setText ("Image:"));
+        ignore ((Obj.magic jLabel5)#setText ("Average Red:"));
+        ignore ((Obj.magic jLabel6)#setText ("Average Green:"));
+        ignore ((Obj.magic jLabel7)#setText ("Average Blue:"));
+        ignore ((Obj.magic avgRedJTextField)#setEditable (false));
+        ignore ((Obj.magic avgGreenJTextField)#setEditable (false));
+        ignore ((Obj.magic avgBlueJTextField)#setEditable (false));
+        ignore ((Obj.magic minGreenJTextField)#setEditable (false));
+        ignore ((Obj.magic jLabel8)#setText ("Min Red:"));
+        ignore ((Obj.magic jLabel9)#setText ("Min Green:"));
+        ignore ((Obj.magic jLabel10)#setText ("Min Blue:"));
+        ignore ((Obj.magic minRedJTextField)#setEditable (false));
+        ignore ((Obj.magic minBlueJTextField)#setEditable (false));
+        ignore ((Obj.magic jLabel11)#setText ("Max Red:"));
+        ignore ((Obj.magic jLabel12)#setText ("Max Green:"));
+        ignore ((Obj.magic jLabel13)#setText ("Max Blue:"));
+        ignore ((Obj.magic maxRedJTextField)#setEditable (false));
+        ignore ((Obj.magic maxGreenJTextField)#setEditable (false));
+        ignore ((Obj.magic maxBlueJTextField)#setEditable (false));
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
+        ignore (self#setLayout ((Obj.magic !layout)));
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addGroup ((((((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jLabel5)))#addComponent ((Obj.magic jLabel6)))#addComponent ((Obj.magic jLabel7)))#addComponent ((Obj.magic jLabel4)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup ((((((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jComboBox1), (GroupLayout.get_pREFERRED_SIZE ()), 81, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic avgBlueJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 81, 32767))#addComponent ((Obj.magic avgGreenJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 81, 32767))#addComponent ((Obj.magic avgRedJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 81, 32767))#addComponent ((Obj.magic totalPixelsJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 81, 32767))#addComponent ((Obj.magic percentMatchingJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 81, 32767))#addComponent ((Obj.magic matchingPixelsJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 81, 32767))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jLabel12)))#addComponent ((Obj.magic jLabel13)))#addComponent ((Obj.magic jLabel8)))#addComponent ((Obj.magic jLabel9)))#addComponent ((Obj.magic jLabel10)))#addComponent ((Obj.magic jLabel11)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic minRedJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 82, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic maxGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 82, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic minGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 82, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic minBlueJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 82, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic maxRedJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 82, (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic maxBlueJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 82, (GroupLayout.get_pREFERRED_SIZE ())))))#addContainerGap (18, 32767))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((((((((Obj.magic !layout)#createSequentialGroup ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel4)))#addComponent ((Obj.magic jComboBox1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic matchingPixelsJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel8)))#addComponent ((Obj.magic minRedJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic totalPixelsJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel9)))#addComponent ((Obj.magic minGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic percentMatchingJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel10)))#addComponent ((Obj.magic minBlueJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel5)))#addComponent ((Obj.magic avgRedJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel11)))#addComponent ((Obj.magic maxRedJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel6)))#addComponent ((Obj.magic avgGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic maxGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel12)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel7)))#addComponent ((Obj.magic avgBlueJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel13)))#addComponent ((Obj.magic maxBlueJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))))))
+        end [@@warning "-7"]
     
 
-    method updateImageColorRangeResults ((imageAnalysisResults : ImageAnalysisResults.imageAnalysisResults)) =
+    method updateImageColorRangeResults : 'any1. 'any1 -> unit = fun (imageAnalysisResults) ->
+        let imageAnalysisResults = Obj.repr imageAnalysisResults in
         begin
-        let imageColorRangeResults : ImageColorRangeResults.imageColorRangeResults ref = ref (((imageAnalysisResults#getImageColorRangeResults ()) :> ImageColorRangeResults.imageColorRangeResults)) in ();
-        ignore (matchingPixelsJTextField#setText (((!imageColorRangeResults#getMatchingPixelsChecked ())#toString ())));
-        ignore (totalPixelsJTextField#setText (((!imageColorRangeResults#getTotalPixelsChecked ())#toString ())));
-        ignore (percentMatchingJTextField#setText (((!imageColorRangeResults#getPercent ())#toString ())));
-        let imageColorResults : ImageColorResults.imageColorResults ref = ref (((imageAnalysisResults#getImageColorResults ()) :> ImageColorResults.imageColorResults)) in ();
-        ignore (avgRedJTextField#setText ((((!imageColorResults#getColorAverage ())#getAvgRed ())#toString ())));
-        ignore (avgGreenJTextField#setText ((((!imageColorResults#getColorAverage ())#getAvgGreen ())#toString ())));
-        ignore (avgBlueJTextField#setText ((((!imageColorResults#getColorAverage ())#getAvgBlue ())#toString ())));
-        ignore (minRedJTextField#setText ((((!imageColorResults#getColorRange ())#getMinRed ())#toString ())));
-        ignore (minGreenJTextField#setText ((((!imageColorResults#getColorRange ())#getMinGreen ())#toString ())));
-        ignore (minBlueJTextField#setText ((((!imageColorResults#getColorRange ())#getMinBlue ())#toString ())));
-        ignore (maxRedJTextField#setText ((((!imageColorResults#getColorRange ())#getMaxRed ())#toString ())));
-        ignore (maxGreenJTextField#setText ((((!imageColorResults#getColorRange ())#getMaxGreen ())#toString ())));
-        ignore (maxBlueJTextField#setText ((((!imageColorResults#getColorRange ())#getMaxBlue ())#toString ())))
-        end
+        let imageColorRangeResults : ImageColorRangeResults.imageColorRangeResults ref = ref ((((Obj.magic imageAnalysisResults)#getImageColorRangeResults ()) :> ImageColorRangeResults.imageColorRangeResults)) in ();
+        ignore ((Obj.magic matchingPixelsJTextField)#setText ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!imageColorRangeResults#getMatchingPixelsChecked ())))))))));
+        ignore ((Obj.magic totalPixelsJTextField)#setText ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!imageColorRangeResults#getTotalPixelsChecked ())))))))));
+        ignore ((Obj.magic percentMatchingJTextField)#setText ((java_string_of (Obj.repr (!imageColorRangeResults#getPercent ())))));
+        let imageColorResults : ImageColorResults.imageColorResults ref = ref ((((Obj.magic imageAnalysisResults)#getImageColorResults ()) :> ImageColorResults.imageColorResults)) in ();
+        ignore ((Obj.magic avgRedJTextField)#setText ((java_string_of (Obj.repr ((!imageColorResults#getColorAverage ())#getAvgRed ())))));
+        ignore ((Obj.magic avgGreenJTextField)#setText ((java_string_of (Obj.repr ((!imageColorResults#getColorAverage ())#getAvgGreen ())))));
+        ignore ((Obj.magic avgBlueJTextField)#setText ((java_string_of (Obj.repr ((!imageColorResults#getColorAverage ())#getAvgBlue ())))));
+        ignore ((Obj.magic minRedJTextField)#setText ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (((!imageColorResults#getColorRange ())#getMinRed ())))))))));
+        ignore ((Obj.magic minGreenJTextField)#setText ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (((!imageColorResults#getColorRange ())#getMinGreen ())))))))));
+        ignore ((Obj.magic minBlueJTextField)#setText ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (((!imageColorResults#getColorRange ())#getMinBlue ())))))))));
+        ignore ((Obj.magic maxRedJTextField)#setText ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (((!imageColorResults#getColorRange ())#getMaxRed ())))))))));
+        ignore ((Obj.magic maxGreenJTextField)#setText ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (((!imageColorResults#getColorRange ())#getMaxGreen ())))))))));
+        ignore ((Obj.magic maxBlueJTextField)#setText ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (((!imageColorResults#getColorRange ())#getMaxBlue ())))))))))
+        end [@@warning "-7-20"]
 
     initializer
       begin
-        avgBlueJTextField <- (Obj.magic 0);
-        avgGreenJTextField <- (Obj.magic 0);
-        avgRedJTextField <- (Obj.magic 0);
-        jComboBox1 <- (Obj.magic 0);
-        jLabel1 <- (Obj.magic 0);
-        jLabel10 <- (Obj.magic 0);
-        jLabel11 <- (Obj.magic 0);
-        jLabel12 <- (Obj.magic 0);
-        jLabel13 <- (Obj.magic 0);
-        jLabel2 <- (Obj.magic 0);
-        jLabel3 <- (Obj.magic 0);
-        jLabel4 <- (Obj.magic 0);
-        jLabel5 <- (Obj.magic 0);
-        jLabel6 <- (Obj.magic 0);
-        jLabel7 <- (Obj.magic 0);
-        jLabel8 <- (Obj.magic 0);
-        jLabel9 <- (Obj.magic 0);
-        matchingPixelsJTextField <- (Obj.magic 0);
-        maxBlueJTextField <- (Obj.magic 0);
-        maxGreenJTextField <- (Obj.magic 0);
-        maxRedJTextField <- (Obj.magic 0);
-        minBlueJTextField <- (Obj.magic 0);
-        minGreenJTextField <- (Obj.magic 0);
-        minRedJTextField <- (Obj.magic 0);
-        percentMatchingJTextField <- (Obj.magic 0);
-        totalPixelsJTextField <- (Obj.magic 0);
+        avgBlueJTextField <- (Obj.repr (Obj.magic 0));
+        avgGreenJTextField <- (Obj.repr (Obj.magic 0));
+        avgRedJTextField <- (Obj.repr (Obj.magic 0));
+        jComboBox1 <- (Obj.repr (Obj.magic 0));
+        jLabel1 <- (Obj.repr (Obj.magic 0));
+        jLabel10 <- (Obj.repr (Obj.magic 0));
+        jLabel11 <- (Obj.repr (Obj.magic 0));
+        jLabel12 <- (Obj.repr (Obj.magic 0));
+        jLabel13 <- (Obj.repr (Obj.magic 0));
+        jLabel2 <- (Obj.repr (Obj.magic 0));
+        jLabel3 <- (Obj.repr (Obj.magic 0));
+        jLabel4 <- (Obj.repr (Obj.magic 0));
+        jLabel5 <- (Obj.repr (Obj.magic 0));
+        jLabel6 <- (Obj.repr (Obj.magic 0));
+        jLabel7 <- (Obj.repr (Obj.magic 0));
+        jLabel8 <- (Obj.repr (Obj.magic 0));
+        jLabel9 <- (Obj.repr (Obj.magic 0));
+        matchingPixelsJTextField <- (Obj.repr (Obj.magic 0));
+        maxBlueJTextField <- (Obj.repr (Obj.magic 0));
+        maxGreenJTextField <- (Obj.repr (Obj.magic 0));
+        maxRedJTextField <- (Obj.repr (Obj.magic 0));
+        minBlueJTextField <- (Obj.repr (Obj.magic 0));
+        minGreenJTextField <- (Obj.repr (Obj.magic 0));
+        minRedJTextField <- (Obj.repr (Obj.magic 0));
+        percentMatchingJTextField <- (Obj.repr (Obj.magic 0));
+        totalPixelsJTextField <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ());
         let imageAnalysisResults : ImageAnalysisResults.imageAnalysisResults ref = ref ((imageAnalysisResultsArray.(0) :> ImageAnalysisResults.imageAnalysisResults)) in ();
         (self#updateImageColorRangeResults (!imageAnalysisResults))
       end
-  end
+  end [@@warning "-20"]
+let () = java_register_constructor "ImageAnalysisResultsJPanel" (fun arguments -> Obj.repr (new imageAnalysisResultsJPanel (Obj.obj arguments)))
 
 

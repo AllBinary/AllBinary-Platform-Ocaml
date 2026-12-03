@@ -61,9 +61,9 @@ class advertisementArea ((hashMap : java_hash_map)) =
         end
     
 
-    method getConstraints () : AdvertisementAreaConstraintsInterface.advertisementAreaConstraintsInterface =
+    method getConstraints : 'return. unit -> 'return = fun () ->
         begin
-        (advertisementAreaConstraintsInterface :> AdvertisementAreaConstraintsInterface.advertisementAreaConstraintsInterface)
+        (Obj.magic (advertisementAreaConstraintsInterface))
         end
     
 
@@ -114,8 +114,8 @@ class advertisementArea ((hashMap : java_hash_map)) =
         storeName <- (Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)));
         description <- (Obj.magic (hashMap#get ((AdvertisementAreaData.getInstance ())#dESCRIPTION)));
         let constraintsDomString : string ref = ref ((Obj.magic (hashMap#get ((AdvertisementAreaData.getInstance ())#cONSTRAINTS)))) in ();
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create (!constraintsDomString)))) in ();
-        advertisementAreaConstraintsInterface <- (new AdvertisementAreaConstraints.advertisementAreaConstraints ((Obj.magic !document)));
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!constraintsDomString)))) in ();
+        advertisementAreaConstraintsInterface <- ((new AdvertisementAreaConstraints.advertisementAreaConstraints ((Obj.magic !document))) :> AdvertisementAreaConstraintsInterface.advertisementAreaConstraintsInterface);
         campaign <- (Obj.magic (hashMap#get ((AdvertisementCampaignData.getInstance ())#nAME)))
       end
   end

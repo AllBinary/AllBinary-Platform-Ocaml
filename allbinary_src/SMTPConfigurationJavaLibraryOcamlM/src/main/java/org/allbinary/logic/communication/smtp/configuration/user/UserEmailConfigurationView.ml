@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class userEmailConfigurationView (node) =
   object (self)
@@ -45,9 +47,9 @@ class userEmailConfigurationView (node) =
     
     
 
-    method getEmailConfigurationInterface () : UserEmailConfigurationInterface.userEmailConfigurationInterface =
+    method getEmailConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (userEmailConfigurationInterface :> UserEmailConfigurationInterface.userEmailConfigurationInterface)
+        (Obj.magic (userEmailConfigurationInterface))
         end
     
 
@@ -56,7 +58,7 @@ class userEmailConfigurationView (node) =
         begin
         let emailConfigurationMapping : UserEmailConfigurationMapping.userEmailConfigurationMapping ref = ref (((new UserEmailConfigurationMapping.userEmailConfigurationMapping (userEmailConfigurationInterface)) :> UserEmailConfigurationMapping.userEmailConfigurationMapping)) in ();
         let hashMap : java_hash_map ref = ref (((!emailConfigurationMapping#toHashMap ()) :> java_hash_map)) in ();
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (UserEmailConfigurationData.get_nAME ()), !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (UserEmailConfigurationData.get_nAME ()), !hashMap)))) in ();
         let userEmailConfigurationInterface_arg : UserEmailConfigurationInterface.userEmailConfigurationInterface ref = ref (((self#getEmailConfigurationInterface ()) :> UserEmailConfigurationInterface.userEmailConfigurationInterface)) in ();
         let userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface ref = ref (((!userEmailConfigurationInterface_arg#getUserEmailEventsConfigurationInterface ()) :> UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface)) in ();
         let userEmailEventsConfigurationView : UserEmailEventsConfigurationView.userEmailEventsConfigurationView ref = ref (((new UserEmailEventsConfigurationView.userEmailEventsConfigurationView (!userEmailEventsConfigurationInterface)) :> UserEmailEventsConfigurationView.userEmailEventsConfigurationView)) in ();
@@ -70,8 +72,8 @@ class userEmailConfigurationView (node) =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         userEmailConfigurationInterface <- (Obj.magic (new UserEmailConfiguration.userEmailConfiguration ()));
         let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();

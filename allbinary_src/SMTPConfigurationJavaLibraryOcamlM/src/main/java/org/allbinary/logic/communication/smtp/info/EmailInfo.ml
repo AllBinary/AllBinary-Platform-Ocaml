@@ -19,6 +19,8 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class emailInfo ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo)) =
   object (self)
@@ -47,9 +49,9 @@ class emailInfo ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo)) =
         end [@@warning "-20"]
     
 
-    method getBasicEmailInfo () : BasicEmailInfo.basicEmailInfo =
+    method getBasicEmailInfo : 'return. unit -> 'return = fun () ->
         begin
-        (basicEmailInfo :> BasicEmailInfo.basicEmailInfo)
+        (Obj.magic (basicEmailInfo))
         end
     
 
@@ -77,9 +79,9 @@ class emailInfo ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo)) =
         htmlAttachment <- "";
         contentBase <- "";
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, self, !commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR))
         end;
         (self#init (basicEmailInfo_arg, (Obj.magic 0), (Obj.magic 0)))
       end

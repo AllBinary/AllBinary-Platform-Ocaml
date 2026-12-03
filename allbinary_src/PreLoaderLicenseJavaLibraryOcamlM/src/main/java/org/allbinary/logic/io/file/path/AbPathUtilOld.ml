@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPathData *)
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let mIN : int = 4
 let get_mIN () = mIN
@@ -42,30 +44,86 @@ class abPathUtilOld () =
     
     
 
-    method getExtension : 'any1. 'any1 -> string = fun (abFilePath) ->
+    method getExtension_j1_AbFilePath : 'any1. 'any1 -> string = fun (abFilePath) ->
         let abFilePath = Obj.repr abFilePath in
         begin
-        (self#getExtension ((java_string_of (Obj.repr (Obj.magic abFilePath)))))
+        (self#getExtension_j1_String ((java_string_of (Obj.repr (Obj.magic abFilePath)))))
         end [@@warning "-20"]
     
 
-    (* Java overload getExtension(AbPath) is not converted: OCaml has one method per name *)
-    
-
-    (* Java overload getExtension(String) is not converted: OCaml has one method per name *)
-    
-
-    method getWithoutExtension : 'any1. 'any1 -> string = fun (abFilePath) ->
-        let abFilePath = Obj.repr abFilePath in
+    method getExtension_j1_AbPath : 'any1. 'any1 -> string = fun (abPath) ->
+        let abPath = Obj.repr abPath in
         begin
-        (self#getWithoutExtension ((java_string_of (Obj.repr (Obj.magic abFilePath)))))
+        (self#getExtension_j1_String ((java_string_of (Obj.repr (Obj.magic abPath)))))
         end [@@warning "-20"]
     
 
-    (* Java overload getWithoutExtension(AbPath) is not converted: OCaml has one method per name *)
+    method getExtension ((filePath : string)) : string =
+        begin
+        if ((String.length filePath) < mIN) then begin
+            raise (Failure ("Could not be a file path since its less that 4 characters"))
+        end;
+        let beginIndex : int ref = ref (((String.length filePath) - mIN)) in ();
+        let extension : string ref = ref ((String.sub filePath ((!beginIndex + 1)) (String.length filePath - ((!beginIndex + 1))))) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("FileExtension: " ^ !extension), (Obj.magic self), "getExtension()"))
+        end;
+        !extension
+        end
+
+    method getExtension_j1_String ((filePath : string)) : string =
+        begin
+        if ((String.length filePath) < mIN) then begin
+            raise (Failure ("Could not be a file path since its less that 4 characters"))
+        end;
+        let beginIndex : int ref = ref (((String.length filePath) - mIN)) in ();
+        let extension : string ref = ref ((String.sub filePath ((!beginIndex + 1)) (String.length filePath - ((!beginIndex + 1))))) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("FileExtension: " ^ !extension), (Obj.magic self), "getExtension()"))
+        end;
+        !extension
+        end
     
 
-    (* Java overload getWithoutExtension(String) is not converted: OCaml has one method per name *)
+    method getWithoutExtension_j1_AbFilePath : 'any1. 'any1 -> string = fun (abFilePath) ->
+        let abFilePath = Obj.repr abFilePath in
+        begin
+        (self#getWithoutExtension_j1_String ((java_string_of (Obj.repr (Obj.magic abFilePath)))))
+        end [@@warning "-20"]
+    
+
+    method getWithoutExtension_j1_AbPath : 'any1. 'any1 -> string = fun (abPath) ->
+        let abPath = Obj.repr abPath in
+        begin
+        (self#getWithoutExtension_j1_String ((java_string_of (Obj.repr (Obj.magic abPath)))))
+        end [@@warning "-20"]
+    
+
+    method getWithoutExtension ((filePath : string)) : string =
+        begin
+        if ((String.length filePath) < mIN) then begin
+            raise (Failure ("Could not be a file path since its less that 4 characters"))
+        end;
+        let endIndex : int ref = ref (((String.length filePath) - mIN)) in ();
+        let pathWithoutExtension : string ref = ref ((String.sub filePath (0) ((!endIndex) - (0)))) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("FileWithoutExtension: " ^ !pathWithoutExtension), (Obj.magic self), "getWithoutExtension()"))
+        end;
+        !pathWithoutExtension
+        end
+
+    method getWithoutExtension_j1_String ((filePath : string)) : string =
+        begin
+        if ((String.length filePath) < mIN) then begin
+            raise (Failure ("Could not be a file path since its less that 4 characters"))
+        end;
+        let endIndex : int ref = ref (((String.length filePath) - mIN)) in ();
+        let pathWithoutExtension : string ref = ref ((String.sub filePath (0) ((!endIndex) - (0)))) in ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("FileWithoutExtension: " ^ !pathWithoutExtension), (Obj.magic self), "getWithoutExtension()"))
+        end;
+        !pathWithoutExtension
+        end
     
 
     method isValid ((path : string)) : bool =
@@ -84,7 +142,7 @@ class abPathUtilOld () =
     method isValidStart ((path : string)) : bool =
         try
         begin
-        if ((Obj.repr (String.get path (0))) == (Obj.repr (Obj.magic abPathData)#sEPARATORCHAR)) then begin
+        if ((String.get path (0)) == (Obj.magic abPathData)#sEPARATORCHAR) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -99,7 +157,7 @@ class abPathUtilOld () =
         if ((StringValidationUtil.getInstance ())#isEmpty (path)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
-        if ((Obj.repr (String.get path (((String.length path) - 1)))) == (Obj.repr (Obj.magic abPathData)#sEPARATORCHAR)) then begin
+        if ((String.get path (((String.length path) - 1))) == (Obj.magic abPathData)#sEPARATORCHAR) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -112,7 +170,7 @@ class abPathUtilOld () =
         let path = ref path in
         begin
         if (not (self#isValidStart (!path))) then begin
-            path := (java_string_of (Obj.repr ((Obj.magic abPathData)#sEPARATOR)) ^ !path)
+            path := ((Obj.magic abPathData)#sEPARATOR ^ !path)
         end;
         !path
         end
@@ -122,7 +180,7 @@ class abPathUtilOld () =
         let path = ref path in
         begin
         if (not (self#isValidEnd (!path))) then begin
-            path := (!path ^ java_string_of (Obj.repr ((Obj.magic abPathData)#sEPARATOR)))
+            path := (!path ^ (Obj.magic abPathData)#sEPARATOR)
         end;
         !path
         end
@@ -151,7 +209,7 @@ class abPathUtilOld () =
             endIndex := (java_string_last_index_of categoryPath (Obj.repr (filePathData#sEPARATORCHAR)))
         end;
         if (!endIndex < 0) then begin
-            categoryPath
+            raise (Java_return (Obj.repr (categoryPath)))
         end;
         if ((String.length categoryPath) = (!endIndex + 1)) then begin
             let categoryName : string ref = ref ((String.sub categoryPath (0) ((!endIndex) - (0)))) in ();
@@ -164,7 +222,7 @@ class abPathUtilOld () =
         with Java_return value -> Obj.obj value
     
 
-    method removeNameFromPath ((categoryPath : string)) : AbPath.abPath =
+    method removeNameFromPath : 'return. string -> 'return = fun ((categoryPath : string)) ->
         try
         begin
         let endIndex : int ref = ref ((java_string_last_index_of categoryPath (Obj.repr ((Obj.magic abPathData)#sEPARATOR)))) in ();
@@ -198,9 +256,9 @@ let instance = (new abPathUtilOld ())
 let get_instance () = instance
 let () = java_register_static "AbPathUtilOld.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AbPathUtilOld.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

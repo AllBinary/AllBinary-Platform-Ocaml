@@ -89,7 +89,7 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
             let addr : Obj.t ref = ref ((Obj.repr (InetAddress.getLocalHost ()))) in ();
             ((Obj.magic !addr)#getHostName ())
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (fAILED, self, gET_HOST_NAME, e));
+            ignore ((Obj.magic logUtil)#put (fAILED, (Obj.magic self), gET_HOST_NAME, e));
             (Obj.magic 0)
         end)
         end [@@warning "-7"]
@@ -113,21 +113,53 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
         ignore (super#executeSQLStatement (!sqlStatement));
         true
         end [@@warning "-7"]
+
+    method addDbUser_j4 ((hostName : string), (db : string), (userName : string), (password : string)) : bool =
+        begin
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        ignore (!stringBuffer#append (gRANT_ALL));
+        ignore (!stringBuffer#append (db));
+        ignore (!stringBuffer#append (dOT_STAR));
+        ignore (!stringBuffer#append (tO));
+        ignore (!stringBuffer#append (userName));
+        ignore (!stringBuffer#append (hostName));
+        ignore (!stringBuffer#append (iDENTIFIED_BY));
+        ignore (!stringBuffer#append (password));
+        ignore (!stringBuffer#append (wITH_GRANT_OPTION));
+        let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+        ignore (sqlCommandLog#append (!sqlStatement));
+        ignore (sqlCommandLog#append ((self#commonSeps)#nEW_LINE));
+        ignore (super#executeSQLStatement (!sqlStatement));
+        true
+        end [@@warning "-7"]
     
 
-    (* Java overload addDbUser(String, String, String) is not converted: OCaml has one method per name *)
+    method addDbUser_j3 ((db : string), (userName : string), (password : string)) : bool =
+        begin
+        (try
+            ignore (self#addDbUser_j4 (aT_LOCALHOST, db, userName, password));
+            let hostName : string ref = ref ((self#getHostName ())) in ();
+            if (!hostName <> (Obj.magic 0)) then begin
+                ignore (self#addDbUser_j4 (!hostName, db, userName, password))
+            end;
+            true
+        with e -> begin
+            ignore ((Obj.magic logUtil)#put ((uNABLE_TO_CREATE_USER ^ userName), (Obj.magic self), mETHOD_ADD_USER, e));
+            false
+        end)
+        end [@@warning "-7"]
     
 
     method addDb ((db : string)) : bool =
         begin
         (try
-            let sqlStatement : string ref = ref ((java_string_of (Obj.repr ((self#sqlStrings)#cREATE_DATABASE)) ^ db)) in ();
+            let sqlStatement : string ref = ref (((self#sqlStrings)#cREATE_DATABASE ^ db)) in ();
             ignore (sqlCommandLog#append (!sqlStatement));
             ignore (sqlCommandLog#append ((self#commonSeps)#nEW_LINE));
             ignore (super#executeSQLStatement (!sqlStatement));
             true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((uNABLE_TO_CREATE_DATABASE ^ db), self, mETHOD_ADD_DB, e));
+            ignore ((Obj.magic logUtil)#put ((uNABLE_TO_CREATE_DATABASE ^ db), (Obj.magic self), mETHOD_ADD_DB, e));
             false
         end)
         end [@@warning "-7"]

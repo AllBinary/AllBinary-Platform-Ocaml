@@ -27,7 +27,7 @@ open Allbinary_java [@@warning "-33"]
 
 class newValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit InventoryItemView.inventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING)
+    inherit InventoryItemView.inventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING) as super
     
     
 
@@ -56,6 +56,12 @@ class newValidationView ((transformInfoInterface : TransformInfoInterface.transf
     method validationInfo () : string =
         begin
         "Error Creating New Item"
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

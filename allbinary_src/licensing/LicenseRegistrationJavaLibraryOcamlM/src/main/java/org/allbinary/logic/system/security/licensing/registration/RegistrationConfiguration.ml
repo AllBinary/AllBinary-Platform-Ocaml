@@ -51,9 +51,9 @@ class registrationConfiguration () =
         begin
         let fileInputStreamFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))) in ();
         let fileInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !fileInputStreamFactory)#getFileInputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, fILE)))) in ();
-        let dataInputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "DataInputStream" (Obj.repr ((Obj.magic !fileInputStream))))))) in ();
-        (self#setRegistrationCode (((Obj.magic !dataInputStream)#readUTF ())));
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Read Configuration: "))#append ((java_string_of (Obj.repr self)))))), self, "read"))))
+        let dataInputStream : java_data_input_stream ref = ref (((Obj.obj (java_new "DataInputStream" (Obj.repr ((Obj.magic !fileInputStream))))) :> java_data_input_stream)) in ();
+        (self#setRegistrationCode ((!dataInputStream#readUTF ())));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Read Configuration: "))#append ((java_string_of (Obj.repr self)))))), (Obj.magic self), "read"))))
         end
     
 
@@ -63,7 +63,7 @@ class registrationConfiguration () =
         Fun.protect ~finally:(fun () -> 
             ignore ((StreamUtil.getInstance ())#close (!dataOutputStream))
         ) (fun () -> (try
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Write Configuration: "))#append ((java_string_of (Obj.repr self)))))), self, "write"));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Write Configuration: "))#append ((java_string_of (Obj.repr self)))))), (Obj.magic self), "write"));
             let fileInputStreamFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))) in ();
             let fileOutputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !fileInputStreamFactory)#getFileOutputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, fILE)))) in ();
             dataOutputStream := (new AbDataOutputStream.abDataOutputStream ((Obj.magic !fileOutputStream)));
@@ -105,7 +105,7 @@ class registrationConfiguration () =
             end
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]
@@ -115,9 +115,9 @@ let sINGLETON = (new registrationConfiguration ())
 let get_sINGLETON () = sINGLETON
 let () = java_register_static "RegistrationConfiguration.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        sINGLETON
+        (Obj.magic (sINGLETON))
         end
 let () = java_register_static "RegistrationConfiguration.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

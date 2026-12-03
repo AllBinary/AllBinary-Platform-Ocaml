@@ -39,8 +39,8 @@ class basket () =
         begin
         if (items#containsKey (id)) then begin
             let oldNumStr : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (items#get (id)))))))) in ();
-            let oldNumInt : int ref = ref ((string_of_int (!oldNumStr))) in ();
-            let numInt : int ref = ref ((string_of_int (num))) in ();
+            let oldNumInt : int ref = ref ((int_of_string (Stdlib.String.trim (!oldNumStr)))) in ();
+            let numInt : int ref = ref ((int_of_string (Stdlib.String.trim (num)))) in ();
             let newNumInt : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr ((!oldNumInt + !numInt)))))) in ();
             ignore (items#put (id, (string_of_int !newNumInt)))
         end else begin
@@ -57,7 +57,7 @@ class basket () =
 
     method adjustItem ((id : string), (num : string)) : unit =
         begin
-        if (((string_of_int (num))#intValue ()) > 0) then begin
+        if ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (num))))) > 0) then begin
             ignore (items#put (id, num))
         end else begin
             ignore (items#remove (id))
@@ -78,8 +78,8 @@ class basket () =
             for index = 0 to !size - 1 do
                 product := (Obj.obj (java_new "String" (Obj.repr ((Obj.magic !itemArray.(index))))));
                 weightFloat := ((new InventoryEntity.inventoryEntity ())#getWeight (!product));
-                weightFloat := (((self#getNumberOf (!product))#floatValue ()) * !weightFloat);
-                ignore (!totalWeight#add ((java_float_string !weightFloat)))
+                weightFloat := ((float_of_int (self#getNumberOf (!product))) * !weightFloat);
+                ignore (!totalWeight#add_j1_String ((java_float_string !weightFloat)))
             done
         end;
         (java_string_of (Obj.repr !totalWeight))
@@ -108,11 +108,11 @@ class basket () =
     method getNumberOf ((product : string)) : int =
         begin
         let numStr : string ref = ref ((Obj.magic (items#get (product)))) in ();
-        (string_of_int (!numStr))
+        (int_of_string (Stdlib.String.trim (!numStr)))
         end
     
 
-    method getSubTotal () : Money.money =
+    method getSubTotal : 'return. unit -> 'return = fun () ->
         begin
         let itemsAndNumberInBasket : java_hash_map ref = ref (((self#getItems ()) :> java_hash_map)) in ();
         let subTotal : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
@@ -126,11 +126,11 @@ class basket () =
                 let product : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic !itemArray.(index))))))) in ();
                 let itemInterface : ItemInterface.itemInterface ref = ref (((!inventoryEntity#getItem (!product)) :> ItemInterface.itemInterface)) in ();
                 let productTotal : Money.money ref = ref (((!itemInterface#getPrice ()) :> Money.money)) in ();
-                ignore (!productTotal#multiply (((self#getNumberOf (!product))#intValue ())));
-                ignore (!subTotal#add ((java_string_of (Obj.repr !productTotal))))
+                ignore (!productTotal#multiply ((self#getNumberOf (!product))));
+                ignore (!subTotal#add_j1_String ((java_string_of (Obj.repr !productTotal))))
             done
         end;
-        (!subTotal :> Money.money)
+        (Obj.magic (!subTotal))
         end
 
     initializer

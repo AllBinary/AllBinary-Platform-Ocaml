@@ -24,16 +24,36 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class dbWorkFlowFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
     
 
-    (* Java overload getInstance(AbeClientInformationInterface, HashMap) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'return. 'any1 * java_hash_map -> 'return = fun (abeClientInformation, (hashMap : java_hash_map)) ->
+        let abeClientInformation = Obj.repr abeClientInformation in
+        begin
+        (try
+            let className : string ref = ref ((Obj.magic (hashMap#get ((DynamicObjectData.get_nAME ()))))) in ();
+            let params : Obj.t array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
+            let classes : string array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
+            !classes.(0) <- (java_get_class (Obj.repr hashMap));
+            !params.(0) <- (Obj.repr ((Obj.magic hashMap)));
+            let anyType : Obj.t ref = ref ((Obj.repr ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !className, !classes, !params)))) in ();
+            (Obj.magic ((Obj.magic (new WorkFlowWrapper.workFlowWrapper ((Obj.repr (!anyType)))))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+                let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getInstance(HashMap)", e))
+            end;
+            raise e
+        end)
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -48,9 +68,9 @@ let instance = (new dbWorkFlowFactory ())
 let get_instance () = instance
 let () = java_register_static "DbWorkFlowFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "DbWorkFlowFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

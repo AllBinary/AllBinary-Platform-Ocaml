@@ -25,9 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance : 'any2. java_hash_map * 'any2 -> TransformInfoInterface.transformInfoInterface = fun ((propertiesHashMap : java_hash_map), pageContext) ->
+let getInstance : 'any2 'return. java_hash_map * 'any2 -> 'return = fun ((propertiesHashMap : java_hash_map), pageContext) ->
         let pageContext = Obj.repr pageContext in
         try
         begin
@@ -45,7 +47,7 @@ let getInstance : 'any2. java_hash_map * 'any2 -> TransformInfoInterface.transfo
                 raise (Java_return (Obj.repr ((Obj.magic (new TransformInfoHttpContext.transformInfoHttpContext (propertiesHashMap, (Obj.magic pageContext)))))))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERFACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "TransformInfoFactory", !commonStrings#gET_INSTANCE, e))
             end;

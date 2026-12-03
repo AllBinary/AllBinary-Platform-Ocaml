@@ -54,7 +54,7 @@ class inputAutomationRobotBundleActivator () =
     method registerAsService : 'any1. 'any1 -> unit = fun (bundleContext) ->
         let bundleContext = Obj.repr bundleContext in
         begin
-        ignore (OSGIActivatorUtil.registerAsService ((Obj.magic bundleContext), (self#getServiceFactory ()), ("InputAutomationRobotServiceInterface"#getName ())))
+        ignore (OSGIActivatorUtil.registerAsService_j3 ((Obj.magic bundleContext), (self#getServiceFactory ()), "InputAutomationRobotServiceInterface"))
         end [@@warning "-20"]
     
 
@@ -62,7 +62,7 @@ class inputAutomationRobotBundleActivator () =
         let context = Obj.repr context in
         try
         begin
-        let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic context)#getServiceReference (("InputAutomationRobotChangeListener"#getName ()))))) in ();
+        let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic context)#getServiceReference ("InputAutomationRobotChangeListener")))) in ();
         if ((Obj.magic !serviceReference) != (Obj.magic 0)) then begin
             let inputAutomationRobotChangeListener : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic context)#getService ((Obj.magic !serviceReference)))))) in ();
             if ((Obj.magic !inputAutomationRobotChangeListener) == (Obj.magic 0)) then begin
@@ -70,7 +70,7 @@ class inputAutomationRobotBundleActivator () =
             end;
             raise (Java_return (Obj.repr ((Obj.magic !inputAutomationRobotChangeListener))))
         end else begin
-            ignore ((Obj.magic logUtil)#putF (("No ServiceReference: " ^ ("InputAutomationRobotChangeListener"#getName ())), self, "getInputAutomationRobotChangeListener"));
+            ignore ((Obj.magic logUtil)#putF (("No ServiceReference: " ^ "InputAutomationRobotChangeListener"), (Obj.magic self), "getInputAutomationRobotChangeListener"));
             raise (Java_return (Obj.repr ((Obj.magic 0))))
         end
         end
@@ -81,16 +81,16 @@ class inputAutomationRobotBundleActivator () =
         let context = Obj.repr context in
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "addRobots"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "addRobots"));
             let inputAutomationRobotChangeListener : Obj.t ref = ref ((Obj.repr (self#getInputAutomationRobotChangeListener ((Obj.magic context))))) in ();
             if ((Obj.magic !inputAutomationRobotChangeListener) != (Obj.magic 0)) then begin
                 for index = 0 to (Array.length (self#getInputRobotInterface ())) - 1 do
-                    let inputAutomationRobotChangeEvent : Obj.t ref = ref ((Obj.repr (InputAutomationRobotUtil.getChangeEvent ((self#getInputRobotInterface ()).(index))))) in ();
-                    ignore ((Obj.magic !inputAutomationRobotChangeListener)#onAdd ((Obj.magic !inputAutomationRobotChangeEvent)))
+                    let inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent ref = ref (((InputAutomationRobotUtil.getChangeEvent ((self#getInputRobotInterface ()).(index))) :> InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent)) in ();
+                    ignore ((Obj.magic !inputAutomationRobotChangeListener)#onAdd (!inputAutomationRobotChangeEvent))
                 done
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, self, "addModules"))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "addModules"))
         end)
         end [@@warning "-20"]
     
@@ -99,16 +99,16 @@ class inputAutomationRobotBundleActivator () =
         let context = Obj.repr context in
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "removeRobots"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "removeRobots"));
             let inputAutomationRobotChangeListener : Obj.t ref = ref ((Obj.repr (self#getInputAutomationRobotChangeListener ((Obj.magic context))))) in ();
             if ((Obj.magic !inputAutomationRobotChangeListener) != (Obj.magic 0)) then begin
                 for index = 0 to (Array.length (self#getInputRobotInterface ())) - 1 do
-                    let inputAutomationRobotChangeEvent : Obj.t ref = ref ((Obj.repr (InputAutomationRobotUtil.getChangeEvent ((self#getInputRobotInterface ()).(index))))) in ();
-                    ignore ((Obj.magic !inputAutomationRobotChangeListener)#onRemove ((Obj.magic !inputAutomationRobotChangeEvent)))
+                    let inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent ref = ref (((InputAutomationRobotUtil.getChangeEvent ((self#getInputRobotInterface ()).(index))) :> InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent)) in ();
+                    ignore ((Obj.magic !inputAutomationRobotChangeListener)#onRemove (!inputAutomationRobotChangeEvent))
                 done
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, self, "removeRobots"))
+            ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "removeRobots"))
         end)
         end [@@warning "-20"]
     
@@ -116,7 +116,7 @@ class inputAutomationRobotBundleActivator () =
     method start : 'any1. 'any1 -> unit = fun (context) ->
         let context = Obj.repr context in
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#sTART));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#sTART));
         (self#addRobots ((Obj.magic context)));
         (self#registerAsService ((Obj.magic context)))
         end [@@warning "-20"]
@@ -125,7 +125,7 @@ class inputAutomationRobotBundleActivator () =
     method stop : 'any1. 'any1 -> unit = fun (context) ->
         let context = Obj.repr context in
         begin
-        ignore ((Obj.magic logUtil)#putF ("Stop", self, commonStrings#sTART));
+        ignore ((Obj.magic logUtil)#putF ("Stop", (Obj.magic self), commonStrings#sTART));
         (self#removeRobots ((Obj.magic context)))
         end [@@warning "-20"]
     
@@ -143,9 +143,9 @@ class inputAutomationRobotBundleActivator () =
         end [@@warning "-20"]
     
 
-    method getInputRobotInterface () : InputRobotInterface.inputRobotInterface array =
+    method getInputRobotInterface : 'return. unit -> 'return = fun () ->
         begin
-        inputRobotInterface
+        (Obj.magic (inputRobotInterface))
         end
     
 

@@ -31,7 +31,7 @@ class basicGeographicMapExtractedPathsCacheFactory () =
         end [@@warning "-7"]
     
 
-    method getPaths () : BasicArrayList.basicArrayList =
+    method getPaths : 'return. unit -> 'return = fun () ->
         try
         begin
         if (((self#list)#size ()) > 0) then begin
@@ -67,9 +67,9 @@ let instance = (new basicGeographicMapExtractedPathsCacheFactory ())
 let get_instance () = instance
 let () = java_register_static "BasicGeographicMapExtractedPathsCacheFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "BasicGeographicMapExtractedPathsCacheFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -26,6 +26,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 
 class replace ((hashMap_arg : java_hash_map)) =
   object (self)
@@ -76,7 +77,7 @@ class replace ((hashMap_arg : java_hash_map)) =
             let end_ : int ref = ref (0) in ();
             let nextSecondKey : string ref = ref ("") in ();
             let begin2 : int ref = ref (0) in ();
-            while (!index < (String.length !replace)) do
+            (try while (!index < (String.length !replace)) do
                 let begin_ : int ref = ref ((java_string_index_of_from !replace (Obj.repr (!keys.(0))) (!index))) in ();
                 if (!begin_ <> (- 1)) then begin
                     foundTotal := !foundTotal + 1;
@@ -111,10 +112,10 @@ class replace ((hashMap_arg : java_hash_map)) =
                 end else begin
                     raise Java_break
                 end
-            done
+            done with Java_break -> ())
         done;
         if (!totalNumberOfReplaces > 0) then begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#rEPLACE)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#rEPLACE)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Total Number Of Replaces: " ^ java_string_of (Obj.repr (!totalNumberOfReplaces))), (Obj.magic self), aLL))
             end
         end;
@@ -135,7 +136,7 @@ class replace ((hashMap_arg : java_hash_map)) =
             key := (Obj.magic !keyArray.(index2));
             value := (Obj.magic (hashMap#get (!key)));
             let index : int ref = ref (0) in ();
-            while (!index < (String.length !replace)) do
+            (try while (!index < (String.length !replace)) do
                 ignore (!newStringBuffer#delete (0, (!newStringBuffer#length ())));
                 let begin_ : int ref = ref ((java_string_index_of_from !replace (Obj.repr (!key)) (!index))) in ();
                 if (!begin_ <> (- 1)) then begin
@@ -151,9 +152,9 @@ class replace ((hashMap_arg : java_hash_map)) =
                 end else begin
                     raise Java_break
                 end
-            done
+            done with Java_break -> ())
         done;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#rEPLACE)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#rEPLACE)) then begin
             ignore ((Obj.magic logUtil)#putF (("Total Number Of Replaces: " ^ java_string_of (Obj.repr (!totalNumberOfReplaces))), (Obj.magic self), aLL))
         end;
         !replace

@@ -108,9 +108,9 @@ class raceTrackInfo ((id_arg : int), (name_arg : string), (raceTrackFrictionProp
         end
     
 
-    method getForegroundBasicColor () : BasicColor.basicColor =
+    method getForegroundBasicColor : 'return. unit -> 'return = fun () ->
         begin
-        (foregroundBasicColor :> BasicColor.basicColor)
+        (Obj.magic (foregroundBasicColor))
         end
     
 
@@ -121,9 +121,9 @@ class raceTrackInfo ((id_arg : int), (name_arg : string), (raceTrackFrictionProp
         end [@@warning "-20"]
     
 
-    method getBackgroundBasicColor () : BasicColor.basicColor =
+    method getBackgroundBasicColor : 'return. unit -> 'return = fun () ->
         begin
-        (backgroundBasicColor :> BasicColor.basicColor)
+        (Obj.magic (backgroundBasicColor))
         end
     
 
@@ -134,9 +134,9 @@ class raceTrackInfo ((id_arg : int), (name_arg : string), (raceTrackFrictionProp
         end [@@warning "-20"]
     
 
-    method getRaceTrackFrictionProperties () : RaceTrackFrictionProperties.raceTrackFrictionProperties =
+    method getRaceTrackFrictionProperties : 'return. unit -> 'return = fun () ->
         begin
-        (raceTrackFrictionProperties :> RaceTrackFrictionProperties.raceTrackFrictionProperties)
+        (Obj.magic (raceTrackFrictionProperties))
         end
     
 

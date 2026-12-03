@@ -25,6 +25,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
+(* import org.allbinary.globals.URLGLOBALS *)
 
 class basicStoreFront () =
   object (self)
@@ -118,14 +119,14 @@ class basicStoreFront () =
 
     method getTestHtmlPath () : string =
         begin
-        (((org.get_allbinary ())#globals#uRLGLOBALS#getTestHtmlPath ()) + (self#getCurrentHostNamePath ()))
+        (java_string_of (Obj.repr ((URLGLOBALS.getTestHtmlPath ()))) ^ java_string_of (Obj.repr ((self#getCurrentHostNamePath ()))))
         end
     
 
     method getCurrentHostName () : string =
         begin
         let location : string ref = ref ((Obj.magic 0)) in ();
-        if ((org.get_allbinary ())#globals#uRLGLOBALS#isTestingMode ()) then begin
+        if (URLGLOBALS.isTestingMode ()) then begin
             location := (self#getTestHostName ())
         end else begin
             location := (self#getHostName ())
@@ -137,7 +138,7 @@ class basicStoreFront () =
     method getCurrentHostNamePath () : string =
         begin
         let location : string ref = ref ((Obj.magic 0)) in ();
-        if ((org.get_allbinary ())#globals#uRLGLOBALS#isTestingMode ()) then begin
+        if (URLGLOBALS.isTestingMode ()) then begin
             location := (self#getTestHostNamePath ())
         end else begin
             location := (self#getHostNamePath ())
@@ -149,7 +150,7 @@ class basicStoreFront () =
     method getCurrentHomeHostName () : string =
         begin
         let location : string ref = ref ((Obj.magic 0)) in ();
-        if ((org.get_allbinary ())#globals#uRLGLOBALS#isTestingMode ()) then begin
+        if (URLGLOBALS.isTestingMode ()) then begin
             location := (self#getTestHomeHostName ())
         end else begin
             location := (self#getHomeHostName ())
@@ -161,7 +162,7 @@ class basicStoreFront () =
     method getCurrentHomeHostNamePath () : string =
         begin
         let location : string ref = ref ((Obj.magic 0)) in ();
-        if ((org.get_allbinary ())#globals#uRLGLOBALS#isTestingMode ()) then begin
+        if (URLGLOBALS.isTestingMode ()) then begin
             location := (self#getTestHomeHostNamePath ())
         end else begin
             location := (self#getHomeHostNamePath ())
@@ -254,12 +255,12 @@ class basicStoreFront () =
         end
     
 
-    method getSubStores () : BasicArrayList.basicArrayList =
+    method getSubStores : 'return. unit -> 'return = fun () ->
         begin
         (try
             let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((CommonSeps.getInstance ())#sEMICOLON)) :> Tokenizer.tokenizer)) in ();
             let subStoreVector : BasicArrayList.basicArrayList ref = ref (((!tokenizer#getTokensFromString (subStores, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
-            (!subStoreVector :> BasicArrayList.basicArrayList)
+            (Obj.magic (!subStoreVector))
         with e -> begin
             raise e
         end)
@@ -373,5 +374,38 @@ class basicStoreFront () =
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "BasicStoreFront" (fun arguments -> Obj.repr (new basicStoreFront (Obj.obj arguments)))
+let rec new_basicStoreFront_1 ((storeHashMap : java_hash_map)) =
+  let self = new basicStoreFront () in
+        let storeFrontData : StoreFrontData.storeFrontData ref = ref (((StoreFrontData.getInstance ()) :> StoreFrontData.storeFrontData)) in ();
+        self#set_name ((Obj.magic (storeHashMap#get (!storeFrontData#nAME))));
+        self#set_userName ((Obj.magic (storeHashMap#get ((UserData.get_uSERNAME ())))));
+        self#set_basketName ((Obj.magic (storeHashMap#get (!storeFrontData#nAME))));
+        self#set_homeHostName ((Obj.magic (storeHashMap#get (!storeFrontData#hOMEHOSTNAME))));
+        self#set_homeHostNamePath ((Obj.magic (storeHashMap#get (!storeFrontData#hOMEHOSTNAMEPATH))));
+        self#set_hostName ((Obj.magic (storeHashMap#get (!storeFrontData#hOSTNAME))));
+        self#set_hostNamePath ((Obj.magic (storeHashMap#get (!storeFrontData#hOSTNAMEPATH))));
+        self#set_testHomeHostName ((Obj.magic (storeHashMap#get (!storeFrontData#tESTHOMEHOSTNAME))));
+        self#set_testHomeHostNamePath ((Obj.magic (storeHashMap#get (!storeFrontData#tESTHOMEHOSTNAMEPATH))));
+        self#set_testHostName ((Obj.magic (storeHashMap#get (!storeFrontData#tESTHOSTNAME))));
+        self#set_testHostNamePath ((Obj.magic (storeHashMap#get (!storeFrontData#tESTHOSTNAMEPATH))));
+        self#set_imagePath ((Obj.magic (storeHashMap#get (!storeFrontData#iMAGEPATH))));
+        self#set_staticPath ((Obj.magic (storeHashMap#get (!storeFrontData#sTATICPATH))));
+        self#set_categoryPath ((Obj.magic (storeHashMap#get (!storeFrontData#cATEGORYPATH))));
+        self#set_inventoryControl ((Obj.magic (storeHashMap#get (!storeFrontData#iNVENTORYCONTROL))));
+        self#set_subStores ((Obj.magic (storeHashMap#get (!storeFrontData#sUBSTORES))));
+        self#set_tagLocation ((Obj.magic (storeHashMap#get (!storeFrontData#tAGLOCATION))));
+        self#set_packageLocation ((Obj.magic (storeHashMap#get (!storeFrontData#pACKAGELOCATION))));
+        self#set_ftp ((Obj.magic (storeHashMap#get (!storeFrontData#fTP))));
+        self#set_ftpPath ((Obj.magic (storeHashMap#get (!storeFrontData#fTPPATH))));
+        self#set_ftpUserName ((Obj.magic (storeHashMap#get (!storeFrontData#fTPUSERNAME))));
+        self#set_ftpPassword ((Obj.magic (storeHashMap#get (!storeFrontData#fTPPASSWORD))));
+        self#set_testFtp ((Obj.magic (storeHashMap#get (!storeFrontData#tESTFTP))));
+        self#set_testFtpPath ((Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPPATH))));
+        self#set_testFtpUserName ((Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPUSERNAME))));
+        self#set_testFtpPassword ((Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPPASSWORD))));
+        self#set_timeCreated ((Obj.magic (storeHashMap#get ((EntryData.getInstance ())#tIMECREATED))));
+        self#set_lastModified ((Obj.magic (storeHashMap#get ((EntryData.getInstance ())#lASTMODIFIED))));
+  self
+let () = java_register_constructor "BasicStoreFront:1" (fun arguments -> Obj.repr (new_basicStoreFront_1 (Obj.obj arguments)))
 
 

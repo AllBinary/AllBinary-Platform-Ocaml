@@ -16,6 +16,7 @@
 (* package org.allbinary.graphics.color *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.util.cache.CacheableInterface *)
 (* import org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface *)
 
@@ -24,10 +25,10 @@ class colorCacheableFactory () =
     
     
 
-    method getInstance : 'any1. 'any1 -> CacheableInterface.cacheableInterface = fun (key) ->
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (key) ->
         let key = Obj.repr key in
         begin
-        ((new ColorCacheable.colorCacheable (key)) :> CacheableInterface.cacheableInterface)
+        (Obj.magic ((new ColorCacheable.colorCacheable ((Obj.repr (key))))))
         end
 
     initializer

@@ -33,15 +33,15 @@ class geographicMapCellPosition ((column : int), (row : int), (columns : int), (
     
     
 
-    method getPoint () : GPoint.gPoint =
+    method getPoint : 'return. unit -> 'return = fun () ->
         begin
-        (point :> GPoint.gPoint)
+        (Obj.magic (point))
         end [@@warning "-7"]
     
 
-    method getMidPoint () : GPoint.gPoint =
+    method getMidPoint : 'return. unit -> 'return = fun () ->
         begin
-        (midPoint :> GPoint.gPoint)
+        (Obj.magic (midPoint))
         end [@@warning "-7"]
     
 
@@ -59,9 +59,9 @@ class geographicMapCellPosition ((column : int), (row : int), (columns : int), (
         (* super(...) is the inherit clause *) ();
         let x : int ref = ref (((self#getColumn ()) * width)) in ();
         let y : int ref = ref (((self#getRow ()) * height)) in ();
-        let pointFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ()))))) in ();
-        point <- ((Obj.magic !pointFactory)#createXY (!x, !y));
-        midPoint <- ((Obj.magic !pointFactory)#createXY ((!x + ((width asr 1))), (!y + ((height asr 1)))))
+        let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
+        point <- (!pointFactory#createXY (!x, !y));
+        midPoint <- (!pointFactory#createXY ((!x + ((width asr 1))), (!y + ((height asr 1)))))
       end
   end
 let () = java_register_constructor "GeographicMapCellPosition" (fun arguments -> Obj.repr (new geographicMapCellPosition (Obj.obj arguments)))

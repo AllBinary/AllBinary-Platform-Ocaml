@@ -68,7 +68,7 @@ class item () =
         ignore (itemHashMap#put ((StreetAddressData.get_sTATE ()), (itemHashMap#get ((ShippingAddressData.get_sTATE ())))));
         ignore (itemHashMap#put ((StreetAddressData.get_cODE ()), (itemHashMap#get ((ShippingAddressData.get_cODE ())))));
         ignore (itemHashMap#put ((StreetAddressData.get_cOUNTRY ()), (itemHashMap#get ((ShippingAddressData.get_cOUNTRY ())))));
-        shippingAddress <- (new StreetAddress.streetAddress (itemHashMap))
+        shippingAddress <- (StreetAddress.new_streetAddress_1_Node (itemHashMap))
         end [@@warning "-7"]
     
 
@@ -133,9 +133,9 @@ class item () =
         end [@@warning "-7"]
     
 
-    method getShippingAddress () : StreetAddress.streetAddress =
+    method getShippingAddress : 'return. unit -> 'return = fun () ->
         begin
-        (shippingAddress :> StreetAddress.streetAddress)
+        (Obj.magic (shippingAddress))
         end [@@warning "-7"]
     
 

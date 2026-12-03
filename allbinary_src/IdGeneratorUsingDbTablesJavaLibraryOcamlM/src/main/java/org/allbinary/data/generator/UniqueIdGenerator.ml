@@ -16,6 +16,7 @@
 (* package org.allbinary.data.generator *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.io.IOException *)
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
@@ -24,38 +25,43 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.StdUtil *)
 (* import org.allbinary.string.CommonStrings *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let eXT : string = ".unq"
+let get_eXT () = eXT
+let () = java_register_static "UniqueIdGenerator.get_eXT" (fun _ -> Obj.repr (get_eXT ()))
 class uniqueIdGenerator () =
   object (self)
-    val mutable logUtil : LogUtil.logUtil = (Obj.magic 0)
-    method logUtil = logUtil
-    method set_logUtil value = logUtil <- value
+    val mutable logUtil : Obj.t = Obj.repr 0
+    method logUtil : 'r. 'r = Obj.magic logUtil
+    method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     val mutable idGeneratorEntity : IdGeneratorEntity.idGeneratorEntity = (Obj.magic 0)
     method idGeneratorEntity = idGeneratorEntity
-    method set_idGeneratorEntity value = idGeneratorEntity <- value
+    method set_idGeneratorEntity value' = idGeneratorEntity <- value'
     val mutable name : string = ""
     method name = name
-    method set_name value = name <- value
+    method set_name value' = name <- value'
     
     
 
-    method initialize ((value : int)) =
+    method initialize ((value : int)) : unit =
         begin
         (try
             let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             ignore (!vector#add (name));
-            ignore (!vector#add (((string_of_int (value))#toString ())));
+            ignore (!vector#add ((java_string_of (Obj.repr (value)))));
             ignore (idGeneratorEntity#insert (!vector))
         with e -> begin
-            if (org.allbinary#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains ((org.allbinary#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#iDLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore (logUtil#put (!commonStrings#eXCEPTION, self, "initialize", e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "initialize", e))
             end
         end)
         end
     
 
-    method setFile ((_filePathName : string), (name_arg : string)) =
+    method setFile ((_filePathName : string), (name_arg : string)) : unit =
         begin
         name <- name_arg
         end
@@ -65,13 +71,13 @@ class uniqueIdGenerator () =
         begin
         (try
             let idLong : int ref = ref ((idGeneratorEntity#get (name))) in ();
-            let newValue : int ref = ref ((string_of_int ((!idLong + 1)))) in ();
-            ignore (idGeneratorEntity#update (name, !newValue));
+            let newValue : int ref = ref (((!idLong + 1))) in ();
+            ignore (idGeneratorEntity#update_j2 (name, !newValue));
             (string_of_int !idLong)
         with e -> begin
-            if (org.allbinary#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains ((org.allbinary#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#iDLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore (logUtil#put (!commonStrings#eXCEPTION, self, "getNext", e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getNext", e))
             end;
             "Error"
         end)
@@ -79,13 +85,13 @@ class uniqueIdGenerator () =
 
     initializer
       begin
-        logUtil <- ((LogUtil.getInstance ()) :> LogUtil.logUtil);
+        logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         name <- "";
         ();
         idGeneratorEntity <- (Obj.magic (IdGeneratorEntityFactory.getInstance ()))
       end
-  end
+  end [@@warning "-20"]
+let () = java_register_constructor "UniqueIdGenerator" (fun arguments -> Obj.repr (new uniqueIdGenerator (Obj.obj arguments)))
 
-let eXT : string = ".unq"
 

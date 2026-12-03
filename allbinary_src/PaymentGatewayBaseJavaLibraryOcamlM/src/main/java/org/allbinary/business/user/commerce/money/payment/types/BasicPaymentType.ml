@@ -56,7 +56,7 @@ class basicPaymentType ((paymentMethod : string)) =
         let replace : Replace.replace ref = ref (((new Replace.replace (!hashMap)) :> Replace.replace)) in ();
         name <- (!replace#all (paymentMethod));
         value <- paymentMethod;
-        ignore ((Obj.magic (java_call_static "BasicPaymentTypeUtil.getInstance" (Obj.repr ())))#add (self))
+        ignore ((Obj.magic (java_call_static "BasicPaymentTypeUtil.getInstance" (Obj.repr ())))#add ((Obj.magic self)))
         end
     
 
@@ -72,21 +72,21 @@ class basicPaymentType ((paymentMethod : string)) =
         end
     
 
-    method getPaymentGatewayInterfaceFactoryInterface () : PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface =
+    method getPaymentGatewayInterfaceFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
         if (paymentGatewayInterfaceFactoryInterface == (Obj.magic 0)) then begin
             raise (Failure ("PaymentGatewayInterfaceFactoryInterface is Null"))
         end;
-        (paymentGatewayInterfaceFactoryInterface :> PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface)
+        (Obj.magic (paymentGatewayInterfaceFactoryInterface))
         end
     
 
-    method getPaymentGatewayDomNodeFactoryInterface () : PaymentGatewayDomNodeFactoryInterface.paymentGatewayDomNodeFactoryInterface =
+    method getPaymentGatewayDomNodeFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
         if (paymentGatewayDomNodeFactoryInterface == (Obj.magic 0)) then begin
             raise (Failure ("PaymentGatewayDomNodeFactoryInterface is Null"))
         end;
-        (paymentGatewayDomNodeFactoryInterface :> PaymentGatewayDomNodeFactoryInterface.paymentGatewayDomNodeFactoryInterface)
+        (Obj.magic (paymentGatewayDomNodeFactoryInterface))
         end
     
 
@@ -96,12 +96,12 @@ class basicPaymentType ((paymentMethod : string)) =
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!vector#add (name));
         ignore (!vector#add (value));
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
     
 

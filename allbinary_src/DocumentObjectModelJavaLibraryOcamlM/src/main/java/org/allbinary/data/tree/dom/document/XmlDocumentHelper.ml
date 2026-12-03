@@ -87,23 +87,44 @@ class xmlDocumentHelper () =
         ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_iNDENT ()), !booleanFactory#yES));
         (Obj.magic ((Obj.magic !transformer)))
         end
+
+    method createTransformer_j2 : 'return. int * bool -> 'return = fun ((indent_arg : int), (ignoreDeclaration_arg : bool)) ->
+        begin
+        let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
+        let transformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
+        ignore ((Obj.magic !transformerFactory)#setAttribute (iNDENT_NUMBER, indent_arg));
+        let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformerFactory)#newTransformer ()))) in ();
+        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_eNCODING ()), (CharacterSetData.getInstance ())#uTF_8));
+        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_oMIT_XML_DECLARATION ()), (if ignoreDeclaration_arg then !booleanFactory#yES else !booleanFactory#nO)));
+        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_iNDENT ()), !booleanFactory#yES));
+        (Obj.magic ((Obj.magic !transformer)))
+        end
     
 
-    (* Java overload createTransformer() is not converted: OCaml has one method per name *)
+    method createTransformer_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        let currentIndent : int ref = ref (0) in ();
+        let currentIgnoreDeclaration : bool ref = ref (false) in ();
+        begin (* synchronized *)
+            currentIndent := indent;
+            currentIgnoreDeclaration := ignoreDeclaration
+        end;
+        (Obj.magic ((self#createTransformer_j2 (!currentIndent, !currentIgnoreDeclaration))))
+        end
     
 
     method format ((xmlString : string)) : string =
         begin
-        (self#formatWithTransformer (xmlString, (self#createTransformer ())))
+        (self#formatWithTransformer (xmlString, (self#createTransformer_j0 ())))
         end
     
 
     method formatWithTransformer : 'any2. string * 'any2 -> string = fun ((xmlString : string), transformer) ->
         let transformer = Obj.repr transformer in
         begin
-        let src : Obj.t ref = ref ((Obj.repr (new InputSource.inputSource ((new StringReader.stringReader (xmlString)))))) in ();
+        let src : Obj.t ref = ref ((Obj.repr (new InputSource.inputSource ((new Allbinary_java_text.java_string_reader (Obj.repr (xmlString))))))) in ();
         let document : Obj.t ref = ref ((Obj.repr (((DocumentBuilderFactory.newInstance ())#newDocumentBuilder ())#parse ((Obj.magic !src))))) in ();
-        let out : Obj.t ref = ref ((Obj.repr (new StringWriter.stringWriter ()))) in ();
+        let out : Obj.t ref = ref ((Obj.repr (new Allbinary_java_text.java_string_writer (Obj.repr (()))))) in ();
         ignore ((Obj.magic transformer)#transform ((new DOMSource.dOMSource ((Obj.magic !document))), (new StreamResult.streamResult ((Obj.magic !out)))));
         (java_string_of (Obj.repr (Obj.magic !out)))
         end [@@warning "-20"]

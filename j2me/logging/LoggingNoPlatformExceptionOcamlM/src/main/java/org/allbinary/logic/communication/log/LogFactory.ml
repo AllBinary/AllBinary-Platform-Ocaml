@@ -19,16 +19,16 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.NullUtil *)
 (* import org.allbinary.logic.string.StringUtil *)
 
-let lOG : Log.log = ((new Log.log ((StringUtil.getInstance ())#eMPTY_STRING, (NullUtil.getInstance ())#nULL_OBJECT, (StringUtil.getInstance ())#eMPTY_STRING, (NullUtil.getInstance ())#nULL_OBJECT)) :> Log.log)
+let lOG : Log.log = ((new Log.log ((StringUtil.getInstance ())#eMPTY_STRING, (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (StringUtil.getInstance ())#eMPTY_STRING, (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)))) :> Log.log)
 let get_lOG () = lOG
 let () = java_register_static "LogFactory.get_lOG" (fun _ -> Obj.repr (get_lOG ()))
 
-let getInstance : 'any2 'any4. string * 'any2 * string * 'any4 -> Log.log = fun ((_specialMessage : string), _anyType, (_functionName : string), _exception_) ->
+let getInstance : 'any2 'any4 'return. string * 'any2 * string * 'any4 -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string), _exception_) ->
         begin
         raise (Failure ("RuntimeException"))
         end
 
-and getInstanceF : 'any2. string * 'any2 * string -> Log.log = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
+and getInstanceF : 'any2 'return. string * 'any2 * string -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
         begin
         raise (Failure ("RuntimeException"))
         end

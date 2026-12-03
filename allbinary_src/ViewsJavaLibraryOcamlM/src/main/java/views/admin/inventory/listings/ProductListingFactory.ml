@@ -20,20 +20,22 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.control.search.SearchRequest *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance : 'any1. 'any1 -> ProductListingInterface.productListingInterface = fun (searchRequest) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (searchRequest) ->
         let searchRequest = Obj.repr searchRequest in
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            ((Obj.magic (new ProductListing.productListing ((Obj.magic searchRequest)))) :> ProductListingInterface.productListingInterface)
+            (Obj.magic ((Obj.magic (new ProductListing.productListing ((Obj.magic searchRequest))))))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#fACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "ProductListingFactory", !commonStrings#gET_INSTANCE, e))
             end;
-            ((Obj.magic 0) :> ProductListingInterface.productListingInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-20"]
 

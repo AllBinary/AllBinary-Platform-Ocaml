@@ -28,7 +28,7 @@ class virtual categoryInterface =
   object
     inherit TableMappingInterface.tableMappingInterface
     inherit ValidationInterface.validationInterface
-    method virtual getChildNodes : unit -> BasicArrayList.basicArrayList
+    method virtual getChildNodes : 'return . unit -> 'return
     method virtual addChildProperty : 'any1 . 'any1 -> bool
     method virtual addChild : 'any1 . 'any1 -> bool
     method virtual removeChild : 'any1 . 'any1 -> bool
@@ -37,10 +37,10 @@ class virtual categoryInterface =
     method virtual setProperties : 'any1 . 'any1 -> unit
     method virtual getHierarchy : 'return . unit -> 'return
     method virtual setHierarchy : 'any1 . 'any1 -> unit
-    method virtual getPath : unit -> AbPath.abPath
-    method virtual getFilePath : unit -> AbPath.abPath
-    method virtual getWebAppPath : unit -> AbPath.abPath
-    method virtual getRootFilePath : unit -> AbPath.abPath
+    method virtual getPath : 'return . unit -> 'return
+    method virtual getFilePath : 'return . unit -> 'return
+    method virtual getWebAppPath : 'return . unit -> 'return
+    method virtual getRootFilePath : 'return . unit -> 'return
     method virtual log : unit -> unit
   end
 

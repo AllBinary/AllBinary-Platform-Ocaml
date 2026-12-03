@@ -25,43 +25,43 @@ open Allbinary_java [@@warning "-33"]
 class tileLayerPositionIntoViewPosition () =
   object
     inherit ViewPosition.viewPosition (0, 0, 0) as super
-    val mutable tiledLayer : Obj.t = Obj.repr 0
-    method tiledLayer : 'r. 'r = Obj.magic tiledLayer
-    method set_tiledLayer : 'v. 'v -> unit = fun value' -> tiledLayer <- Obj.repr value'
+    val mutable tiledLayer : Layer.layer = (Obj.magic 0)
+    method tiledLayer = tiledLayer
+    method set_tiledLayer value' = tiledLayer <- value'
     
     
 
     method getX () : int =
         begin
-        ((super#getX ()) - ((Obj.magic tiledLayer)#getXP ()))
+        ((super#getX ()) - (tiledLayer#getXP ()))
         end [@@warning "-7"]
     
 
     method getY () : int =
         begin
-        ((super#getY ()) - ((Obj.magic tiledLayer)#getYP ()))
+        ((super#getY ()) - (tiledLayer#getYP ()))
         end [@@warning "-7"]
     
 
     method getZ () : int =
         begin
-        ((super#getZ ()) - ((Obj.magic tiledLayer)#getZP ()))
+        ((super#getZ ()) - (tiledLayer#getZP ()))
         end [@@warning "-7"]
     
 
     method setTiledLayer : 'any1. 'any1 -> unit = fun (tiledLayer_arg) ->
         let tiledLayer_arg = Obj.repr tiledLayer_arg in
         begin
-        tiledLayer <- Obj.repr ((Obj.magic tiledLayer_arg))
+        tiledLayer <- ((Obj.magic tiledLayer_arg) :> Layer.layer)
         end [@@warning "-7-20"]
 
     initializer
       begin
-        tiledLayer <- (Obj.repr (NullLayer.getInstance ()));
+        tiledLayer <- ((NullLayer.getInstance ()) :> Layer.layer);
         ();
         (* super(...) is the inherit clause *) ()
       end
-  end [@@warning "-20"]
+  end
 let () = java_register_constructor "TileLayerPositionIntoViewPosition" (fun arguments -> Obj.repr (new tileLayerPositionIntoViewPosition (Obj.obj arguments)))
 
 

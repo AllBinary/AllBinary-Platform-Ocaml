@@ -44,27 +44,27 @@ class realTimeStoreFrontStatistics ((storeFrontInterface : StoreFrontInterface.s
     
     
 
-    method getAdvertisements () : StoreFrontAdvertisementsStatisticsInterface.storeFrontAdvertisementsStatisticsInterface =
+    method getAdvertisements : 'return. unit -> 'return = fun () ->
         begin
-        (storeFrontAdvertisementsStatisticsInterface :> StoreFrontAdvertisementsStatisticsInterface.storeFrontAdvertisementsStatisticsInterface)
+        (Obj.magic (storeFrontAdvertisementsStatisticsInterface))
         end
     
 
-    method getUsers () : StoreFrontUsersStatisticsInterface.storeFrontUsersStatisticsInterface =
+    method getUsers : 'return. unit -> 'return = fun () ->
         begin
-        (storeFrontUsersStatisticsInterface :> StoreFrontUsersStatisticsInterface.storeFrontUsersStatisticsInterface)
+        (Obj.magic (storeFrontUsersStatisticsInterface))
         end
     
 
-    method getInventory () : StoreFrontInventoryStatisticsInterface.storeFrontInventoryStatisticsInterface =
+    method getInventory : 'return. unit -> 'return = fun () ->
         begin
-        (storeFrontInventoryStatisticsInterface :> StoreFrontInventoryStatisticsInterface.storeFrontInventoryStatisticsInterface)
+        (Obj.magic (storeFrontInventoryStatisticsInterface))
         end
     
 
-    method getOrders () : StoreFrontOrdersHistoryStatisticsInterface.storeFrontOrdersHistoryStatisticsInterface =
+    method getOrders : 'return. unit -> 'return = fun () ->
         begin
-        (storeFrontOrderHistoryStatisticsInterface :> StoreFrontOrdersHistoryStatisticsInterface.storeFrontOrdersHistoryStatisticsInterface)
+        (Obj.magic (storeFrontOrderHistoryStatisticsInterface))
         end
 
     initializer

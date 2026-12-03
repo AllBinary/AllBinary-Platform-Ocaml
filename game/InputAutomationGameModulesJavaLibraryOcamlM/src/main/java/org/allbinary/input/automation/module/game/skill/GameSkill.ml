@@ -28,11 +28,12 @@ let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.g
 let get_hashMap () = !hashMap
 let set_hashMap value' = hashMap := value'
 let () = java_register_static "GameSkill.get_hashMap" (fun _ -> Obj.repr (get_hashMap ()))
+let () = java_register_static "GameSkill.set_hashMap" (fun value' -> set_hashMap (Obj.obj value'); Obj.repr ())
 
-let getInstance : 'any1. 'any1 * string -> _ = fun (gameSkillType_arg, (extra_arg : string)) ->
+let getInstance : 'any1 'return. 'any1 * string -> 'return = fun (gameSkillType_arg, (extra_arg : string)) ->
         let gameSkillType_arg = Obj.repr gameSkillType_arg in
         begin
-        (Obj.magic (!hashMap#get ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic gameSkillType_arg)#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))))))
+        (Obj.magic ((Obj.magic (!hashMap#get ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic gameSkillType_arg)#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))))))))
         end [@@warning "-20"]
 
 let () = java_register_static "GameSkill.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
@@ -62,9 +63,9 @@ class gameSkill ((gameSkillType_arg : GameSkillType.gameSkillType), (extra_arg :
     
     
 
-    method getGameSkillType () : GameSkillType.gameSkillType =
+    method getGameSkillType : 'return. unit -> 'return = fun () ->
         begin
-        (gameSkillType :> GameSkillType.gameSkillType)
+        (Obj.magic (gameSkillType))
         end
     
 
@@ -106,9 +107,9 @@ class gameSkill ((gameSkillType_arg : GameSkillType.gameSkillType), (extra_arg :
         end [@@warning "-20"]
     
 
-    method getProperties () : BasicArrayList.basicArrayList =
+    method getProperties : 'return. unit -> 'return = fun () ->
         begin
-        (vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (vector))
         end
     
 
@@ -140,8 +141,8 @@ class gameSkill ((gameSkillType_arg : GameSkillType.gameSkillType), (extra_arg :
         (self#setGameSkillType (gameSkillType_arg));
         (self#setExtra (extra_arg));
         (self#setTime (time_arg));
-        vector <- (new BasicArrayListD.basicArrayListD ());
-        ignore (!hashMap#put ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((self#getGameSkillType ())#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))), self))
+        vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+        ignore (!hashMap#put ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((self#getGameSkillType ())#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))), (Obj.magic self)))
       end
   end
 let () = java_register_constructor "GameSkill" (fun arguments -> Obj.repr (new gameSkill (Obj.obj arguments)))

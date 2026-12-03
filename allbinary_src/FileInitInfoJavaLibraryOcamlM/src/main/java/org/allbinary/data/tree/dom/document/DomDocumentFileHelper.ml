@@ -29,7 +29,17 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 
 
-let save : 'any1 'any2. 'any1 * 'any2 -> unit = fun (file, document) ->
+let createDocument : 'any1 'return. 'any1 -> 'return = fun (xmlFile) ->
+        let xmlFile = Obj.repr xmlFile in
+        begin
+        (try
+            (Obj.magic ((DomDocumentHelper.create_j1 ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic xmlFile)))))))))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
+
+and save : 'any1 'any2. 'any1 * 'any2 -> unit = fun (file, document) ->
         let file = Obj.repr file in
         let document = Obj.repr document in
         begin
@@ -53,6 +63,7 @@ let save : 'any1 'any2. 'any1 * 'any2 -> unit = fun (file, document) ->
         end))
         end [@@warning "-20"]
 
+let () = java_register_static "DomDocumentFileHelper.createDocument" (fun arguments -> Obj.repr (createDocument (Obj.obj arguments)))
 let () = java_register_static "DomDocumentFileHelper.save" (fun arguments -> Obj.repr (save (Obj.obj arguments)))
 class domDocumentFileHelper () =
   object
@@ -65,16 +76,5 @@ class domDocumentFileHelper () =
       end
   end
 let () = java_register_constructor "DomDocumentFileHelper" (fun arguments -> Obj.repr (new domDocumentFileHelper (Obj.obj arguments)))
-
-let createDocument : 'any1 'return. 'any1 -> 'return = fun (xmlFile) ->
-        let xmlFile = Obj.repr xmlFile in
-        begin
-        (try
-            (Obj.magic ((DomDocumentHelper.create ((Obj.obj (java_new "AbFileInputStream" (Obj.repr ((Obj.magic xmlFile)))))))))
-        with e -> begin
-            raise e
-        end)
-        end [@@warning "-20"]
-let () = java_register_static "DomDocumentFileHelper.createDocument" (fun arguments -> Obj.repr (createDocument (Obj.obj arguments)))
 
 

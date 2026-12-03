@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicItemView ((itemInterface_arg : ItemInterface.itemInterface), (vector_arg : BasicArrayList.basicArrayList)) =
   object (self)
@@ -52,8 +54,8 @@ class basicItemView ((itemInterface_arg : ItemInterface.itemInterface), (vector_
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRODUCTSEARCHLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "toXmlNode"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toXmlNode"))
         end;
         let hashMap : java_hash_map ref = ref (((itemInterface#toHashMap ()) :> java_hash_map)) in ();
         let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
@@ -67,9 +69,9 @@ class basicItemView ((itemInterface_arg : ItemInterface.itemInterface), (vector_
             let name : string ref = ref ((Obj.magic !nameArray.(index))) in ();
             let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
             value := (!stringUtil#getNonNull (!value));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), !name, !value))))
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
         done;
-        let totalNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), basicItemData#tOTAL, (java_string_of (Obj.repr (itemInterface#getTotal ()))))))) in ();
+        let totalNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), basicItemData#tOTAL, (java_string_of (Obj.repr (itemInterface#getTotal ()))))))) in ();
         ignore ((Obj.magic !node)#appendChild ((Obj.magic !totalNode)));
         let size : int ref = ref ((vector#size ())) in ();
         for index = 0 to !size - 1 do

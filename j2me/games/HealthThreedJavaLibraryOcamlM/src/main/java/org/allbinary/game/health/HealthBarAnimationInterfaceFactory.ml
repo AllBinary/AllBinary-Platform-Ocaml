@@ -28,10 +28,10 @@ class healthBarAnimationInterfaceFactory () =
     
     
 
-    method getInstanceByLocation : 'any1. 'any1 * int -> HealthBarAnimation.healthBarAnimation = fun (layerInterface, (location : int)) ->
+    method getInstanceByLocation : 'any1 'return. 'any1 * int -> 'return = fun (layerInterface, (location : int)) ->
         let layerInterface = Obj.repr layerInterface in
         begin
-        ((new HealthBarThreedAnimation.healthBarThreedAnimation ((Obj.magic layerInterface), location)) :> HealthBarAnimation.healthBarAnimation)
+        (Obj.magic ((new HealthBarThreedAnimation.healthBarThreedAnimation ((Obj.magic layerInterface), location))))
         end [@@warning "-20"]
     
 

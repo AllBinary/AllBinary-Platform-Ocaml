@@ -105,54 +105,57 @@ class imageModifierUtil () =
         end [@@warning "-20"]
     
 
-    method getImageArray : 'return. _ -> 'return = fun (originalImageArray) ->
+    method getImageArray : 'any1 'return. 'any1 -> 'return = fun (originalImageArray) ->
+        let originalImageArray = Obj.repr originalImageArray in
         begin
-        let size : int ref = ref ((Array.length originalImageArray)) in ();
+        let size : int ref = ref ((Array.length (Obj.magic originalImageArray))) in ();
         alphaArray <- (Array.make (!size) false);
         let imageArray : Obj.t ref = ref ((Obj.repr (Array.make (!size) (Obj.magic 0)))) in ();
         for index = 0 to !size - 1 do
-            (Obj.magic !imageArray).(index) <- originalImageArray.(index);
-            (self#handleImage ((Obj.magic !imageArray), index, originalImageArray.(index)))
+            (Obj.magic !imageArray).(index) <- (Obj.magic originalImageArray).(index);
+            (self#handleImage ((Obj.magic !imageArray), index, (Obj.magic originalImageArray).(index)))
         done;
         (Obj.magic ((Obj.magic !imageArray)))
-        end
+        end [@@warning "-20"]
     
 
-    method handleImage : 'any3. _ * int * 'any3 -> unit = fun (imageArray, (index : int), image) ->
+    method handleImage : 'any1 'any3. 'any1 * int * 'any3 -> unit = fun (imageArray, (index : int), image) ->
+        let imageArray = Obj.repr imageArray in
         let image = Obj.repr image in
         begin
         let image3 : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic (Obj.magic image)))#getImage ())))) in ();
         if ((Obj.magic !image3) != (Obj.magic 0)) then begin
             if ((((Obj.magic !image3)#isReady ()) || ((((Obj.magic !image3)#width ()) + ((Obj.magic !image3)#height ())) <= 0)) || (((Obj.magic image)#getName ()) = (Obj.magic resourceCallbackStrings)#fROM_DATA)) then begin
-                (self#copy (imageArray, index, (Obj.magic image), (Obj.magic !image3)))
+                (self#copy ((Obj.magic imageArray), index, (Obj.magic image), (Obj.magic !image3)))
             end else begin
-                let callback : Obj.t ref = ref ((Obj.repr (object (self)
+                let callback : Obj.t ref = ref ((Obj.repr (let outer_self = self in object (self)
                     inherit Callback.callback () as super
                     
 
                     method onSuccess : 'any1. 'any1 -> unit = fun (_resource) ->
                         begin
                         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                        ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr ((Obj.magic resourceCallbackStrings)#dONE)) ^ (!image#getName ())), self, (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE));
-                        (self#copy (!imageArray, !index, !image, !image3))
+                        ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr ((Obj.magic resourceCallbackStrings)#dONE)) ^ ((Obj.magic image)#getName ())), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE));
+                        (outer_self#copy ((Obj.magic imageArray), index, (Obj.magic image), (Obj.magic !image3)))
                         end
                     
 
                     method onFailure ((_e : exn)) : unit =
                         begin
                         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                        ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append ((Obj.magic resourceCallbackStrings)#eRROR))#append ((!image#getName ()))))), self, (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
+                        ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append ((Obj.magic resourceCallbackStrings)#eRROR))#append (((Obj.magic image)#getName ()))))), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
                         end
                 end))) in ();
                 ignore ((Obj.magic !image3)#addCallback ((Obj.magic !callback)))
             end
         end else begin
-            ignore ((Obj.magic logUtil)#putF (((Obj.magic resourceCallbackStrings)#nULL + ((Obj.magic image)#isMutable ())), self, (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
+            ignore ((Obj.magic logUtil)#putF (((Obj.magic resourceCallbackStrings)#nULL + ((Obj.magic image)#isMutable ())), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
         end
         end [@@warning "-20"]
     
 
-    method copy : 'any3 'any4. _ * int * 'any3 * 'any4 -> unit = fun (imageArray, (index : int), image, image3) ->
+    method copy : 'any1 'any3 'any4. 'any1 * int * 'any3 * 'any4 -> unit = fun (imageArray, (index : int), image, image3) ->
+        let imageArray = Obj.repr imageArray in
         let image = Obj.repr image in
         let image3 = Obj.repr image3 in
         begin
@@ -160,9 +163,9 @@ class imageModifierUtil () =
             let image2 : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImage" (Obj.repr (((Obj.magic image3)#width ()), ((Obj.magic image3)#height ()))))))) in ();
             let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !image2)#getGraphics ()))) in ();
             ignore ((Obj.magic !graphics)#drawImage ((Obj.magic image), 0, 0, (Anchor.get_tOP_LEFT ())));
-            imageArray.(index) <- (Obj.magic !image2)
+            (Obj.magic imageArray).(index) <- (Obj.magic !image2)
         with e -> begin
-            ignore ((Obj.magic logUtil)#putF ((commonStrings#eXCEPTION_LABEL + (Obj.magic resourceCallbackStrings)#dONE), self, (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
+            ignore ((Obj.magic logUtil)#putF ((commonStrings#eXCEPTION_LABEL ^ java_string_of (Obj.repr ((Obj.magic resourceCallbackStrings)#dONE))), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
         end)
         end [@@warning "-20"]
     
@@ -186,9 +189,9 @@ class imageModifierUtil () =
   end [@@warning "-20"]
 let () = java_register_constructor "ImageModifierUtil" (fun arguments -> Obj.repr (new imageModifierUtil (Obj.obj arguments)))
 
-let getInstanceOrCreate () =
+let getInstanceOrCreate : 'return. unit -> 'return = fun () ->
         begin
-        (new imageModifierUtil ())
+        (Obj.magic ((new imageModifierUtil ())))
         end
 let () = java_register_static "ImageModifierUtil.getInstanceOrCreate" (fun arguments -> Obj.repr (getInstanceOrCreate (Obj.obj arguments)))
 

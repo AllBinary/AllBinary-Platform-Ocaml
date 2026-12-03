@@ -48,16 +48,16 @@ class commandUriAction () =
         (try
             ()
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#pROCESS, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#pROCESS, e))
         end)
         end [@@warning "-20"]
     
 
-    method getIntent : 'any1. 'any1 -> Intent.intent = fun (command) ->
+    method getIntent : 'any1 'return. 'any1 -> 'return = fun (command) ->
         let command = Obj.repr command in
         begin
         let url : string ref = ref ((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic command))))) in ();
-        (intent :> Intent.intent)
+        (Obj.magic (intent))
         end [@@warning "-20"]
 
     initializer
@@ -74,9 +74,9 @@ let instance = (new commandUriAction ())
 let get_instance () = instance
 let () = java_register_static "CommandUriAction.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "CommandUriAction.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

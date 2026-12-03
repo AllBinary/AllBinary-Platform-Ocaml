@@ -16,6 +16,7 @@
 (* package org.allbinary.animation.image *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import javax.microedition.lcdui.Image *)
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.media.image.ImageModifierUtil *)
@@ -46,9 +47,9 @@ let instance = (new modifierBaseProcessor ())
 let get_instance () = instance
 let () = java_register_static "ModifierBaseProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ModifierBaseProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

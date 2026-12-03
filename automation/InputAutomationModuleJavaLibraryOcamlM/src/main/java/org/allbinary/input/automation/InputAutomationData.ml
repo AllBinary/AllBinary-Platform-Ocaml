@@ -21,10 +21,12 @@ let nAME : string ref = ref ("INPUT_AUTOMATION")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "InputAutomationData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "InputAutomationData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 let iNSTALLATION : string ref = ref ("INPUT_AUTOMATION_INSTALLATION")
 let get_iNSTALLATION () = !iNSTALLATION
 let set_iNSTALLATION value' = iNSTALLATION := value'
 let () = java_register_static "InputAutomationData.get_iNSTALLATION" (fun _ -> Obj.repr (get_iNSTALLATION ()))
+let () = java_register_static "InputAutomationData.set_iNSTALLATION" (fun value' -> set_iNSTALLATION (Obj.obj value'); Obj.repr ())
 class inputAutomationData () =
   object
     

@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 class virtual transformInfoEntityInterface =
   object
     inherit BasicDataTableInterface.basicDataTableInterface
-    method virtual get : 'any3 . string * java_hash_map * 'any3 -> TransformInfoInterface.transformInfoInterface
-    method virtual getObjectConfigs : string -> BasicArrayList.basicArrayList
-    method virtual getNames : string -> BasicArrayList.basicArrayList
+    method virtual get : 'any3 'return . string * java_hash_map * 'any3 -> 'return
+    method virtual getObjectConfigs : 'return . string -> 'return
+    method virtual getNames : 'return . string -> 'return
     method virtual delete : string -> unit
     method virtual insert : 'any1 . 'any1 -> unit
     method virtual update : java_hash_map -> unit

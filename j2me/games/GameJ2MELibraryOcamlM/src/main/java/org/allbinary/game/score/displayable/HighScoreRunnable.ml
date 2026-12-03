@@ -41,18 +41,18 @@ class highScoreRunnable (highScoresCanvas_arg) =
         (try
             let isHTML : bool ref = ref ((J2MEUtil.isHTML ())) in ();
             if (not !isHTML) then begin
-                while (not (Obj.magic !highScoresCanvas_arg)#hasPainted) do
+                while (not (Obj.magic (Obj.magic !highScoresCanvas_arg))#hasPainted) do
                     ()
                 done;
-                ignore ((Obj.magic !highScoresCanvas_arg)#set_hasPainted (false))
+                ignore ((Obj.magic (Obj.magic !highScoresCanvas_arg))#set_hasPainted (false))
             end;
             let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let systemWrapper : ABSystemWrapper.aBSystemWrapper ref = ref (((ABSystemWrapper.getInstance ()) :> ABSystemWrapper.aBSystemWrapper)) in ();
             let currentTimeMillis : int ref = ref ((!systemWrapper#currentTimeMillis ())) in ();
             ignore ((Obj.magic !logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append ("HighScoresCanvas - Request repaint to be sure: "))#appendlong (!currentTimeMillis)))), (Obj.magic self), !commonStrings#rUN));
-            ignore ((Obj.magic !highScoresCanvas_arg)#repaintBehavior#onChangeRepaint ((Obj.magic !highScoresCanvas_arg)));
+            ignore ((Obj.magic (Obj.magic !highScoresCanvas_arg))#repaintBehavior#onChangeRepaint ((Obj.magic !highScoresCanvas_arg)));
             if (not !isHTML) then begin
-                while (not (Obj.magic !highScoresCanvas_arg)#hasPainted) do
+                while (not (Obj.magic (Obj.magic !highScoresCanvas_arg))#hasPainted) do
                     ()
                 done
             end;

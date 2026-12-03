@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual driverCompositeInterface =
   object
-    method virtual getDriver : unit -> Driver.driver
+    method virtual getDriver : 'return . unit -> 'return
   end
 
 

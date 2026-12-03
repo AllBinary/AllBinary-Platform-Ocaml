@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 class virtual raceTrackGeographicMapInterface =
   object
     inherit GeographicMapInterface.geographicMapInterface
-    method virtual getRaceTrackInfo : unit -> RaceTrackInfo.raceTrackInfo
+    method virtual getRaceTrackInfo : 'return . unit -> 'return
     method virtual setRaceTrackInfo : 'any1 . 'any1 -> unit
-    method virtual getRaceTrackData : unit -> RaceTrackData.raceTrackData
+    method virtual getRaceTrackData : 'return . unit -> 'return
     method virtual setRaceTrackData : 'any1 . 'any1 -> unit
   end
 

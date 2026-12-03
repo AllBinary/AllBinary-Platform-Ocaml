@@ -29,16 +29,18 @@ let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.g
 let get_hashMap () = !hashMap
 let set_hashMap value' = hashMap := value'
 let () = java_register_static "GenericProfileDataWorkerType.get_hashMap" (fun _ -> Obj.repr (get_hashMap ()))
-let sAVED_CAPTURE = ref ((SavedCaptureGenericProfileDataWorkerType.get_sAVED_CAPTURE ()))
-let get_sAVED_CAPTURE () = !sAVED_CAPTURE
-let set_sAVED_CAPTURE value' = sAVED_CAPTURE := value'
+let () = java_register_static "GenericProfileDataWorkerType.set_hashMap" (fun value' -> set_hashMap (Obj.obj value'); Obj.repr ())
+let sAVED_CAPTURE : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "SavedCaptureGenericProfileDataWorkerType.get_sAVED_CAPTURE" (Obj.repr ())))))
+let get_sAVED_CAPTURE () = Obj.magic !sAVED_CAPTURE
+let set_sAVED_CAPTURE value' = sAVED_CAPTURE := Obj.repr value'
 let () = java_register_static "GenericProfileDataWorkerType.get_sAVED_CAPTURE" (fun _ -> Obj.repr (get_sAVED_CAPTURE ()))
+let () = java_register_static "GenericProfileDataWorkerType.set_sAVED_CAPTURE" (fun value' -> set_sAVED_CAPTURE (Obj.obj value'); Obj.repr ())
 
-let getInstance : 'any1. 'any1 -> _ = fun (node) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
-        let name_arg : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic node)))) in ();
-        (Obj.magic (!hashMap#get (!name_arg)))
+        let name_arg : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic node)))) in ();
+        (Obj.magic ((Obj.magic (!hashMap#get (!name_arg)))))
         end [@@warning "-20"]
 
 let () = java_register_static "GenericProfileDataWorkerType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
@@ -80,7 +82,7 @@ class genericProfileDataWorkerType ((name_arg : string)) =
         name <- "";
         ();
         (self#setName (name_arg));
-        ignore (!hashMap#put ((self#getName ()), self))
+        ignore (!hashMap#put ((self#getName ()), (Obj.magic self)))
       end
   end
 let () = java_register_constructor "GenericProfileDataWorkerType" (fun arguments -> Obj.repr (new genericProfileDataWorkerType (Obj.obj arguments)))
@@ -89,15 +91,18 @@ let sCREEN_CAPTURE = ref ((new genericProfileDataWorkerType (("Screen " ^ ((Inpu
 let get_sCREEN_CAPTURE () = !sCREEN_CAPTURE
 let set_sCREEN_CAPTURE value' = sCREEN_CAPTURE := value'
 let () = java_register_static "GenericProfileDataWorkerType.get_sCREEN_CAPTURE" (fun _ -> Obj.repr (get_sCREEN_CAPTURE ()))
+let () = java_register_static "GenericProfileDataWorkerType.set_sCREEN_CAPTURE" (fun value' -> set_sCREEN_CAPTURE (Obj.obj value'); Obj.repr ())
 
 let cOMPARISON = ref ((new genericProfileDataWorkerType (((InputImageType.get_cOMPARISON ())#getName ()))))
 let get_cOMPARISON () = !cOMPARISON
 let set_cOMPARISON value' = cOMPARISON := value'
 let () = java_register_static "GenericProfileDataWorkerType.get_cOMPARISON" (fun _ -> Obj.repr (get_cOMPARISON ()))
+let () = java_register_static "GenericProfileDataWorkerType.set_cOMPARISON" (fun value' -> set_cOMPARISON (Obj.obj value'); Obj.repr ())
 
 let mOTION = ref ((new genericProfileDataWorkerType (((InputImageType.get_mOTION ())#getName ()))))
 let get_mOTION () = !mOTION
 let set_mOTION value' = mOTION := value'
 let () = java_register_static "GenericProfileDataWorkerType.get_mOTION" (fun _ -> Obj.repr (get_mOTION ()))
+let () = java_register_static "GenericProfileDataWorkerType.set_mOTION" (fun value' -> set_mOTION (Obj.obj value'); Obj.repr ())
 
 

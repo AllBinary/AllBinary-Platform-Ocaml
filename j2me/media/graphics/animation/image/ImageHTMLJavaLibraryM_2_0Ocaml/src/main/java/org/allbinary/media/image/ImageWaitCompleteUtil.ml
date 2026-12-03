@@ -81,7 +81,7 @@ class imageWaitCompleteUtil () =
         let hashtable : Obj.t ref = ref ((Obj.repr ((GameFeatureImageCacheFactory.getInstance ())#getHashtableP ()))) in ();
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray ((Obj.magic !hashtable)))) in ();
         let size : int ref = ref ((Array.length !objectArray)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Image Total: " ^ java_string_of (Obj.repr (!size))), self, "waitForAll"))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Image Total: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "waitForAll"))));
         for index = 0 to !size - 1 do
             (self#waitForATime ((Obj.magic ((Obj.magic !hashtable)#get (!objectArray.(index)))), (Obj.magic !objectArray.(index)), allTimeDelayHelper))
         done

@@ -31,6 +31,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JPanel *)
 
 class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput)) =
   object (self)
@@ -56,9 +61,9 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
         end [@@warning "-7"]
     
 
-    method getImageProcessorInput () : ImageProcessorInput.imageProcessorInput =
+    method getImageProcessorInput : 'return. unit -> 'return = fun () ->
         begin
-        (imageProcessorInput :> ImageProcessorInput.imageProcessorInput)
+        (Obj.magic (imageProcessorInput))
         end [@@warning "-7"]
     
 
@@ -73,20 +78,20 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
         begin
         aboveJButton <- Obj.repr ((new JButton.jButton ()));
         ignore ((Obj.magic aboveJButton)#setText ("Process"));
-        ignore ((Obj.magic aboveJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic aboveJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#aboveJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#aboveJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic aboveJButton)))#addGap (0, 335, 32767))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic aboveJButton)))#addContainerGap (286, 32767))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic aboveJButton)))#addGap (0, 335, 32767))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic aboveJButton)))#addContainerGap (286, 32767))))))
         end [@@warning "-7"]
     
 
@@ -106,7 +111,7 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg;
         let numberStringArray : string array ref = ref ((Array.make (101) (Obj.magic 0))) in ();
-        !numberStringArray.(0) <- (string_of_int ((-1)));
+        !numberStringArray.(0) <- (string_of_int ((- 1)));
         for index = 1 to 100 - 1 do
             !numberStringArray.(index) <- (string_of_int (index))
         done;

@@ -63,7 +63,7 @@ class colorAtActionScriptCondition () =
 
     method init () : unit =
         begin
-        colorAtActionScriptConditionJPanel <- (new ColorAtActionScriptConditionJPanel.colorAtActionScriptConditionJPanel (self))
+        colorAtActionScriptConditionJPanel <- (new ColorAtActionScriptConditionJPanel.colorAtActionScriptConditionJPanel ((Obj.magic self)))
         end [@@warning "-7"]
     
 
@@ -97,7 +97,7 @@ class colorAtActionScriptCondition () =
         ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mAX_GREEN ()), (string_of_int (((self#getColorRangeInterface ())#getMaxGreen ())))));
         ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mIN_BLUE ()), (string_of_int (((self#getColorRangeInterface ())#getMinBlue ())))));
         ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mAX_BLUE ()), (string_of_int (((self#getColorRangeInterface ())#getMaxBlue ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -106,18 +106,18 @@ class colorAtActionScriptCondition () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (ColorAtActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
+        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (ColorAtActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
 
-    method shouldProcess ((frame : int)) : bool =
+    method shouldProcess_j1_long ((frame : int)) : bool =
         try
         begin
-        let capturedBufferedImageCacheable : BufferedImageFrameCacheable.bufferedImageFrameCacheable ref = ref (((Obj.magic (((Obj.magic (CapturedBufferedImagesCacheSingleton.getInstance ())))#get ((string_of_int (frame))))) :> BufferedImageFrameCacheable.bufferedImageFrameCacheable)) in ();
+        let capturedBufferedImageCacheable : BufferedImageFrameCacheable.bufferedImageFrameCacheable ref = ref (((Obj.magic (((Obj.magic (CapturedBufferedImagesCacheSingleton.getInstance ())))#get ((frame)))) :> BufferedImageFrameCacheable.bufferedImageFrameCacheable)) in ();
         let bufferedImage : Obj.t ref = ref ((Obj.repr (!capturedBufferedImageCacheable#getBufferedImage ()))) in ();
         let automaticCacheInterface : AutomaticCacheInterface.automaticCacheInterface ref = ref (((ColorCacheFactory.getInstance ()) :> AutomaticCacheInterface.automaticCacheInterface)) in ();
-        let colorInteger : int ref = ref ((string_of_int (((Obj.magic !bufferedImage)#getRGB ((self#getPoint ())#x, (self#getPoint ())#y))))) in ();
+        let colorInteger : int ref = ref ((((Obj.magic !bufferedImage)#getRGB ((self#getPoint ())#x, (self#getPoint ())#y)))) in ();
         let colorCacheable : ColorCacheable.colorCacheable ref = ref (((Obj.magic (!automaticCacheInterface#get (!colorInteger))) :> ColorCacheable.colorCacheable)) in ();
         let color : Obj.t ref = ref ((Obj.repr (!colorCacheable#getColor ()))) in ();
         if (colorRangeInterface#isInRange ((Obj.magic !color))) then begin
@@ -131,13 +131,13 @@ class colorAtActionScriptCondition () =
     method log () : unit =
         begin
         let message : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("getPoint(): "))#append ((java_string_of (Obj.repr (self#getPoint ())))))#append ((CommonSeps.getInstance ())#nEW_LINE))#append ((java_string_of (Obj.repr (self#getColorRangeInterface ())))))))) in ();
-        ignore ((Obj.magic logUtil)#putF (!message, self, "log"))
+        ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "log"))
         end [@@warning "-7"]
     
 
-    method getColorRangeInterface () : ColorRangeInterface.colorRangeInterface =
+    method getColorRangeInterface : 'return. unit -> 'return = fun () ->
         begin
-        (colorRangeInterface :> ColorRangeInterface.colorRangeInterface)
+        (Obj.magic (colorRangeInterface))
         end [@@warning "-7"]
     
 
@@ -155,7 +155,7 @@ class colorAtActionScriptCondition () =
         colorRangeInterface <- ((Obj.magic (new ColorRange.colorRange ())) :> ColorRangeInterface.colorRangeInterface);
         ();
         (* super(...) is the inherit clause *) ();
-        point <- Obj.repr ((Obj.obj (java_new "Point" (Obj.repr (0, 0)))));
+        point <- Obj.repr ((new Point.point (0, 0)));
         (self#init ())
       end
   end [@@warning "-20"]

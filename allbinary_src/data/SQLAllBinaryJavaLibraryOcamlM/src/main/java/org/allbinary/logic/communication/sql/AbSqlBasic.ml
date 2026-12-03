@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnectionInfo)) =
   object (self)
@@ -123,8 +125,8 @@ class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
             ignore (sqlConnectionPool#add (((self#getDatabaseConnectionInfoInterface ())#getUrl ()), (Obj.magic !tempConnection)));
             (Obj.magic ((Obj.magic !rset)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((fAILED_SQL_STATEMENT ^ statement), self, mETHOD_EXECUTED_SQL_STATEMENT, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((fAILED_SQL_STATEMENT ^ statement), (Obj.magic self), mETHOD_EXECUTED_SQL_STATEMENT, e))
             end;
             ignore ((Obj.magic conn)#close ());
             conn <- Obj.repr ((Obj.magic 0));
@@ -136,14 +138,14 @@ class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
     method create ((databaseName : string)) : string =
         begin
         (try
-            ignore (self#executeSQLStatement ((java_string_of (Obj.repr (sqlStrings#cREATE_DATABASE)) ^ databaseName)));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((dATABASE_CREATED_LABEL ^ databaseName), self, mETHOD_CREATE))
+            ignore (self#executeSQLStatement ((sqlStrings#cREATE_DATABASE ^ databaseName)));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ((dATABASE_CREATED_LABEL ^ databaseName), (Obj.magic self), mETHOD_CREATE))
             end;
-            (databaseName ^ java_string_of (Obj.repr (sqlStrings#cREATE_RETURN)))
+            (databaseName ^ sqlStrings#cREATE_RETURN)
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((dATABASE_CREATION_FAILED_LABEL ^ databaseName), self, mETHOD_CREATE, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((dATABASE_CREATION_FAILED_LABEL ^ databaseName), (Obj.magic self), mETHOD_CREATE, e))
             end;
             (dATABASE_CREATION_FAILED_LABEL ^ databaseName)
         end)
@@ -155,8 +157,8 @@ class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
         (try
             conn <- Obj.repr ((sqlConnectionPool#get (((self#getDatabaseConnectionInfoInterface ())#getUrl ()))))
         with se -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (sQL_CONNECTION_RETRYING, self, mETHOD_CREATE_CONNECTION, se))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (sQL_CONNECTION_RETRYING, (Obj.magic self), mETHOD_CREATE_CONNECTION, se))
             end;
             (try
                 ignore ((Obj.magic (java_call_static "Thread.currentThread" (Obj.repr ())))#sleep (2000));
@@ -165,8 +167,8 @@ class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
                     (self#initialize ())
                 end
             with e -> begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                    ignore ((Obj.magic logUtil)#put ((sQL_CONNECTION_RETRY ^ (Printexc.to_string se)), self, mETHOD_CREATE_CONNECTION, e))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                    ignore ((Obj.magic logUtil)#put ((sQL_CONNECTION_RETRY ^ (Printexc.to_string se)), (Obj.magic self), mETHOD_CREATE_CONNECTION, e))
                 end
             end)
         end)
@@ -180,25 +182,25 @@ class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
                 (try
                     let loader : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "Thread.currentThread" (Obj.repr ())))#getContextClassLoader ()))) in ();
                     let jdbcDriverClass : string ref = ref (((Obj.magic !loader)#loadClass (((self#getDatabaseConnectionInfoInterface ())#getJdbcDriver ())))) in ();
-                    ignore (!jdbcDriverClass#newInstance ())
+                    ignore (java_new (let jname = !jdbcDriverClass in match String.rindex_opt jname '.' with Some jindex -> String.sub jname (jindex + 1) (String.length jname - jindex - 1) | None -> jname) (Obj.repr ()))
                 with e -> begin
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                        ignore ((Obj.magic logUtil)#put ((lOAD_JDBC_DRIVER_FAILED_LABEL ^ java_string_of (Obj.repr (((self#getDatabaseConnectionInfoInterface ())#getJdbcDriver ())))), self, mETHOD_INITIALIZE, e))
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                        ignore ((Obj.magic logUtil)#put ((lOAD_JDBC_DRIVER_FAILED_LABEL ^ java_string_of (Obj.repr (((self#getDatabaseConnectionInfoInterface ())#getJdbcDriver ())))), (Obj.magic self), mETHOD_INITIALIZE, e))
                     end
                 end)
             end;
             (self#createConnection ())
         with se -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (sQL_CONNECTION_FAILED, self, mETHOD_INITIALIZE, se))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (sQL_CONNECTION_FAILED, (Obj.magic self), mETHOD_INITIALIZE, se))
             end
         end)
         end
     
 
-    method getDatabaseConnectionInfoInterface () : DatabaseConnectionInfoInterface.databaseConnectionInfoInterface =
+    method getDatabaseConnectionInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        (databaseConnectionInfoInterface :> DatabaseConnectionInfoInterface.databaseConnectionInfoInterface)
+        (Obj.magic (databaseConnectionInfoInterface))
         end
     
 

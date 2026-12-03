@@ -24,13 +24,13 @@ let pATH : string = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
 let get_pATH () = pATH
 let () = java_register_static "TestRemoteLogUtil.get_pATH" (fun _ -> Obj.repr (get_pATH ()))
 class testRemoteLogUtil () =
-  object (self)
+  object
     
 
     initializer
       begin
         ();
-        ignore ((Globals.getInstance ())#init (((java_get_class (Obj.repr self))#getClassLoader ()), pATH));
+        ignore ((Globals.getInstance ())#init ((Obj.magic java_null), pATH));
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "Test", "TestClass", (Failure ("Pretend Exception"))))
@@ -40,7 +40,7 @@ let () = java_register_constructor "TestRemoteLogUtil" (fun arguments -> Obj.rep
 
 let main ((_args : string array)) : unit =
         begin
-        (new testRemoteLogUtil ())
+        ignore (new testRemoteLogUtil ())
         end
 let () = java_register_static "TestRemoteLogUtil.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
 

@@ -36,9 +36,9 @@ class advancedRTSLayerFormFactory ((label : string), (itemArrayFactoryInterface 
     
     
 
-    method getInstance : 'any1. 'any1 -> ScrollSelectionForm.scrollSelectionForm = fun (_rtsLayer) ->
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (_rtsLayer) ->
         begin
-        (scrollSelectionForm :> ScrollSelectionForm.scrollSelectionForm)
+        (Obj.magic (scrollSelectionForm))
         end [@@warning "-7-20"]
 
     initializer
@@ -52,7 +52,7 @@ class advancedRTSLayerFormFactory ((label : string), (itemArrayFactoryInterface 
             scrollSelectionForm_arg := (RTSScrollSelectionFormFactory.getInstance (label, (Obj.magic !items)))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
         end);
         scrollSelectionForm <- !scrollSelectionForm_arg
       end

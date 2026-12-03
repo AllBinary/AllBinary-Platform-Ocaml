@@ -41,9 +41,9 @@ class paymentGatewayViewAbstract ((transformInfoInterface : TransformInfoInterfa
         end [@@warning "-7-20"]
     
 
-    method getPaymentGatewayPrimaryKey () : PaymentGatewayPrimaryKey.paymentGatewayPrimaryKey =
+    method getPaymentGatewayPrimaryKey : 'return. unit -> 'return = fun () ->
         begin
-        (paymentGatewayPrimaryKey :> PaymentGatewayPrimaryKey.paymentGatewayPrimaryKey)
+        (Obj.magic (paymentGatewayPrimaryKey))
         end [@@warning "-7"]
     
 

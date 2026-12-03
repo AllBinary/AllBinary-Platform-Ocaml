@@ -31,6 +31,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class categoryLoader ((categoryFactoryInterface : CategoryFactoryInterface.categoryFactoryInterface)) =
   object (self)
@@ -59,19 +61,19 @@ class categoryLoader ((categoryFactoryInterface : CategoryFactoryInterface.categ
                 end;
                 let fileAbPath : AbPath.abPath ref = ref ((((Obj.magic categoryInterface)#getFilePath ()) :> AbPath.abPath)) in ();
                 let cryptFileReader : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CryptFileReader" (Obj.repr ((CategoryData.getInstance ())#uNCRYPTED_EXTENSION, (CategoryData.getInstance ())#eNCRYPTED_EXTENSION)))))) in ();
-                let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create (((Obj.magic !cryptFileReader)#get (!fileAbPath)))))) in ();
+                let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((Obj.magic !cryptFileReader)#get (!fileAbPath)))))) in ();
                 raise (Java_return (Obj.repr ((Obj.magic !document))))
             end else begin
                 raise (Failure ("Null Category"))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 (try
                     ignore ((Obj.magic categoryInterface)#log ())
                 with e2 -> begin
-                    ignore ((Obj.magic logUtil)#put ("Could Not Log Category", self, "getDoc", e))
+                    ignore ((Obj.magic logUtil)#put ("Could Not Log Category", (Obj.magic self), "getDoc", e))
                 end);
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "getDoc", e))
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "getDoc", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -79,47 +81,138 @@ class categoryLoader ((categoryFactoryInterface : CategoryFactoryInterface.categ
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
-    method get : 'any1. 'any1 -> CategoryInterface.categoryInterface = fun (categoryInterface) ->
+    method get : 'any1 'return. 'any1 -> 'return = fun (categoryInterface) ->
         let categoryInterface = Obj.repr categoryInterface in
         begin
         (try
             let document : Obj.t ref = ref ((Obj.repr (self#getDoc ((Obj.magic categoryInterface))))) in ();
             let categoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CategoryData.getInstance ())#nAME, ((Obj.magic !document)#getChildNodes ()))))) in ();
-            ((self#addProperties ((Obj.magic categoryInterface), ((Obj.magic !categoryNode)#getChildNodes ()))) :> CategoryInterface.categoryInterface)
+            (Obj.magic ((self#addProperties ((Obj.magic categoryInterface), ((Obj.magic !categoryNode)#getChildNodes ())))))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#gET, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
-            ((Obj.magic 0) :> CategoryInterface.categoryInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-7-20"]
-    
 
-    (* Java overload get(Document) is not converted: OCaml has one method per name *)
-    
-
-    method getAll : 'any1. 'any1 -> CategoryInterface.categoryInterface = fun (categoryInterface) ->
+    method get_j1_CategoryInterface : 'any1 'return. 'any1 -> 'return = fun (categoryInterface) ->
         let categoryInterface = Obj.repr categoryInterface in
         begin
         (try
             let document : Obj.t ref = ref ((Obj.repr (self#getDoc ((Obj.magic categoryInterface))))) in ();
-            ((self#getAll ((Obj.magic !document))) :> CategoryInterface.categoryInterface)
+            let categoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CategoryData.getInstance ())#nAME, ((Obj.magic !document)#getChildNodes ()))))) in ();
+            (Obj.magic ((self#addProperties ((Obj.magic categoryInterface), ((Obj.magic !categoryNode)#getChildNodes ())))))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#gET, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
-            ((Obj.magic 0) :> CategoryInterface.categoryInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-7-20"]
     
 
-    (* Java overload getAll(Document) is not converted: OCaml has one method per name *)
+    method get_j1_Document : 'any1 'return. 'any1 -> 'return = fun (document) ->
+        let document = Obj.repr document in
+        begin
+        (try
+            let categoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CategoryData.getInstance ())#nAME, ((Obj.magic document)#getChildNodes ()))))) in ();
+            let loadedCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((self#categoryFactoryInterface)#getRootInstanceFromNode ((Obj.magic !categoryNode))) :> CategoryInterface.categoryInterface)) in ();
+            (Obj.magic ((self#addProperties (!loadedCategoryInterface, ((Obj.magic !categoryNode)#getChildNodes ())))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7-20"]
     
 
-    (* Java overload getAll(CategoryInterface, NodeList) is not converted: OCaml has one method per name *)
+    method getAll_j1 : 'any1 'return. 'any1 -> 'return = fun (categoryInterface) ->
+        let categoryInterface = Obj.repr categoryInterface in
+        begin
+        (try
+            let document : Obj.t ref = ref ((Obj.repr (self#getDoc ((Obj.magic categoryInterface))))) in ();
+            (Obj.magic ((self#getAll_j1_Document ((Obj.magic !document)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7-20"]
+
+    method getAll_j1_CategoryInterface : 'any1 'return. 'any1 -> 'return = fun (categoryInterface) ->
+        let categoryInterface = Obj.repr categoryInterface in
+        begin
+        (try
+            let document : Obj.t ref = ref ((Obj.repr (self#getDoc ((Obj.magic categoryInterface))))) in ();
+            (Obj.magic ((self#getAll_j1_Document ((Obj.magic !document)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7-20"]
     
 
-    method addProperties : 'any1 'any2. 'any1 * 'any2 -> CategoryInterface.categoryInterface = fun (loadedCategoryInterface, categoryNodeList) ->
+    method getAll : 'any1 'return. 'any1 -> 'return = fun (document) ->
+        let document = Obj.repr document in
+        begin
+        (try
+            let categoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CategoryData.getInstance ())#nAME, ((Obj.magic document)#getChildNodes ()))))) in ();
+            let loadedCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((self#categoryFactoryInterface)#getRootInstanceFromNode ((Obj.magic !categoryNode))) :> CategoryInterface.categoryInterface)) in ();
+            (Obj.magic ((self#addProperties (!loadedCategoryInterface, ((Obj.magic !categoryNode)#getChildNodes ())))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7-20"]
+
+    method getAll_j1_Document : 'any1 'return. 'any1 -> 'return = fun (document) ->
+        let document = Obj.repr document in
+        begin
+        (try
+            let categoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CategoryData.getInstance ())#nAME, ((Obj.magic document)#getChildNodes ()))))) in ();
+            let loadedCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((self#categoryFactoryInterface)#getRootInstanceFromNode ((Obj.magic !categoryNode))) :> CategoryInterface.categoryInterface)) in ();
+            (Obj.magic ((self#addProperties (!loadedCategoryInterface, ((Obj.magic !categoryNode)#getChildNodes ())))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7-20"]
+    
+
+    method getAll_j2 : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (parentCategoryInterface, categoryNodeList) ->
+        let parentCategoryInterface = Obj.repr parentCategoryInterface in
+        let categoryNodeList = Obj.repr categoryNodeList in
+        begin
+        (try
+            if ((Obj.magic categoryNodeList) != (Obj.magic 0)) then begin
+                for index = 0 to ((Obj.magic categoryNodeList)#getLength ()) - 1 do
+                    let categoryNode : Obj.t ref = ref ((Obj.repr ((Obj.magic categoryNodeList)#item (index)))) in ();
+                    if (((Obj.magic !categoryNode) != (Obj.magic 0)) && ((((Obj.magic !categoryNode)#getNodeName ())#compareTo ((CategoryData.getInstance ())#nAME)) == 0)) then begin
+                        let categoryInterface : CategoryInterface.categoryInterface ref = ref (((Obj.magic ((self#categoryFactoryInterface)#getInstance_j3_CategoryInterface_CategoryInterface_Node ((((Obj.magic parentCategoryInterface)#getHierarchy ())#getRoot ()), (Obj.magic parentCategoryInterface), (Obj.magic !categoryNode)))) :> CategoryInterface.categoryInterface)) in ();
+                        ignore ((Obj.magic parentCategoryInterface)#addChild (!categoryInterface))
+                    end
+                done
+            end;
+            (Obj.magic ((Obj.magic parentCategoryInterface)))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
+            end;
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end [@@warning "-7-20"]
+    
+
+    method addProperties : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (loadedCategoryInterface, categoryNodeList) ->
         let loadedCategoryInterface = Obj.repr loadedCategoryInterface in
         let categoryNodeList = Obj.repr categoryNodeList in
         begin
@@ -133,12 +226,12 @@ class categoryLoader ((categoryFactoryInterface : CategoryFactoryInterface.categ
                     end
                 done
             end;
-            ((Obj.magic loadedCategoryInterface) :> CategoryInterface.categoryInterface)
+            (Obj.magic ((Obj.magic loadedCategoryInterface)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#gET, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
-            ((Obj.magic 0) :> CategoryInterface.categoryInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end [@@warning "-7-20"]
 
@@ -147,8 +240,8 @@ class categoryLoader ((categoryFactoryInterface : CategoryFactoryInterface.categ
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)"))
         end
       end
   end [@@warning "-20"]

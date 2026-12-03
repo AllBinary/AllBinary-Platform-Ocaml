@@ -48,7 +48,7 @@ class alwaysActionScriptCondition () =
 
     method init () : unit =
         begin
-        alwaysActionScriptConditionJPanel <- (new AlwaysActionScriptConditionJPanel.alwaysActionScriptConditionJPanel (self))
+        alwaysActionScriptConditionJPanel <- (new AlwaysActionScriptConditionJPanel.alwaysActionScriptConditionJPanel ((Obj.magic self)))
         end [@@warning "-7"]
     
 
@@ -74,7 +74,7 @@ class alwaysActionScriptCondition () =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!hashMap#put ((AlwaysActionScriptConditionData.get_iS_ON ()), (string_of_bool ((self#isIsOn ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toHashMap()"));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -83,7 +83,7 @@ class alwaysActionScriptCondition () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (AlwaysActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
+        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (AlwaysActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
@@ -101,7 +101,7 @@ class alwaysActionScriptCondition () =
 
     method log () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF (("Is On: " ^ java_string_of (Obj.repr ((self#isIsOn ())))), self, "log"))
+        ignore ((Obj.magic logUtil)#putF (("Is On: " ^ java_string_of (Obj.repr ((self#isIsOn ())))), (Obj.magic self), "log"))
         end [@@warning "-7"]
 
     initializer

@@ -32,29 +32,32 @@ class fileListFetcher () =
     method set_subDirectory value' = subDirectory <- value'
     
 
-    method getFiles ((path : string)) : BasicArrayList.basicArrayList =
+    method getFiles : 'return. string -> 'return = fun ((path : string)) ->
         begin
         (try
-            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search ((Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
-            (!files :> BasicArrayList.basicArrayList)
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j1 ((Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
         with e -> begin
             ignore (prerr_endline (Printexc.to_string e));
             (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
         end);
-        ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic 0)))
+        end
+
+    method getFiles_j1 : 'return. string -> 'return = fun ((path : string)) ->
+        begin
+        (try
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j1 ((Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
+        with e -> begin
+            ignore (prerr_endline (Printexc.to_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+        end);
+        (Obj.magic ((Obj.magic 0)))
         end
     
 
-    (* Java overload getFiles(String, ArrayType) is not converted: OCaml has one method per name *)
-    
-
-    (* Java overload getFiles(String, String) is not converted: OCaml has one method per name *)
-    
-
-    (* Java overload getFiles(String, String, String) is not converted: OCaml has one method per name *)
-    
-
-    method getTrackedFiles ((path : string), (includeExtensions : string array)) : BasicArrayList.basicArrayList =
+    method getFiles_j2 : 'return. string * string array -> 'return = fun ((path : string), (includeExtensions : string array)) ->
         begin
         (try
             let includeExtensionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -62,31 +65,131 @@ class fileListFetcher () =
             for index = 0 to !size - 1 do
                 ignore (!includeExtensionBasicArrayList#add (includeExtensions.(index)))
             done;
-            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter ((new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (!includeExtensionBasicArrayList)))) :> VisitorFileFilter.visitorFileFilter)) in ();
-            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
-            (!files :> BasicArrayList.basicArrayList)
+            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter (((new DirectoryOrIncludeFileExtensionBooleanFileVisitor.directoryOrIncludeFileExtensionBooleanFileVisitor (!includeExtensionBasicArrayList)) : DirectoryOrIncludeFileExtensionBooleanFileVisitor.directoryOrIncludeFileExtensionBooleanFileVisitor :> VisitorInterface.visitorInterface))) :> VisitorFileFilter.visitorFileFilter)) in ();
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
         with e -> begin
             ignore (prerr_endline (Printexc.to_string e));
             (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
         end);
-        ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic 0)))
+        end
+
+    method getFiles_j2_String_StringArr : 'return. string * string array -> 'return = fun ((path : string), (includeExtensions : string array)) ->
+        begin
+        (try
+            let includeExtensionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref ((Array.length includeExtensions)) in ();
+            for index = 0 to !size - 1 do
+                ignore (!includeExtensionBasicArrayList#add (includeExtensions.(index)))
+            done;
+            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter (((new DirectoryOrIncludeFileExtensionBooleanFileVisitor.directoryOrIncludeFileExtensionBooleanFileVisitor (!includeExtensionBasicArrayList)) : DirectoryOrIncludeFileExtensionBooleanFileVisitor.directoryOrIncludeFileExtensionBooleanFileVisitor :> VisitorInterface.visitorInterface))) :> VisitorFileFilter.visitorFileFilter)) in ();
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
+        with e -> begin
+            ignore (prerr_endline (Printexc.to_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+        end);
+        (Obj.magic ((Obj.magic 0)))
         end
     
 
-    (* Java overload getTrackedFiles(String, String) is not converted: OCaml has one method per name *)
-    
-
-    method getDirectories ((path : string)) : BasicArrayList.basicArrayList =
+    method getFiles_j2_String_String : 'return. string * string -> 'return = fun ((path : string), (includeExtension : string)) ->
         begin
         (try
-            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter ((new DirectoryBooleanFileVisitor.directoryBooleanFileVisitor ()))) :> VisitorFileFilter.visitorFileFilter)) in ();
-            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
-            (!files :> BasicArrayList.basicArrayList)
+            let includeExtensionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            ignore (!includeExtensionBasicArrayList#add (includeExtension));
+            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter (((new DirectoryOrIncludeFileExtensionBooleanFileVisitor.directoryOrIncludeFileExtensionBooleanFileVisitor (!includeExtensionBasicArrayList)) : DirectoryOrIncludeFileExtensionBooleanFileVisitor.directoryOrIncludeFileExtensionBooleanFileVisitor :> VisitorInterface.visitorInterface))) :> VisitorFileFilter.visitorFileFilter)) in ();
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
         with e -> begin
             ignore (prerr_endline (Printexc.to_string e));
             (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
         end);
-        ((Obj.magic 0) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((Obj.magic 0)))
+        end
+    
+
+    method getFiles_j3 : 'return. string * string * string -> 'return = fun ((path : string), (pathIncludes : string), (includeExtension : string)) ->
+        begin
+        (try
+            let includeExtensionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            ignore (!includeExtensionBasicArrayList#add (includeExtension));
+            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter (((new DirectoryOrIncludeFileExtensionBooleanFileVisitor.directoryOrIncludeFileExtensionBooleanFileVisitor (!includeExtensionBasicArrayList, pathIncludes)) : DirectoryOrIncludeFileExtensionBooleanFileVisitor.directoryOrIncludeFileExtensionBooleanFileVisitor :> VisitorInterface.visitorInterface))) :> VisitorFileFilter.visitorFileFilter)) in ();
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
+        with e -> begin
+            ignore (prerr_endline (Printexc.to_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+        end);
+        (Obj.magic ((Obj.magic 0)))
+        end
+    
+
+    method getTrackedFiles : 'return. string * string array -> 'return = fun ((path : string), (includeExtensions : string array)) ->
+        begin
+        (try
+            let includeExtensionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref ((Array.length includeExtensions)) in ();
+            for index = 0 to !size - 1 do
+                ignore (!includeExtensionBasicArrayList#add (includeExtensions.(index)))
+            done;
+            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter (((new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (!includeExtensionBasicArrayList)) : DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor :> VisitorInterface.visitorInterface))) :> VisitorFileFilter.visitorFileFilter)) in ();
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
+        with e -> begin
+            ignore (prerr_endline (Printexc.to_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+        end);
+        (Obj.magic ((Obj.magic 0)))
+        end
+
+    method getTrackedFiles_j2_String_StringArr : 'return. string * string array -> 'return = fun ((path : string), (includeExtensions : string array)) ->
+        begin
+        (try
+            let includeExtensionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref ((Array.length includeExtensions)) in ();
+            for index = 0 to !size - 1 do
+                ignore (!includeExtensionBasicArrayList#add (includeExtensions.(index)))
+            done;
+            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter (((new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (!includeExtensionBasicArrayList)) : DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor :> VisitorInterface.visitorInterface))) :> VisitorFileFilter.visitorFileFilter)) in ();
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
+        with e -> begin
+            ignore (prerr_endline (Printexc.to_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+        end);
+        (Obj.magic ((Obj.magic 0)))
+        end
+    
+
+    method getTrackedFiles_j2_String_String : 'return. string * string -> 'return = fun ((path : string), (includeExtension : string)) ->
+        begin
+        (try
+            let includeExtensionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            ignore (!includeExtensionBasicArrayList#add (includeExtension));
+            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter (((new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (!includeExtensionBasicArrayList)) : DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor :> VisitorInterface.visitorInterface))) :> VisitorFileFilter.visitorFileFilter)) in ();
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
+        with e -> begin
+            ignore (prerr_endline (Printexc.to_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+        end);
+        (Obj.magic ((Obj.magic 0)))
+        end
+    
+
+    method getDirectories : 'return. string -> 'return = fun ((path : string)) ->
+        begin
+        (try
+            let visitorFileFilter : VisitorFileFilter.visitorFileFilter ref = ref (((new VisitorFileFilter.visitorFileFilter (((new DirectoryBooleanFileVisitor.directoryBooleanFileVisitor ()) : DirectoryBooleanFileVisitor.directoryBooleanFileVisitor :> VisitorInterface.visitorInterface))) :> VisitorFileFilter.visitorFileFilter)) in ();
+            let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
+            (Obj.magic (!files))
+        with e -> begin
+            ignore (prerr_endline (Printexc.to_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+        end);
+        (Obj.magic ((Obj.magic 0)))
         end
 
     initializer
@@ -101,9 +204,9 @@ let instance = (new fileListFetcher ())
 let get_instance () = instance
 let () = java_register_static "FileListFetcher.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "FileListFetcher.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -38,6 +38,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.NamedNodeMap *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -63,15 +65,15 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
 
     method createDocument () : unit =
         begin
-        document <- Obj.repr ((DomDocumentHelper.create ()));
+        document <- Obj.repr ((DomDocumentHelper.create_j0 ()));
         let objectConfigNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((TransformInfoObjectConfigData.getInstance ())#nAME)))) in ();
         ignore ((Obj.magic document)#appendChild ((Obj.magic !objectConfigNode)))
         end
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        (ownerTransformInfoInterface :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic (ownerTransformInfoInterface))
         end
     
 
@@ -99,7 +101,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
             let viewNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !viewNodeList)#item (index)))) in ();
             let viewAttributes : Obj.t ref = ref ((Obj.repr ((Obj.magic !viewNode)#getAttributes ()))) in ();
             let attrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !viewAttributes)#getNamedItem ((TransformInfoData.getInstance ())#nAME))))) in ();
-            if ((((Obj.magic transformInfoInterface)#getName ())#compareTo (((Obj.magic !attrNode)#getValue ()))) == 0) then begin
+            if ((String.compare ((Obj.magic transformInfoInterface)#getName ()) (((Obj.magic !attrNode)#getValue ()))) == 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         done;
@@ -129,29 +131,29 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         end
     
 
-    method getNodeVector ((nodeName : string)) : BasicArrayList.basicArrayList =
+    method getNodeVector : 'return. string -> 'return = fun ((nodeName : string)) ->
         try
         begin
         let componentsNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName (nodeName)))) in ();
         if (((Obj.magic !componentsNodeList) != (Obj.magic 0)) && (((Obj.magic !componentsNodeList)#getLength ()) > 0)) then begin
             let viewNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((TransformInfoData.getInstance ())#nAME, (((Obj.magic !componentsNodeList)#item (0))#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             let numberOfViews : int ref = ref ((!viewNodeVector#size ())) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore (!stringBuffer#append ("Number Of "));
                 ignore (!stringBuffer#append (nodeName));
                 ignore (!stringBuffer#append (" Nodes: "));
                 ignore (!stringBuffer#appendint (!numberOfViews));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "getNodeVector(nodename)"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getNodeVector(nodename)"))
             end;
             raise (Java_return (Obj.repr (!viewNodeVector)))
         end;
-        ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((new BasicArrayListD.basicArrayListD ())))
         end
         with Java_return value -> Obj.obj value
     
 
-    method getTransformDomNodes ((nodeName : string)) : BasicArrayList.basicArrayList =
+    method getTransformDomNodes : 'return. string -> 'return = fun ((nodeName : string)) ->
         begin
         let viewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let viewNodeVector : BasicArrayList.basicArrayList ref = ref (((self#getNodeVector (nodeName)) :> BasicArrayList.basicArrayList)) in ();
@@ -160,11 +162,23 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
             let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!viewNodeVector#get (index))))) in ();
             ignore (!viewVector#add ((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))))
         done;
-        (!viewVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!viewVector))
+        end
+
+    method getTransformDomNodes_j1 : 'return. string -> 'return = fun ((nodeName : string)) ->
+        begin
+        let viewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        let viewNodeVector : BasicArrayList.basicArrayList ref = ref (((self#getNodeVector (nodeName)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!viewNodeVector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!viewNodeVector#get (index))))) in ();
+            ignore (!viewVector#add ((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))))
+        done;
+        (Obj.magic (!viewVector))
         end
     
 
-    method getTransforms ((nodeName : string)) : BasicArrayList.basicArrayList =
+    method getTransforms : 'return. string -> 'return = fun ((nodeName : string)) ->
         begin
         let viewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let viewNodeVector : BasicArrayList.basicArrayList ref = ref (((self#getNodeVector (nodeName)) :> BasicArrayList.basicArrayList)) in ();
@@ -173,14 +187,26 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
             let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!viewNodeVector#get (index))))) in ();
             ignore (!viewVector#add (((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))#getTransformInfoInterface ())))
         done;
-        (!viewVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!viewVector))
+        end
+
+    method getTransforms_j1 : 'return. string -> 'return = fun ((nodeName : string)) ->
+        begin
+        let viewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+        let viewNodeVector : BasicArrayList.basicArrayList ref = ref (((self#getNodeVector (nodeName)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref ((!viewNodeVector#size ())) in ();
+        for index = 0 to !size - 1 do
+            let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!viewNodeVector#get (index))))) in ();
+            ignore (!viewVector#add (((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))#getTransformInfoInterface ())))
+        done;
+        (Obj.magic (!viewVector))
         end
     
 
-    method getTransformsGroup ((group : string)) : BasicArrayList.basicArrayList =
+    method getTransformsGroup : 'return. string -> 'return = fun ((group : string)) ->
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Started: " ^ group), self, "getTransformsGroup()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Started: " ^ group), (Obj.magic self), "getTransformsGroup()"))
         end;
         let viewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let gROUP : string ref = ref ((TransformInfosData.getInstance ())#gROUP) in ();
@@ -188,7 +214,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         if (((Obj.magic !componentsNodeList) != (Obj.magic 0)) && (((Obj.magic !componentsNodeList)#getLength ()) > 0)) then begin
             let componentsNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !componentsNodeList)#item (0)))) in ();
             let length : int ref = ref (((Obj.magic !componentsNodeList)#getLength ())) in ();
-            for index = 0 to !length - 1 do
+            (try for index = 0 to !length - 1 do
                 let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !componentsNodeList)#item (index)))) in ();
                 let attributes : Obj.t ref = ref ((Obj.repr ((Obj.magic !node)#getAttributes ()))) in ();
                 let attrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !attributes)#getNamedItem (!gROUP))))) in ();
@@ -197,11 +223,11 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
                     componentsNode := Obj.repr ((Obj.magic !node));
                     raise Java_break
                 end
-            done;
+            done with Java_break -> ());
             let viewNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((TransformInfoData.getInstance ())#nAME, ((Obj.magic !componentsNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             let numberOfViews : int ref = ref ((!viewNodeVector#size ())) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Number Of Nodes: " ^ java_string_of (Obj.repr (!numberOfViews))), self, "getTransformsGroup()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("Number Of Nodes: " ^ java_string_of (Obj.repr (!numberOfViews))), (Obj.magic self), "getTransformsGroup()"))
             end;
             let size : int ref = ref ((!viewNodeVector#size ())) in ();
             for index = 0 to !size - 1 do
@@ -209,33 +235,39 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
                 ignore (!viewVector#add ((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))))
             done
         end else begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 if ((Obj.magic !componentsNodeList) == (Obj.magic 0)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Number Of Nodes: NULL", self, "getTransformsGroup()"))
+                    ignore ((Obj.magic logUtil)#putF ("Number Of Nodes: NULL", (Obj.magic self), "getTransformsGroup()"))
                 end else begin
-                    ignore ((Obj.magic logUtil)#putF ("Number Of Nodes: 0", self, "getTransformsGroup()"))
+                    ignore ((Obj.magic logUtil)#putF ("Number Of Nodes: 0", (Obj.magic self), "getTransformsGroup()"))
                 end
             end
         end;
-        (!viewVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!viewVector))
         end
     
 
-    (* Java overload getTransformDomNodes() is not converted: OCaml has one method per name *)
-    
-
-    (* Java overload getTransforms() is not converted: OCaml has one method per name *)
-    
-
-    method getGroupTransforms () : BasicArrayList.basicArrayList =
+    method getTransformDomNodes_j0 : 'return. unit -> 'return = fun () ->
         begin
-        ((self#getTransforms ((TransformInfosData.getInstance ())#gROUP)) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((self#getTransformDomNodes_j1 ((TransformInfosData.getInstance ())#gROUP))))
         end
     
 
-    method getParentTransforms () : BasicArrayList.basicArrayList =
+    method getTransforms_j0 : 'return. unit -> 'return = fun () ->
         begin
-        ((self#getTransforms ((TransformInfoData.getInstance ())#pARENT)) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((self#getTransforms_j1 ((TransformInfosData.getInstance ())#nAME))))
+        end
+    
+
+    method getGroupTransforms : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((self#getTransforms_j1 ((TransformInfosData.getInstance ())#gROUP))))
+        end
+    
+
+    method getParentTransforms : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((self#getTransforms_j1 ((TransformInfoData.getInstance ())#pARENT))))
         end
     
 
@@ -260,21 +292,21 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
     method getInputOutputTypeName () : string =
         begin
         let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((InputOutputTypeData.getInstance ())#nAME, ((self#getRootNode ())#getChildNodes ()))))) in ();
-        (DomNodeHelper.getTextNodeValue ((Obj.magic !node)))
+        (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !node)))
         end
     
 
     method getInputOutputTypeFile () : string =
         begin
         let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((InputOutputTypeData.getInstance ())#fILE, ((self#getRootNode ())#getChildNodes ()))))) in ();
-        (DomNodeHelper.getTextNodeValue ((Obj.magic !node)))
+        (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !node)))
         end
     
 
     method getImportUriPath () : string =
         begin
         let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((XslData.getInstance ())#rOOT_IMPORT_URI, ((self#getRootNode ())#getChildNodes ()))))) in ();
-        (DomNodeHelper.getTextNodeValue ((Obj.magic !node)))
+        (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !node)))
         end
     
 
@@ -288,8 +320,8 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#putF ("DOM Document error", self, commonStrings#tOSTRING))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#putF ("DOM Document error", (Obj.magic self), commonStrings#tOSTRING))
             end;
             (Obj.magic 0)
         end)
@@ -306,7 +338,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         ();
         ownerTransformInfoInterface <- transformInfoInterface;
         (self#createDocument ());
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("TransformInfo: "));
             if (ownerTransformInfoInterface != (Obj.magic 0)) then begin
@@ -316,7 +348,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
             end;
             ignore (!stringBuffer#append ("\nConstructed with document: "));
             ignore (!stringBuffer#append ((java_string_of (Obj.repr self))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "Constructor(TransformInfoInterface)"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "Constructor(TransformInfoInterface)"))
         end
       end
   end [@@warning "-20"]

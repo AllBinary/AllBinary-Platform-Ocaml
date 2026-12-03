@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual imageComparisonSearchConstraintsInterface =
   object
-    method virtual getStatisticalMatchConstraintsVector : unit -> BasicArrayList.basicArrayList
+    method virtual getStatisticalMatchConstraintsVector : 'return . unit -> 'return
   end
 
 

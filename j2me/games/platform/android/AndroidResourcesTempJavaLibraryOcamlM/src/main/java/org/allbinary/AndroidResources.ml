@@ -25,11 +25,11 @@ class androidResources () =
 
     initializer
       begin
-        drawable <- (Obj.repr (new drawable.drawable ()));
-        id <- (Obj.repr (new id.id ()));
-        layout <- (Obj.repr (new layout.layout ()));
-        raw <- (Obj.repr (new raw.raw ()));
-        string <- (Obj.repr (new string.string ()));
+        drawable <- (Obj.repr (new Drawable.drawable ()));
+        id <- (Obj.repr (new Id.id ()));
+        layout <- (Obj.repr (new Layout.layout ()));
+        raw <- (Obj.repr (new Raw.raw ()));
+        string <- (Obj.repr (new String.string ()));
         ()
       end
   end [@@warning "-20"]
@@ -39,9 +39,9 @@ let instance = (new androidResources ())
 let get_instance () = instance
 let () = java_register_static "AndroidResources.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AndroidResources.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

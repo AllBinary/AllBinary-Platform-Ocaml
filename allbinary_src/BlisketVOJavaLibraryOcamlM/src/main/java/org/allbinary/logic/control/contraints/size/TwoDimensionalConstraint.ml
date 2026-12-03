@@ -30,15 +30,15 @@ class twoDimensionalConstraint (_node) =
     
     
 
-    method getHeight () : SizeConstraintInterface.sizeConstraintInterface =
+    method getHeight : 'return. unit -> 'return = fun () ->
         begin
-        (heightSizeConstraintInterface :> SizeConstraintInterface.sizeConstraintInterface)
+        (Obj.magic (heightSizeConstraintInterface))
         end
     
 
-    method getWidth () : SizeConstraintInterface.sizeConstraintInterface =
+    method getWidth : 'return. unit -> 'return = fun () ->
         begin
-        (widthSizeConstraintInterface :> SizeConstraintInterface.sizeConstraintInterface)
+        (Obj.magic (widthSizeConstraintInterface))
         end
     
 

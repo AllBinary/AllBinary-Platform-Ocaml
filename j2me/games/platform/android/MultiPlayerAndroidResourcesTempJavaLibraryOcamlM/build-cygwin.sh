@@ -179,6 +179,74 @@ if [ "${#library_objects[@]}" -gt 0 ]; then
 fi
 
 echo "OCaml modules compiled: $compiled of ${#sources[@]}"
+
+# A library with no OCaml sources is only right when its Java project has none, otherwise the conversion is missing.
+# The Java project is the same path in the Java tree: the tree folder without ocaml (workingocaml -> working) and the project
+# folder without Ocaml (CommonJavaLibraryOcamlM -> CommonJavaLibraryM). OCAML_JAVA_TREE_PARENT is the folder of the Java trees
+# for a copy of an OCaml tree somewhere else.
+if [ "${#sources[@]}" -eq 0 ]; then
+    tree_pattern='/(working|work|working_thirdparty|AllBinary-Platform-Integration)ocaml/'
+    java_source_dir="$(printf '%s\n' "$source_dir" | sed -E "s#${tree_pattern}#/\\1/#; s#Ocaml([MP]?)(/|\$)#\\1\\2#g")"
+    if [ ! -d "$java_source_dir" ] && [ -n "${OCAML_JAVA_TREE_PARENT:-}" ]; then
+        java_source_dir="$(cygpath -u "$OCAML_JAVA_TREE_PARENT")/$(printf '%s\n' "$java_source_dir" | sed -E 's#^.*/(working|work|working_thirdparty|AllBinary-Platform-Integration)/#\1/#')"
+    fi
+    if [ "$java_source_dir" != "$source_dir" ] && [ -d "$java_source_dir" ]; then
+        java_count="$(find "$java_source_dir" -type f -name '*.java' | wc -l)"
+        if [ "$java_count" -gt 0 ]; then
+            failures+=("no OCaml sources for the $java_count Java sources of $java_source_dir")
+        fi
+    fi
+fi
+
+# A late bound call by name, java_call_static "Class.method" or java_new "Class", is looked up when it runs so the compiler does
+# not check it. The names each library registers are written next to its modules for the libraries that use it, and a call is a
+# failure when its class registers other members (the class is linked) but not that name, like a dependency method that was
+# removed or renamed. A class that registers nothing here may be one the application links in later, so it is only counted.
+registered_file="$output_dir/$library_name.registered"
+registration_pattern='java_register_(static|constructor) "[^"]+"'
+if [ "${#sources[@]}" -gt 0 ]; then
+    grep -ohE "$registration_pattern" "${sources[@]}" | sort -u > "$registered_file"
+else
+    : > "$registered_file"
+fi
+known_file="$output_dir/.registered-known"
+{
+    cat "$registered_file"
+    [ "${#dependency_sources[@]}" -gt 0 ] && grep -ohE "$registration_pattern" "${dependency_sources[@]}"
+    for dir in "${dependency_dirs[@]}"; do
+        if compgen -G "$dir/*.registered" > /dev/null; then
+            cat "$dir"/*.registered
+        else
+            # A dependency built before the names were written: every name like string in its archives counts as registered
+            LC_ALL=C grep -aohE '[A-Z][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)?' "$dir"/*.a "$dir"/*.cma 2> /dev/null | sort -u | awk '{ if (index($0, ".")) print "java_register_static \"" $0 "\""; else print "java_register_constructor \"" $0 "\"" }'
+        fi
+    done
+} | sort -u > "$known_file"
+if [ "${#sources[@]}" -gt 0 ]; then
+    late_bound_report="$(grep -oHE '(java_call_static|java_new) "[^"]+"' "${sources[@]}" | awk -v known_file="$known_file" '
+        BEGIN {
+            while ((getline line < known_file) > 0) {
+                split(line, parts, "\""); name = parts[2]
+                if (line ~ /^java_register_static/) { statics[name] = 1; class_ = name; sub(/\.[^.]*$/, "", class_) } else { constructors[name] = 1; class_ = name }
+                classes[class_] = 1
+            }
+        }
+        {
+            split($0, parts, "\""); name = parts[2]; file = $0; sub(/:[^:]*$/, "", file)
+            if ($0 ~ /:java_call_static/) { found = (name in statics); class_ = name; sub(/\.[^.]*$/, "", class_) } else { found = (name in constructors); class_ = name }
+            if (found) next
+            if (class_ in classes) { if (!((name, file) in reported)) { reported[name, file] = 1; print "missing " name " (" file ")" } } else unknown++
+        }
+        END { print "unknown " (unknown + 0) }')"
+    while IFS= read -r line; do
+        case "$line" in
+            missing*) failures+=("late bound name not registered by its class: ${line#missing }") ;;
+            unknown*) [ "${line#unknown }" != "0" ] && echo "Late bound names of classes not registered in this library or its dependencies: ${line#unknown }" ;;
+        esac
+    done <<< "$late_bound_report"
+fi
+rm -f "$known_file"
+
 if [ "${#failures[@]}" -gt 0 ]; then
     echo "OCaml build failures: ${#failures[@]}" >&2
     printf '  %s\n' "${failures[@]}" >&2

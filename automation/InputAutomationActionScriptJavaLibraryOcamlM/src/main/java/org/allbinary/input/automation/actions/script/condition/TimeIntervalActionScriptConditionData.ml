@@ -21,10 +21,12 @@ let nAME : string ref = ref ("TIME_INTERVAL_ACTION_CONDITION_NAME")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "TimeIntervalActionScriptConditionData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "TimeIntervalActionScriptConditionData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 let tIME : string ref = ref ("TIME_INTERVAL_ACTION_CONDITION_TIME")
 let get_tIME () = !tIME
 let set_tIME value' = tIME := value'
 let () = java_register_static "TimeIntervalActionScriptConditionData.get_tIME" (fun _ -> Obj.repr (get_tIME ()))
+let () = java_register_static "TimeIntervalActionScriptConditionData.set_tIME" (fun value' -> set_tIME (Obj.obj value'); Obj.repr ())
 class timeIntervalActionScriptConditionData () =
   object
     

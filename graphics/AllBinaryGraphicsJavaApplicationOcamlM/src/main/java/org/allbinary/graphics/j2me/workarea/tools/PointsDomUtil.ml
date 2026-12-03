@@ -24,7 +24,13 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.PositionStrings *)
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.w3c.dom.Node *)
+(* import org.w3c.dom.Document *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PointsDomUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "PointsDomUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class pointsDomUtil () =
   object (self)
     val mutable lINES : string = ""
@@ -51,7 +57,7 @@ class pointsDomUtil () =
         let canvasDom = Obj.repr canvasDom in
         let pointVector = Obj.repr pointVector in
         begin
-        let tempPointVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (java_call_static "PointsUtil.getInstance" (Obj.repr ())))#doTransforms ((Obj.magic pointVector), ((Obj.magic canvasDom)#getAngle ()), ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY ((((Obj.magic canvasDom)#getDimension ())#getWidth ()), (((Obj.magic canvasDom)#getDimension ())#getHeight ()))))) :> BasicArrayList.basicArrayList)) in ();
+        let tempPointVector : BasicArrayList.basicArrayList ref = ref ((((PointsUtil.getInstance ())#doTransforms ((Obj.magic pointVector), ((Obj.magic canvasDom)#getAngle ()), ((PointFactory.getInstance ())#createXY ((((Obj.magic canvasDom)#getDimension ())#getWidth ()), (((Obj.magic canvasDom)#getDimension ())#getHeight ()))))) :> BasicArrayList.basicArrayList)) in ();
         let document : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "WorkAreaJPanel.getDocument" (Obj.repr ()))))) in ();
         let linesNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !document)#createElement (lINES))))) in ();
         let size2 : int ref = ref ((!tempPointVector#size ())) in ();
@@ -114,14 +120,12 @@ class pointsDomUtil () =
   end
 let () = java_register_constructor "PointsDomUtil" (fun arguments -> Obj.repr (new pointsDomUtil (Obj.obj arguments)))
 
-let instance = (new pointsDomUtil ())
-let get_instance () = instance
-let () = java_register_static "PointsDomUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "PointsDomUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new pointsDomUtil ())))
 
 

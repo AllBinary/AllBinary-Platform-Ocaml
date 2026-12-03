@@ -52,16 +52,16 @@ class pCClipWavPlayer (inputStream) =
 
     method close () : unit =
         begin
-        ignore ((MusicThreadPool.getInstance ())#runTask ((object (self)
+        ignore ((MusicThreadPool.getInstance ())#runTask ((let outer_self = self in object (self)
             inherit ARunnable.aRunnable () as super
             
 
             method run () : unit =
                 begin
                 (try
-                    (self#close2 ())
+                    (outer_self#close2 ())
                 with e -> begin
-                    ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, self, commonStrings#pROCESS, e))))
+                    ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
         end)))
@@ -84,16 +84,16 @@ class pCClipWavPlayer (inputStream) =
 
     method start () : unit =
         begin
-        ignore ((MusicThreadPool.getInstance ())#runTask ((object (self)
+        ignore ((MusicThreadPool.getInstance ())#runTask ((let outer_self = self in object (self)
             inherit ARunnable.aRunnable () as super
             
 
             method run () : unit =
                 begin
                 (try
-                    (self#start2 ())
+                    (outer_self#start2 ())
                 with e -> begin
-                    ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, self, commonStrings#pROCESS, e))))
+                    ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
         end)))
@@ -113,7 +113,7 @@ class pCClipWavPlayer (inputStream) =
         let audioInputStream_arg = Obj.repr audioInputStream_arg in
         begin
         let clip_arg : Obj.t ref = ref ((Obj.repr (AudioSystem.getClip ()))) in ();
-        ignore ((Obj.magic !clip_arg)#addLineListener (self));
+        ignore ((Obj.magic !clip_arg)#addLineListener ((Obj.magic self)));
         ignore ((Obj.magic !clip_arg)#open_ ((Obj.magic audioInputStream_arg)));
         (Obj.magic ((Obj.magic !clip_arg)))
         end [@@warning "-7-20"]
@@ -121,16 +121,16 @@ class pCClipWavPlayer (inputStream) =
 
     method stop () : unit =
         begin
-        ignore ((MusicThreadPool.getInstance ())#runTask ((object (self)
+        ignore ((MusicThreadPool.getInstance ())#runTask ((let outer_self = self in object (self)
             inherit ARunnable.aRunnable () as super
             
 
             method run () : unit =
                 begin
                 (try
-                    (self#stop2 ())
+                    (outer_self#stop2 ())
                 with e -> begin
-                    ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, self, commonStrings#pROCESS, e))))
+                    ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
         end)))
@@ -192,7 +192,7 @@ class pCClipWavPlayer (inputStream) =
             let size : int ref = ref (((self#listenersList)#size ())) in ();
             for _index = 0 to !size - 1 do
                 let listener : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#listenersList)#get (!size))))) in ();
-                ignore ((Obj.magic !listener)#playerUpdate (self, (Obj.magic (java_call_static "PlayerListener.get_eND_OF_MEDIA" (Obj.repr ()))), (Obj.magic 0)))
+                ignore ((Obj.magic !listener)#playerUpdate ((Obj.magic self), (Obj.magic (java_call_static "PlayerListener.get_eND_OF_MEDIA" (Obj.repr ()))), (Obj.magic 0)))
             done
         end
         end [@@warning "-7-20"]
@@ -203,17 +203,17 @@ class pCClipWavPlayer (inputStream) =
         ();
         ();
         ();
-        let audioInputStream_arg : Obj.t ref = ref ((Obj.repr (new AudioInputStream.audioInputStream ((new ByteArrayInputStream.byteArrayInputStream ((NullUtil.getInstance ())#nULL_BYTE_ARRAY)), (NullAudioFormat.get_nULL_AUDIO_FORMAT ()), 0)))) in ();
+        let audioInputStream_arg : Obj.t ref = ref ((Obj.repr (new AudioInputStream.audioInputStream ((new java_byte_array_input_stream ((NullUtil.getInstance ())#nULL_BYTE_ARRAY)), (NullAudioFormat.get_nULL_AUDIO_FORMAT ()), 0)))) in ();
         let clip_arg : Obj.t ref = ref ((Obj.repr (new NullClip.nullClip ()))) in ();
         (try
             audioInputStream_arg := Obj.repr ((AudioSystem.getAudioInputStream (inputStream)));
             clip_arg := Obj.repr ((self#create ((Obj.magic !audioInputStream_arg))));
             if ((Obj.magic !clip_arg) == (Obj.magic 0)) then begin
-                ignore ((Obj.magic logUtil)#put ("Clip was null", self, (self#commonStrings)#cONSTRUCTOR, (Failure ("Exception"))));
+                ignore ((Obj.magic logUtil)#put ("Clip was null", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, (Failure ("Exception"))));
                 raise (Failure ("RuntimeException"))
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))
         end);
         audioInputStream <- Obj.repr ((Obj.magic !audioInputStream_arg));
         clip <- Obj.repr ((Obj.magic !clip_arg))

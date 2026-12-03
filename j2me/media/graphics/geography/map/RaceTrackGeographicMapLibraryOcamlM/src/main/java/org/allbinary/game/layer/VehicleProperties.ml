@@ -30,9 +30,9 @@ class vehicleProperties ((velocityProperties_arg : VelocityProperties.velocityPr
     
     
 
-    method getVehicleFrictionProperties () : VehicleFrictionProperties.vehicleFrictionProperties =
+    method getVehicleFrictionProperties : 'return. unit -> 'return = fun () ->
         begin
-        (vehicleFrictionProperties :> VehicleFrictionProperties.vehicleFrictionProperties)
+        (Obj.magic (vehicleFrictionProperties))
         end
     
 
@@ -43,9 +43,9 @@ class vehicleProperties ((velocityProperties_arg : VelocityProperties.velocityPr
         end [@@warning "-20"]
     
 
-    method getVelocityProperties () : VelocityProperties.velocityProperties =
+    method getVelocityProperties : 'return. unit -> 'return = fun () ->
         begin
-        (velocityProperties :> VelocityProperties.velocityProperties)
+        (Obj.magic (velocityProperties))
         end
 
     initializer

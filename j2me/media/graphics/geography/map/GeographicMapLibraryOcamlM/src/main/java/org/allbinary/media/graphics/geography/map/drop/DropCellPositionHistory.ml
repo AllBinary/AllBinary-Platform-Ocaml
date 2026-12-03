@@ -70,7 +70,7 @@ class dropCellPositionHistory () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let index : int ref = ref (0) in ();
-        while (!index <> (-1)) do
+        while (!index <> (- 1)) do
             index := (layerList#indexOf ((Obj.magic layerInterface)));
             if (!index >= 0) then begin
                 ignore (positionList#removeAt (!index));
@@ -108,7 +108,7 @@ class dropCellPositionHistory () =
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getCellPositionWithDrop : 'any1. 'any1 -> CellPosition.cellPosition = fun (list) ->
+    method getCellPositionWithDrop : 'any1 'return. 'any1 -> 'return = fun (list) ->
         let list = Obj.repr list in
         try
         begin
@@ -119,12 +119,12 @@ class dropCellPositionHistory () =
                 raise (Java_return (Obj.repr (!cellPosition)))
             end
         done;
-        (cellPositionFactory#nONE :> CellPosition.cellPosition)
+        (Obj.magic (cellPositionFactory#nONE))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
-    method getLayerInterface : 'any1. 'any1 -> AllBinaryLayer.allBinaryLayer = fun (cellPosition) ->
+    method getLayerInterface : 'any1 'return. 'any1 -> 'return = fun (cellPosition) ->
         let cellPosition = Obj.repr cellPosition in
         try
         begin
@@ -151,9 +151,9 @@ let sINGLETON = (new dropCellPositionHistory ())
 let get_sINGLETON () = sINGLETON
 let () = java_register_static "DropCellPositionHistory.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        sINGLETON
+        (Obj.magic (sINGLETON))
         end
 let () = java_register_static "DropCellPositionHistory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

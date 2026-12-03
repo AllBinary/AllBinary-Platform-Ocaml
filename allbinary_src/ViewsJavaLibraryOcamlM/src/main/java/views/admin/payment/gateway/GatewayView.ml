@@ -24,6 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class gatewayView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -50,8 +52,8 @@ class gatewayView ((transformInfoInterface : TransformInfoInterface.transformInf
             let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref ((((PaymentGatewayEntityFactory.getInstance ())#getPaymentGatewayInterface (((self#getPaymentGatewayPrimaryKey ())#getStoreName ()), ((BasicPaymentTypeUtil.getInstance ())#get (((self#getPaymentGatewayPrimaryKey ())#getName ()))))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
             ((new PaymentGatewayComponent.paymentGatewayComponent ((self#getTransformInfoInterface ()), !paymentGatewayInterface))#view ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "edit()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "edit()", e))
             end;
             raise e
         end)

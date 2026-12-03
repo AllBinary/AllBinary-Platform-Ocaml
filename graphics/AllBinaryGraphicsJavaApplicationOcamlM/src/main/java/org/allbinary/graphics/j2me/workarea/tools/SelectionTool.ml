@@ -30,6 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.RectangleCollisionPointUtil *)
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Node *)
+(* import java.awt.event.KeyEvent *)
+(* import java.awt.event.MouseEvent *)
 
 let nAME : string = "Selection Tool"
 let get_nAME () = nAME
@@ -173,10 +175,10 @@ class selectionTool (canvasJPanel_arg) =
             let item : Obj.t ref = ref ((Obj.repr (Obj.magic (!hashMap#get (!graphicItemArray.(index)))))) in ();
             if (((Obj.magic !item)#getName ()) = (Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ())))) then begin
                 if (RectangleCollisionPointUtil.allPointsInsideCell (!xRect, !yRect, !xRect2, !yRect2, (((Obj.magic !item)#getPointsInterface ())#getPoints ()), ((Obj.magic canvasJPanel)#getXPixelsPerWorkAreaPixel ()), ((Obj.magic canvasJPanel)#getYPixelsPerWorkAreaPixel ()))) then begin
-                    ignore ((Obj.magic !item)#setColor ((Obj.magic (java_call_static "Color.get_yELLOW" (Obj.repr ())))));
+                    ignore ((Obj.magic !item)#setColor ((Color.get_yELLOW ())));
                     ignore ((Obj.magic !item)#activate ())
                 end else if (not controlIdDown) then begin
-                    ignore ((Obj.magic !item)#setColor ((Obj.magic (java_call_static "Color.get_wHITE" (Obj.repr ())))));
+                    ignore ((Obj.magic !item)#setColor ((Color.get_wHITE ())));
                     ignore ((Obj.magic !item)#deactivate ())
                 end
             end
@@ -224,9 +226,9 @@ class selectionTool (canvasJPanel_arg) =
         end [@@warning "-20"]
     
 
-    method removePoint () : GPoint.gPoint =
+    method removePoint : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> GPoint.gPoint)
+        (Obj.magic ((Obj.magic 0)))
         end
     
 
@@ -269,8 +271,8 @@ class selectionTool (canvasJPanel_arg) =
     method mousePressed : 'any1. 'any1 * int * int -> unit = fun (mouseEvent, (_xPixelsPerCell : int), (_yPixelsPerCell : int)) ->
         let mouseEvent = Obj.repr mouseEvent in
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, (MouseStrings.getInstance ())#mOUSE_PRESSED));
-        startPoint <- ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (((Obj.magic mouseEvent)#getX ()), ((Obj.magic mouseEvent)#getY ())));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), (MouseStrings.getInstance ())#mOUSE_PRESSED));
+        startPoint <- ((PointFactory.getInstance ())#createXY (((Obj.magic mouseEvent)#getX ()), ((Obj.magic mouseEvent)#getY ())));
         endPoint <- startPoint
         end [@@warning "-20"]
     
@@ -278,8 +280,8 @@ class selectionTool (canvasJPanel_arg) =
     method mouseReleased : 'any1. 'any1 * int * int -> unit = fun (mouseEvent, (_xPixelsPerCell : int), (_yPixelsPerCell : int)) ->
         let mouseEvent = Obj.repr mouseEvent in
         begin
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, (MouseStrings.getInstance ())#mOUSE_RELEASED));
-        endPoint <- ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (((Obj.magic mouseEvent)#getX ()), ((Obj.magic mouseEvent)#getY ())));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), (MouseStrings.getInstance ())#mOUSE_RELEASED));
+        endPoint <- ((PointFactory.getInstance ())#createXY (((Obj.magic mouseEvent)#getX ()), ((Obj.magic mouseEvent)#getY ())));
         active <- false;
         (self#makeSelection ())
         end [@@warning "-20"]
@@ -288,7 +290,7 @@ class selectionTool (canvasJPanel_arg) =
     method mouseDragged : 'any1. 'any1 * int * int -> unit = fun (mouseEvent, (_xPixelsPerCell : int), (_yPixelsPerCell : int)) ->
         let mouseEvent = Obj.repr mouseEvent in
         begin
-        endPoint <- ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (((Obj.magic mouseEvent)#getX ()), ((Obj.magic mouseEvent)#getY ())))
+        endPoint <- ((PointFactory.getInstance ())#createXY (((Obj.magic mouseEvent)#getX ()), ((Obj.magic mouseEvent)#getY ())))
         end [@@warning "-20"]
     
 
@@ -328,8 +330,8 @@ class selectionTool (canvasJPanel_arg) =
         ();
         active <- true;
         controlIdDown <- false;
-        rectColor <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (((BasicColorFactory.getInstance ())#rED#intValue ()))))));
-        startPoint <- ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#zERO_ZERO :> GPoint.gPoint);
+        rectColor <- (Obj.repr (new Color.color ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED)))));
+        startPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         endPoint <- (startPoint :> GPoint.gPoint);
         ();
         canvasJPanel <- Obj.repr (canvasJPanel_arg)

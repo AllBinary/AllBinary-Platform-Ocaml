@@ -30,6 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class headingValidation () =
   object (self)
@@ -50,8 +52,8 @@ class headingValidation () =
 
     method getFormData ((hashMap : java_hash_map)) : unit =
         begin
-        title <- (new TitleValidation.titleValidation (hashMap));
-        logo <- (new LogoValidation.logoValidation (hashMap))
+        title <- (TitleValidation.new_titleValidation_1_Node (hashMap));
+        logo <- (LogoValidation.new_logoValidation_1_Node (hashMap))
         end [@@warning "-7"]
     
 
@@ -61,13 +63,13 @@ class headingValidation () =
             let valid : bool ref = ref (true) in ();
             let titleValid : bool ref = ref (true) in ();
             let logoValid : bool ref = ref (true) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
-            if (not ((title#isValid ())#booleanValue ())) then begin
+            if (not (java_boolean_value (Obj.repr (title#isValid ())))) then begin
                 titleValid := false
             end;
-            if (not ((logo#isValid ())#booleanValue ())) then begin
+            if (not (java_boolean_value (Obj.repr (logo#isValid ())))) then begin
                 logoValid := false
             end else begin
                 ignore (logo#processLogoFile ())
@@ -75,13 +77,13 @@ class headingValidation () =
             if ((not !titleValid) && (not !logoValid)) then begin
                 valid := false
             end;
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("HeadingValidation: " ^ java_string_of (Obj.repr (!valid))), self, (self#commonStrings)#iS_VALID))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("HeadingValidation: " ^ java_string_of (Obj.repr (!valid))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !valid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", self, (self#commonStrings)#iS_VALID, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -95,10 +97,10 @@ class headingValidation () =
             let titleValid : bool ref = ref (true) in ();
             let logoValid : bool ref = ref (true) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (not ((title#isValid ())#booleanValue ())) then begin
+            if (not (java_boolean_value (Obj.repr (title#isValid ())))) then begin
                 titleValid := false
             end;
-            if (not ((logo#isValid ())#booleanValue ())) then begin
+            if (not (java_boolean_value (Obj.repr (logo#isValid ())))) then begin
                 logoValid := false
             end;
             if ((not !titleValid) && (not !logoValid)) then begin
@@ -109,8 +111,8 @@ class headingValidation () =
             end;
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
         end)
@@ -150,5 +152,17 @@ class headingValidation () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "HeadingValidation" (fun arguments -> Obj.repr (new headingValidation (Obj.obj arguments)))
+let new_headingValidation_1_Document (document) =
+  let self = new headingValidation () in
+        let headingNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((HeadingData.get_nAME ()))))) in ();
+        let titleNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, (((Obj.magic !headingNodeList)#item (0))#getChildNodes ()))))) in ();
+        let logoNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((LogoData.getInstance ())#nAME, (((Obj.magic !headingNodeList)#item (0))#getChildNodes ()))))) in ();
+        self#set_title ((TitleValidation.new_titleValidation_1_Node ((Obj.magic !titleNode))));
+        self#set_logo ((LogoValidation.new_logoValidation_1_Node ((Obj.magic !logoNode))));
+  self [@@warning "-26-27"]
+let new_headingValidation_1_HashMap ((hashMap : java_hash_map)) =
+  let self = new headingValidation () in
+        (self#getFormData (hashMap));
+  self [@@warning "-26-27"]
 
 

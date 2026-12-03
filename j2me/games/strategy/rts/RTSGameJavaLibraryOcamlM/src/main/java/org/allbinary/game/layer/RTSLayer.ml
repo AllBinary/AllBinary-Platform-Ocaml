@@ -85,7 +85,7 @@ and getMaxStaticType () : int =
 
 let () = java_register_static "RTSLayer.getMinStaticType" (fun arguments -> Obj.repr (getMinStaticType (Obj.obj arguments)))
 let () = java_register_static "RTSLayer.getMaxStaticType" (fun arguments -> Obj.repr (getMaxStaticType (Obj.obj arguments)))
-class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : string), (healthInterface_arg : Health.health), rtsFormInput_arg, (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), rectangle, (x : int), (y : int), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class rTSLayer (remoteInfo, (groupInterface : Group.group array), (rootName_arg : string), (name : string), (healthInterface_arg : Health.health), rtsFormInput_arg, (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x : int), (y : int), (viewPosition : ViewPositionBase.viewPositionBase)) =
   object (self)
     inherit MultiPlayerGameLayer.multiPlayerGameLayer (remoteInfo, groupInterface, name, rectangle, viewPosition) as super
     val mutable debug : bool = false
@@ -115,30 +115,30 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
     val mutable verticleBuildAnimationInterface : IndexedAnimation.indexedAnimation = (Obj.magic 0)
     method verticleBuildAnimationInterface = verticleBuildAnimationInterface
     method set_verticleBuildAnimationInterface value' = verticleBuildAnimationInterface <- value'
-    val mutable rangeAnimation : Obj.t = Obj.repr 0
-    method rangeAnimation : 'r. 'r = Obj.magic rangeAnimation
-    method set_rangeAnimation : 'v. 'v -> unit = fun value' -> rangeAnimation <- Obj.repr value'
-    val mutable initRangeAnimation : Obj.t = Obj.repr 0
-    method initRangeAnimation : 'r. 'r = Obj.magic initRangeAnimation
-    method set_initRangeAnimation : 'v. 'v -> unit = fun value' -> initRangeAnimation <- Obj.repr value'
-    val mutable sensorRangeAnimation : Obj.t = Obj.repr 0
-    method sensorRangeAnimation : 'r. 'r = Obj.magic sensorRangeAnimation
-    method set_sensorRangeAnimation : 'v. 'v -> unit = fun value' -> sensorRangeAnimation <- Obj.repr value'
-    val mutable initSensorRangeAnimation : Obj.t = Obj.repr 0
-    method initSensorRangeAnimation : 'r. 'r = Obj.magic initSensorRangeAnimation
-    method set_initSensorRangeAnimation : 'v. 'v -> unit = fun value' -> initSensorRangeAnimation <- Obj.repr value'
-    val mutable baseAnimationInterface : Obj.t = Obj.repr 0
-    method baseAnimationInterface : 'r. 'r = Obj.magic baseAnimationInterface
-    method set_baseAnimationInterface : 'v. 'v -> unit = fun value' -> baseAnimationInterface <- Obj.repr value'
+    val mutable rangeAnimation : Animation.animation = (Obj.magic 0)
+    method rangeAnimation = rangeAnimation
+    method set_rangeAnimation value' = rangeAnimation <- value'
+    val mutable initRangeAnimation : Animation.animation = (Obj.magic 0)
+    method initRangeAnimation = initRangeAnimation
+    method set_initRangeAnimation value' = initRangeAnimation <- value'
+    val mutable sensorRangeAnimation : Animation.animation = (Obj.magic 0)
+    method sensorRangeAnimation = sensorRangeAnimation
+    method set_sensorRangeAnimation value' = sensorRangeAnimation <- value'
+    val mutable initSensorRangeAnimation : Animation.animation = (Obj.magic 0)
+    method initSensorRangeAnimation = initSensorRangeAnimation
+    method set_initSensorRangeAnimation value' = initSensorRangeAnimation <- value'
+    val mutable baseAnimationInterface : Animation.animation = (Obj.magic 0)
+    method baseAnimationInterface = baseAnimationInterface
+    method set_baseAnimationInterface value' = baseAnimationInterface <- value'
     val mutable buildFrameTimeHelper : TimeDelayHelper.timeDelayHelper = (Obj.magic 0)
     method buildFrameTimeHelper = buildFrameTimeHelper
     method set_buildFrameTimeHelper value' = buildFrameTimeHelper <- value'
-    val mutable buildAnimationInterface : Obj.t = Obj.repr 0
-    method buildAnimationInterface : 'r. 'r = Obj.magic buildAnimationInterface
-    method set_buildAnimationInterface : 'v. 'v -> unit = fun value' -> buildAnimationInterface <- Obj.repr value'
-    val mutable animationInterface : Obj.t = Obj.repr 0
-    method animationInterface : 'r. 'r = Obj.magic animationInterface
-    method set_animationInterface : 'v. 'v -> unit = fun value' -> animationInterface <- Obj.repr value'
+    val mutable buildAnimationInterface : Animation.animation = (Obj.magic 0)
+    method buildAnimationInterface = buildAnimationInterface
+    method set_buildAnimationInterface value' = buildAnimationInterface <- value'
+    val mutable animationInterface : Animation.animation = (Obj.magic 0)
+    method animationInterface = animationInterface
+    method set_animationInterface value' = animationInterface <- value'
     val mutable initAnimationInterface : IndexedAnimation.indexedAnimation = (Obj.magic 0)
     method initAnimationInterface = initAnimationInterface
     method set_initAnimationInterface value' = initAnimationInterface <- value'
@@ -190,9 +190,9 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
     val mutable selected : bool = false
     method selected = selected
     method set_selected value' = selected <- value'
-    val mutable rtsLayerUtil : RTSLayerUtil.rTSLayerUtil = (Obj.magic 0)
-    method rtsLayerUtil = rtsLayerUtil
-    method set_rtsLayerUtil value' = rtsLayerUtil <- value'
+    val mutable rtsLayerUtil : Obj.t = Obj.repr 0
+    method rtsLayerUtil : 'r. 'r = Obj.magic rtsLayerUtil
+    method set_rtsLayerUtil : 'v. 'v -> unit = fun value' -> rtsLayerUtil <- Obj.repr value'
     val mutable layerDistanceUtil : LayerDistanceUtil.layerDistanceUtil = (Obj.magic 0)
     method layerDistanceUtil = layerDistanceUtil
     method set_layerDistanceUtil value' = layerDistanceUtil <- value'
@@ -221,25 +221,25 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
 
     method construct : 'any1. 'any1 -> unit = fun (_rtsPlayerLayerInterface) ->
         begin
-        ignore ((ViewPositionEventHandler.getInstance ())#addListener ((Obj.magic self)));
-        animationInterface <- Obj.repr ((Obj.magic buildAnimationInterface));
+        ignore ((ViewPositionEventHandler.getInstance ())#addListener ((Obj.magic (Obj.magic self))));
+        animationInterface <- buildAnimationInterface;
         hackVerticleBuild <- 0
         end [@@warning "-7-20"]
     
 
     method select () : unit =
         begin
-        rangeAnimation <- Obj.repr ((Obj.magic initRangeAnimation));
-        sensorRangeAnimation <- Obj.repr ((Obj.magic initSensorRangeAnimation));
+        rangeAnimation <- initRangeAnimation;
+        sensorRangeAnimation <- initSensorRangeAnimation;
         (self#setSelected (true))
         end [@@warning "-7"]
     
 
     method deselect () : unit =
         begin
-        let animation : Obj.t ref = ref ((Obj.repr ((NullAnimationFactory.getFactoryInstance ())#getInstance (0)))) in ();
-        rangeAnimation <- Obj.repr ((Obj.magic !animation));
-        sensorRangeAnimation <- Obj.repr ((Obj.magic !animation));
+        let animation : Animation.animation ref = ref ((((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation)) in ();
+        rangeAnimation <- !animation;
+        sensorRangeAnimation <- !animation;
         (self#setSelected (false))
         end [@@warning "-7"]
     
@@ -262,9 +262,9 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         end [@@warning "-7"]
     
 
-    method getScrollSelectionForm () : ScrollSelectionForm.scrollSelectionForm =
+    method getScrollSelectionForm : 'return. unit -> 'return = fun () ->
         begin
-        ((ScrollSelectionForm.getNullScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)
+        (Obj.magic ((ScrollSelectionForm.getNullScrollSelectionForm ())))
         end [@@warning "-7"]
     
 
@@ -276,7 +276,7 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
 
     method processBuiltTick : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
-        animationInterface <- Obj.repr (indexedButShouldBeRotationAnimationInterface)
+        animationInterface <- (indexedButShouldBeRotationAnimationInterface :> Animation.animation)
         end [@@warning "-7-20"]
     
 
@@ -290,7 +290,7 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
                 (self#build ())
             end
         with e -> begin
-            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, "processTick", e))
+            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "processTick", e))
         end)
         end [@@warning "-7-20"]
     
@@ -344,13 +344,13 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
 
     method downgrade () : unit =
         begin
-        ignore (rtsLayerUtil#downgrade (self))
+        ignore ((Obj.magic rtsLayerUtil)#downgrade ((Obj.magic self)))
         end [@@warning "-7"]
     
 
     method upgrade () : unit =
         begin
-        ignore (rtsLayerUtil#upgrade (self))
+        ignore ((Obj.magic rtsLayerUtil)#upgrade ((Obj.magic self)))
         end [@@warning "-7"]
     
 
@@ -369,7 +369,7 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
     method build () : unit =
         begin
         if (buildFrameTimeHelper#isTimeTNT ()) then begin
-            animationInterface <- Obj.repr ((Obj.magic buildAnimationInterface));
+            animationInterface <- buildAnimationInterface;
             ignore (verticleBuildAnimationInterface#nextFrame ());
             hackVerticleBuild <- hackVerticleBuild + 1
         end;
@@ -386,19 +386,19 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
 
     method getCost () : int =
         begin
-        (rtsLayerUtil#getCost (self))
+        ((Obj.magic rtsLayerUtil)#getCost ((Obj.magic self)))
         end [@@warning "-7"]
     
 
     method getDowngradeCost () : int =
         begin
-        (rtsLayerUtil#getDowngradeCost (self))
+        ((Obj.magic rtsLayerUtil)#getDowngradeCost ((Obj.magic self)))
         end [@@warning "-7"]
     
 
     method getUpgradeCost () : int =
         begin
-        (rtsLayerUtil#getUpgradeCost (self))
+        ((Obj.magic rtsLayerUtil)#getUpgradeCost ((Obj.magic self)))
         end [@@warning "-7"]
     
 
@@ -446,33 +446,33 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
 
     method getAnimationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic animationInterface)))
+        (Obj.magic (animationInterface))
         end [@@warning "-7"]
     
 
     method setAnimationInterface : 'any1. 'any1 -> unit = fun (animationInterface_arg) ->
         let animationInterface_arg = Obj.repr animationInterface_arg in
         begin
-        animationInterface <- Obj.repr ((Obj.magic animationInterface_arg))
+        animationInterface <- (Obj.magic animationInterface_arg)
         end [@@warning "-7-20"]
     
 
     method setTarget : 'any1. 'any1 -> unit = fun (targetGameLayer) ->
         let targetGameLayer = Obj.repr targetGameLayer in
         begin
-        let anotherTargetDistance : int ref = ref ((layerDistanceUtil#getDistance ((Obj.magic self), (Obj.magic (Obj.magic targetGameLayer))))) in ();
+        let anotherTargetDistance : int ref = ref ((layerDistanceUtil#getDistance ((Obj.magic (Obj.magic self)), (Obj.magic (Obj.magic targetGameLayer))))) in ();
         let waypointBehaviorBase : WaypointBehaviorBase.waypointBehaviorBase ref = ref (((self#getWaypointBehavior ()) :> WaypointBehaviorBase.waypointBehaviorBase)) in ();
         ignore (!waypointBehaviorBase#setTargetWithDistance ((Obj.magic (Obj.magic targetGameLayer)), !anotherTargetDistance))
         end [@@warning "-7-20"]
     
 
-    method createHudPaintable () : SelectionHudPaintable.selectionHudPaintable =
+    method createHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
     
 
-    method getHudPaintable () : SelectionHudPaintable.selectionHudPaintable =
+    method getHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
@@ -490,9 +490,9 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         end [@@warning "-7"]
     
 
-    method getHealthInterface () : Health.health =
+    method getHealthInterface : 'return. unit -> 'return = fun () ->
         begin
-        (healthInterface :> Health.health)
+        (Obj.magic (healthInterface))
         end [@@warning "-7"]
     
 
@@ -519,21 +519,21 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         begin
         destroyed <- destroyed_arg;
         if (self#isDestroyed ()) then begin
-            ignore ((DestroyedLayerProcessor.getInstance ())#add (self));
-            ignore ((ViewPositionEventHandler.getInstance ())#removeListener (self))
+            ignore ((DestroyedLayerProcessor.getInstance ())#add ((Obj.magic self)));
+            ignore ((ViewPositionEventHandler.getInstance ())#removeListener ((Obj.magic self)))
         end
         end [@@warning "-7"]
     
 
-    method getEndGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getEndGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
-        ((geographicMapCellPositionAreaBase#getOccupyingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((geographicMapCellPositionAreaBase#getOccupyingGeographicMapCellPositionList ())))
         end [@@warning "-7"]
     
 
-    method getGeographicMapCellPositionArea () : GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase =
+    method getGeographicMapCellPositionArea : 'return. unit -> 'return = fun () ->
         begin
-        (geographicMapCellPositionAreaBase :> GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase)
+        (Obj.magic (geographicMapCellPositionAreaBase))
         end [@@warning "-7"]
     
 
@@ -549,39 +549,39 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         end [@@warning "-7-20"]
     
 
-    method getWaypointBehavior () : WaypointBehaviorBase.waypointBehaviorBase =
+    method getWaypointBehavior : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
     
 
-    method getParentLayer () : PathFindingLayerInterface.pathFindingLayerInterface =
+    method getParentLayer : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
     
 
-    method getRTSLayer2LogHelper () : RTSLayer2LogHelper.rTSLayer2LogHelper =
+    method getRTSLayer2LogHelper : 'return. unit -> 'return = fun () ->
         begin
-        (rtsLayer2LogHelper :> RTSLayer2LogHelper.rTSLayer2LogHelper)
+        (Obj.magic (rtsLayer2LogHelper))
         end [@@warning "-7"]
     
 
-    method getWaypointLogHelper () : WaypointLogHelper.waypointLogHelper =
+    method getWaypointLogHelper : 'return. unit -> 'return = fun () ->
         begin
-        (waypointLogHelperP :> WaypointLogHelper.waypointLogHelper)
+        (Obj.magic (waypointLogHelperP))
         end [@@warning "-7"]
     
 
-    method getWaypoint2LogHelper () : Waypoint2LogHelper.waypoint2LogHelper =
+    method getWaypoint2LogHelper : 'return. unit -> 'return = fun () ->
         begin
-        (waypoint2LogHelperP :> Waypoint2LogHelper.waypoint2LogHelper)
+        (Obj.magic (waypoint2LogHelperP))
         end [@@warning "-7"]
     
 
-    method getWaypointRunnableLogHelper () : WaypointRunnableLogHelper.waypointRunnableLogHelper =
+    method getWaypointRunnableLogHelper : 'return. unit -> 'return = fun () ->
         begin
-        (waypointRunnableLogHelperP :> WaypointRunnableLogHelper.waypointRunnableLogHelper)
+        (Obj.magic (waypointRunnableLogHelperP))
         end [@@warning "-7"]
     
 
@@ -591,7 +591,7 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         end [@@warning "-7"]
     
 
-    method getCaptionAnimationHelper () : CaptionAnimationHelperBase.captionAnimationHelperBase =
+    method getCaptionAnimationHelper : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
@@ -609,19 +609,19 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         end [@@warning "-7-20"]
     
 
-    method getCurrentGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getCurrentGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
     
 
-    method getTopLeftGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getTopLeftGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
     
 
-    method getMoveOutOfBuildAreaPath : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (_geographicMapCellPosition) ->
+    method getMoveOutOfBuildAreaPath : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7-20"]
@@ -645,7 +645,7 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         end [@@warning "-7"]
     
 
-    method getSurroundingGeographicMapCellPositionList () : BasicArrayList.basicArrayList =
+    method getSurroundingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
@@ -669,7 +669,7 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         end [@@warning "-7"]
     
 
-    method getTrackingEvent () : TrackingEvent.trackingEvent =
+    method getTrackingEvent : 'return. unit -> 'return = fun () ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-7"]
@@ -705,9 +705,9 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         end [@@warning "-7"]
     
 
-    method getRotationAnimationInterface () : RotationAnimation.rotationAnimation =
+    method getRotationAnimationInterface : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic indexedButShouldBeRotationAnimationInterface) :> RotationAnimation.rotationAnimation)
+        (Obj.magic ((Obj.magic indexedButShouldBeRotationAnimationInterface)))
         end [@@warning "-7"]
     
 
@@ -720,7 +720,7 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
     method setRotationAnimationInterface : 'any1. 'any1 -> unit = fun (rotationAnimationInterface) ->
         let rotationAnimationInterface = Obj.repr rotationAnimationInterface in
         begin
-        indexedButShouldBeRotationAnimationInterface <- (Obj.magic rotationAnimationInterface)
+        indexedButShouldBeRotationAnimationInterface <- ((Obj.magic rotationAnimationInterface) :> IndexedAnimation.indexedAnimation)
         end [@@warning "-7-20"]
 
     initializer
@@ -759,7 +759,7 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         percentCompleteP <- 0;
         destroyed <- false;
         selected <- false;
-        rtsLayerUtil <- ((RTSLayerUtil.getInstance ()) :> RTSLayerUtil.rTSLayerUtil);
+        rtsLayerUtil <- (Obj.repr (Obj.magic (java_call_static "RTSLayerUtil.getInstance" (Obj.repr ()))));
         layerDistanceUtil <- ((LayerDistanceUtil.getInstance ()) :> LayerDistanceUtil.layerDistanceUtil);
         ();
         (* super(...) is the inherit clause *) ();
@@ -769,28 +769,28 @@ class rTSLayer (remoteInfo, groupInterface, (rootName_arg : string), (name : str
         rtsFormInput <- Obj.repr (rtsFormInput_arg);
         ignore (self#setPosition (x, y, (self#z)));
         verticleBuildAnimationInterface <- (Obj.magic (verticleBuildAnimationInterfaceFactoryInterface#getInstance (0)));
-        buildAnimationInterface <- Obj.repr ((buildAnimationInterfaceFactoryInterface#getInstance (0)));
-        baseAnimationInterface <- Obj.repr ((baseAnimationInterfaceFactoryInterface#getInstance (0)));
+        buildAnimationInterface <- (buildAnimationInterfaceFactoryInterface#getInstance (0));
+        baseAnimationInterface <- (baseAnimationInterfaceFactoryInterface#getInstance (0));
         emptyAnimationInterface <- (Obj.magic (emptyAnimationInterfaceFactoryInterface#getInstance (0)));
         indexedButShouldBeRotationAnimationInterface <- (Obj.magic (animationInterfaceFactoryInterface#getInstance (0)));
         initAnimationInterface <- indexedButShouldBeRotationAnimationInterface;
         destroyAnimationInterface <- (Obj.magic (proceduralAnimationInterfaceFactoryInterface#getInstanceAnimation (indexedButShouldBeRotationAnimationInterface)));
-        let animation : Obj.t ref = ref ((Obj.repr ((NullAnimationFactory.getFactoryInstance ())#getInstance (0)))) in ();
-        rangeAnimation <- Obj.repr ((Obj.magic !animation));
-        initRangeAnimation <- Obj.repr ((Obj.magic !animation));
-        sensorRangeAnimation <- Obj.repr ((Obj.magic !animation));
-        initSensorRangeAnimation <- Obj.repr ((Obj.magic !animation));
-        animationInterface <- Obj.repr (initAnimationInterface);
-        geographicMapCellPositionAreaBase <- (new GeographicMapCellPositionArea.geographicMapCellPositionArea (self))
+        let animation : Animation.animation ref = ref ((((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation)) in ();
+        rangeAnimation <- !animation;
+        initRangeAnimation <- !animation;
+        sensorRangeAnimation <- !animation;
+        initSensorRangeAnimation <- !animation;
+        animationInterface <- (initAnimationInterface :> Animation.animation);
+        geographicMapCellPositionAreaBase <- ((new GeographicMapCellPositionArea.geographicMapCellPositionArea ((Obj.magic self))) :> GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayer" (fun arguments -> Obj.repr (new rTSLayer (Obj.obj arguments)))
 
-let createSimulatedInstance : 'any1. 'any1 -> _ = fun (_remoteInfo) ->
+let createSimulatedInstance : 'any1 'return. 'any1 -> 'return = fun (_remoteInfo) ->
         begin
         let nullAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface ref = ref (((NullAnimationFactory.getFactoryInstance ()) :> AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface)) in ();
         let nullIndexedAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface ref = ref (((NullIndexedAnimationFactory.getFactoryInstance ()) :> AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface)) in ();
-        (new rTSLayer ((Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (GroupFactory.getInstance ())#nULL_GROUP_ARRAY, (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, (Health.get_nULL_HEALTH ()), (Obj.magic (java_call_static "NullRTSFormInputFactory.getInstance" (Obj.repr ()))), !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, (NullIndexedAnimationFactory.getFactoryInstance ()), (RectangleFactory.get_sINGLETON ()), 0, 0, (new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ())))
+        (Obj.magic ((new rTSLayer ((Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (GroupFactory.getInstance ())#nULL_GROUP_ARRAY, (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, (Health.get_nULL_HEALTH ()), (Obj.magic (java_call_static "NullRTSFormInputFactory.getInstance" (Obj.repr ()))), !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullAnimationInterfaceFactoryInterface, !nullIndexedAnimationInterfaceFactoryInterface, (NullIndexedAnimationFactory.getFactoryInstance ()), (RectangleFactory.get_sINGLETON ()), 0, 0, ((new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ()) : TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition :> ViewPositionBase.viewPositionBase)))))
         end [@@warning "-20"]
 
 and isRTSLayer : 'any1. 'any1 -> bool = fun (layerInterface) ->

@@ -45,9 +45,9 @@ class preGameLockablePaintable ((paintableForm_arg : ScrollCurrentSelectionForm.
         end [@@warning "-7-20"]
     
 
-    method getPaintableForm () : ScrollCurrentSelectionForm.scrollCurrentSelectionForm =
+    method getPaintableForm : 'return. unit -> 'return = fun () ->
         begin
-        (paintableForm :> ScrollCurrentSelectionForm.scrollCurrentSelectionForm)
+        (Obj.magic (paintableForm))
         end [@@warning "-7"]
 
     initializer

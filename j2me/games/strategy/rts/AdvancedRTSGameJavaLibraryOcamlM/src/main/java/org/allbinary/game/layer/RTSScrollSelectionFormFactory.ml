@@ -28,6 +28,20 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.motion.button.CommonButtons *)
 (* import org.allbinary.input.motion.button.TouchButtonLocationHelper *)
 
+
+let getInstance : 'any2 'return. string * 'any2 -> 'return = fun ((formLabel : string), items) ->
+        let items = Obj.repr items in
+        begin
+        let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
+        let touchButtonLocationHelper : TouchButtonLocationHelper.touchButtonLocationHelper ref = ref (((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper)) in ();
+        let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
+        let menuX : int ref = ref (((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE + (!touchButtonLocationHelper#getColumnsRemainderHalf ()))) in ();
+        let width : int ref = ref (((!displayInfo#getLastWidth ()) - ((!menuX * 2)))) in ();
+        let menuRectangle : Rectangle.rectangle ref = ref (((new Rectangle.rectangle (((PointFactory.getInstance ())#createXY (!menuX, 16)), !width, (CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE)) :> Rectangle.rectangle)) in ();
+        (Obj.magic ((MultipleScrollSelectionHorizontalForm.createForm (formLabel, (Obj.magic items), !menuRectangle, (FormTypeFactory.getInstance ())#hORIZONTAL_FORM, 0, !basicColorFactory#bLACK, !basicColorFactory#wHITE))))
+        end [@@warning "-20"]
+
+let () = java_register_static "RTSScrollSelectionFormFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 class rTSScrollSelectionFormFactory () =
   object
 
@@ -37,17 +51,5 @@ class rTSScrollSelectionFormFactory () =
       end
   end
 let () = java_register_constructor "RTSScrollSelectionFormFactory" (fun arguments -> Obj.repr (new rTSScrollSelectionFormFactory (Obj.obj arguments)))
-
-let getInstance ((formLabel : string), items) : ScrollSelectionForm.scrollSelectionForm =
-        begin
-        let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        let touchButtonLocationHelper : TouchButtonLocationHelper.touchButtonLocationHelper ref = ref (((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper)) in ();
-        let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        let menuX : int ref = ref (((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE + (!touchButtonLocationHelper#getColumnsRemainderHalf ()))) in ();
-        let width : int ref = ref (((!displayInfo#getLastWidth ()) - ((!menuX * 2)))) in ();
-        let menuRectangle : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "Rectangle" (Obj.repr (((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (!menuX, 16)), !width, (CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE)))))) in ();
-        ((MultipleScrollSelectionHorizontalForm.createForm (formLabel, items, (Obj.magic !menuRectangle), (FormTypeFactory.getInstance ())#hORIZONTAL_FORM, 0, !basicColorFactory#bLACK, !basicColorFactory#wHITE)) :> ScrollSelectionForm.scrollSelectionForm)
-        end
-let () = java_register_static "RTSScrollSelectionFormFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
 

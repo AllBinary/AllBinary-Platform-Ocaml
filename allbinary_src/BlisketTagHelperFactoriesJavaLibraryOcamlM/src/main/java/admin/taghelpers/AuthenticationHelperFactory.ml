@@ -22,6 +22,8 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.servlet.jsp.PageContext *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class authenticationHelperFactory () =
   object (self)
@@ -38,15 +40,39 @@ class authenticationHelperFactory () =
         (try
             (Obj.repr ((new AuthenticationHelper.authenticationHelper (hashMap, (Obj.magic pageContext)))))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#gET_INSTANCE, e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#gET_INSTANCE, e))
+            end;
+            (Obj.repr ((Obj.magic 0)))
+        end)
+        end [@@warning "-7-20"]
+
+    method getInstance_j2_HashMap_PageContext : 'any2. java_hash_map * 'any2 -> Obj.t = fun ((hashMap : java_hash_map), pageContext) ->
+        let pageContext = Obj.repr pageContext in
+        begin
+        (try
+            (Obj.repr ((new AuthenticationHelper.authenticationHelper (hashMap, (Obj.magic pageContext)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#gET_INSTANCE, e))
             end;
             (Obj.repr ((Obj.magic 0)))
         end)
         end [@@warning "-7-20"]
     
 
-    (* Java overload getInstance(HashMap, HttpServletRequest) is not converted: OCaml has one method per name *)
+    method getInstance_j2_HashMap_HttpServletRequest : 'any2. java_hash_map * 'any2 -> Obj.t = fun ((hashMap : java_hash_map), httpServletRequest) ->
+        let httpServletRequest = Obj.repr httpServletRequest in
+        begin
+        (try
+            (Obj.repr ((new AuthenticationHelper.authenticationHelper (hashMap, (Obj.magic httpServletRequest)))))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#gET_INSTANCE, e))
+            end;
+            (Obj.repr ((Obj.magic 0)))
+        end)
+        end [@@warning "-7-20"]
 
     initializer
       begin

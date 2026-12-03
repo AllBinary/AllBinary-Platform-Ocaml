@@ -21,10 +21,12 @@ let nAME : string ref = ref ("INPUT_AUTOMATION_MODULE")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "InputAutomationModuleData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "InputAutomationModuleData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 let mODULE_NAME_END : string ref = ref (" Module")
 let get_mODULE_NAME_END () = !mODULE_NAME_END
 let set_mODULE_NAME_END value' = mODULE_NAME_END := value'
 let () = java_register_static "InputAutomationModuleData.get_mODULE_NAME_END" (fun _ -> Obj.repr (get_mODULE_NAME_END ()))
+let () = java_register_static "InputAutomationModuleData.set_mODULE_NAME_END" (fun value' -> set_mODULE_NAME_END (Obj.obj value'); Obj.repr ())
 class inputAutomationModuleData () =
   object
     

@@ -133,8 +133,8 @@ class basicColor ((alphaValue : int), (value_arg : int), (name_arg : string)) =
         name <- name_arg;
         let tempValue : int ref = ref (0) in ();
         let basicColorUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "BasicColorUtil.getInstance" (Obj.repr ()))))) in ();
-        if (Obj.magic !basicColorUtil)#isAlpha then begin
-            if (Obj.magic !basicColorUtil)#ffOpaque then begin
+        if (Obj.magic (Obj.magic !basicColorUtil))#isAlpha then begin
+            if (Obj.magic (Obj.magic !basicColorUtil))#ffOpaque then begin
                 tempValue := (alphaValue lor value_arg)
             end else begin
                 tempValue := (0x00000000 lor value_arg)

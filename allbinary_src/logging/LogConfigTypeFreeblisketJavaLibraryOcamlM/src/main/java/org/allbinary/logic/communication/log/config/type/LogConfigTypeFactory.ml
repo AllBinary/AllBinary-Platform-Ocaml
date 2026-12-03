@@ -303,7 +303,7 @@ class logConfigTypeFactory () =
         sTATICPAGEGENERATIONLOGGING <- (Obj.repr (Obj.obj (java_new "LogConfigType" (Obj.repr ("Static Page Generation Logging", nO_DESCRIPTION)))));
         sTATICPAGEGENERATIONLOGGINGERROR <- (Obj.repr (Obj.obj (java_new "LogConfigType" (Obj.repr ("Static Page Generation Logging Error", nO_DESCRIPTION)))));
         ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("FreeBlisket", self, (CommonStrings.getInstance ())#cONSTRUCTOR))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("FreeBlisket", (Obj.magic self), (CommonStrings.getInstance ())#cONSTRUCTOR))))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "LogConfigTypeFactory" (fun arguments -> Obj.repr (new logConfigTypeFactory (Obj.obj arguments)))
@@ -312,9 +312,9 @@ let instance = (new logConfigTypeFactory ())
 let get_instance () = instance
 let () = java_register_static "LogConfigTypeFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "LogConfigTypeFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

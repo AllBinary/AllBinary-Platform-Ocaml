@@ -31,15 +31,30 @@ class directoryOrIncludeFileExtensionBooleanFileVisitor ((filterStringBasicArray
     
     
 
-    method visit : 'any1. 'any1 -> bool = fun (file) ->
+    method visit_j1 : 'any1. 'any1 -> bool = fun (file) ->
         let file = Obj.repr file in
         try
         begin
         if ((Obj.magic file)#isDirectory ()) then begin
             raise (Java_return (Obj.repr (true)))
         end;
-        if ((includesString = (Obj.magic 0)) || ((((Obj.magic file)#getAbsolutePath ())#indexOf (includesString)) >= 0)) then begin
-            raise (Java_return (Obj.repr ((super#visit ((Obj.magic file))))))
+        if ((includesString = (Obj.magic 0)) || ((java_string_index_of ((Obj.magic file)#getAbsolutePath ()) (Obj.repr (includesString))) >= 0)) then begin
+            raise (Java_return (Obj.repr ((super#visit_j1_AbFile ((Obj.magic file))))))
+        end else begin
+            raise (Java_return (Obj.repr (false)))
+        end
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
+
+    method visit_j1_AbFile : 'any1. 'any1 -> bool = fun (file) ->
+        let file = Obj.repr file in
+        try
+        begin
+        if ((Obj.magic file)#isDirectory ()) then begin
+            raise (Java_return (Obj.repr (true)))
+        end;
+        if ((includesString = (Obj.magic 0)) || ((java_string_index_of ((Obj.magic file)#getAbsolutePath ()) (Obj.repr (includesString))) >= 0)) then begin
+            raise (Java_return (Obj.repr ((super#visit_j1_AbFile ((Obj.magic file))))))
         end else begin
             raise (Java_return (Obj.repr (false)))
         end

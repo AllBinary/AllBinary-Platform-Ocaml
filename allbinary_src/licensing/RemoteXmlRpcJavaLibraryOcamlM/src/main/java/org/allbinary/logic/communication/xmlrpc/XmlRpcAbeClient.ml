@@ -219,7 +219,7 @@ class xmlRpcAbeClient ((clientInfo_arg : AbeClientInformationInterface.abeClient
         tRYING <- "Trying Server #";
         sEP <- (CommonLabels.getInstance ())#cOLON_SEP;
         cLIENT_INFO <- "Client Info: \n";
-        rESULT <- (java_string_of (Obj.repr ((CommonLabels.getInstance ())#rESULT_)) ^ java_string_of (Obj.repr ((CommonSeps.getInstance ())#nEW_LINE)));
+        rESULT <- ((CommonLabels.getInstance ())#rESULT_ ^ (CommonSeps.getInstance ())#nEW_LINE);
         iNVALID <- "License data is Invalid Trying Other Servers";
         eXCEPTION_IN_CLIENT <- "Exception in client";
         sERVER_REPORTED_ERROR <- "Server reported error";

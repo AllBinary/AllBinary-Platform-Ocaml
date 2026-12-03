@@ -16,14 +16,13 @@
 (* package org.allbinary.util *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.util.Enumeration *)
 (* import java.util.Hashtable *)
-(* import java.util.Map *)
-(* import java.util.Set *)
 (* import jsinterop.annotations.JsType *)
 
 class aBHashtable () =
-  object
+  object (self)
     inherit java_hashtable () as super
     
     
@@ -67,10 +66,10 @@ class aBHashtable () =
         end [@@warning "-7"]
     
 
-    method get : 'any1. 'any1 -> V.v = fun (key) ->
+    method get : 'any1 'return. 'any1 -> 'return = fun (key) ->
         let key = Obj.repr key in
         begin
-        ((super#get (key)) :> V.v)
+        (Obj.magic ((super#get (key))))
         end [@@warning "-7"]
     
 
@@ -95,13 +94,13 @@ class aBHashtable () =
     method equals : 'any1. 'any1 -> bool = fun (obj) ->
         let obj = Obj.repr obj in
         begin
-        (super#equals (obj))
+        ((Obj.repr self) == (Obj.repr (obj)))
         end [@@warning "-7"]
     
 
     method hashCode () : int =
         begin
-        (super#hashCode ())
+        (Oo.id self)
         end [@@warning "-7"]
 
     initializer

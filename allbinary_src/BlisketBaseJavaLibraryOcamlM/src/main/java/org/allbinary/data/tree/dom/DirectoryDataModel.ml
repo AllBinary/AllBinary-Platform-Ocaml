@@ -48,9 +48,9 @@ class directoryDataModel (file) =
         end
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic ((Obj.magic 0)))
         end
     
 
@@ -61,9 +61,9 @@ class directoryDataModel (file) =
         end [@@warning "-20"]
     
 
-    method getTransformDocumentInterface () : TransformDocumentInterface.transformDocumentInterface =
+    method getTransformDocumentInterface : 'return. unit -> 'return = fun () ->
         begin
-        (transformDocumentInterface :> TransformDocumentInterface.transformDocumentInterface)
+        (Obj.magic (transformDocumentInterface))
         end
     
 

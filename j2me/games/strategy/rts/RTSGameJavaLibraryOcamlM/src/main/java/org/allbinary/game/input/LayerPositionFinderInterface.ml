@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual layerPositionFinderInterface =
   object
-    method virtual getLayerInterface : 'any1 . 'any1 -> AllBinaryLayer.allBinaryLayer
+    method virtual getLayerInterface : 'any1 'return . 'any1 -> 'return
   end
 
 

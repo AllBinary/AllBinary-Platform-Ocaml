@@ -32,7 +32,7 @@ class openGLESImageTranslate () =
         let gl = Obj.repr gl in
         let openGLESImage = Obj.repr openGLESImage in
         begin
-        ignore ((Obj.magic openGLESImage)#imageProcessor#translate ((Obj.magic gl), x, y))
+        ignore ((Obj.magic (Obj.magic openGLESImage))#imageProcessor#translate ((Obj.magic gl), x, y))
         end [@@warning "-20"]
     
 

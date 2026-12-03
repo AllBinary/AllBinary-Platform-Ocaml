@@ -34,14 +34,14 @@ let putOE : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((special
             className := !actualClassName
         end;
         let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();
-        ignore ((android.get_util ())#log#i (lABEL, !message))
+        ignore ((Android.get_util ())#log#i (lABEL, !message))
         end
 
 and putSE : 'any4. string * string * string * 'any4 -> unit = fun ((specialMessage : string), (className : string), (functionName : string), exception_) ->
         let exception_ = Obj.repr exception_ in
         begin
         let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (className, functionName, specialMessage, exception_))) in ();
-        ignore ((android.get_util ())#log#i (className, !message))
+        ignore ((Android.get_util ())#log#i (className, !message))
         end
 
 let () = java_register_static "PreLogUtil.putOE" (fun arguments -> Obj.repr (putOE (Obj.obj arguments)))

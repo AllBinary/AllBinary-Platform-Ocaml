@@ -54,7 +54,7 @@ class waypointSelectedLogHelper () =
             ignore (!stringBuffer#append (" With Parent: "));
             ignore (!stringBuffer#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
         end;
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "onWaypointEvent"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "onWaypointEvent"))
         end [@@warning "-7-20"]
     
 
@@ -70,7 +70,7 @@ class waypointSelectedLogHelper () =
             ignore (!stringBuffer#append (" With Parent: "));
             ignore (!stringBuffer#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
         end;
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: onWaypointEvent"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: onWaypointEvent"))
         end [@@warning "-7-20"]
     
 
@@ -82,7 +82,7 @@ class waypointSelectedLogHelper () =
         ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
         ignore (!stringBuffer#append (" Waypoints: "));
         ignore (!stringBuffer#append ((stringUtil#toString ((Obj.magic list)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: onWaypointEvent"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: onWaypointEvent"))
         end [@@warning "-7-20"]
     
 
@@ -97,7 +97,7 @@ class waypointSelectedLogHelper () =
         ignore (!stringBuffer#append (" Insert: "));
         ignore (!stringBuffer#append (((Obj.magic rtsLayer)#getName ())));
         ignore (!stringBuffer#append (" for Waypoint: "));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: insertWaypoint"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: insertWaypoint"))
         end [@@warning "-7-20"]
     
 
@@ -114,7 +114,7 @@ class waypointSelectedLogHelper () =
         ignore (!stringBuffer#append (((Obj.magic rtsLayer)#getName ())));
         ignore (!stringBuffer#append (" Waypoints: "));
         ignore (!stringBuffer#append ((stringUtil#toString ((Obj.magic list)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: insertWaypoint"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: insertWaypoint"))
         end [@@warning "-7-20"]
     
 
@@ -130,14 +130,14 @@ class waypointSelectedLogHelper () =
         ignore (!stringBuffer#appendint (!size));
         ignore (!stringBuffer#append (" -> "));
         ignore (!stringBuffer#append ((stringUtil#toString ((Obj.magic pathsList)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "selected: setRandomGeographicMapCellHistory"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: setRandomGeographicMapCellHistory"))
         end [@@warning "-7-20"]
     
 
     method moveAwayFromBuilding : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" Trying to move away from building")))), self, "selected: moveAwayFromBuilding"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" Trying to move away from building")))), (Obj.magic self), "selected: moveAwayFromBuilding"))
         end [@@warning "-7-20"]
     
 
@@ -145,14 +145,14 @@ class waypointSelectedLogHelper () =
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         let unitWaypointBehavior = Obj.repr unitWaypointBehavior in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (((Obj.magic unitWaypointBehavior)#getMovementLogicAsString ()))))), self, "needToMove"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (((Obj.magic unitWaypointBehavior)#getMovementLogicAsString ()))))), (Obj.magic self), "needToMove"))
         end [@@warning "-7-20"]
     
 
     method setRandomGeographicMapCellHistory : 'any1. 'any1 -> unit = fun (associatedAdvancedRTSGameLayer) ->
         let associatedAdvancedRTSGameLayer = Obj.repr associatedAdvancedRTSGameLayer in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" pathsList is null")))), self, "setRandomGeographicMapCellHistory"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" pathsList is null")))), (Obj.magic self), "setRandomGeographicMapCellHistory"))
         end [@@warning "-7-20"]
     
 
@@ -162,7 +162,7 @@ class waypointSelectedLogHelper () =
         let currentPathGeographicMapCellPosition = Obj.repr currentPathGeographicMapCellPosition in
         begin
         if ((Obj.magic existingCurrentPathGeographicMapCellPosition) == (Obj.magic 0)) then begin
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" currentPathGeographicMapCellPosition: "))#append ((stringUtil#toString ((Obj.magic currentPathGeographicMapCellPosition))))))), self, "setCurrentPathGeographicMapCellPosition"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" currentPathGeographicMapCellPosition: "))#append ((stringUtil#toString ((Obj.magic currentPathGeographicMapCellPosition))))))), (Obj.magic self), "setCurrentPathGeographicMapCellPosition"))
         end
         end [@@warning "-7-20"]
     
@@ -173,7 +173,7 @@ class waypointSelectedLogHelper () =
         let nextUnvisitedPathGeographicMapCellPosition = Obj.repr nextUnvisitedPathGeographicMapCellPosition in
         begin
         if ((Obj.repr (Obj.magic existingNextUnvisitedPathGeographicMapCellPosition)) != (Obj.repr (Obj.magic nextUnvisitedPathGeographicMapCellPosition))) then begin
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" nextUnvisitedPathGeographicMapCellPosition: "))#append ((stringUtil#toString ((Obj.magic nextUnvisitedPathGeographicMapCellPosition))))))), self, "setNextUnvisitedPathGeographicMapCellPosition"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" nextUnvisitedPathGeographicMapCellPosition: "))#append ((stringUtil#toString ((Obj.magic nextUnvisitedPathGeographicMapCellPosition))))))), (Obj.magic self), "setNextUnvisitedPathGeographicMapCellPosition"))
         end
         end [@@warning "-7-20"]
 
@@ -191,9 +191,9 @@ let instanceC = (new waypointSelectedLogHelper ())
 let get_instanceC () = instanceC
 let () = java_register_static "WaypointSelectedLogHelper.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "WaypointSelectedLogHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

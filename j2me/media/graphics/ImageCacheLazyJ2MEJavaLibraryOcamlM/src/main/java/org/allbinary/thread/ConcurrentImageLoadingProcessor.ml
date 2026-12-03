@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 
 class concurrentImageLoadingProcessor (imageCache_arg) =
-  object
+  object (self)
     inherit BaseImageLoadingProcessor.baseImageLoadingProcessor ()
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
@@ -47,7 +47,7 @@ class concurrentImageLoadingProcessor (imageCache_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
-        runnable <- (new ImageCacheRunnable.imageCacheRunnable (imageCache_arg))
+        runnable <- ((new ImageCacheRunnable.imageCacheRunnable (Obj.repr self) (imageCache_arg)) :> ABRunnable.aBRunnable)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "ConcurrentImageLoadingProcessor" (fun arguments -> Obj.repr (new concurrentImageLoadingProcessor (Obj.obj arguments)))

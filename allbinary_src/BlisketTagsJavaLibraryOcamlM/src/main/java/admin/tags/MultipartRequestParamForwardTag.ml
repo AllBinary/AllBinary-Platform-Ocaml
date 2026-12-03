@@ -66,7 +66,7 @@ class multipartRequestParamForwardTag () =
         begin
         (try
             let parentTag : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getParent ())))) in ();
-            ignore ((ParentInventoryTagHelper.getInstance ())#isValid (self, (Obj.magic !parentTag)));
+            ignore ((ParentInventoryTagHelper.getInstance ())#isValid ((Obj.magic self), (Obj.magic !parentTag)));
             let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore (!hashMap#put ((AbTagData.get_pARENT ()), (Obj.magic !parentTag)));
             let multipartRequestParamForwardHelper : Obj.t ref = ref ((Obj.repr (new MultipartRequestParamForwardHelper.multipartRequestParamForwardHelper ((Obj.magic !parentTag), page, command, paramVector, (self#pageContext))))) in ();

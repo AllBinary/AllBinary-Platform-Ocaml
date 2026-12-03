@@ -26,9 +26,9 @@ class inputAutomationRobotChangeEvent ((inputAutomationRobotInterfaceWrapper_arg
     
     
 
-    method getInputAutomationRobotInterfaceWrapper () : InputAutomationRobotInterfaceWrapper.inputAutomationRobotInterfaceWrapper =
+    method getInputAutomationRobotInterfaceWrapper : 'return. unit -> 'return = fun () ->
         begin
-        (inputAutomationRobotInterfaceWrapper :> InputAutomationRobotInterfaceWrapper.inputAutomationRobotInterfaceWrapper)
+        (Obj.magic (inputAutomationRobotInterfaceWrapper))
         end
     
 

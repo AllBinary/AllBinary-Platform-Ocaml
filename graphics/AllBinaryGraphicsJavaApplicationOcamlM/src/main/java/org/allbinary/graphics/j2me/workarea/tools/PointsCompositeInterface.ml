@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual pointsCompositeInterface =
   object
-    method virtual getPointsInterface : unit -> PointsInterface.pointsInterface
+    method virtual getPointsInterface : 'return . unit -> 'return
   end
 
 

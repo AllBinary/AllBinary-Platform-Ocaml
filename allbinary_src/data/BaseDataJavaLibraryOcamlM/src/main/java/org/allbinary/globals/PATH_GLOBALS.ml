@@ -51,27 +51,27 @@ class pATH_GLOBALS () =
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let abPathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
         ignore (!stringBuffer#append ("data"));
-        ignore (!stringBuffer#append ((Obj.magic !abPathData)#sEPARATOR));
+        ignore (!stringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR));
         dATA_PATH <- (java_string_of (Obj.repr !stringBuffer));
         ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
         ignore (!stringBuffer#append (dATA_PATH));
         ignore (!stringBuffer#append ((CommonStrings.getInstance ())#iNIT));
-        ignore (!stringBuffer#append ((Obj.magic !abPathData)#sEPARATOR));
+        ignore (!stringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR));
         iNIT_PATH <- (java_string_of (Obj.repr !stringBuffer));
         ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
         ignore (!stringBuffer#append (dATA_PATH));
         ignore (!stringBuffer#append ("log"));
-        ignore (!stringBuffer#append ((Obj.magic !abPathData)#sEPARATOR));
+        ignore (!stringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR));
         lOG_PATH <- (java_string_of (Obj.repr !stringBuffer));
         ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
         ignore (!stringBuffer#append (dATA_PATH));
         ignore (!stringBuffer#append ("backup"));
-        ignore (!stringBuffer#append ((Obj.magic !abPathData)#sEPARATOR));
+        ignore (!stringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR));
         bACKUP_PATH <- (java_string_of (Obj.repr !stringBuffer));
         ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
         ignore (!stringBuffer#append (iNIT_PATH));
         ignore (!stringBuffer#append ("views"));
-        ignore (!stringBuffer#append ((Obj.magic !abPathData)#sEPARATOR));
+        ignore (!stringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR));
         vIEWS_PATH <- (java_string_of (Obj.repr !stringBuffer))
       end
   end

@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 
 class storeThemeCategoryView ((categoryInterface : StoreThemeCategoryInterface.storeThemeCategoryInterface)) =
   object (self)
-    inherit CategoryView.categoryView ((Obj.magic categoryInterface)) as super
+    inherit CategoryView.categoryView (((Obj.magic categoryInterface) : StoreThemeCategoryInterface.storeThemeCategoryInterface :> CategoryInterface.categoryInterface)) as super
     
     
 

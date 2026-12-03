@@ -2,6 +2,7 @@
 (* package org.allbinary.animation *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class fixedPoint () =
   object
@@ -14,9 +15,17 @@ class fixedPoint () =
         begin
         (int_of_float (((val_ *. 65536.0))))
         end
+
+    method toFixed_j1_double ((val_ : float)) : int =
+        begin
+        (int_of_float (((val_ *. 65536.0))))
+        end
     
 
-    (* Java overload toFixed(FLOAT) is not converted: OCaml has one method per name *)
+    method toFixed_j1_float ((val_ : float)) : int =
+        begin
+        (int_of_float (((val_ *. 65536.0))))
+        end
     
 
     method mul ((a : int), (b : int)) : int =
@@ -48,9 +57,9 @@ let instance = (new fixedPoint ())
 let get_instance () = instance
 let () = java_register_static "FixedPoint.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "FixedPoint.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

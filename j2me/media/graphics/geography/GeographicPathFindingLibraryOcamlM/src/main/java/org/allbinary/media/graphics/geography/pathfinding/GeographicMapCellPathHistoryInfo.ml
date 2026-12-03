@@ -39,9 +39,9 @@ class geographicMapCellPathHistoryInfo () =
     method set_nextChosenOnPathGeographicMapCellPosition value' = nextChosenOnPathGeographicMapCellPosition <- value'
     
 
-    method getPreviousGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getPreviousGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (previousGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (previousGeographicMapCellPosition))
         end
     
 
@@ -52,9 +52,9 @@ class geographicMapCellPathHistoryInfo () =
         end [@@warning "-20"]
     
 
-    method getPreviousOnPathGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getPreviousOnPathGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (previousOnPathGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (previousOnPathGeographicMapCellPosition))
         end
     
 
@@ -65,9 +65,9 @@ class geographicMapCellPathHistoryInfo () =
         end [@@warning "-20"]
     
 
-    method getNextUnvisitedOnPathGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getNextUnvisitedOnPathGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (nextUnvisitedOnPathGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (nextUnvisitedOnPathGeographicMapCellPosition))
         end
     
 
@@ -78,9 +78,9 @@ class geographicMapCellPathHistoryInfo () =
         end [@@warning "-20"]
     
 
-    method getNextOnPathGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getNextOnPathGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (nextOnPathGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (nextOnPathGeographicMapCellPosition))
         end
     
 
@@ -91,9 +91,9 @@ class geographicMapCellPathHistoryInfo () =
         end [@@warning "-20"]
     
 
-    method getNextChosenOnPathGeographicMapCellPosition () : GeographicMapCellPosition.geographicMapCellPosition =
+    method getNextChosenOnPathGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        (nextChosenOnPathGeographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (nextChosenOnPathGeographicMapCellPosition))
         end
     
 

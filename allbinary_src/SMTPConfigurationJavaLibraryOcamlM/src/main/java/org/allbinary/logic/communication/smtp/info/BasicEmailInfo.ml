@@ -22,6 +22,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicEmailInfo ((subject_arg : string), (textBody_arg : string)) =
   object (self)
@@ -52,9 +54,9 @@ class basicEmailInfo ((subject_arg : string), (textBody_arg : string)) =
         end
     
 
-    method getEmailServerConfigurationInterface () : EmailServerConfigurationInterface.emailServerConfigurationInterface =
+    method getEmailServerConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (emailServerConfigurationInterface :> EmailServerConfigurationInterface.emailServerConfigurationInterface)
+        (Obj.magic (emailServerConfigurationInterface))
         end
     
 
@@ -90,9 +92,9 @@ class basicEmailInfo ((subject_arg : string), (textBody_arg : string)) =
         ();
         emailServerConfigurationInterface <- ((Obj.magic 0) :> EmailServerConfigurationInterface.emailServerConfigurationInterface);
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, self, !commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR))
         end;
         subject <- subject_arg;
         textBody <- textBody_arg

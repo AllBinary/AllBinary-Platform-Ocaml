@@ -26,10 +26,10 @@ class virtual transformInfoObjectConfigInterface =
     inherit DomDocumentMappingInterface.domDocumentMappingInterface
     method virtual containsView : 'any1 . 'any1 -> bool
     method virtual getName : unit -> string
-    method virtual getTransformsGroup : string -> BasicArrayList.basicArrayList
-    method virtual getTransforms : unit -> BasicArrayList.basicArrayList
-    method virtual getParentTransforms : unit -> BasicArrayList.basicArrayList
-    method virtual getGroupTransforms : unit -> BasicArrayList.basicArrayList
+    method virtual getTransformsGroup : 'return . string -> 'return
+    method virtual getTransforms : 'return . unit -> 'return
+    method virtual getParentTransforms : 'return . unit -> 'return
+    method virtual getGroupTransforms : 'return . unit -> 'return
     method virtual getOutputTypeName : unit -> string
     method virtual setOutputTypeName : string -> unit
     method virtual getInputOutputTypeName : unit -> string

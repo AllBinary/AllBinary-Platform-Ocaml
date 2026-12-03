@@ -28,9 +28,17 @@ class nullReader () =
         begin
         (- 1)
         end [@@warning "-7"]
+
+    method read_j0 () : int =
+        begin
+        (- 1)
+        end [@@warning "-7"]
     
 
-    (* Java overload read(ArrayType, INT, INT) is not converted: OCaml has one method per name *)
+    method read_j3 ((_cbuf : char array), (_off : int), (_len : int)) : int =
+        begin
+        (- 1)
+        end [@@warning "-7"]
     
 
     method ready () : bool =

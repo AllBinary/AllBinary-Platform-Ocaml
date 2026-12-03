@@ -38,7 +38,7 @@ class inputAutomationGenericModuleServiceFactory () =
             !inputAutomationModuleInterfaceArray.(0) <- ((new GenericModuleFactory.genericModuleFactory ()) :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface);
             ignore (self#setInputAutomationModuleInterfaceArray (!inputAutomationModuleInterfaceArray))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, (self#commonStrings)#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]
@@ -48,10 +48,11 @@ let inputAutomationGenericModuleServiceFactory = ref ((new inputAutomationGeneri
 let get_inputAutomationGenericModuleServiceFactory () = !inputAutomationGenericModuleServiceFactory
 let set_inputAutomationGenericModuleServiceFactory value' = inputAutomationGenericModuleServiceFactory := value'
 let () = java_register_static "InputAutomationGenericModuleServiceFactory.get_inputAutomationGenericModuleServiceFactory" (fun _ -> Obj.repr (get_inputAutomationGenericModuleServiceFactory ()))
+let () = java_register_static "InputAutomationGenericModuleServiceFactory.set_inputAutomationGenericModuleServiceFactory" (fun value' -> set_inputAutomationGenericModuleServiceFactory (Obj.obj value'); Obj.repr ())
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        !inputAutomationGenericModuleServiceFactory
+        (Obj.magic (!inputAutomationGenericModuleServiceFactory))
         end
 let () = java_register_static "InputAutomationGenericModuleServiceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

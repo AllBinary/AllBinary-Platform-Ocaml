@@ -32,6 +32,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.media.MediaTypeData *)
 (* import org.allbinary.logic.visual.media.MediaUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.storeFrontInterface), (itemInterface_arg : ItemInterface.itemInterface)) =
   object (self)
@@ -77,11 +79,11 @@ class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.s
     
     
 
-    method saveFiles : 'any3. int array * string * 'any3 -> ItemInterface.itemInterface = fun ((byteArray : int array), (fileName : string), mediaData) ->
+    method saveFiles : 'any3 'return. int array * string * 'any3 -> 'return = fun ((byteArray : int array), (fileName : string), mediaData) ->
         let mediaData = Obj.repr mediaData in
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Start FileName: " ^ fileName), self, "saveFiles()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Start FileName: " ^ fileName), (Obj.magic self), "saveFiles()"))
         end;
         if ((StringValidationUtil.getInstance ())#isEmpty (fileName)) then begin
             raise (Failure ("Image File Name Was Null"))
@@ -102,26 +104,26 @@ class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.s
         ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
         ignore (!stringBuffer#append (((Obj.magic mediaData)#getName ())));
         let originalImageFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Saving Original Image: " ^ java_string_of (Obj.repr ((Obj.magic !originalImageFile)))), self, "saveFiles()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Saving Original Image: " ^ java_string_of (Obj.repr ((Obj.magic !originalImageFile)))), (Obj.magic self), "saveFiles()"))
         end;
         ignore ((Obj.magic !originalImageFile)#createNewFile ());
-        ignore (!fileUtil#write ((new ByteArrayInputStream.byteArrayInputStream (byteArray)), (Obj.magic !originalImageFile)));
+        ignore (!fileUtil#write_j2 ((new java_byte_array_input_stream (byteArray)), (Obj.magic !originalImageFile)));
         let uploadMedia : UploadMediaSingleton.uploadMediaSingleton ref = ref (((UploadMediaSingleton.getInstance ()) :> UploadMediaSingleton.uploadMediaSingleton)) in ();
         let isMediaSupported : bool ref = ref (((!uploadMedia#isWriterSupported (((Obj.magic mediaData)#getName ()))) || (!uploadMedia#isReaderSupported (((Obj.magic mediaData)#getName ()))))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
             ignore (!stringBuffer#append ("Is Image Type: "));
             ignore (!stringBuffer#append (((Obj.magic mediaData)#getName ())));
             ignore (!stringBuffer#append (" supported: "));
             ignore (!stringBuffer#appendboolean (!isMediaSupported));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "saveFiles()"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "saveFiles()"))
         end;
         let defaultMediaData : MediaData.mediaData ref = ref (((MediaData.getDefault ()) :> MediaData.mediaData)) in ();
         (self#setFileNames (fileName));
         if !isMediaSupported then begin
             let isMediaResizable : bool ref = ref ((!uploadMedia#isWriterMedia (((Obj.magic mediaData)#getName ()), (MediaTypeData.getInstance ())#rESIZABLE_MEDIA))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append ("Is "));
                 ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic mediaData)))));
@@ -129,18 +131,18 @@ class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.s
                 ignore (!stringBuffer#appendboolean ((!uploadMedia#isSupported (((Obj.magic mediaData)#getName ())))));
                 ignore (!stringBuffer#append (" WriterMedia: "));
                 ignore (!stringBuffer#appendboolean (!isMediaResizable));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "saveFiles()"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "saveFiles()"))
             end;
             if !isMediaResizable then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Saving Small Image: " ^ java_string_of (Obj.repr ((itemInterface#getSmallImage ())))), self, "saveFiles()"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("Saving Small Image: " ^ java_string_of (Obj.repr ((itemInterface#getSmallImage ())))), (Obj.magic self), "saveFiles()"))
                 end;
                 ignore ((Obj.magic mediaUtil)#saveImageFile ((Obj.magic !originalImageFile), (itemInterface#getSmallImage ()), !fullPath, (Obj.magic mediaData), sMALLWIDTH, sMALLHEIGHT));
                 ignore ((Obj.magic mediaUtil)#saveImageFile ((Obj.magic !originalImageFile), (itemInterface#getMediumImage ()), !fullPath, (Obj.magic mediaData), mEDIUMWIDTH, mEDIUMHEIGHT));
                 ignore ((Obj.magic mediaUtil)#saveImageFile ((Obj.magic !originalImageFile), (itemInterface#getLargeImage ()), !fullPath, (Obj.magic mediaData), lARGEWIDTH, lARGEHEIGHT))
             end else begin
                 let isConvertable : bool ref = ref (((Obj.magic mediaData)#isConvertableTo (!defaultMediaData))) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                     ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                     ignore (!stringBuffer#append ("Converting: "));
                     ignore (!stringBuffer#append ((!defaultMediaData#getName ())));
@@ -148,11 +150,11 @@ class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.s
                     ignore (!stringBuffer#append (((Obj.magic mediaData)#getName ())));
                     ignore (!stringBuffer#append (" if Convertable is it: "));
                     ignore (!stringBuffer#appendboolean (!isConvertable));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "saveFiles()"))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "saveFiles()"))
                 end;
                 if !isConvertable then begin
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-                        ignore ((Obj.magic logUtil)#putF (("Saving Small Image: " ^ java_string_of (Obj.repr ((itemInterface#getSmallImage ())))), self, "saveFiles()"))
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+                        ignore ((Obj.magic logUtil)#putF (("Saving Small Image: " ^ java_string_of (Obj.repr ((itemInterface#getSmallImage ())))), (Obj.magic self), "saveFiles()"))
                     end;
                     ignore ((Obj.magic mediaUtil)#saveImageFile ((Obj.magic !originalImageFile), (itemInterface#getSmallImage ()), !fullPath, !defaultMediaData, sMALLWIDTH, sMALLHEIGHT));
                     ignore ((Obj.magic mediaUtil)#saveImageFile ((Obj.magic !originalImageFile), (itemInterface#getMediumImage ()), !fullPath, !defaultMediaData, mEDIUMWIDTH, mEDIUMHEIGHT));
@@ -160,21 +162,21 @@ class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.s
                 end else begin
                     let smallImageFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((itemInterface#getSmallImage ()))))))) in ();
                     ignore ((Obj.magic !smallImageFile)#createNewFile ());
-                    ignore (!fileUtil#write ((new ByteArrayInputStream.byteArrayInputStream (byteArray)), (Obj.magic !smallImageFile)));
+                    ignore (!fileUtil#write_j2 ((new java_byte_array_input_stream (byteArray)), (Obj.magic !smallImageFile)));
                     let mediumImageFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((itemInterface#getMediumImage ()))))))) in ();
                     ignore ((Obj.magic !smallImageFile)#createNewFile ());
-                    ignore (!fileUtil#write ((new ByteArrayInputStream.byteArrayInputStream (byteArray)), (Obj.magic !mediumImageFile)));
+                    ignore (!fileUtil#write_j2 ((new java_byte_array_input_stream (byteArray)), (Obj.magic !mediumImageFile)));
                     let largeImageFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((itemInterface#getSmallImage ()))))))) in ();
                     ignore ((Obj.magic !largeImageFile)#createNewFile ());
-                    ignore (!fileUtil#write ((new ByteArrayInputStream.byteArrayInputStream (byteArray)), (Obj.magic !largeImageFile)))
+                    ignore (!fileUtil#write_j2 ((new java_byte_array_input_stream (byteArray)), (Obj.magic !largeImageFile)))
                 end
             end
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#eND, self, "saveFiles()"))
+            ignore ((Obj.magic logUtil)#putF (!commonStrings#eND, (Obj.magic self), "saveFiles()"))
         end;
-        (itemInterface :> ItemInterface.itemInterface)
+        (Obj.magic (itemInterface))
         end [@@warning "-20"]
     
 

@@ -27,8 +27,9 @@ let init () : unit =
         let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
         let androidResources : AndroidResources.androidResources ref = ref (((AndroidResources.getInstance ()) :> AndroidResources.androidResources)) in ();
         let licenseInitInfoUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !resourceUtil)#addResource ((Obj.magic !licenseInitInfoUtil)#iNITFILENAME, (string_of_int (!androidResources#raw#licenseinitdata))));
-        ignore ((Obj.magic !resourceUtil)#addResource ((PartnerIdentifierFileUtil.getInstance ())#fILE_NAME, (string_of_int (!androidResources#raw#partner))))
+        ignore ((Obj.magic !resourceUtil)#addResource ((Obj.magic (Obj.magic !licenseInitInfoUtil))#iNITFILENAME, (!androidResources#raw#licenseinitdata)));
+        ignore ((Obj.magic !resourceUtil)#addResource ((PartnerIdentifierFileUtil.getInstance ())#fILE_NAME, (!androidResources#raw#partner)));
+        ignore ((Obj.magic !resourceUtil)#addResource ((Obj.magic (Obj.magic !licenseInitInfoUtil))#aBOUT, (!androidResources#raw#about)))
         end
 
 let () = java_register_static "AllBinaryAndroidGameInitializationUtil.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))

@@ -25,10 +25,10 @@ class iIOImageCacheableFactory () =
     
     
 
-    method getInstance : 'any1. 'any1 -> CacheableInterface.cacheableInterface = fun (key) ->
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (key) ->
         let key = Obj.repr key in
         begin
-        ((new IIOImageCacheable.iIOImageCacheable ((Obj.magic key))) :> CacheableInterface.cacheableInterface)
+        (Obj.magic ((new IIOImageCacheable.iIOImageCacheable ((Obj.magic key)))))
         end
 
     initializer

@@ -26,10 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints *)
 (* import org.allbinary.thread.RunnableInterface *)
 
-let nAME : string ref = ref (("Generic" ^ java_string_of (Obj.repr ((InputAutomationModuleData.get_mODULE_NAME_END ())))))
+let nAME : string ref = ref (("Generic" ^ (InputAutomationModuleData.get_mODULE_NAME_END ())))
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "GenericModuleFactory.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "GenericModuleFactory.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 class genericModuleFactory () =
   object (self)
     inherit AbstractInputAutomationFactory.abstractInputAutomationFactory (!nAME, (new GenericModuleConfigurationJPanel.genericModuleConfigurationJPanel ()))
@@ -40,7 +41,7 @@ class genericModuleFactory () =
         begin
         let genericProfile : GenericProfile.genericProfile ref = ref (((((Obj.magic (self#getConfigurationJPanel ())))#getSelectedGenericProfile ()) :> GenericProfile.genericProfile)) in ();
         let inputAutomationActionInterface : InputAutomationActionInterface.inputAutomationActionInterface ref = ref (((Obj.magic (new GenericInputAutomationAction.genericInputAutomationAction ())) :> InputAutomationActionInterface.inputAutomationActionInterface)) in ();
-        (Obj.magic ((Obj.magic (new GenericInputAutomationWorker.genericInputAutomationWorker (!inputAutomationActionInterface, !genericProfile, (new NoMotionRectangleConstraints.noMotionRectangleConstraints ()), (new NoImageComparatorConstraints.noImageComparatorConstraints ()))))))
+        (Obj.magic ((Obj.magic (new GenericInputAutomationWorker.genericInputAutomationWorker (!inputAutomationActionInterface, !genericProfile, ((new NoMotionRectangleConstraints.noMotionRectangleConstraints ()) : NoMotionRectangleConstraints.noMotionRectangleConstraints :> MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface), ((new NoImageComparatorConstraints.noImageComparatorConstraints ()) : NoImageComparatorConstraints.noImageComparatorConstraints :> ImageComparatorConstraintsInterface.imageComparatorConstraintsInterface))))))
         end [@@warning "-7"]
 
     initializer

@@ -21,10 +21,12 @@ let nAME : string ref = ref ("ALWAYS_ACTION_CONDITION_NAME")
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "AlwaysActionScriptConditionData.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "AlwaysActionScriptConditionData.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 let iS_ON : string ref = ref ("ALWAYS_ACTION_CONDITION_IS_ON")
 let get_iS_ON () = !iS_ON
 let set_iS_ON value' = iS_ON := value'
 let () = java_register_static "AlwaysActionScriptConditionData.get_iS_ON" (fun _ -> Obj.repr (get_iS_ON ()))
+let () = java_register_static "AlwaysActionScriptConditionData.set_iS_ON" (fun value' -> set_iS_ON (Obj.obj value'); Obj.repr ())
 class alwaysActionScriptConditionData () =
   object
     

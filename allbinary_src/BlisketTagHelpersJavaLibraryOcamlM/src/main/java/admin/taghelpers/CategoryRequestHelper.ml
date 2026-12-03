@@ -42,6 +42,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let categoryRequest : string = (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("<"))#append ((CategoryData.getInstance ())#rEQUEST))#append (">"))))
 let get_categoryRequest () = categoryRequest
@@ -93,40 +95,40 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
                         raise Java_break
                     end
                 done;
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPER)) then begin
-                    ignore ((Obj.magic logUtil)#putF (!xmlRequest, self, "getXmlData()"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                    ignore ((Obj.magic logUtil)#putF (!xmlRequest, (Obj.magic self), "getXmlData()"))
                 end;
-                let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create (!xmlRequest)))) in ();
+                let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!xmlRequest)))) in ();
                 let requestNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!categoryData#rEQUEST, ((Obj.magic !document)#getChildNodes ()))))) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPER)) then begin
-                    ignore ((Obj.magic logUtil)#putF ((XmlDocumentHelper.toString ((Obj.magic !document))), self, "getXmlData()"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                    ignore ((Obj.magic logUtil)#putF ((XmlDocumentHelper.toString ((Obj.magic !document))), (Obj.magic self), "getXmlData()"))
                 end;
                 (self#setCategoryLoader ((Obj.magic !requestNode)));
                 let parentCategoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!categoryData#pARENT, ((Obj.magic !requestNode)#getChildNodes ()))))) in ();
                 let categoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!categoryData#nAME, ((Obj.magic !parentCategoryNode)#getChildNodes ()))))) in ();
                 categoryInterface <- (Obj.magic ((new StoreCategoryFactory.storeCategoryFactory (transformInfoInterface))#getRootInstanceFromNode ((Obj.magic !categoryNode))));
                 categoryInterface <- (categoryLoaderInterface#get (categoryInterface));
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPER)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                     ignore (categoryInterface#log ());
-                    ignore ((Obj.magic logUtil)#putF ("Loaded Parent Category", self, "getXmlData()"))
+                    ignore ((Obj.magic logUtil)#putF ("Loaded Parent Category", (Obj.magic self), "getXmlData()"))
                 end;
                 let childCategoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (!categoryData#nAME, ((Obj.magic !requestNode)#getChildNodes ()))))) in ();
                 if ((Obj.magic !childCategoryNode) != (Obj.magic 0)) then begin
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPER)) then begin
-                        ignore ((Obj.magic logUtil)#putF ("Loading Child Category", self, "getXmlData()"))
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                        ignore ((Obj.magic logUtil)#putF ("Loading Child Category", (Obj.magic self), "getXmlData()"))
                     end;
                     childCategoryInterface <- (Obj.magic ((new StoreCategoryFactory.storeCategoryFactory (transformInfoInterface))#getInstance ((Obj.magic !childCategoryNode))));
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPER)) then begin
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                         ignore (childCategoryInterface#log ());
-                        ignore ((Obj.magic logUtil)#putF ("Loaded Child Category", self, "getXmlData()"))
+                        ignore ((Obj.magic logUtil)#putF ("Loaded Child Category", (Obj.magic self), "getXmlData()"))
                     end
                 end else begin
                     childCategoryInterface <- categoryInterface
                 end
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "getXmlData()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), "getXmlData()", e))
             end
         end)
         end [@@warning "-7"]
@@ -137,7 +139,7 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         begin
         let storeNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StoreFrontData.getInstance ())#nAME, ((Obj.magic requestNode)#getChildNodes ()))))) in ();
         if ((Obj.magic !storeNameNode) != (Obj.magic 0)) then begin
-            let storeName : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !storeNameNode)))) in ();
+            let storeName : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !storeNameNode)))) in ();
             if (!storeName <> (Obj.magic 0)) then begin
                 let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (!storeName)) :> StoreFrontInterface.storeFrontInterface)) in ();
                 transformInfoInterface <- (Obj.magic (new TransformInfoBasic.transformInfoBasic (!storeFrontInterface, hashMap, (Obj.magic pageContext))));
@@ -157,18 +159,18 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         begin
         (try
             let success : string ref = ref ("Successfully Added the following to the Category table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF ("inserting", self, "insert()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("inserting", (Obj.magic self), "insert()"))
             end;
             ignore (categoryLoaderInterface#insert (categoryInterface, childCategoryInterface));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "insert()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "insert()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to add item to Category") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "insert()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "insert()", e))
             end;
             !error
         end)
@@ -178,26 +180,26 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
     method delete () : string =
         begin
         (try
-            let success : string ref = ref (((("Successfully Removed " ^ java_string_of (Obj.repr ((CategoryData.getInstance ())#nAME))) ^ "=") ^ java_string_of (Obj.repr ((childCategoryInterface#getPath ()))))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Deleting", self, "delete()"))
+            let success : string ref = ref (((("Successfully Removed " ^ (CategoryData.getInstance ())#nAME) ^ "=") ^ java_string_of (Obj.repr ((childCategoryInterface#getPath ()))))) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Deleting", (Obj.magic self), "delete()"))
             end;
             ignore (categoryLoaderInterface#delete (categoryInterface, childCategoryInterface));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "delete()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "delete()"))
             end;
             !success
         with e -> begin
             (try
                 let error : string ref = ref (("Failed to remove category: " ^ java_string_of (Obj.repr ((childCategoryInterface#getPath ()))))) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                    ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "delete()", e))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                    ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
                 end;
                 !error
             with e2 -> begin
                 let error : string ref = ref ("Failed to remove category and show the path of the failed category") in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                    ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "delete()", e2))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                    ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e2))
                 end;
                 !error
             end)
@@ -210,14 +212,14 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         (try
             let document : Obj.t ref = ref ((Obj.repr ((new CategoryComponent.categoryComponent (childCategoryInterface))#toXmlDoc ()))) in ();
             let xmlString : string ref = ref ((XmlDocumentHelper.toString ((Obj.magic !document)))) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!xmlString, self, "viewCategory()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!xmlString, (Obj.magic self), "viewCategory()"))
             end;
             !xmlString
         with e -> begin
             let error : string ref = ref ("Failed to get Category") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "viewCategory()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "viewCategory()", e))
             end;
             !error
         end)
@@ -228,14 +230,14 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         begin
         (try
             let success : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "viewCategories()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "viewCategories()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to view Categories table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "viewCategories()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "viewCategories()", e))
             end;
             !error
         end)
@@ -246,14 +248,14 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         begin
         (try
             let success : string ref = ref ("New Item Successfully added") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "update()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "update()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to add Item") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "update()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
             end;
             !error
         end)
@@ -276,8 +278,8 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
             hashMap <- hashMap_arg;
             (self#getXmlData ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "CategoryRequestHelper()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "CategoryRequestHelper()", e))
             end
         end)
       end

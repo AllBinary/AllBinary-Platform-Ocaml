@@ -111,7 +111,7 @@ class motionGestureRecognizer ((id : int)) =
         let absGradient : float ref = ref ((j2seMath#abs (!gradient))) in ();
         let conf : MotionGestureConfiguration.motionGestureConfiguration ref = ref (((MotionGestureConfigurationFactory.getInstance ()) :> MotionGestureConfiguration.motionGestureConfiguration)) in ();
         let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
-        let newMotionGesture : MotionGestureInput.motionGestureInput ref = ref (((Obj.magic !touchMotionGestureFactory)#nO_MOTION :> MotionGestureInput.motionGestureInput)) in ();
+        let newMotionGesture : MotionGestureInput.motionGestureInput ref = ref (((Obj.magic (Obj.magic !touchMotionGestureFactory))#nO_MOTION :> MotionGestureInput.motionGestureInput)) in ();
         let diagonalToleranceHigher : float ref = ref (12.0) in ();
         let diagonalToleranceLower : float ref = ref (12.0) in ();
         if (!conf#isDiagonalMotionGestureAllowed ()) then begin
@@ -120,29 +120,29 @@ class motionGestureRecognizer ((id : int)) =
         end;
         if (!absGradient > (Float.tan (((!diagonalToleranceHigher) *. Float.pi /. 180.0)))) then begin
             if ((line#getDeltaY ()) > 0.) then begin
-                newMotionGesture := (Obj.magic !touchMotionGestureFactory)#uP
+                newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#uP
             end else begin
-                newMotionGesture := (Obj.magic !touchMotionGestureFactory)#dOWN
+                newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#dOWN
             end
         end else begin
             if (!absGradient < (Float.tan (((!diagonalToleranceLower) *. Float.pi /. 180.0)))) then begin
                 if ((line#getDeltaX ()) > 0.) then begin
-                    newMotionGesture := (Obj.magic !touchMotionGestureFactory)#lEFT
+                    newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#lEFT
                 end else begin
-                    newMotionGesture := (Obj.magic !touchMotionGestureFactory)#rIGHT
+                    newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#rIGHT
                 end
             end else begin
                 if (!gradient > 0.) then begin
                     if ((line#getDeltaX ()) > 0.) then begin
-                        newMotionGesture := (Obj.magic !touchMotionGestureFactory)#dIAGONAL_UP_LEFT
+                        newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#dIAGONAL_UP_LEFT
                     end else begin
-                        newMotionGesture := (Obj.magic !touchMotionGestureFactory)#dIAGONAL_DOWN_RIGHT
+                        newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#dIAGONAL_DOWN_RIGHT
                     end
                 end else begin
                     if ((line#getDeltaX ()) > 0.) then begin
-                        newMotionGesture := (Obj.magic !touchMotionGestureFactory)#dIAGONAL_DOWN_LEFT
+                        newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#dIAGONAL_DOWN_LEFT
                     end else begin
-                        newMotionGesture := (Obj.magic !touchMotionGestureFactory)#dIAGONAL_UP_RIGHT
+                        newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#dIAGONAL_UP_RIGHT
                     end
                 end
             end
@@ -173,11 +173,11 @@ class motionGestureRecognizer ((id : int)) =
         let current = Obj.repr current in
         begin
         let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
-        let newMotionGesture : MotionGestureInput.motionGestureInput ref = ref (((Obj.magic !touchMotionGestureFactory)#nO_MOTION :> MotionGestureInput.motionGestureInput)) in ();
+        let newMotionGesture : MotionGestureInput.motionGestureInput ref = ref (((Obj.magic (Obj.magic !touchMotionGestureFactory))#nO_MOTION :> MotionGestureInput.motionGestureInput)) in ();
         if (button > 0) then begin
-            newMotionGesture := (Obj.magic !touchMotionGestureFactory)#sCROLL_UP
+            newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#sCROLL_UP
         end else if (button < 0) then begin
-            newMotionGesture := (Obj.magic !touchMotionGestureFactory)#sCROLL_DOWN
+            newMotionGesture := (Obj.magic (Obj.magic !touchMotionGestureFactory))#sCROLL_DOWN
         end;
         let event : MotionGestureEvent.motionGestureEvent ref = ref (((motionEventCircularPool#getInstance (!newMotionGesture)) :> MotionGestureEvent.motionGestureEvent)) in ();
         ignore (!event#setPreviousPoint (previous));

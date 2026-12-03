@@ -33,11 +33,26 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.analysis.ImageAnalysisResults *)
 (* import org.allbinary.string.CommonPhoneStrings *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.Dimension *)
+(* import java.awt.GridLayout *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JDialog *)
+(* import javax.swing.JFrame *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JMenu *)
+(* import javax.swing.JMenuBar *)
+(* import javax.swing.JMenuItem *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTextField *)
+(* import javax.swing.WindowConstants *)
 
 let imageProcessorInputCompositeInterface : ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface ref = ref (((Obj.magic 0) :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface))
 let get_imageProcessorInputCompositeInterface () = !imageProcessorInputCompositeInterface
 let set_imageProcessorInputCompositeInterface value' = imageProcessorInputCompositeInterface := value'
 let () = java_register_static "ImageToolJFrame.get_imageProcessorInputCompositeInterface" (fun _ -> Obj.repr (get_imageProcessorInputCompositeInterface ()))
+let () = java_register_static "ImageToolJFrame.set_imageProcessorInputCompositeInterface" (fun value' -> set_imageProcessorInputCompositeInterface (Obj.obj value'); Obj.repr ())
 class imageToolJFrame () =
   object (self)
     inherit JFrame.jFrame ()
@@ -187,176 +202,176 @@ class imageToolJFrame () =
         ignore ((Obj.magic greenJLabel)#setText ("Green:"));
         ignore ((Obj.magic blueJLabel)#setText ("Blue:"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#okJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         let analysisActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic analysisActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic analysisActionJDialog)#getContentPane ())#setLayout ((Obj.magic !analysisActionJDialogLayout)));
-        ignore ((Obj.magic !analysisActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Obj.magic blueJLabel)))#add ((Obj.magic greenJLabel)))#add ((Obj.magic redJLabel)))#add ((Obj.magic colorRangeJLabel)))))#add (29, 29, 29))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((org.get_jdesktop ())#layout#groupLayout#tRAILING, (Obj.magic minJLabel), (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 58, 32767))#add (((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#tRAILING, false))#add ((org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minBlueJTextField)))#add ((org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minGreenJTextField)))#add ((org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minRedJTextField), (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 42, 32767))#add ((org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic okJButton)))))))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((org.get_jdesktop ())#layout#groupLayout#lEADING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#tRAILING, false))#add ((org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic maxRedJTextField)))#add ((org.get_jdesktop ())#layout#groupLayout#lEADING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (1, 1, 1))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Obj.magic maxBlueJTextField)))#add ((Obj.magic maxGreenJTextField), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, 43, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED, 17, 32767))))#add ((org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic maxJLabel), (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 61, 32767))))#addContainerGap ())))#add ((org.get_jdesktop ())#layout#groupLayout#tRAILING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#add (25, 25, 25))))))))));
-        ignore ((Obj.magic !analysisActionJDialogLayout)#setVerticalGroup ((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((((((((((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minJLabel)))#add ((Obj.magic colorRangeJLabel)))#add ((Obj.magic maxJLabel)))))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic redJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minRedJTextField), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxRedJTextField), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic greenJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minGreenJTextField), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxGreenJTextField), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#addPreferredGap ((org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic blueJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minBlueJTextField), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxBlueJTextField), (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#add (16, 16, 16))#add ((Obj.magic okJButton)))#addContainerGap ((org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))));
-        ignore (self#setDefaultCloseOperation ((javax.get_swing ())#windowConstants#eXIT_ON_CLOSE));
+        ignore ((Obj.magic !analysisActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Obj.magic blueJLabel)))#add ((Obj.magic greenJLabel)))#add ((Obj.magic redJLabel)))#add ((Obj.magic colorRangeJLabel)))))#add (29, 29, 29))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, (Obj.magic minJLabel), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 58, 32767))#add (((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, false))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minBlueJTextField)))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minGreenJTextField)))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minRedJTextField), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 42, 32767))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic okJButton)))))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, false))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic maxRedJTextField)))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (1, 1, 1))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Obj.magic maxBlueJTextField)))#add ((Obj.magic maxGreenJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, 43, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED, 17, 32767))))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic maxJLabel), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 61, 32767))))#addContainerGap ())))#add ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#add (25, 25, 25))))))))));
+        ignore ((Obj.magic !analysisActionJDialogLayout)#setVerticalGroup ((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((((((((((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minJLabel)))#add ((Obj.magic colorRangeJLabel)))#add ((Obj.magic maxJLabel)))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic redJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minRedJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxRedJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic greenJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minGreenJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxGreenJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic blueJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minBlueJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxBlueJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#add (16, 16, 16))#add ((Obj.magic okJButton)))#addContainerGap ((Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))));
+        ignore (self#setDefaultCloseOperation ((WindowConstants.get_eXIT_ON_CLOSE ())));
         ignore ((self#getContentPane ())#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic jPanel1)#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((self#getContentPane ())#add ((Obj.magic jPanel1)));
         ignore ((Obj.magic fileJMenu)#setText ("File"));
-        ignore ((Obj.magic fileJMenu)#addActionListener ((object (self)
+        ignore ((Obj.magic fileJMenu)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#fileJMenuActionPerformed ((Obj.magic evt)))
+                (outer_self#fileJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic openImageJMenuItem)#setText ("Open"));
-        ignore ((Obj.magic openImageJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic openImageJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#openImageJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#openImageJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic openImageJMenuItem)));
         ignore ((Obj.magic mainJMenuBar)#add ((Obj.magic fileJMenu)));
         ignore ((Obj.magic processingJMenu)#setText ("Processing"));
-        ignore ((Obj.magic processingJMenu)#addActionListener ((object (self)
+        ignore ((Obj.magic processingJMenu)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#processingJMenuActionPerformed ((Obj.magic evt)))
+                (outer_self#processingJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic analyzeJMenuItem)#setText ("Image Analyze"));
-        ignore ((Obj.magic analyzeJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic analyzeJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#analyzeJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#analyzeJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic analyzeJMenuItem)));
         ignore ((Obj.magic generateMirrorSpriteMenuItem)#setText ("Mirror Sprite Generator"));
-        ignore ((Obj.magic generateMirrorSpriteMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic generateMirrorSpriteMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#generateMirrorSpriteMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#generateMirrorSpriteMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic generateMirrorSpriteMenuItem)));
         ignore ((Obj.magic generateRotationSpriteJMenuItem)#setText ("Rotation Sprite Generator"));
-        ignore ((Obj.magic generateRotationSpriteJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic generateRotationSpriteJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#generateRotationSpriteJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#generateRotationSpriteJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic generateRotationSpriteJMenuItem)));
         ignore ((Obj.magic generateSpriteSplitterMenuItem)#setText ("Sprite Splitter Generator"));
-        ignore ((Obj.magic generateSpriteSplitterMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic generateSpriteSplitterMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#generateSpriteSplitterMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#generateSpriteSplitterMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic generateSpriteSplitterMenuItem)));
         ignore ((Obj.magic generateRotationMenuItem)#setText ("Rotate Image Generator"));
-        ignore ((Obj.magic generateRotationMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic generateRotationMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#generateRotationMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#generateRotationMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic generateRotationMenuItem)));
         ignore ((Obj.magic createStripImageJMenuItem)#setText ("Multi Image Unifier"));
-        ignore ((Obj.magic createStripImageJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic createStripImageJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#createStripImageJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#createStripImageJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic createStripImageJMenuItem)));
         ignore ((Obj.magic mirrorJMenuItem)#setText ("Mirror Image(s)"));
-        ignore ((Obj.magic mirrorJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic mirrorJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#mirrorJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#mirrorJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic mirrorJMenuItem)));
         ignore ((Obj.magic scaleImagesJMenuItem)#setText ("Scale Image(s)"));
-        ignore ((Obj.magic scaleImagesJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic scaleImagesJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#scaleImagesJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#scaleImagesJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic scaleImagesJMenuItem)));
         ignore ((Obj.magic canvasImagesJMenuItem)#setText ("Canvas Image(s)"));
-        ignore ((Obj.magic canvasImagesJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic canvasImagesJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#canvasImagesJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#canvasImagesJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic canvasImagesJMenuItem)));
         ignore ((Obj.magic createIconImagesJMenuItem)#setText ("Create Icon Image(s)"));
-        ignore ((Obj.magic createIconImagesJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic createIconImagesJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#createIconsJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#createIconsJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic createIconImagesJMenuItem)));
@@ -373,9 +388,9 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!imageUnifierJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !imageUnifierJPanel
+            imageProcessorInputCompositeInterface := (!imageUnifierJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "createStripImageJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "createStripImageJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -383,7 +398,7 @@ class imageToolJFrame () =
     method okJButtonActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "okJButtonActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "okJButtonActionPerformed"));
             let imageAnalysisResultsArray : ImageAnalysisResults.imageAnalysisResults array ref = ref (((ImageAnalysis.getInstance ())#process ((imageProcessorInput#getBufferedImageArray ()), (self#getColorRangeInterface ())))) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add ((new ImageAnalysisResultsJPanel.imageAnalysisResultsJPanel (!imageAnalysisResultsArray))));
@@ -391,7 +406,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic analysisActionJDialog)#setVisible (false));
             imageProcessorInputCompositeInterface := (Obj.magic 0)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "okJButtonActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "okJButtonActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -405,30 +420,28 @@ class imageToolJFrame () =
     method openImageJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "openImageJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "openImageJMenuItemActionPerformed"));
             ignore (fileJDialog#setVisible (true))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "openImageJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "openImageJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
 
-    method onFiles (files) : unit =
+    method onFiles ((files : java_file array)) : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ((("Reading " ^ java_string_of (Obj.repr ((Array.length files)))) ^ " files."), self, "onFiles"));
+            ignore ((Obj.magic logUtil)#putF ((("Reading " ^ java_string_of (Obj.repr ((Array.length files)))) ^ " files."), (Obj.magic self), "onFiles"));
             ignore (Arrays.sort (files, (object (self)
-                inherit Comparator.comparator () as super
+                (* java.util.Comparator *)
                 
 
-                method compare : 'any1 'any2. 'any1 * 'any2 -> int = fun (file1, file2) ->
-                    let file1 = Obj.repr file1 in
-                    let file2 = Obj.repr file2 in
+                method compare ((file1 : java_file), (file2 : java_file)) : int =
                     begin
-                    let fileNameIndexValue1 : int ref = ref ((self#extractIndexNumberIfAnyFromFileName (((Obj.magic file1)#getName ())))) in ();
-                    let fileNameIndexValue2 : int ref = ref ((self#extractIndexNumberIfAnyFromFileName (((Obj.magic file2)#getName ())))) in ();
+                    let fileNameIndexValue1 : int ref = ref ((self#extractIndexNumberIfAnyFromFileName ((file1#getName ())))) in ();
+                    let fileNameIndexValue2 : int ref = ref ((self#extractIndexNumberIfAnyFromFileName ((file2#getName ())))) in ();
                     (!fileNameIndexValue1 - !fileNameIndexValue2)
-                    end [@@warning "-20"]
+                    end
                 
 
                 method extractIndexNumberIfAnyFromFileName ((name : string)) : int =
@@ -458,7 +471,7 @@ class imageToolJFrame () =
                 ignore (!imageProcessorInputCompositeInterface#setImageProcessorInput (imageProcessorInput))
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "onFiles", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onFiles", e))
         end)
         end [@@warning "-7"]
     
@@ -472,10 +485,10 @@ class imageToolJFrame () =
     method analyzeJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "analyzeJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "analyzeJMenuItemActionPerformed"));
             ignore ((Obj.magic analysisActionJDialog)#setVisible (true))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "analyzeJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "analyzeJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -483,14 +496,14 @@ class imageToolJFrame () =
     method generateRotationSpriteJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "generateRotationSpriteJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "generateRotationSpriteJMenuItemActionPerformed"));
             let spriteImageJPanel : RotationSpriteImageJPanel.rotationSpriteImageJPanel ref = ref (((new RotationSpriteImageJPanel.rotationSpriteImageJPanel (imageProcessorInput)) :> RotationSpriteImageJPanel.rotationSpriteImageJPanel)) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!spriteImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !spriteImageJPanel
+            imageProcessorInputCompositeInterface := (!spriteImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "generateRotationSpriteJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateRotationSpriteJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -498,14 +511,14 @@ class imageToolJFrame () =
     method generateSpriteSplitterMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "generateRotationSpriteJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "generateRotationSpriteJMenuItemActionPerformed"));
             let imageJPanel : SpriteSplitterImageJPanel.spriteSplitterImageJPanel ref = ref (((new SpriteSplitterImageJPanel.spriteSplitterImageJPanel (imageProcessorInput)) :> SpriteSplitterImageJPanel.spriteSplitterImageJPanel)) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!imageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !imageJPanel
+            imageProcessorInputCompositeInterface := (!imageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "generateRotationMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateRotationMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -513,14 +526,14 @@ class imageToolJFrame () =
     method generateRotationMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "generateRotationSpriteJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "generateRotationSpriteJMenuItemActionPerformed"));
             let rotationImageJPanel : RotationImageJPanel.rotationImageJPanel ref = ref (((new RotationImageJPanel.rotationImageJPanel (imageProcessorInput)) :> RotationImageJPanel.rotationImageJPanel)) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!rotationImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !rotationImageJPanel
+            imageProcessorInputCompositeInterface := (!rotationImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "generateRotationMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateRotationMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -528,14 +541,14 @@ class imageToolJFrame () =
     method scaleImagesJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "scaleImagesJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "scaleImagesJMenuItemActionPerformed"));
             let resizeImageJPanel : ResizeImageJPanel.resizeImageJPanel ref = ref (((new ResizeImageJPanel.resizeImageJPanel (imageProcessorInput)) :> ResizeImageJPanel.resizeImageJPanel)) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!resizeImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !resizeImageJPanel
+            imageProcessorInputCompositeInterface := (!resizeImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "scaleImagesJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -543,14 +556,14 @@ class imageToolJFrame () =
     method createIconsJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "createIconsJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "createIconsJMenuItemActionPerformed"));
             let createIconImagesJPanel : CreateIconImagesJPanel.createIconImagesJPanel ref = ref (((new CreateIconImagesJPanel.createIconImagesJPanel (imageProcessorInput)) :> CreateIconImagesJPanel.createIconImagesJPanel)) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!createIconImagesJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !createIconImagesJPanel
+            imageProcessorInputCompositeInterface := (!createIconImagesJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "scaleImagesJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -558,14 +571,14 @@ class imageToolJFrame () =
     method canvasImagesJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "canvasImagesJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "canvasImagesJMenuItemActionPerformed"));
             let resizeImageJPanel : CanvasImageJPanel.canvasImageJPanel ref = ref (((new CanvasImageJPanel.canvasImageJPanel (imageProcessorInput)) :> CanvasImageJPanel.canvasImageJPanel)) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!resizeImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !resizeImageJPanel
+            imageProcessorInputCompositeInterface := (!resizeImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "scaleImagesJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -573,14 +586,14 @@ class imageToolJFrame () =
     method generateMirrorSpriteMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "generateMirrorSpriteJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "generateMirrorSpriteJMenuItemActionPerformed"));
             let spriteImageJPanel : MirrorSpriteImageJPanel.mirrorSpriteImageJPanel ref = ref (((new MirrorSpriteImageJPanel.mirrorSpriteImageJPanel (imageProcessorInput)) :> MirrorSpriteImageJPanel.mirrorSpriteImageJPanel)) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!spriteImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !spriteImageJPanel
+            imageProcessorInputCompositeInterface := (!spriteImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "generateMirrorSpriteJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateMirrorSpriteJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -588,28 +601,28 @@ class imageToolJFrame () =
     method mirrorJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "generateMirrorJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "generateMirrorJMenuItemActionPerformed"));
             let mirrorImageJPanel : MirrorImageJPanel.mirrorImageJPanel ref = ref (((new MirrorImageJPanel.mirrorImageJPanel (imageProcessorInput)) :> MirrorImageJPanel.mirrorImageJPanel)) in ();
             ignore ((Obj.magic jPanel1)#removeAll ());
             ignore ((Obj.magic jPanel1)#add (!mirrorImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
-            imageProcessorInputCompositeInterface := !mirrorImageJPanel
+            imageProcessorInputCompositeInterface := (!mirrorImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "generateMirrorJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateMirrorJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
 
-    method getColorRangeInterface () : ColorRangeInterface.colorRangeInterface =
+    method getColorRangeInterface : 'return. unit -> 'return = fun () ->
         begin
         let colorRangeInterface : ColorRangeInterface.colorRangeInterface ref = ref (((Obj.magic (new ColorRange.colorRange ())) :> ColorRangeInterface.colorRangeInterface)) in ();
-        ignore (!colorRangeInterface#setMinRed (((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinRedJTextField ())#getText ())))))#intValue ())));
-        ignore (!colorRangeInterface#setMaxRed (((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxRedJTextField ())#getText ())))))#intValue ())));
-        ignore (!colorRangeInterface#setMinGreen (((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinGreenJTextField ())#getText ())))))#intValue ())));
-        ignore (!colorRangeInterface#setMaxGreen (((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxGreenJTextField ())#getText ())))))#intValue ())));
-        ignore (!colorRangeInterface#setMinBlue (((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinBlueJTextField ())#getText ())))))#intValue ())));
-        ignore (!colorRangeInterface#setMaxBlue (((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxBlueJTextField ())#getText ())))))#intValue ())));
-        (!colorRangeInterface :> ColorRangeInterface.colorRangeInterface)
+        ignore (!colorRangeInterface#setMinRed ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMinRedJTextField ())#getText ())))))))));
+        ignore (!colorRangeInterface#setMaxRed ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxRedJTextField ())#getText ())))))))));
+        ignore (!colorRangeInterface#setMinGreen ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMinGreenJTextField ())#getText ())))))))));
+        ignore (!colorRangeInterface#setMaxGreen ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxGreenJTextField ())#getText ())))))))));
+        ignore (!colorRangeInterface#setMinBlue ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMinBlueJTextField ())#getText ())))))))));
+        ignore (!colorRangeInterface#setMaxBlue ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxBlueJTextField ())#getText ())))))))));
+        (Obj.magic (!colorRangeInterface))
         end [@@warning "-7"]
     
 
@@ -731,7 +744,7 @@ class imageToolJFrame () =
         ignore ((self#getMinGreenJTextField ())#setText (!commonPhoneStrings#zERO));
         ignore ((self#getMinBlueJTextField ())#setText (!commonPhoneStrings#zERO));
         fileJDialog <- (new FileJDialog.fileJDialog ());
-        ignore (fileJDialog#addFinishedListener (self))
+        ignore (fileJDialog#addFinishedListener ((Obj.magic self)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "ImageToolJFrame" (fun arguments -> Obj.repr (new imageToolJFrame (Obj.obj arguments)))

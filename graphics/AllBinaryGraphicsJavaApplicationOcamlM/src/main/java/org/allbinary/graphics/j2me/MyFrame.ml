@@ -42,6 +42,28 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonLabels *)
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
+(* import java.awt.BorderLayout *)
+(* import java.awt.Dimension *)
+(* import java.awt.GridLayout *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import java.awt.event.KeyEvent *)
+(* import java.awt.event.KeyListener *)
+(* import java.awt.event.MouseAdapter *)
+(* import java.awt.event.MouseEvent *)
+(* import java.awt.event.WindowAdapter *)
+(* import java.awt.event.WindowEvent *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JFrame *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JMenu *)
+(* import javax.swing.JMenuBar *)
+(* import javax.swing.JMenuItem *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTabbedPane *)
+(* import javax.swing.JToolBar *)
+(* import javax.swing.event.ChangeEvent *)
+(* import javax.swing.event.ChangeListener *)
 
 let mAXWORKAREAS : int = 10
 let get_mAXWORKAREAS () = mAXWORKAREAS
@@ -50,6 +72,7 @@ let numberOfWorkAreas : int ref = ref (0)
 let get_numberOfWorkAreas () = !numberOfWorkAreas
 let set_numberOfWorkAreas value' = numberOfWorkAreas := value'
 let () = java_register_static "MyFrame.get_numberOfWorkAreas" (fun _ -> Obj.repr (get_numberOfWorkAreas ()))
+let () = java_register_static "MyFrame.set_numberOfWorkAreas" (fun value' -> set_numberOfWorkAreas (Obj.obj value'); Obj.repr ())
 let pATH : string = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"
 let get_pATH () = pATH
 let () = java_register_static "MyFrame.get_pATH" (fun _ -> Obj.repr (get_pATH ()))
@@ -63,6 +86,7 @@ let statusJLabel : Obj.t ref = ref ((Obj.repr (Obj.magic 0)))
 let get_statusJLabel () = Obj.magic !statusJLabel
 let set_statusJLabel value' = statusJLabel := Obj.repr value'
 let () = java_register_static "MyFrame.get_statusJLabel" (fun _ -> Obj.repr (get_statusJLabel ()))
+let () = java_register_static "MyFrame.set_statusJLabel" (fun value' -> set_statusJLabel (Obj.obj value'); Obj.repr ())
 class myFrame () =
   object (self)
     inherit JFrame.jFrame ()
@@ -283,61 +307,61 @@ class myFrame () =
         autoSheildMenuItem <- Obj.repr ((new JMenuItem.jMenuItem ()));
         autoShrinkJMenuItem <- Obj.repr ((new JMenuItem.jMenuItem ()));
         jMenu1 <- Obj.repr ((new JMenu.jMenu ()));
-        ignore (self#addWindowListener ((object (self)
+        ignore (self#addWindowListener ((let outer_self = self in object (self)
             inherit WindowAdapter.windowAdapter () as super
             
 
             method windowClosing : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#exitForm ((Obj.magic evt)))
+                (outer_self#exitForm ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jButton2)#setText ("New"));
-        ignore ((Obj.magic jButton2)#addActionListener ((object (self)
+        ignore ((Obj.magic jButton2)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#jButton2ActionPerformed ((Obj.magic evt)))
+                (outer_self#jButton2ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic jButton2)));
         ignore ((Obj.magic saveJButton)#setText ("Save"));
-        ignore ((Obj.magic saveJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic saveJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#saveJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#saveJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic saveJButton)));
         ignore ((Obj.magic jButton1)#setText ("Export"));
-        ignore ((Obj.magic jButton1)#addActionListener ((object (self)
+        ignore ((Obj.magic jButton1)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#jButton1ActionPerformed ((Obj.magic evt)))
+                (outer_self#jButton1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic jButton1)));
         ignore ((Obj.magic openJButton)#setText ("Open"));
-        ignore ((Obj.magic openJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic openJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#openJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#openJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic openJButton)));
@@ -352,173 +376,173 @@ class myFrame () =
         ignore ((Obj.magic animateJButton)#setText ("AnimateEdit"));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic animateJButton)));
         ignore ((Obj.magic playJButton)#setText ("Play"));
-        ignore ((Obj.magic playJButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic playJButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#playJButtonMousePressed ((Obj.magic evt)))
+                (outer_self#playJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic playJButton)));
         ignore ((Obj.magic stopJjButton)#setText ("Stop"));
-        ignore ((Obj.magic stopJjButton)#addMouseListener ((object (self)
+        ignore ((Obj.magic stopJjButton)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#stopJjButtonMousePressed ((Obj.magic evt)))
+                (outer_self#stopJjButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic stopJjButton)));
-        ignore ((self#getContentPane ())#add ((Obj.magic jToolBar1), (java.get_awt ())#borderLayout#nORTH));
+        ignore ((self#getContentPane ())#add ((Obj.magic jToolBar1), (BorderLayout.get_nORTH ())));
         ignore ((Obj.magic jPanel1)#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic mainJPanel)#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic jTabbedPane)#setMinimumSize ((new Dimension.dimension (550, 400))));
-        ignore ((Obj.magic jTabbedPane)#addChangeListener ((object (self)
+        ignore ((Obj.magic jTabbedPane)#addChangeListener ((let outer_self = self in object (self)
             inherit ChangeListener.changeListener () as super
             
 
             method stateChanged : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#jTabbedPaneStateChanged ((Obj.magic evt)))
+                (outer_self#jTabbedPaneStateChanged ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic mainJPanel)#add ((Obj.magic jTabbedPane)));
         ignore ((Obj.magic jPanel1)#add ((Obj.magic mainJPanel)));
-        ignore ((self#getContentPane ())#add ((Obj.magic jPanel1), (java.get_awt ())#borderLayout#cENTER));
+        ignore ((self#getContentPane ())#add ((Obj.magic jPanel1), (BorderLayout.get_cENTER ())));
         ignore ((Obj.magic statusJPanel)#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic !statusJLabel)#setText ("Status Bar"));
         ignore ((Obj.magic statusJPanel)#add ((Obj.magic !statusJLabel)));
-        ignore ((self#getContentPane ())#add ((Obj.magic statusJPanel), (java.get_awt ())#borderLayout#sOUTH));
+        ignore ((self#getContentPane ())#add ((Obj.magic statusJPanel), (BorderLayout.get_sOUTH ())));
         ignore ((Obj.magic fileJMenu)#setText ("File"));
-        ignore ((Obj.magic fileJMenu)#addActionListener ((object (self)
+        ignore ((Obj.magic fileJMenu)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#fileJMenuActionPerformed ((Obj.magic evt)))
+                (outer_self#fileJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic newJMenuItem)#setText ("New"));
-        ignore ((Obj.magic newJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic newJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#newJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#newJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic newJMenuItem)));
         ignore ((Obj.magic openJMenuItem)#setText ("Open"));
-        ignore ((Obj.magic openJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic openJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#openJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#openJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic openJMenuItem)));
         ignore ((Obj.magic saveJMenuItem)#setText ("Save"));
-        ignore ((Obj.magic saveJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic saveJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#saveJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#saveJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic saveJMenuItem)));
         ignore ((Obj.magic saveAsJMenuItem)#setText ("SaveAs"));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic saveAsJMenuItem)));
         ignore ((Obj.magic exportJMenuItem1)#setText ("Export"));
-        ignore ((Obj.magic exportJMenuItem1)#addActionListener ((object (self)
+        ignore ((Obj.magic exportJMenuItem1)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#exportJMenuItem1ActionPerformed ((Obj.magic evt)))
+                (outer_self#exportJMenuItem1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic exportJMenuItem1)));
         ignore ((Obj.magic exitJMenuItem)#setText ("Exit"));
-        ignore ((Obj.magic exitJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic exitJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#exitJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#exitJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic exitJMenuItem)));
         ignore ((Obj.magic menuJMenuBar)#add ((Obj.magic fileJMenu)));
         ignore ((Obj.magic viewJMenu)#setText ("View"));
         ignore ((Obj.magic zoomInJMenuItem)#setText ("Zoom In"));
-        ignore ((Obj.magic zoomInJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic zoomInJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#zoomInJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#zoomInJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic viewJMenu)#add ((Obj.magic zoomInJMenuItem)));
         ignore ((Obj.magic zoomOutJMenuItem)#setText ("Zoom Out"));
-        ignore ((Obj.magic zoomOutJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic zoomOutJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#zoomOutJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#zoomOutJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic viewJMenu)#add ((Obj.magic zoomOutJMenuItem)));
         ignore ((Obj.magic menuJMenuBar)#add ((Obj.magic viewJMenu)));
         ignore ((Obj.magic objectJMenu)#setText ("Objects"));
         ignore ((Obj.magic explodeAllJMenuItem)#setText ("Explode All"));
-        ignore ((Obj.magic explodeAllJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic explodeAllJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#explodeAllJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#explodeAllJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic objectJMenu)#add ((Obj.magic explodeAllJMenuItem)));
         ignore ((Obj.magic menuJMenuBar)#add ((Obj.magic objectJMenu)));
         ignore ((Obj.magic frameJMenu)#setText ("Frame"));
-        ignore ((Obj.magic frameJMenu)#addActionListener ((object (self)
+        ignore ((Obj.magic frameJMenu)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#frameJMenuActionPerformed ((Obj.magic evt)))
+                (outer_self#frameJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic previousFrameJMenuItem)#setText ("Previous"));
@@ -536,54 +560,54 @@ class myFrame () =
         ignore ((Obj.magic menuJMenuBar)#add ((Obj.magic frameJMenu)));
         ignore ((Obj.magic generateJMenu)#setText ("Generate"));
         ignore ((Obj.magic centerJMenuItem)#setText ("Center"));
-        ignore ((Obj.magic centerJMenuItem)#addActionListener ((object (self)
+        ignore ((Obj.magic centerJMenuItem)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#centerJMenuItemActionPerformed ((Obj.magic evt)))
+                (outer_self#centerJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic centerJMenuItem)));
         ignore ((Obj.magic autoDamageJMenuItem)#setText ("Damage"));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoDamageJMenuItem)));
         ignore ((Obj.magic autoExplodeJMenuItem)#setText ("Explode"));
-        ignore ((Obj.magic autoExplodeJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic autoExplodeJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#autoExplodeJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#autoExplodeJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoExplodeJMenuItem)));
         ignore ((Obj.magic autoGrowJMenuItem)#setText ("Grow"));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoGrowJMenuItem)));
         ignore ((Obj.magic jMenuItem1)#setText ("Mirror"));
-        ignore ((Obj.magic jMenuItem1)#addActionListener ((object (self)
+        ignore ((Obj.magic jMenuItem1)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#jMenuItem1ActionPerformed ((Obj.magic evt)))
+                (outer_self#jMenuItem1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic jMenuItem1)));
         ignore ((Obj.magic autoRotateGenerationJMenuItem)#setText ("Rotate"));
-        ignore ((Obj.magic autoRotateGenerationJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic autoRotateGenerationJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#autoRotateGenerationJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#autoRotateGenerationJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoRotateGenerationJMenuItem)));
@@ -602,9 +626,9 @@ class myFrame () =
     method explodeAllJMenuItemMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_eXPLODE ()), (Obj.magic 0))))))))
+            ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_eXPLODE ()), (Obj.magic 0))))))))))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "explodeAllJMenuItemMousePressed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "explodeAllJMenuItemMousePressed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -612,9 +636,9 @@ class myFrame () =
     method autoExplodeJMenuItemMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_aUTOEXPLODE ()), (Obj.magic 0))))))))
+            ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_aUTOEXPLODE ()), (Obj.magic 0))))))))))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "autoExplodeJMenuItemMousePressed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "autoExplodeJMenuItemMousePressed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -639,7 +663,7 @@ class myFrame () =
 
     method zoomOutJMenuItemMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((self#getSelectedWorkArea ())#changeZoom ((-1)))
+        ignore ((self#getSelectedWorkArea ())#changeZoom ((- 1)))
         end [@@warning "-7-20"]
     
 
@@ -718,9 +742,9 @@ class myFrame () =
     method centerJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_cENTER ()), (Obj.magic 0))))))))
+            ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_cENTER ()), (Obj.magic 0))))))))))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "centerJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "centerJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -742,15 +766,15 @@ class myFrame () =
         (try
             ignore ((self#getSelectedWorkArea ())#autoMirror ())
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "centerJMenuItemActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "centerJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
 
-    method onFiles (files) : unit =
+    method onFiles ((files : java_file array)) : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF (("Reading: " ^ java_string_of (Obj.repr (files))), self, "onFiles"));
+            ignore ((Obj.magic logUtil)#putF (("Reading: " ^ java_string_of (Obj.repr (files))), (Obj.magic self), "onFiles"));
             for index = 0 to (Array.length files) - 1 do
                 let document : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#createDocument (files.(index))))) in ();
                 let workAreaJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "WorkAreaJPanel" (Obj.repr ((new WorkAreaDom.workAreaDom ((Obj.magic !document))), (self#getSize ()))))))) in ();
@@ -759,7 +783,7 @@ class myFrame () =
             done;
             ignore (fileJDialog#setVisible (false))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "onFiles", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onFiles", e))
         end)
         end [@@warning "-7"]
     
@@ -769,10 +793,10 @@ class myFrame () =
         (try
             let newName : string ref = ref (("graphic" ^ java_string_of (Obj.repr (!numberOfWorkAreas)))) in ();
             let dim : Obj.t ref = ref ((Obj.repr (self#getSize ()))) in ();
-            let newDialog : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "NewWorkAreaJDialog" (Obj.repr (self, false, (Obj.magic !dim), !newName)))))) in ()
+            let newDialog : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "NewWorkAreaJDialog" (Obj.repr ((Obj.magic self), false, (Obj.magic !dim), !newName)))))) in ()
         with e -> begin
             if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
-                ignore (guiLog#put (commonStrings#eXCEPTION, self, "newJMenuItemActionPerformed", e))
+                ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), "newJMenuItemActionPerformed", e))
             end
         end)
         end [@@warning "-7"]
@@ -781,11 +805,11 @@ class myFrame () =
     method openGraphics () : unit =
         begin
         (try
-            ignore ((Obj.magic logUtil)#putF ("Starting", self, "openImageJMenuItemActionPerformed"));
+            ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "openImageJMenuItemActionPerformed"));
             ignore (fileJDialog#setVisible (true))
         with e -> begin
             if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
-                ignore (guiLog#put (commonStrings#eXCEPTION, self, "open", e))
+                ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), "open", e))
             end
         end)
         end [@@warning "-7"]
@@ -795,13 +819,13 @@ class myFrame () =
         begin
         (try
             let workAreaJPanel : WorkAreaJPanelInterface.workAreaJPanelInterface ref = ref (((Obj.magic ((Obj.magic jTabbedPane)#getSelectedComponent ())) :> WorkAreaJPanelInterface.workAreaJPanelInterface)) in ();
-            let file : Obj.t ref = ref ((Obj.repr (new File.file ((((sAVE_PATH ^ "/") ^ (!workAreaJPanel#getName ())) ^ jAVAEXTENSION))))) in ();
+            let file : java_file ref = ref (((new java_file (Obj.repr ((((sAVE_PATH ^ "/") ^ (!workAreaJPanel#getName ())) ^ jAVAEXTENSION)))) :> java_file)) in ();
             let document : Obj.t ref = ref ((Obj.repr (!workAreaJPanel#toDocument ()))) in ();
-            ignore ((Obj.magic logUtil)#putF (("Export: " ^ ((DomHelper.getInstance ())#toString ((Obj.magic !document)))), self, "exportJMenuItem1ActionPerformed"));
-            ignore (xslHelper#export ((Obj.magic !file), ((java_string_of (Obj.repr (tEMPLATE_EXPORT_PATH)) ^ "/") ^ jAVA_TEMPLATE), (Obj.magic !document)))
+            ignore ((Obj.magic logUtil)#putF (("Export: " ^ ((DomHelper.getInstance ())#toString ((Obj.magic !document)))), (Obj.magic self), "exportJMenuItem1ActionPerformed"));
+            ignore (xslHelper#export (!file, ((java_string_of (Obj.repr (tEMPLATE_EXPORT_PATH)) ^ "/") ^ jAVA_TEMPLATE), (Obj.magic !document)))
         with e -> begin
             if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
-                ignore (guiLog#put (commonStrings#eXCEPTION, self, "export", e))
+                ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), "export", e))
             end
         end)
         end [@@warning "-7"]
@@ -811,10 +835,10 @@ class myFrame () =
         begin
         (try
             let workAreaJPanel : WorkAreaJPanelInterface.workAreaJPanelInterface ref = ref (((Obj.magic ((Obj.magic jTabbedPane)#getSelectedComponent ())) :> WorkAreaJPanelInterface.workAreaJPanelInterface)) in ();
-            ignore ((DomHelper.getInstance ())#save ((new File.file ((((sAVE_PATH ^ "/") ^ (!workAreaJPanel#getName ())) ^ sAVEEXTENSION))), (!workAreaJPanel#toDocument ())))
+            ignore ((DomHelper.getInstance ())#save ((new java_file (Obj.repr ((((sAVE_PATH ^ "/") ^ (!workAreaJPanel#getName ())) ^ sAVEEXTENSION)))), (!workAreaJPanel#toDocument ())))
         with e -> begin
             if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
-                ignore (guiLog#put (commonStrings#eXCEPTION, self, commonStrings#sAVE, e))
+                ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sAVE, e))
             end
         end)
         end [@@warning "-7"]
@@ -822,15 +846,15 @@ class myFrame () =
 
     method onHashMap ((hashMap : java_hash_map)) : unit =
         begin
-        let angleIncrementInteger : int ref = ref ((Obj.magic (hashMap#get ((string_of_int (0)))))) in ();
-        let totalRotationInteger : int ref = ref ((Obj.magic (hashMap#get ((string_of_int (1)))))) in ();
+        let angleIncrementInteger : int ref = ref ((Obj.magic (hashMap#get ((0))))) in ();
+        let totalRotationInteger : int ref = ref ((Obj.magic (hashMap#get ((1))))) in ();
         ignore ((self#getSelectedWorkArea ())#autoRotate (!angleIncrementInteger, !totalRotationInteger))
         end [@@warning "-7"]
     
 
-    method getSelectedWorkArea () : WorkAreaJPanelInterface.workAreaJPanelInterface =
+    method getSelectedWorkArea : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic ((Obj.magic jTabbedPane)#getSelectedComponent ())) :> WorkAreaJPanelInterface.workAreaJPanelInterface)
+        (Obj.magic ((Obj.magic ((Obj.magic jTabbedPane)#getSelectedComponent ()))))
         end [@@warning "-7"]
     
 
@@ -852,8 +876,8 @@ class myFrame () =
         let newCanvasInterface = Obj.repr newCanvasInterface in
         begin
         (try
-            numberOfWorkAreas <- numberOfWorkAreas + 1;
-            if (numberOfWorkAreas = mAXWORKAREAS) then begin
+            numberOfWorkAreas := !numberOfWorkAreas + 1;
+            if (!numberOfWorkAreas = mAXWORKAREAS) then begin
                 raise (Failure ("Exception"))
             end;
             ignore ((Obj.magic jTabbedPane)#addTab (((Obj.magic newCanvasInterface)#getName ()), (Obj.magic (Obj.magic newCanvasInterface))));
@@ -863,7 +887,7 @@ class myFrame () =
             (self#updateSelectedWorkArea ())
         with e -> begin
             if (LOGGING.contains ((LOGGING.get_gRAPHICSCREATION ()))) then begin
-                ignore (guiLog#put (commonStrings#eXCEPTION, self, "addNewCanvas", e))
+                ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), "addNewCanvas", e))
             end
         end)
         end [@@warning "-7-20"]
@@ -950,8 +974,8 @@ class myFrame () =
         ignore ((Obj.magic mainJPanel)#setSize ((new Dimension.dimension (550, 400))));
         ignore ((Obj.magic jTabbedPane)#setSize ((new Dimension.dimension (550, 400))));
         fileJDialog <- (new FileJDialog.fileJDialog ());
-        ignore (fileJDialog#addFinishedListener (self));
-        rotateJDialog <- (new RotateJDialog.rotateJDialog (self, false))
+        ignore (fileJDialog#addFinishedListener ((Obj.magic self)));
+        rotateJDialog <- (new RotateJDialog.rotateJDialog ((Obj.magic self), false))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "MyFrame" (fun arguments -> Obj.repr (new myFrame (Obj.obj arguments)))

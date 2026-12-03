@@ -176,21 +176,21 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
         end [@@warning "-7"]
     
 
-    method getShippingAddress () : StreetAddress.streetAddress =
+    method getShippingAddress : 'return. unit -> 'return = fun () ->
         begin
-        (shippingAddress :> StreetAddress.streetAddress)
+        (Obj.magic (shippingAddress))
         end [@@warning "-7"]
     
 
-    method getBillingAddress () : StreetAddress.streetAddress =
+    method getBillingAddress : 'return. unit -> 'return = fun () ->
         begin
-        (billingAddress :> StreetAddress.streetAddress)
+        (Obj.magic (billingAddress))
         end [@@warning "-7"]
     
 
-    method getPaymentInfo () : Payment.payment =
+    method getPaymentInfo : 'return. unit -> 'return = fun () ->
         begin
-        (payment :> Payment.payment)
+        (Obj.magic (payment))
         end [@@warning "-7"]
     
 
@@ -224,27 +224,27 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
         end [@@warning "-7"]
     
 
-    method getSubTotal () : Money.money =
+    method getSubTotal : 'return. unit -> 'return = fun () ->
         begin
-        (subTotal :> Money.money)
+        (Obj.magic (subTotal))
         end [@@warning "-7"]
     
 
-    method getShippingCost () : Money.money =
+    method getShippingCost : 'return. unit -> 'return = fun () ->
         begin
-        (shippingCost :> Money.money)
+        (Obj.magic (shippingCost))
         end [@@warning "-7"]
     
 
-    method getTaxes () : Money.money =
+    method getTaxes : 'return. unit -> 'return = fun () ->
         begin
-        (taxes :> Money.money)
+        (Obj.magic (taxes))
         end [@@warning "-7"]
     
 
-    method getTotal () : Money.money =
+    method getTotal : 'return. unit -> 'return = fun () ->
         begin
-        (total :> Money.money)
+        (Obj.magic (total))
         end [@@warning "-7"]
     
 
@@ -256,10 +256,10 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
         ignore (!hashMap#put ((OrderHistoryData.get_sHIPPEDDATE ()), shipDate));
         ignore (!hashMap#put ((OrderHistoryData.get_tRANSDATE ()), transDate));
         ignore (!hashMap#put ((OrderHistoryData.get_cANCELDATE ()), cancelDate));
-        ignore (!hashMap#put ((OrderHistoryData.get_oRDERDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (((Obj.obj (java_new "Long" (Obj.repr (orderDate))))#longValue ())))))))));
-        ignore (!hashMap#put ((OrderHistoryData.get_sHIPPEDDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (((Obj.obj (java_new "Long" (Obj.repr (shipDate))))#longValue ())))))))));
-        ignore (!hashMap#put ((OrderHistoryData.get_tRANSDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (((Obj.obj (java_new "Long" (Obj.repr (transDate))))#longValue ())))))))));
-        ignore (!hashMap#put ((OrderHistoryData.get_cANCELDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (((Obj.obj (java_new "Long" (Obj.repr (cancelDate))))#longValue ())))))))));
+        ignore (!hashMap#put ((OrderHistoryData.get_oRDERDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (orderDate))))))))))))));
+        ignore (!hashMap#put ((OrderHistoryData.get_sHIPPEDDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (shipDate))))))))))))));
+        ignore (!hashMap#put ((OrderHistoryData.get_tRANSDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (transDate))))))))))))));
+        ignore (!hashMap#put ((OrderHistoryData.get_cANCELDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (cancelDate))))))))))))));
         ignore (!hashMap#put ((OrderHistoryData.get_sTATUS ()), status));
         ignore (!hashMap#put ((OrderHistoryData.get_sUBTOTAL ()), (java_string_of (Obj.repr subTotal))));
         ignore (!hashMap#put ((OrderHistoryData.get_tOTAL ()), (java_string_of (Obj.repr total))));
@@ -289,10 +289,16 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
             let name : string ref = ref ((Obj.magic !keyArray.(i))) in ();
             let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
             value := ((StringUtil.getInstance ())#getNonNull (!value));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes ((Obj.magic document), !name, !value))))
+            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
+    
+
+    method getPaymentMethod () : string =
+        begin
+        (super#getPaymentMethod ())
+        end [@@warning "-7"]
 
     initializer
       begin

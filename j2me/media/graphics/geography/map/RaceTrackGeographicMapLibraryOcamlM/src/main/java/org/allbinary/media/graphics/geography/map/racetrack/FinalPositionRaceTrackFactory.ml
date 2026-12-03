@@ -24,6 +24,7 @@ let index : int ref = ref (fIRST_POSITION)
 let get_index () = !index
 let set_index value' = index := value'
 let () = java_register_static "FinalPositionRaceTrackFactory.get_index" (fun _ -> Obj.repr (get_index ()))
+let () = java_register_static "FinalPositionRaceTrackFactory.set_index" (fun value' -> set_index (Obj.obj value'); Obj.repr ())
 
 let getInstance () : int =
         begin

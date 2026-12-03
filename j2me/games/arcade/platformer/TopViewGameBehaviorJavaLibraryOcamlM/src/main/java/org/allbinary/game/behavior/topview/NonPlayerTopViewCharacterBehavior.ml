@@ -43,7 +43,7 @@ class nonPlayerTopViewCharacterBehavior () =
     method set_cLIFF value' = cLIFF <- value'
     
 
-    method terrainEvent : 'any1 'any2 'any7. 'any1 * 'any2 * int * int * BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any7 -> unit = fun (layer, direction, (_x : int), (_y : int), (geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), geographicMapCellPosition) ->
+    method terrainEvent_j7 : 'any1 'any2 'any7. 'any1 * 'any2 * int * int * BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any7 -> unit = fun (layer, direction, (_x : int), (_y : int), (geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), geographicMapCellPosition) ->
         let layer = Obj.repr layer in
         let direction = Obj.repr direction in
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in

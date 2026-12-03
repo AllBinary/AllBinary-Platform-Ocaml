@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual transformInfoHttpInterface =
   object
     inherit TransformInfoInterface.transformInfoInterface
-    method virtual getWeblisketSession : unit -> WeblisketSessionInterface.weblisketSessionInterface
+    method virtual getWeblisketSession : 'return . unit -> 'return
     method virtual getPageContext : 'return . unit -> 'return
     method virtual getPropertiesHashMap : unit -> java_hash_map
   end

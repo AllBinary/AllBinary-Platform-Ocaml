@@ -41,21 +41,22 @@ class imageUnifierUtil () =
         end
     
 
-    method getImage : 'any2 'return. _ * 'any2 -> 'return = fun (bufferedImageArray, imageUnifierProperties) ->
+    method getImage : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (bufferedImageArray, imageUnifierProperties) ->
+        let bufferedImageArray = Obj.repr bufferedImageArray in
         let imageUnifierProperties = Obj.repr imageUnifierProperties in
         begin
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic imageUnifierProperties)#getWidth ()), ((Obj.magic imageUnifierProperties)#getHeight ()))))) in ();
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
-        ignore ((Obj.magic logUtil)#putF ((((("Setting Image - " ^ java_string_of (Obj.repr (!commonLabels#wIDTH_LABEL))) ^ java_string_of (Obj.repr (((Obj.magic !newBufferedImage)#getWidth ())))) ^ java_string_of (Obj.repr (!commonLabels#hEIGHT_LABEL))) ^ java_string_of (Obj.repr (((Obj.magic !newBufferedImage)#getHeight ())))), self, "getImage"));
+        ignore ((Obj.magic logUtil)#putF ((((("Setting Image - " ^ !commonLabels#wIDTH_LABEL) ^ java_string_of (Obj.repr (((Obj.magic !newBufferedImage)#getWidth ())))) ^ !commonLabels#hEIGHT_LABEL) ^ java_string_of (Obj.repr (((Obj.magic !newBufferedImage)#getHeight ())))), (Obj.magic self), "getImage"));
         let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
         let columnIndex : int ref = ref (0) in ();
         let rowIndex : int ref = ref (0) in ();
-        for index = 0 to (Array.length bufferedImageArray) - 1 do
-            let x : int ref = ref ((((((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getWidth ())#intValue ()) * (let value = !columnIndex in columnIndex := !columnIndex + 1; value))) in ();
-            let y : int ref = ref ((((((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ())#intValue ()) * !rowIndex)) in ();
-            ignore ((Obj.magic logUtil)#putF (((((("Adding Image: " ^ java_string_of (Obj.repr (index))) ^ " x: ") ^ java_string_of (Obj.repr (!x))) ^ " y: ") ^ java_string_of (Obj.repr (!y))), self, "getImage"));
-            ignore ((Obj.magic !g)#drawImage (bufferedImageArray.(index), !x, !y, ((((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getWidth ())#intValue ()), ((((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ())#intValue ()), (Obj.magic 0)));
-            let totalColumnsMinusOne : int ref = ref ((((((Obj.magic imageUnifierProperties)#getColumns ())#intValue ()) - 1))) in ();
+        for index = 0 to (Array.length (Obj.magic bufferedImageArray)) - 1 do
+            let x : int ref = ref (((java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getWidth ()))) * (let value = !columnIndex in columnIndex := !columnIndex + 1; value))) in ();
+            let y : int ref = ref (((java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ()))) * !rowIndex)) in ();
+            ignore ((Obj.magic logUtil)#putF (((((("Adding Image: " ^ java_string_of (Obj.repr (index))) ^ " x: ") ^ java_string_of (Obj.repr (!x))) ^ " y: ") ^ java_string_of (Obj.repr (!y))), (Obj.magic self), "getImage"));
+            ignore ((Obj.magic !g)#drawImage ((Obj.magic bufferedImageArray).(index), !x, !y, (java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getWidth ()))), (java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ()))), (Obj.magic 0)));
+            let totalColumnsMinusOne : int ref = ref ((((java_int_value (Obj.repr ((Obj.magic imageUnifierProperties)#getColumns ()))) - 1))) in ();
             if (!columnIndex > !totalColumnsMinusOne) then begin
                 rowIndex := !rowIndex + 1;
                 columnIndex := 0
@@ -79,9 +80,9 @@ let instance = (new imageUnifierUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageUnifierUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageUnifierUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

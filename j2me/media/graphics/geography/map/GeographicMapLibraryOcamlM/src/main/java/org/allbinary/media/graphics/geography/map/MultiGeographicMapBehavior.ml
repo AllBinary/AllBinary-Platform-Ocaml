@@ -22,7 +22,7 @@ class multiGeographicMapBehavior () =
   object
     
 
-    method getCellTypeAt : 'any3. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 -> GeographicMapCellType.geographicMapCellType array = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), geographicMapCellPosition) ->
+    method getCellTypeAt : 'any3 'return. BasicGeographicMap.basicGeographicMap array * GeographicMapCellType.geographicMapCellType array * 'any3 -> 'return = fun ((geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array), geographicMapCellPosition) ->
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
         begin
         let size : int ref = ref ((Array.length geographicMapInterfaceArray)) in ();
@@ -32,7 +32,7 @@ class multiGeographicMapBehavior () =
             cellType := (geographicMapInterfaceArray.(!index)#getCellTypeAt ((Obj.magic geographicMapCellPosition)));
             geographicMapCellTypeArray.(!index) <- (!cellType :> GeographicMapCellType.geographicMapCellType)
         done;
-        geographicMapCellTypeArray
+        (Obj.magic (geographicMapCellTypeArray))
         end [@@warning "-20"]
 
     initializer

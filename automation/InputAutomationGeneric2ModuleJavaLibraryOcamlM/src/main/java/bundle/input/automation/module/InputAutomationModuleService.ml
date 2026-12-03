@@ -27,9 +27,9 @@ class inputAutomationModuleService ((inputAutomationModuleInterfaceArray_arg : I
     
     
 
-    method getInputAutomationModuleInterfaceArray () : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface array =
+    method getInputAutomationModuleInterfaceArray : 'return. unit -> 'return = fun () ->
         begin
-        inputAutomationModuleInterfaceArray
+        (Obj.magic (inputAutomationModuleInterfaceArray))
         end
     
 

@@ -41,9 +41,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
 
-let sHIPPINGMETHODSFILEPATHSTRING : string = ""
-let get_sHIPPINGMETHODSFILEPATHSTRING () = sHIPPINGMETHODSFILEPATHSTRING
+let sHIPPINGMETHODSFILEPATHSTRING : string ref = ref ("")
+let get_sHIPPINGMETHODSFILEPATHSTRING () = !sHIPPINGMETHODSFILEPATHSTRING
+let set_sHIPPINGMETHODSFILEPATHSTRING value' = sHIPPINGMETHODSFILEPATHSTRING := value'
 let () = java_register_static "ShippingMethodsFactory.get_sHIPPINGMETHODSFILEPATHSTRING" (fun _ -> Obj.repr (get_sHIPPINGMETHODSFILEPATHSTRING ()))
+let () = java_register_static "ShippingMethodsFactory.set_sHIPPINGMETHODSFILEPATHSTRING" (fun value' -> set_sHIPPINGMETHODSFILEPATHSTRING (Obj.obj value'); Obj.repr ())
 let sHIPPINGMETHODSFILENAME : string = "shippingMethods.xml"
 let get_sHIPPINGMETHODSFILENAME () = sHIPPINGMETHODSFILENAME
 let () = java_register_static "ShippingMethodsFactory.get_sHIPPINGMETHODSFILENAME" (fun _ -> Obj.repr (get_sHIPPINGMETHODSFILENAME ()))
@@ -61,15 +63,15 @@ class shippingMethodsFactory ((abeClientInformation : AbeClientInformationInterf
     
     
 
-    method getInstance () : BasicArrayList.basicArrayList =
+    method getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (shippingVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (shippingVector))
         end
     
 
-    method getDefaultInstance () : ShippingInterface.shippingInterface =
+    method getDefaultInstance : 'return. unit -> 'return = fun () ->
         begin
-        (defaultShippingMethodInterface :> ShippingInterface.shippingInterface)
+        (Obj.magic (defaultShippingMethodInterface))
         end
 
     initializer
@@ -84,28 +86,28 @@ class shippingMethodsFactory ((abeClientInformation : AbeClientInformationInterf
         ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
         ignore (!stringBuffer#append ((storeFrontInterface#getName ())));
         ignore (!stringBuffer#append (!sep));
-        ignore (!stringBuffer#append (sHIPPINGMETHODSFILEPATHSTRING));
+        ignore (!stringBuffer#append (!sHIPPINGMETHODSFILEPATHSTRING));
         let abPath : AbPath.abPath ref = ref (((Obj.magic (new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), sHIPPINGMETHODSFILENAME))) :> AbPath.abPath)) in ();
         let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get (!abPath))) in ();
-        document <- Obj.repr ((DomDocumentHelper.create (!data)));
-        shippingVector <- (new BasicArrayListD.basicArrayListD ());
+        document <- Obj.repr ((DomDocumentHelper.create_j1_String (!data)));
+        shippingVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((ShippingMethodsData.get_nAME ()))))) in ();
         for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
             let shippingMethodNodeChildren : Obj.t ref = ref ((Obj.repr ((Obj.magic !node)#getChildNodes ()))) in ();
             let shippingMethodNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ShippingMethodData.get_nAME ()), (Obj.magic !shippingMethodNodeChildren))))) in ();
             let classNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DynamicObjectData.get_nAME ()), ((Obj.magic !shippingMethodNameNode)#getChildNodes ()))))) in ();
-            let shippingMethodClassName : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !classNameNode)))) in ();
+            let shippingMethodClassName : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !classNameNode)))) in ();
             let shippingMethodInterface : ShippingInterface.shippingInterface ref = ref (((Obj.magic ((AbeFactory.getInstance ())#getInstance (abeClientInformation, !shippingMethodClassName))) :> ShippingInterface.shippingInterface)) in ();
             ignore (shippingVector#add (!shippingMethodInterface));
             let defaultShippingMethodNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ShippingMethodData.get_dEFAULT ()), ((Obj.magic !shippingMethodNameNode)#getChildNodes ()))))) in ();
-            let defaultShippingMethodNameNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !defaultShippingMethodNameNode)))) in ();
+            let defaultShippingMethodNameNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !defaultShippingMethodNameNode)))) in ();
             if ((!defaultShippingMethodNameNodeValue <> (Obj.magic 0)) && ((String.compare !defaultShippingMethodNameNodeValue ((ShippingMethodData.get_dEFAULT ()))) == 0)) then begin
                 defaultShippingMethodInterface <- !shippingMethodInterface
             end
         done;
         if ((shippingVector#size ()) < 1) then begin
-            defaultShippingMethodInterface <- (new BasicWeightShippingModuleView.basicWeightShippingModuleView ());
+            defaultShippingMethodInterface <- ((new BasicWeightShippingModuleView.basicWeightShippingModuleView ()) :> ShippingInterface.shippingInterface);
             ignore (shippingVector#add (defaultShippingMethodInterface));
             ignore (shippingVector#add ((new NoShippingModuleView.noShippingModuleView ())))
         end
@@ -122,7 +124,7 @@ let () =
         ignore (!stringBuffer#append (!sep));
         ignore (!stringBuffer#append ("shipping"));
         ignore (!stringBuffer#append (!sep));
-        sHIPPINGMETHODSFILEPATHSTRING <- (java_string_of (Obj.repr !stringBuffer))
+        sHIPPINGMETHODSFILEPATHSTRING := (java_string_of (Obj.repr !stringBuffer))
         end
 
 

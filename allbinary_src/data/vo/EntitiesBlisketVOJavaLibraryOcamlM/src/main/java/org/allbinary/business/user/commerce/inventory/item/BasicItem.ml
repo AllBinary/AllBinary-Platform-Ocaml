@@ -31,6 +31,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.string.CommonPhoneStrings *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class basicItem () =
   object (self)
@@ -280,7 +282,7 @@ class basicItem () =
         begin
         downloads <- value;
         if (not ((StringValidationUtil.getInstance ())#isEmpty (downloads))) then begin
-            let downloadInteger : int ref = ref ((string_of_int (downloads))) in ();
+            let downloadInteger : int ref = ref ((int_of_string (Stdlib.String.trim (downloads)))) in ();
             if (!downloadInteger != 0) then begin
                 (self#setDownloadable (true))
             end
@@ -438,9 +440,9 @@ class basicItem () =
         end
     
 
-    method getPrice () : Money.money =
+    method getPrice : 'return. unit -> 'return = fun () ->
         begin
-        (price :> Money.money)
+        (Obj.magic (price))
         end
     
 
@@ -504,18 +506,18 @@ class basicItem () =
         end
     
 
-    method getTotal () : Money.money =
+    method getTotal : 'return. unit -> 'return = fun () ->
         begin
-        let itemTotal : Money.money ref = ref (((new Money.money (price)) :> Money.money)) in ();
-        ignore (!itemTotal#multiply (((Obj.obj (java_new "Integer" (Obj.repr (number))))#intValue ())));
-        (!itemTotal :> Money.money)
+        let itemTotal : Money.money ref = ref (((Money.new_money_1_Money (price)) :> Money.money)) in ();
+        ignore (!itemTotal#multiply ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (number))))))));
+        (Obj.magic (!itemTotal))
         end
     
 
     method toHashMap () : java_hash_map =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRODUCTSEARCHLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "toHashMap"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toHashMap"))
         end;
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!hashMap#put (basicItemData#iD, itemId));
@@ -552,10 +554,10 @@ class basicItem () =
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRODUCTSEARCHLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "toVector"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toVector"))
         end;
         let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!values#add (itemId));
@@ -589,7 +591,7 @@ class basicItem () =
         ignore (!values#add (options));
         ignore (!values#add (permissions));
         ignore (!values#add (specials));
-        (!values :> BasicArrayList.basicArrayList)
+        (Obj.magic (!values))
         end
     
 
@@ -634,8 +636,8 @@ class basicItem () =
         ();
         ();
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRODUCTSEARCHLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         let eMPTY : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
         itemId <- ((new ProductIdGenerator.productIdGenerator ())#getNext ());
@@ -671,5 +673,41 @@ class basicItem () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "BasicItem" (fun arguments -> Obj.repr (new basicItem (Obj.obj arguments)))
+let rec new_basicItem_1 ((itemHashMap : java_hash_map)) =
+  let self = new basicItem () in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), "Constructor(HashMap)"))
+        end;
+        self#set_itemId ((Obj.magic (itemHashMap#get (self#basicItemData#iD))));
+        self#set_number ((Obj.magic (itemHashMap#get (self#basicItemData#nUMBER))));
+        self#set_inBaskets ((Obj.magic (itemHashMap#get (self#basicItemData#iNBASKETS))));
+        self#set_weight ((Obj.magic (itemHashMap#get (self#basicItemData#wEIGHT))));
+        self#set_enabled ((Obj.magic (itemHashMap#get ((EntryData.getInstance ())#eNABLE))));
+        self#set_newOrUsed ((Obj.magic (itemHashMap#get (self#basicItemData#nEWORUSED))));
+        self#set_summary ((Obj.magic (itemHashMap#get (self#basicItemData#sUMMARY))));
+        self#set_distributor ((Obj.magic (itemHashMap#get (self#basicItemData#dISTRIBUTOR))));
+        self#set_idUsedByDistributor ((Obj.magic (itemHashMap#get (self#basicItemData#iDUSEDBYDISTRIBUTOR))));
+        self#set_producedBy ((Obj.magic (itemHashMap#get (self#basicItemData#pRODUCEDBY))));
+        self#set_productionDate ((Obj.magic (itemHashMap#get (self#basicItemData#pRODUCTIONDATE))));
+        self#set_startProductionDate ((Obj.magic (itemHashMap#get (self#basicItemData#sTARTPRODUCTIONDATE))));
+        self#set_description ((Obj.magic (itemHashMap#get (self#basicItemData#dESCRIPTION))));
+        self#set_keywords ((Obj.magic (itemHashMap#get (self#basicItemData#kEYWORDS))));
+        self#set_category ((Obj.magic (itemHashMap#get (self#basicItemData#cATEGORY))));
+        self#set_type_ ((Obj.magic (itemHashMap#get (self#basicItemData#tYPE))));
+        self#set_smallImage ((Obj.magic (itemHashMap#get (self#basicItemData#sMALLIMAGE))));
+        self#set_mediumImage ((Obj.magic (itemHashMap#get (self#basicItemData#mEDIUMIMAGE))));
+        self#set_largeImage ((Obj.magic (itemHashMap#get (self#basicItemData#lARGEIMAGE))));
+        self#set_timeEntered ((Obj.magic (itemHashMap#get ((EntryData.getInstance ())#tIMECREATED))));
+        self#set_lastModified ((Obj.magic (itemHashMap#get ((EntryData.getInstance ())#lASTMODIFIED))));
+        self#set_price ((Money.new_money_1_Money ((Obj.magic (itemHashMap#get (self#basicItemData#pRICE))))));
+        self#set_comment ((Obj.magic (itemHashMap#get (self#basicItemData#cOMMENT))));
+        self#set_customs ((Obj.magic (itemHashMap#get (self#basicItemData#cUSTOMS))));
+        (self#setDownloads ((Obj.magic (itemHashMap#get (self#basicItemData#dOWNLOADS)))));
+        self#set_groups ((Obj.magic (itemHashMap#get (self#basicItemData#gROUPS))));
+        self#set_options ((Obj.magic (itemHashMap#get (self#basicItemData#oPTIONS))));
+        self#set_permissions ((Obj.magic (itemHashMap#get (self#basicItemData#pERMISSIONS))));
+        self#set_specials ((Obj.magic (itemHashMap#get (self#basicItemData#sPECIALS))));
+  self
+let () = java_register_constructor "BasicItem:1" (fun arguments -> Obj.repr (new_basicItem_1 (Obj.obj arguments)))
 
 

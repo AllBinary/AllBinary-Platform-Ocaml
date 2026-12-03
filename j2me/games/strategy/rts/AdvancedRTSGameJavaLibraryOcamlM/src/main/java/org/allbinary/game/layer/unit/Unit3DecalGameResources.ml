@@ -21,7 +21,13 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.resources.GameGraphicsResourceUtil *)
 (* import org.allbinary.AndroidUtil *)
 (* import org.allbinary.game.configuration.feature.GraphicsFeatureFactory *)
+(* import org.allbinary.logic.NullUtil *)
 
+let instance : Obj.t ref = ref ((Obj.repr (NullUtil.getInstance ())#nULL_OBJECT))
+let get_instance () = !instance
+let set_instance value' = instance := value'
+let () = java_register_static "Unit3DecalGameResources.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "Unit3DecalGameResources.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class unit3DecalGameResources () =
   object
     inherit BasicGameResources.basicGameResources () as super
@@ -60,13 +66,12 @@ class unit3DecalGameResources () =
   end
 let () = java_register_constructor "Unit3DecalGameResources" (fun arguments -> Obj.repr (new unit3DecalGameResources (Obj.obj arguments)))
 
-let instance = (new unit3DecalGameResources ())
-let get_instance () = instance
-let () = java_register_static "Unit3DecalGameResources.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () : BasicGameResources.basicGameResources =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (instance :> BasicGameResources.basicGameResources)
+        if ((Obj.repr !instance) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
+            instance := (Obj.repr ((new unit3DecalGameResources ())))
+        end;
+        (Obj.magic ((Obj.magic !instance)))
         end
 let () = java_register_static "Unit3DecalGameResources.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

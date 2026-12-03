@@ -37,14 +37,14 @@ class htmlLengthInput ((before : string), (type_ : string), (name : string), (va
 
     method setMaxLength ((length_arg : int)) : unit =
         begin
-        (Array.length self) <- (Obj.obj (java_new "String" (Obj.repr (length_arg))));
-        ignore (self#addAttribute (mAXLENGTH, (Array.length self)))
+        length <- (Obj.obj (java_new "String" (Obj.repr ((string_of_int length_arg)))));
+        ignore (self#addAttribute (mAXLENGTH, length))
         end [@@warning "-7"]
     
 
     method setSize ((size_arg : int)) : unit =
         begin
-        size <- (Obj.obj (java_new "String" (Obj.repr (size_arg))));
+        size <- (Obj.obj (java_new "String" (Obj.repr ((string_of_int size_arg)))));
         ignore (self#addAttribute (mAXLENGTH, size))
         end [@@warning "-7"]
 

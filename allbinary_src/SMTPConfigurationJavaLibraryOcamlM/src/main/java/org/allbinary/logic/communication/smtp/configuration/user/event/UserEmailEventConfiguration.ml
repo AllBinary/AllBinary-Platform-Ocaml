@@ -20,6 +20,8 @@ open Allbinary_java [@@warning "-33"]
 (* import java.util.HashMap *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.string.StringUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class userEmailEventConfiguration () =
   object (self)
@@ -73,12 +75,21 @@ class userEmailEventConfiguration () =
         ();
         (self#setName ((StringUtil.getInstance ())#eMPTY_STRING));
         (self#setEventListenerClassPath ((StringUtil.getInstance ())#eMPTY_STRING));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF ("New", self, " Constructor"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic logUtil)#putF ("New", (Obj.magic self), " Constructor"))
         end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "UserEmailEventConfiguration" (fun arguments -> Obj.repr (new userEmailEventConfiguration (Obj.obj arguments)))
+let rec new_userEmailEventConfiguration_1 ((hashMap : java_hash_map)) =
+  let self = new userEmailEventConfiguration () in
+        (self#setName ((Obj.magic (hashMap#get ((UserEmailEventConfigurationData.get_nAME ()))))));
+        (self#setEventListenerClassPath ((Obj.magic (hashMap#get ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()))))));
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (("Log: " ^ java_string_of (Obj.repr ((self#log ())))), (Obj.magic self), " Constructor"))
+        end;
+  self
+let () = java_register_constructor "UserEmailEventConfiguration:1" (fun arguments -> Obj.repr (new_userEmailEventConfiguration_1 (Obj.obj arguments)))
 
 

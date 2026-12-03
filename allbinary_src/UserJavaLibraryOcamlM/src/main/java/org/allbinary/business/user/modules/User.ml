@@ -45,6 +45,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class user () =
   object (self)
@@ -112,7 +114,6 @@ class user () =
     method password = password
     method set_password value' = password <- value'
     val mutable enable : string = ""
-    method enable = enable
     method set_enable value' = enable <- value'
     val mutable permissions : string = ""
     method permissions = permissions
@@ -168,10 +169,10 @@ class user () =
         begin
         (try
             let valid : bool ref = ref (true) in ();
-            if (not (((UserName.getInstance ())#isValid (userName))#booleanValue ())) then begin
+            if (not (java_boolean_value (Obj.repr ((UserName.getInstance ())#isValid (userName))))) then begin
                 valid := false
             end;
-            if (not ((password#isValid ())#booleanValue ())) then begin
+            if (not (java_boolean_value (Obj.repr (password#isValid ())))) then begin
                 valid := false
             end;
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
@@ -181,14 +182,14 @@ class user () =
             if (not (!stringValidationUtil#isValidRequired (lastName, 1, (UserData.get_mAXLEN ())))) then begin
                 valid := false
             end;
-            if ((not (!stringValidationUtil#isValidRequired (mainEmail, 1, (UserData.get_mAXLEN ())))) || ((java_string_index_of mainEmail (Obj.repr ("@"))) == (-1))) then begin
+            if ((not (!stringValidationUtil#isValidRequired (mainEmail, 1, (UserData.get_mAXLEN ())))) || ((java_string_index_of mainEmail (Obj.repr ("@"))) == (- 1))) then begin
                 valid := false
             end;
             !valid
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vALIDATIONERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATIONERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", self, !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), !commonStrings#iS_VALID, e))
             end;
             false
         end)
@@ -208,13 +209,13 @@ class user () =
             if (not (!stringValidationUtil#isValidRequired (lastName, 1, (UserData.get_mAXLEN ())))) then begin
                 ignore (!stringBuffer#append ("Please enter a valid Last Name.<br />"))
             end;
-            if ((not (!stringValidationUtil#isValidRequired (mainEmail, 1, (UserData.get_mAXLEN ())))) || ((java_string_index_of mainEmail (Obj.repr ("@"))) == (-1))) then begin
+            if ((not (!stringValidationUtil#isValidRequired (mainEmail, 1, (UserData.get_mAXLEN ())))) || ((java_string_index_of mainEmail (Obj.repr ("@"))) == (- 1))) then begin
                 ignore (!stringBuffer#append ("Please enter a valid email address.<br />"))
             end;
             (java_string_of (Obj.repr !stringBuffer))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", self, "validationInfo()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
         end)
@@ -462,9 +463,9 @@ class user () =
         end
     
 
-    method getRole () : UserRole.userRole =
+    method getRole : 'return. unit -> 'return = fun () ->
         begin
-        (role :> UserRole.userRole)
+        (Obj.magic (role))
         end
     
 
@@ -492,7 +493,7 @@ class user () =
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!values#add (userName));
@@ -521,7 +522,7 @@ class user () =
         let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
         ignore (!values#add (!time));
         ignore (!values#add (!time));
-        (!values :> BasicArrayList.basicArrayList)
+        (Obj.magic (!values))
         end
     
 
@@ -550,7 +551,7 @@ class user () =
         let userConfigurationDomDocumentMapping : UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping ref = ref (((new UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping ((self#getUserConfigurationInterface ()))) :> UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping)) in ();
         ignore (!values#put ((UserData.get_cONFIGURATION ()), (!userConfigurationDomDocumentMapping#toDomDocumentString ())));
         ignore (!values#put ((UserData.get_pERMISSIONS ()), permissions));
-        ignore (!values#putAll ((password#toHashMap (secret))));
+        ignore (let target : java_hashtable = Obj.magic (!values) in let source : java_hashtable = Obj.magic ((password#toHashMap (secret))) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done);
         ignore (!values#put ((EntryData.getInstance ())#eNABLE, enable));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
         let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
@@ -568,7 +569,7 @@ class user () =
     method validateSession : 'any1. 'any1 -> unit = fun (weblisketSession) ->
         let weblisketSession = Obj.repr weblisketSession in
         begin
-        ignore ((Obj.magic weblisketSession)#setAuthenticated ());
+        ignore ((Obj.magic weblisketSession)#setAuthenticated_j0 ());
         ignore ((Obj.magic weblisketSession)#setRole ((self#getRole ())));
         ignore ((Obj.magic weblisketSession)#setUserName ((self#getUserName ())))
         end [@@warning "-20"]
@@ -604,9 +605,9 @@ class user () =
         end [@@warning "-20"]
     
 
-    method getUserConfigurationInterface () : UserConfigurationInterface.userConfigurationInterface =
+    method getUserConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (userConfigurationInterface :> UserConfigurationInterface.userConfigurationInterface)
+        (Obj.magic (userConfigurationInterface))
         end
     
 
@@ -643,11 +644,21 @@ class user () =
         permissions <- "";
         ();
         ();
-        userConfigurationInterface <- (UserConfigurationInterfaceFactory.getInstance ());
+        userConfigurationInterface <- (UserConfigurationInterfaceFactory.getInstance_j0 ());
         password <- (new Password.password ((StringUtil.getInstance ())#eMPTY_STRING))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "User" (fun arguments -> Obj.repr (new user (Obj.obj arguments)))
+let new_user_1_HttpServletRequest (request) =
+  let self = new user () in
+        (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
+        self#set_userConfigurationInterface ((UserConfigurationInterfaceFactory.getInstance_j1 ((self#getRole ()))));
+  self [@@warning "-26-27"]
+let new_user_1_HashMap ((userHashMap : java_hash_map)) =
+  let self = new user () in
+        (self#getFormData (userHashMap));
+        self#set_userConfigurationInterface ((UserConfigurationInterfaceFactory.getInstance_j1 ((self#getRole ()))));
+  self [@@warning "-26-27"]
 
 

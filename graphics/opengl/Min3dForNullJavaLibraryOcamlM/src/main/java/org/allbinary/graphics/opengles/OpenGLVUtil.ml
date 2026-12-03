@@ -16,6 +16,7 @@
 (* package org.allbinary.graphics.opengles *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class openGLVUtil () =
   object
@@ -32,9 +33,9 @@ let instance = (new openGLVUtil ())
 let get_instance () = instance
 let () = java_register_static "OpenGLVUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "OpenGLVUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

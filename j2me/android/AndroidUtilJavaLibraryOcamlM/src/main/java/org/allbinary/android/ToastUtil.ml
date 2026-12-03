@@ -16,12 +16,11 @@ class toastUtil () =
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
 
-    method makeToast : 'any1 'any2. 'any1 * 'any2 * string * int -> unit = fun (view, context, (message : string), (time : int)) ->
+    method makeToast : 'any1 'any2. 'any1 * 'any2 * string * int -> unit = fun (view, context_arg, (message : string), (time_arg : int)) ->
         let view = Obj.repr view in
-        let context = Obj.repr context in
+        let context_arg = Obj.repr context_arg in
         begin
-        (* Java nested class MakeToast: move it to its own module *) ();
-        ignore ((Obj.magic view)#post ((new MakeToast.makeToast (message))))
+        ignore ((Obj.magic view)#post ((new MakeToast.makeToast ((Obj.magic context_arg), message, time_arg))))
         end [@@warning "-20"]
 
     initializer
@@ -36,9 +35,9 @@ let instance = (new toastUtil ())
 let get_instance () = instance
 let () = java_register_static "ToastUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ToastUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

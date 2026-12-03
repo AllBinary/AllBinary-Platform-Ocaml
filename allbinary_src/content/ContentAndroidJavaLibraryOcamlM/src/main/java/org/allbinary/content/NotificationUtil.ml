@@ -54,7 +54,7 @@ class notificationUtil () =
         let pendingIntent : Obj.t ref = ref ((Obj.repr (PendingIntent.getActivity ((Obj.magic !context), 0, (Obj.magic !intent), (if (!sDK_VERSION > 22) then !fLAG_IMMUTABLE else 0))))) in ();
         if (notificationBuilder == (Obj.magic 0)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#eXCEPTION, self, !commonStrings#nOT_IMPLEMENTED));
+            ignore ((Obj.magic logUtil)#putF (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#nOT_IMPLEMENTED));
             raise (Java_return (Obj.repr (())))
         end;
         ignore (notificationBuilder#build ((Obj.magic !context), (Obj.magic command), message, !integer, (Obj.magic !pendingIntent)))
@@ -69,7 +69,7 @@ class notificationUtil () =
         ();
         let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();
         if (!sDK_VERSION > 22) then begin
-            notificationBuilder <- (new NotificationBuilderAPI23.notificationBuilderAPI23 ())
+            notificationBuilder <- ((new NotificationBuilderAPI23.notificationBuilderAPI23 ()) :> NotificationBuilder.notificationBuilder)
         end else begin
             notificationBuilder <- (NotificationBuilder.get_nULL_NOTIFICATION_BUILDER ())
         end
@@ -81,9 +81,9 @@ let sINGLETON = (new notificationUtil ())
 let get_sINGLETON () = sINGLETON
 let () = java_register_static "NotificationUtil.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        sINGLETON
+        (Obj.magic (sINGLETON))
         end
 let () = java_register_static "NotificationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

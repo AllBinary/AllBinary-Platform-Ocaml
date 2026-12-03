@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 class virtual adminConfigurationInterface =
   object
     method virtual write : unit -> unit
-    method virtual getContextConfigurationInterface : unit -> ContextConfigurationInterface.contextConfigurationInterface
+    method virtual getContextConfigurationInterface : 'return . unit -> 'return
     method virtual setContextConfigurationInterface : 'any1 . 'any1 -> unit
   end
 

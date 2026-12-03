@@ -38,7 +38,14 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PaymentTypeUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "PaymentTypeUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class paymentTypeUtil () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -86,8 +93,8 @@ class paymentTypeUtil () =
 
     method initDefault ((storeName : string)) : unit =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pAYMENT)) then begin
-            ignore ((Obj.magic logUtil)#putF (("initDefault Payment: " ^ defaultName), self, "initDefault"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+            ignore ((Obj.magic logUtil)#putF (("initDefault Payment: " ^ defaultName), (Obj.magic self), "initDefault"))
         end;
         if ((StringValidationUtil.getInstance ())#isEmpty (defaultName)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -98,14 +105,14 @@ class paymentTypeUtil () =
             ignore (!stringBuffer#append (pAYMENTGATEWAYFILEPATHSTRING));
             let abPath : AbPath.abPath ref = ref (((Obj.magic (new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), sHIPPINGMETHODSFILENAME))) :> AbPath.abPath)) in ();
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get (!abPath))) in ();
-            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create (!data)))) in ();
+            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!data)))) in ();
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((PaymentGatewaysData.get_nAME ()))))) in ();
             for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
                 let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
                 let defaultPaymentGatewayNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#dEFAULT, ((Obj.magic !node)#getChildNodes ()))))) in ();
-                let defaultPaymentGatewayNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue ((Obj.magic !defaultPaymentGatewayNode)))) in ();
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pAYMENT)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("DefaultPaymentGatewayNodeValue: " ^ !defaultPaymentGatewayNodeValue), self, "initDefault"))
+                let defaultPaymentGatewayNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !defaultPaymentGatewayNode)))) in ();
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("DefaultPaymentGatewayNodeValue: " ^ !defaultPaymentGatewayNodeValue), (Obj.magic self), "initDefault"))
                 end;
                 if (not ((StringValidationUtil.getInstance ())#isEmpty (!defaultPaymentGatewayNodeValue))) then begin
                     defaultName <- !defaultPaymentGatewayNodeValue
@@ -118,8 +125,8 @@ class paymentTypeUtil () =
     method getDefault : 'return. string -> 'return = fun ((storeName : string)) ->
         try
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pAYMENT)) then begin
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, "getDefault"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getDefault"))
         end;
         (self#initDefault (storeName));
         if (not ((StringValidationUtil.getInstance ())#isEmpty (defaultName))) then begin
@@ -137,7 +144,7 @@ class paymentTypeUtil () =
         end [@@warning "-20"]
     
 
-    method difference : 'any1. 'any1 -> BasicArrayList.basicArrayList = fun (a_PaymentTypeVector) ->
+    method difference : 'any1 'return. 'any1 -> 'return = fun (a_PaymentTypeVector) ->
         let a_PaymentTypeVector = Obj.repr a_PaymentTypeVector in
         begin
         let diff : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -148,7 +155,7 @@ class paymentTypeUtil () =
                 ignore (!diff#add ((Obj.magic !paymentType)))
             end
         done;
-        (!diff :> BasicArrayList.basicArrayList)
+        (Obj.magic (!diff))
         end [@@warning "-20"]
 
     initializer
@@ -180,15 +187,13 @@ class paymentTypeUtil () =
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentTypeUtil" (fun arguments -> Obj.repr (new paymentTypeUtil (Obj.obj arguments)))
 
-let instance = (new paymentTypeUtil ())
-let get_instance () = instance
-let () = java_register_static "PaymentTypeUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "PaymentTypeUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new paymentTypeUtil ())))
 
 let () =
         begin

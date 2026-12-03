@@ -35,7 +35,7 @@ class storeFrontInventoryStatisticsView ((storeFrontInventoryStatisticsInterface
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((storeFrontInventoryStatisticsInterface#toHashMap ()) :> java_hash_map)) in ();
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (StoreFrontInventoryStatisticsData.getInstance ())#nAME, !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (StoreFrontInventoryStatisticsData.getInstance ())#nAME, !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 

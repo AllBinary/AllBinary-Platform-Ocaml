@@ -30,14 +30,14 @@ class initInfo2 () =
     method isTestHtmlPathValid : 'any1. 'any1 -> bool = fun (value) ->
         let value = Obj.repr value in
         begin
-        (directory#create ((Obj.magic value)))
+        (directory#create_j1_AbPath ((Obj.magic value)))
         end [@@warning "-20"]
     
 
     method isMainPathValid : 'any1. 'any1 -> bool = fun (value) ->
         let value = Obj.repr value in
         begin
-        (directory#create ((Obj.magic value)))
+        (directory#create_j1_AbPath ((Obj.magic value)))
         end [@@warning "-20"]
 
     initializer
@@ -52,9 +52,9 @@ let instance = (new initInfo2 ())
 let get_instance () = instance
 let () = java_register_static "InitInfo2.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "InitInfo2.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

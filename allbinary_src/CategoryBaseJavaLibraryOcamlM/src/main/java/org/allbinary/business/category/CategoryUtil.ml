@@ -46,7 +46,7 @@ and getNameFromNode : 'any1. 'any1 -> string = fun (node) ->
         end else begin
             let labelNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((CategoryData.getInstance ())#lABEL, ((Obj.magic node)#getChildNodes ()))))) in ();
             if ((Obj.magic !labelNode) != (Obj.magic 0)) then begin
-                raise (Java_return (Obj.repr ((DomNodeHelper.getTextNodeValue ((Obj.magic !labelNode))))))
+                raise (Java_return (Obj.repr ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !labelNode))))))
             end
         end;
         (StringUtil.getInstance ())#eMPTY_STRING

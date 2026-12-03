@@ -23,7 +23,7 @@ class rTSLayerFormFactory () =
   object
     
 
-    method getInstance : 'any1. 'any1 -> ScrollSelectionForm.scrollSelectionForm = fun (_rtsLayer) ->
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (_rtsLayer) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]

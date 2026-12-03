@@ -62,7 +62,7 @@ class basicRandomAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gam
                 i_random <- (myRandomFactory#getAbsoluteNextInt ((inputProbability#getMax ())));
                 let size : int ref = ref ((Array.length keyArray)) in ();
                 let likelyhoodIntegerKeyArray : int array ref = ref ((Obj.magic 0)) in ();
-                for index = 0 to !size - 1 do
+                (try for index = 0 to !size - 1 do
                     let key : int ref = ref (keyArray.(index)) in ();
                     likelyhoodIntegerKeyArray := !likelyhoodIntegerArray.(!key);
                     if (((Array.length !likelyhoodIntegerArray) >= !key) && (!likelyhoodIntegerKeyArray.(0) != (Obj.magic 0))) then begin
@@ -71,7 +71,7 @@ class basicRandomAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gam
                             raise Java_break
                         end
                     end
-                done
+                done with Java_break -> ())
             end;
             ignore (visitor#visit ((Obj.magic self)))
         end

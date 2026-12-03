@@ -51,10 +51,19 @@ class abFileSystem () =
         end
     
 
-    (* Java overload readAsString(String) is not converted: OCaml has one method per name *)
+    method readAsString_j1 ((fileName : string)) : string =
+        begin
+        let bytes : int array ref = ref ((Array.make (1000000) 0)) in ();
+        (self#readAsString_j2 (fileName, !bytes))
+        end
     
 
     method readAsString ((_fileName : string), (_bytes : int array)) : string =
+        begin
+        (StringUtil.getInstance ())#eMPTY_STRING
+        end
+
+    method readAsString_j2 ((_fileName : string), (_bytes : int array)) : string =
         begin
         (StringUtil.getInstance ())#eMPTY_STRING
         end

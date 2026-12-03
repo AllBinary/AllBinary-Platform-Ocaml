@@ -38,6 +38,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
+(* import java.awt.event.KeyEvent *)
+(* import java.awt.event.MouseEvent *)
 
 let rECT : string = "rect"
 let get_rECT () = rECT
@@ -58,6 +60,7 @@ let item : int ref = ref (0)
 let get_item () = !item
 let set_item value' = item := value'
 let () = java_register_static "LinesGraphicItem.get_item" (fun _ -> Obj.repr (get_item ()))
+let () = java_register_static "LinesGraphicItem.set_item" (fun value' -> set_item (Obj.obj value'); Obj.repr ())
 let nAME : string = "Line Tool"
 let get_nAME () = nAME
 let () = java_register_static "LinesGraphicItem.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
@@ -109,11 +112,11 @@ class linesGraphicItem () =
 
     method init () : unit =
         begin
-        treeNode <- Obj.repr ((new DefaultMutableTreeNode.defaultMutableTreeNode (((Obj.magic (java_call_static "PointsDomUtil.getInstance" (Obj.repr ())))#lINES + !item))));
+        treeNode <- Obj.repr ((new DefaultMutableTreeNode.defaultMutableTreeNode (((Obj.magic (java_call_static "PointsDomUtil.getInstance" (Obj.repr ())))#lINES ^ java_string_of (Obj.repr (!item))))));
         item := !item + 1;
         ignore ((Obj.magic points)#init ());
-        pointTreeNodeVector <- (new BasicArrayListD.basicArrayListD ());
-        fulcrumPoint <- ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (0, 0))
+        pointTreeNodeVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+        fulcrumPoint <- ((PointFactory.getInstance ())#createXY (0, 0))
         end
     
 
@@ -170,7 +173,7 @@ class linesGraphicItem () =
         end
     
 
-    method addPoint : 'any1. 'any1 -> unit = fun (pointNodes) ->
+    method addPoint_j1_NodeList : 'any1. 'any1 -> unit = fun (pointNodes) ->
         let pointNodes = Obj.repr pointNodes in
         begin
         let list : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getWithoutTextNodes ((Obj.magic pointNodes))) :> BasicArrayList.basicArrayList)) in ();
@@ -180,15 +183,31 @@ class linesGraphicItem () =
         let yNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList ((PositionStrings.getInstance ())#y, !list)))) in ();
         let yTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !yNode)#getFirstChild ()))) in ();
         let yInteger : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic !yTextNode)#getNodeValue ())))))) in ();
-        let point : GPoint.gPoint ref = ref ((((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (!xInteger, !yInteger)) :> GPoint.gPoint)) in ();
-        (self#addPoint (!point))
+        let point : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (!xInteger, !yInteger)) :> GPoint.gPoint)) in ();
+        (self#addPoint_j1_GPoint (!point))
         end [@@warning "-20"]
     
 
-    (* Java overload addPoint(GPoint) is not converted: OCaml has one method per name *)
+    method addPoint : 'any1. 'any1 -> unit = fun (point) ->
+        let point = Obj.repr point in
+        begin
+        ignore (((Obj.magic points)#getPoints ())#add ((Obj.magic point)));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (Obj.magic point))), (Obj.magic self), "addPoint"));
+        ignore (pointTreeNodeVector#add ((new DefaultMutableTreeNode.defaultMutableTreeNode ((java_string_of (Obj.repr (Obj.magic point)))))));
+        ignore ((Obj.magic treeNode)#add ((Obj.magic (pointTreeNodeVector#get (((pointTreeNodeVector#size ()) - 1))))))
+        end [@@warning "-20"]
+
+    method addPoint_j1_GPoint : 'any1. 'any1 -> unit = fun (point) ->
+        let point = Obj.repr point in
+        begin
+        ignore (((Obj.magic points)#getPoints ())#add ((Obj.magic point)));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (Obj.magic point))), (Obj.magic self), "addPoint"));
+        ignore (pointTreeNodeVector#add ((new DefaultMutableTreeNode.defaultMutableTreeNode ((java_string_of (Obj.repr (Obj.magic point)))))));
+        ignore ((Obj.magic treeNode)#add ((Obj.magic (pointTreeNodeVector#get (((pointTreeNodeVector#size ()) - 1))))))
+        end [@@warning "-20"]
     
 
-    method removePoint () : GPoint.gPoint =
+    method removePoint : 'return. unit -> 'return = fun () ->
         begin
         let point : GPoint.gPoint ref = ref (((Obj.magic 0) :> GPoint.gPoint)) in ();
         if (((Obj.magic points)#getSize ()) > 0) then begin
@@ -200,7 +219,7 @@ class linesGraphicItem () =
                 ignore (pointTreeNodeVector#remove (!index))
             end
         end;
-        (!point :> GPoint.gPoint)
+        (Obj.magic (!point))
         end
     
 
@@ -229,7 +248,7 @@ class linesGraphicItem () =
         for index = 0 to !size - 1 do
             let point : GPoint.gPoint ref = ref (((Obj.magic ((Obj.magic list)#get (index))) :> GPoint.gPoint)) in ();
             if (!point != (Obj.magic 0)) then begin
-                ignore (((Obj.magic points)#getPoints ())#add (((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY ((!point#getX ()), (!point#getY ())))));
+                ignore (((Obj.magic points)#getPoints ())#add (((PointFactory.getInstance ())#createXY ((!point#getX ()), (!point#getY ())))));
                 ignore (pointTreeNodeVector#add ((new DefaultMutableTreeNode.defaultMutableTreeNode ((java_string_of (Obj.repr !point))))));
                 ignore ((Obj.magic treeNode)#add ((Obj.magic (pointTreeNodeVector#get (((pointTreeNodeVector#size ()) - 1))))))
             end
@@ -270,7 +289,7 @@ class linesGraphicItem () =
             if ((self#isActive ()) && (currentMousePoint != (Obj.magic 0))) then begin
                 ignore (((Obj.magic points)#getPoints ())#add (currentMousePoint))
             end;
-            let tempPointVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (java_call_static "PointsUtil.getInstance" (Obj.repr ())))#doTransforms (((Obj.magic points)#getPoints ()), canvasAngle, ((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (((Obj.magic dimension)#getWidth ()), ((Obj.magic dimension)#getHeight ()))))) :> BasicArrayList.basicArrayList)) in ();
+            let tempPointVector : BasicArrayList.basicArrayList ref = ref ((((PointsUtil.getInstance ())#doTransforms (((Obj.magic points)#getPoints ()), canvasAngle, ((PointFactory.getInstance ())#createXY (((Obj.magic dimension)#getWidth ()), ((Obj.magic dimension)#getHeight ()))))) :> BasicArrayList.basicArrayList)) in ();
             if ((self#isActive ()) && (currentMousePoint != (Obj.magic 0))) then begin
                 currentMousePoint <- (Obj.magic (((Obj.magic points)#getPoints ())#removeAt ((((Obj.magic points)#getSize ()) - 1))))
             end;
@@ -285,7 +304,7 @@ class linesGraphicItem () =
                 firstPoint := !secondPoint
             done
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "mouseMoved", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "mouseMoved", e))
         end)
         end [@@warning "-20"]
     
@@ -333,18 +352,18 @@ class linesGraphicItem () =
         let mouseEvent = Obj.repr mouseEvent in
         begin
         (try
-            let mousePoint : GPoint.gPoint ref = ref ((((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (((Obj.magic mouseEvent)#getPoint ())#x, ((Obj.magic mouseEvent)#getPoint ())#y)) :> GPoint.gPoint)) in ();
+            let mousePoint : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (((Obj.magic mouseEvent)#getPoint ())#x, ((Obj.magic mouseEvent)#getPoint ())#y)) :> GPoint.gPoint)) in ();
             if ((Obj.repr ((((Obj.magic mouseEvent)#getModifiers ()) land (Obj.magic mouseEvent)#bUTTON1_MASK))) == (Obj.repr (Obj.magic mouseEvent)#bUTTON1_MASK)) then begin
-                let point : GPoint.gPoint ref = ref ((((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (((!mousePoint#getX ()) / x), ((!mousePoint#getY ()) / y))) :> GPoint.gPoint)) in ();
+                let point : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (((!mousePoint#getX ()) / x), ((!mousePoint#getY ()) / y))) :> GPoint.gPoint)) in ();
                 ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus (("Line Point Added: " ^ (java_string_of (Obj.repr !point)))));
-                (self#addPoint (!point))
+                (self#addPoint_j1_GPoint (!point))
             end else if ((Obj.repr ((((Obj.magic mouseEvent)#getModifiers ()) land (Obj.magic mouseEvent)#bUTTON3_MASK))) == (Obj.repr (Obj.magic mouseEvent)#bUTTON3_MASK)) then begin
                 ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Line Point Removed"));
                 ignore (self#removePoint ())
             end;
             currentMousePoint <- !mousePoint
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "mouseMoved", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "mouseMoved", e))
         end)
         end [@@warning "-20"]
     
@@ -383,11 +402,11 @@ class linesGraphicItem () =
         let mouseEvent = Obj.repr mouseEvent in
         begin
         (try
-            let mousePoint : GPoint.gPoint ref = ref ((((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (((Obj.magic mouseEvent)#getPoint ())#x, ((Obj.magic mouseEvent)#getPoint ())#y)) :> GPoint.gPoint)) in ();
-            let point : GPoint.gPoint ref = ref ((((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (((!mousePoint#getX ()) / x), ((!mousePoint#getY ()) / y))) :> GPoint.gPoint)) in ();
+            let mousePoint : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (((Obj.magic mouseEvent)#getPoint ())#x, ((Obj.magic mouseEvent)#getPoint ())#y)) :> GPoint.gPoint)) in ();
+            let point : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (((!mousePoint#getX ()) / x), ((!mousePoint#getY ()) / y))) :> GPoint.gPoint)) in ();
             currentMousePoint <- !point
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "mouseMoved", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "mouseMoved", e))
         end)
         end [@@warning "-20"]
     
@@ -401,16 +420,16 @@ class linesGraphicItem () =
                 ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Deactivated"));
                 (self#deactivate ())
             end else if (!keyCode = (Obj.magic keyEvent)#vK_UP) then begin
-                (self#translate (0, (-1)))
+                (self#translate (0, (- 1)))
             end else if (!keyCode = (Obj.magic keyEvent)#vK_DOWN) then begin
                 (self#translate (0, 1))
             end else if (!keyCode = (Obj.magic keyEvent)#vK_LEFT) then begin
-                (self#translate ((-1), 0))
+                (self#translate ((- 1), 0))
             end else if (!keyCode = (Obj.magic keyEvent)#vK_RIGHT) then begin
                 (self#translate (1, 0))
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, gameInputStrings#kEY_PRESSED, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), gameInputStrings#kEY_PRESSED, e))
         end)
         end [@@warning "-20"]
     
@@ -437,7 +456,7 @@ class linesGraphicItem () =
         fulcrumPoint <- ((Obj.magic 0) :> GPoint.gPoint);
         active <- false;
         theta <- 0.;
-        color <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (((BasicColorFactory.getInstance ())#wHITE#intValue ()))))));
+        color <- (Obj.repr (new Color.color ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE)))));
         ();
         ();
         points <- Obj.repr ((new Points.points ()));
@@ -445,11 +464,33 @@ class linesGraphicItem () =
             (self#init ());
             active <- true
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "LinesGraphicItem" (fun arguments -> Obj.repr (new linesGraphicItem (Obj.obj arguments)))
+let rec new_linesGraphicItem_1 (linesNode) =
+  let self = new linesGraphicItem () in
+        self#set_points ((new Points.points ()));
+        (self#init ());
+        self#set_active (false);
+        let lineNodes : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getWithoutTextNodes ((linesNode#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+        let numberOfLines : int ref = ref ((!lineNodes#size ())) in ();
+        for index = 0 to !numberOfLines - 1 do
+            let lineNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!lineNodes#get (index))))) in ();
+            let pointNodes : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getWithoutTextNodes (((Obj.magic !lineNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            let pointOneNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList ((Obj.magic (java_call_static "PointsDomUtil.getInstance" (Obj.repr ())))#pOINTONE, !pointNodes)))) in ();
+            (self#addPoint (((Obj.magic !pointOneNode)#getChildNodes ())));
+            if (index = (!numberOfLines - 1)) then begin
+                let pointTwoNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList ((Obj.magic (java_call_static "PointsDomUtil.getInstance" (Obj.repr ())))#pOINTTWO, !pointNodes)))) in ();
+                (self#addPoint (((Obj.magic !pointTwoNode)#getChildNodes ())))
+            end
+        done;
+        if (!numberOfLines = 0) then begin
+            raise (Failure ("Lines node does not contain a line"))
+        end;
+  self
+let () = java_register_constructor "LinesGraphicItem:1" (fun arguments -> Obj.repr (new_linesGraphicItem_1 (Obj.obj arguments)))
 
 

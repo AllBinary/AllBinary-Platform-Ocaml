@@ -20,10 +20,12 @@ open Allbinary_java [@@warning "-33"]
 (* import java.lang.reflect.Method *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeWorkFlowWrapper ((anyType : Obj.t)) =
   object (self)
-    inherit WorkFlowWrapper.workFlowWrapper (anyType)
+    inherit WorkFlowWrapper.workFlowWrapper ((Obj.repr (anyType)))
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -39,9 +41,9 @@ class storeWorkFlowWrapper ((anyType : Obj.t)) =
             !result
         with e -> begin
             let error : string ref = ref ("Reflection Exception") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "getStoreName()", e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getStoreName()", e))
             end;
             raise (Failure (!error))
         end)

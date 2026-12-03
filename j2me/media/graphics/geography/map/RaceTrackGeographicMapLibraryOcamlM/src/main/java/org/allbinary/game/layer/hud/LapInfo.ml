@@ -81,9 +81,10 @@ class lapInfo ((totalLaps_arg : int)) =
   end
 let () = java_register_constructor "LapInfo" (fun arguments -> Obj.repr (new lapInfo (Obj.obj arguments)))
 
-let nULL_LAP_INFO = ref ((new lapInfo ((-1))))
+let nULL_LAP_INFO = ref ((new lapInfo ((- 1))))
 let get_nULL_LAP_INFO () = !nULL_LAP_INFO
 let set_nULL_LAP_INFO value' = nULL_LAP_INFO := value'
 let () = java_register_static "LapInfo.get_nULL_LAP_INFO" (fun _ -> Obj.repr (get_nULL_LAP_INFO ()))
+let () = java_register_static "LapInfo.set_nULL_LAP_INFO" (fun value' -> set_nULL_LAP_INFO (Obj.obj value'); Obj.repr ())
 
 

@@ -90,16 +90,16 @@ class gLUtil () =
         let cosA : float ref = ref ((Float.cos (!angleRad))) in ();
         let sinA : float ref = ref ((Float.sin (!angleRad))) in ();
         let i : int ref = ref (0) in ();
-        while (i < (Array.length uvs)) do
-            let u : float ref = ref (uvs.(i)) in ();
-            let v : float ref = ref (uvs.((i + 1))) in ();
+        while (!i < (Array.length uvs)) do
+            let u : float ref = ref (uvs.(!i)) in ();
+            let v : float ref = ref (uvs.((!i + 1))) in ();
             let du : float ref = ref ((!u -. pivotU)) in ();
             let dv : float ref = ref ((!v -. pivotV)) in ();
             let ru : float ref = ref (((((!du *. !cosA) -. (!dv *. !sinA))) +. pivotU)) in ();
             let rv : float ref = ref (((((!du *. !sinA) +. (!dv *. !cosA))) +. pivotV)) in ();
-            uvs.(i) <- !ru;
-            uvs.((i + 1)) <- !rv;
-            i <- (i + 2)
+            uvs.(!i) <- !ru;
+            uvs.((!i + 1)) <- !rv;
+            i := (!i + 2)
         done
         end
 
@@ -116,9 +116,9 @@ let instance = (new gLUtil ())
 let get_instance () = instance
 let () = java_register_static "GLUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "GLUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

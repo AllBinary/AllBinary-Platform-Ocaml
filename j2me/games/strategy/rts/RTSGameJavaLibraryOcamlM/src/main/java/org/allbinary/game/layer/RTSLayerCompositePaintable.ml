@@ -47,12 +47,12 @@ class rTSLayerCompositePaintable (upgradableRTSLayerHudPaintable_arg) =
         let rtsLayer = Obj.repr rtsLayer in
         begin
         if ((Obj.magic rtsLayer)#isUpgradeable ()) then begin
-            (self#setUpgradeCost ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (uPGRADE))#appendint ((java_to_int (Obj.repr (((Obj.magic rtsLayer)#getUpgradeCost ()))))))))))
+            (self#setUpgradeCost ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (uPGRADE))#appendint (((Obj.magic rtsLayer)#getUpgradeCost ())))))))
         end else begin
             (self#setUpgradeCost ((StringUtil.getInstance ())#eMPTY_STRING))
         end;
         if ((Obj.magic rtsLayer)#isDowngradeable ()) then begin
-            (self#setDownGradeCost ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (dOWNGRADE))#appendint ((java_to_int (Obj.repr (((Obj.magic rtsLayer)#getDowngradeCost ()))))))))))
+            (self#setDownGradeCost ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (dOWNGRADE))#appendint (((Obj.magic rtsLayer)#getDowngradeCost ())))))))
         end else begin
             (self#setDownGradeCost ((StringUtil.getInstance ())#eMPTY_STRING))
         end

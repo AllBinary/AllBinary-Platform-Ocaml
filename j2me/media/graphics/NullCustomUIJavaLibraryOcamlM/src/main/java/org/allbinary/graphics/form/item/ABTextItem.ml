@@ -8,7 +8,7 @@ open Allbinary_java [@@warning "-33"]
 
 class aBTextItem ((label : string), (_layout : int), (_altText : string), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object
-    inherit CustomCustomItem.customCustomItem (label, backgroundBasicColor, foregroundBasicColor) as super
+    inherit AllBinaryCustomCustomItem.allBinaryCustomCustomItem (label, backgroundBasicColor, foregroundBasicColor) as super
     
     
 

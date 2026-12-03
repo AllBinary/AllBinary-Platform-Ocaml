@@ -40,13 +40,13 @@ class androidMediaPlayerWrapperListener ((androidMediaPlayerWrapper_arg : Androi
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         androidMediaPlayerWrapper <- ((AndroidMediaPlayerWrapper.get_nULL_ANDROID_MEDIA_PLAYER_WRAPPER ()) :> AndroidMediaPlayerWrapper.androidMediaPlayerWrapper);
-        mOnBufferingUpdateListener <- (Obj.repr (new AndroidMediaPlayerOnBufferingUpdateListener.androidMediaPlayerOnBufferingUpdateListener (self)));
-        mOnPreparedListener <- (Obj.repr (new AndroidMediaPlayerOnPreparedListener.androidMediaPlayerOnPreparedListener (self)));
-        mOnErrorListener <- (Obj.repr (new AndroidMediaPlayerOnErrorListener.androidMediaPlayerOnErrorListener (self)));
-        mOnCompletionListener <- (Obj.repr (new AndroidMediaPlayerOnCompletionListener.androidMediaPlayerOnCompletionListener (self)));
+        mOnBufferingUpdateListener <- (Obj.repr (new AndroidMediaPlayerOnBufferingUpdateListener.androidMediaPlayerOnBufferingUpdateListener (Obj.repr self) ((Obj.magic self))));
+        mOnPreparedListener <- (Obj.repr (new AndroidMediaPlayerOnPreparedListener.androidMediaPlayerOnPreparedListener (Obj.repr self) ((Obj.magic self))));
+        mOnErrorListener <- (Obj.repr (new AndroidMediaPlayerOnErrorListener.androidMediaPlayerOnErrorListener (Obj.repr self) ((Obj.magic self))));
+        mOnCompletionListener <- (Obj.repr (new AndroidMediaPlayerOnCompletionListener.androidMediaPlayerOnCompletionListener (Obj.repr self) ((Obj.magic self))));
         ();
         (try
-            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
             androidMediaPlayerWrapper <- androidMediaPlayerWrapper_arg;
             let mediaPlayer : Obj.t ref = ref ((Obj.repr (androidMediaPlayerWrapper_arg#getMediaPlayer ()))) in ();
             ignore ((Obj.magic !mediaPlayer)#setOnCompletionListener ((Obj.magic mOnCompletionListener)));
@@ -54,7 +54,7 @@ class androidMediaPlayerWrapperListener ((androidMediaPlayerWrapper_arg : Androi
             ignore ((Obj.magic !mediaPlayer)#setOnPreparedListener ((Obj.magic mOnPreparedListener)));
             ignore ((Obj.magic !mediaPlayer)#setOnErrorListener ((Obj.magic mOnErrorListener)))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]

@@ -27,7 +27,7 @@ class imageJ2SEUtil () =
 
     initializer
       begin
-        tRANSPARENT_COLOR <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (0, 0, 0, 0)))));
+        tRANSPARENT_COLOR <- (Obj.repr (new Color.color (0, 0, 0, 0)));
         ()
       end
   end [@@warning "-20"]
@@ -37,9 +37,9 @@ let instance = (new imageJ2SEUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageJ2SEUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageJ2SEUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

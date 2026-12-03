@@ -1178,7 +1178,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         end [@@warning "-7-20"]
     
 
-    method draw : 'any1. 'any1 -> unit = fun (graphics) ->
+    method draw_j1_Graphics : 'any1. 'any1 -> unit = fun (graphics) ->
         let graphics = Obj.repr graphics in
         begin
         ignore (colorFillPaintable#paint ((Obj.magic graphics)));
@@ -1199,7 +1199,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         ignore (myFontProcessor#process ((Obj.magic graphics)));
         ignore (baseGameStatistics#nextRefresh ());
-        (self#draw ((Obj.magic graphics)));
+        (self#draw_j1_Graphics ((Obj.magic graphics)));
         ignore (menuPaintable#paint ((Obj.magic graphics)));
         ignore (progressPaintable#paint ((Obj.magic graphics)))
         end [@@warning "-7-20"]
@@ -1340,7 +1340,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         end else begin
             if (!features#isDefault (openGLFeatureFactory#oPENGL)) then begin
                 let openGLImageSpecificFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "OpenGLImageSpecificFactory.getInstance" (Obj.repr ()))))) in ();
-                while (Obj.magic !openGLImageSpecificFactory)#updating do
+                while (Obj.magic (Obj.magic !openGLImageSpecificFactory))#updating do
                     ignore (Unix.sleepf (Float.of_int (yIELD_SLEEP) /. 1000.0))
                 done
             end

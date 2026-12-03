@@ -28,7 +28,7 @@ class virtual orderInterface =
     method virtual setUserCancelComments : string -> unit
     method virtual setStoreComments : string -> unit
     method virtual setStoreCancelComments : string -> unit
-    method virtual getBasket : unit -> BasketInterface.basketInterface
+    method virtual getBasket : 'return . unit -> 'return
     method virtual getShippingMethod : unit -> string
     method virtual getPaymentMethod : unit -> string
     method virtual getSpecial : unit -> string

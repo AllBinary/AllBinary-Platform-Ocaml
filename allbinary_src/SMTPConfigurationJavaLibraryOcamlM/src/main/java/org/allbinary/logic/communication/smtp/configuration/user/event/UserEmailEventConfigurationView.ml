@@ -40,14 +40,14 @@ class userEmailEventConfigurationView (node) =
         begin
         let userEmailEventConfigurationMapping : UserEmailEventConfigurationMapping.userEmailEventConfigurationMapping ref = ref (((new UserEmailEventConfigurationMapping.userEmailEventConfigurationMapping ((self#getUserEmailEventConfigurationInterface ()))) :> UserEmailEventConfigurationMapping.userEmailEventConfigurationMapping)) in ();
         let hashMap : java_hash_map ref = ref (((!userEmailEventConfigurationMapping#toHashMap ()) :> java_hash_map)) in ();
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes ((Obj.magic document), (UserEmailEventConfigurationData.get_nAME ()), !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (UserEmailEventConfigurationData.get_nAME ()), !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
     
 
-    method getUserEmailEventConfigurationInterface () : UserEmailEventConfigurationInterface.userEmailEventConfigurationInterface =
+    method getUserEmailEventConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (userEmailEventConfigurationInterface :> UserEmailEventConfigurationInterface.userEmailEventConfigurationInterface)
+        (Obj.magic (userEmailEventConfigurationInterface))
         end
     
 
@@ -63,11 +63,11 @@ class userEmailEventConfigurationView (node) =
         ();
         let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        let name : string ref = ref ((DomNodeHelper.getTextNodeValue ((UserEmailEventConfigurationData.get_nAME ()), (Obj.magic !childNodeList)))) in ();
+        let name : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((UserEmailEventConfigurationData.get_nAME ()), (Obj.magic !childNodeList)))) in ();
         ignore (!hashMap#put ((UserEmailEventConfigurationData.get_nAME ()), !name));
-        let eventListenerClassPath : string ref = ref ((DomNodeHelper.getTextNodeValue ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()), (Obj.magic !childNodeList)))) in ();
+        let eventListenerClassPath : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()), (Obj.magic !childNodeList)))) in ();
         ignore (!hashMap#put ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()), !eventListenerClassPath));
-        (self#setUserEmailEventConfigurationInterface ((Obj.magic (new UserEmailEventConfiguration.userEmailEventConfiguration (!hashMap)))))
+        (self#setUserEmailEventConfigurationInterface ((Obj.magic (UserEmailEventConfiguration.new_userEmailEventConfiguration_1 (!hashMap)))))
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)

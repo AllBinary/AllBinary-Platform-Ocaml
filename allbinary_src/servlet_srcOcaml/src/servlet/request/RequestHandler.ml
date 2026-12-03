@@ -25,13 +25,15 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.control.workflow.WorkFlowInterface *)
 (* import org.allbinary.logic.control.workflow.RequestWorkFlowFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class requestHandler () =
   object (self)
     inherit HttpServlet.httpServlet () as super
-    val mutable logUtil : LogUtil.logUtil = (Obj.magic 0)
-    method logUtil = logUtil
-    method set_logUtil value' = logUtil <- value'
+    val mutable logUtil : Obj.t = Obj.repr 0
+    method logUtil : 'r. 'r = Obj.magic logUtil
+    method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
 
     method init : 'any1. 'any1 -> unit = fun (config) ->
@@ -54,17 +56,17 @@ class requestHandler () =
         (try
             ignore ((Obj.magic response)#setContentType ("text/html"));
             let out : Obj.t ref = ref ((Obj.repr ((Obj.magic response)#getWriter ()))) in ();
-            let workflowInterface : WorkFlowInterface.workFlowInterface ref = ref (((RequestWorkFlowFactory.getInstance ((Obj.magic (Obj.magic request)), (Obj.magic (Obj.magic response)), (self#getServletConfig ()), (self#getServletContext ()))) :> WorkFlowInterface.workFlowInterface)) in ();
+            let workflowInterface : WorkFlowInterface.workFlowInterface ref = ref (((RequestWorkFlowFactory.getInstance_j4 ((Obj.magic (Obj.magic request)), (Obj.magic (Obj.magic response)), (self#getServletConfig ()), (self#getServletContext ()))) :> WorkFlowInterface.workFlowInterface)) in ();
             if (!workflowInterface != (Obj.magic 0)) then begin
                 ignore ((Obj.magic !out)#print ((!workflowInterface#process ())))
             end;
             ignore ((Obj.magic !out)#flush ());
             ignore ((Obj.magic !out)#close ())
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sERVLETERROR)) then begin
-                ignore (logUtil#put ("Servlet LicensingException", self, "processRequest()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sERVLETERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Servlet LicensingException", (Obj.magic self), "processRequest()", e))
             end;
-            ignore ((Obj.magic response)#sendRedirect (abcs#globals#uRLGLOBALS#lICENSEERRORPAGE))
+            ignore ((Obj.magic response)#sendRedirect ((Obj.magic abcs)#globals#uRLGLOBALS#lICENSEERRORPAGE))
         end)
         end [@@warning "-7-20"]
     
@@ -92,10 +94,10 @@ class requestHandler () =
 
     initializer
       begin
-        logUtil <- ((LogUtil.getInstance ()) :> LogUtil.logUtil);
+        logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "RequestHandler" (fun arguments -> Obj.repr (new requestHandler (Obj.obj arguments)))
 
 

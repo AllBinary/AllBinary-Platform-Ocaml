@@ -32,9 +32,9 @@ class appRendererShaderUpdaterFactory () =
     method set_shaderOpenGLProcessorArray value' = shaderOpenGLProcessorArray <- value'
     
 
-    method getTestShaders () : ShaderOpenGLProcessor.shaderOpenGLProcessor array =
+    method getTestShaders : 'return. unit -> 'return = fun () ->
         begin
-        shaderOpenGLProcessorArray
+        (Obj.magic (shaderOpenGLProcessorArray))
         end [@@warning "-7"]
     
 
@@ -57,9 +57,9 @@ let instanceC = (new appRendererShaderUpdaterFactory ())
 let get_instanceC () = instanceC
 let () = java_register_static "AppRendererShaderUpdaterFactory.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "AppRendererShaderUpdaterFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

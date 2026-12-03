@@ -27,7 +27,7 @@ class abXslHelper () =
   object (self)
     
 
-    method translate : 'any1 'any2. 'any1 * 'any2 -> string = fun (xslFile, xmlFile) ->
+    method translate_j2_AbFile_AbFile : 'any1 'any2. 'any1 * 'any2 -> string = fun (xslFile, xmlFile) ->
         let xslFile = Obj.repr xslFile in
         let xmlFile = Obj.repr xmlFile in
         begin
@@ -35,10 +35,33 @@ class abXslHelper () =
         end [@@warning "-20"]
     
 
-    (* Java overload translate(AbPath, AbPath) is not converted: OCaml has one method per name *)
+    method translate_j2_AbPath_AbPath : 'any1 'any2. 'any1 * 'any2 -> string = fun (xslPath, xmlPath) ->
+        let xslPath = Obj.repr xslPath in
+        let xmlPath = Obj.repr xmlPath in
+        begin
+        (self#translate (((Obj.magic xslPath)#getPath ()), ((Obj.magic xmlPath)#getPath ())))
+        end [@@warning "-20"]
     
 
-    (* Java overload translate(String, String) is not converted: OCaml has one method per name *)
+    method translate ((xsltFilePath : string), (xmlFilePath : string)) : string =
+        begin
+        (try
+            let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
+            (java_string_of (Obj.repr ((XslHelper.getInstance ())#translate ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource (xmlFilePath)), (new StreamResult.streamResult (!outputStream))))))
+        with e -> begin
+            raise e
+        end)
+        end
+
+    method translate_j2_String_String ((xsltFilePath : string), (xmlFilePath : string)) : string =
+        begin
+        (try
+            let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
+            (java_string_of (Obj.repr ((XslHelper.getInstance ())#translate ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource (xmlFilePath)), (new StreamResult.streamResult (!outputStream))))))
+        with e -> begin
+            raise e
+        end)
+        end
 
     initializer
       begin
@@ -51,9 +74,9 @@ let instance = (new abXslHelper ())
 let get_instance () = instance
 let () = java_register_static "AbXslHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AbXslHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

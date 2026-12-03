@@ -45,6 +45,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoData *)
 (* import views.admin.inventory.listings.ProductListingFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class staticPagesRequestHelper ((propertiesHashMap : java_hash_map), pageContext) =
   object (self)
@@ -80,8 +82,8 @@ class staticPagesRequestHelper ((propertiesHashMap : java_hash_map), pageContext
     method email () : unit =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Generated Static Pages Notification Email", self, "email"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Generated Static Pages Notification Email", (Obj.magic self), "email"))
             end;
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (storeName)) :> StoreFrontInterface.storeFrontInterface)) in ();
             let adminEmailSubject : string ref = ref ("Generated Static Pages Email Notification") in ();
@@ -95,8 +97,8 @@ class staticPagesRequestHelper ((propertiesHashMap : java_hash_map), pageContext
             ignore (!storeAdminUserEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_sTOREGENERATINGSTATICPAGES ()), !storeAdminEmailInfo));
             ignore (!adminUserEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_sTOREGENERATINGSTATICPAGES ()), !adminEmailInfo))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#eMAILLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, "email", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "email", e))
             end
         end)
         end [@@warning "-7"]
@@ -109,14 +111,14 @@ class staticPagesRequestHelper ((propertiesHashMap : java_hash_map), pageContext
             let searchRequest : SearchRequest.searchRequest ref = ref (((new SearchRequest.searchRequest ((Obj.magic 0), searchParams, xslFile, !contentType, (self#getPropertiesHashMap ()), (self#getPageContext ()))) :> SearchRequest.searchRequest)) in ();
             let success : string ref = ref (((ProductListingFactory.getInstance (!searchRequest))#generateAll (storeName))) in ();
             (self#email ());
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "generateStaticPages()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "generateStaticPages()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to generate staticpages table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "generateStaticPages()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "generateStaticPages()", e))
             end;
             !error
         end)
@@ -128,17 +130,17 @@ class staticPagesRequestHelper ((propertiesHashMap : java_hash_map), pageContext
         (try
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (storeName)) :> StoreFrontInterface.storeFrontInterface)) in ();
             let fromAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((!storeFrontInterface#getTestHtmlPath ()) + (!storeFrontInterface#getStaticPath ())), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-            let toAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ (!storeFrontInterface#getName ())) ^ java_string_of (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR))) ^ java_string_of (Obj.repr ((!storeFrontInterface#getStaticPath ())))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+            let toAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ (!storeFrontInterface#getName ())) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) ^ java_string_of (Obj.repr ((!storeFrontInterface#getStaticPath ())))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
             ignore ((FileUtil.getInstance ())#copy (!fromAbPath, !toAbPath));
             let success : string ref = ref ("Made Public") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "makePublic()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "makePublic()"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to makePublic") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "makePublic()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "makePublic()", e))
             end;
             !error
         end)

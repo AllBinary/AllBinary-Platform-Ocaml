@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual imageProcessorInputCompositeInterface =
   object
-    method virtual getImageProcessorInput : unit -> ImageProcessorInput.imageProcessorInput
+    method virtual getImageProcessorInput : 'return . unit -> 'return
     method virtual setImageProcessorInput : 'any1 . 'any1 -> unit
   end
 

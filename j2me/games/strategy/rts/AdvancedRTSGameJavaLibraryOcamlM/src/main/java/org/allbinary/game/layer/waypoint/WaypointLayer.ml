@@ -40,9 +40,9 @@ let getStaticType () : int =
         end
 
 let () = java_register_static "WaypointLayer.getStaticType" (fun arguments -> Obj.repr (getStaticType (Obj.obj arguments)))
-class waypointLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindingLayerInterface), groupInterface, (rootName : string), (name : string), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), rectangle, (x : int), (y : int)) =
+class waypointLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindingLayerInterface), (groupInterface : Group.group array), (rootName : string), (name : string), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x : int), (y : int)) =
   object (self)
-    inherit AdvancedRTSGameLayer.advancedRTSGameLayer (remoteInfo, parentLayer, (AdvancedRTSProperties.createProperties ()), groupInterface, rootName, name, (new Health.health (1000)), (NullRTSFormInputFactory.getInstance ()), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, (new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ())) as super
+    inherit AdvancedRTSGameLayer.advancedRTSGameLayer (remoteInfo, parentLayer, (AdvancedRTSProperties.createProperties ()), groupInterface, rootName, name, (new Health.health (1000)), (NullRTSFormInputFactory.getInstance ()), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, ((new TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ()) : TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition :> ViewPositionBase.viewPositionBase)) as super
     
     
 
@@ -68,7 +68,7 @@ class waypointLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFi
         (try
             ignore ((self#indexedButShouldBeRotationAnimationInterface)#nextFrame ())
         with e -> begin
-            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, self, "processTick", e))
+            ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "processTick", e))
         end)
         end [@@warning "-7-20"]
     
@@ -89,7 +89,7 @@ class waypointLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFi
         begin
         ignore (super#setDestroyed (destroyed));
         if (self#isDestroyed ()) then begin
-            ignore ((WaypointCellPositionHistory.getInstance ())#removeLayer (self))
+            ignore ((WaypointCellPositionHistory.getInstance ())#removeLayer ((Obj.magic self)))
         end
         end [@@warning "-7"]
     
@@ -110,7 +110,7 @@ class waypointLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFi
         ();
         (* super(...) is the inherit clause *) ();
         ignore (self#setCollidableInferface ((new CollidableWaypointBehavior.collidableWaypointBehavior (true))));
-        ignore ((self#getWaypointBehavior ())#setWaypoint ((new Waypoint.waypoint (self, (AttackSound.getInstance ())))));
+        ignore ((self#getWaypointBehavior ())#setWaypoint ((Obj.obj (java_new "Waypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ())))))));
         ignore (self#setAnimationInterface ((self#indexedButShouldBeRotationAnimationInterface)))
       end
   end

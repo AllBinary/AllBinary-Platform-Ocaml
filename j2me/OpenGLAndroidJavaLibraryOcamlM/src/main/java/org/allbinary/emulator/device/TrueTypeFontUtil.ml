@@ -59,15 +59,15 @@ class trueTypeFontUtil () =
         begin
         (try
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            let file : Obj.t ref = ref ((Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#getFilesDir ()))) in ();
-            let path : string ref = ref ((((Obj.magic !file)#getAbsolutePath ()) + (CanvasStrings.getInstance ())#fONT_ATLAS)) in ();
-            ignore ((Obj.magic logUtil)#putF (!path, self, !commonStrings#cONSTRUCTOR));
-            let fos : Obj.t ref = ref ((Obj.repr (new FileOutputStream.fileOutputStream (!path)))) in ();
+            let file : java_file ref = ref (((((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#getFilesDir ()) :> java_file)) in ();
+            let path : string ref = ref ((java_string_of (Obj.repr ((!file#getAbsolutePath ()))) ^ (CanvasStrings.getInstance ())#fONT_ATLAS)) in ();
+            ignore ((Obj.magic logUtil)#putF (!path, (Obj.magic self), !commonStrings#cONSTRUCTOR));
+            let fos : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (!path))) :> java_file_output_stream)) in ();
             let bitmap : Obj.t ref = ref ((Obj.repr (((Obj.magic ((Obj.magic fontImage)#openGLBitmap#getImage ())))#getBitmap ()))) in ();
-            ignore ((Obj.magic !bitmap)#compress ((Bitmap.get_compressFormat ())#pNG, 100, (Obj.magic !fos)))
+            ignore ((Obj.magic !bitmap)#compress ((Bitmap.get_compressFormat ())#pNG, 100, !fos))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, self, !commonStrings#eXCEPTION, e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#eXCEPTION, e))))
         end)
         end [@@warning "-7"]
     
@@ -90,7 +90,7 @@ class trueTypeFontUtil () =
             let paint : Obj.t ref = ref ((Obj.repr (new Paint.paint ()))) in ();
             ignore ((Obj.magic !paint)#setTypeface ((Obj.magic !typeface)));
             ignore ((Obj.magic !paint)#setTextSize ((float_of_int (realFontSize))));
-            ignore ((Obj.magic !paint)#setAlpha ((java_to_int (Obj.repr ((Obj.magic basicColor)#alpha)))));
+            ignore ((Obj.magic !paint)#setAlpha ((Obj.magic basicColor)#alpha));
             ignore ((Obj.magic !paint)#setColor (((Obj.magic basicColor)#intValue ())));
             let biggestHeight : int ref = ref (0) in ();
             let bounds : Obj.t ref = ref ((Obj.repr (new Rect.rect ()))) in ();
@@ -212,9 +212,9 @@ let instance = (new trueTypeFontUtil ())
 let get_instance () = instance
 let () = java_register_static "TrueTypeFontUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TrueTypeFontUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

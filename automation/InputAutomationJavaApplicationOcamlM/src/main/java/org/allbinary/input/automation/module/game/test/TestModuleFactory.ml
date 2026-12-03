@@ -23,10 +23,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel *)
 (* import org.allbinary.thread.RunnableInterface *)
 
-let nAME : string ref = ref (("Test New Game" ^ java_string_of (Obj.repr ((InputAutomationModuleData.get_mODULE_NAME_END ())))))
+let nAME : string ref = ref (("Test New Game" ^ (InputAutomationModuleData.get_mODULE_NAME_END ())))
 let get_nAME () = !nAME
 let set_nAME value' = nAME := value'
 let () = java_register_static "TestModuleFactory.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let () = java_register_static "TestModuleFactory.set_nAME" (fun value' -> set_nAME (Obj.obj value'); Obj.repr ())
 class testModuleFactory () =
   object
     inherit AbstractInputAutomationFactory.abstractInputAutomationFactory (!nAME, (new BlankModuleConfigurationJPanel.blankModuleConfigurationJPanel ()))

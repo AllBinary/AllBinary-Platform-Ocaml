@@ -9,9 +9,9 @@ open Allbinary_java [@@warning "-33"]
 let getString ((keyCode : int)) : string =
         try
         begin
-        let input : Obj.t ref = ref ((Obj.repr ((InputFactory.getInstance ())#getInstanceById (keyCode)))) in ();
-        if ((Obj.magic !input) != (Obj.magic 0)) then begin
-            raise (Java_return (Obj.repr (((Obj.magic !input)#getName ()))))
+        let input : Input.input ref = ref ((((InputFactory.getInstance ())#getInstanceById (keyCode)) :> Input.input)) in ();
+        if (!input != (Obj.magic 0)) then begin
+            raise (Java_return (Obj.repr ((!input#getName ()))))
         end else begin
             raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
         end
@@ -35,7 +35,7 @@ class androidGameKey ((keyCode : int), (name : string)) =
         ();
         (* super(...) is the inherit clause *) ();
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
-        !inputFactory#inputIntegerArray.((self#getId ())) <- self
+        !inputFactory#inputIntegerArray.((self#getId ())) <- (Obj.magic self)
       end
   end
 let () = java_register_constructor "AndroidGameKey" (fun arguments -> Obj.repr (new androidGameKey (Obj.obj arguments)))

@@ -31,6 +31,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPath *)
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfoHttp (parentViewOfThisTransformInfoInterface) =
   object (self)
@@ -50,8 +52,8 @@ class transformInfoHttp (parentViewOfThisTransformInfoInterface) =
 
     method set ((hashMap : java_hash_map)) : unit =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr hashMap))), self, "set()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr hashMap))), (Obj.magic self), "set()"))
         end;
         let transformInfoData : TransformInfoData.transformInfoData ref = ref (((TransformInfoData.getInstance ()) :> TransformInfoData.transformInfoData)) in ();
         ignore (self#setName ((Obj.magic (hashMap#get (!transformInfoData#nAME)))));
@@ -63,7 +65,7 @@ class transformInfoHttp (parentViewOfThisTransformInfoInterface) =
         if (!stringValidationUtil#isValidRequired (!objectConfigString, 10, (AbSqlData.get_mAXBLOB ()))) then begin
             ignore (self#setObjectConfig (!objectConfigString))
         end else begin
-            ignore (self#setObjectConfig ((java_string_of (Obj.repr (Obj.obj (java_new "TransformInfoObjectConfig" (Obj.repr (self))))))))
+            ignore (self#setObjectConfig ((java_string_of (Obj.repr (Obj.obj (java_new "TransformInfoObjectConfig" (Obj.repr ((Obj.magic self)))))))))
         end;
         if (not (!stringValidationUtil#isEmpty ((Obj.magic (hashMap#get (!transformInfoData#oBJECTCONFIGFILENAME)))))) then begin
             ignore (self#setObjectConfigFile ((Obj.magic (hashMap#get (!transformInfoData#oBJECTCONFIGFILENAME)))))
@@ -72,15 +74,15 @@ class transformInfoHttp (parentViewOfThisTransformInfoInterface) =
         ignore (self#setTemplate ((Obj.magic (hashMap#get (!transformInfoData#tEMPLATE)))));
         ignore (self#setDataFile ((Obj.magic (hashMap#get (!transformInfoData#dATAFILENAME)))));
         ignore (self#setData ((Obj.magic (hashMap#get (!transformInfoData#dATA)))));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERFACTORY)) then begin
-            ignore ((Obj.magic logUtil)#putF ((self#log ()), self, "set()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+            ignore ((Obj.magic logUtil)#putF ((self#log ()), (Obj.magic self), "set()"))
         end
         end [@@warning "-7"]
     
 
-    method getWeblisketSession () : WeblisketSessionInterface.weblisketSessionInterface =
+    method getWeblisketSession : 'return. unit -> 'return = fun () ->
         begin
-        ((abContext#getWeblisketSession ()) :> WeblisketSessionInterface.weblisketSessionInterface)
+        (Obj.magic ((abContext#getWeblisketSession ())))
         end [@@warning "-7"]
     
 
@@ -96,21 +98,21 @@ class transformInfoHttp (parentViewOfThisTransformInfoInterface) =
         end [@@warning "-7"]
     
 
-    method getTemplateFilePath () : AbPath.abPath =
+    method getTemplateFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH), (self#getTemplateFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH), (self#getTemplateFile ())))))
         end [@@warning "-7"]
     
 
-    method getObjectConfigFilePath () : AbPath.abPath =
+    method getObjectConfigFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH), (self#getObjectConfigFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH), (self#getObjectConfigFile ())))))
         end [@@warning "-7"]
     
 
-    method getDataFilePath () : AbPath.abPath =
+    method getDataFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH), (self#getDataFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH), (self#getDataFile ())))))
         end [@@warning "-7"]
 
     initializer

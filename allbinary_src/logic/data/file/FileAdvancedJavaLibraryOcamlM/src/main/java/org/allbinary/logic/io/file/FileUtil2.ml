@@ -37,16 +37,16 @@ class fileUtil2 () =
     
     
 
-    method loadFileAsList : 'any1. 'any1 * int * int array -> BasicArrayList.basicArrayList = fun (file, (max : int), (byteArray1 : int array)) ->
+    method loadFileAsList : 'any1 'return. 'any1 * int * int array -> 'return = fun (file, (max : int), (byteArray1 : int array)) ->
         let file = Obj.repr file in
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         (try
-            inputStream := Obj.repr ((Obj.obj (java_new "AbFileInputStream" (Obj.repr ((Obj.magic file))))))
+            inputStream := Obj.repr ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic file))))))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#aDD, e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#aDD, e))
         end);
-        (((SimpleFileUtil.getInstance ())#loadFileAsList ((Obj.magic !inputStream), max, byteArray1)) :> BasicArrayList.basicArrayList)
+        (Obj.magic (((SimpleFileUtil.getInstance ())#loadFileAsList ((Obj.magic !inputStream), max, byteArray1))))
         end [@@warning "-20"]
 
     initializer
@@ -64,9 +64,9 @@ let instance = (new fileUtil2 ())
 let get_instance () = instance
 let () = java_register_static "FileUtil2.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "FileUtil2.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

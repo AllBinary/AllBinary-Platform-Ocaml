@@ -64,45 +64,48 @@ class imageUtil () =
         end
     
 
-    method createBufferedImageForResize : 'return. _ * int * bool -> 'return = fun (bufferedImageArray, (percent : int), (scale : bool)) ->
+    method createBufferedImageForResize : 'any1 'return. 'any1 * int * bool -> 'return = fun (bufferedImageArray, (percent : int), (scale : bool)) ->
+        let bufferedImageArray = Obj.repr bufferedImageArray in
         begin
-        let size : int ref = ref ((Array.length bufferedImageArray)) in ();
+        let size : int ref = ref ((Array.length (Obj.magic bufferedImageArray))) in ();
         let scaledBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (!size) (Obj.magic 0)))) in ();
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
-            bufferedImage := Obj.repr (bufferedImageArray.(index));
+            bufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
             let newWidth : int ref = ref ((java_to_int (Obj.repr ((((((Obj.magic !bufferedImage)#getWidth ()) * percent) / 100)))))) in ();
             let newHeight : int ref = ref ((java_to_int (Obj.repr ((((((Obj.magic !bufferedImage)#getHeight ()) * percent) / 100)))))) in ();
             (Obj.magic !scaledBufferedImageArray).(index) <- (self#createBufferedImage ((Obj.magic !bufferedImage), !newWidth, !newHeight, scale))
         done;
         (Obj.magic ((Obj.magic !scaledBufferedImageArray)))
-        end
+        end [@@warning "-20"]
     
 
-    method createBufferedImage2 : 'return. _ * float * bool -> 'return = fun (bufferedImageArray, (percent : float), (scale : bool)) ->
+    method createBufferedImage2 : 'any1 'return. 'any1 * float * bool -> 'return = fun (bufferedImageArray, (percent : float), (scale : bool)) ->
+        let bufferedImageArray = Obj.repr bufferedImageArray in
         begin
-        let size : int ref = ref ((Array.length bufferedImageArray)) in ();
+        let size : int ref = ref ((Array.length (Obj.magic bufferedImageArray))) in ();
         let scaledBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (!size) (Obj.magic 0)))) in ();
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
-            bufferedImage := Obj.repr (bufferedImageArray.(index));
-            let newWidth : int ref = ref ((java_to_int (Obj.repr (((((Obj.magic !bufferedImage)#getWidth ()) *. percent)))))) in ();
-            let newHeight : int ref = ref ((java_to_int (Obj.repr (((((Obj.magic !bufferedImage)#getHeight ()) *. percent)))))) in ();
+            bufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
+            let newWidth : int ref = ref ((int_of_float (((((Obj.magic !bufferedImage)#getWidth ()) *. percent))))) in ();
+            let newHeight : int ref = ref ((int_of_float (((((Obj.magic !bufferedImage)#getHeight ()) *. percent))))) in ();
             (Obj.magic !scaledBufferedImageArray).(index) <- (self#createBufferedImage ((Obj.magic !bufferedImage), !newWidth, !newHeight, scale))
         done;
         (Obj.magic ((Obj.magic !scaledBufferedImageArray)))
-        end
+        end [@@warning "-20"]
     
 
-    method createBufferedImage3 : 'return. _ * int * int * bool -> 'return = fun (bufferedImageArray, (width : int), (height : int), (scale : bool)) ->
+    method createBufferedImage3 : 'any1 'return. 'any1 * int * int * bool -> 'return = fun (bufferedImageArray, (width : int), (height : int), (scale : bool)) ->
+        let bufferedImageArray = Obj.repr bufferedImageArray in
         begin
-        let size : int ref = ref ((Array.length bufferedImageArray)) in ();
+        let size : int ref = ref ((Array.length (Obj.magic bufferedImageArray))) in ();
         let scaledBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (!size) (Obj.magic 0)))) in ();
         for index = 0 to !size - 1 do
-            (Obj.magic !scaledBufferedImageArray).(index) <- (self#createBufferedImage (bufferedImageArray.(index), width, height, scale))
+            (Obj.magic !scaledBufferedImageArray).(index) <- (self#createBufferedImage ((Obj.magic bufferedImageArray).(index), width, height, scale))
         done;
         (Obj.magic ((Obj.magic !scaledBufferedImageArray)))
-        end
+        end [@@warning "-20"]
     
 
     method createBufferedImageForSave : 'any1 'return. 'any1 * int * int -> 'return = fun (bufferedImage, (newWidth : int), (newHeight : int)) ->
@@ -231,9 +234,9 @@ let instance = (new imageUtil ())
 let get_instance () = instance
 let () = java_register_static "ImageUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

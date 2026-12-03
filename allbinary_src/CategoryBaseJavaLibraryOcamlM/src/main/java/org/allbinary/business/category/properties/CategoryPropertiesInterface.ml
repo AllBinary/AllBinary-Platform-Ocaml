@@ -27,8 +27,8 @@ class virtual categoryPropertiesInterface =
     inherit ValidationInterface.validationInterface
     method virtual setValue : string -> unit
     method virtual getValue : unit -> string
-    method virtual getWebAppPath : unit -> AbPath.abPath
-    method virtual getPath : 'any1 . 'any1 -> AbPath.abPath
+    method virtual getWebAppPath : 'return . unit -> 'return
+    method virtual getPath : 'any1 'return . 'any1 -> 'return
     method virtual getFileName : unit -> string
     method virtual isRoot : unit -> bool
     method virtual isRealRoot : unit -> bool

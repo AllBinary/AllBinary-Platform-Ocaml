@@ -43,7 +43,7 @@ open Allbinary_java [@@warning "-33"]
 
 class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographicMap), (viewPosition : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (Obj.obj (java_new "Rectangle" (Obj.repr (((Obj.magic (java_call_static "PointFactory.getInstance" (Obj.repr ())))#createXY (0, (viewPosition#getY ()))), ((geographicMapInterface#getAllBinaryTiledLayer ())#getWidth ()), ((geographicMapInterface#getAllBinaryTiledLayer ())#getHeight ()))))), viewPosition)
+    inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (new Rectangle.rectangle (((PointFactory.getInstance ())#createXY (0, (viewPosition#getY ()))), ((geographicMapInterface#getAllBinaryTiledLayer ())#getWidth ()), ((geographicMapInterface#getAllBinaryTiledLayer ())#getHeight ()))), viewPosition)
     val mutable allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer = (Obj.magic 0)
     method allBinaryTiledLayer = allBinaryTiledLayer
     method set_allBinaryTiledLayer value' = allBinaryTiledLayer <- value'
@@ -73,7 +73,7 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
 
     method onEvent : 'any1. 'any1 -> unit = fun (_eventObject) ->
         begin
-        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, self))
+        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, (Obj.magic self)))
         end [@@warning "-7-20"]
     
 
@@ -94,19 +94,19 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
         let geographicMapCellPositionEvent = Obj.repr geographicMapCellPositionEvent in
         begin
         let colorCompositeInterface : ColorCompositeInterface.colorCompositeInterface ref = ref (((Obj.magic ((Obj.magic geographicMapCellPositionEvent)#getSource ())) :> ColorCompositeInterface.colorCompositeInterface)) in ();
-        let layerIndex : int ref = ref ((-1)) in ();
+        let layerIndex : int ref = ref ((- 1)) in ();
         let size : int ref = ref ((list#size ())) in ();
         let nextColorCompositeInterface : ColorCompositeInterface.colorCompositeInterface ref = ref (((Obj.magic 0) :> ColorCompositeInterface.colorCompositeInterface)) in ();
-        for index = 0 to !size - 1 do
+        (try for index = 0 to !size - 1 do
             nextColorCompositeInterface := (Obj.magic (list#get (index)));
             if ((Obj.repr !nextColorCompositeInterface) == (Obj.repr !colorCompositeInterface)) then begin
                 layerIndex := index;
                 raise Java_break
             end
-        done;
+        done with Java_break -> ());
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((geographicMapCellPositionFactory#getInstance (((Obj.magic geographicMapCellPositionEvent)#getGeographicMapCellPosition ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let point : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
-        if (!layerIndex = (-1)) then begin
+        if (!layerIndex = (- 1)) then begin
             ignore (list#add (!colorCompositeInterface));
             let basicColor : BasicColor.basicColor ref = ref (((!colorCompositeInterface#getBasicColorP ()) :> BasicColor.basicColor)) in ();
             ignore (basicColorList#add (!basicColor));
@@ -157,10 +157,10 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
         allBinaryTiledLayer <- (geographicMapInterface#getAllBinaryTiledLayer ());
         geographicMapCellPositionFactory <- (geographicMapInterface#getGeographicMapCellPositionFactory ());
         animationInterface <- (new CircleFilledAnimation.circleFilledAnimation ((allBinaryTiledLayer#getCellWidth ()), (allBinaryTiledLayer#getCellHeight ()), (BasicColorFactory.getInstance ())#wHITE));
-        list <- (new BasicArrayListD.basicArrayListD ());
-        basicColorList <- (new BasicArrayListD.basicArrayListD ());
-        positionList <- (new BasicArrayListD.basicArrayListD ());
-        ignore ((GeographicMapCellPositionEventHandler.getInstance ())#addListener (self));
+        list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+        basicColorList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+        positionList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
+        ignore ((Obj.magic (java_call_static "GeographicMapCellPositionEventHandler.getInstance" (Obj.repr ())))#addListener ((Obj.magic self)));
         (self#init ())
       end
   end

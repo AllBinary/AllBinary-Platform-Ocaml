@@ -16,6 +16,7 @@
 (* package org.allbinary.data.tree.dom *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class uRIResolverStrings () =
   object
@@ -63,9 +64,9 @@ let instance = (new uRIResolverStrings ())
 let get_instance () = instance
 let () = java_register_static "URIResolverStrings.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "URIResolverStrings.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

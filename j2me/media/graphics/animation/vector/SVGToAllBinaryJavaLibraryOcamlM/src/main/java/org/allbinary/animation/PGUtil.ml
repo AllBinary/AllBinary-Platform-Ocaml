@@ -2,6 +2,7 @@
 (* package org.allbinary.animation *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 class pGUtil () =
   object
@@ -12,7 +13,7 @@ class pGUtil () =
         let fixedPoint : FixedPoint.fixedPoint ref = ref (((FixedPoint.getInstance ()) :> FixedPoint.fixedPoint)) in ();
         let steps : int ref = ref (10) in ();
         for i = 1 to !steps do
-            let t : int ref = ref ((!fixedPoint#div ((!fixedPoint#toFixed ((float_of_int (i)))), (!fixedPoint#toFixed (!steps))))) in ();
+            let t : int ref = ref ((!fixedPoint#div ((!fixedPoint#toFixed_j1_double ((float_of_int (i)))), (!fixedPoint#toFixed (!steps))))) in ();
             let mt : int ref = ref ((!fixedPoint#oNE - !t)) in ();
             let mt3 : int ref = ref ((!fixedPoint#mul ((!fixedPoint#mul (!mt, !mt)), !mt))) in ();
             let mt2t3 : int ref = ref ((3 * (!fixedPoint#mul ((!fixedPoint#mul (!mt, !mt)), !t)))) in ();
@@ -39,9 +40,9 @@ let instance = (new pGUtil ())
 let get_instance () = instance
 let () = java_register_static "PGUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "PGUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

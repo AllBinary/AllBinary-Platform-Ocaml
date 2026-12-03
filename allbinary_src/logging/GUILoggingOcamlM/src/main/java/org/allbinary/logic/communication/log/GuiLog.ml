@@ -20,6 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import java.awt *)
 (* import javax.swing *)
 (* import org.allbinary.string.CommonStrings *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JScrollPane *)
+(* import javax.swing.JTextArea *)
 
 class guiLog () =
   object (self)
@@ -54,7 +57,17 @@ class guiLog () =
         end
     
 
-    (* Java overload put(String, Any, String) is not converted: OCaml has one method per name *)
+    method put_j3 : 'any2. string * 'any2 * string -> string = fun ((specialMessage : string), anyType, (functionName : string)) ->
+        let anyType = Obj.repr anyType in
+        begin
+        (self#put_j4 (specialMessage, anyType, functionName, (Obj.magic 0)))
+        end
+
+    method put_j3_String_Object_String : 'any2. string * 'any2 * string -> string = fun ((specialMessage : string), anyType, (functionName : string)) ->
+        let anyType = Obj.repr anyType in
+        begin
+        (self#put_j4 (specialMessage, anyType, functionName, (Obj.magic 0)))
+        end
     
 
     method put : 'any2. string * 'any2 * string * exn -> string = fun ((specialMessage : string), anyType, (functionName : string), (exception_ : exn)) ->
@@ -70,12 +83,54 @@ class guiLog () =
             "Logging Error"
         end)
         end
+
+    method put_j4 : 'any2. string * 'any2 * string * exn -> string = fun ((specialMessage : string), anyType, (functionName : string), (exception_ : exn)) ->
+        let anyType = Obj.repr anyType in
+        begin
+        (try
+            let data : string ref = ref (((Obj.magic logFormatUtil)#get (specialMessage, (java_get_class (Obj.repr anyType)), functionName, exception_))) in ();
+            (self#showDialog (!data));
+            (print_endline (java_string_of (Obj.repr (!data))));
+            !data
+        with e -> begin
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "put", e))));
+            "Logging Error"
+        end)
+        end
+
+    method put_j4_String_Object_String_Exception : 'any2. string * 'any2 * string * exn -> string = fun ((specialMessage : string), anyType, (functionName : string), (exception_ : exn)) ->
+        let anyType = Obj.repr anyType in
+        begin
+        (try
+            let data : string ref = ref (((Obj.magic logFormatUtil)#get (specialMessage, (java_get_class (Obj.repr anyType)), functionName, exception_))) in ();
+            (self#showDialog (!data));
+            (print_endline (java_string_of (Obj.repr (!data))));
+            !data
+        with e -> begin
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "put", e))));
+            "Logging Error"
+        end)
+        end
     
 
-    (* Java overload put(String, String, String) is not converted: OCaml has one method per name *)
+    method put_j3_String_String_String ((specialMessage : string), (className : string), (functionName : string)) : string =
+        begin
+        (self#put_j4_String_String_String_Exception (specialMessage, className, functionName, (Obj.magic 0)))
+        end
     
 
-    (* Java overload put(String, String, String, Exception) is not converted: OCaml has one method per name *)
+    method put_j4_String_String_String_Exception ((specialMessage : string), (className : string), (functionName : string), (exception_ : exn)) : string =
+        begin
+        (try
+            let data : string ref = ref (((Obj.magic logFormatUtil)#get (specialMessage, className, functionName, exception_))) in ();
+            (self#showDialog (!data));
+            (print_endline (java_string_of (Obj.repr (!data))));
+            !data
+        with e -> begin
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "put", e))));
+            "Logging Error"
+        end)
+        end
 
     initializer
       begin

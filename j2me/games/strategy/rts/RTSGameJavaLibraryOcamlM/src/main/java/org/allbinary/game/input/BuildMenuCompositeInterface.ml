@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual buildMenuCompositeInterface =
   object
-    method virtual getCurrentScrollSelectionForm : unit -> ScrollSelectionForm.scrollSelectionForm
+    method virtual getCurrentScrollSelectionForm : 'return . unit -> 'return
     method virtual setCurrentScrollSelectionForm : 'any1 . 'any1 -> unit
-    method virtual getBuildingScrollSelectionForm : unit -> ScrollSelectionForm.scrollSelectionForm
+    method virtual getBuildingScrollSelectionForm : 'return . unit -> 'return
   end
 
 

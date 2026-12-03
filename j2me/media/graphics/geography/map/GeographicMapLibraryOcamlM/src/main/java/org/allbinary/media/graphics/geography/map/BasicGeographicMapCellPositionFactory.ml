@@ -79,33 +79,33 @@ class basicGeographicMapCellPositionFactory (geographicMapInterface_arg) =
             done
         with e -> begin
             let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append (!commonSeps#bRACKET_OPEN))#appendint (!rows_arg))#append (!commonSeps#bRACKET_CLOSE))#append (!commonSeps#bRACKET_OPEN))#appendint (!columns_arg))#append (!commonSeps#bRACKET_CLOSE)))), self, "visit", e));
+            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append (!commonSeps#bRACKET_OPEN))#appendint (!rows_arg))#append (!commonSeps#bRACKET_CLOSE))#append (!commonSeps#bRACKET_OPEN))#appendint (!columns_arg))#append (!commonSeps#bRACKET_CLOSE)))), (Obj.magic self), "visit", e));
             raise e
         end)
         end [@@warning "-20"]
     
 
-    method getAt ((i_column : int), (i_row : int)) : GeographicMapCellPosition.geographicMapCellPosition =
+    method getAt : 'return. int * int -> 'return = fun ((i_column : int), (i_row : int)) ->
         begin
-        (geographicMapCellPositionArray.(i_row).(i_column) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic (geographicMapCellPositionArray.(i_row).(i_column)))
         end
     
 
-    method getInstance : 'any1. 'any1 -> GeographicMapCellPosition.geographicMapCellPosition = fun (anotherMapGeographicMapCellPosition) ->
+    method getInstance : 'any1 'return. 'any1 -> 'return = fun (anotherMapGeographicMapCellPosition) ->
         let anotherMapGeographicMapCellPosition = Obj.repr anotherMapGeographicMapCellPosition in
         begin
-        ((self#getAt (((Obj.magic anotherMapGeographicMapCellPosition)#getColumn ()), ((Obj.magic anotherMapGeographicMapCellPosition)#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((self#getAt (((Obj.magic anotherMapGeographicMapCellPosition)#getColumn ()), ((Obj.magic anotherMapGeographicMapCellPosition)#getRow ())))))
         end [@@warning "-20"]
     
 
-    method createInstance ((i_column : int), (i_row : int), (width : int), (height : int)) : GeographicMapCellPosition.geographicMapCellPosition =
+    method createInstance : 'return. int * int * int * int -> 'return = fun ((i_column : int), (i_row : int), (width : int), (height : int)) ->
         begin
         let cellPositionCanBeNull : Obj.t ref = ref ((Obj.repr geographicMapCellPositionArray.(i_row).(i_column))) in ();
         if (!cellPositionCanBeNull == (Obj.magic 0)) then begin
-            cellPositionCanBeNull := ((Obj.magic geographicMapCellPositionFactoryInterface)#getInstance ((Obj.magic geographicMapInterface), i_column, i_row, columns, rows, width, height));
+            cellPositionCanBeNull := (Obj.repr (((Obj.magic geographicMapCellPositionFactoryInterface)#getInstance ((Obj.magic geographicMapInterface), i_column, i_row, columns, rows, width, height))));
             geographicMapCellPositionArray.(i_row).(i_column) <- (Obj.magic !cellPositionCanBeNull)
         end;
-        ((Obj.magic !cellPositionCanBeNull) :> GeographicMapCellPosition.geographicMapCellPosition)
+        (Obj.magic ((Obj.magic !cellPositionCanBeNull)))
         end
     
 

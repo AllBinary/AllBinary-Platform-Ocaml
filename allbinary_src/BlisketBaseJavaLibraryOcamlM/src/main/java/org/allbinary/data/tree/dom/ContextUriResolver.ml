@@ -30,6 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPathData *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class contextUriResolver (basicURIResolver_arg) =
   object (self)
@@ -55,7 +57,7 @@ class contextUriResolver (basicURIResolver_arg) =
             ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
             ignore (!stringBuffer#append (href));
             let fileAbPath : AbPath.abPath ref = ref (((new AbFilePath.abFilePath ((java_string_of (Obj.repr !stringBuffer)))) :> AbPath.abPath)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#xMLLOGGING)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xMLLOGGING)) then begin
                 ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
                 ignore (!stringBuffer#append (uriResolverStrings#aTTEMPT));
                 ignore (!stringBuffer#append (href));
@@ -68,7 +70,7 @@ class contextUriResolver (basicURIResolver_arg) =
                 ignore (!stringBuffer#append (uriResolverStrings#uRL_GLOBAL));
                 ignore (!stringBuffer#append (uriResolverStrings#rEQUIRED_EXTENSION));
                 ignore (!stringBuffer#append (((Obj.magic basicURIResolver)#getExtension ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, uriResolverStrings#rESOLVE))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), uriResolverStrings#rESOLVE))
             end;
             (Obj.magic ((new StreamSource.streamSource (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoTemplateData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoTemplateData.getInstance ())#eNCRYPTED_EXTENSION))))#getInputStream (!fileAbPath))))))
         with e -> begin
@@ -80,7 +82,7 @@ class contextUriResolver (basicURIResolver_arg) =
     method toString () : string =
         begin
         (try
-            (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#iNSTALLPATH) + uriResolverStrings#iMPORT_URL)
+            (java_string_of (Obj.repr (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#iNSTALLPATH))) ^ uriResolverStrings#iMPORT_URL)
         with e -> begin
             "ContextUriResolver - Does not work without webapp path should be changed"
         end)

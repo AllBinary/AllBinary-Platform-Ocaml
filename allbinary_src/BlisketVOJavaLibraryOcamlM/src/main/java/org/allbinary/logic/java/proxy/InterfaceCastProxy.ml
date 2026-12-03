@@ -19,6 +19,7 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import java.lang.reflect.Method *)
 (* import java.lang.reflect.Proxy *)
+(* import java.lang.reflect.InvocationHandler *)
 
 class interfaceCastProxy ((anyType_arg : Obj.t)) =
   object
@@ -43,7 +44,7 @@ class interfaceCastProxy ((anyType_arg : Obj.t)) =
       begin
         ();
         ();
-        anyType <- anyType_arg
+        anyType <- (Obj.repr (anyType_arg))
       end
   end
 let () = java_register_constructor "InterfaceCastProxy" (fun arguments -> Obj.repr (new interfaceCastProxy (Obj.obj arguments)))
@@ -51,7 +52,7 @@ let () = java_register_constructor "InterfaceCastProxy" (fun arguments -> Obj.re
 let newInstance : 'any1. 'any1 -> Obj.t = fun (anyType_arg) ->
         let anyType_arg = Obj.repr anyType_arg in
         begin
-        (Obj.repr ((Proxy.newProxyInstance (((java_get_class (Obj.repr anyType_arg))#getClassLoader ()), ((java_get_class (Obj.repr anyType_arg))#getInterfaces ()), (new interfaceCastProxy (anyType_arg))))))
+        (Obj.repr ((Proxy.newProxyInstance ((Obj.magic java_null), ((java_get_class (Obj.repr anyType_arg))#getInterfaces ()), (new interfaceCastProxy ((Obj.repr (anyType_arg))))))))
         end
 let () = java_register_static "InterfaceCastProxy.newInstance" (fun arguments -> Obj.repr (newInstance (Obj.obj arguments)))
 

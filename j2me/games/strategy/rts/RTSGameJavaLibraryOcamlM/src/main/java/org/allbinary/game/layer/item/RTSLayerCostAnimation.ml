@@ -82,7 +82,7 @@ class rTSLayerCostAnimation (image_arg, (layerInterfaceFactoryInterface_arg : Co
 
     method onEvent : 'any1. 'any1 -> unit = fun (_event) ->
         begin
-        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, self))
+        ignore (ForcedLogUtil.log ((EventStrings.getInstance ())#pERFORMANCE_MESSAGE, (Obj.magic self)))
         end [@@warning "-7-20"]
     
 
@@ -92,7 +92,7 @@ class rTSLayerCostAnimation (image_arg, (layerInterfaceFactoryInterface_arg : Co
             (self#update ())
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "onTechEvent", e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "onTechEvent", e))
         end)
         end [@@warning "-7-20"]
     
@@ -123,7 +123,7 @@ class rTSLayerCostAnimation (image_arg, (layerInterfaceFactoryInterface_arg : Co
         dOLLAR <- "$";
         ();
         ();
-        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor (self)) :> MyFontProcessor.myFontProcessor);
+        myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         costString <- (NullUtil.getInstance ())#nULL_CHAR_ARRAY;
         len <- 0;
         adjustedCostX <- 0;

@@ -108,7 +108,7 @@ class pathAnimation ((pathFindingLayer_arg : PathFindingLayerInterface.pathFindi
                 end
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#putF ("Cleared Target", self, (CanvasStrings.getInstance ())#pAINT))
+            ignore ((Obj.magic logUtil)#putF ("Cleared Target", (Obj.magic self), (CanvasStrings.getInstance ())#pAINT))
         end)
         end [@@warning "-7-20"]
 

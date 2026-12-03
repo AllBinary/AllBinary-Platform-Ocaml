@@ -47,13 +47,61 @@ and create : 'return. unit -> 'return = fun () ->
             (Obj.magic ((Obj.magic 0)))
         end)
         end
+and create_j0 : 'return. unit -> 'return = fun () ->
+        begin
+        (try
+            let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#newDocument ()))) in ();
+            (Obj.magic ((Obj.magic !document)))
+        with e -> begin
+            (Obj.magic ((Obj.magic 0)))
+        end)
+        end
 
-(* Java overload create(InputStream) is not converted: OCaml has one method per name *)
+and create_j1 : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
+        let inputStream = Obj.repr inputStream in
+        begin
+        (try
+            let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#parse ((Obj.magic inputStream))))) in ();
+            (Obj.magic ((Obj.magic !document)))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
+and create_j1_InputStream : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
+        let inputStream = Obj.repr inputStream in
+        begin
+        (try
+            let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#parse ((Obj.magic inputStream))))) in ();
+            (Obj.magic ((Obj.magic !document)))
+        with e -> begin
+            raise e
+        end)
+        end [@@warning "-20"]
 
-(* Java overload create(String) is not converted: OCaml has one method per name *)
+and create_j1_String : 'return. string -> 'return = fun ((xmlString : string)) ->
+        begin
+        (try
+            let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#parse ((new StringBufferInputStream.stringBufferInputStream (xmlString)))))) in ();
+            (Obj.magic ((Obj.magic !document)))
+        with e -> begin
+            raise e
+        end)
+        end
 
 let () = java_register_static "DomDocumentHelper.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
 let () = java_register_static "DomDocumentHelper.create" (fun arguments -> Obj.repr (create (Obj.obj arguments)))
+let () = java_register_static "DomDocumentHelper.create_j0" (fun arguments -> Obj.repr (create_j0 (Obj.obj arguments)))
+let () = java_register_static "DomDocumentHelper.create_j1" (fun arguments -> Obj.repr (create_j1 (Obj.obj arguments)))
+let () = java_register_static "DomDocumentHelper.create_j1_InputStream" (fun arguments -> Obj.repr (create_j1_InputStream (Obj.obj arguments)))
+let () = java_register_static "DomDocumentHelper.create_j1_String" (fun arguments -> Obj.repr (create_j1_String (Obj.obj arguments)))
 class domDocumentHelper () =
   object
     

@@ -22,10 +22,10 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 
 
-let getInstance : 'any1. 'any1 -> ValidationInterface.validationInterface = fun (node) ->
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
-        ((Obj.magic (new FontFamilyValidation.fontFamilyValidation ((Obj.magic node)))) :> ValidationInterface.validationInterface)
+        (Obj.magic ((Obj.magic (new FontFamilyValidation.fontFamilyValidation ((Obj.magic node))))))
         end [@@warning "-20"]
 
 let () = java_register_static "CssPropertyValidationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

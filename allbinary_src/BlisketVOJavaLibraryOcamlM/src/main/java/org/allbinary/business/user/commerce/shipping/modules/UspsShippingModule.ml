@@ -16,6 +16,7 @@
 (* package org.allbinary.business.user.commerce.shipping.modules *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.business.user.commerce.inventory.order.OrderInterface *)
 (* import org.allbinary.business.user.commerce.money.Money *)
 
@@ -30,9 +31,9 @@ class uspsShippingModule () =
     
     
 
-    method getCost : 'any1. 'any1 -> Money.money = fun (_order) ->
+    method getCost : 'any1 'return. 'any1 -> 'return = fun (_order) ->
         begin
-        ((new Money.money ()) :> Money.money)
+        (Obj.magic ((new Money.money ())))
         end [@@warning "-20"]
     
 

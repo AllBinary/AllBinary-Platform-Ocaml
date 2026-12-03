@@ -136,55 +136,55 @@ class jvmStatistics () =
 
     method getFreeMemoryBytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getFreeMemoryBytesLong ())))
+        (string_of_int (self#getFreeMemoryBytesLong ()))
         end
     
 
     method getFreeMemoryKilobytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getFreeMemoryKilobytesLong ())))
+        (string_of_int (self#getFreeMemoryKilobytesLong ()))
         end
     
 
     method getFreeMemoryMegabytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getFreeMemoryMegabytesLong ())))
+        (string_of_int (self#getFreeMemoryMegabytesLong ()))
         end
     
 
     method getMaxMemoryBytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getMaxMemoryBytesLong ())))
+        (string_of_int (self#getMaxMemoryBytesLong ()))
         end
     
 
     method getMaxMemoryKilobytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getMaxMemoryKilobytesLong ())))
+        (string_of_int (self#getMaxMemoryKilobytesLong ()))
         end
     
 
     method getMaxMemoryMegabytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getMaxMemoryMegabytesLong ())))
+        (string_of_int (self#getMaxMemoryMegabytesLong ()))
         end
     
 
     method getTotalMemoryBytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getTotalMemoryBytesLong ())))
+        (string_of_int (self#getTotalMemoryBytesLong ()))
         end
     
 
     method getTotalMemoryKilobytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getTotalMemoryKilobytesLong ())))
+        (string_of_int (self#getTotalMemoryKilobytesLong ()))
         end
     
 
     method getTotalMemoryMegabytesString () : string =
         begin
-        (java_string_of (Obj.repr (self#getTotalMemoryMegabytesLong ())))
+        (string_of_int (self#getTotalMemoryMegabytesLong ()))
         end
     
 
@@ -202,7 +202,7 @@ class jvmStatistics () =
 
     method getNumberOfThreadsString () : string =
         begin
-        (java_string_of (Obj.repr (self#getNumberOfThreadsLong ())))
+        (string_of_int (self#getNumberOfThreadsLong ()))
         end
     
 

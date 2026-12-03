@@ -19,6 +19,17 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.Dimension *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.DefaultComboBoxModel *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JComboBox *)
+(* import javax.swing.JDialog *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.LayoutStyle *)
 
 class alwaysActionScriptConditionJPanel ((alwaysActionScriptConditionInterface_arg : AlwaysActionScriptConditionInterface.alwaysActionScriptConditionInterface)) =
   object (self)
@@ -103,39 +114,39 @@ class alwaysActionScriptConditionJPanel ((alwaysActionScriptConditionInterface_a
         ignore ((Obj.magic alwaysActionJDialog)#setMinimumSize ((new Dimension.dimension (250, 150))));
         ignore ((Obj.magic titleJLabel)#setText ("Always Condition Options"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#okJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel2)#setText ("On:"));
         ignore ((Obj.magic alwaysJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| "true"; "false" |]))));
         let alwaysActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic alwaysActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic alwaysActionJDialog)#getContentPane ())#setLayout ((Obj.magic !alwaysActionJDialogLayout)));
-        ignore ((Obj.magic !alwaysActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addGap (47, 47, 47))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING, false))#addGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING, (((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel2)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))#addComponent ((Obj.magic alwaysJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))#addComponent ((Obj.magic titleJLabel)))))))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addGap (79, 79, 79))#addComponent ((Obj.magic okJButton)))))))#addContainerGap (45, 32767))))));
-        ignore ((Obj.magic !alwaysActionJDialogLayout)#setVerticalGroup ((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic titleJLabel)))#addGap (20, 20, 20))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic alwaysJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic jLabel2)))))#addGap (15, 15, 15))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
+        ignore ((Obj.magic !alwaysActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addGap (47, 47, 47))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING, false))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel2)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic alwaysJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addComponent ((Obj.magic titleJLabel)))))))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addGap (79, 79, 79))#addComponent ((Obj.magic okJButton)))))))#addContainerGap (45, 32767))))));
+        ignore ((Obj.magic !alwaysActionJDialogLayout)#setVerticalGroup ((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((Obj.magic !alwaysActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic titleJLabel)))#addGap (20, 20, 20))#addGroup (((((Obj.magic !alwaysActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic alwaysJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel2)))))#addGap (15, 15, 15))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic alwaysActionJButton)#setText ("Edit"));
-        ignore ((Obj.magic alwaysActionJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic alwaysActionJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#alwaysActionJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#alwaysActionJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel1)#setText ("Always:"));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED, 33, 32767))#addComponent ((Obj.magic alwaysActionJButton)))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic alwaysActionJButton)))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 33, 32767))#addComponent ((Obj.magic alwaysActionJButton)))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic alwaysActionJButton)))))))
         end [@@warning "-7"]
     
 
@@ -164,7 +175,7 @@ class alwaysActionScriptConditionJPanel ((alwaysActionScriptConditionInterface_a
         okJButton <- (Obj.repr (Obj.magic 0));
         titleJLabel <- (Obj.repr (Obj.magic 0));
         ();
-        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, self, commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         alwaysActionScriptConditionInterface <- alwaysActionScriptConditionInterface_arg;
         (self#set ())

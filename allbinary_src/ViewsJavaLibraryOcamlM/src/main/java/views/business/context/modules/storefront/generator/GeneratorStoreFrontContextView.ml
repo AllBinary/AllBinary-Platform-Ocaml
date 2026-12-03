@@ -23,6 +23,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfosData *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class generatorStoreFrontContextView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -33,11 +35,11 @@ class generatorStoreFrontContextView ((transformInfoInterface : TransformInfoInt
     
     
 
-    method view ((group : string)) : string =
+    method view_j1 ((group : string)) : string =
         try
         begin
         let result : string ref = ref (((TransformsGeneratorUtil.getInstance ())#generateComponentsFromObjectConfig ((self#abeClientInformation), (self#getTransformInfoInterface ()), group))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#jSPEXTRAOUTPUT)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPEXTRAOUTPUT)) then begin
             raise (Java_return (Obj.repr (!result)))
         end else begin
             raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
@@ -46,15 +48,37 @@ class generatorStoreFrontContextView ((transformInfoInterface : TransformInfoInt
         with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
-    (* Java overload view() is not converted: OCaml has one method per name *)
+    method view () : string =
+        begin
+        (try
+            (self#view_j1 ((TransformInfosData.getInstance ())#aLL))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
+            end;
+            raise e
+        end)
+        end [@@warning "-7"]
+
+    method view_j0 () : string =
+        begin
+        (try
+            (self#view_j1 ((TransformInfosData.getInstance ())#aLL))
+        with e -> begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
+            end;
+            raise e
+        end)
+        end [@@warning "-7"]
 
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface#getName ())), self, (self#commonStrings)#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface#getName ())), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

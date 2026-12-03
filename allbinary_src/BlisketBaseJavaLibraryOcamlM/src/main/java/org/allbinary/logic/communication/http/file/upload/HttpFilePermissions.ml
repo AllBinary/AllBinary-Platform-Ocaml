@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.file.AbFile *)
 (* import org.allbinary.logic.io.path.AbPath *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class httpFilePermissions ((fullPath : AbPath.abPath)) =
   object (self)
@@ -49,9 +51,9 @@ class httpFilePermissions ((fullPath : AbPath.abPath)) =
         end
     
 
-    method getUserRoles () : BasicArrayList.basicArrayList =
+    method getUserRoles : 'return. unit -> 'return = fun () ->
         begin
-        (userRoles :> BasicArrayList.basicArrayList)
+        (Obj.magic (userRoles))
         end
 
     initializer
@@ -62,14 +64,14 @@ class httpFilePermissions ((fullPath : AbPath.abPath)) =
         userRoles <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
         file <- Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((new AbPath.abPath ((fullPath#toFileSystemString ()), (FileUploadData.getInstance ())#fILE)))))));
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Loading Privileges: " ^ java_string_of (Obj.repr ((fullPath#toFileSystemString ())))), self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Loading Privileges: " ^ java_string_of (Obj.repr ((fullPath#toFileSystemString ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         if (self#isFile ()) then begin
             ignore (userRoles#add ((BasicUserRoleFactory.getInstance ())#aDMINISTRATOR))
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-            ignore ((Obj.magic logUtil)#putF (("User Roles: " ^ java_string_of (Obj.repr (userRoles))), self, commonStrings#cONSTRUCTOR))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            ignore ((Obj.magic logUtil)#putF (("User Roles: " ^ java_string_of (Obj.repr (userRoles))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

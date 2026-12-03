@@ -33,10 +33,10 @@ class titleProgressBarSetProgressRunnable (midletActivity, (progressCanvas : Pro
     method run () : unit =
         begin
         (try
-            ignore ((self#midletActivity)#onSetProgress ((java_to_int (Obj.repr (((self#progressCanvas)#getValue ())))), ((self#progressCanvas)#getText ())))
+            ignore ((self#midletActivity)#onSetProgress ((int_of_float (((self#progressCanvas)#getValue ()))), ((self#progressCanvas)#getText ())))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
         end)
         end [@@warning "-7"]
 

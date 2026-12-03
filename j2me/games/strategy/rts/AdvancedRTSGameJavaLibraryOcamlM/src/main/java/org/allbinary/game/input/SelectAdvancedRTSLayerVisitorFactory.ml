@@ -24,10 +24,10 @@ class selectAdvancedRTSLayerVisitorFactory () =
     
     
 
-    method create : 'any1. 'any1 -> Visitor.visitor = fun (selectedRTSLayersPlayerGameInput) ->
+    method create : 'any1 'return. 'any1 -> 'return = fun (selectedRTSLayersPlayerGameInput) ->
         let selectedRTSLayersPlayerGameInput = Obj.repr selectedRTSLayersPlayerGameInput in
         begin
-        ((new SelectAdvancedRTSLayerVisitor.selectAdvancedRTSLayerVisitor ((Obj.magic selectedRTSLayersPlayerGameInput))) :> Visitor.visitor)
+        (Obj.magic ((new SelectAdvancedRTSLayerVisitor.selectAdvancedRTSLayerVisitor ((Obj.magic selectedRTSLayersPlayerGameInput)))))
         end [@@warning "-20"]
 
     initializer
@@ -42,9 +42,9 @@ let instance = (new selectAdvancedRTSLayerVisitorFactory ())
 let get_instance () = instance
 let () = java_register_static "SelectAdvancedRTSLayerVisitorFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "SelectAdvancedRTSLayerVisitorFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

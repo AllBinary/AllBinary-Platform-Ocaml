@@ -38,15 +38,15 @@ class categoryComponent ((categoryInterface : CategoryInterface.categoryInterfac
         end [@@warning "-7"]
     
 
-    method getTransformDocumentInterface () : TransformDocumentInterface.transformDocumentInterface =
+    method getTransformDocumentInterface : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> TransformDocumentInterface.transformDocumentInterface)
+        (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7"]
     
 
-    method getTransformInfoInterface () : TransformInfoInterface.transformInfoInterface =
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
         begin
-        ((Obj.magic 0) :> TransformInfoInterface.transformInfoInterface)
+        (Obj.magic ((Obj.magic 0)))
         end [@@warning "-7"]
     
 
@@ -58,7 +58,7 @@ class categoryComponent ((categoryInterface : CategoryInterface.categoryInterfac
 
     method toXmlDoc : 'return. unit -> 'return = fun () ->
         begin
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create ()))) in ();
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
         ignore ((Obj.magic !document)#appendChild (((new CategoryView.categoryView ((self#getCategoryInterface ())))#toXmlNode ((Obj.magic !document)))));
         (Obj.magic ((Obj.magic !document)))
         end [@@warning "-7"]

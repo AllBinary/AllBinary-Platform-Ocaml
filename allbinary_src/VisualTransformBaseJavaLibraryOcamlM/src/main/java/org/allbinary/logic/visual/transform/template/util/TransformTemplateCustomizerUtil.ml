@@ -28,6 +28,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData *)
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformTemplateCustomizerUtil () =
   object (self)
@@ -78,8 +80,8 @@ class transformTemplateCustomizerUtil () =
         ignore (!hashMap#put ([| gLOBALS_UPDATE |], !oNE_EMPTY_STRING_ARRAY));
         let replace : Replace.replace ref = ref (((Obj.magic 0) :> Replace.replace)) in ();
         let rootViewName : string ref = ref ((!replace#all (viewName))) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("RootViewName for ObjectConfig: " ^ !rootViewName), self, "getPageNameHack"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("RootViewName for ObjectConfig: " ^ !rootViewName), (Obj.magic self), "getPageNameHack"))
         end;
         !rootViewName
         end
@@ -98,14 +100,14 @@ class transformTemplateCustomizerUtil () =
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let sPACE : string ref = ref ((CommonSeps.getInstance ())#sPACE) in ();
-        cUSTOMIZER_NAME <- (!sPACE ^ java_string_of (Obj.repr ((CustomizerTransformInfoData.get_nAME ()))));
-        bODY_VIEWNAMEKEY <- (!sPACE ^ java_string_of (Obj.repr ((BodyData.getInstance ())#vIEWNAMEKEY)));
-        tITLE_VIEWNAMEKEY <- (!sPACE ^ java_string_of (Obj.repr ((TitleData.getInstance ())#vIEWNAMEKEY)));
+        cUSTOMIZER_NAME <- (!sPACE ^ (CustomizerTransformInfoData.get_nAME ()));
+        bODY_VIEWNAMEKEY <- (!sPACE ^ (BodyData.getInstance ())#vIEWNAMEKEY);
+        tITLE_VIEWNAMEKEY <- (!sPACE ^ (TitleData.getInstance ())#vIEWNAMEKEY);
         gLOBALS_NEW <- (java_string_of (Obj.repr ((GLOBALS2.get_nEW ()))) ^ !sPACE);
-        gLOBALS_INSERT <- (java_string_of (Obj.repr (!commonStrings#iNSERT)) ^ !sPACE);
-        gLOBALS_DELETE <- (java_string_of (Obj.repr (!commonStrings#dELETE)) ^ !sPACE);
+        gLOBALS_INSERT <- (!commonStrings#iNSERT ^ !sPACE);
+        gLOBALS_DELETE <- (!commonStrings#dELETE ^ !sPACE);
         gLOBALS_EDIT <- (java_string_of (Obj.repr ((GLOBALS2.get_eDIT ()))) ^ !sPACE);
-        gLOBALS_UPDATE <- (java_string_of (Obj.repr (!commonStrings#uPDATE)) ^ !sPACE)
+        gLOBALS_UPDATE <- (!commonStrings#uPDATE ^ !sPACE)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "TransformTemplateCustomizerUtil" (fun arguments -> Obj.repr (new transformTemplateCustomizerUtil (Obj.obj arguments)))
@@ -114,9 +116,9 @@ let instance = (new transformTemplateCustomizerUtil ())
 let get_instance () = instance
 let () = java_register_static "TransformTemplateCustomizerUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TransformTemplateCustomizerUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

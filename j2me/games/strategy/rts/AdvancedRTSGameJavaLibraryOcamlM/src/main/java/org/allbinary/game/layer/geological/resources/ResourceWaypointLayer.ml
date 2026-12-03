@@ -16,6 +16,7 @@
 (* package org.allbinary.game.layer.geological.resources *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.game.layer.SelectionHudPaintable *)
 (* import org.allbinary.game.layer.waypoint.WaypointLayer *)
 (* import org.allbinary.animation.AnimationInterfaceFactoryInterface *)
@@ -25,25 +26,25 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.Rectangle *)
 (* import org.allbinary.game.multiplayer.layer.RemoteInfo *)
 
-class resourceWaypointLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindingLayerInterface), groupInterface, (rootName : string), (name : string), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), rectangle, (x : int), (y : int)) =
+class resourceWaypointLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindingLayerInterface), (groupInterface : Group.group array), (rootName : string), (name : string), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x : int), (y : int)) =
   object (self)
     inherit WaypointLayer.waypointLayer (remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
     
     
 
-    method createHudPaintable () : SelectionHudPaintable.selectionHudPaintable =
+    method createHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         let rtsLayerHudPaintable : GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable ref = ref (((GeologicalResourceInfoHudPaintableSingleton.getInstance ()) :> GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable)) in ();
         ignore (!rtsLayerHudPaintable#setBasicColorP (((self#allBinaryGameLayerManagerP)#getForegroundBasicColor ())));
-        ignore (!rtsLayerHudPaintable#setRtsLayer (self));
-        (!rtsLayerHudPaintable :> SelectionHudPaintable.selectionHudPaintable)
+        ignore (!rtsLayerHudPaintable#setRtsLayer ((Obj.magic self)));
+        (Obj.magic (!rtsLayerHudPaintable))
         end [@@warning "-7"]
     
 
-    method getHudPaintable () : SelectionHudPaintable.selectionHudPaintable =
+    method getHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         let rtsLayerHudPaintable : GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable ref = ref (((GeologicalResourceInfoHudPaintableSingleton.getInstance ()) :> GeologicalResourceInfoHudPaintable.geologicalResourceInfoHudPaintable)) in ();
-        (!rtsLayerHudPaintable :> SelectionHudPaintable.selectionHudPaintable)
+        (Obj.magic (!rtsLayerHudPaintable))
         end [@@warning "-7"]
 
     initializer

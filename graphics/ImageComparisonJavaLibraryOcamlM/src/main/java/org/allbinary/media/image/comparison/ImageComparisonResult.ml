@@ -79,7 +79,7 @@ class imageComparisonResult ((name_arg : string), bufferedImage, bufferedImage2,
 
     method getMatchingPercent () : float =
         begin
-        if (matchingPercent = (float_of_int ((-1)))) then begin
+        if (matchingPercent = (float_of_int ((- 1)))) then begin
             matchingPercent <- ((float_of_int (pixelsThatMatch)) /. (float_of_int (((imageWidth * imageHeight)))))
         end;
         matchingPercent
@@ -93,9 +93,9 @@ class imageComparisonResult ((name_arg : string), bufferedImage, bufferedImage2,
         end [@@warning "-20"]
     
 
-    method getNonMatchingPixelVector () : BasicArrayList.basicArrayList =
+    method getNonMatchingPixelVector : 'return. unit -> 'return = fun () ->
         begin
-        (nonMatchingPixelVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (nonMatchingPixelVector))
         end
     
 
@@ -150,10 +150,10 @@ class imageComparisonResult ((name_arg : string), bufferedImage, bufferedImage2,
         pixelsThatMatch <- 0;
         pixelsIgnored <- 0;
         tolerance <- 0;
-        matchingPercent <- (float_of_int ((-1)));
+        matchingPercent <- (float_of_int ((- 1)));
         ();
         name <- name_arg;
-        nonMatchingPixelVector <- (new BasicArrayListD.basicArrayListD ());
+        nonMatchingPixelVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         (Obj.magic bufferedImages).(0) <- bufferedImage;
         (Obj.magic bufferedImages).(1) <- bufferedImage2;
         frameOne <- frameOne_arg;
@@ -181,9 +181,9 @@ class imageComparisonResult ((name_arg : string), bufferedImage, bufferedImage2,
         imageHeight <- !imageHeight_arg;
         if ((not isSameWidth) || (not isSameHeight)) then begin
             let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic logUtil)#putF ("Images were not the same size? Most likely a resolution change.", self, commonStrings#cONSTRUCTOR));
-            ignore ((Obj.magic logUtil)#putF (("1: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage))), self, commonStrings#cONSTRUCTOR));
-            ignore ((Obj.magic logUtil)#putF (("2: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage2))), self, commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF ("Images were not the same size? Most likely a resolution change.", (Obj.magic self), commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (("1: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage))), (Obj.magic self), commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (("2: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage2))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

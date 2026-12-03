@@ -19,8 +19,8 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual geographicMapCompositeInterface =
   object
-    method virtual geographicMapCellTypeArray : unit -> GeographicMapCellType.geographicMapCellType array
-    method virtual getGeographicMapInterface : unit -> BasicGeographicMap.basicGeographicMap array
+    method virtual geographicMapCellTypeArray : 'return . unit -> 'return
+    method virtual getGeographicMapInterface : 'return . unit -> 'return
     method virtual setGeographicMapInterface : BasicGeographicMap.basicGeographicMap array -> unit
   end
 

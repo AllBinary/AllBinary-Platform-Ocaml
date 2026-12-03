@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringValidationUtil *)
 
 
-let getInstance ((hashMap : java_hash_map)) : UserInterface.userInterface =
+let getInstance : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
         try
         begin
         if (hashMap != (Obj.magic 0)) then begin

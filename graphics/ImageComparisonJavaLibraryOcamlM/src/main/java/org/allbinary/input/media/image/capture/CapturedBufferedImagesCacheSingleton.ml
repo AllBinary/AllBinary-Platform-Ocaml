@@ -29,10 +29,11 @@ let cacheInterface : AutomaticCacheInterface.automaticCacheInterface ref = ref (
 let get_cacheInterface () = !cacheInterface
 let set_cacheInterface value' = cacheInterface := value'
 let () = java_register_static "CapturedBufferedImagesCacheSingleton.get_cacheInterface" (fun _ -> Obj.repr (get_cacheInterface ()))
+let () = java_register_static "CapturedBufferedImagesCacheSingleton.set_cacheInterface" (fun value' -> set_cacheInterface (Obj.obj value'); Obj.repr ())
 
-let getInstance () : CacheInterface.cacheInterface =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (!cacheInterface :> CacheInterface.cacheInterface)
+        (Obj.magic (!cacheInterface))
         end
 
 let () = java_register_static "CapturedBufferedImagesCacheSingleton.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

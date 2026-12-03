@@ -74,7 +74,7 @@ class downloadableItem ((id_arg : string)) =
     
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
         let time : string ref = ref ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))) in ();
@@ -89,12 +89,12 @@ class downloadableItem ((id_arg : string)) =
         ignore (!values#add ((self#getPlatform ())));
         ignore (!values#add ((self#getLicenseFile ())));
         ignore (!values#add ((self#getFile ())));
-        ignore (!values#add ((java_string_of (Obj.repr (self#getSize ())))));
-        ignore (!values#add ((java_string_of (Obj.repr (self#getValidTime ())))));
+        ignore (!values#add ((string_of_int (self#getSize ()))));
+        ignore (!values#add ((string_of_int (self#getValidTime ()))));
         ignore (!values#add ((self#getRetries ())));
         ignore (!values#add (!time));
         ignore (!values#add (!time));
-        (!values :> BasicArrayList.basicArrayList)
+        (Obj.magic (!values))
         end
     
 
@@ -111,8 +111,8 @@ class downloadableItem ((id_arg : string)) =
         ignore (!values#put ((DownloadItemData.get_cHANGES ()), (self#getChanges ())));
         ignore (!values#put ((DownloadItemData.get_lICENSE_FILE ()), (self#getLicenseFile ())));
         ignore (!values#put ((DownloadItemData.get_fILE ()), (self#getFile ())));
-        ignore (!values#put ((DownloadItemData.get_sIZE ()), (java_string_of (Obj.repr (self#getSize ())))));
-        ignore (!values#put ((DownloadItemData.get_vALID_TIME ()), (java_string_of (Obj.repr (self#getValidTime ())))));
+        ignore (!values#put ((DownloadItemData.get_sIZE ()), (string_of_int (self#getSize ()))));
+        ignore (!values#put ((DownloadItemData.get_vALID_TIME ()), (string_of_int (self#getValidTime ()))));
         ignore (!values#put ((DownloadItemData.get_rETRIES ()), (self#getRetries ())));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
         let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
@@ -213,8 +213,8 @@ class downloadableItem ((id_arg : string)) =
         changes <- !eMPTY_STRING;
         licenseFile <- !eMPTY_STRING;
         file <- !eMPTY_STRING;
-        size <- (string_of_int (0));
-        validTime <- (string_of_int (0));
+        size <- (0);
+        validTime <- (0);
         retries <- !eMPTY_STRING
       end
   end

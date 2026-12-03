@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 
 class tileLayerItem ((label : string), (tiledLayer_arg : AllBinaryTiledLayer.allBinaryTiledLayer), (_layout : int), (_altText : string), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object
-    inherit ABCustomItem.aBCustomItem (label, backgroundBasicColor, foregroundBasicColor)
+    inherit ABCustomItem.aBCustomItem (label, backgroundBasicColor, foregroundBasicColor) as super
     val mutable tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer = (Obj.magic 0)
     method tiledLayer = tiledLayer
     method set_tiledLayer value' = tiledLayer <- value'
@@ -86,6 +86,12 @@ class tileLayerItem ((label : string), (tiledLayer_arg : AllBinaryTiledLayer.all
         begin
         ()
         end [@@warning "-7-20"]
+    
+
+    method getLabel () : string =
+        begin
+        (super#getLabel ())
+        end [@@warning "-7"]
 
     initializer
       begin

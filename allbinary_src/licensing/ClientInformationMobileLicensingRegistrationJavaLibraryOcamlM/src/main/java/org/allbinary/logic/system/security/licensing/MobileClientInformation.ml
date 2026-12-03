@@ -39,7 +39,7 @@ class mobileClientInformation ((name : string), (version : string), (specialName
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr (super#toHashtable ()))) in ();
         let registrationConfiguration : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "RegistrationConfiguration.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !hashtable)#put ((Obj.magic !registrationConfiguration)#nAME, ((Obj.magic !registrationConfiguration)#getRegistrationCode ())));
+        ignore ((Obj.magic !hashtable)#put ((Obj.magic (Obj.magic !registrationConfiguration))#nAME, ((Obj.magic !registrationConfiguration)#getRegistrationCode ())));
         (Obj.magic ((Obj.magic !hashtable)))
         end [@@warning "-7"]
 
@@ -54,9 +54,9 @@ class mobileClientInformation ((name : string), (version : string), (specialName
         end;
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         if (self#isHardSale ()) then begin
-            ignore ((self#logUtil)#putF ("Use Hard Coded Selling", self, !commonStrings#cONSTRUCTOR))
+            ignore ((self#logUtil)#putF ("Use Hard Coded Selling", (Obj.magic self), !commonStrings#cONSTRUCTOR))
         end else begin
-            ignore ((self#logUtil)#putF ("Don't Use Hard Coded Selling", self, !commonStrings#cONSTRUCTOR))
+            ignore ((self#logUtil)#putF ("Don't Use Hard Coded Selling", (Obj.magic self), !commonStrings#cONSTRUCTOR))
         end
       end
   end

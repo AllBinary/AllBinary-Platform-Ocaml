@@ -42,7 +42,7 @@ class commonButtons () =
         ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let commonButtonSize : int ref = ref (128) in ();
-        while (!commonButtonSize > 64) do
+        (try while (!commonButtonSize > 64) do
             let totalColumns : int ref = ref (((!displayInfo#getLastWidth ()) / !commonButtonSize)) in ();
             let totalRows : int ref = ref (((!displayInfo#getLastHeight ()) / !commonButtonSize)) in ();
             let max : int ref = ref (!totalColumns) in ();
@@ -53,7 +53,7 @@ class commonButtons () =
                 raise Java_break
             end;
             commonButtonSize := (!commonButtonSize asr 1)
-        done;
+        done with Java_break -> ());
         sTANDARD_BUTTON_SIZE <- !commonButtonSize;
         nORMAL_BUTTON <- (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, sTANDARD_BUTTON_SIZE, sTANDARD_BUTTON_SIZE));
         lARGE_BUTTON <- (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, (sTANDARD_BUTTON_SIZE lsl 1), (sTANDARD_BUTTON_SIZE lsl 1)))

@@ -16,6 +16,7 @@
 (* package org.allbinary.game.input *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.util.visitor.Visitor *)
 
 class selectRTSLayerVisitorFactory () =
@@ -23,9 +24,9 @@ class selectRTSLayerVisitorFactory () =
     
     
 
-    method create : 'any1. 'any1 -> Visitor.visitor = fun (_selectedRTSLayersPlayerGameInput) ->
+    method create : 'any1 'return. 'any1 -> 'return = fun (_selectedRTSLayersPlayerGameInput) ->
         begin
-        ((new SelectRTSLayerVisitor.selectRTSLayerVisitor ()) :> Visitor.visitor)
+        (Obj.magic ((new SelectRTSLayerVisitor.selectRTSLayerVisitor ())))
         end [@@warning "-20"]
 
     initializer
@@ -40,9 +41,9 @@ let instance = (new selectRTSLayerVisitorFactory ())
 let get_instance () = instance
 let () = java_register_static "SelectRTSLayerVisitorFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "SelectRTSLayerVisitorFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -83,7 +83,7 @@ class multipassWaypointPathRunnable () =
             ignore (currentPassRunnable#run ())
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e));
+            ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e));
             (self#setRunning (false))
         end)
         end [@@warning "-7"]
@@ -94,7 +94,7 @@ class multipassWaypointPathRunnable () =
         multipassState#set_step (0);
         multipassState#set_iteration (0);
         multipassState#set_iteration2 (0);
-        pathFindingInfo <- (NullUtil.getInstance ())#nULL_OBJECT
+        pathFindingInfo <- (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT))
         end [@@warning "-7"]
     
 
@@ -129,7 +129,7 @@ class multipassWaypointPathRunnable () =
             if (!geographicMapCellPosition == (Obj.magic 0)) then begin
                 raise (Failure ("Should never be running here"))
             end;
-            pathFindingInfo <- ((((self#targetPathFindingLayer)#getWaypointBehavior ())#getWaypoint ())#getPathFindingInfo (!geographicMapCellPosition));
+            pathFindingInfo <- (Obj.repr (((((self#targetPathFindingLayer)#getWaypointBehavior ())#getWaypoint ())#getPathFindingInfo (!geographicMapCellPosition))));
             let localPathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref (((Obj.magic pathFindingInfo) :> PathFindingInfo.pathFindingInfo)) in ();
             list <- ((((self#targetPathFindingLayer)#getWaypointBehavior ())#getWaypoint ())#getPathsList (!geographicMapCellPosition, !localPathFindingInfo, multipassState));
             if ((Obj.repr list) != (Obj.repr (basicArrayListUtil#getImmutableInstance ()))) then begin
@@ -139,7 +139,7 @@ class multipassWaypointPathRunnable () =
             end
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e));
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e));
             (self#setRunning (false));
             (self#finish ())
         end)
@@ -157,7 +157,7 @@ class multipassWaypointPathRunnable () =
             end
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e));
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e));
             (self#setRunning (false));
             (self#finish ())
         end)
@@ -172,7 +172,7 @@ class multipassWaypointPathRunnable () =
             ignore (((self#pathFindingLayer)#getWaypointRunnableLogHelper ())#end_ ((self#pathFindingLayer)))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, !commonStrings#rUN, e));
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e));
             (self#setRunning (false))
         end);
         (self#finish ())
@@ -186,9 +186,9 @@ class multipassWaypointPathRunnable () =
         done_ <- false;
         list <- ((basicArrayListUtil#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
         pathFindingInfo <- (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT);
-        fIRST_RUNNABLE <- ((new FirstRunnable.firstRunnable (self)) :> java_runnable);
-        sECOND_RUNNABLE <- ((new SecondRunnable.secondRunnable (self)) :> java_runnable);
-        eND_RUNNABLE <- ((new EndRunnable.endRunnable (self)) :> java_runnable);
+        fIRST_RUNNABLE <- ((new FirstRunnable.firstRunnable (Obj.repr self) ((Obj.magic self))) :> java_runnable);
+        sECOND_RUNNABLE <- ((new SecondRunnable.secondRunnable (Obj.repr self) ((Obj.magic self))) :> java_runnable);
+        eND_RUNNABLE <- ((new EndRunnable.endRunnable (Obj.repr self) ((Obj.magic self))) :> java_runnable);
         aLREADY_ENDED_RUNNABLE <- ((object (self)
         inherit ARunnable.aRunnable () as super
         

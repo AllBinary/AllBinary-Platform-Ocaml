@@ -22,20 +22,22 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.data.tree.dom.DomNodeInterface *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 
-let getInstance ((storeName : string)) : DomNodeInterface.domNodeInterface =
+let getInstance : 'return. string -> 'return = fun ((storeName : string)) ->
         begin
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
             let storeFronts : StoreFrontsEntity.storeFrontsEntity ref = ref ((((StoreFrontsEntityFactory.getInstance ())#getStoreFrontsEntityInstance ()) :> StoreFrontsEntity.storeFrontsEntity)) in ();
-            ((Obj.magic (new StoreFrontView.storeFrontView ((!storeFronts#getStoreFrontInterface (storeName))))) :> DomNodeInterface.domNodeInterface)
+            (Obj.magic ((Obj.magic (new StoreFrontView.storeFrontView ((!storeFronts#getStoreFrontInterface (storeName)))))))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#fACTORYERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                 ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, "StoreFrontFactory", !commonStrings#gET_INSTANCE, e))
             end;
-            ((Obj.magic 0) :> DomNodeInterface.domNodeInterface)
+            (Obj.magic ((Obj.magic 0)))
         end)
         end
 

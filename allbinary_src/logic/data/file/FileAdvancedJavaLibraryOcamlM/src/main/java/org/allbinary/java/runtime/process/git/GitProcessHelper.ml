@@ -37,22 +37,66 @@ class gitProcessHelper () =
     
     
 
-    method trackedFiles : 'return. string * string -> 'return = fun ((rootAsString : string), (pathspec : string)) ->
+    method trackedFiles_j2 : 'return. string * string -> 'return = fun ((rootAsString : string), (pathspec : string)) ->
         begin
-        (Obj.magic ((self#trackedFiles (rootAsString, pathspec, ".java"))))
+        (Obj.magic ((self#trackedFiles_j3 (rootAsString, pathspec, ".java"))))
         end
     
 
-    (* Java overload trackedFiles(String, String, String) is not converted: OCaml has one method per name *)
+    method trackedFiles : 'return. string * string * string -> 'return = fun ((rootAsString : string), (pathspec : string), (suffix : string)) ->
+        begin
+        let process : Obj.t ref = ref ((Obj.repr (((new ProcessBuilder.processBuilder (trackedStrings#gIT_COMMAND, trackedStrings#cHANGE_DIRECTORY_OPTION, rootAsString, trackedStrings#lIST_FILES_COMMAND, trackedStrings#sEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE, trackedStrings#pATHSPEC_SEPARATOR, pathspec))#redirectError ((ProcessBuilder.get_redirect ())#iNHERIT))#start ()))) in ();
+        let output : int array ref = ref ((((Obj.magic !process)#getInputStream ())#readAllBytes ())) in ();
+        let exitCode : int ref = ref (((Obj.magic !process)#waitFor ())) in ();
+        if (!exitCode <> 0) then begin
+            raise (Failure ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("git ls-files failed for "))#append (rootAsString))#append (" with exit code "))#appendint (!exitCode))))))
+        end;
+        let files : Obj.t ref = ref ((Obj.repr (new java_vector ()))) in ();
+        let start : int ref = ref (0) in ();
+        let relativePath : string ref = ref ("") in ();
+        for index = 0 to (Array.length !output) - 1 do
+            if (!output.(index) = 0) then begin
+                relativePath := (Obj.obj (java_new "String" (Obj.repr (!output, !start, (index - !start), (StandardCharsets.get_uTF_8 ())))));
+                if (String.ends_with ~suffix:(suffix) !relativePath) then begin
+                    ignore ((Obj.magic !files)#add (!relativePath))
+                end;
+                start := (index + 1)
+            end
+        done;
+        (Obj.magic ((Obj.magic !files)))
+        end
+
+    method trackedFiles_j3 : 'return. string * string * string -> 'return = fun ((rootAsString : string), (pathspec : string), (suffix : string)) ->
+        begin
+        let process : Obj.t ref = ref ((Obj.repr (((new ProcessBuilder.processBuilder (trackedStrings#gIT_COMMAND, trackedStrings#cHANGE_DIRECTORY_OPTION, rootAsString, trackedStrings#lIST_FILES_COMMAND, trackedStrings#sEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE, trackedStrings#pATHSPEC_SEPARATOR, pathspec))#redirectError ((ProcessBuilder.get_redirect ())#iNHERIT))#start ()))) in ();
+        let output : int array ref = ref ((((Obj.magic !process)#getInputStream ())#readAllBytes ())) in ();
+        let exitCode : int ref = ref (((Obj.magic !process)#waitFor ())) in ();
+        if (!exitCode <> 0) then begin
+            raise (Failure ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("git ls-files failed for "))#append (rootAsString))#append (" with exit code "))#appendint (!exitCode))))))
+        end;
+        let files : Obj.t ref = ref ((Obj.repr (new java_vector ()))) in ();
+        let start : int ref = ref (0) in ();
+        let relativePath : string ref = ref ("") in ();
+        for index = 0 to (Array.length !output) - 1 do
+            if (!output.(index) = 0) then begin
+                relativePath := (Obj.obj (java_new "String" (Obj.repr (!output, !start, (index - !start), (StandardCharsets.get_uTF_8 ())))));
+                if (String.ends_with ~suffix:(suffix) !relativePath) then begin
+                    ignore ((Obj.magic !files)#add (!relativePath))
+                end;
+                start := (index + 1)
+            end
+        done;
+        (Obj.magic ((Obj.magic !files)))
+        end
     
 
     method isTracked : 'any1. 'any1 -> bool = fun (file) ->
         let file = Obj.repr file in
         begin
         (try
-            let nativeFile : Obj.t ref = ref ((Obj.repr (AbFileNativeUtil.get ((Obj.magic file))))) in ();
-            let parentFile : Obj.t ref = ref ((Obj.repr ((Obj.magic !nativeFile)#getParentFile ()))) in ();
-            let process : Obj.t ref = ref ((Obj.repr (((new ProcessBuilder.processBuilder (trackedStrings#gIT_COMMAND, trackedStrings#cHANGE_DIRECTORY_OPTION, ((Obj.magic !parentFile)#getPath ()), trackedStrings#lIST_FILES_COMMAND, trackedStrings#eRROR_UNMATCH_OPTION, trackedStrings#pATHSPEC_SEPARATOR, ((Obj.magic !nativeFile)#getName ())))#redirectErrorStream (true))#start ()))) in ();
+            let nativeFile : java_file ref = ref (((AbFileNativeUtil.get ((Obj.magic file))) :> java_file)) in ();
+            let parentFile : java_file ref = ref ((((Obj.magic ((!nativeFile)#getParentFile ())) : java_file) :> java_file)) in ();
+            let process : Obj.t ref = ref ((Obj.repr (((new ProcessBuilder.processBuilder (trackedStrings#gIT_COMMAND, trackedStrings#cHANGE_DIRECTORY_OPTION, (!parentFile#getPath ()), trackedStrings#lIST_FILES_COMMAND, trackedStrings#eRROR_UNMATCH_OPTION, trackedStrings#pATHSPEC_SEPARATOR, (!nativeFile#getName ())))#redirectErrorStream (true))#start ()))) in ();
             ignore (((Obj.magic !process)#getInputStream ())#readAllBytes ());
             (((Obj.magic !process)#waitFor ()) == 0)
         with e -> begin
@@ -67,7 +111,7 @@ class gitProcessHelper () =
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let tHIS_IS_SLOW : string ref = ref ("This is slow consider path exclusion instead") in ();
-        ignore ((Obj.magic !logUtil)#putF (!tHIS_IS_SLOW, self, !commonStrings#cONSTRUCTOR))
+        ignore ((Obj.magic !logUtil)#putF (!tHIS_IS_SLOW, (Obj.magic self), !commonStrings#cONSTRUCTOR))
       end
   end
 let () = java_register_constructor "GitProcessHelper" (fun arguments -> Obj.repr (new gitProcessHelper (Obj.obj arguments)))
@@ -76,9 +120,9 @@ let instance = (new gitProcessHelper ())
 let get_instance () = instance
 let () = java_register_static "GitProcessHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "GitProcessHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

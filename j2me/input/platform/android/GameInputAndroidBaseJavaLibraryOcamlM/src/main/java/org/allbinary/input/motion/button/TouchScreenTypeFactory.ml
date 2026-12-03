@@ -37,13 +37,13 @@ class touchScreenTypeFactory () =
         if (!touchScreen = (Configuration.get_tOUCHSCREEN_FINGER ())) then begin
             ignore ((Obj.magic !touchScreenFactory)#setTouchScreenType (!touchScreenTypesFactory#fINGER));
             if (not ((Obj.magic !touchScreenFactory)#isTouch ())) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", self, !commonStrings#pROCESS))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", (Obj.magic self), !commonStrings#pROCESS))));
                 ignore ((Obj.magic !touchScreenFactory)#setTouch (true))
             end
         end else if (!touchScreen = (Configuration.get_tOUCHSCREEN_STYLUS ())) then begin
             ignore ((Obj.magic !touchScreenFactory)#setTouchScreenType (!touchScreenTypesFactory#sTYLUS));
             if (not ((Obj.magic !touchScreenFactory)#isTouch ())) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", self, !commonStrings#pROCESS))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", (Obj.magic self), !commonStrings#pROCESS))));
                 ignore ((Obj.magic !touchScreenFactory)#setTouch (true))
             end
         end else if (!touchScreen = (Configuration.get_tOUCHSCREEN_NOTOUCH ())) then begin
@@ -64,9 +64,9 @@ let instance = (new touchScreenTypeFactory ())
 let get_instance () = instance
 let () = java_register_static "TouchScreenTypeFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TouchScreenTypeFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

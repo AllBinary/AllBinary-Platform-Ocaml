@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 
 class emailEvent ((emailEventHandler : Obj.t), (userEmailEventNameData_arg : UserEmailEventNameData.userEmailEventNameData), (emailInfo_arg : EmailInfo.emailInfo), (_attempts_arg : int)) =
   object (self)
-    inherit EventObject.eventObject (emailEventHandler)
+    inherit Allbinary_java_text.java_event_object (Obj.magic (emailEventHandler))
     val mutable emailInfo : EmailInfo.emailInfo = (Obj.magic 0)
     method emailInfo = emailInfo
     method set_emailInfo value' = emailInfo <- value'
@@ -36,9 +36,9 @@ class emailEvent ((emailEventHandler : Obj.t), (userEmailEventNameData_arg : Use
     
     
 
-    method getEmailInfo () : EmailInfo.emailInfo =
+    method getEmailInfo : 'return. unit -> 'return = fun () ->
         begin
-        (emailInfo :> EmailInfo.emailInfo)
+        (Obj.magic (emailInfo))
         end [@@warning "-7"]
     
 

@@ -13,33 +13,34 @@ class bufferedImageUtil2 () =
     method set_imageUtil : 'v. 'v -> unit = fun value' -> imageUtil <- Obj.repr value'
     
 
-    method createSpriteImage : 'return. _ -> 'return = fun (bufferedImageArray) ->
+    method createSpriteImage : 'any1 'return. 'any1 -> 'return = fun (bufferedImageArray) ->
+        let bufferedImageArray = Obj.repr bufferedImageArray in
         begin
-        let columns : int ref = ref ((Array.length bufferedImageArray)) in ();
+        let columns : int ref = ref ((Array.length (Obj.magic bufferedImageArray))) in ();
         let max : int ref = ref (!columns) in ();
         let rows : int ref = ref (0) in ();
-        if ((Array.length bufferedImageArray) < !columns) then begin
-            columns := (Array.length bufferedImageArray)
+        if ((Array.length (Obj.magic bufferedImageArray)) < !columns) then begin
+            columns := (Array.length (Obj.magic bufferedImageArray))
         end;
-        rows := (((Array.length bufferedImageArray) / !columns));
-        if (((Array.length bufferedImageArray) mod !columns) <> 0) then begin
+        rows := (((Array.length (Obj.magic bufferedImageArray)) / !columns));
+        if (((Array.length (Obj.magic bufferedImageArray)) mod !columns) <> 0) then begin
             rows := !rows + 1
         end;
-        let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((bufferedImageArray.(0)#getWidth ((Obj.magic 0))) * !columns), ((bufferedImageArray.(0)#getHeight ((Obj.magic 0))) * !rows))))) in ();
+        let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create ((((Obj.magic bufferedImageArray).(0)#getWidth ((Obj.magic 0))) * !columns), (((Obj.magic bufferedImageArray).(0)#getHeight ((Obj.magic 0))) * !rows))))) in ();
         let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !bufferedImage)#createGraphics ()))) in ();
         let columnIndex : int ref = ref (0) in ();
         let rowIndex : int ref = ref (0) in ();
-        for index = 0 to (Array.length bufferedImageArray) - 1 do
+        for index = 0 to (Array.length (Obj.magic bufferedImageArray)) - 1 do
             if (((index / !max) <> 0) && ((index mod !max) = 0)) then begin
                 rowIndex := !rowIndex + 1;
                 columnIndex := 0
             end;
-            ignore ((Obj.magic !g)#drawImage (bufferedImageArray.(index), ((bufferedImageArray.(index)#getWidth ((Obj.magic 0))) * !columnIndex), ((bufferedImageArray.(index)#getHeight ((Obj.magic 0))) * !rowIndex), (bufferedImageArray.(index)#getWidth ((Obj.magic 0))), (bufferedImageArray.(index)#getHeight ((Obj.magic 0))), (Obj.magic 0)));
+            ignore ((Obj.magic !g)#drawImage ((Obj.magic bufferedImageArray).(index), (((Obj.magic bufferedImageArray).(index)#getWidth ((Obj.magic 0))) * !columnIndex), (((Obj.magic bufferedImageArray).(index)#getHeight ((Obj.magic 0))) * !rowIndex), ((Obj.magic bufferedImageArray).(index)#getWidth ((Obj.magic 0))), ((Obj.magic bufferedImageArray).(index)#getHeight ((Obj.magic 0))), (Obj.magic 0)));
             columnIndex := !columnIndex + 1
         done;
         ignore ((Obj.magic !g)#dispose ());
         (Obj.magic ((Obj.magic !bufferedImage)))
-        end
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -53,9 +54,9 @@ let instance = (new bufferedImageUtil2 ())
 let get_instance () = instance
 let () = java_register_static "BufferedImageUtil2.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "BufferedImageUtil2.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

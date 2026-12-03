@@ -23,10 +23,10 @@ class virtual storeFrontOrdersHistoryStatisticsInterface =
   object
     inherit TableMappingInterface.tableMappingInterface
     method virtual getNumberOfOrders : unit -> int
-    method virtual getSubTotal : unit -> Money.money
-    method virtual getShippingCost : unit -> Money.money
-    method virtual getTaxes : unit -> Money.money
-    method virtual getTotal : unit -> Money.money
+    method virtual getSubTotal : 'return . unit -> 'return
+    method virtual getShippingCost : 'return . unit -> 'return
+    method virtual getTaxes : 'return . unit -> 'return
+    method virtual getTotal : 'return . unit -> 'return
   end
 
 

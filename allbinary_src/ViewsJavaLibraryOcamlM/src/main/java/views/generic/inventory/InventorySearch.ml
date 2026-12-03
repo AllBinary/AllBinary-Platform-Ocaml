@@ -36,6 +36,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
 (* import views.admin.inventory.listings.InventoryViewSearchInterface *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
   object (self)
@@ -77,8 +79,8 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
                 raise (Java_return (Obj.repr (!filePath)))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRODUCTSEARCHLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, self, "searchSingleStaticPage", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleStaticPage", e))
             end;
             raise (Failure ("Failed retrieve Single Product Page Static"))
         end)
@@ -90,10 +92,10 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
         begin
         (try
             let str : string array ref = ref ((self#search ())) in ();
-            !str.((((searchRequest#getParams ())#getStartPageInt ())#intValue ()))
+            !str.((java_int_value (Obj.repr ((searchRequest#getParams ())#getStartPageInt ()))))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRODUCTSEARCHLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, self, "searchSingleDynamicPage", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleDynamicPage", e))
             end;
             raise (Failure ("Failed retrieve Single Product Page Dynamically"))
         end)

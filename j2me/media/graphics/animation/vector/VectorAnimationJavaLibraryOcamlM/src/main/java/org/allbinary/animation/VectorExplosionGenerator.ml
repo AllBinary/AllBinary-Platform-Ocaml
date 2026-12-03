@@ -100,15 +100,15 @@ class vectorExplosionGenerator () =
         let index : int ref = ref (0) in ();
         let pointBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let sectionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
-        while (!index < (Array.length points)) do
+        (try while (!index < (Array.length points)) do
             sectionBasicArrayList := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            while (points.(!index).(0) != 1000) do
+            (try while (points.(!index).(0) != 1000) do
                 ignore (!sectionBasicArrayList#add ((Obj.magic tempBasicArrayList)#objectArray.(!index)));
                 index := !index + 1;
                 if (!index >= (Array.length points)) then begin
                     raise Java_break
                 end
-            done;
+            done with Java_break -> ());
             sectionBasicArrayList := (RandomTranslation.getInstance (!sectionBasicArrayList, howMuch));
             if ((Obj.repr (Obj.magic type_)) == (Obj.repr rOTATION)) then begin
                 sectionBasicArrayList := (randomRotationFactory#getInstanceList (!sectionBasicArrayList, howMuch))
@@ -123,7 +123,7 @@ class vectorExplosionGenerator () =
                 ignore (!pointBasicArrayList#add ((Obj.magic tempBasicArrayList)#objectArray.(!index)));
                 index := !index + 1
             end
-        done;
+        done with Java_break -> ());
         (Obj.magic (!pointBasicArrayList))
         end [@@warning "-20"]
     

@@ -30,9 +30,24 @@ class directoryBooleanFileVisitor () =
         begin
         (Obj.repr ((Obj.magic (self#visit ((Obj.magic anyType))))))
         end
+
+    method visit_j1_Object : 'any1. 'any1 -> Obj.t = fun (anyType) ->
+        let anyType = Obj.repr anyType in
+        begin
+        (Obj.repr ((Obj.magic (self#visit ((Obj.magic anyType))))))
+        end
     
 
-    (* Java overload visit(AbFile) is not converted: OCaml has one method per name *)
+    method visit_j1_AbFile : 'any1. 'any1 -> bool = fun (file) ->
+        let file = Obj.repr file in
+        try
+        begin
+        if ((Obj.magic file)#isDirectory ()) then begin
+            raise (Java_return (Obj.repr (true)))
+        end;
+        false
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
 
     initializer
       begin

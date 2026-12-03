@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.control.workflow.StoreWorkFlowInterface *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class storeTagWorkFlowHelper ((hashMap : java_hash_map), pageContext) =
   object (self)
@@ -44,14 +46,14 @@ class storeTagWorkFlowHelper ((hashMap : java_hash_map), pageContext) =
     method process () : int =
         begin
         (try
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPER)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Process", self, (self#commonStrings)#pROCESS))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Process", (Obj.magic self), (self#commonStrings)#pROCESS))
             end;
             (storeWorkFlowInterface#process ())
         with e -> begin
             let error : string ref = ref ("Failed to process workflow: ") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "view()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)
@@ -63,8 +65,8 @@ class storeTagWorkFlowHelper ((hashMap : java_hash_map), pageContext) =
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
         ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPER)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Properties: " ^ (java_string_of (Obj.repr hashMap))), self, "StoreTagWorkFlowHelper()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+            ignore ((Obj.magic logUtil)#putF (("Properties: " ^ (java_string_of (Obj.repr hashMap))), (Obj.magic self), "StoreTagWorkFlowHelper()"))
         end;
         storeWorkFlowInterface <- ((StoreTagWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, hashMap, pageContext))
       end

@@ -38,7 +38,7 @@ open Allbinary_java [@@warning "-33"]
 
 class editValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit DownloadableInventoryItemView.downloadableInventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING)
+    inherit DownloadableInventoryItemView.downloadableInventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING) as super
     val mutable downloadItemId : string = ""
     method downloadItemId = downloadItemId
     method set_downloadItemId value' = downloadItemId <- value'
@@ -47,11 +47,11 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
 
     method getFormData () : unit =
         begin
-        let hashMap : java_hash_map ref = ref ((((new RequestParams.requestParams (request))#toHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
         if (!hashMap == (Obj.magic 0)) then begin
             raise (Failure ("No Request Params Found"))
         end;
-        (self#set_id) ((Obj.magic (!hashMap#get (basicItemData#iD))));
+        (self#set_id) ((Obj.magic (!hashMap#get ((Obj.magic basicItemData)#iD))));
         downloadItemId <- (Obj.magic (!hashMap#get ((DownloadItemData.get_iD ()))))
         end [@@warning "-7"]
     
@@ -69,7 +69,7 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
         let downloadable : int ref = ref ((int_of_string (((self#itemInterface)#getDownloads ())))) in ();
         if (!downloadable <> 0) then begin
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();
-            let vector : BasicArrayList.basicArrayList ref = ref (((!downloadItemsEntity#getForItem ((self#id), downloadItemId)) :> BasicArrayList.basicArrayList)) in ();
+            let vector : BasicArrayList.basicArrayList ref = ref (((!downloadItemsEntity#getForItem_j2 ((self#id), downloadItemId)) :> BasicArrayList.basicArrayList)) in ();
             if ((!vector#size ()) <> 1) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
@@ -112,6 +112,12 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
             ignore (!stringBuffer#append ("Item should not have DownloadableItem.<br />"))
         end;
         (java_string_of (Obj.repr !stringBuffer))
+        end [@@warning "-7"]
+    
+
+    method getTransformInfoInterface : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((super#getTransformInfoInterface ())))
         end [@@warning "-7"]
 
     initializer

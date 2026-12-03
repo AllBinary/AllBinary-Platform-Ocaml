@@ -69,13 +69,13 @@ class simpleGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeo
         end
     
 
-    method getAllBinaryTiledLayer () : AllBinaryTiledLayer.allBinaryTiledLayer =
+    method getAllBinaryTiledLayer : 'return. unit -> 'return = fun () ->
         begin
-        (tiledLayer :> AllBinaryTiledLayer.allBinaryTiledLayer)
+        (Obj.magic (tiledLayer))
         end
     
 
-    method getCellTypeAt : 'any1. 'any1 -> GeographicMapCellType.geographicMapCellType = fun (cellPosition) ->
+    method getCellTypeAt : 'any1 'return. 'any1 -> 'return = fun (cellPosition) ->
         let cellPosition = Obj.repr cellPosition in
         begin
         let i_column : int ref = ref (((Obj.magic cellPosition)#getColumn ())) in ();
@@ -84,7 +84,7 @@ class simpleGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeo
         if (!cellTypeId < 0) then begin
             cellTypeId := (tiledLayer#getAnimatedTile (!cellTypeId))
         end;
-        ((geographicMapCellTypeFactory#get (cellTypeIdToGeographicMapCellType.(!cellTypeId))) :> GeographicMapCellType.geographicMapCellType)
+        (Obj.magic ((geographicMapCellTypeFactory#get (cellTypeIdToGeographicMapCellType.(!cellTypeId)))))
         end [@@warning "-20"]
     
 
@@ -94,9 +94,9 @@ class simpleGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeo
         end
     
 
-    method getForegroundBasicColor () : BasicColor.basicColor =
+    method getForegroundBasicColor : 'return. unit -> 'return = fun () ->
         begin
-        (foregroundBasicColor :> BasicColor.basicColor)
+        (Obj.magic (foregroundBasicColor))
         end
     
 
@@ -107,9 +107,9 @@ class simpleGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeo
         end [@@warning "-20"]
     
 
-    method getBackgroundBasicColor () : BasicColor.basicColor =
+    method getBackgroundBasicColor : 'return. unit -> 'return = fun () ->
         begin
-        (backgroundBasicColor :> BasicColor.basicColor)
+        (Obj.magic (backgroundBasicColor))
         end
     
 

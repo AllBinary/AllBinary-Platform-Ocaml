@@ -23,16 +23,33 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.path.AbPath *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfoObjectConfigNoManipulationFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
     
 
-    (* Java overload getInstance(TransformInfoInterface, AbPath) is not converted: OCaml has one method per name *)
+    method getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (transformInfoInterface, objectConfigFileAbPath) ->
+        let transformInfoInterface = Obj.repr transformInfoInterface in
+        let objectConfigFileAbPath = Obj.repr objectConfigFileAbPath in
+        begin
+        (try
+            let transformInfoObjectConfigData : TransformInfoObjectConfigData.transformInfoObjectConfigData ref = ref (((TransformInfoObjectConfigData.getInstance ()) :> TransformInfoObjectConfigData.transformInfoObjectConfigData)) in ();
+            let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr (!transformInfoObjectConfigData#uNCRYPTED_EXTENSION, (!transformInfoObjectConfigData#getInstance ())#eNCRYPTED_EXTENSION))))#get ((Obj.magic objectConfigFileAbPath)))) in ();
+            (Obj.magic ((new TransformInfoObjectConfig.transformInfoObjectConfig ((Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
+        with e -> begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            end;
+            raise e
+        end)
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -47,9 +64,9 @@ let instance = (new transformInfoObjectConfigNoManipulationFactory ())
 let get_instance () = instance
 let () = java_register_static "TransformInfoObjectConfigNoManipulationFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TransformInfoObjectConfigNoManipulationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

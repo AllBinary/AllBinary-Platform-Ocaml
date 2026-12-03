@@ -80,9 +80,9 @@ class tableSearchRequest ((keywords_arg : string), (searchParams_arg : SearchPar
         end
     
 
-    method getParams () : SearchParams.searchParams =
+    method getParams : 'return. unit -> 'return = fun () ->
         begin
-        (searchParams :> SearchParams.searchParams)
+        (Obj.magic (searchParams))
         end
     
 
@@ -108,7 +108,7 @@ class tableSearchRequest ((keywords_arg : string), (searchParams_arg : SearchPar
     method getFileBaseNameNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        (Obj.magic ((ModDomHelper.createNameValueNodes ((Obj.magic document), (SearchData.get_fILENAME ()), (self#getFileBaseName ())))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (SearchData.get_fILENAME ()), (self#getFileBaseName ())))))
         end [@@warning "-20"]
 
     initializer

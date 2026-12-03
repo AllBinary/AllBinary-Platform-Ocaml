@@ -48,7 +48,7 @@ class androidGameStatistics () =
         let view_arg = Obj.repr view_arg in
         begin
         ignore (super#init ());
-        view <- (new ViewWrapper.viewWrapper ((Obj.magic view_arg)));
+        view <- ((new ViewWrapper.viewWrapper ((Obj.magic view_arg))) :> BaseViewWrapper.baseViewWrapper);
         totalOnDraws <- 0
         end [@@warning "-7-20"]
     

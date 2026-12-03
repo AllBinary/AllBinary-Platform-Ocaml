@@ -25,6 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.commerce.shipping.ShippingMethodData *)
 (* import org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class orderItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
   object (self)
@@ -64,21 +66,59 @@ class orderItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
             end;
             let success : string ref = ref (("Status successfully set to: " ^ !newStatus)) in ();
             ignore ((OrderItemsEntityFactory.getInstance ())#setStatus (id, groupId, !newStatus));
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGS)) then begin
-                ignore ((Obj.magic logUtil)#putF (!success, self, "setOrderStatus(newStatus)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "setOrderStatus(newStatus)"))
             end;
             !success
         with e -> begin
             let error : string ref = ref ("Failed to view order table") in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, self, "setOrderStatus(newStatus)", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setOrderStatus(newStatus)", e))
+            end;
+            !error
+        end)
+        end [@@warning "-7"]
+
+    method setOrderStatus_j1 ((newStatus : string)) : string =
+        let newStatus = ref newStatus in
+        begin
+        (try
+            if (!newStatus = (Obj.magic 0)) then begin
+                newStatus := status
+            end;
+            let success : string ref = ref (("Status successfully set to: " ^ !newStatus)) in ();
+            ignore ((OrderItemsEntityFactory.getInstance ())#setStatus (id, groupId, !newStatus));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "setOrderStatus(newStatus)"))
+            end;
+            !success
+        with e -> begin
+            let error : string ref = ref ("Failed to view order table") in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setOrderStatus(newStatus)", e))
             end;
             !error
         end)
         end [@@warning "-7"]
     
 
-    (* Java overload setOrderStatus() is not converted: OCaml has one method per name *)
+    method setOrderStatus_j0 () : string =
+        begin
+        (try
+            let success : string ref = ref (("Status successfully set to: " ^ status)) in ();
+            ignore ((OrderItemsEntityFactory.getInstance ())#setStatus (id, groupId, status));
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+                ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "setOrderStatus(newStatus)"))
+            end;
+            !success
+        with e -> begin
+            let error : string ref = ref ("Failed to view order table") in ();
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+                ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setOrderStatus(newStatus)", e))
+            end;
+            !error
+        end)
+        end [@@warning "-7"]
 
     initializer
       begin

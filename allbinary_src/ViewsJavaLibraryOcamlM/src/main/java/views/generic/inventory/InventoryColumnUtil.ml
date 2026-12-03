@@ -35,10 +35,10 @@ class inventoryColumnUtil () =
     method set_basicItemData value' = basicItemData <- value'
     
 
-    method getColumnWhereLike : 'any1. 'any1 * string * string -> BasicArrayList.basicArrayList = fun (inventoryEntity, (category : string), (column : string)) ->
+    method getColumnWhereLike : 'any1 'return. 'any1 * string * string -> 'return = fun (inventoryEntity, (category : string), (column : string)) ->
         let inventoryEntity = Obj.repr inventoryEntity in
         begin
-        ignore ((Obj.magic logUtil)#putF (("Start Category: " ^ category), self, "getKeywords"));
+        ignore ((Obj.magic logUtil)#putF (("Start Category: " ^ category), (Obj.magic self), "getKeywords"));
         let keywords : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let vectorOfHashMaps : BasicArrayList.basicArrayList ref = ref ((((Obj.magic inventoryEntity)#getAllRows ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!vectorOfHashMaps#size ())) in ();
@@ -49,7 +49,7 @@ class inventoryColumnUtil () =
                 ignore (!keywords#add ((!hashMap#get (column))))
             end
         done;
-        (!keywords :> BasicArrayList.basicArrayList)
+        (Obj.magic (!keywords))
         end [@@warning "-20"]
 
     initializer
@@ -65,9 +65,9 @@ let instance = (new inventoryColumnUtil ())
 let get_instance () = instance
 let () = java_register_static "InventoryColumnUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "InventoryColumnUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

@@ -60,7 +60,7 @@ class testInputAutomationCaptureWorker ((inputAutomationActionInterface : InputA
         begin
         let cacheInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (CapturedBufferedImagesCacheSingleton.getInstance ())))) in ();
         if ((((Obj.magic !cacheInterface)#keySet ())#size ()) > 0) then begin
-            ignore ((Obj.magic logUtil)#putF (iMAGE_AVAILABLE_SO_PROCESSING, self, pROCESS_DATA_WORKER_RESULTS));
+            ignore ((Obj.magic logUtil)#putF (iMAGE_AVAILABLE_SO_PROCESSING, (Obj.magic self), pROCESS_DATA_WORKER_RESULTS));
             let anyType : Obj.t ref = ref ((Obj.repr (((Obj.magic !cacheInterface)#keySet ())#toArray ()).(0))) in ();
             let hashMap : java_hash_map ref = ref ((((self#getGenericProfileActions ())#getHashMap ()) :> java_hash_map)) in ();
             let set : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
@@ -74,22 +74,22 @@ class testInputAutomationCaptureWorker ((inputAutomationActionInterface : InputA
             done;
             ignore ((Obj.magic !cacheInterface)#get (!anyType))
         end else begin
-            ignore ((Obj.magic logUtil)#putF (iMAGE_NOT_AVAILABLE, self, pROCESS_DATA_WORKER_RESULTS))
+            ignore ((Obj.magic logUtil)#putF (iMAGE_NOT_AVAILABLE, (Obj.magic self), pROCESS_DATA_WORKER_RESULTS))
         end
         end [@@warning "-7"]
     
 
     method process () : unit =
         begin
-        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, self, (self#commonStrings)#pROCESS));
+        ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#pROCESS));
         ignore (self#startDataWorkers ());
         (self#processDataWorkerResults ())
         end [@@warning "-7"]
     
 
-    method getGenericProfileActions () : GenericProfileActions.genericProfileActions =
+    method getGenericProfileActions : 'return. unit -> 'return = fun () ->
         begin
-        (genericProfileActions :> GenericProfileActions.genericProfileActions)
+        (Obj.magic (genericProfileActions))
         end [@@warning "-7"]
     
 
@@ -109,7 +109,7 @@ class testInputAutomationCaptureWorker ((inputAutomationActionInterface : InputA
         iMAGE_NOT_AVAILABLE <- "Image Not Available";
         ();
         (* super(...) is the inherit clause *) ();
-        ignore ((Obj.magic logUtil)#putF (mESSAGE, self, (self#commonStrings)#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (mESSAGE, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         (self#setGenericProfileActions (genericProfileActions_arg))
       end
   end [@@warning "-20"]

@@ -25,6 +25,7 @@ let logging : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.bas
 let get_logging () = !logging
 let set_logging value' = logging := value'
 let () = java_register_static "LOGGING.get_logging" (fun _ -> Obj.repr (get_logging ()))
+let () = java_register_static "LOGGING.set_logging" (fun value' -> set_logging (Obj.obj value'); Obj.repr ())
 
 let contains : 'any1. 'any1 -> bool = fun (logType) ->
         let logType = Obj.repr logType in

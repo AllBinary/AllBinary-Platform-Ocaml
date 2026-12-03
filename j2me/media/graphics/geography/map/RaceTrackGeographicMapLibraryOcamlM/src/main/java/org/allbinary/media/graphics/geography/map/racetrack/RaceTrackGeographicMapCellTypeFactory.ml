@@ -90,7 +90,7 @@ class raceTrackGeographicMapCellTypeFactory () =
 
     initializer
       begin
-        eMPTY_CELL_TYPE <- ((new GeographicMapCellType.geographicMapCellType (0, (-1))) :> GeographicMapCellType.geographicMapCellType);
+        eMPTY_CELL_TYPE <- ((new GeographicMapCellType.geographicMapCellType (0, (- 1))) :> GeographicMapCellType.geographicMapCellType);
         eASY_CELL_TYPE <- (eMPTY_CELL_TYPE :> GeographicMapCellType.geographicMapCellType);
         ();
         ();
@@ -119,9 +119,9 @@ let instanceC = (new raceTrackGeographicMapCellTypeFactory ())
 let get_instanceC () = instanceC
 let () = java_register_static "RaceTrackGeographicMapCellTypeFactory.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "RaceTrackGeographicMapCellTypeFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

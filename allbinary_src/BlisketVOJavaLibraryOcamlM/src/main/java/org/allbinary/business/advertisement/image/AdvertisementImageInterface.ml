@@ -22,7 +22,7 @@ class virtual advertisementImageInterface =
   object
     method virtual getFileName : unit -> string
     method virtual getUrl : unit -> string
-    method virtual getTwoDimensionalConstraint : unit -> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface
+    method virtual getTwoDimensionalConstraint : 'return . unit -> 'return
   end
 
 

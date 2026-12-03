@@ -37,21 +37,21 @@ class pathFindingInfo ((pathFindingNodeCostInfoFactoryInterface_arg : PathFindin
     
     
 
-    method getStartPathFindingNodeList () : BasicArrayList.basicArrayList =
+    method getStartPathFindingNodeList : 'return. unit -> 'return = fun () ->
         begin
-        (startPathFindingNodeList :> BasicArrayList.basicArrayList)
+        (Obj.magic (startPathFindingNodeList))
         end
     
 
-    method getEndPathFindingNodeList () : BasicArrayList.basicArrayList =
+    method getEndPathFindingNodeList : 'return. unit -> 'return = fun () ->
         begin
-        (endPathFindingNodeList :> BasicArrayList.basicArrayList)
+        (Obj.magic (endPathFindingNodeList))
         end
     
 
-    method getPathFinder () : GeographicPathFinderBase.geographicPathFinderBase =
+    method getPathFinder : 'return. unit -> 'return = fun () ->
         begin
-        (pathFinder :> GeographicPathFinderBase.geographicPathFinderBase)
+        (Obj.magic (pathFinder))
         end
     
 
@@ -76,9 +76,9 @@ class pathFindingInfo ((pathFindingNodeCostInfoFactoryInterface_arg : PathFindin
         end [@@warning "-20"]
     
 
-    method getPathFindingNodeCostInfoFactoryInterface () : PathFindingNodeCostInfoFactoryBase.pathFindingNodeCostInfoFactoryBase =
+    method getPathFindingNodeCostInfoFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
-        (pathFindingNodeCostInfoFactoryInterface :> PathFindingNodeCostInfoFactoryBase.pathFindingNodeCostInfoFactoryBase)
+        (Obj.magic (pathFindingNodeCostInfoFactoryInterface))
         end
 
     initializer

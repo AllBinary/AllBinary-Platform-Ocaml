@@ -22,12 +22,14 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual categoryFactoryInterface =
   object
-    method virtual getRootInstance : unit -> CategoryInterface.categoryInterface
-    (* Java overload getRootInstance(AbPath) is not converted: OCaml has one method per name *)
-    method virtual getRootInstanceFromNode : 'any1 . 'any1 -> CategoryInterface.categoryInterface
-    method virtual getInstance : 'any1 'any2 . 'any1 * 'any2 * string -> CategoryInterface.categoryInterface
-    (* Java overload getInstance(CategoryInterface, CategoryInterface, Node) is not converted: OCaml has one method per name *)
-    (* Java overload getInstance(CategoryInterface, CategoryInterface, HashMap) is not converted: OCaml has one method per name *)
+    method virtual getRootInstance : 'return . unit -> 'return
+    method virtual getRootInstance_j0 : 'return . unit -> 'return
+    method virtual getRootInstance_j1 : 'any1 'return . 'any1 -> 'return
+    method virtual getRootInstanceFromNode : 'any1 'return . 'any1 -> 'return
+    method virtual getInstance : 'any1 'any2 'return . 'any1 * 'any2 * string -> 'return
+    method virtual getInstance_j3_CategoryInterface_CategoryInterface_String : 'any1 'any2 'return . 'any1 * 'any2 * string -> 'return
+    method virtual getInstance_j3_CategoryInterface_CategoryInterface_Node : 'any1 'any2 'any3 'return . 'any1 * 'any2 * 'any3 -> 'return
+    method virtual getInstance_j3_CategoryInterface_CategoryInterface_HashMap : 'any1 'any2 'return . 'any1 * 'any2 * java_hash_map -> 'return
   end
 
 

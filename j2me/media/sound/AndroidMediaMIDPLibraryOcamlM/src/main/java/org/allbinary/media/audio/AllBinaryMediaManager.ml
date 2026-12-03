@@ -37,6 +37,7 @@ let mostUsedTotal : int ref = ref (0)
 let get_mostUsedTotal () = !mostUsedTotal
 let set_mostUsedTotal value' = mostUsedTotal := value'
 let () = java_register_static "AllBinaryMediaManager.get_mostUsedTotal" (fun _ -> Obj.repr (get_mostUsedTotal ()))
+let () = java_register_static "AllBinaryMediaManager.set_mostUsedTotal" (fun value' -> set_mostUsedTotal (Obj.obj value'); Obj.repr ())
 
 let isMuted () : bool =
         begin
@@ -61,13 +62,13 @@ and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         ignore ((Obj.magic !logUtil)#putF (!commonString#sTART, tHIS, "shutdown"));
         if ((Obj.magic soundsFactoryInterface)#isInitialized ()) then begin
             ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#stopAll ());
-            let soundInterfaceArray : Obj.t ref = ref ((Obj.repr ((Obj.magic soundsFactoryInterface)#getSoundInterfaceArray ()))) in ();
+            let soundInterfaceArray : Sound.sound array ref = ref (((Obj.magic soundsFactoryInterface)#getSoundInterfaceArray ())) in ();
             let player : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let player2 : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let androidMediaPlayerWrapper : AndroidMediaPlayerWrapper.androidMediaPlayerWrapper ref = ref (((Obj.magic 0) :> AndroidMediaPlayerWrapper.androidMediaPlayerWrapper)) in ();
-            for i = 0 to (Array.length (Obj.magic !soundInterfaceArray)) - 1 do
-                if ((Obj.magic !soundInterfaceArray).(i) != (Obj.magic 0)) then begin
-                    player := Obj.repr (((Obj.magic !soundInterfaceArray).(i)#getPlayerP ()));
+            for i = 0 to (Array.length !soundInterfaceArray) - 1 do
+                if (!soundInterfaceArray.(i) != (Obj.magic 0)) then begin
+                    player := Obj.repr ((!soundInterfaceArray.(i)#getPlayerP ()));
                     if ((Obj.magic !player) != (Obj.magic 0)) then begin
                         player2 := Obj.repr ((((Obj.magic (Obj.magic !player)))#getPlayerP ()));
                         if (java_instanceof (Obj.repr (Obj.magic !player2)) "AndroidMediaPlayerWrapper") then begin
@@ -96,7 +97,7 @@ and createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
             (try
                 raise (Java_return (Obj.repr ((new AndroidMediaPlayerWrapper.androidMediaPlayerWrapper (resource)))))
             with e -> begin
-                ignore ((Obj.magic !logUtil)#put ((("Could not create AndroidMediaPlayerWrapper using NoPlayer at " ^ java_string_of (Obj.repr ((CommonLabels.getInstance ())#tOTAL_LABEL))) ^ java_string_of (Obj.repr (!mostUsedTotal))), tHIS, "createPlayer", e));
+                ignore ((Obj.magic !logUtil)#put ((("Could not create AndroidMediaPlayerWrapper using NoPlayer at " ^ (CommonLabels.getInstance ())#tOTAL_LABEL) ^ java_string_of (Obj.repr (!mostUsedTotal))), tHIS, "createPlayer", e));
                 raise (Java_return (Obj.repr ((NoPlayer.get_nO_PLAYER ()))))
             end)
         end else begin

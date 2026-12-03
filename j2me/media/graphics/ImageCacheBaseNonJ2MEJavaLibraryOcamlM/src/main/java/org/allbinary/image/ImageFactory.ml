@@ -26,7 +26,7 @@ class imageFactory () =
 
     method createImageUrl : 'return. string -> 'return = fun ((url : string)) ->
         begin
-        (Obj.magic ((Obj.magic (java_call_static "Image.createImage" (Obj.repr (url))))))
+        (Obj.magic ((Obj.magic (java_call_static "Image.createImage_j1" (Obj.repr (url))))))
         end
     
 
@@ -42,9 +42,20 @@ class imageFactory () =
         let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr ((Obj.magic inputStream))))))) in ();
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-20"]
+
+    method createImageFromInputStream_j2 : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (_key, inputStream) ->
+        let inputStream = Obj.repr inputStream in
+        begin
+        let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr ((Obj.magic inputStream))))))) in ();
+        (Obj.magic ((Obj.magic !image)))
+        end [@@warning "-20"]
     
 
-    (* Java overload createImageFromInputStream(InputStream) is not converted: OCaml has one method per name *)
+    method createImageFromInputStream_j1 : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
+        let inputStream = Obj.repr inputStream in
+        begin
+        (Obj.magic ((Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr ((Obj.magic inputStream)))))))
+        end [@@warning "-20"]
 
     initializer
       begin
@@ -57,9 +68,9 @@ let instance = (new imageFactory ())
 let get_instance () = instance
 let () = java_register_static "ImageFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "ImageFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

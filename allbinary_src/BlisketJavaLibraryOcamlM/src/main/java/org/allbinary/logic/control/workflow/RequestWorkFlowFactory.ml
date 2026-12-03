@@ -30,7 +30,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.LicensingException *)
 
 
-let getInstance : 'any1 'any2 'any3 'any4. 'any1 * 'any2 * 'any3 * 'any4 -> WorkFlowInterface.workFlowInterface = fun (request, _response, _servletConfig, _servletContext) ->
+let getInstance : 'any1 'any2 'any3 'any4 'return. 'any1 * 'any2 * 'any3 * 'any4 -> 'return = fun (request, _response, _servletConfig, _servletContext) ->
         let request = Obj.repr request in
         begin
         let httpRequest : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic request)))) in ();
@@ -38,12 +38,31 @@ let getInstance : 'any1 'any2 'any3 'any4. 'any1 * 'any2 * 'any3 * 'any4 -> Work
         let index : int ref = ref ((java_string_index_of !requestCommand (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)))) in ();
         let storeName : string ref = ref ((String.sub !requestCommand (0) ((!index) - (0)))) in ();
         let requestName : string ref = ref ((String.sub !requestCommand (!index) (((String.length !requestCommand)) - (!index)))) in ();
-        ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (!requestName, !storeName)) :> WorkFlowInterface.workFlowInterface)
+        (Obj.magic ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (!requestName, !storeName))))
+        end [@@warning "-20"]
+and getInstance_j4 : 'any1 'any2 'any3 'any4 'return. 'any1 * 'any2 * 'any3 * 'any4 -> 'return = fun (request, _response, _servletConfig, _servletContext) ->
+        let request = Obj.repr request in
+        begin
+        let httpRequest : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic request)))) in ();
+        let requestCommand : string ref = ref (((Obj.magic !httpRequest)#getPathInfo ())) in ();
+        let index : int ref = ref ((java_string_index_of !requestCommand (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)))) in ();
+        let storeName : string ref = ref ((String.sub !requestCommand (0) ((!index) - (0)))) in ();
+        let requestName : string ref = ref ((String.sub !requestCommand (!index) (((String.length !requestCommand)) - (!index)))) in ();
+        (Obj.magic ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (!requestName, !storeName))))
         end [@@warning "-20"]
 
-(* Java overload getInstance(HashMap, PageContext) is not converted: OCaml has one method per name *)
+and getInstance_j2 : 'any2 'return. java_hash_map * 'any2 -> 'return = fun ((hashMap : java_hash_map), pageContext) ->
+        let pageContext = Obj.repr pageContext in
+        begin
+        let workFlowName : string ref = ref ((Obj.magic (((Obj.magic pageContext)#getRequest ())#getParameter ((WorkFlowData.getInstance ())#nAME)))) in ();
+        let weblisketSession : WeblisketSession.weblisketSession ref = ref (((new WeblisketSession.weblisketSession (hashMap, (Obj.magic pageContext))) :> WeblisketSession.weblisketSession)) in ();
+        let storeName : string ref = ref ((!weblisketSession#getStoreName ())) in ();
+        (Obj.magic ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (!workFlowName, !storeName))))
+        end [@@warning "-20"]
 
 let () = java_register_static "RequestWorkFlowFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "RequestWorkFlowFactory.getInstance_j4" (fun arguments -> Obj.repr (getInstance_j4 (Obj.obj arguments)))
+let () = java_register_static "RequestWorkFlowFactory.getInstance_j2" (fun arguments -> Obj.repr (getInstance_j2 (Obj.obj arguments)))
 class requestWorkFlowFactory () =
   object
     

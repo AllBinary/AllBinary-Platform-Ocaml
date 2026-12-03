@@ -35,10 +35,10 @@ class basicProfileActionScriptProcessor ((label : string)) =
         let actionEvent = Obj.repr actionEvent in
         begin
         ignore (super#actionPerformed ((Obj.magic actionEvent)));
-        if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo (dELETE)) == 0) then begin
+        if ((((Obj.magic actionEvent)#getActionCommand ())#compareTo ((ProfileActionScriptItem.get_dELETE ()))) == 0) then begin
             if (java_instanceof (Obj.repr (self#getParent ())) "ProfileActionScriptConditionInterface") then begin
                 let profileActionScriptConditionInterface : ProfileActionScriptConditionInterface.profileActionScriptConditionInterface ref = ref (((Obj.magic (self#getParent ())) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)) in ();
-                ignore (!profileActionScriptConditionInterface#removeProcessor ((Obj.magic self)));
+                ignore (!profileActionScriptConditionInterface#removeProcessor ((Obj.magic (Obj.magic self))));
                 ignore (((JTreeInterfaceFactory.getInstance ())#getJTreeInterface ())#updateJTree ())
             end
         end

@@ -31,7 +31,7 @@ class virtual storeThemeCategoryInterface =
     inherit ValidationInterface.validationInterface
     inherit CompositeTransformInfoInterface.compositeTransformInfoInterface
     method virtual addTheme : 'any1 . 'any1 -> unit
-    method virtual getThemes : unit -> BasicArrayList.basicArrayList
+    method virtual getThemes : 'return . unit -> 'return
   end
 
 

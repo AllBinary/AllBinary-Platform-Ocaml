@@ -26,8 +26,8 @@ class virtual paymentEntityInterface =
     inherit BasicDataTableInterface.basicDataTableInterface
     method virtual getLastId : string -> string
     method virtual setDefault : string * int -> unit
-    method virtual getDefault : string -> PaymentInterface.paymentInterface
-    method virtual get : string -> BasicArrayList.basicArrayList
+    method virtual getDefault : 'return . string -> 'return
+    method virtual get : 'return . string -> 'return
     method virtual add : 'any2 . string * 'any2 -> unit
     method virtual remove : string * int -> unit
     method virtual insert : 'any1 . 'any1 -> unit

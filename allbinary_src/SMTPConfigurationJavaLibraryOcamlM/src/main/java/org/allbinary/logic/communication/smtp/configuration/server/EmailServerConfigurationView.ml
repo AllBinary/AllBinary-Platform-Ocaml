@@ -34,9 +34,9 @@ class emailServerConfigurationView (node) =
     
     
 
-    method getEmailConfigurationInterface () : EmailServerConfigurationInterface.emailServerConfigurationInterface =
+    method getEmailConfigurationInterface : 'return. unit -> 'return = fun () ->
         begin
-        (emailServerConfigurationInterface :> EmailServerConfigurationInterface.emailServerConfigurationInterface)
+        (Obj.magic (emailServerConfigurationInterface))
         end
     
 
@@ -45,7 +45,7 @@ class emailServerConfigurationView (node) =
         begin
         let emailConfigurationMapping : EmailServerConfigurationMapping.emailServerConfigurationMapping ref = ref (((new EmailServerConfigurationMapping.emailServerConfigurationMapping (emailServerConfigurationInterface)) :> EmailServerConfigurationMapping.emailServerConfigurationMapping)) in ();
         let hashMap : java_hash_map ref = ref (((!emailConfigurationMapping#toHashMap ()) :> java_hash_map)) in ();
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes ((Obj.magic document), (EmailServerConfigurationData.get_nAME ()), !hashMap)))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (EmailServerConfigurationData.get_nAME ()), !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 
@@ -54,10 +54,10 @@ class emailServerConfigurationView (node) =
         ();
         ();
         let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
-        let server : string ref = ref ((DomNodeHelper.getTextNodeValue ((EmailServerConfigurationData.get_sERVER ()), (Obj.magic !childNodeList)))) in ();
-        let accountName : string ref = ref ((DomNodeHelper.getTextNodeValue ((EmailServerConfigurationData.get_aCCOUNT ()), (Obj.magic !childNodeList)))) in ();
-        let password : string ref = ref ((DomNodeHelper.getTextNodeValue ((EmailServerConfigurationData.get_pASSWORD ()), (Obj.magic !childNodeList)))) in ();
-        emailServerConfigurationInterface <- (Obj.magic (new EmailServerConfiguration.emailServerConfiguration (!accountName, !password, !server)))
+        let server : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_sERVER ()), (Obj.magic !childNodeList)))) in ();
+        let accountName : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_aCCOUNT ()), (Obj.magic !childNodeList)))) in ();
+        let password : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_pASSWORD ()), (Obj.magic !childNodeList)))) in ();
+        emailServerConfigurationInterface <- (Obj.magic (EmailServerConfiguration.new_emailServerConfiguration_3 (!accountName, !password, !server)))
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)

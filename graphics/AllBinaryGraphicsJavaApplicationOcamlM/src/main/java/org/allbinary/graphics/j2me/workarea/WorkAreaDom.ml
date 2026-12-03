@@ -49,9 +49,9 @@ class workAreaDom (document) =
         end
     
 
-    method getCanvasNodes () : BasicArrayList.basicArrayList =
+    method getCanvasNodes : 'return. unit -> 'return = fun () ->
         begin
-        (canvasNodeList :> BasicArrayList.basicArrayList)
+        (Obj.magic (canvasNodeList))
         end
 
     initializer

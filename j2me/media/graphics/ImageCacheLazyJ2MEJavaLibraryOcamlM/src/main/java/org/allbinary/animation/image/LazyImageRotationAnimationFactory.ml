@@ -67,7 +67,7 @@ class lazyImageRotationAnimationFactory ((layoutIndex_arg : int), (_associatedLa
         animationInterfaceFactoryInterface <- animationInterfaceFactoryInterface_arg;
         (ImageCacheFactory.getInstance ())#set_hasAnyLazyAnimationFactories (true);
         if ((Obj.repr animationInterfaceFactoryInterface#animationBehaviorFactory) == (Obj.repr (AnimationBehaviorFactory.getInstance ()))) then begin
-            ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", self))
+            ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", (Obj.magic self)))
         end
       end
   end

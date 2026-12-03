@@ -18,7 +18,13 @@ class timeTypeUtil () =
 
     method isNight () : bool =
         begin
-        let hoursOfDay : int ref = ref ((self#getHourOfDay ())) in ();
+        let hoursOfDay : int ref = ref ((self#getHourOfDay_j0 ())) in ();
+        ((!hoursOfDay < 6) || (!hoursOfDay > 18))
+        end
+
+    method isNight_j0 () : bool =
+        begin
+        let hoursOfDay : int ref = ref ((self#getHourOfDay_j0 ())) in ();
         ((!hoursOfDay < 6) || (!hoursOfDay > 18))
         end
     
@@ -26,23 +32,46 @@ class timeTypeUtil () =
     method getHourOfDay () : int =
         begin
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        (!calendar#get ((Obj.magic (java_call_static "Calendar.get_hOUR_OF_DAY" (Obj.repr ())))))
+        (!calendar#get (java_calendar_HOUR_OF_DAY))
+        end
+
+    method getHourOfDay_j0 () : int =
+        begin
+        let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
+        (!calendar#get (java_calendar_HOUR_OF_DAY))
         end
     
 
     method getNightOrDay () : string =
         begin
-        (if (self#isNight ()) then nIGHT else dAY)
+        (if (self#isNight_j0 ()) then nIGHT else dAY)
+        end
+
+    method getNightOrDay_j0 () : string =
+        begin
+        (if (self#isNight_j0 ()) then nIGHT else dAY)
         end
     
 
-    (* Java overload getHourOfDay(LONG) is not converted: OCaml has one method per name *)
+    method getHourOfDay_j1 ((timeInMillis : int)) : int =
+        begin
+        let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
+        ignore (!calendar#setTimeInMillis (timeInMillis));
+        (!calendar#get (java_calendar_HOUR_OF_DAY))
+        end
     
 
-    (* Java overload isNight(LONG) is not converted: OCaml has one method per name *)
+    method isNight_j1 ((timeInMillis : int)) : bool =
+        begin
+        let hoursOfDay : int ref = ref ((self#getHourOfDay_j1 (timeInMillis))) in ();
+        ((!hoursOfDay < 6) || (!hoursOfDay > 18))
+        end
     
 
-    (* Java overload getNightOrDay(LONG) is not converted: OCaml has one method per name *)
+    method getNightOrDay_j1 ((timeInMillis : int)) : string =
+        begin
+        (if (self#isNight_j1 (timeInMillis)) then nIGHT else dAY)
+        end
 
     initializer
       begin
@@ -57,9 +86,9 @@ let instance = (new timeTypeUtil ())
 let get_instance () = instance
 let () = java_register_static "TimeTypeUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "TimeTypeUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

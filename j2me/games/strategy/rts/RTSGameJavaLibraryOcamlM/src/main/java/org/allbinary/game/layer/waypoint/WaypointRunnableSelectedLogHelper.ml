@@ -36,14 +36,14 @@ class waypointRunnableSelectedLogHelper () =
     method start : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (commonStrings#sTART_RUNNABLE)))), self, commonStrings#rUN))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (commonStrings#sTART_RUNNABLE)))), (Obj.magic self), commonStrings#rUN))
         end [@@warning "-7-20"]
     
 
     method end_ : 'any1. 'any1 -> unit = fun (pathFindingLayerInterface) ->
         let pathFindingLayerInterface = Obj.repr pathFindingLayerInterface in
         begin
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (commonStrings#eND_RUNNABLE)))), self, commonStrings#rUN))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (((Obj.magic pathFindingLayerInterface)#getName ())))#append (commonStrings#eND_RUNNABLE)))), (Obj.magic self), commonStrings#rUN))
         end [@@warning "-7-20"]
 
     initializer
@@ -59,9 +59,9 @@ let instanceC = (new waypointRunnableSelectedLogHelper ())
 let get_instanceC () = instanceC
 let () = java_register_static "WaypointRunnableSelectedLogHelper.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instanceC
+        (Obj.magic (instanceC))
         end
 let () = java_register_static "WaypointRunnableSelectedLogHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

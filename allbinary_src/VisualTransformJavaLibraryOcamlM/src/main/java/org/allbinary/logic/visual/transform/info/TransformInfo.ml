@@ -49,6 +49,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class transformInfo () =
   object (self)
@@ -62,7 +64,6 @@ class transformInfo () =
     method abeClientInformation = abeClientInformation
     method set_abeClientInformation value' = abeClientInformation <- value'
     val mutable isChild : bool = false
-    method isChild = isChild
     method set_isChild value' = isChild <- value'
     val mutable name : string = ""
     method name = name
@@ -107,13 +108,13 @@ class transformInfo () =
         if (not (!stringValidationUtil#isEmpty (!aName))) then begin
             name <- !aName
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore (!stringBuffer#append ("TransformInfo properties overridden for: "));
             ignore (!stringBuffer#append ((self#getName ())));
             ignore (!stringBuffer#append ("\n properties: "));
             ignore (!stringBuffer#append ((java_string_of (Obj.repr hashMap))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "override(HashMap hashMap)"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "override(HashMap hashMap)"))
         end;
         let aStoreName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         if (not (!stringValidationUtil#isEmpty (!aStoreName))) then begin
@@ -131,31 +132,31 @@ class transformInfo () =
         let fileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         let aObject : string ref = ref ((Obj.magic (hashMap#get (!transformInfoData#oBJECT)))) in ();
         if (not (!stringValidationUtil#isEmpty (!aObject))) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("TransformInfo override view Object for: " ^ (self#getName ())), self, "override(HashMap hashMap)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("TransformInfo override view Object for: " ^ (self#getName ())), (Obj.magic self), "override(HashMap hashMap)"))
             end;
             let fileDataString : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((new AbPath.abPath ((java_string_of (Obj.repr !fileAbPath)), !aObject))))) in ();
             if (!fileDataString <> (Obj.magic 0)) then begin
-                anyType <- !fileDataString
+                anyType <- (Obj.repr (!fileDataString))
             end
         end;
         if (not (!stringValidationUtil#isEmpty ((Obj.magic (hashMap#get (!transformInfoData#oBJECTCONFIG)))))) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("TransformInfo override ObjectConfig for: " ^ (self#getName ())), self, "override(HashMap hashMap)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("TransformInfo override ObjectConfig for: " ^ (self#getName ())), (Obj.magic self), "override(HashMap hashMap)"))
             end;
             (self#setObjectConfig ((Obj.magic (hashMap#get (!transformInfoData#oBJECTCONFIG)))))
         end;
         let objectConfigFileName_arg : string ref = ref ((Obj.magic (hashMap#get (!transformInfoData#oBJECTCONFIGFILENAME)))) in ();
         if (not (!stringValidationUtil#isEmpty (!objectConfigFileName_arg))) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("TransformInfo override ObjectConfig File for: " ^ (self#getName ())), self, "override(HashMap hashMap)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("TransformInfo override ObjectConfig File for: " ^ (self#getName ())), (Obj.magic self), "override(HashMap hashMap)"))
             end;
             (self#setObjectConfigFile (!objectConfigFileName_arg))
         end;
         let type_ : string ref = ref ((Obj.magic (hashMap#get ((OutputTypeData.getInstance ())#nAME)))) in ();
         if (not (!stringValidationUtil#isEmpty (!type_))) then begin
             if ((self#getObjectConfigInterface ()) == (Obj.magic 0)) then begin
-                (self#setObjectConfigInterface ((Obj.obj (java_new "TransformInfoObjectConfig" (Obj.repr (self))))))
+                (self#setObjectConfigInterface ((Obj.obj (java_new "TransformInfoObjectConfig" (Obj.repr ((Obj.magic self)))))))
             end;
             ignore ((self#getObjectConfigInterface ())#setOutputTypeName (!type_))
         end;
@@ -165,8 +166,8 @@ class transformInfo () =
         end;
         let aTemplate : string ref = ref ((Obj.magic (hashMap#get (!transformInfoData#tEMPLATE)))) in ();
         if (not (!stringValidationUtil#isEmpty (!aTemplate))) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("TransformInfo override Template for: " ^ (self#getName ())), self, "override(HashMap hashMap)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("TransformInfo override Template for: " ^ (self#getName ())), (Obj.magic self), "override(HashMap hashMap)"))
             end;
             let fileDataString : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoTemplateData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoTemplateData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((new AbPath.abPath ((java_string_of (Obj.repr !fileAbPath)), !aTemplate))))) in ();
             if (not (!stringValidationUtil#isEmpty (!fileDataString))) then begin
@@ -179,15 +180,15 @@ class transformInfo () =
         end;
         let aData : string ref = ref ((Obj.magic (hashMap#get (!transformInfoData#dATA)))) in ();
         if (not (!stringValidationUtil#isEmpty (!aData))) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("TransformInfo override Data for: " ^ (self#getName ())), self, "override(HashMap hashMap)"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                ignore ((Obj.magic logUtil)#putF (("TransformInfo override Data for: " ^ (self#getName ())), (Obj.magic self), "override(HashMap hashMap)"))
             end;
             let fileDataString : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoDataData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoDataData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((new AbPath.abPath ((java_string_of (Obj.repr !fileAbPath)), !aData))))) in ();
             if (not (!stringValidationUtil#isEmpty (!fileDataString))) then begin
                 data <- !fileDataString
             end
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             stringBuffer := (new StringMaker.stringMaker ());
             ignore (!stringBuffer#append ("Name: "));
             ignore (!stringBuffer#append (!aName));
@@ -204,10 +205,10 @@ class transformInfo () =
             ignore (!stringBuffer#append ("\nObjectFile: "));
             ignore (!stringBuffer#append ((self#getObjectFile ())));
             ignore (!stringBuffer#append ("->TransformInfo"));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "TransformInfoInterface(HashMap)"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "TransformInfoInterface(HashMap)"))
         end;
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#tAGHELPERFACTORY)) then begin
-            ignore ((Obj.magic logUtil)#putF ((self#log ()), self, "override"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+            ignore ((Obj.magic logUtil)#putF ((self#log ()), (Obj.magic self), "override"))
         end
         end
     
@@ -256,7 +257,7 @@ class transformInfo () =
     method setObject : 'any1. 'any1 -> unit = fun (anyType_arg) ->
         let anyType_arg = Obj.repr anyType_arg in
         begin
-        anyType <- anyType_arg
+        anyType <- (Obj.repr (anyType_arg))
         end
     
 
@@ -287,14 +288,14 @@ class transformInfo () =
     method setObjectConfigFile ((value : string)) : unit =
         begin
         objectConfigFileName <- value;
-        (self#setObjectConfigInterface (((Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ())))#getInstance (abeClientInformation, self, (self#getObjectConfigFilePath ())))))
+        (self#setObjectConfigInterface (((Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ())))#getInstance (abeClientInformation, (Obj.magic self), (self#getObjectConfigFilePath ())))))
         end
     
 
     method setObjectConfig ((value : string)) : unit =
         begin
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create (value)))) in ();
-        (self#setObjectConfigInterface (((Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ())))#getInstance (abeClientInformation, self, (Obj.magic !document)))))
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (value)))) in ();
+        (self#setObjectConfigInterface (((Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ())))#getInstance (abeClientInformation, (Obj.magic self), (Obj.magic !document)))))
         end
     
 
@@ -340,21 +341,21 @@ class transformInfo () =
         end
     
 
-    method getTemplateFilePath () : AbPath.abPath =
+    method getTemplateFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbFilePath.abFilePath ((self#getTemplateFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbFilePath.abFilePath ((self#getTemplateFile ())))))
         end
     
 
-    method getObjectConfigFilePath () : AbPath.abPath =
+    method getObjectConfigFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbFilePath.abFilePath ((self#getObjectConfigFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbFilePath.abFilePath ((self#getObjectConfigFile ())))))
         end
     
 
-    method getDataFilePath () : AbPath.abPath =
+    method getDataFilePath : 'return. unit -> 'return = fun () ->
         begin
-        ((new AbFilePath.abFilePath ((self#getDataFile ()))) :> AbPath.abPath)
+        (Obj.magic ((new AbFilePath.abFilePath ((self#getDataFile ())))))
         end
     
 
@@ -372,24 +373,24 @@ class transformInfo () =
             (try
                 let fileData : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoDataData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoDataData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((self#getDataFilePath ())))) in ();
                 if (not (!stringValidationUtil#isEmpty (data))) then begin
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-                        ignore ((Obj.magic logUtil)#putF (("Data File overriding existing data: " ^ java_string_of (Obj.repr ((self#getDataFilePath ())))), self, "getData()"))
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                        ignore ((Obj.magic logUtil)#putF (("Data File overriding existing data: " ^ java_string_of (Obj.repr ((self#getDataFilePath ())))), (Obj.magic self), "getData()"))
                     end
                 end;
                 data <- !fileData
             with e -> begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                    ignore ((Obj.magic logUtil)#put (("Could Not Load Data from: " ^ java_string_of (Obj.repr ((self#getDataFile ())))), self, "getData()", e))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                    ignore ((Obj.magic logUtil)#put (("Could Not Load Data from: " ^ java_string_of (Obj.repr ((self#getDataFile ())))), (Obj.magic self), "getData()", e))
                 end
             end)
         end;
         (try
             if (not (!stringValidationUtil#isEmpty (data))) then begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Data: " ^ (XmlDocumentHelper.toString ((DomDocumentHelper.create (data))))), self, "getData()"))
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                    ignore ((Obj.magic logUtil)#putF (("Data: " ^ (XmlDocumentHelper.toString ((DomDocumentHelper.create_j1_String (data))))), (Obj.magic self), "getData()"))
                 end
             end else begin
-                if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
+                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore (!stringBuffer#append ("Name: "));
                     ignore (!stringBuffer#append (name));
@@ -397,14 +398,14 @@ class transformInfo () =
                     ignore (!stringBuffer#append (!dataFileString));
                     ignore (!stringBuffer#append ("\nPath: "));
                     ignore (!stringBuffer#append (((self#getDataFilePath ())#toFileSystemString ())));
-                    if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), self, "getData()"))
+                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getData()"))
                     end
                 end
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (("Could Not Preview Data: " ^ data), self, "getData()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (("Could Not Preview Data: " ^ data), (Obj.magic self), "getData()", e))
             end
         end);
         data
@@ -417,12 +418,12 @@ class transformInfo () =
         let localData : string ref = ref ((self#getData ())) in ();
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
         if (!stringValidationUtil#isEmpty (!localData)) then begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#putF ("No Data So Creating New Document", self, "getDataDocument()"))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+                ignore ((Obj.magic logUtil)#putF ("No Data So Creating New Document", (Obj.magic self), "getDataDocument()"))
             end;
-            raise (Java_return (Obj.repr ((DomDocumentHelper.create ()))))
+            raise (Java_return (Obj.repr ((DomDocumentHelper.create_j0 ()))))
         end else begin
-            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create (!localData)))) in ();
+            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!localData)))) in ();
             raise (Java_return (Obj.repr ((Obj.magic !document))))
         end
         end
@@ -456,7 +457,7 @@ class transformInfo () =
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!vector#add (name));
@@ -473,7 +474,7 @@ class transformInfo () =
         let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
         ignore (!vector#add (!time));
         ignore (!vector#add (!time));
-        (!vector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!vector))
         end
     
 
@@ -495,9 +496,9 @@ class transformInfo () =
         end
     
 
-    method getObjectConfigInterface () : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface =
+    method getObjectConfigInterface : 'return. unit -> 'return = fun () ->
         begin
-        (objectConfigInterface :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)
+        (Obj.magic (objectConfigInterface))
         end
     
 
@@ -529,5 +530,19 @@ class transformInfo () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "TransformInfo" (fun arguments -> Obj.repr (new transformInfo (Obj.obj arguments)))
+let rec new_transformInfo_1 ((name_arg : string)) =
+  let self = new transformInfo () in
+        (self#setName (name_arg));
+  self
+and new_transformInfo_5 ((name_arg : string), (objectFileName_arg : string), (objectConfigFileName_arg : string), (templateFileName_arg : string), (dataFileName_arg : string)) =
+  let self = new transformInfo () in
+        (self#setName (name_arg));
+        (self#setObjectFile (objectFileName_arg));
+        (self#setObjectConfigFile (objectConfigFileName_arg));
+        (self#setTemplateFile (templateFileName_arg));
+        (self#setDataFile (dataFileName_arg));
+  self
+let () = java_register_constructor "TransformInfo:1" (fun arguments -> Obj.repr (new_transformInfo_1 (Obj.obj arguments)))
+let () = java_register_constructor "TransformInfo:5" (fun arguments -> Obj.repr (new_transformInfo_5 (Obj.obj arguments)))
 
 

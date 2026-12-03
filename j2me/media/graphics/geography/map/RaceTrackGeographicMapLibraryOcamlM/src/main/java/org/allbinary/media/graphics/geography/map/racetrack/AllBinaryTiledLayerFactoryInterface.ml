@@ -6,8 +6,8 @@ open Allbinary_java [@@warning "-33"]
 
 class virtual allBinaryTiledLayerFactoryInterface =
   object
-    method virtual getInstance : 'any1 'any2 . 'any1 * 'any2 -> AllBinaryTiledLayer.allBinaryTiledLayer
-    method virtual getMiniInstance : 'any1 . 'any1 -> AllBinaryTiledLayer.allBinaryTiledLayer
+    method virtual getInstance : 'any1 'any2 'return . 'any1 * 'any2 -> 'return
+    method virtual getMiniInstance : 'any1 'return . 'any1 -> 'return
   end
 
 

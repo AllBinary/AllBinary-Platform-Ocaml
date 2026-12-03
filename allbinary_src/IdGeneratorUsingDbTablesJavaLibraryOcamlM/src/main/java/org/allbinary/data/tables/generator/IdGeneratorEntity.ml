@@ -65,9 +65,9 @@ class idGeneratorEntity () =
         begin
         (try
             ignore (super#insert ((Obj.magic values)));
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, iNSERT))
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, iNSERT, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
         end)
         end [@@warning "-7-20"]
     
@@ -75,27 +75,35 @@ class idGeneratorEntity () =
     method delete ((value : string)) : unit =
         begin
         (try
-            ignore (super#deleteWhere (nAME, value));
-            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, self, (self#commonStrings)#delete))
+            ignore (super#deleteWhere_j2 (nAME, value));
+            ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, self, (self#commonStrings)#delete, e))
+            ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
         end)
         end [@@warning "-7"]
     
 
-    method update ((name : string), (value : int)) : unit =
+    method update_j2 ((name : string), (value : int)) : unit =
         begin
         let map : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore (!map#put (nAME, name));
-        ignore (!map#put (vALUE, value));
-        (self#update (!map))
+        ignore (!map#put (vALUE, (string_of_int value)));
+        (self#update_j1 (!map))
         end [@@warning "-7"]
     
 
-    (* Java overload update(HashMap) is not converted: OCaml has one method per name *)
+    method update ((hashMap : java_hash_map)) : unit =
+        begin
+        ignore (super#updateWhere_j3 (nAME, (Obj.magic (hashMap#get (nAME))), hashMap))
+        end [@@warning "-7"]
+
+    method update_j1 ((hashMap : java_hash_map)) : unit =
+        begin
+        ignore (super#updateWhere_j3 (nAME, (Obj.magic (hashMap#get (nAME))), hashMap))
+        end [@@warning "-7"]
     
 
-    method createTable () : string =
+    method createTable_j0 () : string =
         begin
         let returnStr : string ref = ref ((super#createTable (tableData))) in ();
         !returnStr
@@ -105,6 +113,17 @@ class idGeneratorEntity () =
     method dropTable () : string =
         begin
         (super#dropTable ())
+        end [@@warning "-7"]
+    
+
+    method deleteWhere ((key : string), (value : string)) : unit =
+        begin
+        ignore (super#deleteWhere_j2 (key, value))
+        end [@@warning "-7"]
+
+    method deleteWhere_j2 ((key : string), (value : string)) : unit =
+        begin
+        ignore (super#deleteWhere_j2 (key, value))
         end [@@warning "-7"]
 
     initializer

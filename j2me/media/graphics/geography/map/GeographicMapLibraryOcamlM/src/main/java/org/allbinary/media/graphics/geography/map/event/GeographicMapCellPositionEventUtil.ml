@@ -51,7 +51,7 @@ class geographicMapCellPositionEventUtil ((anyType : Obj.t)) =
         ();
         geographicMapCellPositionEventHandler <- ((GeographicMapCellPositionEventHandler.getInstance ()) :> GeographicMapCellPositionEventHandler.geographicMapCellPositionEventHandler);
         ();
-        geographicMapCellPositionEvent <- (new GeographicMapCellPositionEvent.geographicMapCellPositionEvent (anyType, (CellPositionFactory.getInstance ())#nONE))
+        geographicMapCellPositionEvent <- (new GeographicMapCellPositionEvent.geographicMapCellPositionEvent ((Obj.repr (anyType)), (CellPositionFactory.getInstance ())#nONE))
       end
   end
 let () = java_register_constructor "GeographicMapCellPositionEventUtil" (fun arguments -> Obj.repr (new geographicMapCellPositionEventUtil (Obj.obj arguments)))

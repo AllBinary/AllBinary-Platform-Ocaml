@@ -21,16 +21,16 @@ open Allbinary_java [@@warning "-33"]
 
 class imageComparisonSearchResultsEvent ((anyType : Obj.t), (imageComparisonSearch_arg : ImageComparisonSearch.imageComparisonSearch)) =
   object (self)
-    inherit AllBinaryEventObject.allBinaryEventObject (anyType)
+    inherit AllBinaryEventObject.allBinaryEventObject ((Obj.repr (anyType)))
     val mutable imageComparisonSearch : ImageComparisonSearch.imageComparisonSearch = (Obj.magic 0)
     method imageComparisonSearch = imageComparisonSearch
     method set_imageComparisonSearch value' = imageComparisonSearch <- value'
     
     
 
-    method getImageComparisonSearch () : ImageComparisonSearch.imageComparisonSearch =
+    method getImageComparisonSearch : 'return. unit -> 'return = fun () ->
         begin
-        (imageComparisonSearch :> ImageComparisonSearch.imageComparisonSearch)
+        (Obj.magic (imageComparisonSearch))
         end [@@warning "-7"]
     
 

@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class motionRectanglesResultsEvent ((anyType : Obj.t), (frame_arg : int), (motionRectangles_arg : MotionRectangles.motionRectangles)) =
   object (self)
-    inherit AllBinaryEventObject.allBinaryEventObject (anyType)
+    inherit AllBinaryEventObject.allBinaryEventObject ((Obj.repr (anyType)))
     val mutable frame : int = (Obj.magic 0)
     method frame = frame
     method set_frame value' = frame <- value'
@@ -31,9 +31,9 @@ class motionRectanglesResultsEvent ((anyType : Obj.t), (frame_arg : int), (motio
     
     
 
-    method getMotionRectangles () : MotionRectangles.motionRectangles =
+    method getMotionRectangles : 'return. unit -> 'return = fun () ->
         begin
-        (motionRectangles :> MotionRectangles.motionRectangles)
+        (Obj.magic (motionRectangles))
         end [@@warning "-7"]
     
 

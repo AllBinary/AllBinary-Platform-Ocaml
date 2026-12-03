@@ -38,7 +38,7 @@ class consolidateMotionRectangles (motionRectangles) =
     method consolidateMotionRectangles () : unit =
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((self#getVector ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore ((Obj.magic logUtil)#putF (("Start - Size Before: " ^ java_string_of (Obj.repr ((!vector#size ())))), self, "consolidateMotionRectangleConstraints"));
+        ignore ((Obj.magic logUtil)#putF (("Start - Size Before: " ^ java_string_of (Obj.repr ((!vector#size ())))), (Obj.magic self), "consolidateMotionRectangleConstraints"));
         let removeVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref ((!vector#size ())) in ();
         for index = 0 to !size - 1 do
@@ -47,11 +47,11 @@ class consolidateMotionRectangles (motionRectangles) =
                 let motionRectangle2 : Obj.t ref = ref ((Obj.repr (Obj.magic (!vector#get (i))))) in ();
                 let rectangle : Obj.t ref = ref ((Obj.repr ((Obj.magic !motionRectangle)#getRectangle ()))) in ();
                 let rectangle2 : Obj.t ref = ref ((Obj.repr ((Obj.magic !motionRectangle2)#getRectangle ()))) in ();
-                let x2 : int ref = ref (((Obj.magic !rectangle)#x + (Obj.magic !rectangle)#width)) in ();
-                let y2 : int ref = ref (((Obj.magic !rectangle)#y + (Obj.magic !rectangle)#height)) in ();
-                let rightX : int ref = ref (((Obj.magic !rectangle2)#x + (Obj.magic !rectangle2)#width)) in ();
-                let bottomY : int ref = ref (((Obj.magic !rectangle2)#y + (Obj.magic !rectangle2)#height)) in ();
-                if (((((Obj.magic !rectangle)#x <= (Obj.magic !rectangle2)#x) && ((Obj.magic !rectangle)#y <= (Obj.magic !rectangle2)#y)) && (!x2 >= !rightX)) && (!y2 >= !bottomY)) then begin
+                let x2 : int ref = ref (((Obj.magic (Obj.magic !rectangle))#x + (Obj.magic (Obj.magic !rectangle))#width)) in ();
+                let y2 : int ref = ref (((Obj.magic (Obj.magic !rectangle))#y + (Obj.magic (Obj.magic !rectangle))#height)) in ();
+                let rightX : int ref = ref (((Obj.magic (Obj.magic !rectangle2))#x + (Obj.magic (Obj.magic !rectangle2))#width)) in ();
+                let bottomY : int ref = ref (((Obj.magic (Obj.magic !rectangle2))#y + (Obj.magic (Obj.magic !rectangle2))#height)) in ();
+                if (((((Obj.magic (Obj.magic !rectangle))#x <= (Obj.magic (Obj.magic !rectangle2))#x) && ((Obj.magic (Obj.magic !rectangle))#y <= (Obj.magic (Obj.magic !rectangle2))#y)) && (!x2 >= !rightX)) && (!y2 >= !bottomY)) then begin
                     ignore (!removeVector#add ((Obj.magic !motionRectangle2)))
                 end
             done

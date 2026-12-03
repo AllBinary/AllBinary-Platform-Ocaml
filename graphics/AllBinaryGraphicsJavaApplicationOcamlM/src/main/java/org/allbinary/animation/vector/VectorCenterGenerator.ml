@@ -30,13 +30,13 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 
 
-let translate : 'any1. 'any1 * int * int -> BasicArrayList.basicArrayList = fun (list, (x : int), (y : int)) ->
+let translate : 'any1 'return. 'any1 * int * int -> 'return = fun (list, (x : int), (y : int)) ->
         let list = Obj.repr list in
         begin
         let graphicsPipe : BasicGraphicsPipeline.basicGraphicsPipeline ref = ref (((new BasicGraphicsPipeline.basicGraphicsPipeline ((Obj.magic list))) :> BasicGraphicsPipeline.basicGraphicsPipeline)) in ();
         ignore (!graphicsPipe#createMatrix ());
         ignore (!graphicsPipe#translate (x, y));
-        ((!graphicsPipe#getMatrix ()) :> BasicArrayList.basicArrayList)
+        (Obj.magic ((!graphicsPipe#getMatrix ())))
         end [@@warning "-20"]
 
 let () = java_register_static "VectorCenterGenerator.translate" (fun arguments -> Obj.repr (translate (Obj.obj arguments)))
@@ -85,7 +85,7 @@ class vectorCenterGenerator () =
                 (self#getInstance ((((Obj.magic !item)#getPointsInterface ())#getPoints ())))
             end
         done;
-        ignore ((Obj.magic logUtil)#putF (((((((("minX: " ^ java_string_of (Obj.repr (minX))) ^ " minY: ") ^ java_string_of (Obj.repr (minY))) ^ " maxX: ") ^ java_string_of (Obj.repr (maxX))) ^ " maxY: ") ^ java_string_of (Obj.repr (maxY))), self, commonStrings#gET_INSTANCE));
+        ignore ((Obj.magic logUtil)#putF (((((((("minX: " ^ java_string_of (Obj.repr (minX))) ^ " minY: ") ^ java_string_of (Obj.repr (minY))) ^ " maxX: ") ^ java_string_of (Obj.repr (maxX))) ^ " maxY: ") ^ java_string_of (Obj.repr (maxY))), (Obj.magic self), commonStrings#gET_INSTANCE));
         (self#setWidth ((maxX - minX)));
         (self#setHeight ((maxY - minY)));
         let max : int ref = ref ((self#getWidth ())) in ();
@@ -95,7 +95,7 @@ class vectorCenterGenerator () =
         let middle : int ref = ref ((!max / 2)) in ();
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
         let s : string ref = ref ((java_string_of (Obj.repr (((((((((new StringMaker.stringMaker ())#append (!commonLabels#wIDTH_LABEL))#appendint ((self#getWidth ())))#append (!commonLabels#hEIGHT_LABEL))#appendint ((self#getHeight ())))#append (" max: "))#appendint (!max))#append (" middle: "))#appendint (!middle))))) in ();
-        ignore ((Obj.magic logUtil)#putF (!s, self, commonStrings#gET_INSTANCE));
+        ignore ((Obj.magic logUtil)#putF (!s, (Obj.magic self), commonStrings#gET_INSTANCE));
         let currentMiddleX : int ref = ref ((minX + ((self#getWidth ()) / 2))) in ();
         let currentMiddleY : int ref = ref ((minY + ((self#getHeight ()) / 2))) in ();
         dx <- (!middle - !currentMiddleX);
@@ -106,7 +106,7 @@ class vectorCenterGenerator () =
     method transform ((hashMap : java_hash_map)) : unit =
         begin
         (self#calculate (hashMap));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (" dx: "))#appendint (dx))#append (" dy: "))#appendint (dy)))), self, commonStrings#gET_INSTANCE));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (" dx: "))#appendint (dx))#append (" dy: "))#appendint (dy)))), (Obj.magic self), commonStrings#gET_INSTANCE));
         let graphicItemArray : Obj.t array ref = ref (((hashMap#keySet ())#toArray ())) in ();
         let size : int ref = ref ((Array.length !graphicItemArray)) in ();
         for index = 0 to !size - 1 do
@@ -140,7 +140,7 @@ class vectorCenterGenerator () =
                 end
             done
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, commonStrings#gET_INSTANCE, e));
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#gET_INSTANCE, e));
             raise e
         end)
         end [@@warning "-20"]

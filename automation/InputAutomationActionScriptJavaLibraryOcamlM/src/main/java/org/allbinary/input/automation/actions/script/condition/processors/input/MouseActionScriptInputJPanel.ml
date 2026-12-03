@@ -27,6 +27,20 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonLabels *)
 (* import org.allbinary.string.CommonPhoneStrings *)
 (* import org.allbinary.string.CommonStrings *)
+(* import java.awt.Dimension *)
+(* import java.awt.Insets *)
+(* import java.awt.event.ActionEvent *)
+(* import java.awt.event.ActionListener *)
+(* import javax.swing.BorderFactory *)
+(* import javax.swing.GroupLayout *)
+(* import javax.swing.JButton *)
+(* import javax.swing.JCheckBox *)
+(* import javax.swing.JComboBox *)
+(* import javax.swing.JDialog *)
+(* import javax.swing.JLabel *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JTextField *)
+(* import javax.swing.LayoutStyle *)
 
 class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
   object (self)
@@ -128,37 +142,37 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
     method update () : unit =
         begin
         (self#updateInputType ());
-        ignore ((Obj.magic mouseActionScriptInputInterface)#setTime ((string_of_int (((Obj.magic mouseDelayJTextField)#getText ())))));
-        ignore ((Obj.magic logUtil)#putF (("Button State: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), self, "update"));
+        ignore ((Obj.magic mouseActionScriptInputInterface)#setTime ((((Obj.magic mouseDelayJTextField)#getText ()))));
+        ignore ((Obj.magic logUtil)#putF (("Button State: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), (Obj.magic self), "update"));
         if ((Obj.magic button1JCheckBox)#isSelected ()) then begin
             if (((((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) land (InputEvent.get_bUTTON1_MASK ()))) == 0) then begin
                 ignore ((Obj.magic mouseActionScriptInputInterface)#setButtonClicks ((((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) lor (InputEvent.get_bUTTON1_MASK ()))));
-                ignore ((Obj.magic logUtil)#putF (("Button 1 Selected: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), self, "update"))
+                ignore ((Obj.magic logUtil)#putF (("Button 1 Selected: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), (Obj.magic self), "update"))
             end
         end else begin
             if (((((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) land (InputEvent.get_bUTTON1_MASK ()))) != 0) then begin
                 ignore ((Obj.magic mouseActionScriptInputInterface)#setButtonClicks ((((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) lxor (InputEvent.get_bUTTON1_MASK ()))));
-                ignore ((Obj.magic logUtil)#putF (("Button 1 Deselected: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), self, "update"))
+                ignore ((Obj.magic logUtil)#putF (("Button 1 Deselected: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), (Obj.magic self), "update"))
             end
         end;
         if ((Obj.magic button2JCheckBox)#isSelected ()) then begin
             if (((((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) land (InputEvent.get_bUTTON2_MASK ()))) == 0) then begin
                 ignore ((Obj.magic mouseActionScriptInputInterface)#setButtonClicks ((((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) lor (InputEvent.get_bUTTON2_MASK ()))));
-                ignore ((Obj.magic logUtil)#putF (("Button 2 Selected: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), self, "update"))
+                ignore ((Obj.magic logUtil)#putF (("Button 2 Selected: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), (Obj.magic self), "update"))
             end
         end else begin
             if (((((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) land (InputEvent.get_bUTTON2_MASK ()))) != 0) then begin
                 ignore ((Obj.magic mouseActionScriptInputInterface)#setButtonClicks ((((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) lxor (InputEvent.get_bUTTON2_MASK ()))));
-                ignore ((Obj.magic logUtil)#putF (("Button 2 Deselected: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), self, "update"))
+                ignore ((Obj.magic logUtil)#putF (("Button 2 Deselected: " ^ java_string_of (Obj.repr (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))), (Obj.magic self), "update"))
             end
         end;
         let mouseXString : string ref = ref (((Obj.magic mouseXJTextField)#getText ())) in ();
         if ((not ((StringValidationUtil.getInstance ())#isEmpty (!mouseXString))) && ((StringValidationUtil.getInstance ())#isNumber (!mouseXString))) then begin
-            ((Obj.magic mouseActionScriptInputInterface)#getPoint ())#set_x ((int_of_string (!mouseXString)))
+            ignore (((Obj.magic mouseActionScriptInputInterface)#getPoint ())#set_x ((int_of_string (!mouseXString))))
         end;
         let mouseYString : string ref = ref (((Obj.magic mouseYJTextField)#getText ())) in ();
         if ((not ((StringValidationUtil.getInstance ())#isEmpty (!mouseYString))) && ((StringValidationUtil.getInstance ())#isNumber (!mouseYString))) then begin
-            ((Obj.magic mouseActionScriptInputInterface)#getPoint ())#set_y ((int_of_string (!mouseYString)))
+            ignore (((Obj.magic mouseActionScriptInputInterface)#getPoint ())#set_y ((int_of_string (!mouseYString))))
         end;
         ignore ((Obj.magic mouseActionScriptInputInterface)#log ())
         end [@@warning "-7"]
@@ -199,32 +213,32 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
         ignore ((Obj.magic mouseActionJDialog)#setMinimumSize ((new Dimension.dimension (275, 185))));
         ignore ((Obj.magic titleJLabel)#setText ("Mouse Input Options"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#okJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel2)#setText ("Buttons:"));
         ignore ((Obj.magic jLabel3)#setText ("Move To:"));
         ignore ((Obj.magic button1JCheckBox)#setText ((CommonPhoneStrings.getInstance ())#oNE));
-        ignore ((Obj.magic button1JCheckBox)#setBorder (((javax.get_swing ())#borderFactory#createEmptyBorder (0, 0, 0, 0))));
+        ignore ((Obj.magic button1JCheckBox)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic button1JCheckBox)#setMargin ((new Insets.insets (0, 0, 0, 0))));
         ignore ((Obj.magic button2JCheckBox)#setText ((CommonPhoneStrings.getInstance ())#tWO));
-        ignore ((Obj.magic button2JCheckBox)#setBorder (((javax.get_swing ())#borderFactory#createEmptyBorder (0, 0, 0, 0))));
+        ignore ((Obj.magic button2JCheckBox)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic button2JCheckBox)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic button2JCheckBox)#addActionListener ((object (self)
+        ignore ((Obj.magic button2JCheckBox)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#button2JCheckBoxActionPerformed ((Obj.magic evt)))
+                (outer_self#button2JCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel4)#setText ("x:"));
@@ -236,25 +250,25 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
         ignore ((Obj.magic mouseDelayJTextField)#setText ("100"));
         let mouseActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic mouseActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic mouseActionJDialog)#getContentPane ())#setLayout ((Obj.magic !mouseActionJDialogLayout)));
-        ignore ((Obj.magic !mouseActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic inputTypeJLabel)))#addGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING, ((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING, ((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel2)))#addGap (25, 25, 25))))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic jLabel6)))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))))))#addGroup ((((((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic mouseDelayJTextField), (javax.get_swing ())#groupLayout#alignment#tRAILING, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 154, 32767))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addGap (45, 45, 45))))#addGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING, ((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic inputAutomationTypeJComboBox), 0, 154, 32767))))#addGroup ((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic button1JCheckBox)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic button2JCheckBox)))))#addGroup ((((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#tRAILING))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic okJButton)))))#addGroup ((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED, 5, 32767))#addComponent ((Obj.magic mouseXJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 59, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic jLabel5)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addComponent ((Obj.magic mouseYJTextField), (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 62, 32767))))))))))#addContainerGap ())))));
-        ignore ((Obj.magic !mouseActionJDialogLayout)#setVerticalGroup ((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((((((((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic inputTypeJLabel)))#addComponent ((Obj.magic inputAutomationTypeJComboBox), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addComponent ((Obj.magic jLabel2), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, 15, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic button1JCheckBox)))#addComponent ((Obj.magic button2JCheckBox)))))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel6)))#addComponent ((Obj.magic mouseDelayJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED))#addGroup ((((((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic jLabel4)))#addComponent ((Obj.magic jLabel5)))#addComponent ((Obj.magic mouseYJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))#addComponent ((Obj.magic mouseXJTextField), (javax.get_swing ())#groupLayout#pREFERRED_SIZE, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, (javax.get_swing ())#groupLayout#pREFERRED_SIZE))))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED, (javax.get_swing ())#groupLayout#dEFAULT_SIZE, 32767))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
+        ignore ((Obj.magic !mouseActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic inputTypeJLabel)))#addGroup ((GroupLayout.get_alignment ())#tRAILING, ((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, ((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel2)))#addGap (25, 25, 25))))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic jLabel6)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))))))#addGroup ((((((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic mouseDelayJTextField), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 154, 32767))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addGap (45, 45, 45))))#addGroup ((GroupLayout.get_alignment ())#tRAILING, ((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic inputAutomationTypeJComboBox), 0, 154, 32767))))#addGroup ((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic button1JCheckBox)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic button2JCheckBox)))))#addGroup ((((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic okJButton)))))#addGroup ((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 5, 32767))#addComponent ((Obj.magic mouseXJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 59, (GroupLayout.get_pREFERRED_SIZE ())))))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel5)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic mouseYJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 62, 32767))))))))))#addContainerGap ())))));
+        ignore ((Obj.magic !mouseActionJDialogLayout)#setVerticalGroup ((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((((((Obj.magic !mouseActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic inputTypeJLabel)))#addComponent ((Obj.magic inputAutomationTypeJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jLabel2), (GroupLayout.get_pREFERRED_SIZE ()), 15, (GroupLayout.get_pREFERRED_SIZE ())))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic button1JCheckBox)))#addComponent ((Obj.magic button2JCheckBox)))))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel6)))#addComponent ((Obj.magic mouseDelayJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup ((((((((Obj.magic !mouseActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic jLabel4)))#addComponent ((Obj.magic jLabel5)))#addComponent ((Obj.magic mouseYJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic mouseXJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic mouseActionJButton)#setText ("Edit"));
-        ignore ((Obj.magic mouseActionJButton)#addActionListener ((object (self)
+        ignore ((Obj.magic mouseActionJButton)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
             method actionPerformed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#mouseActionJButtonActionPerformed ((Obj.magic evt)))
+                (outer_self#mouseActionJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel1)#setText ("Mouse:"));
-        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (self)))) in ();
+        let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((javax.get_swing ())#layoutStyle#componentPlacement#rELATED, 36, 32767))#addComponent ((Obj.magic mouseActionJButton)))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((javax.get_swing ())#groupLayout#alignment#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic mouseActionJButton)))))))
+        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 36, 32767))#addComponent ((Obj.magic mouseActionJButton)))))));
+        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic mouseActionJButton)))))))
         end [@@warning "-7"]
     
 
@@ -270,7 +284,7 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
             (self#update ());
             ignore ((self#getMouseActionJDialog ())#setVisible (false))
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "okButtonActionPerformed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "okButtonActionPerformed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -303,7 +317,7 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
         okJButton <- (Obj.repr (Obj.magic 0));
         titleJLabel <- (Obj.repr (Obj.magic 0));
         ();
-        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART + mouseActionScriptInputInterface_arg), self, commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ java_string_of (Obj.repr (mouseActionScriptInputInterface_arg))), (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         mouseActionScriptInputInterface <- Obj.repr (mouseActionScriptInputInterface_arg);
         let defaultComboBoxModel : Obj.t ref = ref ((Obj.repr (new DefaultComboBoxModel.defaultComboBoxModel ()))) in ();

@@ -32,6 +32,15 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
+(* import java.awt.GridLayout *)
+(* import java.awt.event.MouseAdapter *)
+(* import java.awt.event.MouseEvent *)
+(* import javax.swing.JMenuItem *)
+(* import javax.swing.JPanel *)
+(* import javax.swing.JPopupMenu *)
+(* import javax.swing.JScrollPane *)
+(* import javax.swing.event.PopupMenuEvent *)
+(* import javax.swing.event.PopupMenuListener *)
 
 class workAreaJTreeJPanel ((workAreaName : string)) =
   object (self)
@@ -82,14 +91,14 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
     method updateTree () : unit =
         begin
         workAreaJTree <- Obj.repr ((new JTree.jTree ((Obj.magic rootTreeNode))));
-        ignore ((Obj.magic workAreaJTree)#addMouseListener ((object (self)
+        ignore ((Obj.magic workAreaJTree)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#workAreaJTreeMousePressed ((Obj.magic evt)))
+                (outer_self#workAreaJTreeMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic workAreaPropertiesJPanel)#removeAll ());
@@ -97,28 +106,57 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         end [@@warning "-7"]
     
 
-    method getNode (treePathArray) : BasicArrayList.basicArrayList =
+    method getNode_j1_TreePathArr : 'any1 'return. 'any1 -> 'return = fun (treePathArray) ->
+        let treePathArray = Obj.repr treePathArray in
         begin
         let basicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        if (treePathArray != (Obj.magic 0)) then begin
-            for index = 0 to (Array.length treePathArray) - 1 do
-                ignore (!basicArrayList#add ((self#getNode (treePathArray.(index)))))
+        if ((Obj.magic treePathArray) != (Obj.magic 0)) then begin
+            for index = 0 to (Array.length (Obj.magic treePathArray)) - 1 do
+                ignore (!basicArrayList#add ((self#getNode ((Obj.magic treePathArray).(index)))))
             done
         end;
-        (!basicArrayList :> BasicArrayList.basicArrayList)
-        end [@@warning "-7"]
+        (Obj.magic (!basicArrayList))
+        end [@@warning "-7-20"]
     
 
-    (* Java overload getNode(TreePath) is not converted: OCaml has one method per name *)
+    method getNode : 'any1 'return. 'any1 -> 'return = fun (treePath) ->
+        let treePath = Obj.repr treePath in
+        try
+        begin
+        if ((Obj.magic treePath) != (Obj.magic 0)) then begin
+            let obj : Obj.t array ref = ref (((Obj.magic treePath)#getPath ())) in ();
+            if (!obj != (Obj.magic 0)) then begin
+                let node : Obj.t ref = ref ((Obj.repr (Obj.magic !obj.(((Array.length !obj) - 1))))) in ();
+                raise (Java_return (Obj.repr ((Obj.magic !node))))
+            end
+        end;
+        (Obj.magic ((Obj.magic 0)))
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
+
+    method getNode_j1_TreePath : 'any1 'return. 'any1 -> 'return = fun (treePath) ->
+        let treePath = Obj.repr treePath in
+        try
+        begin
+        if ((Obj.magic treePath) != (Obj.magic 0)) then begin
+            let obj : Obj.t array ref = ref (((Obj.magic treePath)#getPath ())) in ();
+            if (!obj != (Obj.magic 0)) then begin
+                let node : Obj.t ref = ref ((Obj.repr (Obj.magic !obj.(((Array.length !obj) - 1))))) in ();
+                raise (Java_return (Obj.repr ((Obj.magic !node))))
+            end
+        end;
+        (Obj.magic ((Obj.magic 0)))
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
     method deselectAll () : unit =
         begin
         let size : int ref = ref ((highlightedBasicArrayList#size ())) in ();
-        ignore ((Obj.magic logUtil)#putF (("size: " ^ java_string_of (Obj.repr (!size))), self, "deselectAll"));
+        ignore ((Obj.magic logUtil)#putF (("size: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "deselectAll"));
         for index = 0 to !size - 1 do
             let node : Obj.t ref = ref ((Obj.repr (Obj.magic (highlightedBasicArrayList#get (index))))) in ();
-            ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_dESELECT ()), (Obj.magic !node))))))))
+            ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.repr ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_dESELECT ()), (Obj.magic !node))))))))))
         done;
         ignore (highlightedBasicArrayList#clear ())
         end [@@warning "-7"]
@@ -128,28 +166,28 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         let node = Obj.repr node in
         begin
         ignore (highlightedBasicArrayList#add ((Obj.magic node)));
-        ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_sELECT ()), (Obj.magic node))))))))
+        ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.repr ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_sELECT ()), (Obj.magic node))))))))))
         end [@@warning "-7-20"]
     
 
     method removeGraphicItem : 'any1. 'any1 -> unit = fun (node) ->
         let node = Obj.repr node in
         begin
-        ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_dELETE ()), (Obj.magic node))))))))
+        ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.repr ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_dELETE ()), (Obj.magic node))))))))))
         end [@@warning "-7-20"]
     
 
     method removeCanvas : 'any1. 'any1 -> unit = fun (node) ->
         let node = Obj.repr node in
         begin
-        ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_dELETE ()), (Obj.magic node))))))))
+        ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_dELETE ()), (Obj.magic node))))))))))
         end [@@warning "-7-20"]
     
 
     method remove : 'any1. 'any1 -> unit = fun (treePath) ->
         let treePath = Obj.repr treePath in
         begin
-        let node : Obj.t ref = ref ((Obj.repr (self#getNode ((Obj.magic treePath))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (self#getNode_j1_TreePath ((Obj.magic treePath))))) in ();
         if ((Obj.magic !node) != (Obj.magic 0)) then begin
             if (java_instanceof (Obj.repr ((Obj.magic !node)#getUserObject ())) "CanvasTreeLabel") then begin
                 (self#removeCanvas ((Obj.magic !node)))
@@ -162,28 +200,52 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         end [@@warning "-7-20"]
     
 
-    method copy () : unit =
+    method copy_j0 () : unit =
         begin
         let treePath : Obj.t ref = ref ((Obj.repr ((Obj.magic workAreaJTree)#getSelectionPath ()))) in ();
-        (self#copy ((Obj.magic !treePath)));
+        (self#copy_j1 ((Obj.magic !treePath)));
         (self#updateTree ());
-        (self#expand ());
+        (self#expand_j0 ());
         ignore (self#repaint ())
         end [@@warning "-7"]
     
 
-    (* Java overload copy(TreePath) is not converted: OCaml has one method per name *)
+    method copy : 'any1. 'any1 -> unit = fun (treePath) ->
+        let treePath = Obj.repr treePath in
+        begin
+        let node : Obj.t ref = ref ((Obj.repr (self#getNode_j1_TreePath ((Obj.magic treePath))))) in ();
+        if ((Obj.magic !node) != (Obj.magic 0)) then begin
+            if (java_instanceof (Obj.repr ((Obj.magic !node)#getUserObject ())) "CanvasTreeLabel") then begin
+                ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_dUPLICATE ()), (Obj.magic !node))))))))))
+            end else begin
+                ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.repr ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_dUPLICATE ()), (Obj.magic !node))))))))))
+            end
+        end
+        end [@@warning "-7-20"]
+
+    method copy_j1 : 'any1. 'any1 -> unit = fun (treePath) ->
+        let treePath = Obj.repr treePath in
+        begin
+        let node : Obj.t ref = ref ((Obj.repr (self#getNode_j1_TreePath ((Obj.magic treePath))))) in ();
+        if ((Obj.magic !node) != (Obj.magic 0)) then begin
+            if (java_instanceof (Obj.repr ((Obj.magic !node)#getUserObject ())) "CanvasTreeLabel") then begin
+                ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_dUPLICATE ()), (Obj.magic !node))))))))))
+            end else begin
+                ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.repr ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_dUPLICATE ()), (Obj.magic !node))))))))))
+            end
+        end
+        end [@@warning "-7-20"]
     
 
     method rotate : 'any1. 'any1 * float -> unit = fun (treePath, (angle : float)) ->
         let treePath = Obj.repr treePath in
         begin
-        let node : Obj.t ref = ref ((Obj.repr (self#getNode ((Obj.magic treePath))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (self#getNode_j1_TreePath ((Obj.magic treePath))))) in ();
         if ((Obj.magic !node) != (Obj.magic 0)) then begin
             if (java_instanceof (Obj.repr ((Obj.magic !node)#getUserObject ())) "CanvasTreeLabel") then begin
-                ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_rOTATE ()), angle, (Obj.magic !node))))))))
+                ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_rOTATE ()), angle, (Obj.magic !node))))))))))
             end else begin
-                ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_rOTATE ()), angle, (Obj.magic !node))))))))
+                ignore (MyGraphicItemEventService.fire ((new MyGraphicItemEvent.myGraphicItemEvent ((Obj.repr ((Obj.magic (new MyGraphicItemEventSource.myGraphicItemEventSource ((MyGraphicItemEventService.get_rOTATE ()), angle, (Obj.magic !node))))))))))
             end
         end
         end [@@warning "-7-20"]
@@ -200,9 +262,19 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         ignore ((Obj.magic workAreaJTree)#expandRow (0));
         ignore ((Obj.magic workAreaJTree)#expandRow (1))
         end [@@warning "-7"]
+
+    method expand_j0 () : unit =
+        begin
+        ignore ((Obj.magic workAreaJTree)#expandRow (0));
+        ignore ((Obj.magic workAreaJTree)#expandRow (1))
+        end [@@warning "-7"]
     
 
-    (* Java overload expand(TreePath) is not converted: OCaml has one method per name *)
+    method expand_j1 : 'any1. 'any1 -> unit = fun (treePath) ->
+        let treePath = Obj.repr treePath in
+        begin
+        ignore ((Obj.magic workAreaJTree)#expandPath ((Obj.magic treePath)))
+        end [@@warning "-7-20"]
     
 
     method initComponents () : unit =
@@ -213,7 +285,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         rotateJMenuItem <- Obj.repr ((new JMenuItem.jMenuItem ()));
         itemJScrollPane1 <- Obj.repr ((new JScrollPane.jScrollPane ()));
         workAreaPropertiesJPanel <- Obj.repr ((new JPanel.jPanel ()));
-        ignore ((Obj.magic itemJPopupMenu)#addPopupMenuListener ((object (self)
+        ignore ((Obj.magic itemJPopupMenu)#addPopupMenuListener ((let outer_self = self in object (self)
             inherit PopupMenuListener.popupMenuListener () as super
             
 
@@ -226,61 +298,61 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
             method popupMenuWillBecomeInvisible : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#itemJPopupMenuPopupMenuWillBecomeInvisible ((Obj.magic evt)))
+                (outer_self#itemJPopupMenuPopupMenuWillBecomeInvisible ((Obj.magic evt)))
                 end [@@warning "-20"]
             
 
             method popupMenuWillBecomeVisible : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#itemJPopupMenuPopupMenuWillBecomeVisible ((Obj.magic evt)))
+                (outer_self#itemJPopupMenuPopupMenuWillBecomeVisible ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic deleteJMenuItem)#setText ("Delete"));
-        ignore ((Obj.magic deleteJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic deleteJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#deleteJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#deleteJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic itemJPopupMenu)#add ((Obj.magic deleteJMenuItem)));
         ignore ((Obj.magic copyJMenuItem)#setText ("Copy"));
-        ignore ((Obj.magic copyJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic copyJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#copyJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#copyJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic itemJPopupMenu)#add ((Obj.magic copyJMenuItem)));
         ignore ((Obj.magic rotateJMenuItem)#setText ("Rotate 45*"));
-        ignore ((Obj.magic rotateJMenuItem)#addMouseListener ((object (self)
+        ignore ((Obj.magic rotateJMenuItem)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#rotateJMenuItemMousePressed ((Obj.magic evt)))
+                (outer_self#rotateJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic itemJPopupMenu)#add ((Obj.magic rotateJMenuItem)));
         ignore (self#setLayout ((new GridLayout.gridLayout (1, 1))));
-        ignore ((Obj.magic workAreaPropertiesJPanel)#addMouseListener ((object (self)
+        ignore ((Obj.magic workAreaPropertiesJPanel)#addMouseListener ((let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
             method mousePressed : 'any1. 'any1 -> unit = fun (evt) ->
                 let evt = Obj.repr evt in
                 begin
-                (self#workAreaPropertiesJPanelMousePressed ((Obj.magic evt)))
+                (outer_self#workAreaPropertiesJPanelMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic workAreaPropertiesJPanel)#setLayout ((new GridLayout.gridLayout (1, 0))));
@@ -295,10 +367,10 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
             let treePath : Obj.t ref = ref ((Obj.repr ((Obj.magic workAreaJTree)#getSelectionPath ()))) in ();
             (self#rotate ((Obj.magic !treePath), 45));
             (self#updateTree ());
-            (self#expand ());
+            (self#expand_j0 ());
             ignore (self#repaint ())
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "rotateJMenuItemMousePressed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "rotateJMenuItemMousePressed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -308,15 +380,15 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         begin
         (try
             let selectedTreePathArray : Obj.t ref = ref ((Obj.repr ((Obj.magic workAreaJTree)#getSelectionPaths ()))) in ();
-            let list : BasicArrayList.basicArrayList ref = ref (((self#getNode ((Obj.magic !selectedTreePathArray))) :> BasicArrayList.basicArrayList)) in ();
+            let list : BasicArrayList.basicArrayList ref = ref (((self#getNode_j1_TreePathArr ((Obj.magic !selectedTreePathArray))) :> BasicArrayList.basicArrayList)) in ();
             if ((!list#size ()) > 0) then begin
                 if ((Obj.repr ((((Obj.magic evt)#getModifiers ()) land (Obj.magic evt)#bUTTON3_MASK))) == (Obj.repr (Obj.magic evt)#bUTTON3_MASK)) then begin
                     for index = 0 to (Array.length (Obj.magic !selectedTreePathArray)) - 1 do
                         let defaultMutableTreeNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!list#get (index))))) in ();
                         if (java_instanceof (Obj.repr ((Obj.magic !defaultMutableTreeNode)#getUserObject ())) "CanvasTreeLabel") then begin
-                            ignore ((Obj.magic itemJPopupMenu)#show (self, ((Obj.magic evt)#getX ()), ((Obj.magic evt)#getY ())))
+                            ignore ((Obj.magic itemJPopupMenu)#show ((Obj.magic self), ((Obj.magic evt)#getX ()), ((Obj.magic evt)#getY ())))
                         end else begin
-                            ignore ((Obj.magic itemJPopupMenu)#show (self, ((Obj.magic evt)#getX ()), ((Obj.magic evt)#getY ())))
+                            ignore ((Obj.magic itemJPopupMenu)#show ((Obj.magic self), ((Obj.magic evt)#getX ()), ((Obj.magic evt)#getY ())))
                         end
                     done
                 end;
@@ -325,7 +397,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                     for index = 0 to (Array.length (Obj.magic !selectedTreePathArray)) - 1 do
                         let defaultMutableTreeNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!list#get (index))))) in ();
                         if (java_instanceof (Obj.repr ((Obj.magic !defaultMutableTreeNode)#getUserObject ())) "CanvasTreeLabel") then begin
-                            ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_sELECT ()), (Obj.magic !defaultMutableTreeNode))))))))
+                            ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_sELECT ()), (Obj.magic !defaultMutableTreeNode))))))))))
                         end else begin
                             (self#selectGraphicItem ((Obj.magic !defaultMutableTreeNode)))
                         end
@@ -333,7 +405,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                 end
             end
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "workAreaJTreeMousePressed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "workAreaJTreeMousePressed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -353,9 +425,9 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
     method copyJMenuItemMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         (try
-            (self#copy ())
+            (self#copy_j0 ())
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "copyJMenuItemMousePressed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "copyJMenuItemMousePressed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -368,11 +440,11 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                 let treePath : Obj.t ref = ref ((Obj.repr (Obj.magic !selectedTreePathArray).(index))) in ();
                 (self#remove ((Obj.magic !treePath)));
                 (self#updateTree ());
-                (self#expand ());
+                (self#expand_j0 ());
                 ignore (self#repaint ())
             done
         with e -> begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, self, "deleteJMenuItemMousePressed", e))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "deleteJMenuItemMousePressed", e))
         end)
         end [@@warning "-7-20"]
     
@@ -400,7 +472,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         rootTreeNode <- Obj.repr ((new DefaultMutableTreeNode.defaultMutableTreeNode (workAreaName)));
         ignore ((Obj.magic workAreaPropertiesJPanel)#removeAll ());
         (self#updateTree ());
-        highlightedBasicArrayList <- (new BasicArrayListD.basicArrayListD ())
+        highlightedBasicArrayList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "WorkAreaJTreeJPanel" (fun arguments -> Obj.repr (new workAreaJTreeJPanel (Obj.obj arguments)))

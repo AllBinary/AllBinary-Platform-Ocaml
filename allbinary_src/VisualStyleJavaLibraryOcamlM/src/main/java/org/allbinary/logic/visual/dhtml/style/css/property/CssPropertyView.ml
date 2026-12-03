@@ -33,10 +33,11 @@ class cssPropertyView ((name : string)) =
     
     
     
+    
 
-    method getProperty () : CssProperty.cssProperty =
+    method getProperty : 'return. unit -> 'return = fun () ->
         begin
-        (cssProperty :> CssProperty.cssProperty)
+        (Obj.magic (cssProperty))
         end
     
 

@@ -26,6 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.apache.commons.fileupload.FileItemIterator *)
 (* import org.apache.commons.fileupload.FileItemStream *)
 (* import org.apache.commons.fileupload.FileItemUtil *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class abFileUploadFactory () =
   object (self)
@@ -41,18 +43,18 @@ class abFileUploadFactory () =
         (try
             let fileUpload : AbFileUpload.abFileUpload ref = ref (((new AbFileUpload.abFileUpload ((new AbFileItemFactory.abFileItemFactory ()))) :> AbFileUpload.abFileUpload)) in ();
             let iterator : Obj.t ref = ref ((Obj.repr (!fileUpload#getItemIterator ((Obj.magic httpServletRequest))))) in ();
-            let items : Obj.t ref = ref ((Obj.repr (new ArrayList.arrayList ()))) in ();
+            let items : Obj.t ref = ref ((Obj.repr (new java_vector ()))) in ();
             while ((Obj.magic !iterator)#hasNext ()) do
                 let fileItemStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !iterator)#next ()))) in ();
-                ignore (HttpFileUploadUtil.log ((Obj.magic !fileItemStream)));
+                ignore (HttpFileUploadUtil.log_j1_FileItemStream ((Obj.magic !fileItemStream)));
                 let fileItem : AbFileItem.abFileItem ref = ref (((new AbFileItem.abFileItem (((Obj.magic !fileItemStream)#getName ()), ((Obj.magic !fileItemStream)#getFieldName ()), ((Obj.magic (java_call_static "FileItemUtil.getInstance" (Obj.repr ())))#getBytes ((Obj.magic !fileItemStream))))) :> AbFileItem.abFileItem)) in ();
                 ignore ((Obj.magic !items)#add (!fileItem))
             done;
             (Obj.magic ((Obj.magic !items)))
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPERROR)) then begin
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "get()", e))
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "get()", e))
             end;
             raise e
         end)
@@ -67,8 +69,8 @@ class abFileUploadFactory () =
             (Obj.magic ((!abFileUpload#parseRequest ((Obj.magic httpServletRequest)))))
         with e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#hTTPERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, self, "get()", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "get()", e))
             end;
             raise e
         end)
@@ -87,9 +89,9 @@ let instance = (new abFileUploadFactory ())
 let get_instance () = instance
 let () = java_register_static "AbFileUploadFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "AbFileUploadFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

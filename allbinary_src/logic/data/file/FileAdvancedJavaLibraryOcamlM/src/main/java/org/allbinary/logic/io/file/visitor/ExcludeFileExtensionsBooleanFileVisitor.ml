@@ -26,19 +26,60 @@ class excludeFileExtensionsBooleanFileVisitor ((filterStringBasicArrayList : Bas
     
     
 
-    method visit : 'any1. 'any1 -> bool = fun (file) ->
+    method visit_j1 : 'any1. 'any1 -> bool = fun (file) ->
         let file = Obj.repr file in
         try
         begin
         if (((self#getFilterStringBasicArrayList ())#size ()) = 0) then begin
             raise (Java_return (Obj.repr (true)))
         end;
-        (super#visit ((Obj.magic file)))
+        (super#visit_j1_AbFile ((Obj.magic file)))
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
+
+    method visit_j1_AbFile : 'any1. 'any1 -> bool = fun (file) ->
+        let file = Obj.repr file in
+        try
+        begin
+        if (((self#getFilterStringBasicArrayList ())#size ()) = 0) then begin
+            raise (Java_return (Obj.repr (true)))
+        end;
+        (super#visit_j1_AbFile ((Obj.magic file)))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
 
-    (* Java overload visit(AbFile, String) is not converted: OCaml has one method per name *)
+    method visit : 'any1. 'any1 * string -> bool = fun (file, (fileNameString : string)) ->
+        let file = Obj.repr file in
+        try
+        begin
+        let fileNameAndExtension : string ref = ref (((Obj.magic file)#getPath ())) in ();
+        if ((String.length !fileNameAndExtension) > (String.length fileNameString)) then begin
+            let startIndex : int ref = ref (((String.length !fileNameAndExtension) - (String.length fileNameString))) in ();
+            let fileName : string ref = ref ((String.sub !fileNameAndExtension (!startIndex) (String.length !fileNameAndExtension - (!startIndex)))) in ();
+            if ((String.compare !fileName (fileNameString)) == 0) then begin
+                raise (Java_return (Obj.repr (false)))
+            end
+        end;
+        true
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
+
+    method visit_j2 : 'any1. 'any1 * string -> bool = fun (file, (fileNameString : string)) ->
+        let file = Obj.repr file in
+        try
+        begin
+        let fileNameAndExtension : string ref = ref (((Obj.magic file)#getPath ())) in ();
+        if ((String.length !fileNameAndExtension) > (String.length fileNameString)) then begin
+            let startIndex : int ref = ref (((String.length !fileNameAndExtension) - (String.length fileNameString))) in ();
+            let fileName : string ref = ref ((String.sub !fileNameAndExtension (!startIndex) (String.length !fileNameAndExtension - (!startIndex)))) in ();
+            if ((String.compare !fileName (fileNameString)) == 0) then begin
+                raise (Java_return (Obj.repr (false)))
+            end
+        end;
+        true
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7-20"]
 
     initializer
       begin

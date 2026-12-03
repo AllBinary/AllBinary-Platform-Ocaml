@@ -32,6 +32,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.allbinary.string.CommonStrings *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class inventorySearchProductUtil () =
   object (self)
@@ -55,8 +57,8 @@ class inventorySearchProductUtil () =
             let inventoryEntityInterface : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
             let itemInterface : ItemInterface.itemInterface ref = ref (((!inventoryEntityInterface#getItem (product)) :> ItemInterface.itemInterface)) in ();
             if (!itemInterface != (Obj.magic 0)) then begin
-                let viewDocumentInterface : TransformDocumentInterface.transformDocumentInterface ref = ref (((TransformStoreDocumentFactory.getInstance ((Obj.magic searchRequest))) :> TransformDocumentInterface.transformDocumentInterface)) in ();
-                ignore ((!viewDocumentInterface#getBaseNode ())#appendChild (((new BasicItemView.basicItemView (!itemInterface, (new BasicArrayListD.basicArrayListD ())))#toXmlNode ((!viewDocumentInterface#getDoc ())))));
+                let viewDocumentInterface : TransformDocumentInterface.transformDocumentInterface ref = ref (((TransformStoreDocumentFactory.getInstance_j1 ((Obj.magic searchRequest))) :> TransformDocumentInterface.transformDocumentInterface)) in ();
+                ignore ((!viewDocumentInterface#getBaseNode ())#appendChild (((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList)))#toXmlNode ((!viewDocumentInterface#getDoc ())))));
                 let success : string ref = ref ((XmlDocumentHelper.toString ((!viewDocumentInterface#getDoc ())))) in ();
                 let outputStr : string ref = ref (((new StoreTransformer.storeTransformer ((Obj.magic abeClientInformation), (Obj.magic (new TransformInfoHttpSearch.transformInfoHttpSearch ((Obj.magic searchRequest))))))#translate (!success))) in ();
                 raise (Java_return (Obj.repr (!outputStr)))
@@ -64,8 +66,8 @@ class inventorySearchProductUtil () =
                 raise (Java_return (Obj.repr (iTEM_NOT_FOUND)))
             end
         with e -> begin
-            if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#pRODUCTSEARCHLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, self, "getProduct", e))
+            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
+                ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "getProduct", e))
             end;
             raise (Failure ("Failed to getProduct"))
         end)
@@ -86,9 +88,9 @@ let instance = (new inventorySearchProductUtil ())
 let get_instance () = instance
 let () = java_register_static "InventorySearchProductUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        instance
+        (Obj.magic (instance))
         end
 let () = java_register_static "InventorySearchProductUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

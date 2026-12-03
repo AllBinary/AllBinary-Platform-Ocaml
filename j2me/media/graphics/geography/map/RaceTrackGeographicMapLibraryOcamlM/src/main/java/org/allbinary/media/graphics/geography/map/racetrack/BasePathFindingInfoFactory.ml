@@ -30,38 +30,38 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 
 class basePathFindingInfoFactory () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     
 
-    method init : 'any1 'any2. 'any1 * 'any2 * int array array -> unit = fun (geographicMapInterface, pathFindingInfo, (mapArray : int array array)) ->
-        let geographicMapInterface = Obj.repr geographicMapInterface in
-        let pathFindingInfo = Obj.repr pathFindingInfo in
+    method init : 'any1 'any2. 'any1 * 'any2 * int array array -> unit = fun (geographicMapInterface_arg, pathFindingInfo_arg, (mapArray_arg : int array array)) ->
+        let geographicMapInterface_arg = Obj.repr geographicMapInterface_arg in
+        let pathFindingInfo_arg = Obj.repr pathFindingInfo_arg in
         begin
         (* Java nested class RaceTrackGeographicMapCellPositionFactoryInitVisitor: move it to its own module *) ();
-        ignore (((Obj.magic geographicMapInterface)#getGeographicMapCellPositionFactory ())#visit ((new RaceTrackGeographicMapCellPositionFactoryInitVisitor.raceTrackGeographicMapCellPositionFactoryInitVisitor ())))
+        ignore (((Obj.magic geographicMapInterface_arg)#getGeographicMapCellPositionFactory ())#visit ((new RaceTrackGeographicMapCellPositionFactoryInitVisitor.raceTrackGeographicMapCellPositionFactoryInitVisitor ((Obj.magic self), (Obj.magic geographicMapInterface_arg), (Obj.magic pathFindingInfo_arg), mapArray_arg))))
         end [@@warning "-20"]
     
 
-    method addStartPathFindingNode : 'any1 'any2. 'any1 * 'any2 -> unit = fun (pathFindingInfo, startGeographicMapCellPosition) ->
-        let pathFindingInfo = Obj.repr pathFindingInfo in
+    method addStartPathFindingNode : 'any1 'any2. 'any1 * 'any2 -> unit = fun (pathFindingInfo_arg, startGeographicMapCellPosition) ->
+        let pathFindingInfo_arg = Obj.repr pathFindingInfo_arg in
         let startGeographicMapCellPosition = Obj.repr startGeographicMapCellPosition in
         begin
-        ignore ((Obj.magic pathFindingInfo)#addStartPathFindingNode ((new PathFindingNode.pathFindingNode ((NullUtil.getInstance ())#nULL_OBJECT, (Obj.magic startGeographicMapCellPosition)))))
+        ignore ((Obj.magic pathFindingInfo_arg)#addStartPathFindingNode ((new PathFindingNode.pathFindingNode ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (Obj.magic startGeographicMapCellPosition)))))
         end [@@warning "-20"]
     
 
-    method addEndPathFindingNode : 'any1 'any2. 'any1 * 'any2 -> unit = fun (pathFindingInfo, endGeographicMapCellPosition) ->
-        let pathFindingInfo = Obj.repr pathFindingInfo in
+    method addEndPathFindingNode : 'any1 'any2. 'any1 * 'any2 -> unit = fun (pathFindingInfo_arg, endGeographicMapCellPosition) ->
+        let pathFindingInfo_arg = Obj.repr pathFindingInfo_arg in
         let endGeographicMapCellPosition = Obj.repr endGeographicMapCellPosition in
         begin
-        ignore ((Obj.magic pathFindingInfo)#addEndPathFindingNode ((new PathFindingNode.pathFindingNode ((NullUtil.getInstance ())#nULL_OBJECT, (Obj.magic endGeographicMapCellPosition)))))
+        ignore ((Obj.magic pathFindingInfo_arg)#addEndPathFindingNode ((new PathFindingNode.pathFindingNode ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (Obj.magic endGeographicMapCellPosition)))))
         end [@@warning "-20"]
     
 
-    method getInstancePathFindingInfo : 'any1. 'any1 * int array array -> PathFindingInfo.pathFindingInfo = fun (_geographicMapInterface, (_graphArray : int array array)) ->
+    method getInstancePathFindingInfo : 'any1 'return. 'any1 * int array array -> 'return = fun (_geographicMapInterface_arg, (_graphArray : int array array)) ->
         begin
         raise (Failure ("RuntimeException"))
         end [@@warning "-20"]

@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListS *)
 
 class vectorMirrorGenerator () =
-  object
+  object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -36,10 +36,47 @@ class vectorMirrorGenerator () =
     
     
 
-    (* Java overload getInstance(ArrayType, INT) is not converted: OCaml has one method per name *)
+    method getInstance_j2_intArrArrArr_int ((points : int array array array), (width : int)) : int array array array =
+        begin
+        (try
+            let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
+            let pointBasicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
+            let nextPoints : int array array ref = ref ((Obj.magic 0)) in ();
+            let size2 : int ref = ref (0) in ();
+            let size : int ref = ref ((Array.length points)) in ();
+            let pointsBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListS.basicArrayListS (!size)) :> BasicArrayList.basicArrayList)) in ();
+            for frame = 0 to !size - 1 do
+                nextPoints := points.(frame);
+                size2 := (Array.length !nextPoints);
+                pointBasicArrayList := ((new BasicArrayListS.basicArrayListS (!size2)) :> BasicArrayList.basicArrayList);
+                for index = 0 to !size2 - 1 do
+                    ignore (!pointBasicArrayList#add ((!pointFactory#createXY (!nextPoints.(index).(0), !nextPoints.(index).(1)))))
+                done;
+                ignore (!pointsBasicArrayList#add (!pointBasicArrayList))
+            done;
+            for index = 0 to (Array.length points) - 1 do
+                ignore (!pointsBasicArrayList#add ((self#getInstance ((Obj.magic !pointsBasicArrayList#objectArray.(index)), width))))
+            done;
+            let newPoints : int array array array ref = ref ((vectorAnimationUtil#toAnimationArrayFromListOfPointList (!pointsBasicArrayList))) in ();
+            !newPoints
+        with e -> begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e));
+            (NullUtil.getInstance ())#nULL_INT_ARRAY_ARRAY_ARRAY
+        end)
+        end
     
 
     method getInstance : 'any1 'return. 'any1 * int -> 'return = fun (pointBasicArrayList, (width : int)) ->
+        let pointBasicArrayList = Obj.repr pointBasicArrayList in
+        begin
+        let graphicsPipe : BasicGraphicsPipeline.basicGraphicsPipeline ref = ref (((new BasicGraphicsPipeline.basicGraphicsPipeline ((Obj.magic pointBasicArrayList))) :> BasicGraphicsPipeline.basicGraphicsPipeline)) in ();
+        ignore (!graphicsPipe#createMatrix ());
+        ignore (!graphicsPipe#mirror (width));
+        (Obj.magic ((!graphicsPipe#getMatrix ())))
+        end [@@warning "-20"]
+
+    method getInstance_j2_BasicArrayList_int : 'any1 'return. 'any1 * int -> 'return = fun (pointBasicArrayList, (width : int)) ->
         let pointBasicArrayList = Obj.repr pointBasicArrayList in
         begin
         let graphicsPipe : BasicGraphicsPipeline.basicGraphicsPipeline ref = ref (((new BasicGraphicsPipeline.basicGraphicsPipeline ((Obj.magic pointBasicArrayList))) :> BasicGraphicsPipeline.basicGraphicsPipeline)) in ();

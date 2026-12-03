@@ -40,6 +40,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
@@ -59,7 +61,6 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
     method category = category
     method set_category value' = category <- value'
     val mutable isRealRoot : bool = false
-    method isRealRoot = isRealRoot
     method set_isRealRoot value' = isRealRoot <- value'
     val mutable webAppAbPath : AbPath.abPath = (Obj.magic 0)
     method webAppAbPath = webAppAbPath
@@ -77,7 +78,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
         begin
         let transformInfoHttpStoreInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance ((!transformInfoHttpStoreInterface#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let postPath : string ref = ref (((!storeFrontInterface#getCurrentHostNamePath ()) + (!storeFrontInterface#getCategoryPath ()))) in ();
+        let postPath : string ref = ref ((java_string_of (Obj.repr ((!storeFrontInterface#getCurrentHostNamePath ()))) ^ java_string_of (Obj.repr ((!storeFrontInterface#getCategoryPath ()))))) in ();
         let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic ((!transformInfoHttpStoreInterface#getPageContext ())#getRequest ())))) in ();
         webAppAbPath <- (new AbPath.abPath ((java_string_of (Obj.repr (((Obj.magic !httpServletRequest)#getContextPath ()))) ^ !postPath), (StringUtil.getInstance ())#eMPTY_STRING));
         (self#setRootFilePath ((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getMainPath ()))) ^ !postPath), (StringUtil.getInstance ())#eMPTY_STRING))))
@@ -116,9 +117,9 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
         end [@@warning "-20"]
     
 
-    method getRootFilePath () : AbPath.abPath =
+    method getRootFilePath : 'return. unit -> 'return = fun () ->
         begin
-        (fileAbPath :> AbPath.abPath)
+        (Obj.magic (fileAbPath))
         end
     
 
@@ -128,21 +129,21 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
         end
     
 
-    method getWebAppPath () : AbPath.abPath =
+    method getWebAppPath : 'return. unit -> 'return = fun () ->
         begin
-        (webAppAbPath :> AbPath.abPath)
+        (Obj.magic (webAppAbPath))
         end
     
 
-    method getPath : 'any1. 'any1 -> AbPath.abPath = fun (_categoryHierarchyInterface) ->
+    method getPath : 'any1 'return. 'any1 -> 'return = fun (_categoryHierarchyInterface) ->
         begin
-        (abPath :> AbPath.abPath)
+        (Obj.magic (abPath))
         end [@@warning "-20"]
     
 
     method getFileName () : string =
         begin
-        (((self#getValue ()) + (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) + (CategoryData.getInstance ())#uNCRYPTED_EXTENSION)
+        ((java_string_of (Obj.repr ((self#getValue ()))) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ (CategoryData.getInstance ())#uNCRYPTED_EXTENSION)
         end
     
 
@@ -166,11 +167,11 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
         end
     
 
-    method toVector () : BasicArrayList.basicArrayList =
+    method toVector : 'return. unit -> 'return = fun () ->
         begin
         let categoryVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (!categoryVector#add ((self#getValue ())));
-        (!categoryVector :> BasicArrayList.basicArrayList)
+        (Obj.magic (!categoryVector))
         end
     
 
@@ -194,8 +195,8 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
 
     method log () : unit =
         begin
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("filePath = "))#append ((java_string_of (Obj.repr fileAbPath))))#append ("\npath = "))#append ((java_string_of (Obj.repr abPath))))#append ("\ncategory = "))#append (category)))), self, "log()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("filePath = "))#append ((java_string_of (Obj.repr fileAbPath))))#append ("\npath = "))#append ((java_string_of (Obj.repr abPath))))#append ("\ncategory = "))#append (category)))), (Obj.magic self), "log()"))
         end
         end
 

@@ -38,9 +38,19 @@ class authenticationRequestHelperFactory () =
         begin
         (Obj.repr ((HelperFactory.getInstance (fACTORYNAME, cLASSNAME, hashMap, (Obj.magic pageContext)))))
         end [@@warning "-20"]
+
+    method getInstance_j2_HashMap_PageContext : 'any2. java_hash_map * 'any2 -> Obj.t = fun ((hashMap : java_hash_map), pageContext) ->
+        let pageContext = Obj.repr pageContext in
+        begin
+        (Obj.repr ((HelperFactory.getInstance (fACTORYNAME, cLASSNAME, hashMap, (Obj.magic pageContext)))))
+        end [@@warning "-20"]
     
 
-    (* Java overload getInstance(HashMap, HttpServletRequest) is not converted: OCaml has one method per name *)
+    method getInstance_j2_HashMap_HttpServletRequest : 'any2. java_hash_map * 'any2 -> Obj.t = fun ((hashMap : java_hash_map), httpServletRequest) ->
+        let httpServletRequest = Obj.repr httpServletRequest in
+        begin
+        (Obj.repr ((HelperFactory.getInstance (fACTORYNAME, cLASSNAME, hashMap, (Obj.magic httpServletRequest)))))
+        end [@@warning "-20"]
 
     initializer
       begin

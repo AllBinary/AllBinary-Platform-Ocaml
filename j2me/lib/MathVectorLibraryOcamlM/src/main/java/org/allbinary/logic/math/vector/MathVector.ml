@@ -33,9 +33,9 @@ class mathVector ((magnitudeBasicDecimal_arg : BasicDecimal.basicDecimal), (dire
     
     
 
-    method getMagnitude () : BasicDecimal.basicDecimal =
+    method getMagnitude : 'return. unit -> 'return = fun () ->
         begin
-        (magnitudeBasicDecimal :> BasicDecimal.basicDecimal)
+        (Obj.magic (magnitudeBasicDecimal))
         end
     
 
@@ -45,9 +45,9 @@ class mathVector ((magnitudeBasicDecimal_arg : BasicDecimal.basicDecimal), (dire
         end
     
 
-    method getResult () : BasicDecimal.basicDecimal =
+    method getResult : 'return. unit -> 'return = fun () ->
         begin
-        (resultBasicDecimal :> BasicDecimal.basicDecimal)
+        (Obj.magic (resultBasicDecimal))
         end
 
     initializer

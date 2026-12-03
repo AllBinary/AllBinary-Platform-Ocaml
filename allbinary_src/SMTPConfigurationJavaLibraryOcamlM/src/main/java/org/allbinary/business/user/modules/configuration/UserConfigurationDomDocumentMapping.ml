@@ -33,7 +33,7 @@ class userConfigurationDomDocumentMapping ((userConfigurationInterface_arg : Use
 
     method toXmlDoc : 'return. unit -> 'return = fun () ->
         begin
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create ()))) in ();
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
         let node : Obj.t ref = ref ((Obj.repr ((new UserConfigurationView.userConfigurationView (userConfigurationInterface))#toXmlNode ((Obj.magic !document))))) in ();
         ignore ((Obj.magic !document)#appendChild ((Obj.magic !node)));
         (Obj.magic ((Obj.magic !document)))

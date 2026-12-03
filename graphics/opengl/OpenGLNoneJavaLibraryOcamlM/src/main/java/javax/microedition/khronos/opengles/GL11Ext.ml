@@ -14,23 +14,29 @@ class virtual gL11Ext =
     method virtual glCurrentPaletteMatrixOES : int -> unit
     method virtual glDrawTexfOES : float * float * float * float * float -> unit
     method virtual glDrawTexfvOES : float array * int -> unit
-    (* Java overload glDrawTexfvOES(FloatBuffer) is not converted: OCaml has one method per name *)
+    method virtual glDrawTexfvOES_j2 : float array * int -> unit
+    method virtual glDrawTexfvOES_j1 : 'any1 . 'any1 -> unit
     method virtual glDrawTexiOES : int * int * int * int * int -> unit
     method virtual glDrawTexivOES : int array * int -> unit
-    (* Java overload glDrawTexivOES(IntBuffer) is not converted: OCaml has one method per name *)
+    method virtual glDrawTexivOES_j2 : int array * int -> unit
+    method virtual glDrawTexivOES_j1 : 'any1 . 'any1 -> unit
     method virtual glDrawTexsOES : int * int * int * int * int -> unit
     method virtual glDrawTexsvOES : int array * int -> unit
-    (* Java overload glDrawTexsvOES(ShortBuffer) is not converted: OCaml has one method per name *)
+    method virtual glDrawTexsvOES_j2 : int array * int -> unit
+    method virtual glDrawTexsvOES_j1 : 'any1 . 'any1 -> unit
     method virtual glDrawTexxOES : int * int * int * int * int -> unit
     method virtual glDrawTexxvOES : int array * int -> unit
-    (* Java overload glDrawTexxvOES(IntBuffer) is not converted: OCaml has one method per name *)
+    method virtual glDrawTexxvOES_j2 : int array * int -> unit
+    method virtual glDrawTexxvOES_j1 : 'any1 . 'any1 -> unit
     method virtual glEnable : int -> unit
     method virtual glEnableClientState : int -> unit
     method virtual glLoadPaletteFromModelViewMatrixOES : unit -> unit
     method virtual glMatrixIndexPointerOES : 'any4 . int * int * int * 'any4 -> unit
-    (* Java overload glMatrixIndexPointerOES(INT, INT, INT, INT) is not converted: OCaml has one method per name *)
+    method virtual glMatrixIndexPointerOES_j4_int_int_int_Buffer : 'any4 . int * int * int * 'any4 -> unit
+    method virtual glMatrixIndexPointerOES_j4_int_int_int_int : int * int * int * int -> unit
     method virtual glWeightPointerOES : 'any4 . int * int * int * 'any4 -> unit
-    (* Java overload glWeightPointerOES(INT, INT, INT, INT) is not converted: OCaml has one method per name *)
+    method virtual glWeightPointerOES_j4_int_int_int_Buffer : 'any4 . int * int * int * 'any4 -> unit
+    method virtual glWeightPointerOES_j4_int_int_int_int : int * int * int * int -> unit
   end
 
 let gL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES : int = 35742

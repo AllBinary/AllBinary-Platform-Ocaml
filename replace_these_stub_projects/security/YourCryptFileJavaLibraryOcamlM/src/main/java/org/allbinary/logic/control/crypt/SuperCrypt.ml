@@ -8,6 +8,7 @@ let kEYMAX : int ref = ref (0)
 let get_kEYMAX () = !kEYMAX
 let set_kEYMAX value' = kEYMAX := value'
 let () = java_register_static "SuperCrypt.get_kEYMAX" (fun _ -> Obj.repr (get_kEYMAX ()))
+let () = java_register_static "SuperCrypt.set_kEYMAX" (fun value' -> set_kEYMAX (Obj.obj value'); Obj.repr ())
 class superCrypt ((_key : int)) =
   object
     

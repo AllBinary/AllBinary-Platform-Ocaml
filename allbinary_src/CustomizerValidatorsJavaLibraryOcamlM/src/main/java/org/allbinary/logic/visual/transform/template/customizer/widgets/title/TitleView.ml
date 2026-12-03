@@ -29,6 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
+(* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
 let nAME : string = "None"
 let get_nAME () = nAME
@@ -76,10 +78,10 @@ class titleView () =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        if ((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypes#lOGGING#contains (((org.get_allbinary ())#logic#communication#log#config#type_#logConfigTypeFactory#getInstance ())#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("TitleView HashMap: " ^ (java_string_of (Obj.repr !hashMap))), self, "toXmlNode()"))
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic logUtil)#putF (("TitleView HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toXmlNode()"))
         end;
-        (Obj.magic ((ModDomHelper.createNameValueNodes ((Obj.magic document), (TitleData.getInstance ())#nAME, !hashMap))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (TitleData.getInstance ())#nAME, !hashMap))))
         end [@@warning "-20"]
 
     initializer
@@ -93,5 +95,24 @@ class titleView () =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "TitleView" (fun arguments -> Obj.repr (new titleView (Obj.obj arguments)))
+let new_titleView_1_Node (node) =
+  let self = new titleView () in
+        let titleTextNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#tEXT, (node#getChildNodes ()))))) in ();
+        let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic !titleTextNode)#getChildNodes ()))))) in ();
+        self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
+        if ((StringValidationUtil.getInstance ())#isEmpty (self#title)) then begin
+            self#set_title (nAME)
+        end;
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (("Title: " ^ java_string_of (Obj.repr ((self#getTitle ())))), (Obj.magic self), "Consructor()"))
+        end;
+  self [@@warning "-26-27"]
+let new_titleView_1_HashMap ((hashMap : java_hash_map)) =
+  let self = new titleView () in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr hashMap))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
+        end;
+        (self#getFormData (hashMap));
+  self [@@warning "-26-27"]
 
 

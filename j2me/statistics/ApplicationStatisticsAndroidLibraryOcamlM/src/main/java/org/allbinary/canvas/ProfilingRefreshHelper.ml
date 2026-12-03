@@ -86,9 +86,9 @@ let instance = (new profilingRefreshHelper ())
 let get_instance () = instance
 let () = java_register_static "ProfilingRefreshHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
 
-let getInstance () : AndroidGameStatistics.androidGameStatistics =
+let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (instance :> AndroidGameStatistics.androidGameStatistics)
+        (Obj.magic (instance))
         end
 let () = java_register_static "ProfilingRefreshHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

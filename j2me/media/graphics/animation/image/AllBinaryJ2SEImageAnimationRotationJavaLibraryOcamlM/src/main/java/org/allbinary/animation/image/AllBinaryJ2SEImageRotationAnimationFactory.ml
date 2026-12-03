@@ -63,7 +63,7 @@ class allBinaryJ2SEImageRotationAnimationFactory (image, (width : int), (height 
         scaledImage := Obj.repr (((Obj.magic !openGLUtil)#addImage ((Obj.magic !scaledImage))));
         let copyOfScaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic !imageCopyUtil)#createImageForRotation ((Obj.magic !scaledImage))))) in ();
         if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
-            ignore ((self#animationFactoryImageScaleUtil)#processAdjust (self));
+            ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
             raise (Java_return (Obj.repr ((new AllBinaryAdjustedJ2SEImageRotationAnimation.allBinaryAdjustedJ2SEImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance (angleIncrementP)), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
             raise (Java_return (Obj.repr ((new AllBinaryJ2SEImageRotationAnimation.allBinaryJ2SEImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance (angleIncrementP)), (AngleFactory.getInstance ())#tOTAL_ANGLE, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
@@ -89,7 +89,7 @@ class allBinaryJ2SEImageRotationAnimationFactory (image, (width : int), (height 
   end
 let () = java_register_constructor "AllBinaryJ2SEImageRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinaryJ2SEImageRotationAnimationFactory (Obj.obj arguments)))
 
-let createDXY : 'any1 'any7. 'any1 * int * int * int * int * int * 'any7 * bool -> _ = fun (image, (width : int), (height : int), (dx : int), (dy : int), (angleIncrement : int), animationBehaviorFactory, (resizeCanvasForRotation_arg : bool)) ->
+let createDXY : 'any1 'any7 'return. 'any1 * int * int * int * int * int * 'any7 * bool -> 'return = fun (image, (width : int), (height : int), (dx : int), (dy : int), (angleIncrement : int), animationBehaviorFactory, (resizeCanvasForRotation_arg : bool)) ->
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
@@ -98,7 +98,7 @@ let createDXY : 'any1 'any7. 'any1 * int * int * int * int * int * 'any7 * bool 
         ignore ((Obj.magic !imageRotationAnimationFactory)#animationFactoryInitializationVisitor#set_dy (dy));
         ignore ((Obj.magic !imageRotationAnimationFactory)#animationFactoryInitializationVisitor#set_originalDx (dx));
         ignore ((Obj.magic !imageRotationAnimationFactory)#animationFactoryInitializationVisitor#set_originalDy (dy));
-        (Obj.magic !imageRotationAnimationFactory)
+        (Obj.magic ((Obj.magic !imageRotationAnimationFactory)))
         end [@@warning "-20"]
 let () = java_register_static "AllBinaryJ2SEImageRotationAnimationFactory.createDXY" (fun arguments -> Obj.repr (createDXY (Obj.obj arguments)))
 
