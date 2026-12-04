@@ -101,16 +101,16 @@ class genericOperatingSystem () =
         begin
         let nEW_LINE : string ref = ref ((CommonSeps.getInstance ())#nEW_LINE) in ();
         let osBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!osBuffer#append ("Operating System Info: \n"));
-        ignore (!osBuffer#append ((self#getName ())));
-        ignore (!osBuffer#append (!nEW_LINE));
-        ignore (!osBuffer#append ((self#getArch ())));
-        ignore (!osBuffer#append (!nEW_LINE));
-        ignore (!osBuffer#append ((self#getVersion ())));
-        ignore (!osBuffer#append (!nEW_LINE));
-        ignore (!osBuffer#append (((StringUtil.getInstance ())#toString ((self#getCharacterSet ())))));
-        ignore (!osBuffer#append (!nEW_LINE));
-        (java_string_of (Obj.repr !osBuffer))
+        ignore ((!osBuffer)#append ("Operating System Info: \n"));
+        ignore ((!osBuffer)#append ((self#getName ())));
+        ignore ((!osBuffer)#append (!nEW_LINE));
+        ignore ((!osBuffer)#append ((self#getArch ())));
+        ignore ((!osBuffer)#append (!nEW_LINE));
+        ignore ((!osBuffer)#append ((self#getVersion ())));
+        ignore ((!osBuffer)#append (!nEW_LINE));
+        ignore ((!osBuffer)#append (((StringUtil.getInstance ())#toString ((self#getCharacterSet ())))));
+        ignore ((!osBuffer)#append (!nEW_LINE));
+        (java_string_of (Obj.repr (!osBuffer)))
         end
 
     initializer
@@ -124,20 +124,20 @@ class genericOperatingSystem () =
         let systemProperties : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "SystemProperties.getInstance" (Obj.repr ()))))) in ();
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
         let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-        if (!stringValidationUtil#isEmpty (((Obj.magic !systemProperties)#getName ()))) then begin
+        if ((!stringValidationUtil)#isEmpty (((Obj.magic (!systemProperties))#getName ()))) then begin
             osName <- !eMPTY_STRING
         end else begin
-            osName <- ((Obj.magic !systemProperties)#getName ())
+            osName <- ((Obj.magic (!systemProperties))#getName ())
         end;
-        if (!stringValidationUtil#isEmpty (((Obj.magic !systemProperties)#getArch ()))) then begin
+        if ((!stringValidationUtil)#isEmpty (((Obj.magic (!systemProperties))#getArch ()))) then begin
             osArch <- !eMPTY_STRING
         end else begin
-            osArch <- ((Obj.magic !systemProperties)#getArch ())
+            osArch <- ((Obj.magic (!systemProperties))#getArch ())
         end;
-        if (!stringValidationUtil#isEmpty (((Obj.magic !systemProperties)#getVersion ()))) then begin
+        if ((!stringValidationUtil)#isEmpty (((Obj.magic (!systemProperties))#getVersion ()))) then begin
             osVersion <- !eMPTY_STRING
         end else begin
-            osVersion <- ((Obj.magic !systemProperties)#getVersion ())
+            osVersion <- ((Obj.magic (!systemProperties))#getVersion ())
         end
       end
   end

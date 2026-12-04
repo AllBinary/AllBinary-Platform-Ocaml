@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.media.graphics.geography.map.BasicGeographicMap *)
 
-class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.basicGeographicMap), (edgeMinimum : int), (minPathWeight : int), (maxPathWeight : int)) =
+class pathFinderGraphHackVisitor ((geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap), (edgeMinimum_arg : int), (minPathWeight_arg : int), (maxPathWeight_arg : int)) =
   object (self)
-    inherit BasePathFinderGraphVisitor.basePathFinderGraphVisitor (geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+    inherit BasePathFinderGraphVisitor.basePathFinderGraphVisitor (geographicMapInterface_arg, edgeMinimum_arg, minPathWeight_arg, maxPathWeight_arg)
     
     
 

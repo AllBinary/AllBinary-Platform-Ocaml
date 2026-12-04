@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class basicInputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.gameInputMapping array), (basicColor : BasicColor.basicColor)) =
+class basicInputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.gameInputMapping array), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit HelpPaintable.helpPaintable ("Help Screen", (BasicColorFactory.getInstance ())#bLACK, basicColor) as super
+    inherit HelpPaintable.helpPaintable ("Help Screen", (BasicColorFactory.getInstance ())#bLACK, basicColor_arg) as super
     val mutable gameInputMappingArray : GameInputMapping.gameInputMapping array = (Obj.magic 0)
     method gameInputMappingArray = gameInputMappingArray
     method set_gameInputMappingArray value' = gameInputMappingArray <- value'
@@ -53,10 +53,10 @@ class basicInputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapp
         let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         for index = 0 to !size - 1 do
             gameInputMapping := gameInputMappingArray.(index);
-            gameKey := (!gameInputMapping#getGameKey ());
-            list := ((!gameKeyMapping#getInputMapping ())#getMappedInput (!gameKey));
-            ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-            !keyInfo.(index) <- (java_string_of (Obj.repr (((!stringMaker#append ((!gameInputMapping#getName ())))#append (!eQUAL))#append ((self#get (!list))))))
+            gameKey := ((!gameInputMapping)#getGameKey ());
+            list := (((!gameKeyMapping)#getInputMapping ())#getMappedInput (!gameKey));
+            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+            !keyInfo.(index) <- (java_string_of (Obj.repr ((((!stringMaker)#append (((!gameInputMapping)#getName ())))#append (!eQUAL))#append ((self#get (!list))))))
         done;
         ignore (super#setInputInfoP (!keyInfo))
         end [@@warning "-7-20"]
@@ -72,21 +72,21 @@ class basicInputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapp
         let size : int ref = ref (((Obj.magic keyList)#size ())) in ();
         for index = 0 to !size - 1 do
             key := (Obj.magic (Obj.magic keyList)#objectArray.(index));
-            ignore (!stringBuffer#append ((!key#getName ())));
+            ignore ((!stringBuffer)#append (((!key)#getName ())));
             if ((index + 1) < ((Obj.magic keyList)#size ())) then begin
                 if (((Obj.magic keyList)#size ()) = 2) then begin
-                    ignore ((!stringBuffer#append (!commonSeps#sPACE))#append (!aND))
+                    ignore (((!stringBuffer)#append ((!commonSeps)#sPACE))#append (!aND))
                 end else begin
                     if ((index + 2) = ((Obj.magic keyList)#size ())) then begin
-                        ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP));
-                        ignore (!stringBuffer#append (!aND))
+                        ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP));
+                        ignore ((!stringBuffer)#append (!aND))
                     end else begin
-                        ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP))
+                        ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP))
                     end
                 end
             end
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7-20"]
 
     initializer

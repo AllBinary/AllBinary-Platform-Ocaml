@@ -102,8 +102,8 @@ class abTransformer ((transformInfoInterface_arg : TransformInfoInterface.transf
                 ignore ((Obj.magic logUtil)#putF (("translated xml: " ^ !result), (Obj.magic self), "translate(String xmlDocumentStr)"))
             end;
             let transformInfoObjectConfigGeneratorInterface : TransformInfoObjectConfigGenerator.transformInfoObjectConfigGenerator ref = ref ((((TransformInfoObjectConfigGeneratorFactory.getInstance ())#getInstance ((self#getTransformInfoInterface ()))) :> TransformInfoObjectConfigGenerator.transformInfoObjectConfigGenerator)) in ();
-            (!transformInfoObjectConfigGeneratorInterface#process (!result))
-        with e -> begin
+            ((!transformInfoObjectConfigGeneratorInterface)#process (!result))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((transformInfoInterface#log ()), (Obj.magic self), "translate(document)", e))
             end;

@@ -41,8 +41,8 @@ class basket () =
             let oldNumStr : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (items#get (id)))))))) in ();
             let oldNumInt : int ref = ref ((int_of_string (Stdlib.String.trim (!oldNumStr)))) in ();
             let numInt : int ref = ref ((int_of_string (Stdlib.String.trim (num)))) in ();
-            let newNumInt : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr ((!oldNumInt + !numInt)))))) in ();
-            ignore (items#put (id, (string_of_int !newNumInt)))
+            let newNumInt : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((!oldNumInt) + (!numInt))))))) in ();
+            ignore (items#put (id, (string_of_int (!newNumInt))))
         end else begin
             ignore (items#put (id, num))
         end
@@ -69,20 +69,20 @@ class basket () =
         begin
         let itemsAndNumberInBasket : java_hash_map ref = ref (((self#getItems ()) :> java_hash_map)) in ();
         let totalWeight : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
-        if ((!itemsAndNumberInBasket#size ()) > 0) then begin
-            let items_arg : Obj.t ref = ref ((Obj.repr (!itemsAndNumberInBasket#keySet ()))) in ();
+        if (((!itemsAndNumberInBasket)#size ()) > 0) then begin
+            let items_arg : Obj.t ref = ref ((Obj.repr ((!itemsAndNumberInBasket)#keySet ()))) in ();
             let product : string ref = ref ("") in ();
             let weightFloat : float ref = ref ((Obj.magic 0)) in ();
-            let itemArray : Obj.t array ref = ref (((Obj.magic !items_arg)#toArray ())) in ();
-            let size : int ref = ref ((Array.length !itemArray)) in ();
+            let itemArray : Obj.t array ref = ref (((Obj.magic (!items_arg))#toArray ())) in ();
+            let size : int ref = ref ((Array.length (!itemArray))) in ();
             for index = 0 to !size - 1 do
                 product := (Obj.obj (java_new "String" (Obj.repr ((Obj.magic !itemArray.(index))))));
                 weightFloat := ((new InventoryEntity.inventoryEntity ())#getWeight (!product));
-                weightFloat := ((float_of_int (self#getNumberOf (!product))) * !weightFloat);
-                ignore (!totalWeight#add_j1_String ((java_float_string !weightFloat)))
+                weightFloat := ((float_of_int (self#getNumberOf (!product))) *. (!weightFloat));
+                ignore ((!totalWeight)#add_j1_String ((java_float_string (!weightFloat))))
             done
         end;
-        (java_string_of (Obj.repr !totalWeight))
+        (java_string_of (Obj.repr (!totalWeight)))
         end
     
 
@@ -116,18 +116,18 @@ class basket () =
         begin
         let itemsAndNumberInBasket : java_hash_map ref = ref (((self#getItems ()) :> java_hash_map)) in ();
         let subTotal : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
-        if ((!itemsAndNumberInBasket#size ()) > 0) then begin
-            let items_arg : Obj.t ref = ref ((Obj.repr (!itemsAndNumberInBasket#keySet ()))) in ();
+        if (((!itemsAndNumberInBasket)#size ()) > 0) then begin
+            let items_arg : Obj.t ref = ref ((Obj.repr ((!itemsAndNumberInBasket)#keySet ()))) in ();
             let inventoryEntityFactory : InventoryEntityFactory.inventoryEntityFactory ref = ref (((InventoryEntityFactory.getInstance ()) :> InventoryEntityFactory.inventoryEntityFactory)) in ();
-            let inventoryEntity : InventoryEntity.inventoryEntity ref = ref (((Obj.magic (!inventoryEntityFactory#getInventoryEntityInstance ())) :> InventoryEntity.inventoryEntity)) in ();
-            let itemArray : Obj.t array ref = ref (((Obj.magic !items_arg)#toArray ())) in ();
-            let size : int ref = ref ((Array.length !itemArray)) in ();
+            let inventoryEntity : InventoryEntity.inventoryEntity ref = ref (((Obj.magic ((!inventoryEntityFactory)#getInventoryEntityInstance ())) :> InventoryEntity.inventoryEntity)) in ();
+            let itemArray : Obj.t array ref = ref (((Obj.magic (!items_arg))#toArray ())) in ();
+            let size : int ref = ref ((Array.length (!itemArray))) in ();
             for index = 0 to !size - 1 do
                 let product : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic !itemArray.(index))))))) in ();
-                let itemInterface : ItemInterface.itemInterface ref = ref (((!inventoryEntity#getItem (!product)) :> ItemInterface.itemInterface)) in ();
-                let productTotal : Money.money ref = ref (((!itemInterface#getPrice ()) :> Money.money)) in ();
-                ignore (!productTotal#multiply ((self#getNumberOf (!product))));
-                ignore (!subTotal#add_j1_String ((java_string_of (Obj.repr !productTotal))))
+                let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntity)#getItem (!product)) :> ItemInterface.itemInterface)) in ();
+                let productTotal : Money.money ref = ref ((((!itemInterface)#getPrice ()) :> Money.money)) in ();
+                ignore ((!productTotal)#multiply_j1_int ((self#getNumberOf (!product))));
+                ignore ((!subTotal)#add_j1_String ((java_string_of (Obj.repr (!productTotal)))))
             done
         end;
         (Obj.magic (!subTotal))

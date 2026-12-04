@@ -71,19 +71,19 @@ class angleIncrementInfo ((angleIncrement_arg : int)) =
     method getClosestGeneralDirection ((angle : int)) : int =
         begin
         let closestDirection : int ref = ref (((SmallIntegerSingletonFactory.getInstance ())#getAt (360))) in ();
-        if ((uP_FRAME - angle) < (!closestDirection - angle)) then begin
+        if ((uP_FRAME - angle) < ((!closestDirection) - angle)) then begin
             closestDirection := uP_FRAME
         end;
-        if ((dOWN_FRAME - angle) < (!closestDirection - angle)) then begin
+        if ((dOWN_FRAME - angle) < ((!closestDirection) - angle)) then begin
             closestDirection := dOWN_FRAME
         end;
-        if ((lEFT_FRAME - angle) < (!closestDirection - angle)) then begin
+        if ((lEFT_FRAME - angle) < ((!closestDirection) - angle)) then begin
             closestDirection := lEFT_FRAME
         end;
-        if ((rIGHT_FRAME - angle) < (!closestDirection - angle)) then begin
+        if ((rIGHT_FRAME - angle) < ((!closestDirection) - angle)) then begin
             closestDirection := rIGHT_FRAME
         end;
-        !closestDirection
+        (!closestDirection)
         end
 
     initializer
@@ -98,10 +98,10 @@ class angleIncrementInfo ((angleIncrement_arg : int)) =
         angleIncrement <- angleIncrement_arg;
         let angleFactory : AngleFactory.angleFactory ref = ref (((AngleFactory.getInstance ()) :> AngleFactory.angleFactory)) in ();
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
-        dOWN_FRAME <- (!smallIntegerSingletonFactory#getAt (((!angleFactory#dOWN#getValue ()) / angleIncrement)));
-        uP_FRAME <- (!smallIntegerSingletonFactory#getAt ((java_to_int (Obj.repr ((!angleFactory#uP#getValue ()))))));
-        lEFT_FRAME <- (!smallIntegerSingletonFactory#getAt (((!angleFactory#lEFT#getValue ()) / angleIncrement)));
-        rIGHT_FRAME <- (!smallIntegerSingletonFactory#getAt (((!angleFactory#rIGHT#getValue ()) / angleIncrement)))
+        dOWN_FRAME <- ((!smallIntegerSingletonFactory)#getAt ((((!angleFactory)#dOWN#getValue ()) / angleIncrement)));
+        uP_FRAME <- ((!smallIntegerSingletonFactory)#getAt ((java_to_int (Obj.repr (((!angleFactory)#uP#getValue ()))))));
+        lEFT_FRAME <- ((!smallIntegerSingletonFactory)#getAt ((((!angleFactory)#lEFT#getValue ()) / angleIncrement)));
+        rIGHT_FRAME <- ((!smallIntegerSingletonFactory)#getAt ((((!angleFactory)#rIGHT#getValue ()) / angleIncrement)))
       end
   end
 let () = java_register_constructor "AngleIncrementInfo" (fun arguments -> Obj.repr (new angleIncrementInfo (Obj.obj arguments)))

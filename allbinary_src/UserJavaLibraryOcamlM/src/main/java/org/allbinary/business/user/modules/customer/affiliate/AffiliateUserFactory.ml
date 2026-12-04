@@ -39,7 +39,7 @@ class affiliateUserFactory () =
 
     method getInstance_j1 : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
         begin
-        (Obj.magic ((new AffiliateUser.affiliateUser (hashMap))))
+        (Obj.magic ((AffiliateUser.new_affiliateUser_1 (hashMap))))
         end
 
     initializer

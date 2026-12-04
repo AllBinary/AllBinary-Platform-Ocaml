@@ -32,7 +32,7 @@ class viewCustomizersTag () =
             ignore (self#setName ("Add Validation Customizers View"));
             ignore (self#setObjectFile ("views.admin.customizers.CustomizersValidationView"));
             (super#doStartTag ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

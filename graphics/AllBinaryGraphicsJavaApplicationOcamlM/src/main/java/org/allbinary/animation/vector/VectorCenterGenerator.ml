@@ -34,9 +34,9 @@ let translate : 'any1 'return. 'any1 * int * int -> 'return = fun (list, (x : in
         let list = Obj.repr list in
         begin
         let graphicsPipe : BasicGraphicsPipeline.basicGraphicsPipeline ref = ref (((new BasicGraphicsPipeline.basicGraphicsPipeline ((Obj.magic list))) :> BasicGraphicsPipeline.basicGraphicsPipeline)) in ();
-        ignore (!graphicsPipe#createMatrix ());
-        ignore (!graphicsPipe#translate (x, y));
-        (Obj.magic ((!graphicsPipe#getMatrix ())))
+        ignore ((!graphicsPipe)#createMatrix ());
+        ignore ((!graphicsPipe)#translate (x, y));
+        (Obj.magic (((!graphicsPipe)#getMatrix ())))
         end [@@warning "-20"]
 
 let () = java_register_static "VectorCenterGenerator.translate" (fun arguments -> Obj.repr (translate (Obj.obj arguments)))
@@ -78,11 +78,11 @@ class vectorCenterGenerator () =
     method calculate ((hashMap : java_hash_map)) : unit =
         begin
         let graphicItemArray : Obj.t array ref = ref (((hashMap#keySet ())#toArray ())) in ();
-        let size : int ref = ref ((Array.length !graphicItemArray)) in ();
+        let size : int ref = ref ((Array.length (!graphicItemArray))) in ();
         for index = 0 to !size - 1 do
             let item : Obj.t ref = ref ((Obj.repr (Obj.magic (hashMap#get (!graphicItemArray.(index)))))) in ();
-            if (((Obj.magic !item)#getName ()) = (Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ())))) then begin
-                (self#getInstance ((((Obj.magic !item)#getPointsInterface ())#getPoints ())))
+            if (((Obj.magic (!item))#getName ()) = (Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ())))) then begin
+                (self#getInstance ((((Obj.magic (!item))#getPointsInterface ())#getPoints ())))
             end
         done;
         ignore ((Obj.magic logUtil)#putF (((((((("minX: " ^ java_string_of (Obj.repr (minX))) ^ " minY: ") ^ java_string_of (Obj.repr (minY))) ^ " maxX: ") ^ java_string_of (Obj.repr (maxX))) ^ " maxY: ") ^ java_string_of (Obj.repr (maxY))), (Obj.magic self), commonStrings#gET_INSTANCE));
@@ -94,7 +94,7 @@ class vectorCenterGenerator () =
         end;
         let middle : int ref = ref ((!max / 2)) in ();
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
-        let s : string ref = ref ((java_string_of (Obj.repr (((((((((new StringMaker.stringMaker ())#append (!commonLabels#wIDTH_LABEL))#appendint ((self#getWidth ())))#append (!commonLabels#hEIGHT_LABEL))#appendint ((self#getHeight ())))#append (" max: "))#appendint (!max))#append (" middle: "))#appendint (!middle))))) in ();
+        let s : string ref = ref ((java_string_of (Obj.repr (((((((((new StringMaker.stringMaker ())#append ((!commonLabels)#wIDTH_LABEL))#appendint ((self#getWidth ())))#append ((!commonLabels)#hEIGHT_LABEL))#appendint ((self#getHeight ())))#append (" max: "))#appendint (!max))#append (" middle: "))#appendint (!middle))))) in ();
         ignore ((Obj.magic logUtil)#putF (!s, (Obj.magic self), commonStrings#gET_INSTANCE));
         let currentMiddleX : int ref = ref ((minX + ((self#getWidth ()) / 2))) in ();
         let currentMiddleY : int ref = ref ((minY + ((self#getHeight ()) / 2))) in ();
@@ -108,13 +108,13 @@ class vectorCenterGenerator () =
         (self#calculate (hashMap));
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (" dx: "))#appendint (dx))#append (" dy: "))#appendint (dy)))), (Obj.magic self), commonStrings#gET_INSTANCE));
         let graphicItemArray : Obj.t array ref = ref (((hashMap#keySet ())#toArray ())) in ();
-        let size : int ref = ref ((Array.length !graphicItemArray)) in ();
+        let size : int ref = ref ((Array.length (!graphicItemArray))) in ();
         for index = 0 to !size - 1 do
             let item : Obj.t ref = ref ((Obj.repr (Obj.magic (hashMap#get (!graphicItemArray.(index)))))) in ();
-            let list : BasicArrayList.basicArrayList ref = ref (((translate ((((Obj.magic !item)#getPointsInterface ())#getPoints ()), dx, dy)) :> BasicArrayList.basicArrayList)) in ();
+            let list : BasicArrayList.basicArrayList ref = ref (((translate ((((Obj.magic (!item))#getPointsInterface ())#getPoints ()), dx, dy)) :> BasicArrayList.basicArrayList)) in ();
             let newPoints : Points.points ref = ref (((new Points.points ()) :> Points.points)) in ();
-            ignore (!newPoints#addPoints (!list));
-            ignore ((Obj.magic !item)#setPointsInterface (!newPoints))
+            ignore ((!newPoints)#addPoints (!list));
+            ignore ((Obj.magic (!item))#setPointsInterface (!newPoints))
         done
         end
     
@@ -126,20 +126,20 @@ class vectorCenterGenerator () =
             let size : int ref = ref (((Obj.magic pointVector)#size ())) in ();
             for index = 0 to !size - 1 do
                 let point : GPoint.gPoint ref = ref (((Obj.magic ((Obj.magic pointVector)#get (index))) :> GPoint.gPoint)) in ();
-                if ((!point#getX ()) < minX) then begin
-                    minX <- (!point#getX ())
+                if (((!point)#getX ()) < minX) then begin
+                    minX <- ((!point)#getX ())
                 end;
-                if ((!point#getX ()) > maxX) then begin
-                    maxX <- (!point#getX ())
+                if (((!point)#getX ()) > maxX) then begin
+                    maxX <- ((!point)#getX ())
                 end;
-                if ((!point#getY ()) < minY) then begin
-                    minY <- (!point#getY ())
+                if (((!point)#getY ()) < minY) then begin
+                    minY <- ((!point)#getY ())
                 end;
-                if ((!point#getY ()) > maxY) then begin
-                    maxY <- (!point#getY ())
+                if (((!point)#getY ()) > maxY) then begin
+                    maxY <- ((!point)#getY ())
                 end
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#gET_INSTANCE, e));
             raise e
         end)

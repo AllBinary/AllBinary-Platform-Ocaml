@@ -22,11 +22,11 @@ open Allbinary_java [@@warning "-33"]
 let getInfo () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Memory: Free: "));
-        ignore (!stringBuffer#append ((let stats = Gc.stat () in max 0 ((stats.Gc.heap_words - stats.Gc.live_words) * (Sys.word_size / 8)))));
-        ignore (!stringBuffer#append (" Total: "));
-        ignore (!stringBuffer#append (((Gc.quick_stat ()).Gc.heap_words * (Sys.word_size / 8))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("Memory: Free: "));
+        ignore ((!stringBuffer)#append ((let stats = Gc.stat () in max 0 ((stats.Gc.heap_words - stats.Gc.live_words) * (Sys.word_size / 8)))));
+        ignore ((!stringBuffer)#append (" Total: "));
+        ignore ((!stringBuffer)#append (((Gc.quick_stat ()).Gc.heap_words * (Sys.word_size / 8))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 let () = java_register_static "Memory.getInfo" (fun arguments -> Obj.repr (getInfo (Obj.obj arguments)))

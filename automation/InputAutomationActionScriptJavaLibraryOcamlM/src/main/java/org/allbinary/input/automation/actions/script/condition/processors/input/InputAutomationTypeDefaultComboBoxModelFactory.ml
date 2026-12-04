@@ -26,10 +26,10 @@ let getInstance : 'return. unit -> 'return = fun () ->
         begin
         let defaultComboBoxModel : Obj.t ref = ref ((Obj.repr (new DefaultComboBoxModel.defaultComboBoxModel ()))) in ();
         let set : Obj.t ref = ref ((Obj.repr (((InputRobotFactory.getInstance ())#get ())#keySet ()))) in ();
-        let nameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !nameArray)) in ();
+        let nameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!nameArray))) in ();
         for index = 0 to !size - 1 do
-            ignore ((Obj.magic !defaultComboBoxModel)#addElement ((Obj.magic !nameArray.(index))))
+            ignore ((Obj.magic (!defaultComboBoxModel))#addElement ((Obj.magic !nameArray.(index))))
         done;
         (Obj.magic ((Obj.magic !defaultComboBoxModel)))
         end

@@ -33,11 +33,11 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         begin
         if ((index > currentIndex) || (index < 0)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((CommonLabels.getInstance ())#iNDEX_LABEL));
-            ignore (!stringBuffer#appendint (index));
-            ignore (!stringBuffer#append (sIZE));
-            ignore (!stringBuffer#appendint (currentIndex));
-            raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+            ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#iNDEX_LABEL));
+            ignore ((!stringBuffer)#appendint (index));
+            ignore ((!stringBuffer)#append (sIZE));
+            ignore ((!stringBuffer)#appendint (currentIndex));
+            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end;
         (self#ensureCapacity ((currentIndex + 1)));
         ignore (Array.blit (objectArray) (index) (objectArray) ((index + 1)) ((currentIndex - index)));
@@ -59,11 +59,11 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         begin
         if (index >= currentIndex) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((CommonLabels.getInstance ())#iNDEX_LABEL));
-            ignore (!stringBuffer#appendint (index));
-            ignore (!stringBuffer#append (sIZE));
-            ignore (!stringBuffer#appendint (currentIndex));
-            raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+            ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#iNDEX_LABEL));
+            ignore ((!stringBuffer)#appendint (index));
+            ignore ((!stringBuffer)#append (sIZE));
+            ignore ((!stringBuffer)#appendint (currentIndex));
+            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end;
         let oldValue : Obj.t ref = ref ((Obj.repr objectArray.(index))) in ();
         let numMoved : int ref = ref (((currentIndex - index) - 1)) in ();
@@ -223,11 +223,11 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         begin
         if (index >= currentIndex) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((CommonLabels.getInstance ())#iNDEX_LABEL));
-            ignore (!stringBuffer#appendint (index));
-            ignore (!stringBuffer#append (sIZE));
-            ignore (!stringBuffer#appendint (currentIndex));
-            raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+            ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#iNDEX_LABEL));
+            ignore ((!stringBuffer)#appendint (index));
+            ignore ((!stringBuffer)#append (sIZE));
+            ignore ((!stringBuffer)#appendint (currentIndex));
+            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end;
         (Obj.repr (objectArray.(index)))
         end
@@ -238,11 +238,11 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         begin
         if (index >= currentIndex) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((CommonLabels.getInstance ())#iNDEX_LABEL));
-            ignore (!stringBuffer#appendint (index));
-            ignore (!stringBuffer#append (sIZE));
-            ignore (!stringBuffer#appendint (currentIndex));
-            raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+            ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#iNDEX_LABEL));
+            ignore ((!stringBuffer)#appendint (index));
+            ignore ((!stringBuffer)#append (sIZE));
+            ignore ((!stringBuffer)#appendint (currentIndex));
+            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end;
         let oldValue : Obj.t ref = ref ((Obj.repr objectArray.(index))) in ();
         objectArray.(index) <- (Obj.repr (element));
@@ -306,7 +306,7 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         let anyType : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             anyType := (Obj.repr (objectArray.(index)));
-            ignore ((Obj.magic !list)#add (!anyType))
+            ignore ((Obj.magic (!list))#add (!anyType))
         done;
         (Obj.repr ((Obj.magic !list)))
         end
@@ -317,10 +317,10 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         let cOMMA_SEP : string ref = ref ((CommonSeps.getInstance ())#cOMMA_SEP) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         for index = 0 to currentIndex - 1 do
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr objectArray.(index)))));
-            ignore (!stringBuffer#append (!cOMMA_SEP))
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr objectArray.(index)))));
+            ignore ((!stringBuffer)#append (!cOMMA_SEP))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

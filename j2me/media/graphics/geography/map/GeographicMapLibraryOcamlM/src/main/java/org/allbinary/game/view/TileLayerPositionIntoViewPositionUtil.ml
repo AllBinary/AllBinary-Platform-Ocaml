@@ -29,8 +29,8 @@ let init : 'any1 'any2. 'any1 * 'any2 -> unit = fun (gameCanvasInterface, viewPo
         let viewPosition = Obj.repr viewPosition in
         begin
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic ((Obj.magic gameCanvasInterface)#getLayerManager ())) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         ignore ((Obj.magic viewPosition)#setTiledLayer (!tiledLayer))
         end [@@warning "-20"]
 

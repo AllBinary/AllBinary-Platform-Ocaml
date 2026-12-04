@@ -241,11 +241,11 @@ class xmlRpcAbeClient ((clientInfo_arg : AbeClientInformationInterface.abeClient
         isDone <- false;
         server <- start;
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (sTART_SERVER));
-        ignore (!stringBuffer#appendint ((self#getServer ())));
-        ignore (!stringBuffer#append (sEP));
-        ignore (!stringBuffer#append ((clientInfo_arg#getLicenseServer ((self#getServer ())))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), commonStrings#cONSTRUCTOR))
+        ignore ((!stringBuffer)#append (sTART_SERVER));
+        ignore ((!stringBuffer)#appendint ((self#getServer ())));
+        ignore ((!stringBuffer)#append (sEP));
+        ignore ((!stringBuffer)#append ((clientInfo_arg#getLicenseServer ((self#getServer ())))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#cONSTRUCTOR))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "XmlRpcAbeClient" (fun arguments -> Obj.repr (new xmlRpcAbeClient (Obj.obj arguments)))

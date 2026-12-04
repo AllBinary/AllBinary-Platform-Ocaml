@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.layer.AllBinaryLayer *)
 
-class healthBarTwodAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (location : int)) =
+class healthBarTwodAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (location_arg : int)) =
   object (self)
-    inherit HealthBarAnimation.healthBarAnimation (layerInterface, location)
+    inherit HealthBarAnimation.healthBarAnimation (layerInterface, location_arg)
     
     
 

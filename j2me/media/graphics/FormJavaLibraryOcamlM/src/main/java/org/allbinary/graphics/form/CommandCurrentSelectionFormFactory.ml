@@ -34,7 +34,7 @@ let getInstance : 'any2 'any3 'any4 'any7 'any8 'return. string * 'any2 * 'any3 
         begin
         if ((Features.getInstance ())#isFeature ((TouchFeatureFactory.getInstance ())#tOUCH_ENABLED)) then begin
             let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref (((new CommandCurrentSelectionForm.commandCurrentSelectionForm (title, (Obj.magic items), border, moveForSmallScreen, (Obj.magic backgroundBasicColor), (Obj.magic foregroundBasicColor))) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-            ignore (!scrollSelectionForm#init ((Obj.magic rectangle), (Obj.magic formType)));
+            ignore ((!scrollSelectionForm)#init ((Obj.magic rectangle), (Obj.magic formType)));
             raise (Java_return (Obj.repr (!scrollSelectionForm)))
         end else begin
             raise (Java_return (Obj.repr ((ScrollSelectionFormNoneFactory.getInstance ()))))

@@ -68,18 +68,18 @@ class transformTemplateCustomizerUtil () =
         let sPACE : string ref = ref ((CommonSeps.getInstance ())#sPACE) in ();
         let oNE_EMPTY_STRING_ARRAY : string array ref = ref ((StringUtil.getInstance ())#oNE_EMPTY_STRING_ARRAY) in ();
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ([| (viewName ^ !sPACE) |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| (storeName ^ !sPACE) |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| cUSTOMIZER_NAME |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| bODY_VIEWNAMEKEY |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| tITLE_VIEWNAMEKEY |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| gLOBALS_NEW |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| gLOBALS_INSERT |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| gLOBALS_DELETE |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| gLOBALS_EDIT |], !oNE_EMPTY_STRING_ARRAY));
-        ignore (!hashMap#put ([| gLOBALS_UPDATE |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| (viewName ^ !sPACE) |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| (storeName ^ !sPACE) |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| cUSTOMIZER_NAME |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| bODY_VIEWNAMEKEY |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| tITLE_VIEWNAMEKEY |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| gLOBALS_NEW |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| gLOBALS_INSERT |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| gLOBALS_DELETE |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| gLOBALS_EDIT |], !oNE_EMPTY_STRING_ARRAY));
+        ignore ((!hashMap)#put ([| gLOBALS_UPDATE |], !oNE_EMPTY_STRING_ARRAY));
         let replace : Replace.replace ref = ref (((Obj.magic 0) :> Replace.replace)) in ();
-        let rootViewName : string ref = ref ((!replace#all (viewName))) in ();
+        let rootViewName : string ref = ref (((!replace)#all (viewName))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("RootViewName for ObjectConfig: " ^ !rootViewName), (Obj.magic self), "getPageNameHack"))
         end;
@@ -103,11 +103,11 @@ class transformTemplateCustomizerUtil () =
         cUSTOMIZER_NAME <- (!sPACE ^ (CustomizerTransformInfoData.get_nAME ()));
         bODY_VIEWNAMEKEY <- (!sPACE ^ (BodyData.getInstance ())#vIEWNAMEKEY);
         tITLE_VIEWNAMEKEY <- (!sPACE ^ (TitleData.getInstance ())#vIEWNAMEKEY);
-        gLOBALS_NEW <- (java_string_of (Obj.repr ((GLOBALS2.get_nEW ()))) ^ !sPACE);
-        gLOBALS_INSERT <- (!commonStrings#iNSERT ^ !sPACE);
-        gLOBALS_DELETE <- (!commonStrings#dELETE ^ !sPACE);
-        gLOBALS_EDIT <- (java_string_of (Obj.repr ((GLOBALS2.get_eDIT ()))) ^ !sPACE);
-        gLOBALS_UPDATE <- (!commonStrings#uPDATE ^ !sPACE)
+        gLOBALS_NEW <- ((GLOBALS2.get_nEW ()) ^ !sPACE);
+        gLOBALS_INSERT <- ((!commonStrings)#iNSERT ^ !sPACE);
+        gLOBALS_DELETE <- ((!commonStrings)#dELETE ^ !sPACE);
+        gLOBALS_EDIT <- ((GLOBALS2.get_eDIT ()) ^ !sPACE);
+        gLOBALS_UPDATE <- ((!commonStrings)#uPDATE ^ !sPACE)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "TransformTemplateCustomizerUtil" (fun arguments -> Obj.repr (new transformTemplateCustomizerUtil (Obj.obj arguments)))

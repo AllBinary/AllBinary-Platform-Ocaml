@@ -43,16 +43,16 @@ class platformFormInputMappingFactory () =
             if ((Obj.repr inputToGameKeyMapping) == (Obj.repr (InputToGameKeyMapping.getNullInstance ()))) then begin
                 let inputToGameKeyMapping_arg : InputToGameKeyMapping.inputToGameKeyMapping ref = ref (((new InputToGameKeyMapping.inputToGameKeyMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping)) in ();
                 let gameKeyFactory : GameKeyFactory.gameKeyFactory ref = ref (((GameKeyFactory.getInstance ()) :> GameKeyFactory.gameKeyFactory)) in ();
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#uP, !gameKeyFactory#uP));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#dOWN, !gameKeyFactory#dOWN));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#lEFT, !gameKeyFactory#lEFT));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#rIGHT, !gameKeyFactory#rIGHT));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#kEY_NUM1, !gameKeyFactory#gAME_A));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#uP, (!gameKeyFactory)#uP));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#dOWN, (!gameKeyFactory)#dOWN));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#lEFT, (!gameKeyFactory)#lEFT));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#rIGHT, (!gameKeyFactory)#rIGHT));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#kEY_NUM1, (!gameKeyFactory)#gAME_A));
                 inputToGameKeyMapping <- !inputToGameKeyMapping_arg
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
         end);
         (Obj.magic (inputToGameKeyMapping))
         end

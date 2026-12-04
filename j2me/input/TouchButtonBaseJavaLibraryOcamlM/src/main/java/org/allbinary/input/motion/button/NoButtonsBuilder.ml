@@ -35,7 +35,7 @@ class noButtonsBuilder () =
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
             let list : BasicArrayList.basicArrayList ref = ref ((((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList)) in ();
             (Obj.magic (!list))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#gET_LIST, e));
             (Obj.magic (((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))
         end)

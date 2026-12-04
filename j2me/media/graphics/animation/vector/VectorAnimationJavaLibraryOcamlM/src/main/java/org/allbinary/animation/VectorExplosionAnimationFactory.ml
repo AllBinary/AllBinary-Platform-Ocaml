@@ -38,8 +38,8 @@ class vectorExplosionAnimationFactory ((basicColor_arg : BasicColor.basicColor),
         let animationInterface = Obj.repr animationInterface in
         begin
         let vectorRotationAnimationInterface : VectorAnimationInterface.vectorAnimationInterface ref = ref (((Obj.magic (Obj.magic animationInterface)) :> VectorAnimationInterface.vectorAnimationInterface)) in ();
-        let frame : int ref = ref ((!vectorRotationAnimationInterface#getFrame ())) in ();
-        let framePoints : int array array ref = ref ((!vectorRotationAnimationInterface#getPoints (!frame))) in ();
+        let frame : int ref = ref (((!vectorRotationAnimationInterface)#getFrame ())) in ();
+        let framePoints : int array array ref = ref (((!vectorRotationAnimationInterface)#getPoints (!frame))) in ();
         let points : int array array array ref = ref ((vectorExplosionGenerator#getInstance (!framePoints, 6, vectorExplosionGenerator#rOTATION))) in ();
         (Obj.magic ((new VectorRotationAnimation.vectorRotationAnimation (!points, (self#getBasicColorP ()), (animationBehaviorFactory#getOrCreateInstance ())))))
         end [@@warning "-20"]

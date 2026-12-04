@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 (* import org.w3c.dom.Document *)
 
-class categoryComponent ((categoryInterface : CategoryInterface.categoryInterface)) =
+class categoryComponent ((categoryInterface_arg : CategoryInterface.categoryInterface)) =
   object (self)
-    inherit CategoryView.categoryView (categoryInterface)
+    inherit CategoryView.categoryView (categoryInterface_arg)
     val mutable nO_TYPE : int = 0
     method nO_TYPE = nO_TYPE
     method set_nO_TYPE value' = nO_TYPE <- value'
@@ -59,7 +59,7 @@ class categoryComponent ((categoryInterface : CategoryInterface.categoryInterfac
     method toXmlDoc : 'return. unit -> 'return = fun () ->
         begin
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
-        ignore ((Obj.magic !document)#appendChild (((new CategoryView.categoryView ((self#getCategoryInterface ())))#toXmlNode ((Obj.magic !document)))));
+        ignore ((Obj.magic (!document))#appendChild (((new CategoryView.categoryView ((self#getCategoryInterface ())))#toXmlNode ((Obj.magic !document)))));
         (Obj.magic ((Obj.magic !document)))
         end [@@warning "-7"]
     

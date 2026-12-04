@@ -52,8 +52,8 @@ class imageCopyUtil () =
         try
         begin
         let image : Obj.t ref = ref ((Obj.repr (imageCreationUtil#createImageWH (((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ()))))) in ();
-        if ((Obj.magic !image)#isMutable ()) then begin
-            ignore (((Obj.magic !image)#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
+        if ((Obj.magic (!image))#isMutable ()) then begin
+            ignore (((Obj.magic (!image))#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
             raise (Failure ("Not Mutable"))

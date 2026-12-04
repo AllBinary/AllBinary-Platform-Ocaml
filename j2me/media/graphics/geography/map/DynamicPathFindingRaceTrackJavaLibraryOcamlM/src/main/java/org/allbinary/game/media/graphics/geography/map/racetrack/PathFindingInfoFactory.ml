@@ -77,7 +77,7 @@ class pathFindingInfoFactory ((pathFinderGraphVisitorFactoryInterface_arg : Path
         ignore ((RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ())#init ());
         (self#init ((Obj.magic geographicMapInterface), !pathFindingInfo_arg, mapArray));
         ignore ((Obj.magic basicGeographicMapPathFinder)#init ((Obj.magic geographicMapInterface), (Obj.magic basicGeographicMapGraph), (pathFinderGraphVisitorFactoryInterface#getInstance ((Obj.magic geographicMapInterface)))));
-        ignore (!pathFindingInfo_arg#setPathFinder ((Obj.magic basicGeographicMapPathFinder)));
+        ignore ((!pathFindingInfo_arg)#setPathFinder ((Obj.magic basicGeographicMapPathFinder)));
         (Obj.magic (!pathFindingInfo_arg))
         end [@@warning "-7-20"]
     
@@ -109,13 +109,13 @@ class pathFindingInfoFactory ((pathFinderGraphVisitorFactoryInterface_arg : Path
         let costFromStart : int ref = ref (0) in ();
         let costToEnd : int ref = ref (0) in ();
         for index = 0 to mAX_DIRECTIONS - 1 do
-            row := (!basicGeographicMapUtil#getBorderingRow (index, (Obj.magic cellPosition)));
-            column := (!basicGeographicMapUtil#getBorderingColumn (index, (Obj.magic cellPosition)));
-            if ((((!row < (!allBinaryTiledLayer#getRows ())) && (!column < (!allBinaryTiledLayer#getColumns ()))) && (!row >= 0)) && (!column >= 0)) then begin
-                goingToGeographicMapCellPosition := (!geographicMapCellPositionFactory#getAt (!column, !row));
-                costFromStart := (!raceTrackGeographicMapCellType#getTravelCost ());
+            row := ((!basicGeographicMapUtil)#getBorderingRow (index, (Obj.magic cellPosition)));
+            column := ((!basicGeographicMapUtil)#getBorderingColumn (index, (Obj.magic cellPosition)));
+            if ((((!row < ((!allBinaryTiledLayer)#getRows ())) && (!column < ((!allBinaryTiledLayer)#getColumns ()))) && (!row >= 0)) && (!column >= 0)) then begin
+                goingToGeographicMapCellPosition := ((!geographicMapCellPositionFactory)#getAt (!column, !row));
+                costFromStart := ((!raceTrackGeographicMapCellType)#getTravelCost ());
                 costToEnd := !costFromStart;
-                ignore (!pathFindingNodeCostInfoFactoryInterface#create ((Obj.magic geographicMapInterface), !goingToGeographicMapCellPosition, (Obj.magic cellPosition), !costFromStart, !costToEnd))
+                ignore ((!pathFindingNodeCostInfoFactoryInterface)#create ((Obj.magic geographicMapInterface), !goingToGeographicMapCellPosition, (Obj.magic cellPosition), !costFromStart, !costToEnd))
             end
         done
         end [@@warning "-7-20"]
@@ -127,11 +127,11 @@ class pathFindingInfoFactory ((pathFinderGraphVisitorFactoryInterface_arg : Path
         begin
         let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((Obj.magic geographicMapInterface)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let totalColumns : int ref = ref ((!allBinaryTiledLayer#getColumns ())) in ();
-        let totalRows : int ref = ref ((!allBinaryTiledLayer#getRows ())) in ();
+        let totalColumns : int ref = ref (((!allBinaryTiledLayer)#getColumns ())) in ();
+        let totalRows : int ref = ref (((!allBinaryTiledLayer)#getRows ())) in ();
         for column = 0 to !totalColumns - 1 do
             for row = 0 to !totalRows - 1 do
-                (self#buildPathFindingNodesForCellPosition ((Obj.magic geographicMapInterface), (Obj.magic pathFindingInfo_arg), mapArray, (!geographicMapCellPositionFactory#getAt (column, row))))
+                (self#buildPathFindingNodesForCellPosition ((Obj.magic geographicMapInterface), (Obj.magic pathFindingInfo_arg), mapArray, ((!geographicMapCellPositionFactory)#getAt (column, row))))
             done
         done
         end [@@warning "-7-20"]
@@ -145,7 +145,7 @@ class pathFindingInfoFactory ((pathFinderGraphVisitorFactoryInterface_arg : Path
         ();
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Using Dynamic Path Finding", (Obj.magic self), !commonStrings#gET_INSTANCE))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Using Dynamic Path Finding", (Obj.magic self), (!commonStrings)#gET_INSTANCE))));
         basicGeographicMapPathFinder <- Obj.repr ((Obj.obj (java_new "BasicGeographicMapPathFinder" (Obj.repr (max)))));
         pathFindingInfo <- (new PathFindingInfo.pathFindingInfo ((Obj.obj (java_new "PathFindingNodeCostInfoFactory" (Obj.repr (max)))), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList)));
         basicGeographicMapGraph <- Obj.repr ((Obj.obj (java_new "BasicGeographicMapGraph" (Obj.repr ((Obj.magic (pathFindingInfo#getPathFindingNodeCostInfoFactoryInterface ())))))));

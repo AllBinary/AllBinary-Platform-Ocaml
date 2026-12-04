@@ -82,13 +82,13 @@ class imageScaleUtil () =
         let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#getBufferedImage ((Obj.magic originalImage))))) in ();
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#getBufferedImage ((Obj.magic newMaxSizeImage))))) in ();
         let at : Obj.t ref = ref ((Obj.repr (AffineTransform.getScaleInstance (scaleX, scaleY)))) in ();
-        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
+        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#createGraphics ()))) in ();
         if clear then begin
-            ignore ((Obj.magic !g)#setBackground (imageJ2SEUtil#tRANSPARENT_COLOR));
-            ignore ((Obj.magic !g)#clearRect (0, 0, ((Obj.magic !newBufferedImage)#getWidth ()), ((Obj.magic !newBufferedImage)#getHeight ())))
+            ignore ((Obj.magic (!g))#setBackground (imageJ2SEUtil#tRANSPARENT_COLOR));
+            ignore ((Obj.magic (!g))#clearRect (0, 0, ((Obj.magic (!newBufferedImage))#getWidth ()), ((Obj.magic (!newBufferedImage))#getHeight ())))
         end;
-        ignore ((Obj.magic !g)#drawRenderedImage ((Obj.magic !bufferedImage), (Obj.magic !at)));
-        ignore ((Obj.magic !g)#dispose ())
+        ignore ((Obj.magic (!g))#drawRenderedImage ((Obj.magic !bufferedImage), (Obj.magic !at)));
+        ignore ((Obj.magic (!g))#dispose ())
         end [@@warning "-20"]
 
     initializer

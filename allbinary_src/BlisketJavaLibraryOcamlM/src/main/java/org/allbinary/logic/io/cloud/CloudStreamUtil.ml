@@ -34,7 +34,7 @@ class cloudStreamUtil () =
         let file = Obj.repr file in
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic file))))))) in ();
-        let available : int ref = ref (((Obj.magic !inputStream)#available ())) in ();
+        let available : int ref = ref (((Obj.magic (!inputStream))#available ())) in ();
         if (!available > 0) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Cloud File Bytes: " ^ java_string_of (Obj.repr (!available))), (Obj.magic self), "processRequest()"))
@@ -48,14 +48,14 @@ class cloudStreamUtil () =
         let file = Obj.repr file in
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr (new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic file))))) in ();
-        let available : int ref = ref (((Obj.magic !inputStream)#available ())) in ();
+        let available : int ref = ref (((Obj.magic (!inputStream))#available ())) in ();
         if (!available > 0) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Local File Bytes: " ^ java_string_of (Obj.repr (!available))), (Obj.magic self), "processRequest()"))
             end
         end else begin
             inputStream := Obj.repr ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic file))))));
-            available := ((Obj.magic !inputStream)#available ());
+            available := ((Obj.magic (!inputStream))#available ());
             if (!available > 0) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                     ignore ((Obj.magic logUtil)#putF (("Cloud File Bytes: " ^ java_string_of (Obj.repr (!available))), (Obj.magic self), "processRequest()"))
@@ -70,7 +70,7 @@ class cloudStreamUtil () =
         let file = Obj.repr file in
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr (new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic file))))) in ();
-        let available : int ref = ref (((Obj.magic !inputStream)#available ())) in ();
+        let available : int ref = ref (((Obj.magic (!inputStream))#available ())) in ();
         if (!available > 0) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Local File Bytes: " ^ java_string_of (Obj.repr (!available))), (Obj.magic self), "processRequest()"))

@@ -25,7 +25,7 @@ let getInstanceD : 'return. unit -> 'return = fun () ->
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         let nullUtil : NullUtil.nullUtil ref = ref (((NullUtil.getInstance ()) :> NullUtil.nullUtil)) in ();
-        (Obj.magic ((new Log.log (!stringUtil#eMPTY_STRING, (Obj.repr (!nullUtil#nULL_OBJECT)), !stringUtil#eMPTY_STRING, (Obj.repr (!nullUtil#nULL_OBJECT))))))
+        (Obj.magic ((new Log.log ((!stringUtil)#eMPTY_STRING, (Obj.repr ((!nullUtil)#nULL_OBJECT)), (!stringUtil)#eMPTY_STRING, (Obj.repr ((!nullUtil)#nULL_OBJECT))))))
         end
 
 and getInstanceNoF : 'any2 'any3 'return. string * 'any2 * 'any3 -> 'return = fun ((specialMessage : string), anyType, exception_) ->
@@ -46,7 +46,7 @@ and getInstanceF : 'any2 'return. string * 'any2 * string -> 'return = fun ((spe
         let anyType = Obj.repr anyType in
         begin
         let nullUtil : NullUtil.nullUtil ref = ref (((NullUtil.getInstance ()) :> NullUtil.nullUtil)) in ();
-        (Obj.magic ((new Log.log (specialMessage, (Obj.repr (anyType)), functionName, (Obj.repr (!nullUtil#nULL_OBJECT))))))
+        (Obj.magic ((new Log.log (specialMessage, (Obj.repr (anyType)), functionName, (Obj.repr ((!nullUtil)#nULL_OBJECT))))))
         end
 
 let () = java_register_static "LogFactory.getInstanceD" (fun arguments -> Obj.repr (getInstanceD (Obj.obj arguments)))

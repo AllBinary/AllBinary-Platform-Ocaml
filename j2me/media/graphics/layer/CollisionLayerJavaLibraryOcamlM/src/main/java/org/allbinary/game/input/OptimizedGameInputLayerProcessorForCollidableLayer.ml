@@ -33,7 +33,7 @@ class optimizedGameInputLayerProcessorForCollidableLayer () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let gameInputInterface : AllBinaryGameLayer.allBinaryGameLayer ref = ref (((Obj.magic (Obj.magic layerInterface)) :> AllBinaryGameLayer.allBinaryGameLayer)) in ();
-        ignore (!gameInputInterface#processInput ((Obj.magic allBinaryLayerManager)))
+        ignore ((!gameInputInterface)#processInput ((Obj.magic allBinaryLayerManager)))
         end [@@warning "-7-20"]
     
 

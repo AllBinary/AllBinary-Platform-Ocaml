@@ -71,7 +71,7 @@ class resourceUtil () =
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr (new java_file_input_stream (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (path))#append (resource))#append (ext))))))))) in ();
         if ((Obj.magic !inputStream) != (Obj.magic 0)) then begin
-            let byteArray : int array ref = ref ((Array.make (((Obj.magic !inputStream)#available ())) 0)) in ();
+            let byteArray : int array ref = ref ((Array.make (((Obj.magic (!inputStream))#available ())) 0)) in ();
             ignore ((StreamUtil.getInstance ())#getByteArray ((Obj.magic !inputStream), (new java_byte_array_output_stream ()), !byteArray));
             raise (Java_return (Obj.repr ((new java_byte_array_input_stream (!byteArray)))))
         end;

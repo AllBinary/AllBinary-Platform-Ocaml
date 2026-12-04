@@ -38,16 +38,16 @@ class textItemNumberVisitor () =
         try
         begin
         let value : string ref = ref ((Obj.magic anyType)) in ();
-        if ((String.length !value) < 2) then begin
+        if ((String.length (!value)) < 2) then begin
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (!stringValidationUtil#isNumber (!value)) then begin
+            if ((!stringValidationUtil)#isNumber (!value)) then begin
                 raise (Java_return (Obj.repr ((BooleanFactory.getInstance ())#tRUE)))
             end else begin
                 (try
                     ignore ((TextNotificationUtil.getInstance ())#fireError ("Numbers Only"))
-                with e -> begin
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                    ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#vISIT, e))
+                    ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#vISIT, e))
                 end);
                 raise (Java_return (Obj.repr ((BooleanFactory.getInstance ())#fALSE)))
             end

@@ -62,7 +62,7 @@ class resourceRelativeRelationshipFactory () =
         if ((Obj.repr !list) == (Obj.repr (basicArrayListUtil#getImmutableInstance ()))) then begin
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
         end;
-        ignore (!list#add ((Obj.magic hardPoint)));
+        ignore ((!list)#add ((Obj.magic hardPoint)));
         ignore ((Obj.magic hashtable)#put (resource, !list))
         end [@@warning "-20"]
     

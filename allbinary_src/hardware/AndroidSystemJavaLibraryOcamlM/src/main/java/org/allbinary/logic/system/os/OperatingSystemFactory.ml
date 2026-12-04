@@ -41,24 +41,24 @@ class operatingSystemFactory () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
             let systemProperties : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "SystemProperties.getInstance" (Obj.repr ()))))) in ();
-            let osName : string ref = ref (((Obj.magic !systemProperties)#getName ())) in ();
+            let osName : string ref = ref (((Obj.magic (!systemProperties))#getName ())) in ();
             if (not hasDetected) then begin
                 hasDetected <- true;
-                if ((java_string_index_of !osName (Obj.repr ((OperatingSystems.getInstance ())#aNDROID))) >= 0) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Found a Android OS", (Obj.magic self), !commonStrings#gET_INSTANCE));
+                if ((java_string_index_of (!osName) (Obj.repr ((OperatingSystems.getInstance ())#aNDROID))) >= 0) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Found a Android OS", (Obj.magic self), (!commonStrings)#gET_INSTANCE));
                     genericOperatingSystem <- ((AndroidOperatingSystemFactory.getInstance ())#getOperatingSystemInstance ());
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), (Obj.magic self), !commonStrings#gET_INSTANCE))
-                end else if ((java_string_index_of !osName (Obj.repr ((OperatingSystems.getInstance ())#hARMONY))) >= 0) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Found a Harmony OS", (Obj.magic self), !commonStrings#gET_INSTANCE));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
+                end else if ((java_string_index_of (!osName) (Obj.repr ((OperatingSystems.getInstance ())#hARMONY))) >= 0) then begin
+                    ignore ((Obj.magic logUtil)#putF ("Found a Harmony OS", (Obj.magic self), (!commonStrings)#gET_INSTANCE));
                     genericOperatingSystem <- ((AndroidOperatingSystemFactory.getInstance ())#getOperatingSystemInstance ());
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
                 end else begin
                     raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OS Not Supported: "))#append (!osName))))))
                 end
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             genericOperatingSystem <- (NoOperatingSystem.get_nO_OPERATING_SYSTEM ());
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
         end);
         (Obj.magic (genericOperatingSystem))
         end

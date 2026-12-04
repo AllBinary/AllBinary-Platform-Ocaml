@@ -29,8 +29,8 @@ class pickupLayerCircularStaticPool () =
         let pickedUpLayerInterfaceFactoryInterface = Obj.repr pickedUpLayerInterfaceFactoryInterface in
         begin
         let pickupLayer : PickupLayer.pickupLayer ref = ref (((Obj.magic (self#getNextInstance ())) :> PickupLayer.pickupLayer)) in ();
-        ignore (!pickupLayer#initXYZ (x, y, z));
-        ignore (!pickupLayer#init ((Obj.magic pickedUpLayerInterfaceFactoryInterface), ((Obj.magic pickedUpLayerInterfaceFactoryInterface)#getAnimationInterface ())));
+        ignore ((!pickupLayer)#initXYZ (x, y, z));
+        ignore ((!pickupLayer)#init ((Obj.magic pickedUpLayerInterfaceFactoryInterface), ((Obj.magic pickedUpLayerInterfaceFactoryInterface)#getAnimationInterface ())));
         (Obj.magic (!pickupLayer))
         end [@@warning "-7-20"]
 

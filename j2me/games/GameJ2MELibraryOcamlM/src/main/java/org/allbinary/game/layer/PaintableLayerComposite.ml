@@ -48,7 +48,7 @@ class paintableLayerComposite ((paintableArray_arg : Layer.layer array)) =
         let index : int ref = ref ((Array.length paintableArray)) in ();
         while ((index := !index - 1; !index) >= 0) do
             paintableInterface := (Obj.magic paintableArray.(!index));
-            ignore (!paintableInterface#paintThreed ((Obj.magic graphics)))
+            ignore ((!paintableInterface)#paintThreed ((Obj.magic graphics)))
         done
         end [@@warning "-7-20"]
 

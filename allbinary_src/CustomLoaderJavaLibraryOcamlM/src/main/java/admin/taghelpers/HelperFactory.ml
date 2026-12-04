@@ -39,15 +39,15 @@ let getInstance : 'any1 'any5. 'any1 * string * string * java_hash_map * 'any5 -
             let classes : string array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
             let abeFactory : AbeFactory.abeFactory ref = ref (((AbeFactory.getInstance ()) :> AbeFactory.abeFactory)) in ();
             !classes.(0) <- (java_get_class (Obj.repr hashMap));
-            !classes.(1) <- (!abeFactory#getClass ((Obj.magic abeClientInformation), "javax.servlet.http.HttpServletRequest"));
+            !classes.(1) <- ((!abeFactory)#getClass ((Obj.magic abeClientInformation), "javax.servlet.http.HttpServletRequest"));
             !params.(0) <- (Obj.repr ((Obj.magic hashMap)));
             !params.(1) <- (Obj.repr ((Obj.magic (Obj.magic httpServletRequest))));
-            let anyType : Obj.t ref = ref ((Obj.repr (!abeFactory#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((!abeFactory)#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
             (Obj.repr (!anyType))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref (((("Failed To Get Instance Args: HashMap=" ^ (java_string_of (Obj.repr hashMap))) ^ " HttpServletRequest=") ^ java_string_of (Obj.repr ((Obj.magic httpServletRequest))))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
-                ignore ((Obj.magic !logUtil_arg)#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
+                ignore ((Obj.magic (!logUtil_arg))#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
             end;
             raise e
         end)
@@ -62,15 +62,15 @@ and getInstance_j5 : 'any1 'any5. 'any1 * string * string * java_hash_map * 'any
             let classes : string array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
             let abeFactory : AbeFactory.abeFactory ref = ref (((AbeFactory.getInstance ()) :> AbeFactory.abeFactory)) in ();
             !classes.(0) <- (java_get_class (Obj.repr hashMap));
-            !classes.(1) <- (!abeFactory#getClass ((Obj.magic abeClientInformation), "javax.servlet.http.HttpServletRequest"));
+            !classes.(1) <- ((!abeFactory)#getClass ((Obj.magic abeClientInformation), "javax.servlet.http.HttpServletRequest"));
             !params.(0) <- (Obj.repr ((Obj.magic hashMap)));
             !params.(1) <- (Obj.repr ((Obj.magic (Obj.magic httpServletRequest))));
-            let anyType : Obj.t ref = ref ((Obj.repr (!abeFactory#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((!abeFactory)#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
             (Obj.repr (!anyType))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref (((("Failed To Get Instance Args: HashMap=" ^ (java_string_of (Obj.repr hashMap))) ^ " HttpServletRequest=") ^ java_string_of (Obj.repr ((Obj.magic httpServletRequest))))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
-                ignore ((Obj.magic !logUtil_arg)#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
+                ignore ((Obj.magic (!logUtil_arg))#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
             end;
             raise e
         end)
@@ -85,15 +85,15 @@ and getInstance_j5_AbeClientInformationInterface_String_String_HashMap_HttpServl
             let classes : string array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
             let abeFactory : AbeFactory.abeFactory ref = ref (((AbeFactory.getInstance ()) :> AbeFactory.abeFactory)) in ();
             !classes.(0) <- (java_get_class (Obj.repr hashMap));
-            !classes.(1) <- (!abeFactory#getClass ((Obj.magic abeClientInformation), "javax.servlet.http.HttpServletRequest"));
+            !classes.(1) <- ((!abeFactory)#getClass ((Obj.magic abeClientInformation), "javax.servlet.http.HttpServletRequest"));
             !params.(0) <- (Obj.repr ((Obj.magic hashMap)));
             !params.(1) <- (Obj.repr ((Obj.magic (Obj.magic httpServletRequest))));
-            let anyType : Obj.t ref = ref ((Obj.repr (!abeFactory#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((!abeFactory)#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
             (Obj.repr (!anyType))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref (((("Failed To Get Instance Args: HashMap=" ^ (java_string_of (Obj.repr hashMap))) ^ " HttpServletRequest=") ^ java_string_of (Obj.repr ((Obj.magic httpServletRequest))))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
-                ignore ((Obj.magic !logUtil_arg)#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
+                ignore ((Obj.magic (!logUtil_arg))#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
             end;
             raise e
         end)
@@ -109,15 +109,15 @@ and getInstance_j5_AbeClientInformationInterface_String_String_HashMap_PageConte
             let classes : string array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
             let abeFactory : AbeFactory.abeFactory ref = ref (((AbeFactory.getInstance ()) :> AbeFactory.abeFactory)) in ();
             !classes.(0) <- (java_get_class (Obj.repr hashMap));
-            !classes.(1) <- (!abeFactory#getClass ((Obj.magic abeClientInformation), "javax.servlet.jsp.PageContext"));
+            !classes.(1) <- ((!abeFactory)#getClass ((Obj.magic abeClientInformation), "javax.servlet.jsp.PageContext"));
             !params.(0) <- (Obj.repr ((Obj.magic hashMap)));
             !params.(1) <- (Obj.repr ((Obj.magic (Obj.magic pageContext))));
-            let anyType : Obj.t ref = ref ((Obj.repr (!abeFactory#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((!abeFactory)#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
             (Obj.repr (!anyType))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let error : string ref = ref (((("Failed To Get Instance Args: HashMap=" ^ (java_string_of (Obj.repr hashMap))) ^ " PageContext=") ^ java_string_of (Obj.repr ((Obj.magic pageContext))))) in ();
-                ignore ((Obj.magic !logUtil_arg)#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
+                ignore ((Obj.magic (!logUtil_arg))#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
             end;
             raise e
         end)
@@ -134,16 +134,16 @@ and getInstance_j6 : 'any1 'any6. 'any1 * string * string * java_hash_map * java
             let abeFactory : AbeFactory.abeFactory ref = ref (((AbeFactory.getInstance ()) :> AbeFactory.abeFactory)) in ();
             !classes.(0) <- (java_get_class (Obj.repr hashMap));
             !classes.(1) <- (java_get_class (Obj.repr specialhashMap));
-            !classes.(2) <- (!abeFactory#getClass ((Obj.magic abeClientInformation), "javax.servlet.jsp.PageContext"));
+            !classes.(2) <- ((!abeFactory)#getClass ((Obj.magic abeClientInformation), "javax.servlet.jsp.PageContext"));
             !params.(0) <- (Obj.repr ((Obj.magic hashMap)));
             !params.(1) <- (Obj.repr ((Obj.magic specialhashMap)));
             !params.(2) <- (Obj.repr ((Obj.magic (Obj.magic pageContext))));
-            let anyType : Obj.t ref = ref ((Obj.repr (!abeFactory#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((!abeFactory)#getInstance_j4 ((Obj.magic abeClientInformation), className, !classes, !params)))) in ();
             (Obj.repr (!anyType))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let error : string ref = ref (((("Failed To Get Instance Args: HashMap=" ^ (java_string_of (Obj.repr hashMap))) ^ " PageContext=") ^ java_string_of (Obj.repr ((Obj.magic pageContext))))) in ();
-                ignore ((Obj.magic !logUtil_arg)#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
+                ignore ((Obj.magic (!logUtil_arg))#put (!error, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
             end;
             raise e
         end)
@@ -156,10 +156,10 @@ and getInstance_j3 : 'any1. 'any1 * string * string -> Obj.t = fun (abeClientInf
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), className)))) in ();
             (Obj.repr (!anyType))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
+                ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, (factoryName ^ "->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e))
             end;
             raise e
         end)

@@ -53,15 +53,15 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
     method insert () : string =
         begin
         (try
-            let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref ((((new PaymentGatewayInterfaceFactory.paymentGatewayInterfaceFactory ())#getInstance ((Obj.magic httpServletRequest))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
-            ignore (!paymentGatewayInterface#setStoreName ((weblisketSession#getStoreName ())));
+            let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref ((((new PaymentGatewayInterfaceFactory.paymentGatewayInterfaceFactory ())#getInstance_j1_HttpServletRequest ((Obj.magic httpServletRequest))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
+            ignore ((!paymentGatewayInterface)#setStoreName ((weblisketSession#getStoreName ())));
             ignore ((PaymentGatewayEntityFactory.getInstance ())#add (!paymentGatewayInterface));
             let success : string ref = ref ("Successfully Added New Payment Gateway") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "insert()"))
             end;
             (!success ^ "<br/>")
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to add") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "add()", e))
@@ -74,15 +74,15 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
     method update () : string =
         begin
         (try
-            let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref ((((new PaymentGatewayInterfaceFactory.paymentGatewayInterfaceFactory ())#getInstance ((Obj.magic httpServletRequest))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
-            ignore (!paymentGatewayInterface#setStoreName ((weblisketSession#getStoreName ())));
+            let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref ((((new PaymentGatewayInterfaceFactory.paymentGatewayInterfaceFactory ())#getInstance_j1_HttpServletRequest ((Obj.magic httpServletRequest))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
+            ignore ((!paymentGatewayInterface)#setStoreName ((weblisketSession#getStoreName ())));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Gateway Name: "));
-                ignore (!stringBuffer#append ((!paymentGatewayInterface#getName ())));
-                ignore (!stringBuffer#append (" HashMap="));
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr (!paymentGatewayInterface#toHashMap_j1 (true))))));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "update()"))
+                ignore ((!stringBuffer)#append ("Gateway Name: "));
+                ignore ((!stringBuffer)#append (((!paymentGatewayInterface)#getName ())));
+                ignore ((!stringBuffer)#append (" HashMap="));
+                ignore ((!stringBuffer)#append ((java_string_of (Obj.repr ((!paymentGatewayInterface)#toHashMap_j1 (true))))));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "update()"))
             end;
             ignore ((PaymentGatewayEntityFactory.getInstance ())#update (!paymentGatewayInterface));
             let success : string ref = ref ("Successfully Updated Payment Gateway information") in ();
@@ -90,7 +90,7 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "update()"))
             end;
             (!success ^ "<br/>")
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to update payment gateway information") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
@@ -103,22 +103,22 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
     method delete () : string =
         begin
         (try
-            let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref ((((new PaymentGatewayInterfaceFactory.paymentGatewayInterfaceFactory ())#getInstance ((Obj.magic httpServletRequest))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
-            ignore (!paymentGatewayInterface#setStoreName ((weblisketSession#getStoreName ())));
-            let storeName : string ref = ref ((!paymentGatewayInterface#getStoreName ())) in ();
-            let gatewayName : string ref = ref ((!paymentGatewayInterface#getName ())) in ();
+            let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref ((((new PaymentGatewayInterfaceFactory.paymentGatewayInterfaceFactory ())#getInstance_j1_HttpServletRequest ((Obj.magic httpServletRequest))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
+            ignore ((!paymentGatewayInterface)#setStoreName ((weblisketSession#getStoreName ())));
+            let storeName : string ref = ref (((!paymentGatewayInterface)#getStoreName ())) in ();
+            let gatewayName : string ref = ref (((!paymentGatewayInterface)#getName ())) in ();
             ignore ((PaymentGatewayEntityFactory.getInstance ())#remove (!storeName, ((BasicPaymentTypeUtil.getInstance ())#get (!gatewayName))));
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Successfully Removed payment gateway where store name="));
-            ignore (!stringBuffer#append (!storeName));
-            ignore (!stringBuffer#append (" and gateway name="));
-            ignore (!stringBuffer#append (!gatewayName));
-            let success : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore ((!stringBuffer)#append ("Successfully Removed payment gateway where store name="));
+            ignore ((!stringBuffer)#append (!storeName));
+            ignore ((!stringBuffer)#append (" and gateway name="));
+            ignore ((!stringBuffer)#append (!gatewayName));
+            let success : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "delete()"))
             end;
             (!success ^ "<br/>")
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to remove payment gateway from table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "remove()", e))
@@ -136,7 +136,7 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), (self#commonStrings)#dROP))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to drop payment transaction result table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#dROP, e))
@@ -154,7 +154,7 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "create()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to create payment transaction result table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "create()", e))
@@ -173,7 +173,7 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "restore()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to restore backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "restore()", e))
@@ -192,7 +192,7 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "backup()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to make backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "backup()", e))
@@ -209,10 +209,10 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
         portion <- ((Obj.magic 0) :> Portion.portion);
         ();
         (try
-            weblisketSession <- (new WeblisketSession.weblisketSession (hashMap, pageContext));
+            weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
             httpServletRequest <- Obj.repr ((Obj.magic (pageContext#getRequest ())));
             portion <- (new Portion.portion (hashMap))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))
             end;

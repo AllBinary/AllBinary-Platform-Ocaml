@@ -369,7 +369,7 @@ class androidKeyFactory () =
     method init () : unit =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF ("Start/End", (Obj.magic self), !commonStrings#iNIT))
+        ignore ((Obj.magic logUtil)#putF ("Start/End", (Obj.magic self), (!commonStrings)#iNIT))
         end [@@warning "-7"]
     
 

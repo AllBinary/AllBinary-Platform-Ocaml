@@ -52,7 +52,7 @@ class notHTMLEndProcessor (jouter : Obj.t) () =
     method process () : unit =
         begin
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-        ignore (!progressCanvas#endIfPaintedSinceStart ())
+        ignore ((!progressCanvas)#endIfPaintedSinceStart ())
         end [@@warning "-7"]
 
     initializer

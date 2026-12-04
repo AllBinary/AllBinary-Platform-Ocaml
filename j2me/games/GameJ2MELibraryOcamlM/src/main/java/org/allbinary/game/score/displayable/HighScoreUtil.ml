@@ -100,8 +100,8 @@ class highScoreUtil ((highScoresFactoryInterface_arg : HighScoresFactoryInterfac
         let highScoresAsString : string ref = ref ("") in ();
         for index = 0 to !size - 1 do
             highScores := Obj.repr ((Obj.magic highScoresArray).(index));
-            ignore ((Obj.magic !highScores)#addHighScore ((Obj.magic highScore)));
-            highScoresAsString := (java_string_of (Obj.repr (Obj.magic !highScores)));
+            ignore ((Obj.magic (!highScores))#addHighScore ((Obj.magic highScore)));
+            highScoresAsString := (java_string_of (Obj.repr (Obj.magic (!highScores))));
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Added/Adding Score: "))#append (!highScoresAsString)))), (Obj.magic self), "saveHighScore"))
         done;
         ignore (highScoresHelper#setHighScoresArray ((Obj.magic highScoresArray)))
@@ -113,7 +113,7 @@ class highScoreUtil ((highScoresFactoryInterface_arg : HighScoresFactoryInterfac
         let myCanvas = Obj.repr myCanvas in
         begin
         let commandListener : Obj.t ref = ref ((Obj.repr ((Obj.magic myCanvas)#getCustomCommandListener ()))) in ();
-        ignore ((Obj.magic !commandListener)#commandAction ((Obj.magic (get_sUBMIT_TEXTBOX_COMMAND ())), (Obj.magic myCanvas)))
+        ignore ((Obj.magic (!commandListener))#commandAction ((Obj.magic (get_sUBMIT_TEXTBOX_COMMAND ())), (Obj.magic myCanvas)))
         end [@@warning "-20"]
 
     initializer
@@ -138,6 +138,6 @@ class highScoreUtil ((highScoresFactoryInterface_arg : HighScoresFactoryInterfac
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoreUtil" (fun arguments -> Obj.repr (new highScoreUtil (Obj.obj arguments)))
 
-let () = sUBMIT_TEXTBOX_COMMAND_cell := lazy (Obj.repr ((Obj.obj (java_new "Command" (Obj.repr ("Submit", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
+let () = sUBMIT_TEXTBOX_COMMAND_cell := lazy (Obj.repr ((Obj.obj (java_new "Command:4" (Obj.repr ("Submit", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
 
 

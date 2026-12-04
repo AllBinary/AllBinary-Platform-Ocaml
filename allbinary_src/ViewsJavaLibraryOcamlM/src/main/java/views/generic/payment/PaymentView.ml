@@ -31,9 +31,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class paymentView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class paymentView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -47,13 +47,13 @@ class paymentView ((transformInfoInterface : TransformInfoInterface.transformInf
             let paymentNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((PaymentData.get_pAYMENT ()))))) in ();
             ignore ((Obj.magic document)#appendChild ((Obj.magic !paymentNode)));
             let paymentVector : BasicArrayList.basicArrayList ref = ref (((((PaymentEntityFactory.getInstance ())#getPaymentEntityInstance ())#get (((self#getWeblisketSession ())#getUserName ()))) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!paymentVector#size ())) in ();
+            let size : int ref = ref (((!paymentVector)#size ())) in ();
             for index = 0 to !size - 1 do
-                let payment : Payment.payment ref = ref (((Obj.magic (!paymentVector#get (index))) :> Payment.payment)) in ();
-                ignore ((Obj.magic !paymentNode)#appendChild ((!payment#toXmlNode ((Obj.magic document)))))
+                let payment : Payment.payment ref = ref (((Obj.magic ((!paymentVector)#get (index))) :> Payment.payment)) in ();
+                ignore ((Obj.magic (!paymentNode))#appendChild (((!payment)#toXmlNode ((Obj.magic document)))))
             done;
             (Obj.magic ((Obj.magic !paymentNode)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
@@ -73,7 +73,7 @@ class paymentView ((transformInfoInterface : TransformInfoInterface.transformInf
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to view Payment") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))

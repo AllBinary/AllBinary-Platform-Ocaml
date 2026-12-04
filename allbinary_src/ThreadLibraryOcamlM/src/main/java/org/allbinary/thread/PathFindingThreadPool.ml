@@ -18,9 +18,9 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
-class pathFindingThreadPool ((poolName : string), (numThreads : int), (_priority : int)) =
+class pathFindingThreadPool ((poolName : string), (numThreads_arg : int), (_priority : int)) =
   object
-    inherit ThreadPool.threadPool (poolName, numThreads, (Obj.magic (java_call_static "ThreadPool.get_nORMAL_PRIORITY" (Obj.repr ())))) as super
+    inherit ThreadPool.threadPool (poolName, numThreads_arg, (Obj.magic (java_call_static "ThreadPool.get_nORMAL_PRIORITY" (Obj.repr ())))) as super
     
     
 

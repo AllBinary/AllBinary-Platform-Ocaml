@@ -39,9 +39,9 @@ class userDomNode ((dataMappingInterface_arg : TableMappingInterface.tableMappin
         begin
         let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
         let hashMap : java_hash_map ref = ref (((dataMappingInterface#toHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((EntryData.getInstance ())#lASTMODIFIED, !eMPTY_STRING));
-        ignore (!hashMap#put ((EntryData.getInstance ())#eNCRYPTION, !eMPTY_STRING));
-        ignore (!hashMap#put ((UserData.get_pASSWORD ()), !eMPTY_STRING));
+        ignore ((!hashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, !eMPTY_STRING));
+        ignore ((!hashMap)#put ((EntryData.getInstance ())#eNCRYPTION, !eMPTY_STRING));
+        ignore ((!hashMap)#put ((UserData.get_pASSWORD ()), !eMPTY_STRING));
         (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (UserData.get_nAME ()), !hashMap))))
         end [@@warning "-20"]
     

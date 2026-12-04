@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class taxValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class taxValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit ShippingAddressView.shippingAddressView (transformInfoInterface) as super
+    inherit ShippingAddressView.shippingAddressView (transformInfoInterface_arg) as super
     
     
 
@@ -38,15 +38,15 @@ class taxValidationView ((transformInfoInterface : TransformInfoInterface.transf
         try
         begin
         let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
-        let streetAddressList : BasicArrayList.basicArrayList ref = ref (((!billingAddressesEntity#get_j0 ()) :> BasicArrayList.basicArrayList)) in ();
+        let streetAddressList : BasicArrayList.basicArrayList ref = ref ((((!billingAddressesEntity)#get_j0 ()) :> BasicArrayList.basicArrayList)) in ();
         if (!streetAddressList == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
-        let size : int ref = ref ((!streetAddressList#size ())) in ();
+        let size : int ref = ref (((!streetAddressList)#size ())) in ();
         for index = 0 to !size - 1 do
-            let aStreetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic (!streetAddressList#get (index))) :> StreetAddress.streetAddress)) in ();
-            if ((String.compare (!aStreetAddress#getName ()) ((ShippingAddressData.get_tAX ()))) == 0) then begin
-                (self#set_streetAddress) (!aStreetAddress);
+            let aStreetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic ((!streetAddressList)#get (index))) :> StreetAddress.streetAddress)) in ();
+            if ((String.compare ((!aStreetAddress)#getName ()) ((ShippingAddressData.get_tAX ()))) == 0) then begin
+                (self#set_streetAddress) (Obj.magic (!aStreetAddress));
                 raise (Java_return (Obj.repr (true)))
             end
         done;

@@ -33,18 +33,18 @@ let toString : 'any1. 'any1 * int * int * int -> string = fun (hashtable, (x : i
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let positionStrings : PositionStrings.positionStrings ref = ref (((PositionStrings.getInstance ()) :> PositionStrings.positionStrings)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (hASHTABLE));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((Obj.magic hashtable)))));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append (!positionStrings#x_LABEL));
-        ignore (!stringBuffer#appendint (x));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append (!positionStrings#y_LABEL));
-        ignore (!stringBuffer#appendint (y));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append (!positionStrings#z_LABEL));
-        ignore (!stringBuffer#appendint (z));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (hASHTABLE));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((Obj.magic hashtable)))));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append ((!positionStrings)#x_LABEL));
+        ignore ((!stringBuffer)#appendint (x));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append ((!positionStrings)#y_LABEL));
+        ignore ((!stringBuffer)#appendint (y));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append ((!positionStrings)#z_LABEL));
+        ignore ((!stringBuffer)#appendint (z));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]
 
 let () = java_register_static "LayerUtil.toString" (fun arguments -> Obj.repr (toString (Obj.obj arguments)))

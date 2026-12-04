@@ -27,7 +27,7 @@ class tiledLayerFactory () =
         let raceTrackData = Obj.repr raceTrackData in
         begin
         let mapArray : int array array ref = ref (((Obj.magic raceTrackData)#getMapArray ())) in ();
-        (Obj.magic ((Obj.obj (java_new "TiledLayer" (Obj.repr ((Array.length !mapArray.(0)), (Array.length !mapArray), ((Obj.magic raceTrackData)#getTileSetImage ()), ((Obj.magic raceTrackData)#getCellWidth ()), ((Obj.magic raceTrackData)#getCellHeight ())))))))
+        (Obj.magic ((Obj.obj (java_new "TiledLayer" (Obj.repr ((Array.length !mapArray.(0)), (Array.length (!mapArray)), ((Obj.magic raceTrackData)#getTileSetImage ()), ((Obj.magic raceTrackData)#getCellWidth ()), ((Obj.magic raceTrackData)#getCellHeight ())))))))
         end [@@warning "-20"]
     
 
@@ -35,7 +35,7 @@ class tiledLayerFactory () =
         let raceTrackData = Obj.repr raceTrackData in
         begin
         let mapArray : int array array ref = ref (((Obj.magic raceTrackData)#getMapArray ())) in ();
-        (Obj.magic ((Obj.obj (java_new "TiledLayer" (Obj.repr ((Array.length !mapArray.(0)), (Array.length !mapArray), ((Obj.magic raceTrackData)#getMiniTileSetImage ()), ((Obj.magic raceTrackData)#getMiniCellWidth ()), ((Obj.magic raceTrackData)#getMiniCellHeight ())))))))
+        (Obj.magic ((Obj.obj (java_new "TiledLayer" (Obj.repr ((Array.length !mapArray.(0)), (Array.length (!mapArray)), ((Obj.magic raceTrackData)#getMiniTileSetImage ()), ((Obj.magic raceTrackData)#getMiniCellWidth ()), ((Obj.magic raceTrackData)#getMiniCellHeight ())))))))
         end [@@warning "-20"]
 
     initializer

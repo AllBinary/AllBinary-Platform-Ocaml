@@ -44,7 +44,7 @@ class simulatedBuildingPropertiesFactory () =
     method getDamageFloaters : 'any1 'return. 'any1 -> 'return = fun (_buildingLayer) ->
         begin
         let damageFloaters : DamageFloaters.damageFloaters ref = ref (((DamageFloaters.getInstance ()) :> DamageFloaters.damageFloaters)) in ();
-        (self#set_damageFloatersPaintableInterface) (!damageFloaters);
+        (self#set_damageFloatersPaintableInterface) (Obj.magic (!damageFloaters));
         (Obj.magic (!damageFloaters))
         end [@@warning "-7-20"]
     

@@ -140,27 +140,27 @@ and main ((_args : string array)) : unit =
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let size2 : int ref = ref (100) in ();
         for _index = 0 to !size2 - 1 do
-            ignore ((!stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic !randomFactory)#getAbsoluteNextInt (3)))))))#append (!commonSeps#cOMMA))
+            ignore (((!stringBuilder)#appendint ((java_to_int (Obj.repr (((Obj.magic (!randomFactory))#getAbsoluteNextInt (3)))))))#append ((!commonSeps)#cOMMA))
         done;
-        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr !stringBuilder))))));
-        ignore (!stringBuilder#delete (0, (!stringBuilder#length ())));
+        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (!stringBuilder)))))));
+        ignore ((!stringBuilder)#delete (0, ((!stringBuilder)#length ())));
         let intArray : int array ref = ref ((Array.make (52) 0)) in ();
         let intArray2 : int array ref = ref ((Array.make (52) 0)) in ();
-        let size : int ref = ref ((Array.length !intArray)) in ();
+        let size : int ref = ref ((Array.length (!intArray))) in ();
         for index = 0 to !size - 1 do
             !intArray.(index) <- index;
             !intArray2.(index) <- index
         done;
-        ignore ((Obj.magic !randomFactory)#shuffle2 (!intArray, !intArray2));
+        ignore ((Obj.magic (!randomFactory))#shuffle2 (!intArray, !intArray2));
         for index = 0 to !size - 1 do
-            ignore ((!stringBuilder#appendint (!intArray.(index)))#append (!commonSeps#cOMMA))
+            ignore (((!stringBuilder)#appendint (!intArray.(index)))#append ((!commonSeps)#cOMMA))
         done;
-        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr !stringBuilder))))));
-        ignore (!stringBuilder#delete (0, (!stringBuilder#length ())));
+        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (!stringBuilder)))))));
+        ignore ((!stringBuilder)#delete (0, ((!stringBuilder)#length ())));
         for index = 0 to !size - 1 do
-            ignore ((!stringBuilder#appendint (!intArray2.(index)))#append (!commonSeps#cOMMA))
+            ignore (((!stringBuilder)#appendint (!intArray2.(index)))#append ((!commonSeps)#cOMMA))
         done;
-        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr !stringBuilder))))));
+        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (!stringBuilder)))))));
         let found : bool ref = ref (false) in ();
         for index = 0 to !size - 1 do
             found := false;

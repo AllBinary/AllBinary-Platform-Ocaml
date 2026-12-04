@@ -32,9 +32,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class editValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit InventoryItemView.inventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING) as super
+    inherit InventoryItemView.inventoryItemView (InventoryItemView.jskip_inventoryItemView := true; Obj.magic (0)) as super
     val mutable id : string = ""
     method id = id
     method set_id value' = id <- value'
@@ -47,7 +47,7 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
         if (!hashMap == (Obj.magic 0)) then begin
             raise (Failure ("No Request Params Found"))
         end;
-        id <- (Obj.magic (!hashMap#get ((Obj.magic basicItemData)#iD)))
+        id <- (Obj.magic ((!hashMap)#get ((Obj.magic basicItemData)#iD)))
         end [@@warning "-7"]
     
 
@@ -57,14 +57,14 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
         if ((id = (Obj.magic 0)) || (not ((StringValidationUtil.getInstance ())#isNumber (id)))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
-        (self#set_itemInterface) ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id)));
+        (self#set_itemInterface) (Obj.magic ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id))));
         if ((self#itemInterface) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         let downloadable : int ref = ref ((int_of_string (((self#itemInterface)#getDownloads ())))) in ();
         if (!downloadable <> 0) then begin
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();
-            (self#set_downloadableItemVector) ((!downloadItemsEntity#getForItem_j1 (((self#itemInterface)#getId ()))))
+            (self#set_downloadableItemVector) (Obj.magic (((!downloadItemsEntity)#getForItem_j1 (((self#itemInterface)#getId ())))))
         end;
         true
         end
@@ -87,12 +87,12 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if ((id = (Obj.magic 0)) || (not ((StringValidationUtil.getInstance ())#isNumber (id)))) then begin
-            ignore (!stringBuffer#append ("Id is not valid.<br />"))
+            ignore ((!stringBuffer)#append ("Id is not valid.<br />"))
         end;
         if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id)) == (Obj.magic 0)) then begin
-            ignore (!stringBuffer#append ("Item does not exist.<br />"))
+            ignore ((!stringBuffer)#append ("Item does not exist.<br />"))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 
@@ -103,6 +103,7 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
 
     initializer
       begin
+        ignore (InventoryItemView.jinit_inventoryItemView_2 (Obj.repr self) (Obj.magic (transformInfoInterface_arg, (StringUtil.getInstance ())#eMPTY_STRING)));
         id <- "";
         ();
         (* super(...) is the inherit clause *) ();

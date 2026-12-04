@@ -30,9 +30,9 @@ class j2MEKeyFactory () =
         begin
         let gameKeyArray : GameKey.gameKey array ref = ref ([| gameKeyFactory#dOWN; gameKeyFactory#fIRE; gameKeyFactory#gAME_A; gameKeyFactory#gAME_B; gameKeyFactory#gAME_C; gameKeyFactory#gAME_D; gameKeyFactory#kEY_NUM0; gameKeyFactory#kEY_NUM1; gameKeyFactory#kEY_NUM2; gameKeyFactory#kEY_NUM3; gameKeyFactory#kEY_NUM4; gameKeyFactory#kEY_NUM5; gameKeyFactory#kEY_NUM6; gameKeyFactory#kEY_NUM7; gameKeyFactory#kEY_NUM8; gameKeyFactory#kEY_NUM9; gameKeyFactory#kEY_POUND; gameKeyFactory#kEY_STAR; gameKeyFactory#lEFT; gameKeyFactory#lEVEL_DOWN; gameKeyFactory#lEVEL_UP; gameKeyFactory#nONE; gameKeyFactory#rIGHT; gameKeyFactory#uP |]) in ();
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
-        let index : int ref = ref ((Array.length !gameKeyArray)) in ();
+        let index : int ref = ref ((Array.length (!gameKeyArray))) in ();
         while ((index := !index - 1; !index) >= 0) do
-            ignore (!inputFactory#add ((!gameKeyArray.(!index)#getId ()), !gameKeyArray.(!index)))
+            ignore ((!inputFactory)#add ((!gameKeyArray.(!index)#getId ()), !gameKeyArray.(!index)))
         done
         end
     

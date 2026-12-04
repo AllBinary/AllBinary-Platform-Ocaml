@@ -35,7 +35,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (cssElementStyleNodeList
         for index = 0 to !size - 1 do
             cssElementStyleNode := Obj.repr ((Obj.magic ((Obj.magic cssElementStyleNodeList)#get (index))));
             cssValidationInterface := (Obj.magic (Obj.magic (java_call_static "CssElementValidationFactory.getInstance" (Obj.repr ((Obj.magic !cssElementStyleNode))))));
-            ignore (!styles#add (!cssValidationInterface))
+            ignore ((!styles)#add (!cssValidationInterface))
         done;
         (Obj.magic (!styles))
         end [@@warning "-20"]
@@ -49,7 +49,7 @@ and getInstance_j1_BasicArrayList : 'any1 'return. 'any1 -> 'return = fun (cssEl
         for index = 0 to !size - 1 do
             cssElementStyleNode := Obj.repr ((Obj.magic ((Obj.magic cssElementStyleNodeList)#get (index))));
             cssValidationInterface := (Obj.magic (Obj.magic (java_call_static "CssElementValidationFactory.getInstance" (Obj.repr ((Obj.magic !cssElementStyleNode))))));
-            ignore (!styles#add (!cssValidationInterface))
+            ignore ((!styles)#add (!cssValidationInterface))
         done;
         (Obj.magic (!styles))
         end [@@warning "-20"]

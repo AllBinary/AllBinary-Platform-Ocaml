@@ -58,6 +58,7 @@ open Allbinary_java [@@warning "-33"]
 let rESOURCES : string = (" Resources" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)
 let get_rESOURCES () = rESOURCES
 let () = java_register_static "StoreFront.get_rESOURCES" (fun _ -> Obj.repr (get_rESOURCES ()))
+let jskip_storeFront : bool ref = ref false
 class storeFront () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -222,7 +223,7 @@ class storeFront () =
             raise (Java_return (Obj.repr (eMPTY_STRING)))
         end else begin
             if (self#isColumn (!path)) then begin
-                raise (Java_return (Obj.repr ((java_string_of (Obj.repr ((Obj.magic (hashMap#get (!path))))) ^ append))))
+                raise (Java_return (Obj.repr (((Obj.magic (hashMap#get (!path))) ^ append))))
             end else begin
                 raise (Java_return (Obj.repr (!path)))
             end
@@ -234,31 +235,31 @@ class storeFront () =
     method getFormData ((storeHashMap : java_hash_map)) : unit =
         begin
         let storeFrontData : StoreFrontData.storeFrontData ref = ref (((StoreFrontData.getInstance ()) :> StoreFrontData.storeFrontData)) in ();
-        name <- (Obj.magic (storeHashMap#get (!storeFrontData#nAME)));
-        basketName <- (Obj.magic (storeHashMap#get (!storeFrontData#nAME)));
-        homeHostName <- (Obj.magic (storeHashMap#get (!storeFrontData#hOMEHOSTNAME)));
-        homeHostNamePath <- (self#createPath_j2 (!storeFrontData#hOMEHOSTNAMEPATH, storeHashMap));
-        hostName <- (Obj.magic (storeHashMap#get (!storeFrontData#hOSTNAME)));
-        hostNamePath <- (self#createPath_j2 (!storeFrontData#hOSTNAMEPATH, storeHashMap));
-        testHomeHostName <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTHOMEHOSTNAME)));
-        testHomeHostNamePath <- (self#createPath_j2 (!storeFrontData#tESTHOMEHOSTNAMEPATH, storeHashMap));
-        testHostName <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTHOSTNAME)));
-        testHostNamePath <- (self#createPath_j2 (!storeFrontData#tESTHOSTNAMEPATH, storeHashMap));
-        imagePath <- (self#createPath_j3 (rESOURCES, !storeFrontData#iMAGEPATH, storeHashMap));
-        staticPath <- (self#createPath_j3 ((" Products" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR), !storeFrontData#sTATICPATH, storeHashMap));
-        categoryPath <- (self#createPath_j3 (rESOURCES, !storeFrontData#cATEGORYPATH, storeHashMap));
-        inventoryControl <- (Obj.magic (storeHashMap#get (!storeFrontData#iNVENTORYCONTROL)));
-        subStores <- (Obj.magic (storeHashMap#get (!storeFrontData#sUBSTORES)));
-        tagLocation <- (Obj.magic (storeHashMap#get (!storeFrontData#tAGLOCATION)));
-        packageLocation <- (Obj.magic (storeHashMap#get (!storeFrontData#pACKAGELOCATION)));
-        ftp <- (Obj.magic (storeHashMap#get (!storeFrontData#fTP)));
-        ftpPath <- (self#createPath_j2 (!storeFrontData#fTPPATH, storeHashMap));
-        ftpUserName <- (Obj.magic (storeHashMap#get (!storeFrontData#fTPUSERNAME)));
-        ftpPassword <- (Obj.magic (storeHashMap#get (!storeFrontData#fTPPASSWORD)));
-        testFtp <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTFTP)));
-        testFtpPath <- (self#createPath_j2 (!storeFrontData#tESTFTPPATH, storeHashMap));
-        testFtpUserName <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPUSERNAME)));
-        testFtpPassword <- (Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPPASSWORD)));
+        name <- (Obj.magic (storeHashMap#get ((!storeFrontData)#nAME)));
+        basketName <- (Obj.magic (storeHashMap#get ((!storeFrontData)#nAME)));
+        homeHostName <- (Obj.magic (storeHashMap#get ((!storeFrontData)#hOMEHOSTNAME)));
+        homeHostNamePath <- (self#createPath_j2 ((!storeFrontData)#hOMEHOSTNAMEPATH, storeHashMap));
+        hostName <- (Obj.magic (storeHashMap#get ((!storeFrontData)#hOSTNAME)));
+        hostNamePath <- (self#createPath_j2 ((!storeFrontData)#hOSTNAMEPATH, storeHashMap));
+        testHomeHostName <- (Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOMEHOSTNAME)));
+        testHomeHostNamePath <- (self#createPath_j2 ((!storeFrontData)#tESTHOMEHOSTNAMEPATH, storeHashMap));
+        testHostName <- (Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOSTNAME)));
+        testHostNamePath <- (self#createPath_j2 ((!storeFrontData)#tESTHOSTNAMEPATH, storeHashMap));
+        imagePath <- (self#createPath_j3 (rESOURCES, (!storeFrontData)#iMAGEPATH, storeHashMap));
+        staticPath <- (self#createPath_j3 ((" Products" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR), (!storeFrontData)#sTATICPATH, storeHashMap));
+        categoryPath <- (self#createPath_j3 (rESOURCES, (!storeFrontData)#cATEGORYPATH, storeHashMap));
+        inventoryControl <- (Obj.magic (storeHashMap#get ((!storeFrontData)#iNVENTORYCONTROL)));
+        subStores <- (Obj.magic (storeHashMap#get ((!storeFrontData)#sUBSTORES)));
+        tagLocation <- (Obj.magic (storeHashMap#get ((!storeFrontData)#tAGLOCATION)));
+        packageLocation <- (Obj.magic (storeHashMap#get ((!storeFrontData)#pACKAGELOCATION)));
+        ftp <- (Obj.magic (storeHashMap#get ((!storeFrontData)#fTP)));
+        ftpPath <- (self#createPath_j2 ((!storeFrontData)#fTPPATH, storeHashMap));
+        ftpUserName <- (Obj.magic (storeHashMap#get ((!storeFrontData)#fTPUSERNAME)));
+        ftpPassword <- (Obj.magic (storeHashMap#get ((!storeFrontData)#fTPPASSWORD)));
+        testFtp <- (Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTP)));
+        testFtpPath <- (self#createPath_j2 ((!storeFrontData)#tESTFTPPATH, storeHashMap));
+        testFtpUserName <- (Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTPUSERNAME)));
+        testFtpPassword <- (Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTPPASSWORD)));
         timeCreated <- (Obj.magic (storeHashMap#get ((EntryData.getInstance ())#tIMECREATED)));
         lastModified <- (Obj.magic (storeHashMap#get ((EntryData.getInstance ())#lASTMODIFIED)))
         end
@@ -277,12 +278,12 @@ class storeFront () =
             end;
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
             let isSpacesContained : bool ref = ref (false) in ();
-            if (!stringValidationUtil#containsSpaces (name)) then begin
+            if ((!stringValidationUtil)#containsSpaces (name)) then begin
                 isSpacesContained := true
             end;
             if (!isSpacesContained || !isEscapedCharactersContained) then begin
                 let hashMap : java_hash_map ref = ref (((SpecialCharacterUtil.getHashMap ()) :> java_hash_map)) in ();
-                ignore (!hashMap#put ([| (CommonSeps.getInstance ())#sPACE |], oNE_EMPTY_STRING_ARRAY));
+                ignore ((!hashMap)#put ([| (CommonSeps.getInstance ())#sPACE |], oNE_EMPTY_STRING_ARRAY));
                 name <- ((new Replace.replace (!hashMap))#all (name))
             end
         end;
@@ -297,79 +298,79 @@ class storeFront () =
         let valid : bool ref = ref (true) in ();
         valid := (self#isNameValid ());
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (not (!stringValidationUtil#isValidRequired (basketName, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (basketName, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (homeHostName, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (homeHostName, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr homeHostNamePath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr homeHostNamePath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (hostName, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (hostName, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired ((java_string_of (Obj.repr hostNamePath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired ((java_string_of (Obj.repr hostNamePath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (testHomeHostName, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (testHomeHostName, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr testHomeHostNamePath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr testHomeHostNamePath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (testHostName, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (testHostName, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr testHostNamePath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr testHostNamePath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired ((java_string_of (Obj.repr imagePath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired ((java_string_of (Obj.repr imagePath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired ((java_string_of (Obj.repr staticPath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired ((java_string_of (Obj.repr staticPath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired ((java_string_of (Obj.repr categoryPath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired ((java_string_of (Obj.repr categoryPath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (inventoryControl, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (inventoryControl, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (subStores, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (subStores, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (tagLocation, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (tagLocation, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (packageLocation, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (packageLocation, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (ftp, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (ftp, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr ftpPath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr ftpPath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (ftpUserName, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (ftpUserName, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (ftpPassword, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (ftpPassword, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (testFtp, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (testFtp, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr testFtpPath)), mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr testFtpPath)), mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (testFtpUserName, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (testFtpUserName, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (testFtpPassword, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (testFtpPassword, mINCHAR, mAXCHAR))) then begin
             valid := false
         end;
-        if (!valid == true) then begin
+        if ((!valid) == true) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -382,12 +383,12 @@ class storeFront () =
         try
         begin
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (not (!stringValidationUtil#isValidRequired (name, mINCHAR, mAXCHAR))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (name, mINCHAR, mAXCHAR))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Name is invalid. Must be < "));
-            ignore (!stringBuffer#appendint (mAXCHAR));
-            ignore (!stringBuffer#append (" and > 0 characters.<br>"));
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+            ignore ((!stringBuffer)#append ("Name is invalid. Must be < "));
+            ignore ((!stringBuffer)#appendint (mAXCHAR));
+            ignore ((!stringBuffer)#append (" and > 0 characters.<br>"));
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end;
         eMPTY_STRING
         end
@@ -399,91 +400,91 @@ class storeFront () =
         (try
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((self#nameValidationInfo ())));
-            if (not (!stringValidationUtil#isValidRequired (basketName, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ("Basket name is invalid. Must be < "));
-                ignore (!stringBuffer#appendint (mAXCHAR));
-                ignore (!stringBuffer#append (" and > 0 characters.<br>"))
+            ignore ((!stringBuffer)#append ((self#nameValidationInfo ())));
+            if (not ((!stringValidationUtil)#isValidRequired (basketName, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ("Basket name is invalid. Must be < "));
+                ignore ((!stringBuffer)#appendint (mAXCHAR));
+                ignore ((!stringBuffer)#append (" and > 0 characters.<br>"))
             end;
-            if (not (!stringValidationUtil#isValidRequired (homeHostName, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ("Home host name is invalid. Must be < "));
-                ignore (!stringBuffer#appendint (mAXCHAR));
-                ignore (!stringBuffer#append (" and > 0 characters.<br>"))
+            if (not ((!stringValidationUtil)#isValidRequired (homeHostName, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ("Home host name is invalid. Must be < "));
+                ignore ((!stringBuffer)#appendint (mAXCHAR));
+                ignore ((!stringBuffer)#append (" and > 0 characters.<br>"))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr homeHostNamePath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ("Home host name path is invalid. Must be < "));
-                ignore (!stringBuffer#appendint (mAXCHAR));
-                ignore (!stringBuffer#append (" and > 0 characters.<br>"))
+            if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr homeHostNamePath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ("Home host name path is invalid. Must be < "));
+                ignore ((!stringBuffer)#appendint (mAXCHAR));
+                ignore ((!stringBuffer)#append (" and > 0 characters.<br>"))
             end;
-            if (not (!stringValidationUtil#isValidRequired (hostName, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ("Host name is invalid. Must be < "));
-                ignore (!stringBuffer#appendint (mAXCHAR));
-                ignore (!stringBuffer#append (" and > 0 characters.<br>"))
+            if (not ((!stringValidationUtil)#isValidRequired (hostName, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ("Host name is invalid. Must be < "));
+                ignore ((!stringBuffer)#appendint (mAXCHAR));
+                ignore ((!stringBuffer)#append (" and > 0 characters.<br>"))
             end;
-            if (not (!stringValidationUtil#isValidRequired ((java_string_of (Obj.repr hostNamePath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ("Host name path is invalid. Must be < "));
-                ignore (!stringBuffer#appendint (mAXCHAR));
-                ignore (!stringBuffer#append (" and > 0 characters.<br>"))
+            if (not ((!stringValidationUtil)#isValidRequired ((java_string_of (Obj.repr hostNamePath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ("Host name path is invalid. Must be < "));
+                ignore ((!stringBuffer)#appendint (mAXCHAR));
+                ignore ((!stringBuffer)#append (" and > 0 characters.<br>"))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (testHomeHostName, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Test home host name is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (testHomeHostName, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Test home host name is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr testHomeHostNamePath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Test home host name path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr testHomeHostNamePath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Test home host name path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (testHostName, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Test host name is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (testHostName, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Test host name is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr testHostNamePath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Test host name path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr testHostNamePath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Test host name path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidRequired ((java_string_of (Obj.repr imagePath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Image path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidRequired ((java_string_of (Obj.repr imagePath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Image path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidRequired ((java_string_of (Obj.repr staticPath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Static path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidRequired ((java_string_of (Obj.repr staticPath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Static path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidRequired ((java_string_of (Obj.repr categoryPath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Category path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidRequired ((java_string_of (Obj.repr categoryPath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Category path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidRequired (inventoryControl, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Inventory control is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidRequired (inventoryControl, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Inventory control is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (subStores, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Sub stores is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (subStores, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Sub stores is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (tagLocation, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Tag location is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (tagLocation, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Tag location is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidRequired (packageLocation, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Package location is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidRequired (packageLocation, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Package location is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (ftp, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Ftp is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (ftp, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Ftp is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr ftpPath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Ftp path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr ftpPath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Ftp path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (ftpUserName, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Ftp username is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (ftpUserName, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Ftp username is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (ftpPassword, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Ftp password is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (ftpPassword, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Ftp password is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (testFtp, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Test ftp is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (testFtp, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Test ftp is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired ((java_string_of (Obj.repr testFtpPath)), mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Test ftp Path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired ((java_string_of (Obj.repr testFtpPath)), mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Test ftp Path is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (testFtpUserName, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Test ftp username is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (testFtpUserName, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Test ftp username is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            if (not (!stringValidationUtil#isValidNotRequired (testFtpPassword, mINCHAR, mAXCHAR))) then begin
-                ignore (!stringBuffer#append ((("Test ftp password is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
+            if (not ((!stringValidationUtil)#isValidNotRequired (testFtpPassword, mINCHAR, mAXCHAR))) then begin
+                ignore ((!stringBuffer)#append ((("Test ftp password is invalid. Must be < " ^ java_string_of (Obj.repr (mAXCHAR))) ^ " and > 0 characters.<br>")))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -494,7 +495,7 @@ class storeFront () =
 
     method getTestHtmlPath () : string =
         begin
-        (java_string_of (Obj.repr ((URLGLOBALS.getTestHtmlPath ()))) ^ java_string_of (Obj.repr ((self#getCurrentHostNamePath ()))))
+        ((URLGLOBALS.getTestHtmlPath ()) ^ java_string_of (Obj.repr ((self#getCurrentHostNamePath ()))))
         end
     
 
@@ -628,9 +629,9 @@ class storeFront () =
         begin
         (try
             let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((CommonSeps.getInstance ())#sEMICOLON)) :> Tokenizer.tokenizer)) in ();
-            let subStoreVector : BasicArrayList.basicArrayList ref = ref (((!tokenizer#getTokensFromString (subStores, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
+            let subStoreVector : BasicArrayList.basicArrayList ref = ref ((((!tokenizer)#getTokensFromString (subStores, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
             (Obj.magic (!subStoreVector))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end
@@ -884,7 +885,7 @@ class storeFront () =
     method createDirectories () : bool =
         try
         begin
-        let storeAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) + (self#getCurrentHomeHostNamePath ())), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+        let storeAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) ^ java_string_of (Obj.repr ((self#getCurrentHomeHostNamePath ())))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         if (not (directory#create_j1_AbPath (!storeAbPath))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
@@ -906,34 +907,34 @@ class storeFront () =
                 raise (Failure ("Unable to create store directories"))
             end;
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
-            ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
-            let viewPath : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append (!viewPath));
-            ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#iNSTALLPATH));
-            let fromDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append (!viewPath));
-            ignore (!stringBuffer#append ("special"));
-            ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-            let fromSpecialDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append (!viewPath));
-            ignore (!stringBuffer#append ((self#getName ())));
-            ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-            let toDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append ((URLGLOBALS.getMainPath ())));
+            ignore ((!stringBuffer)#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
+            let viewPath : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append (!viewPath));
+            ignore ((!stringBuffer)#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#iNSTALLPATH));
+            let fromDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append (!viewPath));
+            ignore ((!stringBuffer)#append ("special"));
+            ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+            let fromSpecialDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append (!viewPath));
+            ignore ((!stringBuffer)#append ((self#getName ())));
+            ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+            let toDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
             if (current = 0) then begin
                 if (not (directory#create_j1_AbPath (!toDirectoryAbPath))) then begin
-                    raise (Failure (("Unable to create store view directory: " ^ (java_string_of (Obj.repr !toDirectoryAbPath)))))
+                    raise (Failure (("Unable to create store view directory: " ^ (java_string_of (Obj.repr (!toDirectoryAbPath))))))
                 end
             end;
             let viewTotal : int ref = ref ((((total * 85)) / 100)) in ();
             let installTotal : int ref = ref ((((total * 93)) / 100)) in ();
             if (current < !viewTotal) then begin
                 let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fromSpecialDirectoryAbPath)))))) in ();
-                if ((Obj.magic !file)#isDirectory ()) then begin
+                if ((Obj.magic (!file))#isDirectory ()) then begin
                     let halfViewTotal : int ref = ref ((!viewTotal / 2)) in ();
                     if (current < !halfViewTotal) then begin
                         (self#installViews (!fromSpecialDirectoryAbPath, !toDirectoryAbPath, current, !halfViewTotal))
@@ -948,7 +949,7 @@ class storeFront () =
             end else begin
                 (self#installMedia (!fromDirectoryAbPath, (current - !installTotal), (total - !installTotal)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "install()", e))
             end;
@@ -969,17 +970,17 @@ class storeFront () =
         let fromDirectoryAbPath = Obj.repr fromDirectoryAbPath in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic fromDirectoryAbPath)))));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        ignore (!stringBuffer#append ("Resources"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        let installCategoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
-        ignore (!stringBuffer#append ((self#getCurrentHomeHostNamePath ())));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        ignore (!stringBuffer#append ((self#getCategoryPath ())));
-        let categoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic fromDirectoryAbPath)))));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        ignore ((!stringBuffer)#append ("Resources"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        let installCategoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        ignore ((!stringBuffer)#append ((URLGLOBALS.getMainPath ())));
+        ignore ((!stringBuffer)#append ((self#getCurrentHomeHostNamePath ())));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        ignore ((!stringBuffer)#append ((self#getCategoryPath ())));
+        let categoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         ignore ((FileUtil.getInstance ())#copyDirectoryPortion (!installCategoryAbPath, !categoryAbPath, true, false, current, total))
         end [@@warning "-20"]
     
@@ -988,13 +989,13 @@ class storeFront () =
         let fromDirectoryAbPath = Obj.repr fromDirectoryAbPath in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic fromDirectoryAbPath)))));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#tEMPLATEPATH));
-        ignore (!stringBuffer#append ("images"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        let viewStoreImagesDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-        let storeAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) + (self#getCurrentHomeHostNamePath ())), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic fromDirectoryAbPath)))));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        ignore ((!stringBuffer)#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#tEMPLATEPATH));
+        ignore ((!stringBuffer)#append ("images"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        let viewStoreImagesDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+        let storeAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) ^ java_string_of (Obj.repr ((self#getCurrentHomeHostNamePath ())))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         ignore ((FileUtil.getInstance ())#copyDirectoryPortion (!viewStoreImagesDirectoryAbPath, !storeAbPath, true, false, current, total))
         end [@@warning "-20"]
     
@@ -1002,36 +1003,36 @@ class storeFront () =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let dataVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!dataVector#add (name));
-        ignore (!dataVector#add (homeHostName));
-        ignore (!dataVector#add ((java_string_of (Obj.repr homeHostNamePath))));
-        ignore (!dataVector#add (hostName));
-        ignore (!dataVector#add ((java_string_of (Obj.repr hostNamePath))));
-        ignore (!dataVector#add (testHomeHostName));
-        ignore (!dataVector#add ((java_string_of (Obj.repr testHomeHostNamePath))));
-        ignore (!dataVector#add (testHostName));
-        ignore (!dataVector#add ((java_string_of (Obj.repr testHostNamePath))));
-        ignore (!dataVector#add ((java_string_of (Obj.repr imagePath))));
-        ignore (!dataVector#add ((java_string_of (Obj.repr staticPath))));
-        ignore (!dataVector#add ((java_string_of (Obj.repr categoryPath))));
-        ignore (!dataVector#add (inventoryControl));
+        ignore ((!dataVector)#add (name));
+        ignore ((!dataVector)#add (homeHostName));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr homeHostNamePath))));
+        ignore ((!dataVector)#add (hostName));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr hostNamePath))));
+        ignore ((!dataVector)#add (testHomeHostName));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr testHomeHostNamePath))));
+        ignore ((!dataVector)#add (testHostName));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr testHostNamePath))));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr imagePath))));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr staticPath))));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr categoryPath))));
+        ignore ((!dataVector)#add (inventoryControl));
         let contextConfigurationDomDocumentMapping : ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping ref = ref (((new ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping ((self#getContextConfigurationInterface ()))) :> ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping)) in ();
-        ignore (!dataVector#add ((!contextConfigurationDomDocumentMapping#toDomDocumentString ())));
-        ignore (!dataVector#add (subStores));
-        ignore (!dataVector#add (tagLocation));
-        ignore (!dataVector#add (packageLocation));
-        ignore (!dataVector#add (ftp));
-        ignore (!dataVector#add ((java_string_of (Obj.repr ftpPath))));
-        ignore (!dataVector#add (ftpUserName));
-        ignore (!dataVector#add (ftpPassword));
-        ignore (!dataVector#add (testFtp));
-        ignore (!dataVector#add ((java_string_of (Obj.repr testFtpPath))));
-        ignore (!dataVector#add (testFtpUserName));
-        ignore (!dataVector#add (testFtpPassword));
+        ignore ((!dataVector)#add (((!contextConfigurationDomDocumentMapping)#toDomDocumentString ())));
+        ignore ((!dataVector)#add (subStores));
+        ignore ((!dataVector)#add (tagLocation));
+        ignore ((!dataVector)#add (packageLocation));
+        ignore ((!dataVector)#add (ftp));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr ftpPath))));
+        ignore ((!dataVector)#add (ftpUserName));
+        ignore ((!dataVector)#add (ftpPassword));
+        ignore ((!dataVector)#add (testFtp));
+        ignore ((!dataVector)#add ((java_string_of (Obj.repr testFtpPath))));
+        ignore ((!dataVector)#add (testFtpUserName));
+        ignore ((!dataVector)#add (testFtpPassword));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
-        ignore (!dataVector#add (!time));
-        ignore (!dataVector#add (!time));
+        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        ignore ((!dataVector)#add (!time));
+        ignore ((!dataVector)#add (!time));
         (Obj.magic (!dataVector))
         end
     
@@ -1040,35 +1041,35 @@ class storeFront () =
         begin
         let storeFrontData : StoreFrontData.storeFrontData ref = ref (((StoreFrontData.getInstance ()) :> StoreFrontData.storeFrontData)) in ();
         let dataHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!dataHashMap#put (!storeFrontData#nAME, name));
-        ignore (!dataHashMap#put (!storeFrontData#hOMEHOSTNAME, homeHostName));
-        ignore (!dataHashMap#put (!storeFrontData#hOMEHOSTNAMEPATH, (java_string_of (Obj.repr homeHostNamePath))));
-        ignore (!dataHashMap#put (!storeFrontData#hOSTNAME, hostName));
-        ignore (!dataHashMap#put (!storeFrontData#hOSTNAMEPATH, (java_string_of (Obj.repr hostNamePath))));
-        ignore (!dataHashMap#put (!storeFrontData#tESTHOMEHOSTNAME, testHomeHostName));
-        ignore (!dataHashMap#put (!storeFrontData#tESTHOMEHOSTNAMEPATH, (java_string_of (Obj.repr testHomeHostNamePath))));
-        ignore (!dataHashMap#put (!storeFrontData#tESTHOSTNAME, testHostName));
-        ignore (!dataHashMap#put (!storeFrontData#tESTHOSTNAMEPATH, (java_string_of (Obj.repr testHostNamePath))));
-        ignore (!dataHashMap#put (!storeFrontData#iMAGEPATH, (java_string_of (Obj.repr imagePath))));
-        ignore (!dataHashMap#put (!storeFrontData#sTATICPATH, (java_string_of (Obj.repr staticPath))));
-        ignore (!dataHashMap#put (!storeFrontData#cATEGORYPATH, (java_string_of (Obj.repr categoryPath))));
-        ignore (!dataHashMap#put (!storeFrontData#iNVENTORYCONTROL, inventoryControl));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#nAME, name));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#hOMEHOSTNAME, homeHostName));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#hOMEHOSTNAMEPATH, (java_string_of (Obj.repr homeHostNamePath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#hOSTNAME, hostName));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#hOSTNAMEPATH, (java_string_of (Obj.repr hostNamePath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tESTHOMEHOSTNAME, testHomeHostName));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tESTHOMEHOSTNAMEPATH, (java_string_of (Obj.repr testHomeHostNamePath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tESTHOSTNAME, testHostName));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tESTHOSTNAMEPATH, (java_string_of (Obj.repr testHostNamePath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#iMAGEPATH, (java_string_of (Obj.repr imagePath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#sTATICPATH, (java_string_of (Obj.repr staticPath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#cATEGORYPATH, (java_string_of (Obj.repr categoryPath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#iNVENTORYCONTROL, inventoryControl));
         let contextConfigurationDomDocumentMapping : ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping ref = ref (((new ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping ((self#getContextConfigurationInterface ()))) :> ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping)) in ();
-        ignore (!dataHashMap#put (!storeFrontData#cONFIGURATION, (!contextConfigurationDomDocumentMapping#toDomDocumentString ())));
-        ignore (!dataHashMap#put (!storeFrontData#sUBSTORES, subStores));
-        ignore (!dataHashMap#put (!storeFrontData#tAGLOCATION, tagLocation));
-        ignore (!dataHashMap#put (!storeFrontData#pACKAGELOCATION, packageLocation));
-        ignore (!dataHashMap#put (!storeFrontData#fTP, ftp));
-        ignore (!dataHashMap#put (!storeFrontData#fTPPATH, (java_string_of (Obj.repr ftpPath))));
-        ignore (!dataHashMap#put (!storeFrontData#fTPUSERNAME, ftpUserName));
-        ignore (!dataHashMap#put (!storeFrontData#fTPPASSWORD, ftpPassword));
-        ignore (!dataHashMap#put (!storeFrontData#tESTFTP, testFtp));
-        ignore (!dataHashMap#put (!storeFrontData#tESTFTPPATH, (java_string_of (Obj.repr testFtpPath))));
-        ignore (!dataHashMap#put (!storeFrontData#tESTFTPUSERNAME, testFtpUserName));
-        ignore (!dataHashMap#put (!storeFrontData#tESTFTPPASSWORD, testFtpPassword));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#cONFIGURATION, ((!contextConfigurationDomDocumentMapping)#toDomDocumentString ())));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#sUBSTORES, subStores));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tAGLOCATION, tagLocation));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#pACKAGELOCATION, packageLocation));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#fTP, ftp));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#fTPPATH, (java_string_of (Obj.repr ftpPath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#fTPUSERNAME, ftpUserName));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#fTPPASSWORD, ftpPassword));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tESTFTP, testFtp));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tESTFTPPATH, (java_string_of (Obj.repr testFtpPath))));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tESTFTPUSERNAME, testFtpUserName));
+        ignore ((!dataHashMap)#put ((!storeFrontData)#tESTFTPPASSWORD, testFtpPassword));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
-        ignore (!dataHashMap#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
+        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        ignore ((!dataHashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!dataHashMap :> java_hash_map)
         end
     
@@ -1093,6 +1094,7 @@ class storeFront () =
 
     initializer
       begin
+        let jskip = !jskip_storeFront in jskip_storeFront := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         directory <- ((Directory.getInstance ()) :> Directory.directory);
@@ -1132,10 +1134,29 @@ class storeFront () =
         eMPTY_STRING <- (StringUtil.getInstance ())#eMPTY_STRING;
         oNE_EMPTY_STRING_ARRAY <- (StringUtil.getInstance ())#oNE_EMPTY_STRING_ARRAY;
         ();
+        if not jskip then begin ();
         contextConfigurationInterface <- ((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface)
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_storeFront_1_HttpServletRequest (jself : Obj.t) (request) : unit =
+  let self : storeFront = Obj.magic jself in
+        (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic self#logUtil)#putF ("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", (Obj.magic self), "StoreFront"))
+        end;
+        (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ("Admin"))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_storeFront_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : storeFront = Obj.magic jself in
+        (self#getFormData (hashMap));
+        let domDocumentString : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#cONFIGURATION)))) in ();
+        if (!domDocumentString = (Obj.magic 0)) then begin
+            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!domDocumentString)))) in ();
+            (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ((Obj.magic !document)))))
+        end;
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "StoreFront" (fun arguments -> Obj.repr (new storeFront (Obj.obj arguments)))
 let new_storeFront_1_HttpServletRequest (request) =
   let self = new storeFront () in

@@ -56,10 +56,10 @@ class basicGraphicsPipeline ((points : BasicArrayList.basicArrayList)) =
         let secondPoint : GPoint.gPoint ref = ref (((Obj.magic 0) :> GPoint.gPoint)) in ();
         for index = 0 to !size - 1 do
             secondPoint := (Obj.magic pointBasicArrayList#objectArray.(index));
-            if ((!secondPoint#getX ()) <> 1000) then begin
-                ignore (!newBasicArrayList#add ((!pointFactory#createXY (((!secondPoint#getX ()) + x), ((!secondPoint#getY ()) + y)))))
+            if (((!secondPoint)#getX ()) <> 1000) then begin
+                ignore ((!newBasicArrayList)#add (((!pointFactory)#createXY ((((!secondPoint)#getX ()) + x), (((!secondPoint)#getY ()) + y)))))
             end else begin
-                ignore (!newBasicArrayList#add (!secondPoint))
+                ignore ((!newBasicArrayList)#add (!secondPoint))
             end
         done;
         pointBasicArrayList <- !newBasicArrayList
@@ -87,16 +87,16 @@ class basicGraphicsPipeline ((points : BasicArrayList.basicArrayList)) =
         let cos : int ref = ref (0) in ();
         for index = 0 to !size - 1 do
             secondPoint := (Obj.magic pointBasicArrayList#objectArray.(index));
-            if ((!secondPoint#getX ()) <> 1000) then begin
+            if (((!secondPoint)#getX ()) <> 1000) then begin
                 sin := (noDecimalTrigTable#sin (angle));
                 cos := (noDecimalTrigTable#cos (angle));
-                y := ((!secondPoint#getY ()) * !sin);
-                secondX := ((((!secondPoint#getX ()) * !cos)) - !y);
-                secondY := ((((!secondPoint#getX ()) * !sin)) + (((!secondPoint#getY ()) * !cos)));
-                point := (!pointFactory#createXY ((!secondX / 10000), (!secondY / 10000)));
-                ignore (!newBasicArrayList#add (!point))
+                y := (((!secondPoint)#getY ()) * !sin);
+                secondX := (((((!secondPoint)#getX ()) * !cos)) - !y);
+                secondY := (((((!secondPoint)#getX ()) * !sin)) + ((((!secondPoint)#getY ()) * !cos)));
+                point := ((!pointFactory)#createXY ((!secondX / 10000), (!secondY / 10000)));
+                ignore ((!newBasicArrayList)#add (!point))
             end else begin
-                ignore (!newBasicArrayList#add (!secondPoint))
+                ignore ((!newBasicArrayList)#add (!secondPoint))
             end
         done;
         pointBasicArrayList <- !newBasicArrayList
@@ -114,17 +114,17 @@ class basicGraphicsPipeline ((points : BasicArrayList.basicArrayList)) =
         let size : int ref = ref ((pointBasicArrayList#size ())) in ();
         for index = 0 to !size - 1 do
             secondPoint := (Obj.magic pointBasicArrayList#objectArray.(index));
-            if ((!secondPoint#getX ()) <> 1000) then begin
+            if (((!secondPoint)#getX ()) <> 1000) then begin
                 newX := 0;
-                if ((!secondPoint#getX ()) > !halfWidth) then begin
-                    newX := (!halfWidth - (((!secondPoint#getX ()) - !halfWidth)))
+                if (((!secondPoint)#getX ()) > !halfWidth) then begin
+                    newX := (!halfWidth - ((((!secondPoint)#getX ()) - !halfWidth)))
                 end else begin
-                    newX := (!halfWidth + ((!halfWidth - (!secondPoint#getX ()))))
+                    newX := (!halfWidth + ((!halfWidth - ((!secondPoint)#getX ()))))
                 end;
-                point := (!pointFactory#createXY (!newX, (!secondPoint#getY ())));
-                ignore (!newBasicArrayList#add (!point))
+                point := ((!pointFactory)#createXY (!newX, ((!secondPoint)#getY ())));
+                ignore ((!newBasicArrayList)#add (!point))
             end else begin
-                ignore (!newBasicArrayList#add (!secondPoint))
+                ignore ((!newBasicArrayList)#add (!secondPoint))
             end
         done;
         pointBasicArrayList <- !newBasicArrayList

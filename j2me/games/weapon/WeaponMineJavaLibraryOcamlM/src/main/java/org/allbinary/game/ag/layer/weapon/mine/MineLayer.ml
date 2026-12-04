@@ -32,9 +32,9 @@ open Allbinary_java [@@warning "-33"]
 let nAME : string = "MineLayer"
 let get_nAME () = nAME
 let () = java_register_static "MineLayer.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
-class mineLayer ((viewPosition : ViewPositionBase.viewPositionBase)) =
+class mineLayer ((viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit SimpleWeaponLayer.simpleWeaponLayer (nAME, (Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (- 1), ((NoMovementFactory.getInstance ())#getMovmentInstance ()), (((FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance ())#get ((MineWeaponResources.getInstance ())#rESOURCE))#getInstance (0)), (SimpleWeaponLayer.createDestroyed ()), (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, 10, 10)), viewPosition) as super
+    inherit SimpleWeaponLayer.simpleWeaponLayer (nAME, (Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (- 1), ((NoMovementFactory.getInstance ())#getMovmentInstance ()), (((FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance ())#get ((MineWeaponResources.getInstance ())#rESOURCE))#getInstance (0)), (SimpleWeaponLayer.createDestroyed ()), (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, 10, 10)), viewPosition_arg) as super
     val mutable viewPositionEventHandler : ViewPositionEventHandler.viewPositionEventHandler = (Obj.magic 0)
     method viewPositionEventHandler = viewPositionEventHandler
     method set_viewPositionEventHandler value' = viewPositionEventHandler <- value'

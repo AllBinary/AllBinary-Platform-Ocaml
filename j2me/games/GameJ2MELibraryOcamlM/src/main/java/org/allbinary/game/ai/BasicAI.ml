@@ -107,11 +107,11 @@ class basicAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameI
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ((self#getName ())));
-        ignore (!stringBuffer#append (" LastKey: "));
-        ignore (!stringBuffer#append ((CanvasUtil.getKeyName ((self#getLastKey ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ((self#getName ())));
+        ignore ((!stringBuffer)#append (" LastKey: "));
+        ignore ((!stringBuffer)#append ((CanvasUtil.getKeyName ((self#getLastKey ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

@@ -75,13 +75,13 @@ class direction ((name_arg : string), (otherName_arg : string), (value_arg : int
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Direction: "));
-        ignore (!stringBuffer#append ((self#getName ())));
-        ignore (!stringBuffer#append (" Or: "));
-        ignore (!stringBuffer#append ((self#getOtherName ())));
-        ignore (!stringBuffer#append (" Value: "));
-        ignore (!stringBuffer#appendint (value));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("Direction: "));
+        ignore ((!stringBuffer)#append ((self#getName ())));
+        ignore ((!stringBuffer)#append (" Or: "));
+        ignore ((!stringBuffer)#append ((self#getOtherName ())));
+        ignore ((!stringBuffer)#append (" Value: "));
+        ignore ((!stringBuffer)#appendint (value));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

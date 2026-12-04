@@ -90,12 +90,19 @@ class grid () =
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_grid_1 (jself : Obj.t) (grid_arg) : unit =
+  let self : grid = Obj.magic jself in
+        self#set_grid ((Obj.magic grid_arg)#grid);
+        (self#showGrid ((Obj.magic grid_arg)#isGridOn));
+        self#set_isGridPossible ((Obj.magic grid_arg)#isGridPossible);
+        (self#setZoom ((grid_arg#getZoom ())));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "Grid" (fun arguments -> Obj.repr (new grid (Obj.obj arguments)))
 let rec new_grid_1 (grid_arg) =
   let self = new grid () in
-        self#set_grid (grid_arg#grid);
-        (self#showGrid (grid_arg#isGridOn));
-        self#set_isGridPossible (grid_arg#isGridPossible);
+        self#set_grid ((Obj.magic grid_arg)#grid);
+        (self#showGrid ((Obj.magic grid_arg)#isGridOn));
+        self#set_isGridPossible ((Obj.magic grid_arg)#isGridPossible);
         (self#setZoom ((grid_arg#getZoom ())));
   self
 let () = java_register_constructor "Grid:1" (fun arguments -> Obj.repr (new_grid_1 (Obj.obj arguments)))

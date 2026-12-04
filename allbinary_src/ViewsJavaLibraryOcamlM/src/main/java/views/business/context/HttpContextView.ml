@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class httpContextView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class httpContextView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpComponentView.httpComponentView (transformInfoInterface)
+    inherit HttpComponentView.httpComponentView (transformInfoInterface_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -46,7 +46,7 @@ class httpContextView ((transformInfoInterface : TransformInfoInterface.transfor
             let success : string ref = ref ((XmlDocumentHelper.toString ((self#getDoc ())))) in ();
             let result : string ref = ref (((new ContextTransformer.contextTransformer ((self#abeClientInformation), (self#getTransformInfoInterface ())))#translate (!success))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "view", e))
             end;
@@ -61,7 +61,7 @@ class httpContextView ((transformInfoInterface : TransformInfoInterface.transfor
         ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface_arg#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         ignore (self#setTransformDocumentInterface ((TransformHttpRequestDocumentFactory.getInstance ((self#getPageContext ()), (self#getWeblisketSession ())))))
       end

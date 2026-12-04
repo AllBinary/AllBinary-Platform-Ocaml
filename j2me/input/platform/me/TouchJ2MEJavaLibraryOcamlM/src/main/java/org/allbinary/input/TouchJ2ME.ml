@@ -42,9 +42,9 @@ class touchJ2ME () =
         begin
         (try
             ignore ((Obj.magic motionRecognizer)#processDraggedMotionEvent (x, y, dEVICE_ID, 0))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "pointerDragged", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "pointerDragged", e))
         end)
         end
     
@@ -53,9 +53,9 @@ class touchJ2ME () =
         begin
         (try
             ignore ((Obj.magic motionRecognizer)#processStartMotionEvent (x, y, dEVICE_ID, 0))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "pointerPressed", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "pointerPressed", e))
         end)
         end
     
@@ -64,9 +64,9 @@ class touchJ2ME () =
         begin
         (try
             ignore ((Obj.magic motionRecognizer)#processEndMotionEvent (x, y, dEVICE_ID, 0))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "pointerReleased", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "pointerReleased", e))
         end)
         end
 
@@ -77,7 +77,7 @@ class touchJ2ME () =
         motionRecognizer <- (Obj.repr (Obj.obj (java_new "AllMotionRecognizer" (Obj.repr ()))));
         ();
         let motionGesturesHandler : Obj.t ref = ref ((Obj.repr (((Obj.magic motionRecognizer)#getMotionGestureRecognizer ())#getMotionGesturesHandler ()))) in ();
-        ignore ((Obj.magic !motionGesturesHandler)#addListenerInterface ((new GameMotionGestureListener.gameMotionGestureListener ((MotionGestureReceiveInterfaceFactory.getInstance ())))))
+        ignore ((Obj.magic (!motionGesturesHandler))#addListenerInterface ((new GameMotionGestureListener.gameMotionGestureListener ((MotionGestureReceiveInterfaceFactory.getInstance ())))))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "TouchJ2ME" (fun arguments -> Obj.repr (new touchJ2ME (Obj.obj arguments)))

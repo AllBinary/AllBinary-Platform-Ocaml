@@ -51,30 +51,30 @@ class licenseClientAndServerTest ((options : string array)) =
             let rESULT : string ref = ref ("Test Result: ") in ();
             let size : int ref = ref ((vector#size ())) in ();
             for index = 0 to !size - 1 do
-                ignore (!stringBuffer#append (!tESTING));
+                ignore ((!stringBuffer)#append (!tESTING));
                 let serverName : string ref = ref ((Obj.magic (vector#get (index)))) in ();
                 (try
                     let licenseInitInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))) in ();
-                    ignore ((Obj.magic !licenseInitInfo)#addServer (!serverName));
+                    ignore ((Obj.magic (!licenseInitInfo))#addServer (!serverName));
                     ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#write ((Obj.magic !licenseInitInfo)));
                     let abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface ref = ref (((AbeClientInformationInterfaceFactory.getInstance ()) :> AbeClientInformationInterface.abeClientInformationInterface)) in ();
                     let xmlRpcAbeLicenseClient : XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient ref = ref (((new XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient (!abeClientInformation)) :> XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient)) in ();
-                    let abeLicenseInterface : AbeLicenseInterface.abeLicenseInterface ref = ref (((Obj.magic (!xmlRpcAbeLicenseClient#get ((Obj.magic 0)))) :> AbeLicenseInterface.abeLicenseInterface)) in ();
+                    let abeLicenseInterface : AbeLicenseInterface.abeLicenseInterface ref = ref (((Obj.magic ((!xmlRpcAbeLicenseClient)#get ((Obj.magic 0)))) :> AbeLicenseInterface.abeLicenseInterface)) in ();
                     if (!abeLicenseInterface != (Obj.magic 0)) then begin
-                        ignore (!stringBuffer#append (!pROCESSING));
-                        ignore (!stringBuffer#append ((java_string_of (Obj.repr !abeLicenseInterface))))
+                        ignore ((!stringBuffer)#append (!pROCESSING));
+                        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!abeLicenseInterface)))))
                     end;
-                    ignore (!stringBuffer#append (!eND));
-                    ignore ((Obj.magic logUtil)#putF ((!rESULT ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), "test"));
-                    ignore (!stringBuffer#delete (0, (!stringBuffer#length ())))
-                with e -> begin
-                    ignore (!list#add (!serverName));
-                    ignore ((Obj.magic logUtil)#put (("Test Error: " ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), "test", e))
+                    ignore ((!stringBuffer)#append (!eND));
+                    ignore ((Obj.magic logUtil)#putF ((!rESULT ^ (java_string_of (Obj.repr (!stringBuffer)))), (Obj.magic self), "test"));
+                    ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())))
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((!list)#add (!serverName));
+                    ignore ((Obj.magic logUtil)#put (("Test Error: " ^ (java_string_of (Obj.repr (!stringBuffer)))), (Obj.magic self), "test", e))
                 end)
             done;
-            ignore ((Obj.magic logUtil)#putF (((("Total Servers Failed: " ^ java_string_of (Obj.repr ((!list#size ())))) ^ " Failed Servers: ") ^ (java_string_of (Obj.repr !list))), (Obj.magic self), "test"))
-        with e -> begin
-            ignore ((Obj.magic logUtil)#put (("Test Error: " ^ (java_string_of (Obj.repr !stringBuffer))), (Obj.magic self), "test", e))
+            ignore ((Obj.magic logUtil)#putF (((("Total Servers Failed: " ^ java_string_of (Obj.repr (((!list)#size ())))) ^ " Failed Servers: ") ^ (java_string_of (Obj.repr (!list)))), (Obj.magic self), "test"))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic logUtil)#put (("Test Error: " ^ (java_string_of (Obj.repr (!stringBuffer)))), (Obj.magic self), "test", e))
         end)
         end
 
@@ -91,8 +91,8 @@ class licenseClientAndServerTest ((options : string array)) =
             let file : java_file ref = ref (((new java_file (Obj.repr (((PrintLicenseInitInfo.get_pATH ()) ^ "testlicenseservers.txt")))) :> java_file)) in ();
             let reader : java_file_reader ref = ref (((new java_file_reader (Obj.repr (!file))) :> java_file_reader)) in ();
             let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader (!reader)))) in ();
-            while ((Obj.magic !lineNumberReader)#ready ()) do
-                ignore (vector#add (((Obj.magic !lineNumberReader)#readLine ())))
+            while ((Obj.magic (!lineNumberReader))#ready ()) do
+                ignore (vector#add (((Obj.magic (!lineNumberReader))#readLine ())))
             done
         end
       end
@@ -103,10 +103,10 @@ let main ((args : string array)) : unit =
         begin
         (try
             let licensingTest : Obj.t ref = ref ((Obj.repr (new licenseClientAndServerTest (args)))) in ();
-            ignore ((Obj.magic !licensingTest)#test ())
-        with e -> begin
+            ignore ((Obj.magic (!licensingTest))#test ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !logUtil_arg)#put ((CommonStrings.getInstance ())#eXCEPTION, "main()", "main()", e))
+            ignore ((Obj.magic (!logUtil_arg))#put ((CommonStrings.getInstance ())#eXCEPTION, "main()", "main()", e))
         end)
         end
 let () = java_register_static "LicenseClientAndServerTest.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

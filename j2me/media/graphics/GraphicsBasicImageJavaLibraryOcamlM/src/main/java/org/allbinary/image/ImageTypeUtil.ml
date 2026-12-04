@@ -41,10 +41,10 @@ class imageTypeUtil () =
         let mediaFileType = ref mediaFileType in
         try
         begin
-        mediaFileType := (String.lowercase_ascii !mediaFileType);
+        mediaFileType := (String.lowercase_ascii (!mediaFileType));
         for index = ((list#size ()) - 1) downto 0 do
             let name : string ref = ref ((Obj.magic (list#get (index)))) in ();
-            if ((String.compare !mediaFileType (!name)) == 0) then begin
+            if ((String.compare (!mediaFileType) (!name)) == 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         done;

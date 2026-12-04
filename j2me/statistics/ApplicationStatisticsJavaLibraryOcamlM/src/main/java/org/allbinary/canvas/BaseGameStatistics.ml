@@ -186,20 +186,20 @@ class baseGameStatistics () =
     method toStringAt ((totalTime : int)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (sTRING_ARRAY.(0)));
-        ignore (!stringBuffer#appendlong (totalTime));
-        ignore (!stringBuffer#append (sTRING_ARRAY.(2)));
-        ignore (!stringBuffer#appendlong (totalFrames));
-        ignore (!stringBuffer#append (sTRING_ARRAY.(4)));
-        ignore (!stringBuffer#appendlong ((totalFrames / totalTime)));
+        ignore ((!stringBuffer)#append (sTRING_ARRAY.(0)));
+        ignore ((!stringBuffer)#appendlong (totalTime));
+        ignore ((!stringBuffer)#append (sTRING_ARRAY.(2)));
+        ignore ((!stringBuffer)#appendlong (totalFrames));
+        ignore ((!stringBuffer)#append (sTRING_ARRAY.(4)));
+        ignore ((!stringBuffer)#appendlong ((totalFrames / totalTime)));
         if (totalRefreshes > 0) then begin
-            ignore (!stringBuffer#append (sTRING_ARRAY.(6)));
-            ignore (!stringBuffer#appendlong (totalRefreshes));
-            ignore (!stringBuffer#append (sTRING_ARRAY.(8)));
-            ignore (!stringBuffer#appendlong ((totalRefreshes / totalTime)));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE))
+            ignore ((!stringBuffer)#append (sTRING_ARRAY.(6)));
+            ignore ((!stringBuffer)#appendlong (totalRefreshes));
+            ignore ((!stringBuffer)#append (sTRING_ARRAY.(8)));
+            ignore ((!stringBuffer)#appendlong ((totalRefreshes / totalTime)));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 

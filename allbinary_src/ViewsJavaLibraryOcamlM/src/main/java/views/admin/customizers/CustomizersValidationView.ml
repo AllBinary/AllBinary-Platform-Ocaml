@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class customizersValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class customizersValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit CustomizersView.customizersView (transformInfoInterface) as super
+    inherit CustomizersView.customizersView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -43,7 +43,7 @@ class customizersValidationView ((transformInfoInterface : TransformInfoInterfac
             end else begin
                 raise (Java_return (Obj.repr (false)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -57,7 +57,7 @@ class customizersValidationView ((transformInfoInterface : TransformInfoInterfac
         begin
         (try
             "No Customizers"
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;

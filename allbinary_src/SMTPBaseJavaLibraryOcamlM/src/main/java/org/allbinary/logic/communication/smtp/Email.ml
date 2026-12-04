@@ -60,6 +60,7 @@ let () = java_register_static "Email.get_sMTP_RETURN_ADDRESS" (fun _ -> Obj.repr
 let sMTP_LOCAL_HOST : string = "mail.smtp.localhost"
 let get_sMTP_LOCAL_HOST () = sMTP_LOCAL_HOST
 let () = java_register_static "Email.get_sMTP_LOCAL_HOST" (fun _ -> Obj.repr (get_sMTP_LOCAL_HOST ()))
+let jskip_email : bool ref = ref false
 class email ((from : string), (to_ : string), (subject : string), (server : string), (textBody : string), (htmlAttachment : string), (contentBase : string)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -88,22 +89,22 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         begin
         (try
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            let mimeBodyParts : Obj.t ref = ref ((Obj.repr (Array.make ((if (not (!stringValidationUtil#isEmpty (htmlAttachment))) then 2 else 1)) (Obj.magic 0)))) in ();
+            let mimeBodyParts : Obj.t ref = ref ((Obj.repr (Array.make ((if (not ((!stringValidationUtil)#isEmpty (htmlAttachment))) then 2 else 1)) (Obj.magic 0)))) in ();
             (Obj.magic !mimeBodyParts).(0) <- (new MimeBodyPart.mimeBodyPart ());
             ignore ((Obj.magic !mimeBodyParts).(0)#setText (textBody));
-            if (not (!stringValidationUtil#isEmpty (htmlAttachment))) then begin
+            if (not ((!stringValidationUtil)#isEmpty (htmlAttachment))) then begin
                 let internetHeaders : Obj.t ref = ref ((Obj.repr (new InternetHeaders.internetHeaders ()))) in ();
-                ignore ((Obj.magic !internetHeaders)#addHeader ("Content-Type", "text/html"));
-                if (not (!stringValidationUtil#isEmpty (contentBase))) then begin
-                    ignore ((Obj.magic !internetHeaders)#addHeader ("Content-Base", contentBase))
+                ignore ((Obj.magic (!internetHeaders))#addHeader ("Content-Type", "text/html"));
+                if (not ((!stringValidationUtil)#isEmpty (contentBase))) then begin
+                    ignore ((Obj.magic (!internetHeaders))#addHeader ("Content-Base", contentBase))
                 end;
                 (Obj.magic !mimeBodyParts).(1) <- (new MimeBodyPart.mimeBodyPart ((Obj.magic !internetHeaders), (java_string_get_bytes htmlAttachment)))
             end;
             (self#init_j8 (server, (Obj.magic (Obj.magic 0)), [| (new InternetAddress.internetAddress (from)) |], [| (new InternetAddress.internetAddress (to_)) |], (Obj.magic (Obj.magic 0)), (Obj.magic (Obj.magic 0)), subject, (Obj.magic !mimeBodyParts)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 let commonStrings_arg : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings_arg#eXCEPTION, (Obj.magic self), "emailConstructor", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings_arg)#eXCEPTION, (Obj.magic self), "emailConstructor", e))
             end;
             raise e
         end)
@@ -128,7 +129,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
                 end;
                 ignore (properties#put (sMTP_LOCAL_HOST, "FakeHostName"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Continuing on Exception: Unable to get HostName", (Obj.magic self), "init()", e))
             end;
@@ -139,10 +140,10 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         end;
         let session : Obj.t ref = ref ((Obj.repr (Session.getInstance (properties, (Obj.magic authenticator))))) in ();
         if isDebug then begin
-            ignore ((Obj.magic !session)#setDebug (true));
+            ignore ((Obj.magic (!session))#setDebug (true));
             bs <- (new java_byte_array_output_stream ());
             let printStream : java_print_stream ref = ref (((Obj.obj (java_new "PrintStream" (Obj.repr (bs)))) :> java_print_stream)) in ();
-            ignore ((Obj.magic !session)#setDebugOut (!printStream))
+            ignore ((Obj.magic (!session))#setDebugOut (!printStream))
         end;
         msg <- Obj.repr ((new MimeMessage.mimeMessage ((Obj.magic !session))));
         ignore ((Obj.magic msg)#addFrom ((Obj.magic addresses_from)));
@@ -152,7 +153,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         ignore ((Obj.magic msg)#setSubject (subject));
         let mimeMultipart : Obj.t ref = ref ((Obj.repr (new MimeMultipart.mimeMultipart ()))) in ();
         for i = 0 to (Array.length (Obj.magic mimeBodyParts)) - 1 do
-            ignore ((Obj.magic !mimeMultipart)#addBodyPart ((Obj.magic mimeBodyParts).(i)))
+            ignore ((Obj.magic (!mimeMultipart))#addBodyPart ((Obj.magic mimeBodyParts).(i)))
         done;
         ignore ((Obj.magic msg)#setContent ((Obj.magic !mimeMultipart)))
         end [@@warning "-20"]
@@ -175,7 +176,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
                 end;
                 ignore (properties#put (sMTP_LOCAL_HOST, "FakeHostName"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Continuing on Exception: Unable to get HostName", (Obj.magic self), "init()", e))
             end;
@@ -186,10 +187,10 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         end;
         let session : Obj.t ref = ref ((Obj.repr (Session.getInstance (properties, (Obj.magic authenticator))))) in ();
         if isDebug then begin
-            ignore ((Obj.magic !session)#setDebug (true));
+            ignore ((Obj.magic (!session))#setDebug (true));
             bs <- (new java_byte_array_output_stream ());
             let printStream : java_print_stream ref = ref (((Obj.obj (java_new "PrintStream" (Obj.repr (bs)))) :> java_print_stream)) in ();
-            ignore ((Obj.magic !session)#setDebugOut (!printStream))
+            ignore ((Obj.magic (!session))#setDebugOut (!printStream))
         end;
         msg <- Obj.repr ((new MimeMessage.mimeMessage ((Obj.magic !session))));
         ignore ((Obj.magic msg)#addFrom ((Obj.magic addresses_from)));
@@ -199,7 +200,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         ignore ((Obj.magic msg)#setSubject (subject));
         let mimeMultipart : Obj.t ref = ref ((Obj.repr (new MimeMultipart.mimeMultipart ()))) in ();
         for i = 0 to (Array.length (Obj.magic mimeBodyParts)) - 1 do
-            ignore ((Obj.magic !mimeMultipart)#addBodyPart ((Obj.magic mimeBodyParts).(i)))
+            ignore ((Obj.magic (!mimeMultipart))#addBodyPart ((Obj.magic mimeBodyParts).(i)))
         done;
         ignore ((Obj.magic msg)#setContent ((Obj.magic !mimeMultipart)))
         end [@@warning "-20"]
@@ -215,7 +216,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         try
         begin
         if isDebug then begin
-            raise (Java_return (Obj.repr (("More Logging Before This To Standard Out: " ^ java_string_of (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr bs))))))))))))
+            raise (Java_return (Obj.repr (("More Logging Before This To Standard Out: " ^ (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr bs))))))))))
         end else begin
             raise (Java_return (Obj.repr ("Debugging Is Off")))
         end
@@ -233,41 +234,41 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         begin
         (try
             let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!hashMap#put ((EmailData.get_sERVER ()), (Obj.magic (properties#get (sMTP_HOST)))));
+            ignore ((!hashMap)#put ((EmailData.get_sERVER ()), (Obj.magic (properties#get (sMTP_HOST)))));
             let addresses : Obj.t ref = ref ((Obj.repr ((Obj.magic msg)#getFrom ()))) in ();
             if ((Obj.magic !addresses) != (Obj.magic 0)) then begin
-                for index = 0 to (Array.length (Obj.magic !addresses)) - 1 do
-                    ignore (!hashMap#put ((EmailData.get_fROM ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
+                for index = 0 to (Array.length (Obj.magic (!addresses))) - 1 do
+                    ignore ((!hashMap)#put ((EmailData.get_fROM ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
                 done
             end;
             addresses := Obj.repr (((Obj.magic msg)#getRecipients ((Obj.magic (java_call_static "Message.get_recipientType" (Obj.repr ())))#tO)));
             if ((Obj.magic !addresses) != (Obj.magic 0)) then begin
-                for index = 0 to (Array.length (Obj.magic !addresses)) - 1 do
-                    ignore (!hashMap#put ((EmailData.get_tO ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
+                for index = 0 to (Array.length (Obj.magic (!addresses))) - 1 do
+                    ignore ((!hashMap)#put ((EmailData.get_tO ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
                 done
             end;
             addresses := Obj.repr (((Obj.magic msg)#getRecipients ((Obj.magic (java_call_static "Message.get_recipientType" (Obj.repr ())))#cC)));
             if ((Obj.magic !addresses) != (Obj.magic 0)) then begin
-                for index = 0 to (Array.length (Obj.magic !addresses)) - 1 do
-                    ignore (!hashMap#put ((EmailData.get_cC ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
+                for index = 0 to (Array.length (Obj.magic (!addresses))) - 1 do
+                    ignore ((!hashMap)#put ((EmailData.get_cC ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
                 done
             end;
             addresses := Obj.repr (((Obj.magic msg)#getRecipients ((Obj.magic (java_call_static "Message.get_recipientType" (Obj.repr ())))#bCC)));
             if ((Obj.magic !addresses) != (Obj.magic 0)) then begin
-                for index = 0 to (Array.length (Obj.magic !addresses)) - 1 do
-                    ignore (!hashMap#put ((EmailData.get_bCC ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
+                for index = 0 to (Array.length (Obj.magic (!addresses))) - 1 do
+                    ignore ((!hashMap)#put ((EmailData.get_bCC ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
                 done
             end;
-            ignore (!hashMap#put ((EmailData.get_sUBJECT ()), ((Obj.magic msg)#getSubject ())));
+            ignore ((!hashMap)#put ((EmailData.get_sUBJECT ()), ((Obj.magic msg)#getSubject ())));
             let mimeMultipart : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic msg)#getContent ())))) in ();
             if ((Obj.magic !mimeMultipart) != (Obj.magic 0)) then begin
-                for index = 0 to ((Obj.magic !mimeMultipart)#getCount ()) - 1 do
-                    let content : string ref = ref ((Obj.magic (((Obj.magic !mimeMultipart)#getBodyPart (index))#getContent ()))) in ();
-                    ignore (!hashMap#put ((EmailData.get_cONTENT ()), !content))
+                for index = 0 to ((Obj.magic (!mimeMultipart))#getCount ()) - 1 do
+                    let content : string ref = ref ((Obj.magic (((Obj.magic (!mimeMultipart))#getBodyPart (index))#getContent ()))) in ();
+                    ignore ((!hashMap)#put ((EmailData.get_cONTENT ()), !content))
                 done
             end;
             (!hashMap :> java_hash_map)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toHashMap()", e))
             end;
@@ -291,6 +292,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
 
     initializer
       begin
+        let jskip = !jskip_email in jskip_email := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         msg <- (Obj.repr (Obj.magic 0));
@@ -298,11 +300,25 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         bs <- (Obj.magic 0);
         ();
         ();
+        if not jskip then begin ();
         isDebug <- false;
         (self#init_j7 (from, to_, subject, server, textBody, htmlAttachment, contentBase))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_email_8 (jself : Obj.t) ((from : string), (to_ : string), (subject : string), (server : string), (textBody : string), (htmlAttachment : string), (contentBase : string), (isDebug_arg : bool)) : unit =
+  let self : email = Obj.magic jself in
+        self#set_isDebug (isDebug_arg);
+        (self#init_j7 (from, to_, subject, server, textBody, htmlAttachment, contentBase));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "Email" (fun arguments -> Obj.repr (new email (Obj.obj arguments)))
+let new_email_8 ((from : string), (to_ : string), (subject : string), (server : string), (textBody : string), (htmlAttachment : string), (contentBase : string), (isDebug_arg : bool)) =
+  jskip_email := true;
+  let self = new email ((Obj.magic from), (Obj.magic to_), (Obj.magic subject), (Obj.magic server), (Obj.magic textBody), (Obj.magic htmlAttachment), (Obj.magic contentBase)) in
+        self#set_isDebug (isDebug_arg);
+        (self#init_j7 (from, to_, subject, server, textBody, htmlAttachment, contentBase));
+  self [@@warning "-26-27"]
+let () = java_register_constructor "Email:8" (fun arguments -> Obj.repr (new_email_8 (Obj.obj arguments)))
 
 

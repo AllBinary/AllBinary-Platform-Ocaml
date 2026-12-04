@@ -32,9 +32,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class loadGameForm (commandListener, (title : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class loadGameForm (commandListener, (title_arg : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit CommandForm.commandForm (commandListener, title, backgrounBasicColor, foregroundBasicColor) as super
+    inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor) as super
     val mutable meUtil : MIDPUtil.mIDPUtil = (Obj.magic 0)
     method meUtil = meUtil
     method set_meUtil value' = meUtil <- value'
@@ -49,9 +49,9 @@ class loadGameForm (commandListener, (title : string), (backgrounBasicColor : Ba
         begin
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
         ignore (self#removeAllCommands ());
-        ignore (self#addCommand (!gameCommandsFactory#lOAD_FILE));
-        ignore (self#addCommand (!gameCommandsFactory#dELETE_FILE));
-        ignore (self#addCommand (!gameCommandsFactory#cLOSE_AND_SHOW_GAME_CANVAS));
+        ignore (self#addCommand ((!gameCommandsFactory)#lOAD_FILE));
+        ignore (self#addCommand ((!gameCommandsFactory)#dELETE_FILE));
+        ignore (self#addCommand ((!gameCommandsFactory)#cLOSE_AND_SHOW_GAME_CANVAS));
         ignore (self#setCommandListener ((Obj.magic cmdListener)))
         end [@@warning "-7-20"]
     
@@ -60,7 +60,7 @@ class loadGameForm (commandListener, (title : string), (backgrounBasicColor : Ba
         begin
         let list : BasicArrayList.basicArrayList ref = ref ((((GamePersistanceSingleton.getInstance ())#getIds ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (self#deleteAll ());
-        if ((!list#size ()) > 0) then begin
+        if (((!list)#size ()) > 0) then begin
             (self#add (!list, "Select A Saved Game", (Obj.magic (java_call_static "Choice.get_eXCLUSIVE" (Obj.repr ())))));
             areChoices <- true
         end else begin
@@ -76,7 +76,7 @@ class loadGameForm (commandListener, (title : string), (backgrounBasicColor : Ba
         begin
         let choiceGroup : Obj.t ref = ref ((Obj.repr (self#getChoiceGroup ((Obj.magic list), name, option)))) in ();
         if (((Obj.magic list)#size ()) > 0) then begin
-            ignore ((Obj.magic !choiceGroup)#setSelectedIndex (0, true))
+            ignore ((Obj.magic (!choiceGroup))#setSelectedIndex (0, true))
         end;
         ignore (meUtil#appendItem ((Obj.magic self), (Obj.magic !choiceGroup)))
         end [@@warning "-7-20"]
@@ -87,12 +87,12 @@ class loadGameForm (commandListener, (title : string), (backgrounBasicColor : Ba
         begin
         let mETHOD_NAME : string ref = ref ("getChoiceGroup") in ();
         let aDDING_CHOICE : string ref = ref ("Adding Choice: ") in ();
-        let choiceGroup : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "ChoiceGroup" (Obj.repr (name, option, ((StringUtil.getInstance ())#getArrayInstance ()), (NullImage.get_nULL_IMAGE_ARRAY ()))))))) in ();
+        let choiceGroup : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "ChoiceGroup:4" (Obj.repr (name, option, ((StringUtil.getInstance ())#getArrayInstance ()), (NullImage.get_nULL_IMAGE_ARRAY ()))))))) in ();
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
         for index = 0 to !size - 1 do
             let anyType : Obj.t ref = ref ((Obj.repr (Obj.magic list)#objectArray.(index))) in ();
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!aDDING_CHOICE))#append ((java_string_of (Obj.repr !anyType)))))), (Obj.magic self), !mETHOD_NAME));
-            ignore ((Obj.magic !choiceGroup)#append ((java_string_of (Obj.repr !anyType)), (NullImage.get_nULL_IMAGE ())))
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!aDDING_CHOICE))#append ((java_string_of (Obj.repr (!anyType))))))), (Obj.magic self), !mETHOD_NAME));
+            ignore ((Obj.magic (!choiceGroup))#append ((java_string_of (Obj.repr (!anyType))), (NullImage.get_nULL_IMAGE ())))
         done;
         (Obj.magic ((Obj.magic !choiceGroup)))
         end [@@warning "-7-20"]
@@ -103,7 +103,7 @@ class loadGameForm (commandListener, (title : string), (backgrounBasicColor : Ba
         begin
         if areChoices then begin
             let choiceGroup : Obj.t ref = ref ((Obj.repr (Obj.magic (self#get (0))))) in ();
-            raise (Java_return (Obj.repr (((Obj.magic !choiceGroup)#getSelectedIndex ()))))
+            raise (Java_return (Obj.repr (((Obj.magic (!choiceGroup))#getSelectedIndex ()))))
         end else begin
             raise (Java_return (Obj.repr ((- 1))))
         end
@@ -116,7 +116,7 @@ class loadGameForm (commandListener, (title : string), (backgrounBasicColor : Ba
         begin
         if areChoices then begin
             let choiceGroup : Obj.t ref = ref ((Obj.repr (Obj.magic (self#get (0))))) in ();
-            let value : int ref = ref ((java_int_value (Obj.repr (((Obj.magic !choiceGroup)#getString (((Obj.magic !choiceGroup)#getSelectedIndex ()))))))) in ();
+            let value : int ref = ref ((java_int_value (Obj.repr (((Obj.magic (!choiceGroup))#getString (((Obj.magic (!choiceGroup))#getSelectedIndex ()))))))) in ();
             raise (Java_return (Obj.repr (!value)))
         end else begin
             raise (Java_return (Obj.repr ((- 1))))

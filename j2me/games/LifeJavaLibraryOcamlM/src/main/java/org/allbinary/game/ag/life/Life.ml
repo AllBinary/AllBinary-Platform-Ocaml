@@ -140,7 +140,7 @@ let createLife : 'return. unit -> 'return = fun () ->
         begin
         (try
             (Obj.magic ((new life (0, 0))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise (Failure ("RuntimeException"))
         end)
         end

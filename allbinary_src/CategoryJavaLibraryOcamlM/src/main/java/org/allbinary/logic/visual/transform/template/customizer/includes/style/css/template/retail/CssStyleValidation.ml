@@ -34,6 +34,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_cssStyleValidation : bool ref = ref false
 class cssStyleValidation () =
   object (self)
     inherit Validation.validation ()
@@ -58,7 +59,7 @@ class cssStyleValidation () =
             let size : int ref = ref ((cssStyleElementVector#size ())) in ();
             for i = 0 to !size - 1 do
                 let styleValidationInterface : ValidationInterface.validationInterface ref = ref (((Obj.magic (cssStyleElementVector#get (i))) :> ValidationInterface.validationInterface)) in ();
-                if (not (java_boolean_value (Obj.repr (!styleValidationInterface#isValid ())))) then begin
+                if (not (java_boolean_value (Obj.repr ((!styleValidationInterface)#isValid ())))) then begin
                     isValid := false
                 end
             done;
@@ -66,7 +67,7 @@ class cssStyleValidation () =
                 ignore ((Obj.magic logUtil)#putF (("End: " ^ java_string_of (Obj.repr (!isValid))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !isValid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -79,8 +80,8 @@ class cssStyleValidation () =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -106,24 +107,35 @@ class cssStyleValidation () =
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StylesData.getInstance ())#nAME)))) in ();
         let styleNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StyleData.getInstance ())#nAME)))) in ();
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !styleNode)));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !styleNode)));
         let size : int ref = ref ((cssStyleElementVector#size ())) in ();
         for i = 0 to !size - 1 do
             let styleDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic (cssStyleElementVector#get (i))) :> DomNodeInterface.domNodeInterface)) in ();
-            ignore ((Obj.magic !styleNode)#appendChild ((!styleDomNodeInterface#toXmlNode ((Obj.magic document)))))
+            ignore ((Obj.magic (!styleNode))#appendChild (((!styleDomNodeInterface)#toXmlNode ((Obj.magic document)))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
 
     initializer
       begin
+        let jskip = !jskip_cssStyleValidation in jskip_cssStyleValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
+        if not jskip then begin ();
         cssStyleElementVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_cssStyleValidation_1_Document (jself : Obj.t) (document) : unit =
+  let self : cssStyleValidation = Obj.magic jself in
+        self#set_cssStyleElementVector (((StylesValidationFactory.getInstance_j0 ())#getInstance (document)));
+  ignore self [@@warning "-26-27-32"]
+let jinit_cssStyleValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : cssStyleValidation = Obj.magic jself in
+        self#set_cssStyleElementVector ((StylesValidationFactory.getInstance_j1 (hashMap)));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CssStyleValidation" (fun arguments -> Obj.repr (new cssStyleValidation (Obj.obj arguments)))
 let new_cssStyleValidation_1_Document (document) =
   let self = new cssStyleValidation () in

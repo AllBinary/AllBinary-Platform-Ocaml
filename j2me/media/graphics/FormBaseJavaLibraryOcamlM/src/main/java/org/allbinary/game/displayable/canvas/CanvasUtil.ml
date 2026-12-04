@@ -26,15 +26,15 @@ let getKeyName ((key : int)) : string =
         begin
         let commonPhoneStrings : CommonPhoneStrings.commonPhoneStrings ref = ref (((CommonPhoneStrings.getInstance ()) :> CommonPhoneStrings.commonPhoneStrings)) in ();
         if (key = (Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))) then begin
-            raise (Java_return (Obj.repr (!commonPhoneStrings#uP)))
+            raise (Java_return (Obj.repr ((!commonPhoneStrings)#uP)))
         end else if (key = (Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ())))) then begin
-            raise (Java_return (Obj.repr (!commonPhoneStrings#dOWN)))
+            raise (Java_return (Obj.repr ((!commonPhoneStrings)#dOWN)))
         end else if (key = (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))) then begin
-            raise (Java_return (Obj.repr (!commonPhoneStrings#rIGHT)))
+            raise (Java_return (Obj.repr ((!commonPhoneStrings)#rIGHT)))
         end else if (key = (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) then begin
-            raise (Java_return (Obj.repr (!commonPhoneStrings#lEFT)))
+            raise (Java_return (Obj.repr ((!commonPhoneStrings)#lEFT)))
         end else if (key = (Obj.magic (java_call_static "Canvas.get_fIRE" (Obj.repr ())))) then begin
-            raise (Java_return (Obj.repr (!commonPhoneStrings#fIRE)))
+            raise (Java_return (Obj.repr ((!commonPhoneStrings)#fIRE)))
         end;
         "UNKNOWN KEY"
         end

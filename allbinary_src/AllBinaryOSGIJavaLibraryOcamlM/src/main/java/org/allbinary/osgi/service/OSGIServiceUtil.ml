@@ -48,7 +48,7 @@ class oSGIServiceUtil () =
                     if (!osgiServiceInterface == (Obj.magic 0)) then begin
                         raise (Failure ("No Service For Reference"))
                     end;
-                    ignore (!vector#add (!osgiServiceInterface))
+                    ignore ((!vector)#add (!osgiServiceInterface))
                 end
             done
         end;

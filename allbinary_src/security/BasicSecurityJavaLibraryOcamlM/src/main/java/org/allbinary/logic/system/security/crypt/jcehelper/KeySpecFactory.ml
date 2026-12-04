@@ -43,16 +43,16 @@ class keySpecFactory () =
         begin
         (try
             let tsUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))))) in ();
-            if (((Obj.magic !tsUtil)#compareTo (algorithm, dES)) = 0) then begin
+            if (((Obj.magic (!tsUtil))#compareTo (algorithm, dES)) = 0) then begin
                 raise (Java_return (Obj.repr ((new java_des_key_spec (keyData)))))
-            end else if (((Obj.magic !tsUtil)#compareTo (algorithm, dESEDE)) = 0) then begin
+            end else if (((Obj.magic (!tsUtil))#compareTo (algorithm, dESEDE)) = 0) then begin
                 raise (Java_return (Obj.repr ((new java_des_key_spec (keyData)))))
             end else begin
                 raise (Failure ("RuntimeException"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))));
             raise (Failure ("RuntimeException"))
         end)
         end

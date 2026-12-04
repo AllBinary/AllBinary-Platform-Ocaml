@@ -47,11 +47,11 @@ class constrainedMotionRectangles ((motionRectangleConstraintsInterface_arg : Mo
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic !bufferedImageArray).(1))) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let vector2 : BasicArrayList.basicArrayList ref = ref ((((Obj.magic motionRectangles)#getVector ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector2#size ())) in ();
+        let size : int ref = ref (((!vector2)#size ())) in ();
         for index = 0 to !size - 1 do
             (try
-            let motionRectangle : MotionRectangle.motionRectangle ref = ref (((Obj.magic (!vector2#get (index))) :> MotionRectangle.motionRectangle)) in ();
-            let rectangle : Obj.t ref = ref ((Obj.repr (!motionRectangle#getRectangle ()))) in ();
+            let motionRectangle : MotionRectangle.motionRectangle ref = ref (((Obj.magic ((!vector2)#get (index))) :> MotionRectangle.motionRectangle)) in ();
+            let rectangle : Obj.t ref = ref ((Obj.repr ((!motionRectangle)#getRectangle ()))) in ();
             let isTooSmall : bool ref = ref (((self#getMotionRectangleConstraintsInterface ())#isTooSmall ((Obj.magic !rectangle)))) in ();
             if !isTooSmall then begin
                 raise Java_continue
@@ -64,12 +64,12 @@ class constrainedMotionRectangles ((motionRectangleConstraintsInterface_arg : Mo
             if !isTooBig then begin
                 raise Java_continue
             end;
-            let isValid : bool ref = ref (((self#getMotionRectangleConstraintsInterface ())#isValid (((self#getImageComparisonResult ())#getFrameTwo ()), (Obj.magic !bufferedImage), (!motionRectangle#getRectangle ())))) in ();
+            let isValid : bool ref = ref (((self#getMotionRectangleConstraintsInterface ())#isValid (((self#getImageComparisonResult ())#getFrameTwo ()), (Obj.magic !bufferedImage), ((!motionRectangle)#getRectangle ())))) in ();
             if (not !isValid) then begin
                 raise Java_continue
             end;
             if ((((not !isTooSmall) && (not !isAreaTooSmall)) && (not !isTooBig)) && !isValid) then begin
-                ignore (!vector#add (!motionRectangle))
+                ignore ((!vector)#add (!motionRectangle))
             end
             with Java_continue -> ())
         done;

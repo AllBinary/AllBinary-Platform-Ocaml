@@ -75,35 +75,35 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
 
     method write () : unit =
         begin
-        let pATH : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ pACKAGE), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+        let pATH : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) ^ pACKAGE), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         ignore (directory#create_j1_AbPath (!pATH));
-        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ pACKAGE), initFileName)) :> AbPath.abPath)) in ();
+        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) ^ pACKAGE), initFileName)) :> AbPath.abPath)) in ();
         (try
             let newFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
-            ignore ((Obj.magic !newFile)#createNewFile ());
+            ignore ((Obj.magic (!newFile))#createNewFile ());
             let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !newFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             Fun.protect ~finally:(fun () -> 
                 ignore ((StreamUtil.getInstance ())#close (!dataOutputStream))
             ) (fun () -> (try
-                let cryptedJdbcDriver : int array ref = ref ((((new WeakCrypt.weakCrypt (1))#encrypt ((self#getJdbcDriver ())))#getBytes ())) in ();
-                let cryptedName : int array ref = ref ((((new WeakCrypt.weakCrypt (2))#encrypt ((self#getName ())))#getBytes ())) in ();
-                let cryptedUserName : int array ref = ref ((((new WeakCrypt.weakCrypt (3))#encrypt ((self#getUserName ())))#getBytes ())) in ();
-                let cryptedPassword : int array ref = ref ((((new WeakCrypt.weakCrypt (4))#encrypt ((self#getPassword ())))#getBytes ())) in ();
-                let cryptedSchema : int array ref = ref ((((new WeakCrypt.weakCrypt (5))#encrypt ((self#getSchema ())))#getBytes ())) in ();
-                let cryptedServer : int array ref = ref ((((new WeakCrypt.weakCrypt (6))#encrypt ((self#getServer ())))#getBytes ())) in ();
-                let cryptedPort : int array ref = ref ((((new WeakCrypt.weakCrypt (7))#encrypt ((self#getPort ())))#getBytes ())) in ();
-                ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedJdbcDriver))));
-                ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedName))));
-                ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedUserName))));
-                ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedPassword))));
-                ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedSchema))));
-                ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedServer))));
-                ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedPort))));
+                let cryptedJdbcDriver : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (1))#encrypt ((self#getJdbcDriver ()))))) in ();
+                let cryptedName : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (2))#encrypt ((self#getName ()))))) in ();
+                let cryptedUserName : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (3))#encrypt ((self#getUserName ()))))) in ();
+                let cryptedPassword : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (4))#encrypt ((self#getPassword ()))))) in ();
+                let cryptedSchema : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (5))#encrypt ((self#getSchema ()))))) in ();
+                let cryptedServer : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (6))#encrypt ((self#getServer ()))))) in ();
+                let cryptedPort : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (7))#encrypt ((self#getPort ()))))) in ();
+                ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedJdbcDriver))));
+                ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedName))));
+                ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedUserName))));
+                ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedPassword))));
+                ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedSchema))));
+                ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedServer))));
+                ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedPort))));
                 hasRead <- false
             with exception_value -> raise exception_value))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Failed Write: " ^ (java_string_of (Obj.repr !fILEABPATH))), (Obj.magic self), "write", e))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Failed Write: " ^ (java_string_of (Obj.repr (!fILEABPATH)))), (Obj.magic self), "write", e))))
             end
         end)
         end [@@warning "-7"]
@@ -111,22 +111,22 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
 
     method load () : unit =
         begin
-        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ pACKAGE), initFileName)) :> AbPath.abPath)) in ();
+        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) ^ pACKAGE), initFileName)) :> AbPath.abPath)) in ();
         (try
             let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
-            if ((Obj.magic !file)#isFile ()) then begin
+            if ((Obj.magic (!file))#isFile ()) then begin
                 let iFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic !file))))))) in ();
                 let iData : AbDataInputStream.abDataInputStream ref = ref (((new AbDataInputStream.abDataInputStream ((Obj.magic !iFile))) :> AbDataInputStream.abDataInputStream)) in ();
                 Fun.protect ~finally:(fun () -> 
                     ignore ((StreamUtil.getInstance ())#close (!iData))
                 ) (fun () -> (try
-                    let decryptedJdbcDriver : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
-                    let decryptedName : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
-                    let decryptedUserName : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
-                    let decryptedPassword : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
-                    let decryptedSchema : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
-                    let decryptedServer : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
-                    let decryptedPort : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
+                    let decryptedJdbcDriver : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
+                    let decryptedName : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
+                    let decryptedUserName : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
+                    let decryptedPassword : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
+                    let decryptedSchema : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
+                    let decryptedServer : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
+                    let decryptedPort : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
                     ignore (self#setJdbcDriver (((new WeakCrypt.weakCrypt (1))#decrypt (!decryptedJdbcDriver))));
                     ignore (self#setName (((new WeakCrypt.weakCrypt (2))#decrypt (!decryptedName))));
                     ignore (self#setUserName (((new WeakCrypt.weakCrypt (3))#decrypt (!decryptedUserName))));
@@ -139,12 +139,12 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
             end else begin
                 hasRead <- false;
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
-                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), (Obj.magic self), commonStrings#lOAD))))
+                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr (!fILEABPATH)))), (Obj.magic self), commonStrings#lOAD))))
                 end
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), (Obj.magic self), commonStrings#lOAD, e))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Failed Loading: " ^ (java_string_of (Obj.repr (!fILEABPATH)))), (Obj.magic self), commonStrings#lOAD, e))))
             end
         end)
         end [@@warning "-7"]
@@ -163,7 +163,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
                 hasRead <- true;
                 (self#load ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "updateIfNeeded", e))))
             end

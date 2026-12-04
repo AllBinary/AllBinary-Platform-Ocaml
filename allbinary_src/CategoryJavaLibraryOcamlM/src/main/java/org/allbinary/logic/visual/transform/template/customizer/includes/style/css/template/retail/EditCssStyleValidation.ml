@@ -26,6 +26,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
+let jskip_editCssStyleValidation : bool ref = ref false
 class editCssStyleValidation () =
   object (self)
     inherit CssStyleValidation.cssStyleValidation () as super
@@ -63,23 +64,32 @@ class editCssStyleValidation () =
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StylesData.getInstance ())#nAME)))) in ();
         let styleNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StyleData.getInstance ())#nAME)))) in ();
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !styleNode)));
-        ignore ((Obj.magic !styleNode)#appendChild (((new ColorsView.colorsView ())#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !styleNode)));
+        ignore ((Obj.magic (!styleNode))#appendChild (((new ColorsView.colorsView ())#toXmlNode ((Obj.magic document)))));
         let size : int ref = ref (((self#cssStyleElementVector)#size ())) in ();
         for i = 0 to !size - 1 do
             let styleDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic ((Obj.magic cssStyleElementVector)#get (i))) :> DomNodeInterface.domNodeInterface)) in ();
-            ignore ((Obj.magic !styleNode)#appendChild ((!styleDomNodeInterface#toXmlNode ((Obj.magic document)))))
+            ignore ((Obj.magic (!styleNode))#appendChild (((!styleDomNodeInterface)#toXmlNode ((Obj.magic document)))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
 
     initializer
       begin
+        let jskip = !jskip_editCssStyleValidation in jskip_editCssStyleValidation := false;
         ();
+        if not jskip then begin ();
         ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_editCssStyleValidation_1_Document (jself : Obj.t) (document) : unit =
+  let self : editCssStyleValidation = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
+let jinit_editCssStyleValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : editCssStyleValidation = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "EditCssStyleValidation" (fun arguments -> Obj.repr (new editCssStyleValidation (Obj.obj arguments)))
 
 

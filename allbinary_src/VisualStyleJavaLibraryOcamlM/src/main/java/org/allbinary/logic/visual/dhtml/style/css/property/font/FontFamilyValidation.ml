@@ -25,6 +25,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_fontFamilyValidation : bool ref = ref false
 class fontFamilyValidation () =
   object (self)
     inherit FontFamilyView.fontFamilyView ()
@@ -46,7 +47,7 @@ class fontFamilyValidation () =
                 ignore ((Obj.magic logUtil)#putF (("CssValidation: " ^ java_string_of (Obj.repr (!valid))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate data", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -59,9 +60,9 @@ class fontFamilyValidation () =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Css Font Family Property Validation Error"));
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            ignore ((!stringBuffer)#append ("Css Font Family Property Validation Error"));
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation info error", (Obj.magic self), "validationInfo()", e))
             end;
@@ -83,12 +84,24 @@ class fontFamilyValidation () =
 
     initializer
       begin
+        let jskip = !jskip_fontFamilyValidation in jskip_fontFamilyValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_fontFamilyValidation_1 (jself : Obj.t) (node) : unit =
+  let self : fontFamilyValidation = Obj.magic jself in
+  ignore (FontFamilyView.jinit_fontFamilyView_1 jself (Obj.magic (node)));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "FontFamilyValidation" (fun arguments -> Obj.repr (new fontFamilyValidation (Obj.obj arguments)))
+let new_fontFamilyValidation_1 jarguments =
+  let self = new fontFamilyValidation () in
+  jinit_fontFamilyValidation_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "FontFamilyValidation:1" (fun arguments -> Obj.repr (new_fontFamilyValidation_1 (Obj.obj arguments)))
 
 

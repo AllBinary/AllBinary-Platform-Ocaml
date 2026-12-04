@@ -51,7 +51,7 @@ class rTSLayerHudPaintable () =
         begin
         ignore (super#updateMeasurement ((Obj.magic graphics)));
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeight <- ((Obj.magic !font)#getHeight ());
+        fontHeight <- ((Obj.magic (!font))#getHeight ());
         costY1 <- (((self#y) + (((((Array.length weaponProperties) + 1)) * fontHeight))));
         if (not (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ())))) then begin
             costY <- costY1
@@ -65,8 +65,8 @@ class rTSLayerHudPaintable () =
         begin
         ignore (self#setName (((self#getRtsLayer ())#getName ())));
         let partInterface : BasicWeaponPart.basicWeaponPart ref = ref (((Obj.magic ((self#getRtsLayer ())#getPartInterfaceArray ()).(0)) :> BasicWeaponPart.basicWeaponPart)) in ();
-        weaponProperties <- ((!partInterface#getWeaponProperties ())#toStringArray ());
-        (self#set_myFontProcessor) ((self#updateMyFontProcessor))
+        weaponProperties <- (((!partInterface)#getWeaponProperties ())#toStringArray ());
+        (self#set_myFontProcessor) (Obj.magic ((self#updateMyFontProcessor)))
         end [@@warning "-7"]
     
 

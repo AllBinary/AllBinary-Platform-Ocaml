@@ -146,23 +146,23 @@ class musicManager ((_musicServiceClass : string), (songList_arg : BasicArrayLis
                     noDuration <- true
                 end;
                 if ((Obj.repr !endingCurrentSongSound) != (Obj.repr (NoSound.getInstance ()))) then begin
-                    if (((Obj.repr !endingCurrentSongSound) == (Obj.repr !startingCurrentSongSound)) && (((!endingCurrentSongSound#getPlayerP ())#getState ()) == (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ()))))) then begin
-                        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (aLREADY_PLAYING))#append ((!endingCurrentSongSound#getResource ()))))), (Obj.magic self), commonStrings#pROCESS))));
-                        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (sTOPPING))#append ((!endingCurrentSongSound#getResource ())))#append (sONG))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
-                        ignore ((!endingCurrentSongSound#getPlayerP ())#stop ());
+                    if (((Obj.repr !endingCurrentSongSound) == (Obj.repr !startingCurrentSongSound)) && ((((!endingCurrentSongSound)#getPlayerP ())#getState ()) == (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ()))))) then begin
+                        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (aLREADY_PLAYING))#append (((!endingCurrentSongSound)#getResource ()))))), (Obj.magic self), commonStrings#pROCESS))));
+                        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (sTOPPING))#append (((!endingCurrentSongSound)#getResource ())))#append (sONG))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
+                        ignore (((!endingCurrentSongSound)#getPlayerP ())#stop ());
                         (self#waitForStateChange (!endingCurrentSongSound, !startingCurrentSongSound))
                     end else begin
-                        if (((!endingCurrentSongSound#getPlayerP ())#getState ()) == (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ())))) then begin
-                            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (sTOPPING))#append ((!endingCurrentSongSound#getResource ())))#append (sONG))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
-                            ignore ((!endingCurrentSongSound#getPlayerP ())#stop ());
+                        if ((((!endingCurrentSongSound)#getPlayerP ())#getState ()) == (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ())))) then begin
+                            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (sTOPPING))#append (((!endingCurrentSongSound)#getResource ())))#append (sONG))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
+                            ignore (((!endingCurrentSongSound)#getPlayerP ())#stop ());
                             (self#waitForStateChange (!endingCurrentSongSound, !startingCurrentSongSound))
                         end else begin
-                            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (aLREADY_ENDED))#append (pLAY))#append ((!startingCurrentSongSound#getResource ()))))), (Obj.magic self), commonStrings#pROCESS))));
+                            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (aLREADY_ENDED))#append (pLAY))#append (((!startingCurrentSongSound)#getResource ()))))), (Obj.magic self), commonStrings#pROCESS))));
                             if (Obj.magic (java_call_static "AvianUtil.isAvian" (Obj.repr ()))) then begin
-                                ignore ((!endingCurrentSongSound#getPlayerP ())#stop ());
-                                ignore ((!startingCurrentSongSound#getPlayerP ())#stop ())
+                                ignore (((!endingCurrentSongSound)#getPlayerP ())#stop ());
+                                ignore (((!startingCurrentSongSound)#getPlayerP ())#stop ())
                             end;
-                            ignore ((!startingCurrentSongSound#getPlayerP ())#start ())
+                            ignore (((!startingCurrentSongSound)#getPlayerP ())#start ())
                         end
                     end
                 end else begin
@@ -170,7 +170,7 @@ class musicManager ((_musicServiceClass : string), (songList_arg : BasicArrayLis
                     ignore ((currentSongSound#getPlayerP ())#start ())
                 end
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let resource : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if ((Obj.repr currentSongSound) != (Obj.repr (NoSound.getInstance ()))) then begin
                 resource := (currentSongSound#getResource ())
@@ -200,15 +200,15 @@ class musicManager ((_musicServiceClass : string), (songList_arg : BasicArrayLis
             let currentSongSound_arg : Sound.sound ref = ref ((currentSongSound :> Sound.sound)) in ();
             if ((Obj.repr !currentSongSound_arg) != (Obj.repr (NoSound.getInstance ()))) then begin
                 stopped <- true;
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (eNDING))#append ((!currentSongSound_arg#getResource ()))))), (Obj.magic self), commonStrings#pROCESS))));
-                ignore ((!currentSongSound_arg#getPlayerP ())#stop ())
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (eNDING))#append (((!currentSongSound_arg)#getResource ()))))), (Obj.magic self), commonStrings#pROCESS))));
+                ignore (((!currentSongSound_arg)#getPlayerP ())#stop ())
             end;
             ignore (timeDelayHelper#setStartTime (0));
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eND))#append (((StringUtil.getInstance ())#toString (!currentSongSound_arg)))))), (Obj.magic self), commonStrings#eND))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let resource : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-            if ((Obj.repr !currentSongSound_arg) != (Obj.repr (NoSound.getInstance ()))) then begin
-                resource := (!currentSongSound_arg#getResource ())
+            if ((Obj.repr currentSongSound) != (Obj.repr (NoSound.getInstance ()))) then begin
+                resource := (currentSongSound#getResource ())
             end;
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((commonStrings#eXCEPTION_LABEL ^ !resource), (Obj.magic self), commonStrings#eND, e))))
         end)

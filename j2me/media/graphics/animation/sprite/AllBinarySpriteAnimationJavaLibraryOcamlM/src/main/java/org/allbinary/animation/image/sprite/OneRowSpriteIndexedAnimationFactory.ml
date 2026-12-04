@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil *)
 (* import org.allbinary.logic.math.PrimitiveIntUtil *)
 
-class oneRowSpriteIndexedAnimationFactory (image, (sequenceArray : int array), (width : int), (height : int), (dx : int), (dy : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class oneRowSpriteIndexedAnimationFactory (image_arg, (sequenceArray_arg : int array), (width : int), (height : int), (dx : int), (dy : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, sequenceArray_arg, width, height, dx, dy, animationBehaviorFactory_arg)
     val mutable animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil.animationFactorySpriteScaleUtil = (Obj.magic 0)
     method animationFactorySpriteScaleUtil = animationFactorySpriteScaleUtil
     method set_animationFactorySpriteScaleUtil value' = animationFactorySpriteScaleUtil <- value'
@@ -53,7 +53,7 @@ class oneRowSpriteIndexedAnimationFactory (image, (sequenceArray : int array), (
         try
         begin
         let sprite : Obj.t ref = ref ((Obj.repr (animationFactorySpriteScaleUtil#createImage ((self#getImage ()), (self#animationFactoryInitializationVisitor)#width, (self#animationFactoryInitializationVisitor)#height, (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight)))) in ();
-        if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
+        if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             raise (Java_return (Obj.repr ((new AdjustedSpriteIndexedAnimation.adjustedSpriteIndexedAnimation ((Obj.magic !sprite), (self#getImage ()), (BasicColorUtil.getInstance ())#zERO_ARRAY, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
             raise (Java_return (Obj.repr ((new SpriteIndexedAnimation.spriteIndexedAnimation ((Obj.magic !sprite), (self#getImage ()), (BasicColorUtil.getInstance ())#zERO_ARRAY, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
@@ -75,7 +75,7 @@ let createFactoryDX : 'any1 'any3 'return. 'any1 * int * 'any3 -> 'return = fun 
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let oneRowSpriteIndexedAnimationFactory : Obj.t ref = ref ((Obj.repr (new oneRowSpriteIndexedAnimationFactory ((Obj.magic image), (PrimitiveIntUtil.getArrayInstance ()), ((Obj.magic image)#getHeight ()), ((Obj.magic image)#getHeight ()), 0, 0, (Obj.magic animationBehaviorFactory))))) in ();
-        ignore ((Obj.magic !oneRowSpriteIndexedAnimationFactory)#initW (dx));
+        ignore ((Obj.magic (!oneRowSpriteIndexedAnimationFactory))#initW (dx));
         (Obj.magic ((Obj.magic !oneRowSpriteIndexedAnimationFactory)))
         end [@@warning "-20"]
 
@@ -84,7 +84,7 @@ and createFactoryDXY : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let oneRowSpriteIndexedAnimationFactory : Obj.t ref = ref ((Obj.repr (new oneRowSpriteIndexedAnimationFactory ((Obj.magic image), (PrimitiveIntUtil.getArrayInstance ()), ((Obj.magic image)#getHeight ()), ((Obj.magic image)#getHeight ()), 0, 0, (Obj.magic animationBehaviorFactory))))) in ();
-        ignore ((Obj.magic !oneRowSpriteIndexedAnimationFactory)#init (dx, dy));
+        ignore ((Obj.magic (!oneRowSpriteIndexedAnimationFactory))#init (dx, dy));
         (Obj.magic ((Obj.magic !oneRowSpriteIndexedAnimationFactory)))
         end [@@warning "-20"]
 

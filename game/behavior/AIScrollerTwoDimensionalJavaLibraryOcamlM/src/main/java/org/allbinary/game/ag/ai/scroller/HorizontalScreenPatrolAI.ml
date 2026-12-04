@@ -35,9 +35,9 @@ open Allbinary_java [@@warning "-33"]
 let sOUND : int = ((SmallIntegerSingletonFactory.getInstance ())#getAt (433))
 let get_sOUND () = sOUND
 let () = java_register_static "HorizontalScreenPatrolAI.get_sOUND" (fun _ -> Obj.repr (get_sOUND ()))
-class horizontalScreenPatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class horizontalScreenPatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput) as super
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg) as super
     val mutable keyDirection : int = 0
     method keyDirection = keyDirection
     method set_keyDirection value' = keyDirection <- value'
@@ -71,18 +71,18 @@ class horizontalScreenPatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer
         ignore (super#processKeyAI (keyDirection));
         if (timeDelayHelper#isTimeTNT ()) then begin
             let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-            let currentOwnerLayerX : int ref = ref ((!layerInterface#getXP ())) in ();
-            if (!currentOwnerLayerX < (- (!layerInterface#getWidth ()))) then begin
+            let currentOwnerLayerX : int ref = ref (((!layerInterface)#getXP ())) in ();
+            if (!currentOwnerLayerX < (- ((!layerInterface)#getWidth ()))) then begin
                 let y : int ref = ref (((MyRandomFactory.getInstance ())#getAbsoluteNextIntAllowZero (50))) in ();
-                ignore (!layerInterface#setPosition ((((displayInfoSingleton#getLastWidth ()) + (!layerInterface#getWidth ())) + 50), !y, (!layerInterface#getZP ())));
+                ignore ((!layerInterface)#setPosition ((((displayInfoSingleton#getLastWidth ()) + ((!layerInterface)#getWidth ())) + 50), !y, ((!layerInterface)#getZP ())));
                 firedIndex <- 0;
                 firingX <- ((displayInfoSingleton#getLastHalfWidth ()) + ((MyRandomFactory.getInstance ())#getNextInt ((displayInfoSingleton#getLastHalfWidth ()))));
                 ignore (secondaryPlayerQueue#add (sound))
             end;
-            if ((!currentOwnerLayerX < firingX) && (!currentOwnerLayerX > (- (!layerInterface#getWidth ())))) then begin
+            if ((!currentOwnerLayerX < firingX) && (!currentOwnerLayerX > (- ((!layerInterface)#getWidth ())))) then begin
                 ignore (super#processKeyAI ((Obj.magic (java_call_static "Canvas.get_kEY_NUM1" (Obj.repr ())))));
                 let gameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager ref = ref (((Obj.magic (Obj.magic allBinaryLayerManager)) :> AllBinaryGameLayerManager.allBinaryGameLayerManager)) in ();
-                let fIRE : int ref = ref ((((((!gameLayerManager#getGameInfo ())#getCurrentLevel ()) + 12)) asr 2)) in ();
+                let fIRE : int ref = ref (((((((!gameLayerManager)#getGameInfo ())#getCurrentLevel ()) + 12)) asr 2)) in ();
                 if (!fIRE > mAX_FIRE) then begin
                     fIRE := mAX_FIRE
                 end;

@@ -33,7 +33,7 @@ class collidableInterfaceLayerProcessor () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let collidableInterfaceCompositeInterface : CollidableInterfaceCompositeInterface.collidableInterfaceCompositeInterface ref = ref (((Obj.magic (Obj.magic layerInterface)) :> CollidableInterfaceCompositeInterface.collidableInterfaceCompositeInterface)) in ();
-        if ((!collidableInterfaceCompositeInterface#getCollidableInferface ())#isCollidable ((Obj.magic !collidableInterfaceCompositeInterface))) then begin
+        if (((!collidableInterfaceCompositeInterface)#getCollidableInferface ())#isCollidable ((Obj.magic !collidableInterfaceCompositeInterface))) then begin
             ignore ((AllBinaryCollisionManager.getInstance ())#process ((self#getLayerManager ()), !collidableInterfaceCompositeInterface, index))
         end
         end [@@warning "-7-20"]

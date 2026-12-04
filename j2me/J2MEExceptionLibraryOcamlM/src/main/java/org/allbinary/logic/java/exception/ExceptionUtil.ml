@@ -34,7 +34,7 @@ class exceptionUtil () =
         begin
         let bs : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
         ignore (prerr_endline (Printexc.to_string e));
-        let output : string ref = ref ((java_string_of (Obj.repr !bs))) in ();
+        let output : string ref = ref ((java_string_of (Obj.repr (!bs)))) in ();
         (Obj.obj (java_new "String" (Obj.repr (!output))))
         end
 

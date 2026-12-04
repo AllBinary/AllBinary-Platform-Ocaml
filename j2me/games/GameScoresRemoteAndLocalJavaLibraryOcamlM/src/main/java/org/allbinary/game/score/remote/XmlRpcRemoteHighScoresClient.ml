@@ -31,9 +31,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.apache.xmlrpc.XmlRpcClient *)
 (* import org.apache.xmlrpc.XmlRpcException *)
 
-class xmlRpcRemoteHighScoresClient ((clientInfo : AbeClientInformationInterface.abeClientInformationInterface), (page_arg : string), (remoteMethod : string)) =
+class xmlRpcRemoteHighScoresClient ((clientInfo_arg : AbeClientInformationInterface.abeClientInformationInterface), (page_arg : string), (remoteMethod_arg : string)) =
   object (self)
-    inherit XmlRpcAbeClient.xmlRpcAbeClient (clientInfo, remoteMethod)
+    inherit XmlRpcAbeClient.xmlRpcAbeClient (clientInfo_arg, remoteMethod_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -51,26 +51,26 @@ class xmlRpcRemoteHighScoresClient ((clientInfo : AbeClientInformationInterface.
         (try
             let param : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             let serverUrl : string ref = ref (((self#getClientInfo ())#getLicenseServer ((self#getServer ())))) in ();
-            let index : int ref = ref ((java_string_last_index_of !serverUrl (Obj.repr ('/')))) in ();
-            serverUrl := ((String.sub !serverUrl (0) (((!index + 1)) - (0))) ^ page);
+            let index : int ref = ref ((java_string_last_index_of (!serverUrl) (Obj.repr ('/')))) in ();
+            serverUrl := ((String.sub (!serverUrl) (0) (((!index + 1)) - (0))) ^ page);
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (tRYING));
-            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((self#getServer ()))))));
-            ignore (!stringBuffer#append (SEP));
-            ignore (!stringBuffer#append (!serverUrl));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#gET));
+            ignore ((!stringBuffer)#append (tRYING));
+            ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr ((self#getServer ()))))));
+            ignore ((!stringBuffer)#append (SEP));
+            ignore ((!stringBuffer)#append (!serverUrl));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#gET));
             let xmlRpcClient : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "XmlRpcClient" (Obj.repr (!serverUrl)))))) in ();
             ignore (self#setClient ((Obj.magic !xmlRpcClient)));
-            ignore ((Obj.magic !xmlRpcClient)#setBasicAuthentication ((StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING));
+            ignore ((Obj.magic (!xmlRpcClient))#setBasicAuthentication ((StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING));
             let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic anyType))) in ();
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (cLIENT_INFO)) ^ (java_string_of (Obj.repr (Obj.magic !hashtable)))), (Obj.magic self), (self#commonStrings)#gET));
-            ignore (!param#add ((Obj.magic !hashtable)));
-            let result : Obj.t ref = ref ((Obj.repr ((Obj.magic !xmlRpcClient)#executeWithCrypt ((self#getRemoteMethod ()), !param, (Obj.magic cryptInterface))))) in ();
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (rESULT)) ^ (java_string_of (Obj.repr !result))), (Obj.magic self), (self#commonStrings)#gET));
+            ignore ((Obj.magic logUtil)#putF ((cLIENT_INFO ^ (java_string_of (Obj.repr (Obj.magic (!hashtable))))), (Obj.magic self), (self#commonStrings)#gET));
+            ignore ((!param)#add ((Obj.magic !hashtable)));
+            let result : Obj.t ref = ref ((Obj.repr ((Obj.magic (!xmlRpcClient))#executeWithCrypt ((self#getRemoteMethod ()), !param, (Obj.magic cryptInterface))))) in ();
+            ignore ((Obj.magic logUtil)#putF ((rESULT ^ (java_string_of (Obj.repr (!result)))), (Obj.magic self), (self#commonStrings)#gET));
             XmlRpcAbeClient.set_isOnline (true);
             (Obj.repr (!result))
-        with e -> begin
-            ignore ((Obj.magic logUtil)#put ((tRYING_OTHER_SERVERS + ((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))), (Obj.magic self), (self#commonStrings)#gET, e));
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic logUtil)#put ((tRYING_OTHER_SERVERS ^ java_string_of (Obj.repr (((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))))), (Obj.magic self), (self#commonStrings)#gET, e));
             if (not ((Printexc.to_string e)#startsWith (hOST_NOT_RESOLVED))) then begin
                 raise (Java_return (Obj.repr ((self#tryAnother (anyType)))))
             end else begin

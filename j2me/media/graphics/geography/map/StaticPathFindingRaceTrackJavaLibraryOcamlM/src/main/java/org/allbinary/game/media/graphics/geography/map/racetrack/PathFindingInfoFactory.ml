@@ -36,7 +36,7 @@ class pathFindingInfoFactory () =
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (!commonStrings#sTART, (Obj.magic self), !commonStrings#gET_INSTANCE))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#gET_INSTANCE))));
         let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref (((new PathFindingInfo.pathFindingInfo ((new PathFindingNodeCostInfoFactoryBase.pathFindingNodeCostInfoFactoryBase ()), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList))) :> PathFindingInfo.pathFindingInfo)) in ();
         ignore ((RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ())#init ());
         ignore (self#init ((Obj.magic geographicMapInterface), !pathFindingInfo, graphArray));

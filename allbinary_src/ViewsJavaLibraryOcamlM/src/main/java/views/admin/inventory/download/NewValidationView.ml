@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class newValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class newValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit DownloadableInventoryItemView.downloadableInventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING) as super
+    inherit DownloadableInventoryItemView.downloadableInventoryItemView (DownloadableInventoryItemView.jskip_downloadableInventoryItemView := true; Obj.magic (0)) as super
     
     
 
@@ -36,7 +36,7 @@ class newValidationView ((transformInfoInterface : TransformInfoInterface.transf
         begin
         (try
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end [@@warning "-7"]
@@ -67,10 +67,11 @@ class newValidationView ((transformInfoInterface : TransformInfoInterface.transf
 
     initializer
       begin
+        ignore (DownloadableInventoryItemView.jinit_downloadableInventoryItemView_2 (Obj.repr self) (Obj.magic (transformInfoInterface_arg, (StringUtil.getInstance ())#eMPTY_STRING)));
         ();
         (* super(...) is the inherit clause *) ();
-        (self#set_itemInterface) ((Obj.magic (new BasicItem.basicItem ())));
-        (self#set_downloadableItem) ((new DownloadableItem.downloadableItem (((self#itemInterface)#getId ()))))
+        (self#set_itemInterface) (Obj.magic ((Obj.magic (new BasicItem.basicItem ()))));
+        (self#set_downloadableItem) (Obj.magic ((DownloadableItem.new_downloadableItem_1_String (((self#itemInterface)#getId ())))))
       end
   end
 let () = java_register_constructor "NewValidationView" (fun arguments -> Obj.repr (new newValidationView (Obj.obj arguments)))

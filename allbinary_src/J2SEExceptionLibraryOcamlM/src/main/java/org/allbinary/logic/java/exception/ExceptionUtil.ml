@@ -38,7 +38,7 @@ class exceptionUtil () =
             let byteArrayOutputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             let printStream : java_print_stream ref = ref (((Obj.obj (java_new "PrintStream" (Obj.repr (!byteArrayOutputStream)))) :> java_print_stream)) in ();
             ignore (java_print_stack_trace e (!printStream));
-            let output : string ref = ref ((java_string_of (Obj.repr !byteArrayOutputStream))) in ();
+            let output : string ref = ref ((java_string_of (Obj.repr (!byteArrayOutputStream)))) in ();
             raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr (!output)))))))
         end;
         nONE

@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import android.app.Activity *)
 
-class titleProgressBarSetProgressRunnable (midletActivity, (progressCanvas : ProgressCanvas.progressCanvas)) =
+class titleProgressBarSetProgressRunnable (midletActivity_arg, (progressCanvas_arg : ProgressCanvas.progressCanvas)) =
   object (self)
-    inherit ProgressRunnable.progressRunnable (midletActivity, progressCanvas)
+    inherit ProgressRunnable.progressRunnable (midletActivity_arg, progressCanvas_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -34,9 +34,9 @@ class titleProgressBarSetProgressRunnable (midletActivity, (progressCanvas : Pro
         begin
         (try
             ignore ((self#midletActivity)#onSetProgress ((int_of_float (((self#progressCanvas)#getValue ()))), ((self#progressCanvas)#getText ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
         end)
         end [@@warning "-7"]
 

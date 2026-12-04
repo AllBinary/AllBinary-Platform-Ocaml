@@ -41,9 +41,9 @@ class basicWeightShippingModule () =
         begin
         let basket : BasketInterface.basketInterface ref = ref ((((Obj.magic order)#getBasket ()) :> BasketInterface.basketInterface)) in ();
         let money : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
-        ignore (!money#add ((!basket#getTotalWeight ())));
-        ignore (!money#multiply_j1_int (1));
-        ignore (!money#add_j1_String ("3.50"));
+        ignore ((!money)#add (((!basket)#getTotalWeight ())));
+        ignore ((!money)#multiply_j1_int (1));
+        ignore ((!money)#add_j1_String ("3.50"));
         (Obj.magic (!money))
         end [@@warning "-20"]
     

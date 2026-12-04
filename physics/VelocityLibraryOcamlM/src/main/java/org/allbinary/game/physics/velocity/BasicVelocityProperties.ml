@@ -183,16 +183,16 @@ class basicVelocityProperties () =
         let positionStrings : PositionStrings.positionStrings ref = ref (((PositionStrings.getInstance ()) :> PositionStrings.positionStrings)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        ignore (!stringBuffer#append ("Velocity "));
-        ignore (!stringBuffer#append (!positionStrings#x_LABEL));
-        ignore (!stringBuffer#append ((!stringUtil#toString (velocityXBasicDecimal))));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append (!positionStrings#y_LABEL));
-        ignore (!stringBuffer#append ((!stringUtil#toString (velocityYBasicDecimal))));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append (!positionStrings#z_LABEL));
-        ignore (!stringBuffer#append ((!stringUtil#toString (velocityZBasicDecimal))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("Velocity "));
+        ignore ((!stringBuffer)#append ((!positionStrings)#x_LABEL));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString (velocityXBasicDecimal))));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append ((!positionStrings)#y_LABEL));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString (velocityYBasicDecimal))));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append ((!positionStrings)#z_LABEL));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString (velocityZBasicDecimal))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

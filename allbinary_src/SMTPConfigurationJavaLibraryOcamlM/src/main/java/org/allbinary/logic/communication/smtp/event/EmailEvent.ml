@@ -57,13 +57,13 @@ class emailEvent ((emailEventHandler : Obj.t), (userEmailEventNameData_arg : Use
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("EmailEvent Log: \n"));
-        ignore (!stringBuffer#append ("Event Name: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr userEmailEventNameData))));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getEmailInfo ())))));
-        ignore (!stringBuffer#append ("\nNumber of Attempts: "));
-        ignore (!stringBuffer#appendint ((self#getAttempts ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("EmailEvent Log: \n"));
+        ignore ((!stringBuffer)#append ("Event Name: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr userEmailEventNameData))));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#getEmailInfo ())))));
+        ignore ((!stringBuffer)#append ("\nNumber of Attempts: "));
+        ignore ((!stringBuffer)#appendint ((self#getAttempts ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

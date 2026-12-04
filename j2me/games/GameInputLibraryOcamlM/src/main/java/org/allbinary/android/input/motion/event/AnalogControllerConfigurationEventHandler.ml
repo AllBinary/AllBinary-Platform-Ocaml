@@ -64,8 +64,8 @@ class analogControllerConfigurationEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let playerGameInput : AnalogControllerConfigurationEventListenerInterface.analogControllerConfigurationEventListenerInterface ref = ref (((Obj.magic list#objectArray.(!index)) :> AnalogControllerConfigurationEventListenerInterface.analogControllerConfigurationEventListenerInterface)) in ();
-                ignore (!playerGameInput#onAnalogControllerConfigurationEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((!playerGameInput)#onAnalogControllerConfigurationEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -78,7 +78,7 @@ class analogControllerConfigurationEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let analogControllerConfigurationEventListenerInterface : AnalogControllerConfigurationEventListenerInterface.analogControllerConfigurationEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> AnalogControllerConfigurationEventListenerInterface.analogControllerConfigurationEventListenerInterface)) in ();
-        ignore (!analogControllerConfigurationEventListenerInterface#onAnalogControllerConfigurationEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!analogControllerConfigurationEventListenerInterface)#onAnalogControllerConfigurationEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

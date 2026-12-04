@@ -29,9 +29,9 @@ let () = java_register_static "MobileClientInformation.get_dESC" (fun _ -> Obj.r
 let aNDROID_DESC : string = ("Android" ^ java_string_of (Obj.repr (dESC)))
 let get_aNDROID_DESC () = aNDROID_DESC
 let () = java_register_static "MobileClientInformation.get_aNDROID_DESC" (fun _ -> Obj.repr (get_aNDROID_DESC ()))
-class mobileClientInformation ((name : string), (version : string), (specialName : string), (shortName : string)) =
+class mobileClientInformation ((name_arg : string), (version_arg : string), (specialName_arg : string), (shortName_arg : string)) =
   object (self)
-    inherit AbeClientInformation.abeClientInformation (name, version, (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (specialName))#append ((CommonSeps.getInstance ())#sPACE))#append (((PartnerIdentifierFileUtil.getInstance ())#get ()))))), shortName) as super
+    inherit AbeClientInformation.abeClientInformation (name_arg, version_arg, (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (specialName_arg))#append ((CommonSeps.getInstance ())#sPACE))#append (((PartnerIdentifierFileUtil.getInstance ())#get ()))))), shortName_arg) as super
     
     
 
@@ -39,7 +39,7 @@ class mobileClientInformation ((name : string), (version : string), (specialName
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr (super#toHashtable ()))) in ();
         let registrationConfiguration : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "RegistrationConfiguration.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !hashtable)#put ((Obj.magic (Obj.magic !registrationConfiguration))#nAME, ((Obj.magic !registrationConfiguration)#getRegistrationCode ())));
+        ignore ((Obj.magic (!hashtable))#put ((Obj.magic (Obj.magic (!registrationConfiguration)))#nAME, ((Obj.magic (!registrationConfiguration))#getRegistrationCode ())));
         (Obj.magic ((Obj.magic !hashtable)))
         end [@@warning "-7"]
 
@@ -48,15 +48,15 @@ class mobileClientInformation ((name : string), (version : string), (specialName
         ();
         (* super(...) is the inherit clause *) ();
         let string : string ref = ref ((self#getSpecialName ())) in ();
-        let number : string ref = ref ((String.sub !string (((String.length !string) - 1)) (String.length !string - (((String.length !string) - 1))))) in ();
+        let number : string ref = ref ((String.sub (!string) (((String.length (!string)) - 1)) (String.length (!string) - (((String.length (!string)) - 1))))) in ();
         if ((Obj.magic (java_call_static "Integer.getInteger" (Obj.repr (!number)))) == (Obj.magic 0)) then begin
             ignore (self#setHardSale (false))
         end;
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         if (self#isHardSale ()) then begin
-            ignore ((self#logUtil)#putF ("Use Hard Coded Selling", (Obj.magic self), !commonStrings#cONSTRUCTOR))
+            ignore ((self#logUtil)#putF ("Use Hard Coded Selling", (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end else begin
-            ignore ((self#logUtil)#putF ("Don't Use Hard Coded Selling", (Obj.magic self), !commonStrings#cONSTRUCTOR))
+            ignore ((self#logUtil)#putF ("Don't Use Hard Coded Selling", (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end
       end
   end

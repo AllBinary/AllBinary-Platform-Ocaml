@@ -117,7 +117,7 @@ class persistentInputMapping ((name : string)) =
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#iNIT));
         (try
             ignore ((Obj.magic inputPersistance)#loadAll ((Obj.magic abeClientInformation)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e))));
             ignore ((Obj.magic inputPersistance)#deleteRecoreStore ((Obj.magic abeClientInformation)));
             (self#setDefault ((Obj.magic abeClientInformation)));
@@ -125,27 +125,27 @@ class persistentInputMapping ((name : string)) =
         end);
         let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic inputPersistance)#getList ()) :> BasicArrayList.basicArrayList)) in ();
         let totalMappedTo : int ref = ref (0) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let enumeration : java_enumeration ref = ref (((Obj.magic 0) :> java_enumeration)) in ();
         let mappedToInput : Input.input ref = ref (((Obj.magic 0) :> Input.input)) in ();
         let gameActionInput : Input.input ref = ref (((Obj.magic 0) :> Input.input)) in ();
         for index = 0 to !size - 1 do
-            hashtable := Obj.repr ((Obj.magic !list#objectArray.(index)));
-            enumeration := ((Obj.magic !hashtable)#keys ());
+            hashtable := Obj.repr ((Obj.magic (!list)#objectArray.(index)));
+            enumeration := ((Obj.magic (!hashtable))#keys ());
             while (enumerationUtil#hasMoreElements (!enumeration)) do
                 mappedToInput := (Obj.magic (enumerationUtil#nextElement (!enumeration)));
-                gameActionInput := (Obj.magic ((Obj.magic !hashtable)#get (!mappedToInput)));
+                gameActionInput := (Obj.magic ((Obj.magic (!hashtable))#get (!mappedToInput)));
                 totalMappedTo := !totalMappedTo + 1;
                 ignore ((self#getInputMapping ())#add (!gameActionInput, !mappedToInput))
             done
         done;
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("End - Total Loaded Keys Mapped: "));
-        ignore (!stringBuffer#appendint ((self#getTotalMapped ())));
-        ignore (!stringBuffer#append (" to: "));
-        ignore (!stringBuffer#appendint (!totalMappedTo));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), commonStrings#iNIT))
+        ignore ((!stringBuffer)#append ("End - Total Loaded Keys Mapped: "));
+        ignore ((!stringBuffer)#appendint ((self#getTotalMapped ())));
+        ignore ((!stringBuffer)#append (" to: "));
+        ignore ((!stringBuffer)#appendint (!totalMappedTo));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#iNIT))
         end [@@warning "-20"]
     
 

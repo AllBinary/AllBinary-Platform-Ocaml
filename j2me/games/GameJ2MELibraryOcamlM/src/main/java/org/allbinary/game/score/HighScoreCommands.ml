@@ -34,9 +34,9 @@ class highScoreCommands () =
 
     initializer
       begin
-        dISPLAY <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Scores", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        pERSONAL <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Personal", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        wORLD <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("World", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        dISPLAY <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Scores", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        pERSONAL <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Personal", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        wORLD <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("World", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
         ()
       end
   end [@@warning "-20"]

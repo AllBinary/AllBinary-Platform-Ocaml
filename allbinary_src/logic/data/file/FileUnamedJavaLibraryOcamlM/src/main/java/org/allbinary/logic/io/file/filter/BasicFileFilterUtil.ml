@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 let getInstance : 'return. string -> 'return = fun ((extension : string)) ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!vector#add (extension));
+        ignore ((!vector)#add (extension));
         let includeFileExtensionsBooleanFileVisitor : IncludeFileExtensionsBooleanFileVisitor.includeFileExtensionsBooleanFileVisitor ref = ref (((new IncludeFileExtensionsBooleanFileVisitor.includeFileExtensionsBooleanFileVisitor (!vector)) :> IncludeFileExtensionsBooleanFileVisitor.includeFileExtensionsBooleanFileVisitor)) in ();
         (Obj.magic ((Obj.magic (new VisitorFileFilter.visitorFileFilter ((!includeFileExtensionsBooleanFileVisitor : IncludeFileExtensionsBooleanFileVisitor.includeFileExtensionsBooleanFileVisitor :> VisitorInterface.visitorInterface))))))
         end

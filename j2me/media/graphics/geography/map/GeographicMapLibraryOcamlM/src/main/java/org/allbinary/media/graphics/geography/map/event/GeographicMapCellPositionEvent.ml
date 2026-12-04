@@ -56,10 +56,10 @@ class geographicMapCellPositionEvent ((anyType : Obj.t), (geographicMapCellPosit
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("CellPositionEvent: "));
-        ignore (!stringBuffer#append ("\nGeographicMapCellPosition: "));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((self#getGeographicMapCellPosition ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("CellPositionEvent: "));
+        ignore ((!stringBuffer)#append ("\nGeographicMapCellPosition: "));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((self#getGeographicMapCellPosition ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

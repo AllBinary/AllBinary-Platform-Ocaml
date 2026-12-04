@@ -42,13 +42,13 @@ class basicWeblisketSession (pageContext_arg) =
     method setRole : 'any1. 'any1 -> unit = fun (aRole) ->
         let aRole = Obj.repr aRole in
         begin
-        ignore ((Obj.magic session)#setAttribute ((java_string_of (Obj.repr (BasicUserRoleData.get_nAME ()))), (Obj.magic aRole)))
+        ignore ((Obj.magic session)#setAttribute ((BasicUserRoleData.get_nAME ()), (Obj.magic aRole)))
         end [@@warning "-20"]
     
 
     method getRole : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic ((Obj.magic session)#getAttribute ((java_string_of (Obj.repr (BasicUserRoleData.get_nAME ()))))))))
+        (Obj.magic ((Obj.magic ((Obj.magic session)#getAttribute ((BasicUserRoleData.get_nAME ()))))))
         end
     
 
@@ -157,7 +157,7 @@ class basicWeblisketSession (pageContext_arg) =
         begin
         ignore ((Obj.magic session)#removeAttribute ((WeblisketSessionData.get_aUTHENTICATED ())));
         ignore ((Obj.magic session)#removeAttribute ((WeblisketSessionData.get_tIMEOUT ())));
-        ignore ((Obj.magic session)#removeAttribute ((java_string_of (Obj.repr (BasicUserRoleData.get_nAME ())))));
+        ignore ((Obj.magic session)#removeAttribute ((BasicUserRoleData.get_nAME ())));
         ignore ((Obj.magic session)#removeAttribute ((UserData.get_uSERNAME ())))
         end
     
@@ -181,7 +181,7 @@ class basicWeblisketSession (pageContext_arg) =
         ();
         pageContext <- Obj.repr (pageContext_arg);
         let request : Obj.t ref = ref ((Obj.repr (Obj.magic (pageContext_arg#getRequest ())))) in ();
-        session <- Obj.repr (((Obj.magic !request)#getSession (true)))
+        session <- Obj.repr (((Obj.magic (!request))#getSession (true)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "BasicWeblisketSession" (fun arguments -> Obj.repr (new basicWeblisketSession (Obj.obj arguments)))

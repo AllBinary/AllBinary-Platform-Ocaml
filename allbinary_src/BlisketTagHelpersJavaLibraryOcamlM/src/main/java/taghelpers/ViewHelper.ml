@@ -61,7 +61,7 @@ class viewHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             (componentInterface#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to View: ") in ();
             if (componentInterface != (Obj.magic 0)) then begin
                 error := (!error ^ java_string_of (Obj.repr ((java_get_class (Obj.repr componentInterface)))))
@@ -80,7 +80,7 @@ class viewHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             raise (Failure (("Hmm: " ^ java_string_of (Obj.repr (((componentInterface#getTransformDocumentInterface ())#getDoc ()))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to View: ") in ();
             if (componentInterface != (Obj.magic 0)) then begin
                 error := (!error ^ java_string_of (Obj.repr ((java_get_class (Obj.repr componentInterface)))))

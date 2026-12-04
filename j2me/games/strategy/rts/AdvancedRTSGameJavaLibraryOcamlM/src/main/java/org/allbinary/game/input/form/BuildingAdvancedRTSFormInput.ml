@@ -38,9 +38,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface *)
 (* import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory *)
 
-class buildingAdvancedRTSFormInput ((groupInterface : Group.group array), (isUnitProducer : bool)) =
+class buildingAdvancedRTSFormInput ((groupInterface : Group.group array), (isUnitProducer_arg : bool)) =
   object (self)
-    inherit BuildingRTSFormInput.buildingRTSFormInput (groupInterface, isUnitProducer) as super
+    inherit BuildingRTSFormInput.buildingRTSFormInput (groupInterface, isUnitProducer_arg) as super
     val mutable atLeastOneHouseGameNotificationEvent : GameNotificationEvent.gameNotificationEvent = (Obj.magic 0)
     method atLeastOneHouseGameNotificationEvent = atLeastOneHouseGameNotificationEvent
     method set_atLeastOneHouseGameNotificationEvent value' = atLeastOneHouseGameNotificationEvent <- value'
@@ -55,8 +55,8 @@ class buildingAdvancedRTSFormInput ((groupInterface : Group.group array), (isUni
         begin
         ignore (super#setAllBinaryGameLayerManager ((Obj.magic allBinaryGameLayerManager)));
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic allBinaryGameLayerManager)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        ignore (atLeastOneHouseGameNotificationEvent#setBasicColorP ((!geographicMapInterface#getForegroundBasicColor ())))
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        ignore (atLeastOneHouseGameNotificationEvent#setBasicColorP (((!geographicMapInterface)#getForegroundBasicColor ())))
         end [@@warning "-7-20"]
     
 
@@ -78,8 +78,8 @@ class buildingAdvancedRTSFormInput ((groupInterface : Group.group array), (isUni
         try
         begin
         let advancedRTSPlayerLayerInterface : AdvancedRTSPlayerLayerInterface.advancedRTSPlayerLayerInterface ref = ref (((Obj.magic (Obj.magic rtsPlayerLayerInterface)) :> AdvancedRTSPlayerLayerInterface.advancedRTSPlayerLayerInterface)) in ();
-        let advancedPlayerOwnedRTSLayers : AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers ref = ref (((!advancedRTSPlayerLayerInterface#getAdvancedPlayerOwnedRTSLayers ()) :> AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers)) in ();
-        let totalHouses : int ref = ref (((!advancedPlayerOwnedRTSLayers#getHouseList ())#size ())) in ();
+        let advancedPlayerOwnedRTSLayers : AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers ref = ref ((((!advancedRTSPlayerLayerInterface)#getAdvancedPlayerOwnedRTSLayers ()) :> AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers)) in ();
+        let totalHouses : int ref = ref ((((!advancedPlayerOwnedRTSLayers)#getHouseList ())#size ())) in ();
         if ((!totalHouses < 1) && ((((Obj.magic layerInterface)#getName ())#indexOf (" House")) < 0)) then begin
             ignore ((Obj.magic rtsPlayerLayerInterface)#add ((ErrorSound.getInstance ())));
             if (not ((Obj.magic rtsPlayerLayerInterface)#implmentsArtificialIntelligenceCompositeInterface ())) then begin
@@ -112,7 +112,7 @@ class buildingAdvancedRTSFormInput ((groupInterface : Group.group array), (isUni
         ();
         (* super(...) is the inherit clause *) ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        atLeastOneHouseGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), "Build At Least One House First", ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE))
+        atLeastOneHouseGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), "Build At Least One House First", ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), (!basicColorFactory)#wHITE, (BooleanFactory.getInstance ())#fALSE))
       end
   end
 let () = java_register_constructor "BuildingAdvancedRTSFormInput" (fun arguments -> Obj.repr (new buildingAdvancedRTSFormInput (Obj.obj arguments)))

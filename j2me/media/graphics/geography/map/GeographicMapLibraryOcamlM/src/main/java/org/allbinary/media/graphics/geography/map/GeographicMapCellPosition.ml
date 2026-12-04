@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.GPoint *)
 (* import org.allbinary.graphics.PointFactory *)
 
-class geographicMapCellPosition ((column : int), (row : int), (columns : int), (rows : int), (width : int), (height : int)) =
+class geographicMapCellPosition ((column_arg : int), (row_arg : int), (columns : int), (rows : int), (width : int), (height : int)) =
   object (self)
-    inherit CellPosition.cellPosition (column, row, columns, rows)
+    inherit CellPosition.cellPosition (column_arg, row_arg, columns, rows)
     val mutable point : GPoint.gPoint = (Obj.magic 0)
     method point = point
     method set_point value' = point <- value'
@@ -60,8 +60,8 @@ class geographicMapCellPosition ((column : int), (row : int), (columns : int), (
         let x : int ref = ref (((self#getColumn ()) * width)) in ();
         let y : int ref = ref (((self#getRow ()) * height)) in ();
         let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
-        point <- (!pointFactory#createXY (!x, !y));
-        midPoint <- (!pointFactory#createXY ((!x + ((width asr 1))), (!y + ((height asr 1)))))
+        point <- ((!pointFactory)#createXY (!x, !y));
+        midPoint <- ((!pointFactory)#createXY ((!x + ((width asr 1))), (!y + ((height asr 1)))))
       end
   end
 let () = java_register_constructor "GeographicMapCellPosition" (fun arguments -> Obj.repr (new geographicMapCellPosition (Obj.obj arguments)))

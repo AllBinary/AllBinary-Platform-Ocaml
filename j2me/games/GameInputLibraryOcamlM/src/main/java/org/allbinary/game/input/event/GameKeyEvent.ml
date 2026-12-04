@@ -70,9 +70,9 @@ class gameKeyEvent ((anyType : Obj.t), (sourceId_arg : int), (originalKey_arg : 
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("\nKey: "));
-        ignore (!stringBuffer#appendint ((self#getKey ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("\nKey: "));
+        ignore ((!stringBuffer)#appendint ((self#getKey ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

@@ -39,15 +39,15 @@ class gameInitializationUtil () =
         let gameInitializationInterfaceFactoryInterface = Obj.repr gameInitializationInterfaceFactoryInterface in
         begin
         let mainFeatureFactory : MainFeatureFactory.mainFeatureFactory ref = ref (((MainFeatureFactory.getInstance ()) :> MainFeatureFactory.mainFeatureFactory)) in ();
-        if ((ChangedGameFeatureListener.getInstance ())#isChangedFeature (!mainFeatureFactory#sTATIC)) then begin
+        if ((ChangedGameFeatureListener.getInstance ())#isChangedFeature ((!mainFeatureFactory)#sTATIC)) then begin
             let gameInitializationInterface : GameInitializationInterface.gameInitializationInterface ref = ref ((((Obj.magic gameInitializationInterfaceFactoryInterface)#getInstance ()) :> GameInitializationInterface.gameInitializationInterface)) in ();
             let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-            if (!features#isFeature (!mainFeatureFactory#lOAD_ALL)) then begin
+            if ((!features)#isFeature ((!mainFeatureFactory)#lOAD_ALL)) then begin
                 (self#initGame ((Obj.magic abeClientInformation), (Obj.magic canvas), (Obj.magic gameInitializationInterfaceFactoryInterface)))
-            end else if (!features#isFeature (!mainFeatureFactory#lOAD_ONDEMAND)) then begin
+            end else if ((!features)#isFeature ((!mainFeatureFactory)#lOAD_ONDEMAND)) then begin
                 let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-                ignore (!gameInitializationInterface#init ((Obj.magic abeClientInformation), ((Obj.magic canvas)#getCustomCommandListener ()), (!resourceLoadingLevelFactory#lOAD_EARLY#getLevel ())));
-                ignore (eVENT#setResourceLoadingLevel (!resourceLoadingLevelFactory#lOAD_EARLY))
+                ignore ((!gameInitializationInterface)#init ((Obj.magic abeClientInformation), ((Obj.magic canvas)#getCustomCommandListener ()), ((!resourceLoadingLevelFactory)#lOAD_EARLY#getLevel ())));
+                ignore (eVENT#setResourceLoadingLevel ((!resourceLoadingLevelFactory)#lOAD_EARLY))
             end else begin
                 raise (Failure ("No Loading Feature Available"))
             end;
@@ -64,8 +64,8 @@ class gameInitializationUtil () =
         if ((ChangedGameFeatureListener.getInstance ())#isChangedFeature ((MainFeatureFactory.getInstance ())#sTATIC)) then begin
             let gameInitializationInterface : GameInitializationInterface.gameInitializationInterface ref = ref ((((Obj.magic gameInitializationInterfaceFactoryInterface)#getInstance ()) :> GameInitializationInterface.gameInitializationInterface)) in ();
             let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-            ignore (!gameInitializationInterface#init ((Obj.magic abeClientInformation), ((Obj.magic canvas)#getCustomCommandListener ()), (!resourceLoadingLevelFactory#lOAD_ALL#getLevel ())));
-            ignore (eVENT#setResourceLoadingLevel (!resourceLoadingLevelFactory#lOAD_ALL));
+            ignore ((!gameInitializationInterface)#init ((Obj.magic abeClientInformation), ((Obj.magic canvas)#getCustomCommandListener ()), ((!resourceLoadingLevelFactory)#lOAD_ALL#getLevel ())));
+            ignore (eVENT#setResourceLoadingLevel ((!resourceLoadingLevelFactory)#lOAD_ALL));
             ignore ((GameInitializedEventHandler.getInstance ())#fireEvent (eVENT));
             ignore ((ChangedGameFeatureListener.getInstance ())#remove ((MainFeatureFactory.getInstance ())#sTATIC))
         end

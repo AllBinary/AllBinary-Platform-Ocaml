@@ -54,19 +54,19 @@ class remoteHighScoresSubmissionProcessor () =
             let gameInfoData : GameInfoData.gameInfoData ref = ref (((GameInfoData.getInstance ()) :> GameInfoData.gameInfoData)) in ();
             let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic abeClientInformation)#toHashtable ()))) in ();
             ignore ((HashtableUtil.getInstance ())#putAll ((((Obj.magic highScore)#getGameInfo ())#toHashtable ()), (Obj.magic !hashtable)));
-            ignore ((Obj.magic !hashtable)#put ((RemoteHighScoresData.getInstance ())#cUSTOMER_USER_NAME, "None"));
-            ignore ((Obj.magic !hashtable)#put ((RemoteHighScoresData.getInstance ())#dISPLAY_NAME, ((Obj.magic highScore)#getName ())));
-            ignore ((Obj.magic !hashtable)#put (!gameInfoData#sOFTWARE_INFORMATION, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getSoftwareInformation ())))));
-            ignore ((Obj.magic !hashtable)#put ((Obj.magic (Obj.magic remoteHighScores))#aSCENDING, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getAscending ())))));
+            ignore ((Obj.magic (!hashtable))#put ((RemoteHighScoresData.getInstance ())#cUSTOMER_USER_NAME, "None"));
+            ignore ((Obj.magic (!hashtable))#put ((RemoteHighScoresData.getInstance ())#dISPLAY_NAME, ((Obj.magic highScore)#getName ())));
+            ignore ((Obj.magic (!hashtable))#put ((!gameInfoData)#sOFTWARE_INFORMATION, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getSoftwareInformation ())))));
+            ignore ((Obj.magic (!hashtable))#put ((Obj.magic (Obj.magic remoteHighScores))#aSCENDING, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getAscending ())))));
             let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-            ignore ((Obj.magic !hashtable)#put (!displayInfoSingleton#oRIENTATION, ((BooleanFactory.getInstance ())#toStringb ((!displayInfoSingleton#isPortrait ())))));
-            ignore ((Obj.magic !hashtable)#put ((RemoteHighScoresData.getInstance ())#gAME_CONFIGURATION, (java_string_of (Obj.repr (GameConfigurationCentral.getInstance ())))));
-            ignore ((Obj.magic !hashtable)#put ((RemoteHighScoresData.getInstance ())#sCORE, (string_of_int (((Obj.magic highScore)#getScore ())))));
+            ignore ((Obj.magic (!hashtable))#put ((!displayInfoSingleton)#oRIENTATION, ((BooleanFactory.getInstance ())#toStringb (((!displayInfoSingleton)#isPortrait ())))));
+            ignore ((Obj.magic (!hashtable))#put ((RemoteHighScoresData.getInstance ())#gAME_CONFIGURATION, (java_string_of (Obj.repr (GameConfigurationCentral.getInstance ())))));
+            ignore ((Obj.magic (!hashtable))#put ((RemoteHighScoresData.getInstance ())#sCORE, (string_of_int (((Obj.magic highScore)#getScore ())))));
             if (XmlRpcAbeClient.get_isOnline ()) then begin
-                let resultHashtable : Obj.t ref = ref ((Obj.repr (Obj.magic ((new XmlRpcRemoteHighScoresClient.xmlRpcRemoteHighScoresClient ((Obj.magic abeClientInformation), "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process"))#get ((Obj.magic !hashtable), noCrypt))))) in ();
+                let resultHashtable : Obj.t ref = ref ((Obj.repr (Obj.magic ((new XmlRpcRemoteHighScoresClient.xmlRpcRemoteHighScoresClient ((Obj.magic abeClientInformation), "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process"))#get_j2 ((Obj.magic !hashtable), noCrypt))))) in ();
                 ignore ((Obj.magic remoteHighScores)#update ((Obj.magic !resultHashtable)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#pROCESS, e))
         end)
         end [@@warning "-20"]

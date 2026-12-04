@@ -34,9 +34,9 @@ class emailServerConfigurationMapping ((emailServerConfigurationInterface_arg : 
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((EmailServerConfigurationData.get_sERVER ()), (emailServerConfigurationInterface#getSmtpServer ())));
-        ignore (!hashMap#put ((EmailServerConfigurationData.get_aCCOUNT ()), (emailServerConfigurationInterface#getAccountName ())));
-        ignore (!hashMap#put ((EmailServerConfigurationData.get_pASSWORD ()), (emailServerConfigurationInterface#getPassword ())));
+        ignore ((!hashMap)#put ((EmailServerConfigurationData.get_sERVER ()), (emailServerConfigurationInterface#getSmtpServer ())));
+        ignore ((!hashMap)#put ((EmailServerConfigurationData.get_aCCOUNT ()), (emailServerConfigurationInterface#getAccountName ())));
+        ignore ((!hashMap)#put ((EmailServerConfigurationData.get_pASSWORD ()), (emailServerConfigurationInterface#getPassword ())));
         (!hashMap :> java_hash_map)
         end
     
@@ -50,7 +50,7 @@ class emailServerConfigurationMapping ((emailServerConfigurationInterface_arg : 
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!vector#add ((emailServerConfigurationInterface#getSmtpServer ())));
+        ignore ((!vector)#add ((emailServerConfigurationInterface#getSmtpServer ())));
         (Obj.magic (!vector))
         end
 

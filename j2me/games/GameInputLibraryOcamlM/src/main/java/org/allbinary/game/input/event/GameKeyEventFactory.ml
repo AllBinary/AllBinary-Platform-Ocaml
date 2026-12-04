@@ -56,7 +56,7 @@ class gameKeyEventFactory () =
         while ((index := !index - 1; !index) >= 0) do
             let index2 : int ref = ref (!size) in ();
             while ((index2 := !index2 - 1; !index2) >= 0) do
-                aRRAY.(!index).(!index2) <- (GameKeyEvent.createEvent (!nullUtil#nULL_OBJECT, !index, !index2))
+                aRRAY.(!index).(!index2) <- (GameKeyEvent.createEvent ((!nullUtil)#nULL_OBJECT, !index, !index2))
             done
         done
         end

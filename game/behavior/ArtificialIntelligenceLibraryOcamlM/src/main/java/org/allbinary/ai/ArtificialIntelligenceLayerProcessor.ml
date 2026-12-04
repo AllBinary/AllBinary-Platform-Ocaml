@@ -32,7 +32,7 @@ class artificialIntelligenceLayerProcessor () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let artificialIntelligenceCompositeInterface : ArtificialIntelligenceCompositeInterface.artificialIntelligenceCompositeInterface ref = ref (((Obj.magic (Obj.magic layerInterface)) :> ArtificialIntelligenceCompositeInterface.artificialIntelligenceCompositeInterface)) in ();
-        ignore ((!artificialIntelligenceCompositeInterface#getArtificialIntelligenceInterface ())#processAI ((Obj.magic allBinaryLayerManager)))
+        ignore (((!artificialIntelligenceCompositeInterface)#getArtificialIntelligenceInterface ())#processAI ((Obj.magic allBinaryLayerManager)))
         end [@@warning "-7-20"]
     
 

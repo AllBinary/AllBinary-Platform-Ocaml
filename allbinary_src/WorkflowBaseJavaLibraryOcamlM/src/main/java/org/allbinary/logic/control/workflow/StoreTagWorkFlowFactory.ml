@@ -50,12 +50,12 @@ class storeTagWorkFlowFactory () =
             let workFlowClassName : string ref = ref ((Obj.magic (propertiesHashMap#get ((DynamicObjectData.get_nAME ()))))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Creating WorkFlow: "));
-                ignore (!stringBuffer#append (!workFlowClassName));
-                ignore (!stringBuffer#append ("->"));
-                ignore (!stringBuffer#append ((java_get_class (Obj.repr (Obj.magic (get_instance ()))))));
+                ignore ((!stringBuffer)#append ("Creating WorkFlow: "));
+                ignore ((!stringBuffer)#append (!workFlowClassName));
+                ignore ((!stringBuffer)#append ("->"));
+                ignore ((!stringBuffer)#append ((java_get_class (Obj.repr (Obj.magic (get_instance ()))))));
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#gET_INSTANCE))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
             end;
             let params : Obj.t array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
             let classes : string array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
@@ -64,16 +64,16 @@ class storeTagWorkFlowFactory () =
             !params.(0) <- (Obj.repr ((Obj.magic propertiesHashMap)));
             !params.(1) <- (Obj.repr ((Obj.magic (Obj.magic pageContext))));
             (Obj.magic ((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !workFlowClassName, !classes, !params)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let workFlowClassName : string ref = ref ((Obj.magic (propertiesHashMap#get ((DynamicObjectData.get_nAME ()))))) in ();
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Error Creating WorkFlow: "));
-                ignore (!stringBuffer#append (!workFlowClassName));
-                ignore (!stringBuffer#append ("->"));
-                ignore (!stringBuffer#append ((java_get_class (Obj.repr (Obj.magic (get_instance ()))))));
+                ignore ((!stringBuffer)#append ("Error Creating WorkFlow: "));
+                ignore ((!stringBuffer)#append (!workFlowClassName));
+                ignore ((!stringBuffer)#append ("->"));
+                ignore ((!stringBuffer)#append ((java_get_class (Obj.repr (Obj.magic (get_instance ()))))));
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)

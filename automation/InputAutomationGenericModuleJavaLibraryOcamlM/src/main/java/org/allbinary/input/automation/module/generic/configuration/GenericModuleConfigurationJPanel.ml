@@ -168,8 +168,8 @@ class genericModuleConfigurationJPanel () =
         ignore ((Obj.magic newProfileNameJLabel)#setText ("New Profile Name"));
         let newProfileJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic newProfileJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic newProfileJDialog)#getContentPane ())#setLayout ((Obj.magic !newProfileJDialogLayout)));
-        ignore ((Obj.magic !newProfileJDialogLayout)#setHorizontalGroup ((((Obj.magic !newProfileJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !newProfileJDialogLayout)#createSequentialGroup ())#addGroup ((((((Obj.magic !newProfileJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !newProfileJDialogLayout)#createSequentialGroup ())#addGap (80, 80, 80))#addComponent ((Obj.magic newProfileNameJLabel)))))#addGroup (((((Obj.magic !newProfileJDialogLayout)#createSequentialGroup ())#addGap (30, 30, 30))#addComponent ((Obj.magic newProfileNameJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 180, (GroupLayout.get_pREFERRED_SIZE ())))))#addGroup (((((Obj.magic !newProfileJDialogLayout)#createSequentialGroup ())#addGap (100, 100, 100))#addComponent ((Obj.magic okNewProfileJButton)))))))#addContainerGap (35, 32767))))));
-        ignore ((Obj.magic !newProfileJDialogLayout)#setVerticalGroup ((((Obj.magic !newProfileJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((Obj.magic !newProfileJDialogLayout)#createSequentialGroup ())#addGap (10, 10, 10))#addComponent ((Obj.magic newProfileNameJLabel)))#addGap (16, 16, 16))#addComponent ((Obj.magic newProfileNameJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addGap (20, 20, 20))#addComponent ((Obj.magic okNewProfileJButton)))))));
+        ignore ((Obj.magic (!newProfileJDialogLayout))#setHorizontalGroup ((((Obj.magic (!newProfileJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!newProfileJDialogLayout))#createSequentialGroup ())#addGroup ((((((Obj.magic (!newProfileJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!newProfileJDialogLayout))#createSequentialGroup ())#addGap (80, 80, 80))#addComponent ((Obj.magic newProfileNameJLabel)))))#addGroup (((((Obj.magic (!newProfileJDialogLayout))#createSequentialGroup ())#addGap (30, 30, 30))#addComponent ((Obj.magic newProfileNameJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 180, (GroupLayout.get_pREFERRED_SIZE ())))))#addGroup (((((Obj.magic (!newProfileJDialogLayout))#createSequentialGroup ())#addGap (100, 100, 100))#addComponent ((Obj.magic okNewProfileJButton)))))))#addContainerGap (35, 32767))))));
+        ignore ((Obj.magic (!newProfileJDialogLayout))#setVerticalGroup ((((Obj.magic (!newProfileJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((Obj.magic (!newProfileJDialogLayout))#createSequentialGroup ())#addGap (10, 10, 10))#addComponent ((Obj.magic newProfileNameJLabel)))#addGap (16, 16, 16))#addComponent ((Obj.magic newProfileNameJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addGap (20, 20, 20))#addComponent ((Obj.magic okNewProfileJButton)))))));
         ignore (self#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore (self#setMinimumSize ((new Dimension.dimension (400, 300))));
         ignore (self#setPreferredSize ((new Dimension.dimension (700, 700))));
@@ -275,17 +275,17 @@ class genericModuleConfigurationJPanel () =
         ignore ((Obj.magic jLabel3)#setToolTipText ("Turns on/off various extended image processing"));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
         ignore ((Obj.magic jPanel1)#setLayout ((Obj.magic !jPanel1Layout)));
-        ignore ((Obj.magic !jPanel1Layout)#setHorizontalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addGroup ((((((((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic screenCaptureJRadioButton)))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic savedCaptureJRadioButton)))#addComponent ((Obj.magic captureMotionAnalysisJCheckBox)))#addComponent ((Obj.magic captureComparisonJCheckBox)))#addComponent ((Obj.magic jLabel3)))))#addContainerGap (22, 32767))))));
-        ignore ((Obj.magic !jPanel1Layout)#setVerticalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((((((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel2)))#addGap (7, 7, 7))#addComponent ((Obj.magic screenCaptureJRadioButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic savedCaptureJRadioButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel3)))#addGap (7, 7, 7))#addComponent ((Obj.magic captureComparisonJCheckBox)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic captureMotionAnalysisJCheckBox)))#addContainerGap (106, 32767))))));
+        ignore ((Obj.magic (!jPanel1Layout))#setHorizontalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addGroup ((((((((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic screenCaptureJRadioButton)))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic savedCaptureJRadioButton)))#addComponent ((Obj.magic captureMotionAnalysisJCheckBox)))#addComponent ((Obj.magic captureComparisonJCheckBox)))#addComponent ((Obj.magic jLabel3)))))#addContainerGap (22, 32767))))));
+        ignore ((Obj.magic (!jPanel1Layout))#setVerticalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((((((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel2)))#addGap (7, 7, 7))#addComponent ((Obj.magic screenCaptureJRadioButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic savedCaptureJRadioButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel3)))#addGap (7, 7, 7))#addComponent ((Obj.magic captureComparisonJCheckBox)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic captureMotionAnalysisJCheckBox)))#addContainerGap (106, 32767))))));
         let genericProfilesJPanelLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic genericProfilesJPanel))))) in ();
         ignore ((Obj.magic genericProfilesJPanel)#setLayout ((Obj.magic !genericProfilesJPanelLayout)));
-        ignore ((Obj.magic !genericProfilesJPanelLayout)#setHorizontalGroup ((((Obj.magic !genericProfilesJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !genericProfilesJPanelLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !genericProfilesJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !genericProfilesJPanelLayout)#createSequentialGroup ())#addComponent ((Obj.magic newProfileJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic deleteProfileJButton)))))#addGroup ((((((Obj.magic !genericProfilesJPanelLayout)#createSequentialGroup ())#addComponent ((Obj.magic genericProfilesJScrollPane), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_dEFAULT_SIZE ()), 119, 32767))))))#addContainerGap ())))));
-        ignore ((Obj.magic !genericProfilesJPanelLayout)#setVerticalGroup ((((Obj.magic !genericProfilesJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !genericProfilesJPanelLayout)#createSequentialGroup ())#addGroup (((((Obj.magic !genericProfilesJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic newProfileJButton)))#addComponent ((Obj.magic deleteProfileJButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !genericProfilesJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_dEFAULT_SIZE ()), 246, 32767))#addComponent ((Obj.magic genericProfilesJScrollPane), (GroupLayout.get_dEFAULT_SIZE ()), 246, 32767))))))));
+        ignore ((Obj.magic (!genericProfilesJPanelLayout))#setHorizontalGroup ((((Obj.magic (!genericProfilesJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!genericProfilesJPanelLayout))#createSequentialGroup ())#addGroup (((((Obj.magic (!genericProfilesJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic (!genericProfilesJPanelLayout))#createSequentialGroup ())#addComponent ((Obj.magic newProfileJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic deleteProfileJButton)))))#addGroup ((((((Obj.magic (!genericProfilesJPanelLayout))#createSequentialGroup ())#addComponent ((Obj.magic genericProfilesJScrollPane), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_dEFAULT_SIZE ()), 119, 32767))))))#addContainerGap ())))));
+        ignore ((Obj.magic (!genericProfilesJPanelLayout))#setVerticalGroup ((((Obj.magic (!genericProfilesJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic (!genericProfilesJPanelLayout))#createSequentialGroup ())#addGroup (((((Obj.magic (!genericProfilesJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic newProfileJButton)))#addComponent ((Obj.magic deleteProfileJButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!genericProfilesJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_dEFAULT_SIZE ()), 246, 32767))#addComponent ((Obj.magic genericProfilesJScrollPane), (GroupLayout.get_dEFAULT_SIZE ()), 246, 32767))))))));
         ignore ((Obj.magic genericJTabbedPane)#addTab ("Profiles", (Obj.magic genericProfilesJPanel)));
         let blankGenericProfileActionsJPanelLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic blankGenericProfileActionsJPanel))))) in ();
         ignore ((Obj.magic blankGenericProfileActionsJPanel)#setLayout ((Obj.magic !blankGenericProfileActionsJPanelLayout)));
-        ignore ((Obj.magic !blankGenericProfileActionsJPanelLayout)#setHorizontalGroup ((((Obj.magic !blankGenericProfileActionsJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 395, 32767))));
-        ignore ((Obj.magic !blankGenericProfileActionsJPanelLayout)#setVerticalGroup ((((Obj.magic !blankGenericProfileActionsJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 275, 32767))));
+        ignore ((Obj.magic (!blankGenericProfileActionsJPanelLayout))#setHorizontalGroup ((((Obj.magic (!blankGenericProfileActionsJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 395, 32767))));
+        ignore ((Obj.magic (!blankGenericProfileActionsJPanelLayout))#setVerticalGroup ((((Obj.magic (!blankGenericProfileActionsJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 275, 32767))));
         ignore ((Obj.magic genericJTabbedPane)#addTab ("Actions", (Obj.magic blankGenericProfileActionsJPanel)));
         ignore (self#add ((Obj.magic genericJTabbedPane)))
         end [@@warning "-7"]
@@ -301,7 +301,7 @@ class genericModuleConfigurationJPanel () =
                 ignore ((Obj.magic screenCaptureJRadioButton)#setSelected (false));
                 ignore ((self#getGenericProfiles ())#save ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "savedCaptureJRadioButtonActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -317,7 +317,7 @@ class genericModuleConfigurationJPanel () =
                 ignore ((Obj.magic savedCaptureJRadioButton)#setSelected (false));
                 ignore ((self#getGenericProfiles ())#save ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "screenCaptureJRadioButtonActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -332,7 +332,7 @@ class genericModuleConfigurationJPanel () =
                 ignore ((self#getSelectedGenericProfile ())#remove ((GenericProfileDataWorkerType.get_mOTION ())))
             end;
             ignore ((self#getGenericProfiles ())#save ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "captureComparisonJCheckBoxActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -347,7 +347,7 @@ class genericModuleConfigurationJPanel () =
                 ignore ((self#getSelectedGenericProfile ())#remove ((GenericProfileDataWorkerType.get_cOMPARISON ())))
             end;
             ignore ((self#getGenericProfiles ())#save ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "captureComparisonJCheckBoxActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -360,11 +360,11 @@ class genericModuleConfigurationJPanel () =
             let genericProfileActionsJPanel : GenericProfileActionsJPanel.genericProfileActionsJPanel ref = ref (((new GenericProfileActionsJPanel.genericProfileActionsJPanel ()) :> GenericProfileActionsJPanel.genericProfileActionsJPanel)) in ();
             (self#setSelectedGenericProfile (((self#getGenericProfiles ())#get (profileNameString))));
             ignore ((self#getSelectedGenericProfile ())#setGenericProfileActions ((new GenericProfileActions.genericProfileActions (!genericProfileActionsJPanel, profileNameString))));
-            ignore (!genericProfileActionsJPanel#setGenericProfileActions (((self#getSelectedGenericProfile ())#getGenericProfileActions ())));
-            ignore (!genericProfileActionsJPanel#selectFirstElement ());
+            ignore ((!genericProfileActionsJPanel)#setGenericProfileActions (((self#getSelectedGenericProfile ())#getGenericProfileActions ())));
+            ignore ((!genericProfileActionsJPanel)#selectFirstElement ());
             let layout : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getBlankGenericProfileActionsJPanel ())#getLayout ())))) in ();
-            ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 395, 32767))#addComponent (!genericProfileActionsJPanel, (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
-            ignore ((Obj.magic !layout)#setVerticalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 256, 32767))#addComponent (!genericProfileActionsJPanel, (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
+            ignore ((Obj.magic (!layout))#setHorizontalGroup (((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 395, 32767))#addComponent (!genericProfileActionsJPanel, (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
+            ignore ((Obj.magic (!layout))#setVerticalGroup (((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 256, 32767))#addComponent (!genericProfileActionsJPanel, (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
             (self#updateProfileOptions ());
             ignore ((Obj.magic logUtil)#putF ("Setting Configuration Profile JPanel", (Obj.magic self), "updateProfileUI"))
         end else begin
@@ -387,15 +387,15 @@ class genericModuleConfigurationJPanel () =
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "updateProfileOptions"));
         let genericProfile : GenericProfile.genericProfile ref = ref (((self#getSelectedGenericProfile ()) :> GenericProfile.genericProfile)) in ();
-        let vector : BasicArrayList.basicArrayList ref = ref (((!genericProfile#getGenericProfileDataWorkerTypeVector ()) :> BasicArrayList.basicArrayList)) in ();
+        let vector : BasicArrayList.basicArrayList ref = ref ((((!genericProfile)#getGenericProfileDataWorkerTypeVector ()) :> BasicArrayList.basicArrayList)) in ();
         ignore ((Obj.magic screenCaptureJRadioButton)#setSelected (false));
         ignore ((Obj.magic savedCaptureJRadioButton)#setSelected (false));
         ignore ((Obj.magic captureComparisonJCheckBox)#setSelected (false));
         ignore ((Obj.magic captureMotionAnalysisJCheckBox)#setSelected (false));
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let genericProfileDataWorkerType : GenericProfileDataWorkerType.genericProfileDataWorkerType ref = ref (((Obj.magic (!vector#get (index))) :> GenericProfileDataWorkerType.genericProfileDataWorkerType)) in ();
-            ignore ((Obj.magic logUtil)#putF ((((!genericProfile#getName ()) ^ " has GenericProfileDataWorkerType: ") ^ (java_string_of (Obj.repr !genericProfileDataWorkerType))), (Obj.magic self), "updateProfileOptions"));
+            let genericProfileDataWorkerType : GenericProfileDataWorkerType.genericProfileDataWorkerType ref = ref (((Obj.magic ((!vector)#get (index))) :> GenericProfileDataWorkerType.genericProfileDataWorkerType)) in ();
+            ignore ((Obj.magic logUtil)#putF (((((!genericProfile)#getName ()) ^ " has GenericProfileDataWorkerType: ") ^ (java_string_of (Obj.repr (!genericProfileDataWorkerType)))), (Obj.magic self), "updateProfileOptions"));
             if ((Obj.repr !genericProfileDataWorkerType) == (Obj.repr (GenericProfileDataWorkerType.get_sCREEN_CAPTURE ()))) then begin
                 ignore ((Obj.magic logUtil)#putF ("Screen Capture Selected", (Obj.magic self), "updateProfileOptions"));
                 ignore ((Obj.magic screenCaptureJRadioButton)#setSelected (true))
@@ -462,7 +462,7 @@ class genericModuleConfigurationJPanel () =
         (try
             let profileNameString : string ref = ref ((Obj.magic ((Obj.magic genericProfilesJList)#getSelectedValue ()))) in ();
             (self#updateProfileUI (!profileNameString))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "genericProfilesJListValueChanged", e))
         end)
         end [@@warning "-7-20"]
@@ -472,12 +472,12 @@ class genericModuleConfigurationJPanel () =
         begin
         (try
             let anyType : Obj.t array ref = ref (((Obj.magic genericProfilesJList)#getSelectedValues ())) in ();
-            for index = 0 to (Array.length !anyType) - 1 do
+            for index = 0 to (Array.length (!anyType)) - 1 do
                 let nextSelectedValueString : string ref = ref ((Obj.magic !anyType.(index))) in ();
                 ignore ((self#getGenericProfiles ())#remove (!nextSelectedValueString))
             done;
             (self#selectFirstElement ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "deleteProfileJButtonActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -492,7 +492,7 @@ class genericModuleConfigurationJPanel () =
             ignore ((Obj.magic genericProfilesJList)#setSelectedValue (!newProfileName, true));
             ignore ((Obj.magic newProfileJDialog)#setVisible (false));
             (self#updateProfileUI (!newProfileName))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "okNewProfileJButtonActionPerformed", e))
         end)
         end [@@warning "-7-20"]

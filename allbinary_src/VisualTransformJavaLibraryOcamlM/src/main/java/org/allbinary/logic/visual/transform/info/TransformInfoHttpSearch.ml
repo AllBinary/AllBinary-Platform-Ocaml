@@ -27,18 +27,18 @@ open Allbinary_java [@@warning "-33"]
 
 class transformInfoHttpSearch ((searchRequest : SearchRequest.searchRequest)) =
   object (self)
-    inherit TransformInfoHttp.transformInfoHttp ((searchRequest#getPropertiesHashMap ()), (searchRequest#getPageContext ()))
+    inherit TransformInfoHttp.transformInfoHttp (TransformInfoHttp.jskip_transformInfoHttp := true; Obj.magic (0))
     
     
 
     method getPath () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
-        ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
-        ignore (!stringBuffer#append ((self#getStoreName ())));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((URLGLOBALS.getMainPath ())));
+        ignore ((!stringBuffer)#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
+        ignore ((!stringBuffer)#append ((self#getStoreName ())));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 
@@ -61,6 +61,7 @@ class transformInfoHttpSearch ((searchRequest : SearchRequest.searchRequest)) =
 
     initializer
       begin
+        ignore (TransformInfoHttp.jinit_transformInfoHttp_2 (Obj.repr self) (Obj.magic ((searchRequest#getPropertiesHashMap ()), (searchRequest#getPageContext ()))));
         ();
         (* super(...) is the inherit clause *) ();
         if (((searchRequest#getStoreFront ())#getName ()) <> (Obj.magic 0)) then begin

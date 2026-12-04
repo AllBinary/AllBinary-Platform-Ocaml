@@ -133,11 +133,11 @@ class tableTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getTagHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("drop", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to drop table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#dROP, e))
@@ -151,11 +151,11 @@ class tableTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getTagHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("create", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to create table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "create()", e))
@@ -169,11 +169,11 @@ class tableTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getTagHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("restore", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to restore backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "restore()", e))
@@ -187,11 +187,11 @@ class tableTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getTagHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("backup", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to make backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "backup()", e))
@@ -205,10 +205,10 @@ class tableTag () =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr requestObject))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("insert", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (requestObject, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (requestObject, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to insert") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "insert()", e))
@@ -222,10 +222,10 @@ class tableTag () =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr requestObject))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ((Obj.magic commonStrings)#delete, (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (requestObject, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (requestObject, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to delete") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
@@ -239,10 +239,10 @@ class tableTag () =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr requestObject))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("update", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (requestObject, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (requestObject, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to update") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
@@ -259,11 +259,11 @@ class tableTag () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#pageContext)#getRequest ())))) in ();
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("TableTag Helper: "));
-                ignore (!stringBuffer#append ((java_get_class (Obj.repr (self#getTagHelperFactoryInterface ())))));
-                ignore (!stringBuffer#append (" Request URI: "));
-                ignore (!stringBuffer#append (((Obj.magic !request)#getRequestURI ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#tagStrings)#dO_START_TAG))
+                ignore ((!stringBuffer)#append ("TableTag Helper: "));
+                ignore ((!stringBuffer)#append ((java_get_class (Obj.repr (self#getTagHelperFactoryInterface ())))));
+                ignore ((!stringBuffer)#append (" Request URI: "));
+                ignore ((!stringBuffer)#append (((Obj.magic (!request))#getRequestURI ())));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#tagStrings)#dO_START_TAG))
             end;
             if ((self#getTagRequestHelperFactoryInterface ()) != (Obj.magic 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
@@ -334,7 +334,7 @@ class tableTag () =
                 end
             end;
             eVAL_BODY_INCLUDE
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

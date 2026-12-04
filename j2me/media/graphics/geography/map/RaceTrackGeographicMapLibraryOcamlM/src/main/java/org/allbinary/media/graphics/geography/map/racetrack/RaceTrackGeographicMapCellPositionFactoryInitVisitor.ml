@@ -29,7 +29,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface *)
 (* import org.allbinary.string.CommonSeps *)
 
-class raceTrackGeographicMapCellPositionFactoryInitVisitor (pathFindingInfoFactory_arg, (geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap), (pathFindingInfo_arg : PathFindingInfo.pathFindingInfo), (mapArray_arg : int array array)) =
+class raceTrackGeographicMapCellPositionFactoryInitVisitor (jcaptured : (string * Obj.t) list) (pathFindingInfoFactory_arg, (geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap), (pathFindingInfo_arg : PathFindingInfo.pathFindingInfo), (mapArray_arg : int array array)) =
   object (self)
     val mutable startLineId : int = 0
     method startLineId = startLineId
@@ -73,14 +73,14 @@ class raceTrackGeographicMapCellPositionFactoryInitVisitor (pathFindingInfoFacto
             end;
             let raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref (((geographicMapInterface#getGeographicMapCellTypeFactory ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
             let geographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref (((GeographicMapCellTypeFactory.getInstance ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
-            if (!raceTrackGeographicMapCellTypeFactory#isPath ((!geographicMapCellTypeFactory#get (!geographicCellType)))) then begin
+            if ((!raceTrackGeographicMapCellTypeFactory)#isPath (((!geographicMapCellTypeFactory)#get (!geographicCellType)))) then begin
                 ignore ((RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ())#track ((Obj.magic cellPosition)))
             end else begin
                 ()
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-            ignore ((Obj.magic pathFindingInfoFactory)#logUtil#put ((java_string_of (Obj.repr ((((((((((((new StringMaker.stringMaker ())#append (!commonSeps#bRACKET_OPEN))#appendint (!row))#append (!commonSeps#bRACKET_CLOSE))#append (!commonSeps#bRACKET_OPEN))#appendint (!column))#append ("] in ["))#appendint ((Array.length mapArray)))#append (!commonSeps#bRACKET_CLOSE))#append (!commonSeps#bRACKET_OPEN))#appendint ((Array.length mapArray.(0))))#append (!commonSeps#bRACKET_CLOSE)))), (Obj.magic self), "visit", e));
+            ignore ((Obj.magic pathFindingInfoFactory)#logUtil#put ((java_string_of (Obj.repr ((((((((((((new StringMaker.stringMaker ())#append ((!commonSeps)#bRACKET_OPEN))#appendint (!row))#append ((!commonSeps)#bRACKET_CLOSE))#append ((!commonSeps)#bRACKET_OPEN))#appendint (!column))#append ("] in ["))#appendint ((Array.length mapArray)))#append ((!commonSeps)#bRACKET_CLOSE))#append ((!commonSeps)#bRACKET_OPEN))#appendint ((Array.length mapArray.(0))))#append ((!commonSeps)#bRACKET_CLOSE)))), (Obj.magic self), "visit", e));
             raise e
         end)
         end [@@warning "-20"]
@@ -99,10 +99,10 @@ class raceTrackGeographicMapCellPositionFactoryInitVisitor (pathFindingInfoFacto
         pathFindingInfo <- pathFindingInfo_arg;
         mapArray <- mapArray_arg;
         let raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref (((geographicMapInterface_arg#getGeographicMapCellTypeFactory ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
-        startLineId <- (!raceTrackGeographicMapCellTypeFactory#getStartType ());
-        finishLineId <- (!raceTrackGeographicMapCellTypeFactory#getEndType ())
+        startLineId <- ((!raceTrackGeographicMapCellTypeFactory)#getStartType ());
+        finishLineId <- ((!raceTrackGeographicMapCellTypeFactory)#getEndType ())
       end
   end [@@warning "-20"]
-let () = java_register_constructor "RaceTrackGeographicMapCellPositionFactoryInitVisitor" (fun arguments -> Obj.repr (new raceTrackGeographicMapCellPositionFactoryInitVisitor (Obj.obj arguments)))
+let () = java_register_constructor "RaceTrackGeographicMapCellPositionFactoryInitVisitor" (fun arguments -> Obj.repr (new raceTrackGeographicMapCellPositionFactoryInitVisitor [] (Obj.obj arguments)))
 
 

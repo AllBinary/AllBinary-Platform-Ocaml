@@ -44,7 +44,7 @@ class abeFactory () =
         begin
         (try
             (Obj.repr (((self#getClass ((Obj.magic abeClientInformation), className))#newInstance ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (("Failure for: " ^ className), (Obj.magic self), "getInstance(classname)", e))
             end;
@@ -57,7 +57,7 @@ class abeFactory () =
         begin
         (try
             (Obj.repr (((self#getClass ((Obj.magic abeClientInformation), className))#newInstance ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (("Failure for: " ^ className), (Obj.magic self), "getInstance(classname)", e))
             end;
@@ -75,22 +75,22 @@ class abeFactory () =
             let parent : Obj.t ref = ref ((Obj.repr (WebappClassLoaderInfo.getLoader ()))) in ();
             if useCustomLoader then begin
                 let loader : Obj.t ref = ref ((Obj.repr (new AbeClassLoader.abeClassLoader ((Obj.magic !parent), ((AbKeys.getInstance ())#getKey ((Obj.magic abeClientInformation), className)))))) in ();
-                let myClass : string ref = ref (((Obj.magic !loader)#loadClass (className))) in ();
-                constructor := Obj.repr ((!myClass#getConstructor (classes)));
-                raise (Java_return (Obj.repr (((Obj.magic !constructor)#newInstance (params)))))
+                let myClass : string ref = ref (((Obj.magic (!loader))#loadClass (className))) in ();
+                constructor := Obj.repr ((failwith "NoSuchMethodException"));
+                raise (Java_return (Obj.repr (((Obj.magic (!constructor))#newInstance (params)))))
             end else begin
-                let myClass : string ref = ref (((Obj.magic !parent)#loadClass (className))) in ();
-                constructor := Obj.repr ((!myClass#getConstructor (classes)));
-                raise (Java_return (Obj.repr (((Obj.magic !constructor)#newInstance (params)))))
+                let myClass : string ref = ref (((Obj.magic (!parent))#loadClass (className))) in ();
+                constructor := Obj.repr ((failwith "NoSuchMethodException"));
+                raise (Java_return (Obj.repr (((Obj.magic (!constructor))#newInstance (params)))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Failure for: "));
-                ignore (!stringBuffer#append (className));
-                ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-                ignore (!stringBuffer#append ((ConstructorUtil.view ((Obj.magic !constructor), (CommonSeps.getInstance ())#nEW_LINE))));
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getInstance(className,params)", e))
+                ignore ((!stringBuffer)#append ("Failure for: "));
+                ignore ((!stringBuffer)#append (className));
+                ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+                ignore ((!stringBuffer)#append ((ConstructorUtil.view ((Obj.magic !constructor), (CommonSeps.getInstance ())#nEW_LINE))));
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "getInstance(className,params)", e))
             end;
             raise e
         end)
@@ -106,13 +106,13 @@ class abeFactory () =
             let parent : Obj.t ref = ref ((Obj.repr (WebappClassLoaderInfo.getLoader ()))) in ();
             if useCustomLoader then begin
                 let loader : Obj.t ref = ref ((Obj.repr (new AbeClassLoader.abeClassLoader ((Obj.magic !parent), ((AbKeys.getInstance ())#getKey ((Obj.magic abeClientInformation), className)))))) in ();
-                let c : string ref = ref (((Obj.magic !loader)#loadClass (className))) in ();
+                let c : string ref = ref (((Obj.magic (!loader))#loadClass (className))) in ();
                 raise (Java_return (Obj.repr (!c)))
             end else begin
-                let c : string ref = ref (((Obj.magic !parent)#loadClass (className))) in ();
+                let c : string ref = ref (((Obj.magic (!parent))#loadClass (className))) in ();
                 raise (Java_return (Obj.repr (!c)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (("Failure for: " ^ className), (Obj.magic self), "getClass(className)", e))
             end;

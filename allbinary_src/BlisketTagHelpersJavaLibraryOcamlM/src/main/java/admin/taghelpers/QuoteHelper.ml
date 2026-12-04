@@ -75,14 +75,14 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         let user : UserInterface.userInterface ref = ref ((((UserEntityFactory.getInstance ())#getUser (((Obj.magic quoteRequest)#getUserName ()))) :> UserInterface.userInterface)) in ();
         let userEmailSubject : string ref = ref ("Quote Request Receipt") in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("This is just a verification email. "));
-        ignore (!stringBuffer#append ("We usually respond to quote request within 24 hours."));
-        ignore (!stringBuffer#append ("\n\nThank You For Your Business."));
-        let userEmailTextBody : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+        ignore ((!stringBuffer)#append ("This is just a verification email. "));
+        ignore ((!stringBuffer)#append ("We usually respond to quote request within 24 hours."));
+        ignore ((!stringBuffer)#append ("\n\nThank You For Your Business."));
+        let userEmailTextBody : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
         let basicEmailInfo : BasicEmailInfo.basicEmailInfo ref = ref (((Obj.magic (new StoreEmailInfo.storeEmailInfo (storeFrontInterface, !userEmailSubject, !userEmailTextBody))) :> BasicEmailInfo.basicEmailInfo)) in ();
         let emailInfo : EmailInfo.emailInfo ref = ref (((new EmailInfo.emailInfo (!basicEmailInfo)) :> EmailInfo.emailInfo)) in ();
         let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((UserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, (UserEmailEventNameData.get_qUOTEREQUEST ()), !user)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-        ignore (!userEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_qUOTEREQUEST ()), !emailInfo))
+        ignore ((!userEmailEventHandler)#receiveEmailInfo ((UserEmailEventNameData.get_qUOTEREQUEST ()), !emailInfo))
         end [@@warning "-7-20"]
     
 
@@ -91,25 +91,25 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         begin
         let adminEmailSubject : string ref = ref ("Quote Request") in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("\nUserName: "));
-        ignore (!stringBuffer#append (((Obj.magic quoteRequest)#getUserName ())));
-        ignore (!stringBuffer#append ("\nProject Info: \n"));
-        ignore (!stringBuffer#append (((Obj.magic quoteRequest)#getProjectInfo ())));
-        ignore (!stringBuffer#append ("\nUser Comments: \n"));
-        ignore (!stringBuffer#append (((Obj.magic quoteRequest)#getUserComments ())));
-        ignore (!stringBuffer#append ("\nBudget: \n"));
-        ignore (!stringBuffer#append (((Obj.magic quoteRequest)#getBudget ())));
-        ignore (!stringBuffer#append ("\nTime Frame: \n"));
-        ignore (!stringBuffer#append (((Obj.magic quoteRequest)#getTimeFrame ())));
-        ignore (!stringBuffer#append ("\nComments: \n"));
-        ignore (!stringBuffer#append (((Obj.magic quoteRequest)#getComments ())));
-        let adminEmailTextBody : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+        ignore ((!stringBuffer)#append ("\nUserName: "));
+        ignore ((!stringBuffer)#append (((Obj.magic quoteRequest)#getUserName ())));
+        ignore ((!stringBuffer)#append ("\nProject Info: \n"));
+        ignore ((!stringBuffer)#append (((Obj.magic quoteRequest)#getProjectInfo ())));
+        ignore ((!stringBuffer)#append ("\nUser Comments: \n"));
+        ignore ((!stringBuffer)#append (((Obj.magic quoteRequest)#getUserComments ())));
+        ignore ((!stringBuffer)#append ("\nBudget: \n"));
+        ignore ((!stringBuffer)#append (((Obj.magic quoteRequest)#getBudget ())));
+        ignore ((!stringBuffer)#append ("\nTime Frame: \n"));
+        ignore ((!stringBuffer)#append (((Obj.magic quoteRequest)#getTimeFrame ())));
+        ignore ((!stringBuffer)#append ("\nComments: \n"));
+        ignore ((!stringBuffer)#append (((Obj.magic quoteRequest)#getComments ())));
+        let adminEmailTextBody : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
         let basicEmailInfo : BasicEmailInfo.basicEmailInfo ref = ref (((Obj.magic (new StoreEmailInfo.storeEmailInfo (storeFrontInterface, !adminEmailSubject, !adminEmailTextBody))) :> BasicEmailInfo.basicEmailInfo)) in ();
         let emailInfo : EmailInfo.emailInfo ref = ref (((new EmailInfo.emailInfo (!basicEmailInfo)) :> EmailInfo.emailInfo)) in ();
         let storeAdminUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((AdminUserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, (UserEmailEventNameData.get_qUOTEREQUEST ()))) :> UserEmailEventHandler.userEmailEventHandler)) in ();
         let adminUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((StoreAdminUserEmailEventHandlerSingletons.getInstance ())#getInstance ((UserEmailEventNameData.get_qUOTEREQUEST ()), abeClientInformation, storeFrontInterface)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-        ignore (!storeAdminUserEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_qUOTEREQUEST ()), !emailInfo));
-        ignore (!adminUserEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_qUOTEREQUEST ()), !emailInfo))
+        ignore ((!storeAdminUserEmailEventHandler)#receiveEmailInfo ((UserEmailEventNameData.get_qUOTEREQUEST ()), !emailInfo));
+        ignore ((!adminUserEmailEventHandler)#receiveEmailInfo ((UserEmailEventNameData.get_qUOTEREQUEST ()), !emailInfo))
         end [@@warning "-7-20"]
     
 
@@ -119,16 +119,16 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         (try
             let quoteRequestEntity : QuoteRequestEntity.quoteRequestEntity ref = ref ((((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ()) :> QuoteRequestEntity.quoteRequestEntity)) in ();
             let userName : string ref = ref ((weblisketSession#getUserName ())) in ();
-            let vector : BasicArrayList.basicArrayList ref = ref (((!quoteRequestEntity#getIds (!userName)) :> BasicArrayList.basicArrayList)) in ();
+            let vector : BasicArrayList.basicArrayList ref = ref ((((!quoteRequestEntity)#getIds (!userName)) :> BasicArrayList.basicArrayList)) in ();
             let id : int ref = ref (0) in ();
-            let size : int ref = ref ((!vector#size ())) in ();
+            let size : int ref = ref (((!vector)#size ())) in ();
             for index = 0 to !size - 1 do
-                let nextId : int ref = ref ((java_int_value (Obj.repr ((Obj.magic (!vector#get (index))))))) in ();
+                let nextId : int ref = ref ((java_int_value (Obj.repr ((Obj.magic ((!vector)#get (index))))))) in ();
                 if (!id < !nextId) then begin
                     id := !nextId
                 end
             done;
-            let quoteRequest : QuoteRequest.quoteRequest ref = ref (((!quoteRequestEntity#get (!userName, !id)) :> QuoteRequest.quoteRequest)) in ();
+            let quoteRequest : QuoteRequest.quoteRequest ref = ref ((((!quoteRequestEntity)#get (!userName, !id)) :> QuoteRequest.quoteRequest)) in ();
             if (!quoteRequest != (Obj.magic 0)) then begin
                 (self#emailUser (!quoteRequest));
                 (self#emailAdmins (!quoteRequest));
@@ -136,7 +136,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
             end else begin
                 raise (Failure ("No Quote Request"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "email", e))
             end;
@@ -154,7 +154,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), (self#commonStrings)#dROP))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to drop QuoteRequest table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#dROP, e))
@@ -172,7 +172,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "create()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to create new QuoteRequest table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "create()", e))
@@ -191,7 +191,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "restore()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to restore backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "restore()", e))
@@ -210,7 +210,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "backup()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to make backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "backup()", e))
@@ -233,7 +233,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         end else begin
             storeFrontInterface <- ((new StoreFront.storeFront ()) :> StoreFrontInterface.storeFrontInterface)
         end;
-        weblisketSession <- (new WeblisketSession.weblisketSession (hashMap, pageContext));
+        weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
         portion <- (new Portion.portion (hashMap))
       end
   end [@@warning "-20"]

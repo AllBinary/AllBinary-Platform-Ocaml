@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
 
-class magicGameObject (bufferedImage, (minX : int), (maxX : int), (y : int)) =
+class magicGameObject (bufferedImage, (minX_arg : int), (maxX_arg : int), (y_arg : int)) =
   object
-    inherit MeteredGameObject.meteredGameObject (bufferedImage, minX, maxX, y) as super
+    inherit MeteredGameObject.meteredGameObject (bufferedImage, minX_arg, maxX_arg, y_arg) as super
     val mutable mP_LABEL : string = ""
     method mP_LABEL = mP_LABEL
     method set_mP_LABEL value' = mP_LABEL <- value'
@@ -32,10 +32,10 @@ class magicGameObject (bufferedImage, (minX : int), (maxX : int), (y : int)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append (mP_LABEL));
-        ignore (!stringBuffer#append ((super#toString ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append (mP_LABEL));
+        ignore ((!stringBuffer)#append ((super#toString ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

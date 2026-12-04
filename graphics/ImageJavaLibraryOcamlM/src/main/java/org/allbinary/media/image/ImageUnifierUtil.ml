@@ -36,8 +36,8 @@ class imageUnifierUtil () =
     method getDefaultConfiguration : 'return. unit -> 'return = fun () ->
         begin
         let ge : Obj.t ref = ref ((Obj.repr (GraphicsEnvironment.getLocalGraphicsEnvironment ()))) in ();
-        let gd : Obj.t ref = ref ((Obj.repr ((Obj.magic !ge)#getDefaultScreenDevice ()))) in ();
-        (Obj.magic (((Obj.magic !gd)#getDefaultConfiguration ())))
+        let gd : Obj.t ref = ref ((Obj.repr ((Obj.magic (!ge))#getDefaultScreenDevice ()))) in ();
+        (Obj.magic (((Obj.magic (!gd))#getDefaultConfiguration ())))
         end
     
 
@@ -47,22 +47,22 @@ class imageUnifierUtil () =
         begin
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic imageUnifierProperties)#getWidth ()), ((Obj.magic imageUnifierProperties)#getHeight ()))))) in ();
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
-        ignore ((Obj.magic logUtil)#putF ((((("Setting Image - " ^ !commonLabels#wIDTH_LABEL) ^ java_string_of (Obj.repr (((Obj.magic !newBufferedImage)#getWidth ())))) ^ !commonLabels#hEIGHT_LABEL) ^ java_string_of (Obj.repr (((Obj.magic !newBufferedImage)#getHeight ())))), (Obj.magic self), "getImage"));
-        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
+        ignore ((Obj.magic logUtil)#putF ((((("Setting Image - " ^ (!commonLabels)#wIDTH_LABEL) ^ java_string_of (Obj.repr (((Obj.magic (!newBufferedImage))#getWidth ())))) ^ (!commonLabels)#hEIGHT_LABEL) ^ java_string_of (Obj.repr (((Obj.magic (!newBufferedImage))#getHeight ())))), (Obj.magic self), "getImage"));
+        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#createGraphics ()))) in ();
         let columnIndex : int ref = ref (0) in ();
         let rowIndex : int ref = ref (0) in ();
         for index = 0 to (Array.length (Obj.magic bufferedImageArray)) - 1 do
             let x : int ref = ref (((java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getWidth ()))) * (let value = !columnIndex in columnIndex := !columnIndex + 1; value))) in ();
             let y : int ref = ref (((java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ()))) * !rowIndex)) in ();
             ignore ((Obj.magic logUtil)#putF (((((("Adding Image: " ^ java_string_of (Obj.repr (index))) ^ " x: ") ^ java_string_of (Obj.repr (!x))) ^ " y: ") ^ java_string_of (Obj.repr (!y))), (Obj.magic self), "getImage"));
-            ignore ((Obj.magic !g)#drawImage ((Obj.magic bufferedImageArray).(index), !x, !y, (java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getWidth ()))), (java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ()))), (Obj.magic 0)));
+            ignore ((Obj.magic (!g))#drawImage ((Obj.magic bufferedImageArray).(index), !x, !y, (java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getWidth ()))), (java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ()))), (Obj.magic 0)));
             let totalColumnsMinusOne : int ref = ref ((((java_int_value (Obj.repr ((Obj.magic imageUnifierProperties)#getColumns ()))) - 1))) in ();
             if (!columnIndex > !totalColumnsMinusOne) then begin
                 rowIndex := !rowIndex + 1;
                 columnIndex := 0
             end
         done;
-        ignore ((Obj.magic !g)#dispose ());
+        ignore ((Obj.magic (!g))#dispose ());
         (Obj.magic ((Obj.magic !newBufferedImage)))
         end [@@warning "-20"]
 

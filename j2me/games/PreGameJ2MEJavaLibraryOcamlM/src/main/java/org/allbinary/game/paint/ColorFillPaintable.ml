@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.graphics.displayable.DisplayInfoSingleton *)
 
-class colorFillPaintable ((basicColor : BasicColor.basicColor)) =
+class colorFillPaintable ((basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit ColorFillBasePaintable.colorFillBasePaintable (basicColor)
+    inherit ColorFillBasePaintable.colorFillBasePaintable (basicColor_arg)
     val mutable displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton = (Obj.magic 0)
     method displayInfoSingleton = displayInfoSingleton
     method set_displayInfoSingleton value' = displayInfoSingleton <- value'

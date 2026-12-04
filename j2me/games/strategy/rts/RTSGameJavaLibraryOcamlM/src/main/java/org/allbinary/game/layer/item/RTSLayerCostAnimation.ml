@@ -74,8 +74,8 @@ class rTSLayerCostAnimation (image_arg, (layerInterfaceFactoryInterface_arg : Co
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeight <- ((Obj.magic !font)#getHeight ());
-        adjustedCostX <- ((Obj.magic !font)#stringWidth (dOLLAR));
+        fontHeight <- ((Obj.magic (!font))#getHeight ());
+        adjustedCostX <- ((Obj.magic (!font))#stringWidth (dOLLAR));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     
@@ -90,9 +90,9 @@ class rTSLayerCostAnimation (image_arg, (layerInterfaceFactoryInterface_arg : Co
         begin
         (try
             (self#update ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "onTechEvent", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "onTechEvent", e))
         end)
         end [@@warning "-7-20"]
     

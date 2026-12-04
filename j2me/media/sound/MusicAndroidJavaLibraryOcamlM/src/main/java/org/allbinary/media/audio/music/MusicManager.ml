@@ -27,7 +27,7 @@ let pause : 'any1. 'any1 * string -> unit = fun (activity, (musicServiceClass_ar
         begin
         let commonStateStrings_arg : CommonStateStrings.commonStateStrings ref = ref (((CommonStateStrings.getInstance ()) :> CommonStateStrings.commonStateStrings)) in ();
         let musicPauseIntent : Obj.t ref = ref ((Obj.repr (new Intent.intent ((Obj.magic (Obj.magic activity)), musicServiceClass_arg)))) in ();
-        ignore ((Obj.magic !musicPauseIntent)#putExtra (!commonStateStrings_arg#oN_START_COMMAND, 1));
+        ignore ((Obj.magic (!musicPauseIntent))#putExtra ((!commonStateStrings_arg)#oN_START_COMMAND, 1));
         ignore ((Obj.magic activity)#startService ((Obj.magic !musicPauseIntent)))
         end [@@warning "-20"]
 
@@ -37,7 +37,7 @@ and resume : 'any1. 'any1 * string -> unit = fun (activity, (musicServiceClass_a
         if ((AndroidServicesUtil.getInstance ())#isServiceRunning (musicServiceClass_arg)) then begin
             let commonStateStrings_arg : CommonStateStrings.commonStateStrings ref = ref (((CommonStateStrings.getInstance ()) :> CommonStateStrings.commonStateStrings)) in ();
             let musicResumeIntent : Obj.t ref = ref ((Obj.repr (new Intent.intent ((Obj.magic activity), musicServiceClass_arg)))) in ();
-            ignore ((Obj.magic !musicResumeIntent)#putExtra (!commonStateStrings_arg#oN_START_COMMAND, 2));
+            ignore ((Obj.magic (!musicResumeIntent))#putExtra ((!commonStateStrings_arg)#oN_START_COMMAND, 2));
             ignore ((Obj.magic activity)#startService ((Obj.magic !musicResumeIntent)))
         end
         end [@@warning "-20"]
@@ -149,8 +149,8 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
         let index : int ref = ref ((songList#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             let sound : Sound.sound ref = ref (((Obj.magic (songList#get (!index))) :> Sound.sound)) in ();
-            let duration : int ref = ref ((!sound#getDuration ())) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (pLAY))#append ((!sound#getResource ())))#append (fOR))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))))
+            let duration : int ref = ref (((!sound)#getDuration ())) in ();
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (pLAY))#append (((!sound)#getResource ())))#append (fOR))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))))
         done
         end
     
@@ -172,7 +172,7 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#lEFT_VOLUME, leftVolume));
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#rIGHT_VOLUME, rightVolume));
             ignore (((Obj.magic resourceUtil)#getContext ())#startService ((Obj.magic currentIntent)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let resource : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if (currentSongSound != (Obj.magic 0)) then begin
                 resource := (currentSongSound#getResource ())

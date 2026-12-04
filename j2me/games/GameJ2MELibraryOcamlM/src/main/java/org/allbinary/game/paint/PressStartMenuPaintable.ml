@@ -74,7 +74,7 @@ class pressStartMenuPaintable () =
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         beginWidth <- (((((Obj.magic graphics)#getFont ())#stringWidth (startString)) asr 1));
-        line <- (((4 * (MyFontProcessor.defaultCharWidth ((Obj.magic !font))))) + ((((Obj.magic !font)#getHeight ()) asr 1)));
+        line <- (((4 * (MyFontProcessor.defaultCharWidth ((Obj.magic !font))))) + ((((Obj.magic (!font))#getHeight ()) asr 1)));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     

@@ -44,7 +44,7 @@ class userTag () =
         begin
         (try
             if ((self#getCommand ()) != (Obj.magic 0)) then begin
-                if (((self#getCommand ())#compareTo (((GLOBALS2.get_eDIT ()) + (GLOBALS2.get_eDIT ())))) == 0) then begin
+                if (((self#getCommand ())#compareTo (((GLOBALS2.get_eDIT ()) ^ (GLOBALS2.get_eDIT ())))) == 0) then begin
                     ignore (self#setName ("Edit Session Validation User View - i.e. User Profile Edit"));
                     ignore (self#setObjectFile ("views.generic.user.EditValidationView"))
                 end;
@@ -80,7 +80,7 @@ class userTag () =
                 raise (Java_return (Obj.repr ((super#doStartTag ()))))
             end;
             raise (Failure ("Command Null"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

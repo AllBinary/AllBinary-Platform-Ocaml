@@ -27,6 +27,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.commerce.shipping.ShippingMethodData *)
 (* import org.allbinary.logic.string.StringUtil *)
 
+let jskip_item : bool ref = ref false
 class item () =
   object
     inherit BasicItem.basicItem () as super
@@ -68,7 +69,7 @@ class item () =
         ignore (itemHashMap#put ((StreetAddressData.get_sTATE ()), (itemHashMap#get ((ShippingAddressData.get_sTATE ())))));
         ignore (itemHashMap#put ((StreetAddressData.get_cODE ()), (itemHashMap#get ((ShippingAddressData.get_cODE ())))));
         ignore (itemHashMap#put ((StreetAddressData.get_cOUNTRY ()), (itemHashMap#get ((ShippingAddressData.get_cOUNTRY ())))));
-        shippingAddress <- (StreetAddress.new_streetAddress_1_Node (itemHashMap))
+        shippingAddress <- (StreetAddress.new_streetAddress_1_HashMap (itemHashMap))
         end [@@warning "-7"]
     
 
@@ -148,17 +149,18 @@ class item () =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref (((super#toHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((ShippingMethodData.get_gROUP ()), group));
-        ignore (!hashMap#put ((OrderHistoryData.get_tAX ()), tax));
-        ignore (!hashMap#put ((ShippingMethodData.get_nAME ()), shippingType));
-        ignore (!hashMap#put ((ShippingMethodData.get_cOST ()), shippingCost));
-        ignore (!hashMap#put ((OrderHistoryData.get_sHIPPEDDATE ()), shippedDate));
-        ignore (!hashMap#put ((EntryData.getInstance ())#sPECIAL, special));
+        ignore ((!hashMap)#put ((ShippingMethodData.get_gROUP ()), group));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_tAX ()), tax));
+        ignore ((!hashMap)#put ((ShippingMethodData.get_nAME ()), shippingType));
+        ignore ((!hashMap)#put ((ShippingMethodData.get_cOST ()), shippingCost));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATE ()), shippedDate));
+        ignore ((!hashMap)#put ((EntryData.getInstance ())#sPECIAL, special));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
 
     initializer
       begin
+        let jskip = !jskip_item in jskip_item := false;
         ();
         ();
         ();
@@ -167,15 +169,28 @@ class item () =
         ();
         special <- "";
         ();
+        if not jskip then begin ();
         let eMPTY : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
         group <- !eMPTY;
         tax <- !eMPTY;
         shippingType <- !eMPTY;
         shippingCost <- !eMPTY;
         shippingAddress <- (new StreetAddress.streetAddress ())
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_item_1 (jself : Obj.t) ((itemHashMap : java_hash_map)) : unit =
+  let self : item = Obj.magic jself in
+  ignore (BasicItem.jinit_basicItem_1 jself (Obj.magic (itemHashMap)));
+        (* super(...) is the inherit clause *) ();
+        (self#setData (itemHashMap));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "Item" (fun arguments -> Obj.repr (new item (Obj.obj arguments)))
+let new_item_1 jarguments =
+  let self = new item () in
+  jinit_item_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "Item:1" (fun arguments -> Obj.repr (new_item_1 (Obj.obj arguments)))
 
 

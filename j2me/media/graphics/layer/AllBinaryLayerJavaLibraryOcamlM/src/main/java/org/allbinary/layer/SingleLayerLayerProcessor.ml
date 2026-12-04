@@ -28,7 +28,7 @@ class singleLayerLayerProcessor () =
         let allBinaryLayerManager = Obj.repr allBinaryLayerManager in
         begin
         let layerManager : LayerManager.layerManager ref = ref (((self#getLayerManager ()) :> LayerManager.layerManager)) in ();
-        ignore (self#processAt ((Obj.magic allBinaryLayerManager), (Obj.magic (!layerManager#getLayerAt (0))), 0))
+        ignore (self#processAt ((Obj.magic allBinaryLayerManager), (Obj.magic ((!layerManager)#getLayerAt (0))), 0))
         end [@@warning "-7-20"]
 
     initializer

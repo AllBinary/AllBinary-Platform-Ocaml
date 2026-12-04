@@ -34,8 +34,8 @@ class orderProcessorUtil () =
         let orderItems : OrderItemsEntity.orderItemsEntity ref = ref (((new OrderItemsEntity.orderItemsEntity ()) :> OrderItemsEntity.orderItemsEntity)) in ();
         let orderHistory : OrderHistoryEntity.orderHistoryEntity ref = ref (((new OrderHistoryEntity.orderHistoryEntity ()) :> OrderHistoryEntity.orderHistoryEntity)) in ();
         ignore ((Obj.magic order)#setId (((new OrderIdGenerator.orderIdGenerator ())#getNext ())));
-        ignore (!orderItems#insert_j2 (userName, (Obj.magic order)));
-        ignore (!orderHistory#insert_j2 (userName, (Obj.magic order)));
+        ignore ((!orderItems)#insert_j2 (userName, (Obj.magic order)));
+        ignore ((!orderHistory)#insert_j2 (userName, (Obj.magic order)));
         oRDER_PROCESSED
         end [@@warning "-20"]
 

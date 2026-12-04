@@ -89,8 +89,8 @@ class allBinaryLayerManager () =
         let index : int ref = ref ((Array.length (Obj.magic basicLayerProcessorArray))) in ();
         while ((index := !index - 1; !index) >= 0) do
             layerProcessorInterface := Obj.repr ((Obj.magic basicLayerProcessorArray).(!index));
-            if ((Obj.magic !layerProcessorInterface)#isProcessorLayer ((Obj.magic layerInterface))) then begin
-                ignore (((Obj.magic !layerProcessorInterface)#getLayerManager ())#append ((Obj.magic layerInterface)))
+            if ((Obj.magic (!layerProcessorInterface))#isProcessorLayer ((Obj.magic layerInterface))) then begin
+                ignore (((Obj.magic (!layerProcessorInterface))#getLayerManager ())#append ((Obj.magic layerInterface)))
             end
         done
         end [@@warning "-7-20"]
@@ -105,7 +105,7 @@ class allBinaryLayerManager () =
         let index : int ref = ref ((Array.length (Obj.magic basicLayerProcessorArray))) in ();
         while ((index := !index - 1; !index) >= 0) do
             layerProcessorInterface := Obj.repr ((Obj.magic basicLayerProcessorArray).(!index));
-            ignore (((Obj.magic !layerProcessorInterface)#getLayerManager ())#remove ((Obj.magic layerInterface)))
+            ignore (((Obj.magic (!layerProcessorInterface))#getLayerManager ())#remove ((Obj.magic layerInterface)))
         done;
         ignore (super#remove ((Obj.magic layerInterface)))
         end [@@warning "-7-20"]
@@ -117,7 +117,7 @@ class allBinaryLayerManager () =
         let size : int ref = ref ((Array.length (Obj.magic basicLayerProcessorArray))) in ();
         for index = 0 to !size - 1 do
             layerProcessorInterface := Obj.repr ((Obj.magic basicLayerProcessorArray).(index));
-            ignore ((Obj.magic !layerProcessorInterface)#process ((Obj.magic self)))
+            ignore ((Obj.magic (!layerProcessorInterface))#process ((Obj.magic self)))
         done
         end [@@warning "-7"]
     
@@ -128,7 +128,7 @@ class allBinaryLayerManager () =
         let size : int ref = ref ((Array.length (Obj.magic basicLayerProcessorArray))) in ();
         for index = 0 to !size - 1 do
             layerProcessorInterface := Obj.repr ((Obj.magic basicLayerProcessorArray).(index));
-            ignore (((Obj.magic !layerProcessorInterface)#getLayerManager ())#cleanup ())
+            ignore (((Obj.magic (!layerProcessorInterface))#getLayerManager ())#cleanup ())
         done;
         ignore (super#cleanup ())
         end [@@warning "-7"]

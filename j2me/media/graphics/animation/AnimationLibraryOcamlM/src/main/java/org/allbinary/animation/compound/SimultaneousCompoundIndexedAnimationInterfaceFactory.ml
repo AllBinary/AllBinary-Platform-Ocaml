@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.AnimationInterfaceFactoryInterface *)
 (* import org.allbinary.logic.communication.log.ForcedLogUtil *)
 
-class simultaneousCompoundIndexedAnimationInterfaceFactory ((basicAnimationInterfaceFactoryInterfaceArray : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface array), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class simultaneousCompoundIndexedAnimationInterfaceFactory ((basicAnimationInterfaceFactoryInterfaceArray : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface array), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit CompoundAnimationInterfaceFactory.compoundAnimationInterfaceFactory (basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+    inherit CompoundAnimationInterfaceFactory.compoundAnimationInterfaceFactory (basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory_arg)
     
     
 

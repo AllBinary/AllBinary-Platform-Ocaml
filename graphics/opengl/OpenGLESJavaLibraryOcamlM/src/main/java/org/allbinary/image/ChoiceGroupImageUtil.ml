@@ -32,14 +32,14 @@ class choiceGroupImageUtil () =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let choiceGroupFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ChoiceGroupImageFactory.getInstance" (Obj.repr ()))))) in ();
-        let imageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic !choiceGroupFactory)#getImageArray ()))) in ();
-        if (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
+        let imageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!choiceGroupFactory))#getImageArray ()))) in ();
+        if ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
             let preResourceImageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PreResourceImageUtil.getInstance" (Obj.repr ()))))) in ();
-            let size : int ref = ref ((Array.length (Obj.magic !imageArray))) in ();
+            let size : int ref = ref ((Array.length (Obj.magic (!imageArray)))) in ();
             for index = 0 to !size - 1 do
-                (Obj.magic !imageArray).(index) <- ((Obj.magic !preResourceImageUtil)#encapsulate ((Obj.magic !imageArray).(index)))
+                (Obj.magic !imageArray).(index) <- ((Obj.magic (!preResourceImageUtil))#encapsulate ((Obj.magic !imageArray).(index)))
             done;
-            ignore ((Obj.magic !choiceGroupFactory)#init ((Obj.magic !imageArray)))
+            ignore ((Obj.magic (!choiceGroupFactory))#init ((Obj.magic !imageArray)))
         end
         end
     
@@ -49,15 +49,15 @@ class choiceGroupImageUtil () =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let choiceGroupFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ChoiceGroupImageFactory.getInstance" (Obj.repr ()))))) in ();
-        let imageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic !choiceGroupFactory)#getImageArray ()))) in ();
-        if (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
+        let imageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!choiceGroupFactory))#getImageArray ()))) in ();
+        if ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
             let preResourceImageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PreResourceImageUtil.getInstance" (Obj.repr ()))))) in ();
-            let size : int ref = ref ((Array.length (Obj.magic !imageArray))) in ();
+            let size : int ref = ref ((Array.length (Obj.magic (!imageArray)))) in ();
             for index = 0 to !size - 1 do
-                ignore ((Obj.magic !preResourceImageUtil)#updateGL ((Obj.magic gl), (Obj.magic !imageArray).(index)))
+                ignore ((Obj.magic (!preResourceImageUtil))#updateGL ((Obj.magic gl), (Obj.magic !imageArray).(index)))
             done
         end;
-        ignore ((Obj.magic !choiceGroupFactory)#init ((Obj.magic !imageArray)))
+        ignore ((Obj.magic (!choiceGroupFactory))#init ((Obj.magic !imageArray)))
         end [@@warning "-20"]
 
     method update_j1_GL : 'any1. 'any1 -> unit = fun (gl) ->
@@ -65,15 +65,15 @@ class choiceGroupImageUtil () =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let choiceGroupFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ChoiceGroupImageFactory.getInstance" (Obj.repr ()))))) in ();
-        let imageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic !choiceGroupFactory)#getImageArray ()))) in ();
-        if (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
+        let imageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!choiceGroupFactory))#getImageArray ()))) in ();
+        if ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
             let preResourceImageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PreResourceImageUtil.getInstance" (Obj.repr ()))))) in ();
-            let size : int ref = ref ((Array.length (Obj.magic !imageArray))) in ();
+            let size : int ref = ref ((Array.length (Obj.magic (!imageArray)))) in ();
             for index = 0 to !size - 1 do
-                ignore ((Obj.magic !preResourceImageUtil)#updateGL ((Obj.magic gl), (Obj.magic !imageArray).(index)))
+                ignore ((Obj.magic (!preResourceImageUtil))#updateGL ((Obj.magic gl), (Obj.magic !imageArray).(index)))
             done
         end;
-        ignore ((Obj.magic !choiceGroupFactory)#init ((Obj.magic !imageArray)))
+        ignore ((Obj.magic (!choiceGroupFactory))#init ((Obj.magic !imageArray)))
         end [@@warning "-20"]
     
 
@@ -82,15 +82,15 @@ class choiceGroupImageUtil () =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let choiceGroupFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ChoiceGroupImageFactory.getInstance" (Obj.repr ()))))) in ();
-        let imageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic !choiceGroupFactory)#getImageArray ()))) in ();
-        if (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
+        let imageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!choiceGroupFactory))#getImageArray ()))) in ();
+        if ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
             let preResourceImageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PreResourceImageUtil.getInstance" (Obj.repr ()))))) in ();
-            let size : int ref = ref ((Array.length (Obj.magic !imageArray))) in ();
+            let size : int ref = ref ((Array.length (Obj.magic (!imageArray)))) in ();
             for index = 0 to !size - 1 do
-                ignore ((Obj.magic !preResourceImageUtil)#update ((Obj.magic graphics), (Obj.magic !imageArray).(index)))
+                ignore ((Obj.magic (!preResourceImageUtil))#update ((Obj.magic graphics), (Obj.magic !imageArray).(index)))
             done
         end;
-        ignore ((Obj.magic !choiceGroupFactory)#init ((Obj.magic !imageArray)))
+        ignore ((Obj.magic (!choiceGroupFactory))#init ((Obj.magic !imageArray)))
         end [@@warning "-20"]
 
     initializer

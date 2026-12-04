@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class searchRequest ((storeFront_arg : StoreFrontInterface.storeFrontInterface), (searchParams_arg : SearchParams.searchParams), (xslFile_arg : string), (contentType_arg : string), (propertiesHashMap : java_hash_map), pageContext) =
+class searchRequest ((storeFront_arg : StoreFrontInterface.storeFrontInterface), (searchParams_arg : SearchParams.searchParams), (xslFile_arg : string), (contentType_arg : string), (propertiesHashMap_arg : java_hash_map), pageContext_arg) =
   object (self)
-    inherit AbContext.abContext (propertiesHashMap, pageContext)
+    inherit AbContext.abContext (propertiesHashMap_arg, pageContext_arg)
     val mutable xslFile : string = ""
     method xslFile = xslFile
     method set_xslFile value' = xslFile <- value'

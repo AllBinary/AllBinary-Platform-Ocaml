@@ -51,13 +51,13 @@ class rTSLayerSelectedLogHelper () =
         let pathsList = Obj.repr pathsList in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (commonSeps#sPACE));
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#sTART));
-        ignore (!stringBuffer#appendint (((Obj.magic pathsList)#size ())));
-        ignore (!stringBuffer#append (" -> "));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((Obj.magic pathsList)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: setClosestGeographicMapCellHistory"))
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (commonSeps#sPACE));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#sTART));
+        ignore ((!stringBuffer)#appendint (((Obj.magic pathsList)#size ())));
+        ignore ((!stringBuffer)#append (" -> "));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((Obj.magic pathsList)))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "selected: setClosestGeographicMapCellHistory"))
         end [@@warning "-7-20"]
     
 
@@ -66,17 +66,17 @@ class rTSLayerSelectedLogHelper () =
         let nextUnvisitedPathGeographicMapCellPosition = Obj.repr nextUnvisitedPathGeographicMapCellPosition in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (commonSeps#sPACE));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((Obj.magic nextUnvisitedPathGeographicMapCellPosition)))));
-        ignore (!stringBuffer#append (positionStrings#dX_LABEL));
-        ignore (!stringBuffer#appendint (dx));
-        ignore (!stringBuffer#append (commonSeps#sPACE));
-        ignore (!stringBuffer#append (positionStrings#dY_LABEL));
-        ignore (!stringBuffer#appendint (dy));
-        ignore (!stringBuffer#append (commonSeps#sPACE));
-        ignore (!stringBuffer#append (reason));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: trackTo"))
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (commonSeps#sPACE));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((Obj.magic nextUnvisitedPathGeographicMapCellPosition)))));
+        ignore ((!stringBuffer)#append (positionStrings#dX_LABEL));
+        ignore ((!stringBuffer)#appendint (dx));
+        ignore ((!stringBuffer)#append (commonSeps#sPACE));
+        ignore ((!stringBuffer)#append (positionStrings#dY_LABEL));
+        ignore ((!stringBuffer)#appendint (dy));
+        ignore ((!stringBuffer)#append (commonSeps#sPACE));
+        ignore ((!stringBuffer)#append (reason));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "selected: trackTo"))
         end [@@warning "-7-20"]
     
 
@@ -86,27 +86,27 @@ class rTSLayerSelectedLogHelper () =
         let movementAngle = Obj.repr movementAngle in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (" steering - "));
-        ignore (!stringBuffer#append (positionStrings#dX_LABEL));
-        ignore (!stringBuffer#appendint (dx));
-        ignore (!stringBuffer#append (commonSeps#sPACE));
-        ignore (!stringBuffer#append (positionStrings#dY_LABEL));
-        ignore (!stringBuffer#appendint (dy));
-        ignore (!stringBuffer#append (" angle: "));
-        ignore (!stringBuffer#appendint (angle));
-        ignore (!stringBuffer#append (" movementAngle: "));
-        ignore (!stringBuffer#append ((Obj.magic movementAngle)#name));
-        ignore (!stringBuffer#append (commonSeps#fORWARD_SLASH));
-        ignore (!stringBuffer#appendshort ((java_to_int (Obj.repr (((Obj.magic movementAngle)#getValue ()))))));
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (" steering - "));
+        ignore ((!stringBuffer)#append (positionStrings#dX_LABEL));
+        ignore ((!stringBuffer)#appendint (dx));
+        ignore ((!stringBuffer)#append (commonSeps#sPACE));
+        ignore ((!stringBuffer)#append (positionStrings#dY_LABEL));
+        ignore ((!stringBuffer)#appendint (dy));
+        ignore ((!stringBuffer)#append (" angle: "));
+        ignore ((!stringBuffer)#appendint (angle));
+        ignore ((!stringBuffer)#append (" movementAngle: "));
+        ignore ((!stringBuffer)#append ((Obj.magic movementAngle)#name));
+        ignore ((!stringBuffer)#append (commonSeps#fORWARD_SLASH));
+        ignore ((!stringBuffer)#appendshort ((java_to_int (Obj.repr (((Obj.magic movementAngle)#getValue ()))))));
         if ((Obj.magic angleInfo) != (Obj.magic 0)) then begin
             let angleIncrement : int ref = ref ((((Obj.magic angleInfo)#getAngleIncrementInfo ())#getAngleIncrement ())) in ();
-            ignore (!stringBuffer#append (" angleIncrement: "));
-            ignore (!stringBuffer#appendshort (!angleIncrement))
+            ignore ((!stringBuffer)#append (" angleIncrement: "));
+            ignore ((!stringBuffer)#appendshort (!angleIncrement))
         end;
-        ignore (!stringBuffer#append (" Evading: "));
-        ignore (!stringBuffer#appendboolean (evading));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), tRACKTO_TURNTO))
+        ignore ((!stringBuffer)#append (" Evading: "));
+        ignore ((!stringBuffer)#appendboolean (evading));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), tRACKTO_TURNTO))
         end [@@warning "-7-20"]
     
 
@@ -202,7 +202,7 @@ class rTSLayerSelectedLogHelper () =
         let pathList = Obj.repr pathList in
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#appendint (((Obj.magic geographicMapCellHistory)#getTotalVisited ())))#append ((CommonSeps.getInstance ())#sPACE))#append ((!stringUtil#toString ((Obj.magic currentGeographicMapCellPosition)))))#append (" - trying to move but not on path: "))#append ((!stringUtil#toString ((Obj.magic pathList))))))), (Obj.magic self), "turnTo"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#appendint (((Obj.magic geographicMapCellHistory)#getTotalVisited ())))#append ((CommonSeps.getInstance ())#sPACE))#append (((!stringUtil)#toString ((Obj.magic currentGeographicMapCellPosition)))))#append (" - trying to move but not on path: "))#append (((!stringUtil)#toString ((Obj.magic pathList))))))), (Obj.magic self), "turnTo"))
         end [@@warning "-7-20"]
 
     initializer

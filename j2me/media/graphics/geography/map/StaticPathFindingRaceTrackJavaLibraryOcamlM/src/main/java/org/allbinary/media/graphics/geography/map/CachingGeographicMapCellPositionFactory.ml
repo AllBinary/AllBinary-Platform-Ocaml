@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.CellPosition *)
 (* import org.allbinary.util.ABHashtable *)
 
-class cachingGeographicMapCellPositionFactory ((geographicMapInterface : BasicGeographicMap.basicGeographicMap)) =
+class cachingGeographicMapCellPositionFactory ((geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap)) =
   object (self)
-    inherit BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory (geographicMapInterface)
+    inherit BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory (geographicMapInterface_arg)
     
     
 
@@ -30,11 +30,11 @@ class cachingGeographicMapCellPositionFactory ((geographicMapInterface : BasicGe
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr (GeographicMapCellPositionFactory.getHashtable ()))) in ();
         let cellPositionKey : string ref = ref ((CellPosition.toStringColRow (i_column, i_row))) in ();
-        let cellPositionCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic !hashtable)#get (!cellPositionKey)))) in ();
+        let cellPositionCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (!hashtable))#get (!cellPositionKey)))) in ();
         if (!cellPositionCanBeNull == (Obj.magic 0)) then begin
             cellPositionCanBeNull := (Obj.repr (((self#geographicMapCellPositionFactoryInterface)#getInstance ((self#geographicMapInterface), i_column, i_row, (self#getColumns ()), (self#getRows ()), width, height))));
             (self#geographicMapCellPositionArray).(i_row).(i_column) <- (Obj.magic !cellPositionCanBeNull);
-            ignore ((Obj.magic !hashtable)#put (!cellPositionKey, !cellPositionCanBeNull))
+            ignore ((Obj.magic (!hashtable))#put (!cellPositionKey, !cellPositionCanBeNull))
         end;
         (Obj.magic ((Obj.magic !cellPositionCanBeNull)))
         end [@@warning "-7"]

@@ -37,30 +37,30 @@ class globals () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let appUrlGlobals : AppUrlGlobals.appUrlGlobals ref = ref (((new AppUrlGlobals.appUrlGlobals ()) :> AppUrlGlobals.appUrlGlobals)) in ();
-        ignore (!appUrlGlobals#setWebappPath (pathString));
+        ignore ((!appUrlGlobals)#setWebappPath (pathString));
         ignore (URLGLOBALS.init (!appUrlGlobals));
         ignore (WebappClassLoaderInfo.setLoader ((Obj.magic classLoader)));
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Setting Up AllBinary System Configuration Args: "));
-        ignore (!stringBuffer#append (pathString));
-        ignore (!stringBuffer#append (" ClassLoader: "));
-        ignore (!stringBuffer#append ((java_get_class (Obj.repr (Obj.magic classLoader)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#iNIT));
+        ignore ((!stringBuffer)#append ("Setting Up AllBinary System Configuration Args: "));
+        ignore ((!stringBuffer)#append (pathString));
+        ignore ((!stringBuffer)#append (" ClassLoader: "));
+        ignore ((!stringBuffer)#append ((java_get_class (Obj.repr (Obj.magic classLoader)))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#iNIT));
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (!stringValidationUtil#isEmpty (pathString)) then begin
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append ("No Path Provided. Using Process Path: "));
-            ignore (!stringBuffer#append (pathString));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#eQUALS));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-            ignore (!stringBuffer#append ((URLGLOBALS.getWebappPath ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#iNIT))
+        if ((!stringValidationUtil)#isEmpty (pathString)) then begin
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append ("No Path Provided. Using Process Path: "));
+            ignore ((!stringBuffer)#append (pathString));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#eQUALS));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+            ignore ((!stringBuffer)#append ((URLGLOBALS.getWebappPath ())));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#iNIT))
         end;
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        ignore (!stringBuffer#append ("Webapp Path Set To: "));
-        ignore (!stringBuffer#append ((URLGLOBALS.getWebappPath ())));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#iNIT))
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        ignore ((!stringBuffer)#append ("Webapp Path Set To: "));
+        ignore ((!stringBuffer)#append ((URLGLOBALS.getWebappPath ())));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#iNIT))
         end [@@warning "-20"]
 
     initializer

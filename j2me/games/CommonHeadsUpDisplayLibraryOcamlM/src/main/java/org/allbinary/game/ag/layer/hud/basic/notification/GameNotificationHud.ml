@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.AllBinaryEventObject *)
 (* import org.allbinary.logic.util.event.EventStrings *)
 
-class gameNotificationHud ((location : int), (direction : int), (bufferZone : int), (basicColor : BasicColor.basicColor)) =
+class gameNotificationHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, bufferZone, basicColor)
+    inherit BasicHud.basicHud (location_arg, direction_arg, bufferZone_arg, basicColor_arg)
     val mutable mETHOD_NAME : string = ""
     method mETHOD_NAME = mETHOD_NAME
     method set_mETHOD_NAME value' = mETHOD_NAME <- value'

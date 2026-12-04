@@ -63,8 +63,8 @@ class geographicMapEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let gameLayer : AllBinaryGameLayer.allBinaryGameLayer ref = ref (((Obj.magic (list#get (!index))) :> AllBinaryGameLayer.allBinaryGameLayer)) in ();
-                ignore (!gameLayer#move ())
-            with e -> begin
+                ignore ((!gameLayer)#move ())
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done

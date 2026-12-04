@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class validationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class validationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object
-    inherit BasketView.basketView (transformInfoInterface) as super
+    inherit BasketView.basketView (transformInfoInterface_arg) as super
     
     
 

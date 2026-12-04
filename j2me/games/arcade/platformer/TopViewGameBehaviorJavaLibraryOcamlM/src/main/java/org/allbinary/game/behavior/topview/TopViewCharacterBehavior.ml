@@ -47,7 +47,7 @@ class topViewCharacterBehavior () =
         let basicTopViewGeographicMapCellTypeFactory : BasicTopViewGeographicMapCellTypeFactory.basicTopViewGeographicMapCellTypeFactory ref = ref (((Obj.magic 0) :> BasicTopViewGeographicMapCellTypeFactory.basicTopViewGeographicMapCellTypeFactory)) in ();
         for index = 0 to !size - 1 do
             basicTopViewGeographicMapCellTypeFactory := (Obj.magic (geographicMapInterfaceArray.(index)#getGeographicMapCellTypeFactory ()));
-            if (!basicTopViewGeographicMapCellTypeFactory#bLOCK_CELL_TYPE#isType (geographicMapCellTypeArray.(index))) then begin
+            if ((!basicTopViewGeographicMapCellTypeFactory)#bLOCK_CELL_TYPE#isType (geographicMapCellTypeArray.(index))) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         done;

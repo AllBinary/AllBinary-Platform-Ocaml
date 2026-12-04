@@ -45,7 +45,7 @@ class systemHardwareFactory () =
                 hardwareInterface <- ((Obj.magic (java_call_static "HardwareFactory.getInstance" (Obj.repr ())))#getInstance ((Obj.magic operatingSystemInterface)))
             end;
             ignore ((Obj.magic logUtil)#putF ("Found Hardware", (Obj.magic self), commonStrings#cONSTRUCTOR))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end);
         (Obj.magic (hardwareInterface))
@@ -75,13 +75,13 @@ and static_toString () : string =
         begin
         let systemHardwareFactory : Obj.t ref = ref ((Obj.repr (getInstance ()))) in ();
         let osBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!osBuffer#append ("Hardware Info: \n"));
-        if ((Obj.magic !systemHardwareFactory)#hardwareInterface != (Obj.magic 0)) then begin
-            ignore (!osBuffer#append ((java_string_of (Obj.repr (Obj.magic !systemHardwareFactory)#hardwareInterface))))
+        ignore ((!osBuffer)#append ("Hardware Info: \n"));
+        if ((Obj.magic (!systemHardwareFactory))#hardwareInterface != (Obj.magic 0)) then begin
+            ignore ((!osBuffer)#append ((java_string_of (Obj.repr (Obj.magic (!systemHardwareFactory))#hardwareInterface))))
         end else begin
-            ignore (!osBuffer#append ((StringUtil.getInstance ())#nULL_STRING))
+            ignore ((!osBuffer)#append ((StringUtil.getInstance ())#nULL_STRING))
         end;
-        (java_string_of (Obj.repr !osBuffer))
+        (java_string_of (Obj.repr (!osBuffer)))
         end
 let () = java_register_static "SystemHardwareFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "SystemHardwareFactory.static_toString" (fun arguments -> Obj.repr (static_toString (Obj.obj arguments)))

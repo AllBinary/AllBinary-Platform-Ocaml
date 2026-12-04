@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.math.PrimitiveLongSingleton *)
 (* import org.allbinary.logic.math.PrimitiveLongUtil *)
 
-class velocityWidget ((powerOfTenVelocity_arg : int), (location : int), (direction : int), (basicColor : BasicColor.basicColor)) =
+class velocityWidget ((powerOfTenVelocity_arg : int), (location_arg : int), (direction_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, 2, basicColor) as super
+    inherit BasicHud.basicHud (location_arg, direction_arg, 2, basicColor_arg) as super
     val mutable kILOMETERS_PER_HOUR_STR : char array = (Obj.magic 0)
     method kILOMETERS_PER_HOUR_STR = kILOMETERS_PER_HOUR_STR
     method set_kILOMETERS_PER_HOUR_STR value' = kILOMETERS_PER_HOUR_STR <- value'
@@ -67,7 +67,7 @@ class velocityWidget ((powerOfTenVelocity_arg : int), (location : int), (directi
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        (self#set_updateMaxWidth) ((((Obj.magic !font)#getSize ()) * (((5 + ((MathUtil.getInstance ())#getTotalDigits (powerOfTenVelocity))) + 1))));
+        (self#set_updateMaxWidth) ((((Obj.magic (!font))#getSize ()) * (((5 + ((MathUtil.getInstance ())#getTotalDigits (powerOfTenVelocity))) + 1))));
         ignore (super#updateMeasurement ((Obj.magic graphics)));
         offset <- ((MyFontProcessor.defaultStringWidth ((Obj.magic !font), (primitiveLongUtil#getMaxDigits ()))) + (MyFontProcessor.defaultStringWidth ((Obj.magic !font), 2)));
         offset2 <- ((offset - (MyFontProcessor.defaultStringWidth ((Obj.magic !font), totalDigits))) - (MyFontProcessor.defaultStringWidth ((Obj.magic !font), 2)))
@@ -100,7 +100,7 @@ class velocityWidget ((powerOfTenVelocity_arg : int), (location : int), (directi
             end else begin
                 totalDigits <- (primitiveLongUtil#getCurrentTotalDigits ())
             end;
-            (self#set_myFontProcessor) ((self#updateMyFontProcessor))
+            (self#set_myFontProcessor) (Obj.magic ((self#updateMyFontProcessor)))
         end
         end [@@warning "-7"]
     

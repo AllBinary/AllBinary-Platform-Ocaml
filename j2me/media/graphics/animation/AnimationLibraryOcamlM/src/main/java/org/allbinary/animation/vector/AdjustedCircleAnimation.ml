@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.AndroidUtil *)
 (* import org.allbinary.graphics.color.BasicColor *)
 
-class adjustedCircleAnimation ((width : int), (height : int), (basicColor : BasicColor.basicColor)) =
+class adjustedCircleAnimation ((width_arg : int), (height_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit CircleAnimation.circleAnimation (width, height, basicColor)
+    inherit CircleAnimation.circleAnimation (width_arg, height_arg, basicColor_arg)
     val mutable xAdjustment : int = 0
     method xAdjustment = xAdjustment
     method set_xAdjustment value' = xAdjustment <- value'
@@ -74,7 +74,7 @@ let createAnimation : 'any5 'return. int * int * int * int * 'any5 -> 'return = 
         let basicColor = Obj.repr basicColor in
         begin
         let adjustedCircleAnimation : Obj.t ref = ref ((Obj.repr (new adjustedCircleAnimation (width, height, (Obj.magic basicColor))))) in ();
-        ignore ((Obj.magic !adjustedCircleAnimation)#initXY (xAdjustment_arg, yAdjustment_arg));
+        ignore ((Obj.magic (!adjustedCircleAnimation))#initXY (xAdjustment_arg, yAdjustment_arg));
         (Obj.magic ((Obj.magic !adjustedCircleAnimation)))
         end [@@warning "-20"]
 
@@ -82,7 +82,7 @@ and createW : 'any4 'return. int * int * int * 'any4 -> 'return = fun ((width : 
         let basicColor = Obj.repr basicColor in
         begin
         let adjustedCircleAnimation : Obj.t ref = ref ((Obj.repr (new adjustedCircleAnimation (width, height, (Obj.magic basicColor))))) in ();
-        ignore ((Obj.magic !adjustedCircleAnimation)#init (innerWidth));
+        ignore ((Obj.magic (!adjustedCircleAnimation))#init (innerWidth));
         (Obj.magic ((Obj.magic !adjustedCircleAnimation)))
         end [@@warning "-20"]
 let () = java_register_static "AdjustedCircleAnimation.createAnimation" (fun arguments -> Obj.repr (createAnimation (Obj.obj arguments)))

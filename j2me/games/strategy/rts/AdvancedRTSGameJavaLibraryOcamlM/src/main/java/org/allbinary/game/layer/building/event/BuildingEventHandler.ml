@@ -33,7 +33,7 @@ class buildingEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let buildingEventListenerInterface : BuildingEventListenerInterface.buildingEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> BuildingEventListenerInterface.buildingEventListenerInterface)) in ();
-        ignore (!buildingEventListenerInterface#onBuildingEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!buildingEventListenerInterface)#onBuildingEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

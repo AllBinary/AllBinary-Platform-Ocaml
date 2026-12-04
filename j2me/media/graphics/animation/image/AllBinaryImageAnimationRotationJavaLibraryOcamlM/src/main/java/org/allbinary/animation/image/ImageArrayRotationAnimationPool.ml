@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface *)
 (* import org.allbinary.logic.util.cache.PoolInterface *)
 
-class imageArrayRotationAnimationPool ((cacheableInterfaceFactoryInterface : CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface)) =
+class imageArrayRotationAnimationPool ((cacheableInterfaceFactoryInterface_arg : CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface)) =
   object
-    inherit BasicArrayListResetablePool.basicArrayListResetablePool (cacheableInterfaceFactoryInterface) as super
+    inherit BasicArrayListResetablePool.basicArrayListResetablePool (cacheableInterfaceFactoryInterface_arg) as super
     
     
 
@@ -34,7 +34,7 @@ class imageArrayRotationAnimationPool ((cacheableInterfaceFactoryInterface : Cac
         let cacheableInterface : CacheableInterface.cacheableInterface ref = ref (((super#remove (key)) :> CacheableInterface.cacheableInterface)) in ();
         let allBinaryImageRotationAnimationInfo : ImageArrayRotationAnimationInfo.imageArrayRotationAnimationInfo ref = ref (((Obj.magic key) :> ImageArrayRotationAnimationInfo.imageArrayRotationAnimationInfo)) in ();
         let imageArrayRotationAnimationCacheable : ImageArrayRotationAnimationCacheable.imageArrayRotationAnimationCacheable ref = ref ((((Obj.magic !cacheableInterface)) :> ImageArrayRotationAnimationCacheable.imageArrayRotationAnimationCacheable)) in ();
-        ignore (!imageArrayRotationAnimationCacheable#setImageArray ((!allBinaryImageRotationAnimationInfo#getImageArray ())));
+        ignore ((!imageArrayRotationAnimationCacheable)#setImageArray (((!allBinaryImageRotationAnimationInfo)#getImageArray ())));
         (Obj.magic (!cacheableInterface))
         end [@@warning "-7"]
 

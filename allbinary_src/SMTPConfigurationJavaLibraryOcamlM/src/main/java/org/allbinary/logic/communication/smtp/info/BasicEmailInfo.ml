@@ -70,13 +70,13 @@ class basicEmailInfo ((subject_arg : string), (textBody_arg : string)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getEmailServerConfigurationInterface ())))));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ("Subject: \n"));
-        ignore (!stringBuffer#append ((self#getSubject ())));
-        ignore (!stringBuffer#append ("\nText Body: \n"));
-        ignore (!stringBuffer#append ((self#getTextBody ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#getEmailServerConfigurationInterface ())))));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Subject: \n"));
+        ignore ((!stringBuffer)#append ((self#getSubject ())));
+        ignore ((!stringBuffer)#append ("\nText Body: \n"));
+        ignore ((!stringBuffer)#append ((self#getTextBody ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -94,7 +94,7 @@ class basicEmailInfo ((subject_arg : string), (textBody_arg : string)) =
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end;
         subject <- subject_arg;
         textBody <- textBody_arg

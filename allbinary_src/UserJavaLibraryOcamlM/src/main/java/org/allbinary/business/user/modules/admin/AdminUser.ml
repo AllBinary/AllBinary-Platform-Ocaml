@@ -21,6 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.modules.User *)
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface *)
 
+let jskip_adminUser : bool ref = ref false
 class adminUser () =
   object (self)
     inherit User.user () as super
@@ -44,11 +45,22 @@ class adminUser () =
 
     initializer
       begin
+        let jskip = !jskip_adminUser in jskip_adminUser := false;
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_adminUser_1 (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =
+  let self : adminUser = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "AdminUser" (fun arguments -> Obj.repr (new adminUser (Obj.obj arguments)))
+let new_adminUser_1 jarguments =
+  let self = new adminUser () in
+  jinit_adminUser_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "AdminUser:1" (fun arguments -> Obj.repr (new_adminUser_1 (Obj.obj arguments)))
 
 

@@ -206,48 +206,48 @@ class updateOrderHelper ((_hashMap : java_hash_map), pageContext) =
             let success : string ref = ref ("Successful update") in ();
             let orderHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!orderHashMap#put ((EntryData.getInstance ())#iD, entryId));
-            ignore (!orderHashMap#put ((OrderData.get_iD ()), orderId));
-            ignore (!orderHashMap#put ((UserData.get_uSERNAME ()), userName));
-            ignore (!orderHashMap#put ((StoreFrontData.getInstance ())#nAME, storeName));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_sHIPPEDDATE ()), shipDate));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_oRDERDATE ()), orderDate));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_tRANSDATE ()), transDate));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_cANCELDATE ()), cancelDate));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_sTATUS ()), status));
-            ignore (!orderHashMap#put ((PaymentData.get_mETHOD ()), paymentMethod));
-            ignore (!orderHashMap#put ((PaymentData.get_nAME ()), name));
-            ignore (!orderHashMap#put ((PaymentData.get_tYPE ()), type_));
-            ignore (!orderHashMap#put ((PaymentData.get_eXPIRATION ()), expiration));
-            ignore (!orderHashMap#put ((BillingAddressData.get_nAME ()), billingName));
-            ignore (!orderHashMap#put ((BillingAddressData.get_sTREET ()), billingStreet));
-            ignore (!orderHashMap#put ((BillingAddressData.get_cITY ()), billingCity));
-            ignore (!orderHashMap#put ((BillingAddressData.get_sTATE ()), billingState));
-            ignore (!orderHashMap#put ((BillingAddressData.get_cODE ()), billingCode));
-            ignore (!orderHashMap#put ((BillingAddressData.get_cOUNTRY ()), billingCountry));
-            ignore (!orderHashMap#put ((ShippingAddressData.get_nAME ()), shippingName));
-            ignore (!orderHashMap#put ((ShippingAddressData.get_sTREET ()), shippingStreet));
-            ignore (!orderHashMap#put ((ShippingAddressData.get_cITY ()), shippingCity));
-            ignore (!orderHashMap#put ((ShippingAddressData.get_sTATE ()), shippingState));
-            ignore (!orderHashMap#put ((ShippingAddressData.get_cODE ()), shippingCode));
-            ignore (!orderHashMap#put ((ShippingAddressData.get_cOUNTRY ()), shippingCountry));
-            ignore (!orderHashMap#put ((ShippingMethodData.get_nAME ()), shippingMethodName));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_sUBTOTAL ()), subTotal));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_sHIPPINGCOST ()), shippingCost));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_tAX ()), tax));
-            ignore (!orderHashMap#put ((OrderHistoryData.get_tOTAL ()), total));
-            ignore (!orderHashMap#put ((EntryData.getInstance ())#sPECIAL, special));
-            ignore (!orderHashMap#put ((OrderData.get_cUSTOMERCOMMENT ()), userComment));
-            ignore (!orderHashMap#put ((OrderData.get_cUSTOMERCANCELCOMMENT ()), userCancelComment));
-            ignore (!orderHashMap#put ((OrderData.get_sTORECOMMENT ()), storeComment));
-            ignore (!orderHashMap#put ((OrderData.get_sTORECANCELCOMMENT ()), storeCancelComment));
-            ignore (!whereHashMap#put ((OrderData.get_iD ()), orderId));
+            ignore ((!orderHashMap)#put ((EntryData.getInstance ())#iD, entryId));
+            ignore ((!orderHashMap)#put ((OrderData.get_iD ()), orderId));
+            ignore ((!orderHashMap)#put ((UserData.get_uSERNAME ()), userName));
+            ignore ((!orderHashMap)#put ((StoreFrontData.getInstance ())#nAME, storeName));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_sHIPPEDDATE ()), shipDate));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_oRDERDATE ()), orderDate));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_tRANSDATE ()), transDate));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_cANCELDATE ()), cancelDate));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_sTATUS ()), status));
+            ignore ((!orderHashMap)#put ((PaymentData.get_mETHOD ()), paymentMethod));
+            ignore ((!orderHashMap)#put ((PaymentData.get_nAME ()), name));
+            ignore ((!orderHashMap)#put ((PaymentData.get_tYPE ()), type_));
+            ignore ((!orderHashMap)#put ((PaymentData.get_eXPIRATION ()), expiration));
+            ignore ((!orderHashMap)#put ((BillingAddressData.get_nAME ()), billingName));
+            ignore ((!orderHashMap)#put ((BillingAddressData.get_sTREET ()), billingStreet));
+            ignore ((!orderHashMap)#put ((BillingAddressData.get_cITY ()), billingCity));
+            ignore ((!orderHashMap)#put ((BillingAddressData.get_sTATE ()), billingState));
+            ignore ((!orderHashMap)#put ((BillingAddressData.get_cODE ()), billingCode));
+            ignore ((!orderHashMap)#put ((BillingAddressData.get_cOUNTRY ()), billingCountry));
+            ignore ((!orderHashMap)#put ((ShippingAddressData.get_nAME ()), shippingName));
+            ignore ((!orderHashMap)#put ((ShippingAddressData.get_sTREET ()), shippingStreet));
+            ignore ((!orderHashMap)#put ((ShippingAddressData.get_cITY ()), shippingCity));
+            ignore ((!orderHashMap)#put ((ShippingAddressData.get_sTATE ()), shippingState));
+            ignore ((!orderHashMap)#put ((ShippingAddressData.get_cODE ()), shippingCode));
+            ignore ((!orderHashMap)#put ((ShippingAddressData.get_cOUNTRY ()), shippingCountry));
+            ignore ((!orderHashMap)#put ((ShippingMethodData.get_nAME ()), shippingMethodName));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_sUBTOTAL ()), subTotal));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_sHIPPINGCOST ()), shippingCost));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_tAX ()), tax));
+            ignore ((!orderHashMap)#put ((OrderHistoryData.get_tOTAL ()), total));
+            ignore ((!orderHashMap)#put ((EntryData.getInstance ())#sPECIAL, special));
+            ignore ((!orderHashMap)#put ((OrderData.get_cUSTOMERCOMMENT ()), userComment));
+            ignore ((!orderHashMap)#put ((OrderData.get_cUSTOMERCANCELCOMMENT ()), userCancelComment));
+            ignore ((!orderHashMap)#put ((OrderData.get_sTORECOMMENT ()), storeComment));
+            ignore ((!orderHashMap)#put ((OrderData.get_sTORECANCELCOMMENT ()), storeCancelComment));
+            ignore ((!whereHashMap)#put ((OrderData.get_iD ()), orderId));
             ignore ((OrderHistoryEntityFactory.getInstance ())#update (!whereHashMap, !orderHashMap));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "update()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to update order table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))

@@ -32,16 +32,16 @@ let toStringStatic ((x_arg : int), (y_arg : int), (z_arg : int)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let positionStrings : PositionStrings.positionStrings ref = ref (((PositionStrings.getInstance ()) :> PositionStrings.positionStrings)) in ();
-        ignore (!stringBuffer#append (pOINT_LABEL));
-        ignore (!stringBuffer#append (!positionStrings#x_LABEL));
-        ignore (!stringBuffer#appendint (x_arg));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append (!positionStrings#y_LABEL));
-        ignore (!stringBuffer#appendint (y_arg));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append (!positionStrings#z_LABEL));
-        ignore (!stringBuffer#appendint (z_arg));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (pOINT_LABEL));
+        ignore ((!stringBuffer)#append ((!positionStrings)#x_LABEL));
+        ignore ((!stringBuffer)#appendint (x_arg));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((!positionStrings)#y_LABEL));
+        ignore ((!stringBuffer)#appendint (y_arg));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((!positionStrings)#z_LABEL));
+        ignore ((!stringBuffer)#appendint (z_arg));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 let () = java_register_static "GPoint.toStringStatic" (fun arguments -> Obj.repr (toStringStatic (Obj.obj arguments)))

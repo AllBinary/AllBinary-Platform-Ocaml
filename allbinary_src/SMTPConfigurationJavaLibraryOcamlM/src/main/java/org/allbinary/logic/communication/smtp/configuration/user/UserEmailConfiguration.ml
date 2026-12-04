@@ -65,6 +65,13 @@ class userEmailConfiguration () =
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_userEmailConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : userEmailConfiguration = Obj.magic jself in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#cONSTRUCTOR, (Obj.magic self), self#commonStrings#cONSTRUCTOR))
+        end;
+        (self#setUserEmailEventsConfigurationInterface ((UserEmailEventsConfiguration.new_userEmailEventsConfiguration_1 (hashMap))));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "UserEmailConfiguration" (fun arguments -> Obj.repr (new userEmailConfiguration (Obj.obj arguments)))
 let rec new_userEmailConfiguration_1 ((hashMap : java_hash_map)) =
   let self = new userEmailConfiguration () in

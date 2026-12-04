@@ -99,11 +99,11 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationRequestHelperFactory.authenticationRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("changePassword", (Obj.magic 0))))) in ();
-            let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !result
-        with e -> begin
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!result)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -113,11 +113,11 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationRequestHelperFactory.authenticationRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("newPassword", (Obj.magic 0))))) in ();
-            let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !result
-        with e -> begin
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!result)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -127,11 +127,11 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("invalidateSession", (Obj.magic 0))))) in ();
-            let resultInteger : int ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !resultInteger
-        with e -> begin
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let resultInteger : int ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!resultInteger)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -141,11 +141,11 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("isSessionOld", (Obj.magic 0))))) in ();
-            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !resultBoolean
-        with e -> begin
+            let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!resultBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -155,13 +155,13 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationRequestHelperFactory.authenticationRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
             let methodParams : string array ref = ref ([| (java_get_class (Obj.repr userName)); (java_get_class (Obj.repr password)); (java_get_class (Obj.repr roles)) |]) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("isRoleValid", !methodParams)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
             let methodArgs : Obj.t array ref = ref ([| userName; password; roles |]) in ();
-            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, !methodArgs)))) in ();
-            !resultBoolean
-        with e -> begin
+            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, !methodArgs)))) in ();
+            (!resultBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -171,11 +171,11 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("validRole", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -185,11 +185,11 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("invalidRole", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -199,13 +199,13 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
             let methodParams : string array ref = ref ([| (java_get_class (Obj.repr roles)) |]) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("isAuthenticationSessionValid", !methodParams)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
             let methodArgs : Obj.t array ref = ref ([| roles |]) in ();
-            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, !methodArgs)))) in ();
-            !resultBoolean
-        with e -> begin
+            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, !methodArgs)))) in ();
+            (!resultBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -215,13 +215,13 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
+            let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
             let methodParams : string array ref = ref ([| (java_get_class (Obj.repr userName)); (java_get_class (Obj.repr password)) |]) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("processIfNewLogin", !methodParams)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
             let methodArgs : Obj.t array ref = ref ([| userName; password |]) in ();
-            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, !methodArgs)))) in ();
-            !resultBoolean
-        with e -> begin
+            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, !methodArgs)))) in ();
+            (!resultBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -231,11 +231,11 @@ class authenticationTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("processInvalidation", (Obj.magic 0))))) in ();
-            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !resultBoolean
-        with e -> begin
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!resultBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -249,9 +249,9 @@ class authenticationTag () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#pageContext)#getRequest ())))) in ();
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append (" Request URI: "));
-                ignore (!stringBuffer#append (((Obj.magic !request)#getRequestURI ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
+                ignore ((!stringBuffer)#append (" Request URI: "));
+                ignore ((!stringBuffer)#append (((Obj.magic (!request))#getRequestURI ())));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             if (command <> (Obj.magic 0)) then begin
                 propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
@@ -305,7 +305,7 @@ class authenticationTag () =
                             end
                         end
                     end;
-                    if ((((((userName = (Obj.magic 0)) || ((String.compare userName (!stringUtil#eMPTY_STRING)) == 0))) && (((password = (Obj.magic 0)) || ((String.compare password (!stringUtil#eMPTY_STRING)) == 0)))) && (roles != (Obj.magic 0))) && (self#isAuthenticationSessionValid ())) then begin
+                    if ((((((userName = (Obj.magic 0)) || ((String.compare userName ((!stringUtil)#eMPTY_STRING)) == 0))) && (((password = (Obj.magic 0)) || ((String.compare password ((!stringUtil)#eMPTY_STRING)) == 0)))) && (roles != (Obj.magic 0))) && (self#isAuthenticationSessionValid ())) then begin
                         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                             ignore ((Obj.magic logUtil)#putF ("Authenticated session is valid", (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
                         end;
@@ -344,7 +344,7 @@ class authenticationTag () =
                         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                             ignore ((Obj.magic logUtil)#putF ("Invalid Login", (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
                         end;
-                        if ((((userName <> (Obj.magic 0)) && ((String.compare userName (!stringUtil#eMPTY_STRING)) != 0)) && (password <> (Obj.magic 0))) && ((String.compare password (!stringUtil#eMPTY_STRING)) != 0)) then begin
+                        if ((((userName <> (Obj.magic 0)) && ((String.compare userName ((!stringUtil)#eMPTY_STRING)) != 0)) && (password <> (Obj.magic 0))) && ((String.compare password ((!stringUtil)#eMPTY_STRING)) != 0)) then begin
                             ignore (((Obj.magic pageContext)#getOut ())#print ("Sorry your username and/or password is invalid.<p/>"))
                         end
                     end;
@@ -359,7 +359,7 @@ class authenticationTag () =
                 end
             end;
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)
@@ -377,8 +377,8 @@ class authenticationTag () =
         propertiesHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        userName <- !stringUtil#eMPTY_STRING;
-        password <- !stringUtil#eMPTY_STRING
+        userName <- (!stringUtil)#eMPTY_STRING;
+        password <- (!stringUtil)#eMPTY_STRING
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AuthenticationTag" (fun arguments -> Obj.repr (new authenticationTag (Obj.obj arguments)))

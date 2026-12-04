@@ -46,9 +46,9 @@ class webCommandProcessor () =
             if (false && ((Obj.magic java_null)#isSupported ((Obj.magic java_null)#bROWSE))) then begin
                 ignore ((Obj.magic java_null)#browse ((new java_uri ((Obj.magic (list#removeAt (0)))))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "process", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "process", e))
         end)
         end [@@warning "-20"]
 

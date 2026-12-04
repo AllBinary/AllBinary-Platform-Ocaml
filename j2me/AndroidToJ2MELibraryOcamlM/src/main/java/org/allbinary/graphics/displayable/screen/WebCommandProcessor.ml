@@ -49,12 +49,12 @@ class webCommandProcessor () =
         (try
             let context : Obj.t ref = ref ((Obj.repr (Obj.magic (aboutCommandProcessor#getContext ())))) in ();
             let intent : Obj.t ref = ref ((Obj.repr (new Intent.intent ((Obj.magic !context), (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getClassClassLoader ((Obj.magic self)))#loadClass (wEB_VIEW_ACTIVITY)))))) in ();
-            ignore ((Obj.magic !intent)#putExtra (aboutCommandProcessor#uRL, (Obj.magic (list#removeAt (0)))));
-            ignore ((Obj.magic !intent)#setFlags ((Intent.get_fLAG_ACTIVITY_NEW_TASK ())));
-            ignore ((Obj.magic !context)#startActivity ((Obj.magic !intent)))
-        with e -> begin
+            ignore ((Obj.magic (!intent))#putExtra (aboutCommandProcessor#uRL, (Obj.magic (list#removeAt (0)))));
+            ignore ((Obj.magic (!intent))#setFlags ((Intent.get_fLAG_ACTIVITY_NEW_TASK ())));
+            ignore ((Obj.magic (!context))#startActivity ((Obj.magic !intent)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "process", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "process", e))
         end)
         end [@@warning "-20"]
 

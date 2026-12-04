@@ -17,9 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class staticViewPosition ((x : int), (y : int), (z : int)) =
+class staticViewPosition ((x_arg : int), (y_arg : int), (z_arg : int)) =
   object (self)
-    inherit ViewPosition.viewPosition (x, y, z)
+    inherit ViewPosition.viewPosition (x_arg, y_arg, z_arg)
     
     
 

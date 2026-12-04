@@ -125,15 +125,15 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             while (self#isRunning ()) do
-                ignore (!timeHelper#setStartTimeTNT ());
+                ignore ((!timeHelper)#setStartTimeTNT ());
                 (self#process ());
                 index <- index + 1;
-                ignore ((Obj.magic logUtil)#putF (((((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))) ^ " Index: ") ^ java_string_of (Obj.repr (index))), (Obj.magic self), commonStrings#rUN))
+                ignore ((Obj.magic logUtil)#putF (((((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr (((!timeHelper)#getElapsedTNT ())))) ^ " Index: ") ^ java_string_of (Obj.repr (index))), (Obj.magic self), commonStrings#rUN))
             done;
             (self#stopDataWorkers ());
             (self#waitForDataWorkers ());
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end

@@ -65,13 +65,13 @@ class countedLayersHudPaintable ((partInterfaceArray_arg : PartInterface.partInt
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        height <- ((Obj.magic !font)#getHeight ());
-        if (dropSize > ((Obj.magic !font)#getHeight ())) then begin
+        height <- ((Obj.magic (!font))#getHeight ());
+        if (dropSize > ((Obj.magic (!font))#getHeight ())) then begin
             height <- dropSize
         end;
         if (!xXStringWidth = 0) then begin
             let xXString : string ref = ref ("XX") in ();
-            xXStringWidth := ((Obj.magic !font)#stringWidth (!xXString))
+            xXStringWidth := ((Obj.magic (!font))#stringWidth (!xXString))
         end;
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-20"]
@@ -92,16 +92,16 @@ class countedLayersHudPaintable ((partInterfaceArray_arg : PartInterface.partInt
         let charArray : char array ref = ref ((Obj.magic 0)) in ();
         for index = startIndex to !size - 1 do
             countedLayerInterfaceFactory := (Obj.magic partInterfaceArray.(index));
-            if ((!countedLayerInterfaceFactory#getTotal ()) > 0) then begin
-                pickedUpLayerInterfaceFactoryInterface := (!countedLayerInterfaceFactory#getCountedPickedUpLayerInterfaceFactory ());
-                layerInterface := (!pickedUpLayerInterfaceFactoryInterface#getIconLayer ());
+            if (((!countedLayerInterfaceFactory)#getTotal ()) > 0) then begin
+                pickedUpLayerInterfaceFactoryInterface := ((!countedLayerInterfaceFactory)#getCountedPickedUpLayerInterfaceFactory ());
+                layerInterface := ((!pickedUpLayerInterfaceFactoryInterface)#getIconLayer ());
                 y := (40 + ((!count * height)));
-                ignore (!layerInterface#setPosition (!widthEdge, !y, (!layerInterface#getZP ())));
-                ignore (!layerInterface#paint ((Obj.magic graphics)));
+                ignore ((!layerInterface)#setPosition (!widthEdge, !y, ((!layerInterface)#getZP ())));
+                ignore ((!layerInterface)#paint ((Obj.magic graphics)));
                 ignore ((Obj.magic graphics)#setColor (countedTotalStringColor));
-                ignore (!countedLayerInterfaceFactory#paint ((Obj.magic graphics)));
-                charArray := (!countedLayerInterfaceFactory#getTotalString ());
-                ignore ((Obj.magic graphics)#drawChars (!charArray, 0, (Array.length !charArray), (!widthEdge - (!countedLayerInterfaceFactory#getXOffset ())), !y, 0));
+                ignore ((!countedLayerInterfaceFactory)#paint ((Obj.magic graphics)));
+                charArray := ((!countedLayerInterfaceFactory)#getTotalString ());
+                ignore ((Obj.magic graphics)#drawChars (!charArray, 0, (Array.length (!charArray)), (!widthEdge - ((!countedLayerInterfaceFactory)#getXOffset ())), !y, 0));
                 count := !count + 1
             end
         done;

@@ -34,9 +34,9 @@ class notificationUtil () =
         let context : Context.context ref = ref ((((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ()) :> Context.context)) in ();
         let intent : Intent.intent ref = ref ((((Obj.magic (java_call_static "CommandUriAction.getInstance" (Obj.repr ())))#getIntent ((Obj.magic command))) :> Intent.intent)) in ();
         let integer : int ref = ref (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceId (resource))) in ();
-        let notification : Notification.notification ref = ref (((new Notification.notification (!integer, message, (Float.to_int (Unix.gettimeofday () *. 1000.0)))) :> Notification.notification)) in ();
+        let notification : Notification.notification ref = ref (((new Notification.notification ((!integer), message, (Float.to_int (Unix.gettimeofday () *. 1000.0)))) :> Notification.notification)) in ();
         let pendingIntent : PendingIntent.pendingIntent ref = ref (((PendingIntent.getActivity (!context, 0, !intent, 0)) :> PendingIntent.pendingIntent)) in ();
-        ignore (!notification#setLatestEventInfo (!context, ((Obj.magic command)#getLabel ()), message, !pendingIntent));
+        ignore ((!notification)#setLatestEventInfo (!context, ((Obj.magic command)#getLabel ()), message, !pendingIntent));
         ignore (notificationManager#notify (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic command))), !notification))
         end [@@warning "-20"]
 

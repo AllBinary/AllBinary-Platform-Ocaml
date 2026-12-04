@@ -44,11 +44,11 @@ class fileTableMapping (file_arg) =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let filePropertyVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!filePropertyVector#add (((Obj.magic file)#getAbsolutePath ())));
-        ignore (!filePropertyVector#add (((Obj.magic file)#getCanonicalPath ())));
-        ignore (!filePropertyVector#add (((Obj.magic file)#getName ())));
-        ignore (!filePropertyVector#add (((Obj.magic file)#getParent ())));
-        ignore (!filePropertyVector#add (((Obj.magic file)#getPath ())));
+        ignore ((!filePropertyVector)#add (((Obj.magic file)#getAbsolutePath ())));
+        ignore ((!filePropertyVector)#add (((Obj.magic file)#getCanonicalPath ())));
+        ignore ((!filePropertyVector)#add (((Obj.magic file)#getName ())));
+        ignore ((!filePropertyVector)#add (((Obj.magic file)#getParent ())));
+        ignore ((!filePropertyVector)#add (((Obj.magic file)#getPath ())));
         (Obj.magic (!filePropertyVector))
         end
     
@@ -58,18 +58,18 @@ class fileTableMapping (file_arg) =
         let filePropertyHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let pathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
         let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();
-        let rootFileName : string ref = ref (((Obj.magic !pathData)#getNameFromPath ((!pathUtil#getWithoutExtension (((Obj.magic file)#getPath ())))))) in ();
+        let rootFileName : string ref = ref (((Obj.magic (!pathData))#getNameFromPath (((!pathUtil)#getWithoutExtension (((Obj.magic file)#getPath ())))))) in ();
         let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
-        ignore (!filePropertyHashMap#put (!fileData#rOOT_NAME, !rootFileName));
-        ignore (!filePropertyHashMap#put (!fileData#iSFILE, (java_string_of (Obj.repr (((Obj.magic file)#isFile ()))))));
-        ignore (!filePropertyHashMap#put (!fileData#iSDIRECTORY, (java_string_of (Obj.repr (((Obj.magic file)#isDirectory ()))))));
-        ignore (!filePropertyHashMap#put (!fileData#iSHIDDEN, (java_string_of (Obj.repr (((Obj.magic file)#isHidden ()))))));
-        ignore (!filePropertyHashMap#put (!fileData#iSABSOLUTE, (java_string_of (Obj.repr (((Obj.magic file)#isAbsolute ()))))));
-        ignore (!filePropertyHashMap#put (!fileData#aBSOLUTE_PATH, ((Obj.magic file)#getAbsolutePath ())));
-        ignore (!filePropertyHashMap#put (!fileData#cANONICAL_PATH, ((Obj.magic file)#getCanonicalPath ())));
-        ignore (!filePropertyHashMap#put (!fileData#nAME, ((Obj.magic file)#getName ())));
-        ignore (!filePropertyHashMap#put (!fileData#pARENT, ((Obj.magic file)#getParent ())));
-        ignore (!filePropertyHashMap#put (!fileData#pATH, ((Obj.magic file)#getPath ())));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#rOOT_NAME, !rootFileName));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#iSFILE, (java_string_of (Obj.repr (((Obj.magic file)#isFile ()))))));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#iSDIRECTORY, (java_string_of (Obj.repr (((Obj.magic file)#isDirectory ()))))));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#iSHIDDEN, (java_string_of (Obj.repr (((Obj.magic file)#isHidden ()))))));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#iSABSOLUTE, (java_string_of (Obj.repr (((Obj.magic file)#isAbsolute ()))))));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#aBSOLUTE_PATH, ((Obj.magic file)#getAbsolutePath ())));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#cANONICAL_PATH, ((Obj.magic file)#getCanonicalPath ())));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#nAME, ((Obj.magic file)#getName ())));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#pARENT, ((Obj.magic file)#getParent ())));
+        ignore ((!filePropertyHashMap)#put ((!fileData)#pATH, ((Obj.magic file)#getPath ())));
         (!filePropertyHashMap :> java_hash_map)
         end
 

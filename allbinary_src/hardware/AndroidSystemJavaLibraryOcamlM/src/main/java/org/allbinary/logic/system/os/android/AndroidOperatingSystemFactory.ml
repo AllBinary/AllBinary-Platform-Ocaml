@@ -41,7 +41,7 @@ class androidOperatingSystemFactory () =
         (try
             let genericOperatingSystem : GenericOperatingSystem.genericOperatingSystem ref = ref (((Obj.magic 0) :> GenericOperatingSystem.genericOperatingSystem)) in ();
             let systemProperties : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "SystemProperties.getInstance" (Obj.repr ()))))) in ();
-            let osName : string ref = ref (((Obj.magic !systemProperties)#getName ())) in ();
+            let osName : string ref = ref (((Obj.magic (!systemProperties))#getName ())) in ();
             if (((Obj.magic tsUtil)#compareTo (!osName, (OperatingSystems.getInstance ())#aNDROID)) = 0) then begin
                 genericOperatingSystem := ((new AndroidOS.androidOS ()) :> GenericOperatingSystem.genericOperatingSystem)
             end else begin
@@ -52,9 +52,9 @@ class androidOperatingSystemFactory () =
                 end
             end;
             (Obj.magic (!genericOperatingSystem))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put ("Failed to get OperatingSystem returning NoOperatingSystem", (Obj.magic self), !commonStrings#gET_INSTANCE, e));
+            ignore ((Obj.magic logUtil)#put ("Failed to get OperatingSystem returning NoOperatingSystem", (Obj.magic self), (!commonStrings)#gET_INSTANCE, e));
             (Obj.magic ((NoOperatingSystem.get_nO_OPERATING_SYSTEM ())))
         end)
         end

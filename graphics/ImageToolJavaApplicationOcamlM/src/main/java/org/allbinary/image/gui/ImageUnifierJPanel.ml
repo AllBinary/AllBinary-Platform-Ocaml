@@ -155,10 +155,10 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         begin
         (try
             let imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput ref = ref (((self#getImageProcessorInput ()) :> ImageProcessorInput.imageProcessorInput)) in ();
-            let bufferedImageArray : Obj.t ref = ref ((Obj.repr (!imageProcessorInput_arg#getBufferedImageArray ()))) in ();
-            icon <- Obj.repr ((Array.make ((Array.length (Obj.magic !bufferedImageArray))) (Obj.magic 0)));
+            let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+            icon <- Obj.repr ((Array.make ((Array.length (Obj.magic (!bufferedImageArray)))) (Obj.magic 0)));
             let defaultListModel : Obj.t ref = ref ((Obj.repr (new DefaultListModel.defaultListModel ()))) in ();
-            for index = 0 to (Array.length (Obj.magic !bufferedImageArray)) - 1 do
+            for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
                 let width : float ref = ref (((Obj.magic !bufferedImageArray).(index)#getWidth ())) in ();
                 let height : float ref = ref (((Obj.magic !bufferedImageArray).(index)#getHeight ())) in ();
                 let newWidth : int ref = ref (52) in ();
@@ -166,11 +166,11 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 let newHeight : int ref = ref ((int_of_float ((((float_of_int (!newWidth)) /. !oldRatio))))) in ();
                 let iconBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImage ((Obj.magic !bufferedImageArray).(index), !newWidth, !newHeight, true)))) in ();
                 (Obj.magic icon).(index) <- (new ImageIconUnique.imageIconUnique ((Obj.magic !iconBufferedImage), index));
-                ignore ((Obj.magic !defaultListModel)#addElement ((Obj.magic icon).(index)))
+                ignore ((Obj.magic (!defaultListModel))#addElement ((Obj.magic icon).(index)))
             done;
             ignore ((Obj.magic imageJList)#setModel ((Obj.magic !defaultListModel)));
             (self#updateOnPropertiesChange ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e))
         end)
         end [@@warning "-7"]
@@ -180,17 +180,17 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         begin
         (try
             let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((self#getImageProcessorInput ())#getBufferedImageArray ()))) in ();
-            let tempBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic !bufferedImageArray))) (Obj.magic 0)))) in ();
-            for index = 0 to (Array.length (Obj.magic !bufferedImageArray)) - 1 do
+            let tempBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic (!bufferedImageArray)))) (Obj.magic 0)))) in ();
+            for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
                 let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic imageJList)#getModel ())#getElementAt (index))))) in ();
-                let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImage ((Obj.magic !bufferedImageArray).(((Obj.magic !indexedImageIcon)#getId ())), ((imageUnifierProperties#getImageUnifierCell ())#getWidth ()), ((imageUnifierProperties#getImageUnifierCell ())#getHeight ()), false)))) in ();
+                let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImage ((Obj.magic !bufferedImageArray).(((Obj.magic (!indexedImageIcon))#getId ())), ((imageUnifierProperties#getImageUnifierCell ())#getWidth ()), ((imageUnifierProperties#getImageUnifierCell ())#getHeight ()), false)))) in ();
                 (Obj.magic !tempBufferedImageArray).(index) <- (Obj.magic !bufferedImage)
             done;
             let totalImages : int ref = ref (((imageUnifierProperties#getRows ()) * (imageUnifierProperties#getColumns ()))) in ();
             let averageRatio : float ref = ref ((imagesRatioUtil#getAverage ((Obj.magic !tempBufferedImageArray), !totalImages))) in ();
-            let averageRatioString : string ref = ref ((java_string_of (Obj.repr !averageRatio))) in ();
-            if ((String.length !averageRatioString) > 4) then begin
-                averageRatioString := (String.sub !averageRatioString (0) ((4) - (0)))
+            let averageRatioString : string ref = ref ((java_float_string !averageRatio)) in ();
+            if ((String.length (!averageRatioString)) > 4) then begin
+                averageRatioString := (String.sub (!averageRatioString) (0) ((4) - (0)))
             end;
             ignore ((Obj.magic avgRatioJTextField)#setText (!averageRatioString));
             ignore ((Obj.magic fudgeItJButton)#setEnabled (false));
@@ -200,7 +200,7 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 end
             end;
             (self#updateImage_j1 ((Obj.magic !tempBufferedImageArray)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "updateImage", e))
         end)
         end [@@warning "-7"]
@@ -210,17 +210,17 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         begin
         (try
             let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((self#getImageProcessorInput ())#getBufferedImageArray ()))) in ();
-            let tempBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic !bufferedImageArray))) (Obj.magic 0)))) in ();
-            for index = 0 to (Array.length (Obj.magic !bufferedImageArray)) - 1 do
+            let tempBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic (!bufferedImageArray)))) (Obj.magic 0)))) in ();
+            for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
                 let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic imageJList)#getModel ())#getElementAt (index))))) in ();
-                let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImage ((Obj.magic !bufferedImageArray).(((Obj.magic !indexedImageIcon)#getId ())), ((imageUnifierProperties#getImageUnifierCell ())#getWidth ()), ((imageUnifierProperties#getImageUnifierCell ())#getHeight ()), false)))) in ();
+                let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImage ((Obj.magic !bufferedImageArray).(((Obj.magic (!indexedImageIcon))#getId ())), ((imageUnifierProperties#getImageUnifierCell ())#getWidth ()), ((imageUnifierProperties#getImageUnifierCell ())#getHeight ()), false)))) in ();
                 (Obj.magic !tempBufferedImageArray).(index) <- (Obj.magic !bufferedImage)
             done;
             let totalImages : int ref = ref (((imageUnifierProperties#getRows ()) * (imageUnifierProperties#getColumns ()))) in ();
             let averageRatio : float ref = ref ((imagesRatioUtil#getAverage ((Obj.magic !tempBufferedImageArray), !totalImages))) in ();
             let fudgedBufferedImageArray : Obj.t ref = ref ((Obj.repr (imagesRatioUtil#fudge_j3 ((Obj.magic !tempBufferedImageArray), !totalImages, !averageRatio)))) in ();
             (self#updateImage_j1 ((Obj.magic !fudgedBufferedImageArray)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "updateImageWithFudgedImages", e))
         end)
         end [@@warning "-7"]
@@ -255,10 +255,10 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
             ignore (imageUnifierProperties#setColumns ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic columnsJTextField)#getText ())))))));
             let imageUnifierCell : ImageUnifierCell.imageUnifierCell ref = ref (((new ImageUnifierCell.imageUnifierCell ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic cellWidthJTextField)#getText ()))))), (Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic cellHeightJTextField)#getText ()))))))) :> ImageUnifierCell.imageUnifierCell)) in ();
             ignore (imageUnifierProperties#setImageUnifierCell (!imageUnifierCell));
-            let cellRatio : float ref = ref ((((java_to_float (Obj.repr ((!imageUnifierCell#getWidth ())))) /. (!imageUnifierCell#getHeight ())))) in ();
-            let cellRatioString : string ref = ref ((java_string_of (Obj.repr !cellRatio))) in ();
-            if ((String.length !cellRatioString) > 4) then begin
-                cellRatioString := (String.sub !cellRatioString (0) ((4) - (0)))
+            let cellRatio : float ref = ref ((((java_to_float (Obj.repr (((!imageUnifierCell)#getWidth ())))) /. ((!imageUnifierCell)#getHeight ())))) in ();
+            let cellRatioString : string ref = ref ((java_float_string !cellRatio)) in ();
+            if ((String.length (!cellRatioString)) > 4) then begin
+                cellRatioString := (String.sub (!cellRatioString) (0) ((4) - (0)))
             end;
             ignore ((Obj.magic cellRatioJTextField)#setText (!cellRatioString));
             (self#updateImage_j0 ())
@@ -340,7 +340,7 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel2)#setText ("Columns:"));
-        ignore ((Obj.magic columnsJTextField)#setText (!commonPhoneStrings#tWO));
+        ignore ((Obj.magic columnsJTextField)#setText ((!commonPhoneStrings)#tWO));
         ignore ((Obj.magic columnsJTextField)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
@@ -379,7 +379,7 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 end [@@warning "-20"]
         end)));
         ignore ((Obj.magic jLabel1)#setText ("Rows:"));
-        ignore ((Obj.magic rowsJTextField)#setText (!commonPhoneStrings#tWO));
+        ignore ((Obj.magic rowsJTextField)#setText ((!commonPhoneStrings)#tWO));
         ignore ((Obj.magic rowsJTextField)#addActionListener ((let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
@@ -442,12 +442,12 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         end)));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
         ignore ((Obj.magic jPanel1)#setLayout ((Obj.magic !jPanel1Layout)));
-        ignore ((Obj.magic !jPanel1Layout)#setHorizontalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((((((((((((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addComponent ((Obj.magic jButton1), (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic upJButton), (GroupLayout.get_pREFERRED_SIZE ()), 71, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 10, 32767))#addComponent ((Obj.magic downJButton), (GroupLayout.get_pREFERRED_SIZE ()), 70, (GroupLayout.get_pREFERRED_SIZE ())))))#addComponent ((Obj.magic fudgeItJButton), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((GroupLayout.get_alignment ())#lEADING, ((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel3)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 99, (GroupLayout.get_pREFERRED_SIZE ())))))#addGroup ((GroupLayout.get_alignment ())#lEADING, ((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 96, (GroupLayout.get_pREFERRED_SIZE ())))))#addComponent ((Obj.magic avgRatioJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jLabel6), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellRatioJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jLabel5), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellHeightJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellWidthJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jButton2), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((GroupLayout.get_alignment ())#lEADING, (((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addGroup (((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic jLabel1)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic rowsJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 103, 32767))#addGroup (((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addComponent ((Obj.magic columnsJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 102, 32767))#addGap (1, 1, 1))))))))#addComponent ((Obj.magic jButtonOrder), (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))))#addContainerGap ())))));
-        ignore ((Obj.magic !jPanel1Layout)#setVerticalGroup ((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((((((((((((((((((((((((((Obj.magic !jPanel1Layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jButton1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic upJButton)))#addComponent ((Obj.magic downJButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jButtonOrder)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic fudgeItJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic columnsJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic !jPanel1Layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic rowsJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel3)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic cellWidthJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel4)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic cellHeightJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jButton2)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel5)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic cellRatioJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addGap (7, 7, 7))#addComponent ((Obj.magic jLabel6)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic avgRatioJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addGap (66, 66, 66))))));
+        ignore ((Obj.magic (!jPanel1Layout))#setHorizontalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addContainerGap ())#addGroup (((((((((((((((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addComponent ((Obj.magic jButton1), (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic upJButton), (GroupLayout.get_pREFERRED_SIZE ()), 71, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 10, 32767))#addComponent ((Obj.magic downJButton), (GroupLayout.get_pREFERRED_SIZE ()), 70, (GroupLayout.get_pREFERRED_SIZE ())))))#addComponent ((Obj.magic fudgeItJButton), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((GroupLayout.get_alignment ())#lEADING, ((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic jLabel3)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 99, (GroupLayout.get_pREFERRED_SIZE ())))))#addGroup ((GroupLayout.get_alignment ())#lEADING, ((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 96, (GroupLayout.get_pREFERRED_SIZE ())))))#addComponent ((Obj.magic avgRatioJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jLabel6), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellRatioJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jLabel5), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellHeightJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellWidthJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jButton2), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((GroupLayout.get_alignment ())#lEADING, (((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addGroup (((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic jLabel1)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic rowsJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 103, 32767))#addGroup (((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic columnsJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 102, 32767))#addGap (1, 1, 1))))))))#addComponent ((Obj.magic jButtonOrder), (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))))#addContainerGap ())))));
+        ignore ((Obj.magic (!jPanel1Layout))#setVerticalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((((((((((((((((((((((((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jButton1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic upJButton)))#addComponent ((Obj.magic downJButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jButtonOrder)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic fudgeItJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic columnsJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic rowsJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel3)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic cellWidthJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel4)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic cellHeightJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jButton2)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel5)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic cellRatioJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addGap (7, 7, 7))#addComponent ((Obj.magic jLabel6)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic avgRatioJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addGap (66, 66, 66))))));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_pREFERRED_SIZE ()), 84, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jScrollPane2), (GroupLayout.get_dEFAULT_SIZE ()), 527, 32767))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, ((((Obj.magic !layout)#createSequentialGroup ())#addGroup ((((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_alignment ())#lEADING, 0, 445, 32767))#addComponent ((Obj.magic jScrollPane2), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 445, 32767))#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 445, 32767))))#addContainerGap ())))))
+        ignore ((Obj.magic (!layout))#setHorizontalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((Obj.magic (!layout))#createSequentialGroup ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_pREFERRED_SIZE ()), 84, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jScrollPane2), (GroupLayout.get_dEFAULT_SIZE ()), 527, 32767))))));
+        ignore ((Obj.magic (!layout))#setVerticalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, ((((Obj.magic (!layout))#createSequentialGroup ())#addGroup ((((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_alignment ())#lEADING, 0, 445, 32767))#addComponent ((Obj.magic jScrollPane2), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 445, 32767))#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 445, 32767))))#addContainerGap ())))))
         end [@@warning "-7"]
     
 
@@ -510,13 +510,13 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         (try
             let fileArray : java_file array ref = ref ((imageProcessorInput#getFiles ())) in ();
             let file : java_file ref = ref ((!fileArray.(0) :> java_file)) in ();
-            let filePath : string ref = ref ((!file#getAbsolutePath ())) in ();
-            let extensionIndex : int ref = ref ((java_string_index_of !filePath (Obj.repr (imageStrings#pNG_EXTENSION)))) in ();
-            filePath := (java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append ((String.sub !filePath (0) ((!extensionIndex) - (0)))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#appendint ((java_to_int (Obj.repr ((imageUnifierProperties#getColumns ()))))))#append ("_By_"))#appendint ((java_to_int (Obj.repr ((imageUnifierProperties#getRows ()))))))#append ("_Unified"))#append (imageStrings#pNG_EXTENSION))));
+            let filePath : string ref = ref (((!file)#getAbsolutePath ())) in ();
+            let extensionIndex : int ref = ref ((java_string_index_of (!filePath) (Obj.repr (imageStrings#pNG_EXTENSION)))) in ();
+            filePath := (java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append ((String.sub (!filePath) (0) ((!extensionIndex) - (0)))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#appendint ((java_to_int (Obj.repr ((imageUnifierProperties#getColumns ()))))))#append ("_By_"))#appendint ((java_to_int (Obj.repr ((imageUnifierProperties#getRows ()))))))#append ("_Unified"))#append (imageStrings#pNG_EXTENSION))));
             ignore ((Obj.magic logUtil)#putF (("New File Path: " ^ !filePath), (Obj.magic self), (StringUtil.getInstance ())#eMPTY_STRING));
             let outputFile : java_file ref = ref (((new java_file (Obj.repr (!filePath))) :> java_file)) in ();
             ignore ((ImagePersistanceUtil.getInstance ())#saveWithBatik ((Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (!outputFile)))), (Obj.magic result)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "jButton1ActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -526,9 +526,9 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         begin
         let index : int ref = ref (((Obj.magic imageJList)#getSelectedIndex ())) in ();
         let defaultListModel : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic imageJList)#getModel ())))) in ();
-        if ((!index >= 0) && ((!index + 1) < ((Obj.magic !defaultListModel)#size ()))) then begin
-            let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !defaultListModel)#remove (!index))))) in ();
-            ignore ((Obj.magic !defaultListModel)#insertElementAt ((Obj.magic !indexedImageIcon), (!index + 1)));
+        if ((!index >= 0) && ((!index + 1) < ((Obj.magic (!defaultListModel))#size ()))) then begin
+            let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!defaultListModel))#remove (!index))))) in ();
+            ignore ((Obj.magic (!defaultListModel))#insertElementAt ((Obj.magic !indexedImageIcon), (!index + 1)));
             ignore ((Obj.magic imageJList)#setSelectedIndex ((!index + 1)));
             (self#updateImage_j0 ())
         end
@@ -540,8 +540,8 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         let index : int ref = ref (((Obj.magic imageJList)#getSelectedIndex ())) in ();
         if (!index > 0) then begin
             let defaultListModel : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic imageJList)#getModel ())))) in ();
-            let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !defaultListModel)#remove (!index))))) in ();
-            ignore ((Obj.magic !defaultListModel)#insertElementAt ((Obj.magic !indexedImageIcon), (!index - 1)));
+            let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!defaultListModel))#remove (!index))))) in ();
+            ignore ((Obj.magic (!defaultListModel))#insertElementAt ((Obj.magic !indexedImageIcon), (!index - 1)));
             ignore ((Obj.magic imageJList)#setSelectedIndex ((!index - 1)));
             (self#updateImage_j0 ())
         end
@@ -551,11 +551,11 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
     method jButtonOrderActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         let defaultListModel : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic imageJList)#getModel ())))) in ();
-        let size : int ref = ref (((Obj.magic !defaultListModel)#size ())) in ();
+        let size : int ref = ref (((Obj.magic (!defaultListModel))#size ())) in ();
         let last : int ref = ref ((!size - 1)) in ();
         for index = !last downto 0 do
-            let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !defaultListModel)#remove (!last))))) in ();
-            ignore ((Obj.magic !defaultListModel)#insertElementAt ((Obj.magic !indexedImageIcon), (!last - index)))
+            let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!defaultListModel))#remove (!last))))) in ();
+            ignore ((Obj.magic (!defaultListModel))#insertElementAt ((Obj.magic !indexedImageIcon), (!last - index)))
         done;
         if (!size > 0) then begin
             ignore ((Obj.magic imageJList)#setSelectedIndex (0));

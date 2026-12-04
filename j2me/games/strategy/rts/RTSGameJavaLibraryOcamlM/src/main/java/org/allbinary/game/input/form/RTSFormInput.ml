@@ -88,7 +88,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
             raise (Java_return (Obj.repr (())))
         end;
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-        let item : Obj.t ref = ref ((Obj.repr (!scrollSelectionForm#get (!index)))) in ();
+        let item : Obj.t ref = ref ((Obj.repr ((!scrollSelectionForm)#get (!index)))) in ();
         if ((Obj.magic !item) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (())))
         end;
@@ -122,7 +122,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
             raise (Java_return (Obj.repr (false)))
         end;
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-        let item : Obj.t ref = ref ((Obj.repr (!scrollSelectionForm#get (!index)))) in ();
+        let item : Obj.t ref = ref ((Obj.repr ((!scrollSelectionForm)#get (!index)))) in ();
         if ((Obj.magic !item) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
@@ -144,7 +144,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
         begin
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Point: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic point))))))), (Obj.magic self), "getItemAt"));
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-        (Obj.magic ((!scrollSelectionForm#getSelectedItem ((Obj.magic point)))))
+        (Obj.magic (((!scrollSelectionForm)#getSelectedItem ((Obj.magic point)))))
         end [@@warning "-20"]
     
 
@@ -154,7 +154,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
         begin
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Point: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic point))))))), (Obj.magic self), "getItemAt"));
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-        (!scrollSelectionForm#getSelectedIndexForPoint ((Obj.magic point)))
+        ((!scrollSelectionForm)#getSelectedIndexForPoint ((Obj.magic point)))
         end [@@warning "-20"]
     
 
@@ -165,11 +165,11 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
         try
         begin
         let item : LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem ref = ref (((Obj.magic (Obj.magic aItem)) :> LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem)) in ();
-        let layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface ref = ref (((!item#getLayerInterfaceFactoryInterface ()) :> LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface)) in ();
+        let layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface ref = ref ((((!item)#getLayerInterfaceFactoryInterface ()) :> LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface)) in ();
         let cellPoint : GPoint.gPoint ref = ref ((((Obj.magic geographicMapCellPosition)#getPoint ()) :> GPoint.gPoint)) in ();
         if (!layerInterfaceFactoryInterface != (Obj.magic 0)) then begin
             ignore ((Obj.magic hashtable)#put ((AllBinaryGameLayerManager.get_iD ()), (Obj.magic layerManager)));
-            raise (Java_return (Obj.repr ((Obj.magic (!layerInterfaceFactoryInterface#getNextInstance ((self#getHashtable ()), (!cellPoint#getX ()), (!cellPoint#getY ()), (!cellPoint#getZ ())))))))
+            raise (Java_return (Obj.repr ((Obj.magic ((!layerInterfaceFactoryInterface)#getNextInstance ((self#getHashtable ()), ((!cellPoint)#getX ()), ((!cellPoint)#getY ()), ((!cellPoint)#getZ ())))))))
         end;
         (Obj.magic ((CollidableDestroyableDamageableLayer.getNullInstance ())))
         end

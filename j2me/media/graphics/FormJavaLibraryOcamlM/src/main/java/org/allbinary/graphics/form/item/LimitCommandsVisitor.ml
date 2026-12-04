@@ -39,10 +39,10 @@ class limitCommandsVisitor () =
         begin
         let command : Obj.t ref = ref ((Obj.repr (Obj.magic anyType))) in ();
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
-        if (((isNotSmallDisplay || (((Obj.magic !command)#getPriority ()) = 1)) || ((Obj.repr (Obj.magic !command)) == (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_COMMAND))) || ((Obj.repr (Obj.magic !command)) == (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_WITHOUT_PROGRESS_COMMAND))) then begin
-            raise (Java_return (Obj.repr (!booleanFactory#tRUE)))
+        if (((isNotSmallDisplay || (((Obj.magic (!command))#getPriority ()) = 1)) || ((Obj.repr (Obj.magic !command)) == (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_COMMAND))) || ((Obj.repr (Obj.magic !command)) == (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_WITHOUT_PROGRESS_COMMAND))) then begin
+            raise (Java_return (Obj.repr ((!booleanFactory)#tRUE)))
         end else begin
-            raise (Java_return (Obj.repr (!booleanFactory#fALSE)))
+            raise (Java_return (Obj.repr ((!booleanFactory)#fALSE)))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
@@ -52,7 +52,7 @@ class limitCommandsVisitor () =
         ();
         ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        isNotSmallDisplay <- ((((!displayInfo#isPortrait ()) && ((!displayInfo#getLastHeight ()) > (ScreenInfo.getInstance ())#sMALL_WIDTH))) || (((not (!displayInfo#isPortrait ())) && ((!displayInfo#getLastHeight ()) > (ScreenInfo.getInstance ())#sMALL_HEIGHT))))
+        isNotSmallDisplay <- (((((!displayInfo)#isPortrait ()) && (((!displayInfo)#getLastHeight ()) > (ScreenInfo.getInstance ())#sMALL_WIDTH))) || (((not ((!displayInfo)#isPortrait ())) && (((!displayInfo)#getLastHeight ()) > (ScreenInfo.getInstance ())#sMALL_HEIGHT))))
       end
   end
 let () = java_register_constructor "LimitCommandsVisitor" (fun arguments -> Obj.repr (new limitCommandsVisitor (Obj.obj arguments)))

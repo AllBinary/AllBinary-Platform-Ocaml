@@ -47,9 +47,9 @@ class gameCanvasRunnable (allBinaryGameCanvas_arg) =
             ignore (((Obj.magic allBinaryGameCanvas)#getLoopTimeHelperP ())#setStartTime ((gameTickTimeDelayHelper#setStartTime ())));
             ignore (gameTickDisplayInfoSingleton#update ());
             ignore ((Obj.magic allBinaryGameCanvas)#processGame ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
         end)
         end [@@warning "-7"]
     

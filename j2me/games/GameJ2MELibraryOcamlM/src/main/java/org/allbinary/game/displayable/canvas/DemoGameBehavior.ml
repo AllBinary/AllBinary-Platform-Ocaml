@@ -93,7 +93,7 @@ class demoGameBehavior () =
     method run : 'any1. 'any1 -> unit = fun (_allBinaryGameCanvas) ->
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (GameTypeFactory.getInstance ())#bOT)), (Obj.magic self), !commonStrings#rUN))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (GameTypeFactory.getInstance ())#bOT)), (Obj.magic self), (!commonStrings)#rUN))
         end [@@warning "-20"]
     
 

@@ -627,7 +627,7 @@ class myFrame () =
         begin
         (try
             ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_eXPLODE ()), (Obj.magic 0))))))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "explodeAllJMenuItemMousePressed", e))
         end)
         end [@@warning "-7-20"]
@@ -637,7 +637,7 @@ class myFrame () =
         begin
         (try
             ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_aUTOEXPLODE ()), (Obj.magic 0))))))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "autoExplodeJMenuItemMousePressed", e))
         end)
         end [@@warning "-7-20"]
@@ -743,7 +743,7 @@ class myFrame () =
         begin
         (try
             ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_cENTER ()), (Obj.magic 0))))))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "centerJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -765,7 +765,7 @@ class myFrame () =
         begin
         (try
             ignore ((self#getSelectedWorkArea ())#autoMirror ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "centerJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -778,11 +778,11 @@ class myFrame () =
             for index = 0 to (Array.length files) - 1 do
                 let document : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#createDocument (files.(index))))) in ();
                 let workAreaJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "WorkAreaJPanel" (Obj.repr ((new WorkAreaDom.workAreaDom ((Obj.magic !document))), (self#getSize ()))))))) in ();
-                ignore ((Obj.magic !workAreaJPanel)#setLayout ((new GridLayout.gridLayout (1, 1))));
+                ignore ((Obj.magic (!workAreaJPanel))#setLayout ((new GridLayout.gridLayout (1, 1))));
                 (self#add ((Obj.magic (Obj.magic !workAreaJPanel))))
             done;
             ignore (fileJDialog#setVisible (false))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onFiles", e))
         end)
         end [@@warning "-7"]
@@ -794,7 +794,7 @@ class myFrame () =
             let newName : string ref = ref (("graphic" ^ java_string_of (Obj.repr (!numberOfWorkAreas)))) in ();
             let dim : Obj.t ref = ref ((Obj.repr (self#getSize ()))) in ();
             let newDialog : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "NewWorkAreaJDialog" (Obj.repr ((Obj.magic self), false, (Obj.magic !dim), !newName)))))) in ()
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
                 ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), "newJMenuItemActionPerformed", e))
             end
@@ -807,7 +807,7 @@ class myFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "openImageJMenuItemActionPerformed"));
             ignore (fileJDialog#setVisible (true))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
                 ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), "open", e))
             end
@@ -819,11 +819,11 @@ class myFrame () =
         begin
         (try
             let workAreaJPanel : WorkAreaJPanelInterface.workAreaJPanelInterface ref = ref (((Obj.magic ((Obj.magic jTabbedPane)#getSelectedComponent ())) :> WorkAreaJPanelInterface.workAreaJPanelInterface)) in ();
-            let file : java_file ref = ref (((new java_file (Obj.repr ((((sAVE_PATH ^ "/") ^ (!workAreaJPanel#getName ())) ^ jAVAEXTENSION)))) :> java_file)) in ();
-            let document : Obj.t ref = ref ((Obj.repr (!workAreaJPanel#toDocument ()))) in ();
+            let file : java_file ref = ref (((new java_file (Obj.repr ((((sAVE_PATH ^ "/") ^ ((!workAreaJPanel)#getName ())) ^ jAVAEXTENSION)))) :> java_file)) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((!workAreaJPanel)#toDocument ()))) in ();
             ignore ((Obj.magic logUtil)#putF (("Export: " ^ ((DomHelper.getInstance ())#toString ((Obj.magic !document)))), (Obj.magic self), "exportJMenuItem1ActionPerformed"));
             ignore (xslHelper#export (!file, ((java_string_of (Obj.repr (tEMPLATE_EXPORT_PATH)) ^ "/") ^ jAVA_TEMPLATE), (Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
                 ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), "export", e))
             end
@@ -835,8 +835,8 @@ class myFrame () =
         begin
         (try
             let workAreaJPanel : WorkAreaJPanelInterface.workAreaJPanelInterface ref = ref (((Obj.magic ((Obj.magic jTabbedPane)#getSelectedComponent ())) :> WorkAreaJPanelInterface.workAreaJPanelInterface)) in ();
-            ignore ((DomHelper.getInstance ())#save ((new java_file (Obj.repr ((((sAVE_PATH ^ "/") ^ (!workAreaJPanel#getName ())) ^ sAVEEXTENSION)))), (!workAreaJPanel#toDocument ())))
-        with e -> begin
+            ignore ((DomHelper.getInstance ())#save ((new java_file (Obj.repr ((((sAVE_PATH ^ "/") ^ ((!workAreaJPanel)#getName ())) ^ sAVEEXTENSION)))), ((!workAreaJPanel)#toDocument ())))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
                 ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sAVE, e))
             end
@@ -848,7 +848,7 @@ class myFrame () =
         begin
         let angleIncrementInteger : int ref = ref ((Obj.magic (hashMap#get ((0))))) in ();
         let totalRotationInteger : int ref = ref ((Obj.magic (hashMap#get ((1))))) in ();
-        ignore ((self#getSelectedWorkArea ())#autoRotate (!angleIncrementInteger, !totalRotationInteger))
+        ignore ((self#getSelectedWorkArea ())#autoRotate ((!angleIncrementInteger), (!totalRotationInteger)))
         end [@@warning "-7"]
     
 
@@ -863,11 +863,11 @@ class myFrame () =
         let numberOfTabs : int ref = ref (((Obj.magic jTabbedPane)#getTabCount ())) in ();
         for index = 0 to !numberOfTabs - 1 do
             let workAreaJPanel : WorkAreaJPanelInterface.workAreaJPanelInterface ref = ref (((Obj.magic ((Obj.magic jTabbedPane)#getComponentAt (index))) :> WorkAreaJPanelInterface.workAreaJPanelInterface)) in ();
-            ignore (!workAreaJPanel#deselect ())
+            ignore ((!workAreaJPanel)#deselect ())
         done;
         let workAreaJPanel : WorkAreaJPanelInterface.workAreaJPanelInterface ref = ref (((Obj.magic ((Obj.magic jTabbedPane)#getSelectedComponent ())) :> WorkAreaJPanelInterface.workAreaJPanelInterface)) in ();
         if (!workAreaJPanel != (Obj.magic 0)) then begin
-            ignore (!workAreaJPanel#select ())
+            ignore ((!workAreaJPanel)#select ())
         end
         end [@@warning "-7"]
     
@@ -883,9 +883,9 @@ class myFrame () =
             ignore ((Obj.magic jTabbedPane)#addTab (((Obj.magic newCanvasInterface)#getName ()), (Obj.magic (Obj.magic newCanvasInterface))));
             ignore ((Obj.magic jTabbedPane)#setSelectedComponent ((Obj.magic (Obj.magic newCanvasInterface))));
             let animationThread : java_thread ref = ref (((Obj.obj (java_new "Thread" (Obj.repr ((Obj.magic (Obj.magic newCanvasInterface)))))) :> java_thread)) in ();
-            ignore (!animationThread#start ());
+            ignore ((!animationThread)#start ());
             (self#updateSelectedWorkArea ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if (LOGGING.contains ((LOGGING.get_gRAPHICSCREATION ()))) then begin
                 ignore (guiLog#put_j4 (commonStrings#eXCEPTION, (Obj.magic self), "addNewCanvas", e))
             end
@@ -986,9 +986,9 @@ let main ((_args : string array)) : unit =
             ignore (AngleFactory.getInstance ());
             ignore ((SmallIntegerSingletonFactory.getInstance ())#init ());
             ignore ((new myFrame ())#show ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !logUtil_arg)#put ((CommonStrings.getInstance ())#eXCEPTION, (Obj.magic 0), "main", e))
+            ignore ((Obj.magic (!logUtil_arg))#put ((CommonStrings.getInstance ())#eXCEPTION, (Obj.magic 0), "main", e))
         end)
         end
 let () = java_register_static "MyFrame.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

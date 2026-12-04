@@ -46,38 +46,38 @@ class completeMotionGestureInputToGameMotionGestureInput () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Compound Motion Gestures", (Obj.magic self), !commonStrings#iNIT))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Compound Motion Gestures", (Obj.magic self), (!commonStrings)#iNIT))));
             let motionGestureConfiguration : MotionGestureConfiguration.motionGestureConfiguration ref = ref (((MotionGestureConfigurationFactory.getInstance ()) :> MotionGestureConfiguration.motionGestureConfiguration)) in ();
             let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
             let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#dIAGONAL_DOWN_LEFT));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (DiagonalDownLeftTouchInputToGameKeyEventAction.getInstance ())));
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#dIAGONAL_DOWN_LEFT));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (DiagonalDownLeftTouchInputToGameKeyEventAction.getInstance ())));
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#dIAGONAL_DOWN_RIGHT));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (DiagonalDownRightTouchInputToGameKeyEventAction.getInstance ())));
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#dIAGONAL_DOWN_RIGHT));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (DiagonalDownRightTouchInputToGameKeyEventAction.getInstance ())));
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#dIAGONAL_UP_LEFT));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (DiagonalUpLeftTouchInputToGameKeyEventAction.getInstance ())));
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#dIAGONAL_UP_LEFT));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (DiagonalUpLeftTouchInputToGameKeyEventAction.getInstance ())));
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#dIAGONAL_UP_RIGHT));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (DiagonalUpRightTouchInputToGameKeyEventAction.getInstance ())));
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#dIAGONAL_UP_RIGHT));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (DiagonalUpRightTouchInputToGameKeyEventAction.getInstance ())));
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#lEFT));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (LeftTouchInputToGameKeyEventAction.getInstance ())));
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#lEFT));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (LeftTouchInputToGameKeyEventAction.getInstance ())));
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#rIGHT));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (RightTouchInputToGameKeyEventAction.getInstance ())));
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#rIGHT));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (RightTouchInputToGameKeyEventAction.getInstance ())));
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#dOWN));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (DownTouchInputToGameKeyEventAction.getInstance ())));
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#dOWN));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (DownTouchInputToGameKeyEventAction.getInstance ())));
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#uP));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (UpTouchInputToGameKeyEventAction.getInstance ())));
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#uP));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (UpTouchInputToGameKeyEventAction.getInstance ())));
             list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            ignore (!list#add ((Obj.magic (Obj.magic !touchMotionGestureFactory))#rELEASED));
-            ignore (!motionGestureConfiguration#addMotionGestureAction (!list, (ReleaseTouchInputToGameKeyEventAction.getInstance ())))
-        with e -> begin
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#iNIT, e))
+            ignore ((!list)#add ((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#rELEASED));
+            ignore ((!motionGestureConfiguration)#addMotionGestureAction (!list, (ReleaseTouchInputToGameKeyEventAction.getInstance ())))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#iNIT, e))
         end)
         end
 

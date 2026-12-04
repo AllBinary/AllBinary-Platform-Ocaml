@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Image *)
 (* import org.allbinary.animation.AnimationBehavior *)
 
-class adjustedLeftToRightImageAnimation (image, (sequenceArray : int array), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class adjustedLeftToRightImageAnimation (image_arg, (sequenceArray_arg : int array), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit LeftToRightImageAnimation.leftToRightImageAnimation (image, sequenceArray, animationBehavior) as super
+    inherit LeftToRightImageAnimation.leftToRightImageAnimation (image_arg, sequenceArray_arg, animationBehavior) as super
     val mutable dx : int = 0
     method dx = dx
     method set_dx value' = dx <- value'

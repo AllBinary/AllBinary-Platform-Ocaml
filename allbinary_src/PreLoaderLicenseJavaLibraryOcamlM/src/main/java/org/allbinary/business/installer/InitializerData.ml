@@ -149,16 +149,16 @@ class initializerData () =
     method getJdbcDriverSolutionInfo () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"));
-        ignore (!stringBuffer#append ("1. A JDBC driver you specified is not in your classpath.<br/>"));
-        ignore (!stringBuffer#append ("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"));
-        ignore (!stringBuffer#append ("Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"));
-        ignore (!stringBuffer#append ("Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"));
-        ignore (!stringBuffer#append ("2. The JDBC driver you specified does not exit.<br/>"));
-        ignore (!stringBuffer#append ("Solution: Get a JDBC driver. <br/>"));
-        ignore (!stringBuffer#append ("3. The JDBC driver you specified is not valid.<br/>"));
-        ignore (!stringBuffer#append ("Solution: Use a valid JDBC driver.<p/>"));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"));
+        ignore ((!stringBuffer)#append ("1. A JDBC driver you specified is not in your classpath.<br/>"));
+        ignore ((!stringBuffer)#append ("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"));
+        ignore ((!stringBuffer)#append ("Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"));
+        ignore ((!stringBuffer)#append ("Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"));
+        ignore ((!stringBuffer)#append ("2. The JDBC driver you specified does not exit.<br/>"));
+        ignore ((!stringBuffer)#append ("Solution: Get a JDBC driver. <br/>"));
+        ignore ((!stringBuffer)#append ("3. The JDBC driver you specified is not valid.<br/>"));
+        ignore ((!stringBuffer)#append ("Solution: Use a valid JDBC driver.<p/>"));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

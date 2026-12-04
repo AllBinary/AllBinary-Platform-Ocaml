@@ -44,11 +44,11 @@ class group ((teamName : string), (teamId_arg : int)) =
         name <- name_arg;
         let groupCommonFactory : GroupCommonFactory.groupCommonFactory ref = ref (((GroupCommonFactory.getInstance ()) :> GroupCommonFactory.groupCommonFactory)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (!groupCommonFactory#gROUP_NAME_LABEL));
-        ignore (!stringBuffer#append (name));
-        ignore (!stringBuffer#append (!groupCommonFactory#iD_LABEL));
-        ignore (!stringBuffer#appendshort (teamId));
-        string <- (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((!groupCommonFactory)#gROUP_NAME_LABEL));
+        ignore ((!stringBuffer)#append (name));
+        ignore ((!stringBuffer)#append ((!groupCommonFactory)#iD_LABEL));
+        ignore ((!stringBuffer)#appendshort (teamId));
+        string <- (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 

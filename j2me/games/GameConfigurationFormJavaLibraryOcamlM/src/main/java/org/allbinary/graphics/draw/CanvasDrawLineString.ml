@@ -47,7 +47,7 @@ class canvasDrawLineString ((x_arg : int), (y_arg : int)) =
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeight <- ((Obj.magic !font)#getHeight ());
+        fontHeight <- ((Obj.magic (!font))#getHeight ());
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-20"]
     

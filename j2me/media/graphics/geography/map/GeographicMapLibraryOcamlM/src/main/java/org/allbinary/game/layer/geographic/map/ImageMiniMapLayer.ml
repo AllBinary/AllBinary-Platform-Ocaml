@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.BasicGeographicMap *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-class imageMiniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographicMap), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class imageMiniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographicMap), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit MiniMapLayer.miniMapLayer (geographicMapInterface, viewPosition)
+    inherit MiniMapLayer.miniMapLayer (geographicMapInterface, viewPosition_arg)
     val mutable image : Obj.t = Obj.repr 0
     method image : 'r. 'r = Obj.magic image
     method set_image : 'v. 'v -> unit = fun value' -> image <- Obj.repr value'

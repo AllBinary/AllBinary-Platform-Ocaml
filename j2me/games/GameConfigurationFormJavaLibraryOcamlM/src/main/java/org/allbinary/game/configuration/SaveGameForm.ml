@@ -37,9 +37,9 @@ let getInstance : 'return. unit -> 'return = fun () ->
         end
 
 let () = java_register_static "SaveGameForm.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
-class saveGameForm (commandListener, (title : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class saveGameForm (commandListener, (title_arg : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit CommandForm.commandForm (commandListener, title, backgrounBasicColor, foregroundBasicColor)
+    inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor)
     val mutable meUtil : MIDPUtil.mIDPUtil = (Obj.magic 0)
     method meUtil = meUtil
     method set_meUtil value' = meUtil <- value'
@@ -51,8 +51,8 @@ class saveGameForm (commandListener, (title : string), (backgrounBasicColor : Ba
         begin
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
         ignore (self#removeAllCommands ());
-        ignore (self#addCommand (!gameCommandsFactory#sAVE));
-        ignore (self#addCommand (!gameCommandsFactory#cLOSE_AND_SHOW_GAME_CANVAS));
+        ignore (self#addCommand ((!gameCommandsFactory)#sAVE));
+        ignore (self#addCommand ((!gameCommandsFactory)#cLOSE_AND_SHOW_GAME_CANVAS));
         ignore (self#setCommandListener ((Obj.magic cmdListener)))
         end [@@warning "-7-20"]
 

@@ -61,11 +61,16 @@ class contextConfiguration () =
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_contextConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : contextConfiguration = Obj.magic jself in
+        ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), "ContextConfiguration(HashMap)"));
+        (self#setEmailServerConfigurationInterface ((Obj.magic (EmailServerConfiguration.new_emailServerConfiguration_1 (hashMap)))));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "ContextConfiguration" (fun arguments -> Obj.repr (new contextConfiguration (Obj.obj arguments)))
 let rec new_contextConfiguration_1 ((hashMap : java_hash_map)) =
   let self = new contextConfiguration () in
         ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), "ContextConfiguration(HashMap)"));
-        (self#setEmailServerConfigurationInterface ((Obj.magic (new EmailServerConfiguration.emailServerConfiguration (hashMap)))));
+        (self#setEmailServerConfigurationInterface ((Obj.magic (EmailServerConfiguration.new_emailServerConfiguration_1 (hashMap)))));
   self
 let () = java_register_constructor "ContextConfiguration:1" (fun arguments -> Obj.repr (new_contextConfiguration_1 (Obj.obj arguments)))
 

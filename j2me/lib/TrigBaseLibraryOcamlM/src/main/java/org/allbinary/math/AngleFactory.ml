@@ -115,22 +115,22 @@ class angleFactory () =
         ();
         let commonPhoneStrings : CommonPhoneStrings.commonPhoneStrings ref = ref (((CommonPhoneStrings.getInstance ()) :> CommonPhoneStrings.commonPhoneStrings)) in ();
         let total : int ref = ref ((Array.length angleArray)) in ();
-        uP <- (new NamedAngle.namedAngle (0, !commonPhoneStrings#uP));
+        uP <- (new NamedAngle.namedAngle (0, (!commonPhoneStrings)#uP));
         angleArray.(0) <- (uP :> Angle.angle);
         for index = 1 to 90 - 1 do
             angleArray.(index) <- ((new Angle.angle (index)) :> Angle.angle)
         done;
-        rIGHT <- (new NamedAngle.namedAngle (90, !commonPhoneStrings#rIGHT));
+        rIGHT <- (new NamedAngle.namedAngle (90, (!commonPhoneStrings)#rIGHT));
         angleArray.(90) <- (rIGHT :> Angle.angle);
         for index = 91 to 180 - 1 do
             angleArray.(index) <- ((new Angle.angle (index)) :> Angle.angle)
         done;
-        dOWN <- (new NamedAngle.namedAngle (180, !commonPhoneStrings#dOWN));
+        dOWN <- (new NamedAngle.namedAngle (180, (!commonPhoneStrings)#dOWN));
         angleArray.(180) <- (dOWN :> Angle.angle);
         for index = 181 to 270 - 1 do
             angleArray.(index) <- ((new Angle.angle (index)) :> Angle.angle)
         done;
-        lEFT <- (new NamedAngle.namedAngle (270, !commonPhoneStrings#lEFT));
+        lEFT <- (new NamedAngle.namedAngle (270, (!commonPhoneStrings)#lEFT));
         angleArray.(270) <- (lEFT :> Angle.angle);
         for index = 271 to !total - 1 do
             angleArray.(index) <- ((new Angle.angle (index)) :> Angle.angle)
@@ -149,9 +149,9 @@ and main ((_args : string array)) : unit =
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let angleFactory : Obj.t ref = ref ((Obj.repr (getInstance ()))) in ();
         for index = 0 to 360 - 1 do
-            ignore ((((!stringMaker#appendint (index))#append ((CommonSeps.getInstance ())#fORWARD_SLASH))#appendshort ((java_to_int (Obj.repr ((((Obj.magic !angleFactory)#getClosestDirection (index))#getValue ()))))))#append ((CommonSeps.getInstance ())#nEW_LINE))
+            ignore (((((!stringMaker)#appendint (index))#append ((CommonSeps.getInstance ())#fORWARD_SLASH))#appendshort ((java_to_int (Obj.repr ((((Obj.magic (!angleFactory))#getClosestDirection (index))#getValue ()))))))#append ((CommonSeps.getInstance ())#nEW_LINE))
         done;
-        ignore ((Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ())))#putF ((java_string_of (Obj.repr !stringMaker)), "main", "main"))
+        ignore ((Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ())))#putF ((java_string_of (Obj.repr (!stringMaker))), "main", "main"))
         end
 let () = java_register_static "AngleFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "AngleFactory.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

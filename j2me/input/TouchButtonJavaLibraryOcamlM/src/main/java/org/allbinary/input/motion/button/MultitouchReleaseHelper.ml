@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.game.input.event.GameKeyEvent *)
 
-class multitouchReleaseHelper (touchButtonRecognizer) =
+class multitouchReleaseHelper (touchButtonRecognizer_arg) =
   object (self)
-    inherit ReleaseHelper.releaseHelper (touchButtonRecognizer)
+    inherit ReleaseHelper.releaseHelper (touchButtonRecognizer_arg)
     
     
 
@@ -34,7 +34,7 @@ class multitouchReleaseHelper (touchButtonRecognizer) =
         for index = (((self#touchButtonRecognizer)#currentlyPressedTouchButtonSingleton#size ()) - 1) downto 0 do
             nextTouchButtonInput := ((self#touchButtonRecognizer)#currentlyPressedTouchButtonSingleton#get (index));
             if ((Obj.repr !cancelTouchButtonInput) == (Obj.repr !nextTouchButtonInput)) then begin
-                gameKeyEvent := (!nextTouchButtonInput#getGameKeyEvent ());
+                gameKeyEvent := ((!nextTouchButtonInput)#getGameKeyEvent ());
                 ignore ((self#touchButtonRecognizer)#upGameKeyEventHandler#fireEvent (!gameKeyEvent));
                 ignore (((self#touchButtonRecognizer)#upGameKeyEventHandler#getInstanceForDevice (deviceId))#fireEvent (!gameKeyEvent));
                 ignore ((self#touchButtonRecognizer)#currentlyPressedTouchButtonSingleton#removeAt (index))

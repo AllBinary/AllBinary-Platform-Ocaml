@@ -45,7 +45,7 @@ class validationViewHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF ("Started", (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             (viewInterface#isValid ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -58,7 +58,7 @@ class validationViewHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             (viewInterface#validationInfo ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "validationInfo()", e))
             end;
@@ -71,7 +71,7 @@ class validationViewHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             (Obj.magic ((viewInterface#toValidationInfoDoc ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "toValidationInfoDoc()", e))
             end;
@@ -85,7 +85,7 @@ class validationViewHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             (Obj.magic ((viewInterface#toValidationInfoNode ((Obj.magic document)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "toValidationInfoNode()", e))
             end;

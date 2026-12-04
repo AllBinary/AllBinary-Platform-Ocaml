@@ -41,10 +41,10 @@ class thrustAIVisitor () =
         begin
         (try
             let basicAI : BasicAI.basicAI ref = ref (((Obj.magic anyType) :> BasicAI.basicAI)) in ();
-            ignore (!basicAI#processKeyAI ((Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))))
-        with e -> begin
+            ignore ((!basicAI)#processKeyAI ((Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#vISIT, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#vISIT, e))
         end);
         (Obj.repr (tRUE))
         end [@@warning "-7"]

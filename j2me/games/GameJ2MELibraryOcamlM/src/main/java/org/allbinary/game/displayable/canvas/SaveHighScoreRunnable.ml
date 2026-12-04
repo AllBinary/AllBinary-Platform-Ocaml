@@ -46,9 +46,9 @@ class saveHighScoreRunnable ((isLast_arg : bool), (textBox_arg : HighScoreTextBo
             end else begin
                 ignore (textBox#saveHighScore ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "run", e));
+            ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "run", e));
             ignore (progressCanvas#end_ ())
         end)
         end

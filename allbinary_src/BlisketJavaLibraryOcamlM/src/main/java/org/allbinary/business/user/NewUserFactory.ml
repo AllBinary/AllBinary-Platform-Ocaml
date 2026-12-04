@@ -39,10 +39,10 @@ and getInstance_j1 : 'any1 'return. 'any1 -> 'return = fun (transformInfoInterfa
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic transformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
-        let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic ((!httpTransformInfoInterface#getPageContext ())#getRequest ())))) in ();
+        let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic (((!httpTransformInfoInterface)#getPageContext ())#getRequest ())))) in ();
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic !httpServletRequest)))#toHashMap ()) :> java_hash_map)) in ();
-        let role : string ref = ref ((Obj.magic ((!httpTransformInfoInterface#getPropertiesHashMap ())#get ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))))))) in ();
-        ignore (!hashMap#put ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))), !role));
+        let role : string ref = ref ((Obj.magic (((!httpTransformInfoInterface)#getPropertiesHashMap ())#get ((UserRoleData.get_nAME ()))))) in ();
+        ignore ((!hashMap)#put ((UserRoleData.get_nAME ()), !role));
         (Obj.magic ((CreateUserFactory.getInstance (!hashMap))))
         end [@@warning "-20"]
 
@@ -52,8 +52,8 @@ and getInstance_j2 : 'any1 'return. 'any1 * java_hash_map -> 'return = fun (http
         begin
         if (propertiesHashMap != (Obj.magic 0)) then begin
             let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic httpServletRequest)))#toHashMap ()) :> java_hash_map)) in ();
-            let roleString : string ref = ref ((Obj.magic (propertiesHashMap#get ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))))))) in ();
-            ignore (!requestHashMap#put ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))), !roleString));
+            let roleString : string ref = ref ((Obj.magic (propertiesHashMap#get ((UserRoleData.get_nAME ()))))) in ();
+            ignore ((!requestHashMap)#put ((UserRoleData.get_nAME ()), !roleString));
             raise (Java_return (Obj.repr ((CreateUserFactory.getInstance (!requestHashMap)))))
         end else begin
             raise (Failure ("Null HashMap"))

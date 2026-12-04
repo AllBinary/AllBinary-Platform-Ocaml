@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 (* import views.business.context.modules.storefront.HttpStoreComponentView *)
 
-class selectExistingValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class selectExistingValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     
     
 

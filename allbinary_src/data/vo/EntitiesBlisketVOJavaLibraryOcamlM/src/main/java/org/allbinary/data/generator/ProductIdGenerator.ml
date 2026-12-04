@@ -34,11 +34,11 @@ class productIdGenerator () =
         iDFILE <- "productId";
         ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
-        ignore (!stringBuffer#append ((PATH_GLOBALS.getInstance ())#iNIT_PATH));
-        ignore (!stringBuffer#append (iDFILE));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "UniqueIdGenerator.get_eXT" (Obj.repr ())))));
-        ignore (super#setFile ((java_string_of (Obj.repr !stringBuffer)), iDFILE))
+        ignore ((!stringBuffer)#append ((URLGLOBALS.getMainPath ())));
+        ignore ((!stringBuffer)#append ((PATH_GLOBALS.getInstance ())#iNIT_PATH));
+        ignore ((!stringBuffer)#append (iDFILE));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "UniqueIdGenerator.get_eXT" (Obj.repr ())))));
+        ignore (super#setFile ((java_string_of (Obj.repr (!stringBuffer))), iDFILE))
       end
   end
 let () = java_register_constructor "ProductIdGenerator" (fun arguments -> Obj.repr (new productIdGenerator (Obj.obj arguments)))

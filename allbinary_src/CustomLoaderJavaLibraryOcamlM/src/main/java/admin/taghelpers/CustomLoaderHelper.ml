@@ -42,7 +42,7 @@ class customLoaderHelper () =
         begin
         (try
             (URLGLOBALS.getWebappPath ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.magic 0)
         end)
         end
@@ -52,9 +52,9 @@ class customLoaderHelper () =
         begin
         (try
             let urlGlobals : AppUrlGlobals.appUrlGlobals ref = ref (((new AppUrlGlobals.appUrlGlobals ()) :> AppUrlGlobals.appUrlGlobals)) in ();
-            ignore (!urlGlobals#setWebappPath (path));
+            ignore ((!urlGlobals)#setWebappPath (path));
             ignore (URLGLOBALS.init (!urlGlobals))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "setWebappPath()", e))
             end
@@ -70,6 +70,9 @@ class customLoaderHelper () =
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_customLoaderHelper_2 (jself : Obj.t) ((_hashMap : java_hash_map), _pageContext) : unit =
+  let self : customLoaderHelper = Obj.magic jself in
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "CustomLoaderHelper" (fun arguments -> Obj.repr (new customLoaderHelper (Obj.obj arguments)))
 let rec new_customLoaderHelper_2 ((_hashMap : java_hash_map), _pageContext) = new customLoaderHelper ()
 let () = java_register_constructor "CustomLoaderHelper:2" (fun arguments -> Obj.repr (new_customLoaderHelper_2 (Obj.obj arguments)))

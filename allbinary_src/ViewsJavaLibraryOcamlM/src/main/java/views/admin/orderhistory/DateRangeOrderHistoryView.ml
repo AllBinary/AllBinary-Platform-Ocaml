@@ -41,9 +41,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -156,7 +156,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
@@ -171,12 +171,12 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
         (try
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Attempt to View orders in (fromDate="));
-                ignore (!stringBuffer#append (fromDate));
-                ignore (!stringBuffer#append (",toDate="));
-                ignore (!stringBuffer#append (toDate));
-                ignore (!stringBuffer#append (") and status"));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "view"))
+                ignore ((!stringBuffer)#append ("Attempt to View orders in (fromDate="));
+                ignore ((!stringBuffer)#append (fromDate));
+                ignore ((!stringBuffer)#append (",toDate="));
+                ignore ((!stringBuffer)#append (toDate));
+                ignore ((!stringBuffer)#append (") and status"));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "view"))
             end;
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((OrderData.get_oRDERS ()))))) in ();
             if ((preprocessing <> (Obj.magic 0)) && ((String.compare preprocessing (oN)) == 0)) then begin
@@ -184,10 +184,10 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                     ignore ((Obj.magic logUtil)#putF ("Adding Preprocessing Orders", (Obj.magic self), "toXmlNode"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_pREPROCESSING ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
-                let size : int ref = ref ((!orderHistoryVector#size ())) in ();
+                let size : int ref = ref (((!orderHistoryVector)#size ())) in ();
                 for index = 0 to !size - 1 do
-                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic (!orderHistoryVector#get (index))) :> OrderHistory.orderHistory)) in ();
-                    ignore ((Obj.magic !node)#appendChild ((!orderHistory#toXmlNode ((Obj.magic document)))))
+                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic ((!orderHistoryVector)#get (index))) :> OrderHistory.orderHistory)) in ();
+                    ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
             if ((shipped <> (Obj.magic 0)) && ((String.compare shipped (oN)) == 0)) then begin
@@ -195,10 +195,10 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                     ignore ((Obj.magic logUtil)#putF ("Adding Shipped Orders", (Obj.magic self), "toXmlNode"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_sHIPPED ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
-                let size : int ref = ref ((!orderHistoryVector#size ())) in ();
+                let size : int ref = ref (((!orderHistoryVector)#size ())) in ();
                 for index = 0 to !size - 1 do
-                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic (!orderHistoryVector#get (index))) :> OrderHistory.orderHistory)) in ();
-                    ignore ((Obj.magic !node)#appendChild ((!orderHistory#toXmlNode ((Obj.magic document)))))
+                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic ((!orderHistoryVector)#get (index))) :> OrderHistory.orderHistory)) in ();
+                    ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
             if ((partiallyShipped <> (Obj.magic 0)) && ((String.compare partiallyShipped (oN)) == 0)) then begin
@@ -206,10 +206,10 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                     ignore ((Obj.magic logUtil)#putF ("Adding Partially Shipped Orders", (Obj.magic self), "toDomNode"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_pARTIALLYSHIPPED ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
-                let size : int ref = ref ((!orderHistoryVector#size ())) in ();
+                let size : int ref = ref (((!orderHistoryVector)#size ())) in ();
                 for index = 0 to !size - 1 do
-                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic (!orderHistoryVector#get (index))) :> OrderHistory.orderHistory)) in ();
-                    ignore ((Obj.magic !node)#appendChild ((!orderHistory#toXmlNode ((Obj.magic document)))))
+                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic ((!orderHistoryVector)#get (index))) :> OrderHistory.orderHistory)) in ();
+                    ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
             if ((processing <> (Obj.magic 0)) && ((String.compare processing (oN)) == 0)) then begin
@@ -217,10 +217,10 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                     ignore ((Obj.magic logUtil)#putF ("Adding Processing Orders", (Obj.magic self), "toXmlNode"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_pROCESSING ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
-                let size : int ref = ref ((!orderHistoryVector#size ())) in ();
+                let size : int ref = ref (((!orderHistoryVector)#size ())) in ();
                 for index = 0 to !size - 1 do
-                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic (!orderHistoryVector#get (index))) :> OrderHistory.orderHistory)) in ();
-                    ignore ((Obj.magic !node)#appendChild ((!orderHistory#toXmlNode ((Obj.magic document)))))
+                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic ((!orderHistoryVector)#get (index))) :> OrderHistory.orderHistory)) in ();
+                    ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
             if ((cancelled <> (Obj.magic 0)) && ((String.compare cancelled (oN)) == 0)) then begin
@@ -228,20 +228,20 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
                     ignore ((Obj.magic logUtil)#putF ("Adding Cancelled Orders", (Obj.magic self), "view"))
                 end;
                 let orderHistoryVector : BasicArrayList.basicArrayList ref = ref ((((OrderHistoryEntityFactory.getInstance ())#getOrders ((OrderHistoryData.get_cANCELLED ()), fromDate, toDate)) :> BasicArrayList.basicArrayList)) in ();
-                let size : int ref = ref ((!orderHistoryVector#size ())) in ();
+                let size : int ref = ref (((!orderHistoryVector)#size ())) in ();
                 for index = 0 to !size - 1 do
-                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic (!orderHistoryVector#get (index))) :> OrderHistory.orderHistory)) in ();
-                    ignore ((Obj.magic !node)#appendChild ((!orderHistory#toXmlNode ((Obj.magic document)))))
+                    let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic ((!orderHistoryVector)#get (index))) :> OrderHistory.orderHistory)) in ();
+                    ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pREPROCESSINGNAME ()), (OrderHistoryData.get_pREPROCESSING ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pROCESSINGNAME ()), (OrderHistoryData.get_pROCESSING ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_cANCELLEDNAME ()), (OrderHistoryData.get_cANCELLED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pARTIALLYSHIPPEDNAME ()), (OrderHistoryData.get_pARTIALLYSHIPPED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_sHIPPEDNAME ()), (OrderHistoryData.get_sHIPPED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (GLOBALS2.get_vIEWNAME ()), (GLOBALS2.get_vIEW ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pREPROCESSINGNAME ()), (OrderHistoryData.get_pREPROCESSING ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pROCESSINGNAME ()), (OrderHistoryData.get_pROCESSING ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_cANCELLEDNAME ()), (OrderHistoryData.get_cANCELLED ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pARTIALLYSHIPPEDNAME ()), (OrderHistoryData.get_pARTIALLYSHIPPED ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_sHIPPEDNAME ()), (OrderHistoryData.get_sHIPPED ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (GLOBALS2.get_vIEWNAME ()), (GLOBALS2.get_vIEW ())))));
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
@@ -260,33 +260,33 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
             if (dateType <> (Obj.magic 0)) then begin
                 if ((String.compare dateType ((OrderHistoryData.get_tYPELONG ()))) == 0) then begin
                     let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-                    let currentTime : int ref = ref ((!calendar#getTimeInMillis ())) in ();
+                    let currentTime : int ref = ref (((!calendar)#getTimeInMillis ())) in ();
                     let rangeDate : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
                     if ((String.compare command (vIEWORDERSINLASTHOUR)) == 0) then begin
                         let oneHour : int ref = ref (((60 * 60) * 1000)) in ();
-                        rangeDate := (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!oneHour))))))
+                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!oneHour)))))
                     end else if ((String.compare command (vIEWORDERSINLASTDAY)) == 0) then begin
                         let oneDay : int ref = ref ((((24 * 60) * 60) * 1000)) in ();
-                        rangeDate := (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!oneDay))))))
+                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!oneDay)))))
                     end else if ((String.compare command (vIEWORDERSINLASTWEEK)) == 0) then begin
                         let oneWeek : int ref = ref (((((7 * 24) * 60) * 60) * 1000)) in ();
-                        rangeDate := (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!oneWeek))))))
+                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!oneWeek)))))
                     end else if ((String.compare command (vIEWORDERSINLAST30DAYS)) == 0) then begin
                         let thirtyDays : int ref = ref (((((30 * 24) * 60) * 60) * 1000)) in ();
-                        rangeDate := (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!thirtyDays))))))
+                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!thirtyDays)))))
                     end else if ((String.compare command (vIEWALLORDERS)) == 0) then begin
-                        rangeDate := (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!currentTime))))))
+                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!currentTime)))))
                     end;
-                    let rangeDateLong : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!rangeDate))))))) in ();
-                    fromDate <- (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!currentTime - !rangeDateLong)))))));
-                    let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!currentTime))))))))))) in ();
+                    let rangeDateLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (!rangeDate))))) in ();
+                    fromDate <- (string_of_int (Obj.obj (java_new "Long" (Obj.repr ((!currentTime - !rangeDateLong))))));
+                    let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (!currentTime)))))))))) in ();
                     toDate <- !time
                 end else if ((String.compare dateType ((OrderHistoryData.get_tYPECAESAR ()))) == 0) then begin
                     let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
                     ignore ((TimeUtil.getInstance ())#setCalendar (!calendar, fromYear, fromMonth, fromDay, fromHour));
-                    fromDate <- (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))));
+                    fromDate <- (string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))));
                     ignore ((TimeUtil.getInstance ())#setCalendar (!calendar, toYear, toMonth, toDay, toHour));
-                    toDate <- (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))
+                    toDate <- (string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))
                 end;
                 if (((StringValidationUtil.getInstance ())#isEmpty (toDate)) || ((String.length toDate) > mAXLEN)) then begin
                     isValid := false
@@ -297,15 +297,15 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Attempt to View orders in (fromDate="));
-                ignore (!stringBuffer#append (fromDate));
-                ignore (!stringBuffer#append (",toDate="));
-                ignore (!stringBuffer#append (toDate));
-                ignore (!stringBuffer#append (")"));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                ignore ((!stringBuffer)#append ("Attempt to View orders in (fromDate="));
+                ignore ((!stringBuffer)#append (fromDate));
+                ignore ((!stringBuffer)#append (",toDate="));
+                ignore ((!stringBuffer)#append (toDate));
+                ignore ((!stringBuffer)#append (")"));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !isValid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#put ("Exception in validation", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -331,16 +331,16 @@ class dateRangeOrderHistoryView ((transformInfoInterface : TransformInfoInterfac
         (try
             let result : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if ((dateType = (Obj.magic 0)) || ((((String.compare dateType ((OrderHistoryData.get_tYPELONG ()))) != 0) && ((String.compare dateType ((OrderHistoryData.get_tYPECAESAR ()))) != 0)))) then begin
-                ignore (!result#append ("DATETYPE not recognized"))
+                ignore ((!result)#append ("DATETYPE not recognized"))
             end;
             if (((StringValidationUtil.getInstance ())#isEmpty (toDate)) || ((String.length toDate) > mAXLEN)) then begin
-                ignore (!result#append ("Invalid To Date"))
+                ignore ((!result)#append ("Invalid To Date"))
             end;
             if (((StringValidationUtil.getInstance ())#isEmpty (fromDate)) || ((String.length fromDate) > mAXLEN)) then begin
-                ignore (!result#append ("Invalid From Date"))
+                ignore ((!result)#append ("Invalid From Date"))
             end;
-            (java_string_of (Obj.repr !result))
-        with e -> begin
+            (java_string_of (Obj.repr (!result)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;

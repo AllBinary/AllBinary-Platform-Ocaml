@@ -30,17 +30,17 @@ class specialMessageUtil () =
     method get () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((Memory.getInfo ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic (java_call_static "GameStatisticsFactory.getInstance" (Obj.repr ())))))));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append (" Option: "));
+        ignore ((!stringBuffer)#append ((Memory.getInfo ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic (java_call_static "GameStatisticsFactory.getInstance" (Obj.repr ())))))));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append (" Option: "));
         if ((Features.getInstance ())#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL_AUTO_SELECT)) then begin
-            ignore (!stringBuffer#append (((OpenGLFeatureFactory.getInstance ())#oPENGL_AUTO_SELECT#getName ())))
+            ignore ((!stringBuffer)#append (((OpenGLFeatureFactory.getInstance ())#oPENGL_AUTO_SELECT#getName ())))
         end else begin
-            ignore (!stringBuffer#append (((OpenGLFeatureFactory.getInstance ())#oPENGL_MINIMUM#getName ())))
+            ignore ((!stringBuffer)#append (((OpenGLFeatureFactory.getInstance ())#oPENGL_MINIMUM#getName ())))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

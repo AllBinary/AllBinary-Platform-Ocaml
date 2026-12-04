@@ -32,7 +32,7 @@ class gameInitializedEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let gameInitializedListenerInterface : GameInitializedListenerInterface.gameInitializedListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> GameInitializedListenerInterface.gameInitializedListenerInterface)) in ();
-        ignore (!gameInitializedListenerInterface#onGameInitialized ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!gameInitializedListenerInterface)#onGameInitialized ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

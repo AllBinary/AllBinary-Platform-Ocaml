@@ -26,11 +26,11 @@ let getInstance : 'return. unit -> 'return = fun () ->
         begin
         let defaultComboBoxModel : Obj.t ref = ref ((Obj.repr (new DefaultComboBoxModel.defaultComboBoxModel ()))) in ();
         let keyArray : int array ref = ref ((KeySingletonFactory.getArray ())) in ();
-        for index = 0 to (Array.length !keyArray) - 1 do
+        for index = 0 to (Array.length (!keyArray)) - 1 do
             let nextKey : int ref = ref (!keyArray.(index)) in ();
-            let keyStroke : Obj.t ref = ref ((Obj.repr (KeyStroke.getKeyStroke (!nextKey, 0)))) in ();
+            let keyStroke : Obj.t ref = ref ((Obj.repr (KeyStroke.getKeyStroke ((!nextKey), 0)))) in ();
             let keyChar : char ref = ref ((KeyStrokeMap.getChar ((Obj.magic !keyStroke)))) in ();
-            ignore ((Obj.magic !defaultComboBoxModel)#addElement ((java_string_of (Obj.repr (!keyChar)))))
+            ignore ((Obj.magic (!defaultComboBoxModel))#addElement ((java_string_of (Obj.repr (!keyChar)))))
         done;
         (Obj.magic ((Obj.magic !defaultComboBoxModel)))
         end

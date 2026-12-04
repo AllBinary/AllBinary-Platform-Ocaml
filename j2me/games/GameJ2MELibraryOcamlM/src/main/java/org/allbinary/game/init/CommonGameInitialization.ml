@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleFactory *)
 (* import org.allbinary.string.CommonStrings *)
 
-class commonGameInitialization ((resourceInitializationArray : ResourceInitialization.resourceInitialization array), (portion : int)) =
+class commonGameInitialization ((resourceInitializationArray_arg : ResourceInitialization.resourceInitialization array), (portion_arg : int)) =
   object (self)
-    inherit BaseGameInitialization.baseGameInitialization (resourceInitializationArray, portion) as super
+    inherit BaseGameInitialization.baseGameInitialization (resourceInitializationArray_arg, portion_arg) as super
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
     method commonStrings = commonStrings
     method set_commonStrings value' = commonStrings <- value'
@@ -43,15 +43,15 @@ class commonGameInitialization ((resourceInitializationArray : ResourceInitializ
         begin
         ignore (super#init ((Obj.magic abeClientInformation), (Obj.magic commandListener), level));
         let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-        if ((not (self#isGameInitialized ())) && (level = (!resourceLoadingLevelFactory#lOAD_ALL#getLevel ()))) then begin
+        if ((not (self#isGameInitialized ())) && (level = ((!resourceLoadingLevelFactory)#lOAD_ALL#getLevel ()))) then begin
             ignore (self#setGameInitialized (true));
             let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((SmallIntegerSingletonFactory.getInstance ())#init ());
-            ignore (!progressCanvas#addNormalPortion (50, "Integers"));
+            ignore ((!progressCanvas)#addNormalPortion (50, "Integers"));
             ignore ((PointFactory.getInstance ())#init ());
-            ignore (!progressCanvas#addNormalPortion (50, "Points"));
+            ignore ((!progressCanvas)#addNormalPortion (50, "Points"));
             ignore (AngleFactory.getInstance ());
-            ignore (!progressCanvas#addNormalPortion (50, "Angles"));
+            ignore ((!progressCanvas)#addNormalPortion (50, "Angles"));
             (self#initGame ());
             ignore ((self#resourceInitializationArray).((self#gAME_RESOURCES))#init ())
         end;

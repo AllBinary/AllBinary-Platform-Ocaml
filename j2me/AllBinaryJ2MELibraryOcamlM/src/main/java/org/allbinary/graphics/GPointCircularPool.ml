@@ -28,7 +28,7 @@ class gPointCircularPool ((size : int)) =
     initializer
       begin
         ();
-        (self#set_circularIndexUtil) ((CircularIndexUtil.createInstance (size)));
+        (self#set_circularIndexUtil) (Obj.magic ((CircularIndexUtil.createInstance (size))));
         (self#set_oBJECT_ARRAY) ((Array.make (size) (Obj.magic 0)));
         for index = (size - 1) downto 0 do
             (self#oBJECT_ARRAY).(index) <- (Obj.magic ((CustomGPoint.getInstance3 (0, 0))))

@@ -73,18 +73,18 @@ class basicColor ((alphaValue : int), (value_arg : int), (name_arg : string)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("BasicColor: "));
-        ignore (!stringBuffer#append ("Alpha: "));
-        ignore (!stringBuffer#appendshort (alpha));
-        ignore (!stringBuffer#append (" Red: "));
-        ignore (!stringBuffer#appendshort (red));
-        ignore (!stringBuffer#append (" Green: "));
-        ignore (!stringBuffer#appendshort (green));
-        ignore (!stringBuffer#append (" Blue: "));
-        ignore (!stringBuffer#appendshort (blue));
-        ignore (!stringBuffer#append (" Value: "));
-        ignore (!stringBuffer#appendint (value));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("BasicColor: "));
+        ignore ((!stringBuffer)#append ("Alpha: "));
+        ignore ((!stringBuffer)#appendshort (alpha));
+        ignore ((!stringBuffer)#append (" Red: "));
+        ignore ((!stringBuffer)#appendshort (red));
+        ignore ((!stringBuffer)#append (" Green: "));
+        ignore ((!stringBuffer)#appendshort (green));
+        ignore ((!stringBuffer)#append (" Blue: "));
+        ignore ((!stringBuffer)#appendshort (blue));
+        ignore ((!stringBuffer)#append (" Value: "));
+        ignore ((!stringBuffer)#appendint (value));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -133,8 +133,8 @@ class basicColor ((alphaValue : int), (value_arg : int), (name_arg : string)) =
         name <- name_arg;
         let tempValue : int ref = ref (0) in ();
         let basicColorUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "BasicColorUtil.getInstance" (Obj.repr ()))))) in ();
-        if (Obj.magic (Obj.magic !basicColorUtil))#isAlpha then begin
-            if (Obj.magic (Obj.magic !basicColorUtil))#ffOpaque then begin
+        if (Obj.magic (Obj.magic (!basicColorUtil)))#isAlpha then begin
+            if (Obj.magic (Obj.magic (!basicColorUtil)))#ffOpaque then begin
                 tempValue := (alphaValue lor value_arg)
             end else begin
                 tempValue := (0x00000000 lor value_arg)

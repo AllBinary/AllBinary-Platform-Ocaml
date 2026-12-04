@@ -159,8 +159,8 @@ class imageComparisonSearch (bufferedImage, bufferedImage2, (_tolerance_arg : in
         if ((not isSameWidth) || (not isSameHeight)) then begin
             let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
             ignore ((Obj.magic logUtil)#putF ("Images were not the same size? Most likely a resolution change.", (Obj.magic self), commonStrings#cONSTRUCTOR));
-            ignore ((Obj.magic logUtil)#putF (("1: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage))), (Obj.magic self), commonStrings#cONSTRUCTOR));
-            ignore ((Obj.magic logUtil)#putF (("2: " ^ ((Obj.magic !imageUtil)#toString (bufferedImage2))), (Obj.magic self), commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (("1: " ^ ((Obj.magic (!imageUtil))#toString (bufferedImage))), (Obj.magic self), commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF (("2: " ^ ((Obj.magic (!imageUtil))#toString (bufferedImage2))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

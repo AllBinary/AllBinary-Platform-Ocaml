@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleFactory *)
 (* import org.allbinary.math.AngleInfo *)
 
-class allBinaryHTMLImageRotationAnimationFactory (image, (width : int), (height : int), (angleIncrement_arg : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class allBinaryHTMLImageRotationAnimationFactory (image_arg, (width : int), (height : int), (angleIncrement_arg : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory_arg)
     val mutable angleIncrement : int = 0
     method angleIncrement = angleIncrement
     method set_angleIncrement value' = angleIncrement <- value'
@@ -49,7 +49,7 @@ class allBinaryHTMLImageRotationAnimationFactory (image, (width : int), (height 
         begin
         let scaledImage : Obj.t ref = ref ((Obj.repr ((self#animationFactoryImageScaleUtil)#createImage ((self#getImage ()), (self#animationFactoryInitializationVisitor)#width, (self#animationFactoryInitializationVisitor)#height, (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight)))) in ();
         let copyOfScaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage ((Obj.magic !scaledImage))))) in ();
-        if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
+        if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
             raise (Java_return (Obj.repr ((new AllBinaryAdjustedHTMLImageRotationAnimation.allBinaryAdjustedHTMLImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance ((self#getAngleIncrement ()))), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
@@ -79,7 +79,7 @@ let createFactoryADXY : 'any1 'any7 'return. 'any1 * int * int * int * int * int
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let htmlImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryHTMLImageRotationAnimationFactory ((Obj.magic image), width, height, angleIncrement_arg, (Obj.magic animationBehaviorFactory))))) in ();
-        ignore ((Obj.magic !htmlImageRotationAnimationFactory)#init (dx, dy));
+        ignore ((Obj.magic (!htmlImageRotationAnimationFactory))#init (dx, dy));
         (Obj.magic ((Obj.magic !htmlImageRotationAnimationFactory)))
         end [@@warning "-20"]
 let () = java_register_static "AllBinaryHTMLImageRotationAnimationFactory.createFactoryADXY" (fun arguments -> Obj.repr (createFactoryADXY (Obj.obj arguments)))

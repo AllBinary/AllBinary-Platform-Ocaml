@@ -78,7 +78,7 @@ and fire : 'any1. 'any1 -> unit = fun (evt) ->
         begin
         let listeners : Obj.t array ref = ref (((Obj.magic !listenerList)#getListenerList ())) in ();
         let i : int ref = ref (0) in ();
-        while (!i < (Array.length !listeners)) do
+        while (!i < (Array.length (!listeners))) do
             if ((Obj.repr !listeners.(!i)) == (Obj.repr (java_get_class (Obj.repr !listeners.((!i + 1)))))) then begin
                 if ((String.compare ((Obj.magic evt)#getCommand ()) (!dELETE)) == 0) then begin
                     ignore (((Obj.magic !listeners.((!i + 1))))#delete ((Obj.magic evt)))

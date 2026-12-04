@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.image.ImageCacheFactory *)
 (* import org.allbinary.logic.StdUtil *)
 
-class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name : string)) =
+class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)) =
   object (self)
-    inherit BaseResourceAnimationInterfaceFactoryInterfaceFactory.baseResourceAnimationInterfaceFactoryInterfaceFactory (name, ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()), ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()), ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())) as super
+    inherit BaseResourceAnimationInterfaceFactoryInterfaceFactory.baseResourceAnimationInterfaceFactoryInterfaceFactory (name_arg, ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()), ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()), ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())) as super
     
     
 
@@ -52,7 +52,7 @@ class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name : stri
         try
         begin
         let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-        if (level = (!resourceLoadingLevelFactory#lOAD_TOUCH#getLevel ())) then begin
+        if (level = ((!resourceLoadingLevelFactory)#lOAD_TOUCH#getLevel ())) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr ((super#isLoadingLevel (level)))))

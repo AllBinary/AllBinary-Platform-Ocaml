@@ -72,7 +72,7 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "add()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to add QuoteRequest") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "add()", e))
@@ -92,7 +92,7 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "update()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to update QuoteRequest") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
@@ -115,8 +115,8 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
         ();
         ();
         let request : Obj.t ref = ref ((Obj.repr (Obj.magic (pageContext#getRequest ())))) in ();
-        weblisketSession <- (new WeblisketSession.weblisketSession (hashMap, pageContext));
-        quoteRequest <- (new QuoteRequest.quoteRequest ((weblisketSession#getUserName ()), (Obj.magic !request)));
+        weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
+        quoteRequest <- (QuoteRequest.new_quoteRequest_2 ((weblisketSession#getUserName ()), (Obj.magic !request)));
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         if (!storeName <> (Obj.magic 0)) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))

@@ -37,7 +37,7 @@ let () = java_register_static "WeaponProperties.get_rANGE" (fun _ -> Obj.repr (g
 let rELOAD : string = "Reload: "
 let get_rELOAD () = rELOAD
 let () = java_register_static "WeaponProperties.get_rELOAD" (fun _ -> Obj.repr (get_rELOAD ()))
-class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (speed_arg : int), (damage : int), (dissipation : int)) =
+class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (speed_arg : int), (damage_arg : int), (dissipation_arg : int)) =
   object (self)
     inherit SimpleWeaponProperties.simpleWeaponProperties ()
     val mutable reloadTime : int = 0
@@ -106,11 +106,11 @@ class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (spee
         let index : int ref = ref (0) in ();
         let stringArray : string array ref = ref ((Array.make (3) (Obj.magic 0))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        !stringArray.((let value = !index in index := !index + 1; value)) <- (java_string_of (Obj.repr ((!stringBuffer#append (dAMAGE))#appendint ((java_to_int (Obj.repr ((self#getDamage ()))))))));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        !stringArray.((let value = !index in index := !index + 1; value)) <- (java_string_of (Obj.repr ((!stringBuffer#append (rANGE))#appendint ((java_to_int (Obj.repr ((self#getRange ()))))))));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        !stringArray.((let value = !index in index := !index + 1; value)) <- (java_string_of (Obj.repr ((!stringBuffer#append (rELOAD))#appendlong ((self#getReloadTime ())))));
+        !stringArray.((let value = !index in index := !index + 1; value)) <- (java_string_of (Obj.repr (((!stringBuffer)#append (dAMAGE))#appendint ((java_to_int (Obj.repr ((self#getDamage ()))))))));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        !stringArray.((let value = !index in index := !index + 1; value)) <- (java_string_of (Obj.repr (((!stringBuffer)#append (rANGE))#appendint ((java_to_int (Obj.repr ((self#getRange ()))))))));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        !stringArray.((let value = !index in index := !index + 1; value)) <- (java_string_of (Obj.repr (((!stringBuffer)#append (rELOAD))#appendlong ((self#getReloadTime ())))));
         !stringArray
         end [@@warning "-7"]
     
@@ -118,12 +118,12 @@ class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (spee
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore ((!stringBuffer#append (dAMAGE))#appendint ((java_to_int (Obj.repr ((self#getDamage ()))))));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore ((!stringBuffer#append (rANGE))#appendint ((java_to_int (Obj.repr ((self#getRange ()))))));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore ((!stringBuffer#append (rELOAD))#appendlong ((self#getReloadTime ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore (((!stringBuffer)#append (dAMAGE))#appendint ((java_to_int (Obj.repr ((self#getDamage ()))))));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore (((!stringBuffer)#append (rANGE))#appendint ((java_to_int (Obj.repr ((self#getRange ()))))));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore (((!stringBuffer)#append (rELOAD))#appendlong ((self#getReloadTime ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer
@@ -137,17 +137,17 @@ class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (spee
         if (((speed_arg < mAX) && (speed_arg <> 0)) && (not !messageSent)) then begin
             let mESSAGE : string ref = ref ("Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: ") in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!mESSAGE))#appendlong (speed_arg)))), (Obj.magic self), !commonStrings#cONSTRUCTOR))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!mESSAGE))#appendlong (speed_arg)))), (Obj.magic self), (!commonStrings)#cONSTRUCTOR))));
             messageSent := true
         end;
         (self#setReloadTime (reloadTime_arg));
         (self#setTargetingTime (targetingTime_arg));
-        ignore (self#setDamage (damage));
-        ignore (self#setDissipation (dissipation));
+        ignore (self#setDamage (damage_arg));
+        ignore (self#setDissipation (dissipation_arg));
         (self#setSpeed ((new BasicDecimal.basicDecimal (speed_arg))));
-        if (dissipation <> zERO) then begin
-            let unscaledDamage : int ref = ref (((speed#getUnscaled ()) * damage)) in ();
-            let scaledDissipation : int ref = ref ((dissipation * (speed#getScaledFactorValue ()))) in ();
+        if (dissipation_arg <> zERO) then begin
+            let unscaledDamage : int ref = ref (((speed#getUnscaled ()) * damage_arg)) in ();
+            let scaledDissipation : int ref = ref ((dissipation_arg * (speed#getScaledFactorValue ()))) in ();
             let value : int ref = ref (((!unscaledDamage / !scaledDissipation))) in ();
             ignore (self#setRange ((((!value * 9)) / 10)))
         end

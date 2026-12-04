@@ -62,7 +62,7 @@ class textAnimation ((text : string), (animationBehavior : AnimationBehavior.ani
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeight <- ((Obj.magic !font)#getHeight ());
+        fontHeight <- ((Obj.magic (!font))#getHeight ());
         let adjustedFontHeight : int ref = ref ((int_of_float ((-. (((float_of_int (fontHeight)) *. 2.00)))))) in ();
         offsetY <- (if ((Obj.magic (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ())))#isJOGL ()) then !adjustedFontHeight else 0);
         ignore (textChangeListener#onMeasure ());
@@ -118,18 +118,18 @@ class textAnimation ((text : string), (animationBehavior : AnimationBehavior.ani
                 if (!index < 0) then begin
                     endIndex := (String.length text)
                 end;
-                ignore (!list#add ((String.sub text (!startIndex) ((!endIndex) - (!startIndex)))));
+                ignore ((!list)#add ((String.sub text (!startIndex) ((!endIndex) - (!startIndex)))));
                 if (!index < 0) then begin
                     raise Java_break
                 end;
                 index := !index + 1
             done with Java_break -> ())
         end;
-        if ((!list#size ()) > 0) then begin
-            let textArray : string array ref = ref ((Array.make ((!list#size ())) (Obj.magic 0))) in ();
-            let size : int ref = ref ((!list#size ())) in ();
+        if (((!list)#size ()) > 0) then begin
+            let textArray : string array ref = ref ((Array.make (((!list)#size ())) (Obj.magic 0))) in ();
+            let size : int ref = ref (((!list)#size ())) in ();
             for index = 0 to !size - 1 do
-                !textArray.(index) <- (Obj.magic (!list#get (index)))
+                !textArray.(index) <- (Obj.magic ((!list)#get (index)))
             done;
             textArrayP <- !textArray
         end else begin

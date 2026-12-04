@@ -38,25 +38,25 @@ class acceptableResponseGenerator () =
         (try
             let acceptableResponseUtil : AcceptableResponseUtil.acceptableResponseUtil ref = ref (((AcceptableResponseUtil.getInstance ()) :> AcceptableResponseUtil.acceptableResponseUtil)) in ();
             let acceptable : string ref = ref (((Obj.magic httpServletRequest)#getHeader ("accept"))) in ();
-            let result : string ref = ref ((!acceptableResponseUtil#getTagName (0))) in ();
+            let result : string ref = ref (((!acceptableResponseUtil)#getTagName (0))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Request Type: " ^ !acceptable), (Obj.magic self), !commonStrings#gET))
+                ignore ((Obj.magic logUtil)#putF (("Request Type: " ^ !acceptable), (Obj.magic self), (!commonStrings)#gET))
             end;
             if (!acceptable <> (Obj.magic 0)) then begin
-                let size : int ref = ref ((!acceptableResponseUtil#size ())) in ();
+                let size : int ref = ref (((!acceptableResponseUtil)#size ())) in ();
                 for index = 0 to !size - 1 do
-                    if ((String.compare !acceptable ((!acceptableResponseUtil#get (index)))) == 0) then begin
-                        result := (!acceptableResponseUtil#getTagName (index))
+                    if ((String.compare (!acceptable) (((!acceptableResponseUtil)#get (index)))) == 0) then begin
+                        result := ((!acceptableResponseUtil)#getTagName (index))
                     end
                 done
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Response Type: " ^ !result), (Obj.magic self), !commonStrings#gET))
+                ignore ((Obj.magic logUtil)#putF (("Response Type: " ^ !result), (Obj.magic self), (!commonStrings)#gET))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET, e))
             end;
             raise e
         end)

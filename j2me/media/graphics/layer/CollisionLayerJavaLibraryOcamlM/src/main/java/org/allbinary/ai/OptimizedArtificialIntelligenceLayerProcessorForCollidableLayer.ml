@@ -33,7 +33,7 @@ class optimizedArtificialIntelligenceLayerProcessorForCollidableLayer () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let artificialIntelligenceCompositeInterface : CollidableCompositeLayer.collidableCompositeLayer ref = ref (((Obj.magic (Obj.magic layerInterface)) :> CollidableCompositeLayer.collidableCompositeLayer)) in ();
-        ignore ((!artificialIntelligenceCompositeInterface#getArtificialIntelligenceInterface ())#processAI ((Obj.magic allBinaryLayerManager)))
+        ignore (((!artificialIntelligenceCompositeInterface)#getArtificialIntelligenceInterface ())#processAI ((Obj.magic allBinaryLayerManager)))
         end [@@warning "-7-20"]
     
 

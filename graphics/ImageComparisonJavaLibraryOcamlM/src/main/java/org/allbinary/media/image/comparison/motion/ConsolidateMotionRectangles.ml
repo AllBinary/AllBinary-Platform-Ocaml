@@ -38,21 +38,21 @@ class consolidateMotionRectangles (motionRectangles) =
     method consolidateMotionRectangles () : unit =
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((self#getVector ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore ((Obj.magic logUtil)#putF (("Start - Size Before: " ^ java_string_of (Obj.repr ((!vector#size ())))), (Obj.magic self), "consolidateMotionRectangleConstraints"));
+        ignore ((Obj.magic logUtil)#putF (("Start - Size Before: " ^ java_string_of (Obj.repr (((!vector)#size ())))), (Obj.magic self), "consolidateMotionRectangleConstraints"));
         let removeVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic (!vector#get (index))))) in ();
-            for i = (index + 1) to (!vector#size ()) - 1 do
-                let motionRectangle2 : Obj.t ref = ref ((Obj.repr (Obj.magic (!vector#get (i))))) in ();
-                let rectangle : Obj.t ref = ref ((Obj.repr ((Obj.magic !motionRectangle)#getRectangle ()))) in ();
-                let rectangle2 : Obj.t ref = ref ((Obj.repr ((Obj.magic !motionRectangle2)#getRectangle ()))) in ();
-                let x2 : int ref = ref (((Obj.magic (Obj.magic !rectangle))#x + (Obj.magic (Obj.magic !rectangle))#width)) in ();
-                let y2 : int ref = ref (((Obj.magic (Obj.magic !rectangle))#y + (Obj.magic (Obj.magic !rectangle))#height)) in ();
-                let rightX : int ref = ref (((Obj.magic (Obj.magic !rectangle2))#x + (Obj.magic (Obj.magic !rectangle2))#width)) in ();
-                let bottomY : int ref = ref (((Obj.magic (Obj.magic !rectangle2))#y + (Obj.magic (Obj.magic !rectangle2))#height)) in ();
-                if (((((Obj.magic (Obj.magic !rectangle))#x <= (Obj.magic (Obj.magic !rectangle2))#x) && ((Obj.magic (Obj.magic !rectangle))#y <= (Obj.magic (Obj.magic !rectangle2))#y)) && (!x2 >= !rightX)) && (!y2 >= !bottomY)) then begin
-                    ignore (!removeVector#add ((Obj.magic !motionRectangle2)))
+            let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic ((!vector)#get (index))))) in ();
+            for i = (index + 1) to ((!vector)#size ()) - 1 do
+                let motionRectangle2 : Obj.t ref = ref ((Obj.repr (Obj.magic ((!vector)#get (i))))) in ();
+                let rectangle : Obj.t ref = ref ((Obj.repr ((Obj.magic (!motionRectangle))#getRectangle ()))) in ();
+                let rectangle2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (!motionRectangle2))#getRectangle ()))) in ();
+                let x2 : int ref = ref (((Obj.magic (Obj.magic (!rectangle)))#x + (Obj.magic (Obj.magic (!rectangle)))#width)) in ();
+                let y2 : int ref = ref (((Obj.magic (Obj.magic (!rectangle)))#y + (Obj.magic (Obj.magic (!rectangle)))#height)) in ();
+                let rightX : int ref = ref (((Obj.magic (Obj.magic (!rectangle2)))#x + (Obj.magic (Obj.magic (!rectangle2)))#width)) in ();
+                let bottomY : int ref = ref (((Obj.magic (Obj.magic (!rectangle2)))#y + (Obj.magic (Obj.magic (!rectangle2)))#height)) in ();
+                if (((((Obj.magic (Obj.magic (!rectangle)))#x <= (Obj.magic (Obj.magic (!rectangle2)))#x) && ((Obj.magic (Obj.magic (!rectangle)))#y <= (Obj.magic (Obj.magic (!rectangle2)))#y)) && (!x2 >= !rightX)) && (!y2 >= !bottomY)) then begin
+                    ignore ((!removeVector)#add ((Obj.magic !motionRectangle2)))
                 end
             done
         done;
@@ -66,7 +66,7 @@ class consolidateMotionRectangles (motionRectangles) =
         let vector : BasicArrayList.basicArrayList ref = ref (((self#getVector ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref (((Obj.magic removeVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            ignore (!vector#remove (((Obj.magic removeVector)#get (index))))
+            ignore ((!vector)#remove (((Obj.magic removeVector)#get (index))))
         done
         end [@@warning "-7-20"]
 
@@ -76,10 +76,10 @@ class consolidateMotionRectangles (motionRectangles) =
         ();
         (* super(...) is the inherit clause *) ();
         let vector : BasicArrayList.basicArrayList ref = ref (((motionRectangles#getVector ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic (!vector#get (index))))) in ();
-            ignore (!vector#add (((Obj.magic !motionRectangle)#clone ())))
+            let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic ((!vector)#get (index))))) in ();
+            ignore ((!vector)#add (((Obj.magic (!motionRectangle))#clone ())))
         done;
         (self#consolidateMotionRectangles ())
       end

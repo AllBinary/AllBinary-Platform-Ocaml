@@ -85,12 +85,12 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
         begin
         (self#setImageTypeJlistModel ());
         let imageTypes : Obj.t ref = ref ((Obj.repr ((Obj.magic capturedImageActionScriptOutputInterface)#getImageTypes ()))) in ();
-        let vector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic !imageTypes)#getVector ()) :> BasicArrayList.basicArrayList)) in ();
-        let selectedArray : int array ref = ref ((Array.make ((!vector#size ())) 0)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let vector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!imageTypes))#getVector ()) :> BasicArrayList.basicArrayList)) in ();
+        let selectedArray : int array ref = ref ((Array.make (((!vector)#size ())) 0)) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let imageType : InputImageType.inputImageType ref = ref (((Obj.magic (!vector#get (index))) :> InputImageType.inputImageType)) in ();
-            !selectedArray.((let value = index in index <- index + 1; value)) <- (!imageType#getIndex ())
+            let imageType : InputImageType.inputImageType ref = ref (((Obj.magic ((!vector)#get (index))) :> InputImageType.inputImageType)) in ();
+            !selectedArray.((let value = index in index <- index + 1; value)) <- ((!imageType)#getIndex ())
         done;
         ignore ((Obj.magic itemTypesJList)#setSelectedIndices (!selectedArray));
         if ((Obj.magic capturedImageActionScriptOutputInterface)#isSaved ()) then begin
@@ -126,10 +126,10 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
         begin
         let defaultListModel : Obj.t ref = ref ((Obj.repr (new DefaultListModel.defaultListModel ()))) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((InputImageType.getAllAsVector ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let imageType : InputImageType.inputImageType ref = ref (((Obj.magic (!vector#get (index))) :> InputImageType.inputImageType)) in ();
-            ignore ((Obj.magic !defaultListModel)#addElement ((!imageType#getName ())))
+            let imageType : InputImageType.inputImageType ref = ref (((Obj.magic ((!vector)#get (index))) :> InputImageType.inputImageType)) in ();
+            ignore ((Obj.magic (!defaultListModel))#addElement (((!imageType)#getName ())))
         done;
         ignore ((Obj.magic itemTypesJList)#setModel ((Obj.magic !defaultListModel)))
         end [@@warning "-7"]
@@ -197,21 +197,21 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
 
             method getSize () : int =
                 begin
-                (Array.length !strings)
+                (Array.length strings)
                 end
             
 
             method getElementAt ((i : int)) : Obj.t =
                 begin
-                (Obj.repr (!strings.(i)))
+                (Obj.repr (strings.(i)))
                 end
             initializer begin strings <- [| "Item 1"; "Item 2"; "Item 3"; "Item 4"; "Item 5" |]; () end
         end)));
         ignore ((Obj.magic jScrollPane1)#setViewportView ((Obj.magic itemTypesJList)));
         let capturedImageActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic capturedImageActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic capturedImageActionJDialog)#getContentPane ())#setLayout ((Obj.magic !capturedImageActionJDialogLayout)));
-        ignore ((Obj.magic !capturedImageActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGroup ((((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGap (61, 61, 61))#addComponent ((Obj.magic titleJLabel)))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic displayJCheckBox)))#addComponent ((Obj.magic saveJCheckBox), (GroupLayout.get_alignment ())#tRAILING))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addGap (84, 84, 84))#addComponent ((Obj.magic okJButton)))))))))#addGroup (((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_dEFAULT_SIZE ()), 216, 32767))))))#addContainerGap ())))));
-        ignore ((Obj.magic !capturedImageActionJDialogLayout)#setVerticalGroup ((((Obj.magic !capturedImageActionJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((((Obj.magic !capturedImageActionJDialogLayout)#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addGap (5, 5, 5))#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_dEFAULT_SIZE ()), 105, 32767))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic saveJCheckBox)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic displayJCheckBox)))#addGap (9, 9, 9))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
+        ignore ((Obj.magic (!capturedImageActionJDialogLayout))#setHorizontalGroup ((((Obj.magic (!capturedImageActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!capturedImageActionJDialogLayout))#createSequentialGroup ())#addGroup ((((((Obj.magic (!capturedImageActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!capturedImageActionJDialogLayout))#createSequentialGroup ())#addGap (61, 61, 61))#addComponent ((Obj.magic titleJLabel)))))#addGroup (((((Obj.magic (!capturedImageActionJDialogLayout))#createSequentialGroup ())#addContainerGap ())#addGroup (((((Obj.magic (!capturedImageActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!capturedImageActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic displayJCheckBox)))#addComponent ((Obj.magic saveJCheckBox), (GroupLayout.get_alignment ())#tRAILING))))#addGroup (((((Obj.magic (!capturedImageActionJDialogLayout))#createSequentialGroup ())#addGap (84, 84, 84))#addComponent ((Obj.magic okJButton)))))))))#addGroup (((((Obj.magic (!capturedImageActionJDialogLayout))#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_dEFAULT_SIZE ()), 216, 32767))))))#addContainerGap ())))));
+        ignore ((Obj.magic (!capturedImageActionJDialogLayout))#setVerticalGroup ((((Obj.magic (!capturedImageActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((((Obj.magic (!capturedImageActionJDialogLayout))#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addGap (5, 5, 5))#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_dEFAULT_SIZE ()), 105, 32767))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic saveJCheckBox)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic displayJCheckBox)))#addGap (9, 9, 9))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic capturedImageActionJButton)#setText ("Edit"));
         ignore ((Obj.magic capturedImageActionJButton)#addActionListener ((let outer_self = self in object (self)
@@ -227,8 +227,8 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
         ignore ((Obj.magic jLabel1)#setText ("Capture Image:"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic capturedImageActionJButton)))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic capturedImageActionJButton)))))))
+        ignore ((Obj.magic (!layout))#setHorizontalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic (!layout))#createSequentialGroup ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic capturedImageActionJButton)))))));
+        ignore ((Obj.magic (!layout))#setVerticalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic capturedImageActionJButton)))))))
         end [@@warning "-7"]
     
 

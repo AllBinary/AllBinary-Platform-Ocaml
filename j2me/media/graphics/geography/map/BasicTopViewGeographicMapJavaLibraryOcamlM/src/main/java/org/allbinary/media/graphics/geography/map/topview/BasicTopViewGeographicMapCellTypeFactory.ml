@@ -103,18 +103,18 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         ();
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR));
+        ignore ((self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
         maxTileId <- maxTileId_arg;
         let basicTopViewGeographicMapStrings : BasicTopViewGeographicMapStrings.basicTopViewGeographicMapStrings ref = ref (((BasicTopViewGeographicMapStrings.getInstance ()) :> BasicTopViewGeographicMapStrings.basicTopViewGeographicMapStrings)) in ();
         let geographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref (((GeographicMapCellTypeFactory.getInstance ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
-        let geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array ref = ref ((!geographicMapCellTypeFactory#getGeographicMapCellTypeArray ())) in ();
+        let geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array ref = ref (((!geographicMapCellTypeFactory)#getGeographicMapCellTypeArray ())) in ();
         let type_ : int ref = ref (0) in ();
         if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
             ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((CommonStrings.getInstance ())#uNKNOWN, !type_, 999, 0))
         end else begin
             ()
         end;
-        let bLOCK_CELL_TYPE_arg : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref (((BasicTopViewGeographicMapCellType.createType (!basicTopViewGeographicMapStrings#dEFAULT, 1, 1)) :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
+        let bLOCK_CELL_TYPE_arg : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref (((BasicTopViewGeographicMapCellType.createType ((!basicTopViewGeographicMapStrings)#dEFAULT, 1, 1)) :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
         let oFF_MAP_CELL_TYPE_arg : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref ((!bLOCK_CELL_TYPE_arg :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
         let fLOOR_CELL_TYPE_arg : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref ((!bLOCK_CELL_TYPE_arg :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
         let dOOR_CELL_TYPE_arg : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref ((!bLOCK_CELL_TYPE_arg :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
@@ -122,33 +122,33 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         let sTAIRS_DOWN_CELL_TYPE_arg : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref ((!bLOCK_CELL_TYPE_arg :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
         let oTHER_CELL_TYPE_arg : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref ((!bLOCK_CELL_TYPE_arg :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
         let keyArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray (tileTypeToTileIdsMap))) in ();
-        let size : int ref = ref ((Array.length !keyArray)) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
         let idsWithTypeList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         let key : string ref = ref ("") in ();
         let basicPlatormGeographicMapCellType : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref (((Obj.magic 0) :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
         for index = 0 to !size - 1 do
             key := (Obj.magic !keyArray.(index));
             idsWithTypeList := (Obj.magic (tileTypeToTileIdsMap#get (!key)));
-            if (!key = !basicTopViewGeographicMapStrings#wALL) then begin
-                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType (!basicTopViewGeographicMapStrings#wALL, !idsWithTypeList, 1000));
+            if ((!key) = (!basicTopViewGeographicMapStrings)#wALL) then begin
+                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ((!basicTopViewGeographicMapStrings)#wALL, !idsWithTypeList, 1000));
                 bLOCK_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
-            end else if (!key = !basicTopViewGeographicMapStrings#oFF_MAP) then begin
-                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType (!basicTopViewGeographicMapStrings#oFF_MAP, !idsWithTypeList, 1001));
+            end else if ((!key) = (!basicTopViewGeographicMapStrings)#oFF_MAP) then begin
+                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ((!basicTopViewGeographicMapStrings)#oFF_MAP, !idsWithTypeList, 1001));
                 oFF_MAP_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
-            end else if (!key = !basicTopViewGeographicMapStrings#fLOOR) then begin
-                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType (!basicTopViewGeographicMapStrings#fLOOR, !idsWithTypeList, 1));
+            end else if ((!key) = (!basicTopViewGeographicMapStrings)#fLOOR) then begin
+                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ((!basicTopViewGeographicMapStrings)#fLOOR, !idsWithTypeList, 1));
                 fLOOR_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
-            end else if (!key = !basicTopViewGeographicMapStrings#dOOR) then begin
-                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType (!basicTopViewGeographicMapStrings#dOOR, !idsWithTypeList, 1));
+            end else if ((!key) = (!basicTopViewGeographicMapStrings)#dOOR) then begin
+                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ((!basicTopViewGeographicMapStrings)#dOOR, !idsWithTypeList, 1));
                 dOOR_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
-            end else if (!key = !basicTopViewGeographicMapStrings#sTAIRS_UP) then begin
-                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType (!basicTopViewGeographicMapStrings#sTAIRS_UP, !idsWithTypeList, 1));
+            end else if ((!key) = (!basicTopViewGeographicMapStrings)#sTAIRS_UP) then begin
+                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ((!basicTopViewGeographicMapStrings)#sTAIRS_UP, !idsWithTypeList, 1));
                 sTAIRS_UP_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
-            end else if (!key = !basicTopViewGeographicMapStrings#sTAIRS_DOWN) then begin
-                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType (!basicTopViewGeographicMapStrings#sTAIRS_DOWN, !idsWithTypeList, 1));
+            end else if ((!key) = (!basicTopViewGeographicMapStrings)#sTAIRS_DOWN) then begin
+                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ((!basicTopViewGeographicMapStrings)#sTAIRS_DOWN, !idsWithTypeList, 1));
                 sTAIRS_DOWN_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
-            end else if (!key = !basicTopViewGeographicMapStrings#oTHER) then begin
-                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType (!basicTopViewGeographicMapStrings#oTHER, !idsWithTypeList, 1));
+            end else if ((!key) = (!basicTopViewGeographicMapStrings)#oTHER) then begin
+                basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ((!basicTopViewGeographicMapStrings)#oTHER, !idsWithTypeList, 1));
                 oTHER_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
             end
         done;
@@ -161,13 +161,13 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         oTHER_CELL_TYPE <- !oTHER_CELL_TYPE_arg;
         type_ := (maxTileId - 1);
         if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
-            ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (!commonStrings#sTART, !type_, 1, 0))
+            ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((!commonStrings)#sTART, !type_, 1, 0))
         end else begin
             ()
         end;
         type_ := (maxTileId - 2);
         if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
-            ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (!commonStrings#sTART, !type_, 1, 0))
+            ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((!commonStrings)#sTART, !type_, 1, 0))
         end else begin
             ()
         end

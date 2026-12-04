@@ -72,7 +72,7 @@ class removeActionScriptItemJPanel ((genericProfileActionJPanel_arg : GenericPro
             ignore ((Obj.magic logUtil)#putF ("GenericProfileAction was null", (Obj.magic self), "removeJButtonActionPerformed"));
             raise (Java_return (Obj.repr (())))
         end;
-        ignore ((!genericProfileAction#getGenericProfileActionScript ())#removeCondition (profileActionScriptConditionInterface));
+        ignore (((!genericProfileAction)#getGenericProfileActionScript ())#removeCondition (profileActionScriptConditionInterface));
         ignore (genericProfileActionJPanel#updateProfileActionUI ())
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]

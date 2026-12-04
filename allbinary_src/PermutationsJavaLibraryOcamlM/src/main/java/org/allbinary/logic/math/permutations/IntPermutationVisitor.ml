@@ -42,7 +42,7 @@ class intPermutationVisitor ((data_arg : int array)) =
         let size : int ref = ref ((Array.length data_arg)) in ();
         for i = 0 to !size - 1 do
             ignore ((Obj.magic stringBuilder_arg)#appendint (data_arg.(i)));
-            ignore ((Obj.magic stringBuilder_arg)#append (!commonSeps#sPACE))
+            ignore ((Obj.magic stringBuilder_arg)#append ((!commonSeps)#sPACE))
         done;
         (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (Obj.magic stringBuilder_arg)))))))
         end [@@warning "-7-20"]
@@ -54,7 +54,7 @@ class intPermutationVisitor ((data_arg : int array)) =
         let size : int ref = ref ((Array.length data_arg)) in ();
         for i = 0 to !size - 1 do
             ignore ((Obj.magic stringBuilder_arg)#appendint (data_arg.(i)));
-            ignore ((Obj.magic stringBuilder_arg)#append (!commonSeps#sPACE))
+            ignore ((Obj.magic stringBuilder_arg)#append ((!commonSeps)#sPACE))
         done;
         (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (Obj.magic stringBuilder_arg)))))))
         end [@@warning "-7-20"]

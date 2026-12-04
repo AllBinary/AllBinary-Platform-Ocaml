@@ -42,9 +42,9 @@ let get_dEFAULT : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !dEFAULT_
 let set_dEFAULT value' = dEFAULT_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "InGameOptionsForm.get_dEFAULT" (fun _ -> Obj.repr (get_dEFAULT ()))
 let () = java_register_static "InGameOptionsForm.set_dEFAULT" (fun value' -> set_dEFAULT value'; Obj.repr ())
-class inGameOptionsForm (commandListener, (title : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class inGameOptionsForm (commandListener, (title_arg : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit CommandForm.commandForm (commandListener, title, backgrounBasicColor, foregroundBasicColor)
+    inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor)
     
     
 
@@ -63,17 +63,17 @@ class inGameOptionsForm (commandListener, (title : string), (backgrounBasicColor
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         let gameFeatureFormUtil : GameFeatureFormUtil.gameFeatureFormUtil ref = ref (((GameFeatureFormUtil.getInstance ()) :> GameFeatureFormUtil.gameFeatureFormUtil)) in ();
-        ignore (!gameFeatureFormUtil#addChoiceGroup ((Obj.magic self), ((InGameFeatureChoiceGroups.getExclusiveInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_eXCLUSIVE" (Obj.repr ())))));
-        ignore (!gameFeatureFormUtil#addChoiceGroup ((Obj.magic self), ((InGameFeatureChoiceGroups.getMultipleInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_mULTIPLE" (Obj.repr ())))));
+        ignore ((!gameFeatureFormUtil)#addChoiceGroup ((Obj.magic self), ((InGameFeatureChoiceGroups.getExclusiveInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_eXCLUSIVE" (Obj.repr ())))));
+        ignore ((!gameFeatureFormUtil)#addChoiceGroup ((Obj.magic self), ((InGameFeatureChoiceGroups.getMultipleInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_mULTIPLE" (Obj.repr ())))));
         (self#initCommands (commandListener))
       end
   end
 let () = java_register_constructor "InGameOptionsForm" (fun arguments -> Obj.repr (new inGameOptionsForm (Obj.obj arguments)))
 
-let () = dISPLAY_cell := lazy (Obj.repr ((Obj.obj (java_new "Command" (Obj.repr ("Options In Game", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
+let () = dISPLAY_cell := lazy (Obj.repr ((Obj.obj (java_new "Command:4" (Obj.repr ("Options In Game", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
 
-let () = sAVE_cell := lazy (Obj.repr ((Obj.obj (java_new "Command" (Obj.repr ("Save", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
+let () = sAVE_cell := lazy (Obj.repr ((Obj.obj (java_new "Command:4" (Obj.repr ("Save", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
 
-let () = dEFAULT_cell := lazy (Obj.repr ((Obj.obj (java_new "Command" (Obj.repr ("Default", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
+let () = dEFAULT_cell := lazy (Obj.repr ((Obj.obj (java_new "Command:4" (Obj.repr ("Default", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
 
 

@@ -37,19 +37,19 @@ class booleanFileVisitor ((filterStringBasicArrayList_arg : BasicArrayList.basic
     method visit : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        (Obj.repr ((Obj.magic (self#visit_j1 ((Obj.magic anyType))))))
+        (Obj.repr ((Obj.magic (self#visit_j1_AbFile ((Obj.magic anyType))))))
         end
 
     method visit_j1 : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        (Obj.repr ((Obj.magic (self#visit_j1 ((Obj.magic anyType))))))
+        (Obj.repr ((Obj.magic (self#visit_j1_AbFile ((Obj.magic anyType))))))
         end
 
     method visit_j1_Object : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        (Obj.repr ((Obj.magic (self#visit_j1 ((Obj.magic anyType))))))
+        (Obj.repr ((Obj.magic (self#visit_j1_AbFile ((Obj.magic anyType))))))
         end
     
 
@@ -58,10 +58,10 @@ class booleanFileVisitor ((filterStringBasicArrayList_arg : BasicArrayList.basic
         try
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#getFilterStringBasicArrayList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         let nextFileFilterString : string ref = ref ("") in ();
         for index = 0 to !size - 1 do
-            nextFileFilterString := (Obj.magic (!list#get (index)));
+            nextFileFilterString := (Obj.magic ((!list)#get (index)));
             if (self#visit_j2 ((Obj.magic file), !nextFileFilterString)) then begin
                 raise (Java_return (Obj.repr (true)))
             end

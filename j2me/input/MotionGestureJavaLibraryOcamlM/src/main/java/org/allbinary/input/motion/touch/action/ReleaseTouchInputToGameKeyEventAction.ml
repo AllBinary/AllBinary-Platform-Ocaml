@@ -53,9 +53,9 @@ class releaseTouchInputToGameKeyEventAction () =
         (try
             ignore (self#setGameKey (nONE));
             ignore (self#setGameKeyEvent (((GameKeyEventFactory.getInstance ())#getInstanceForInput ((Obj.magic self), nONE))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((self#logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
+            ignore ((self#logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
   end

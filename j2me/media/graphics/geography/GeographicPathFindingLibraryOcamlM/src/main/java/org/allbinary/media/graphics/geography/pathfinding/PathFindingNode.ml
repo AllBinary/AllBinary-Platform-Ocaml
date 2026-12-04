@@ -51,17 +51,17 @@ class pathFindingNode ((parent_arg : Obj.t), (geographicMapCellPosition_arg : Ge
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((java_get_class (Obj.repr self))));
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#cOLON_SEP));
-        ignore (!stringBuffer#append (" Path: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr geographicMapCellPosition))));
+        ignore ((!stringBuffer)#append ((java_get_class (Obj.repr self))));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#cOLON_SEP));
+        ignore ((!stringBuffer)#append (" Path: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr geographicMapCellPosition))));
         let pathFindingNode : Obj.t ref = ref ((Obj.repr (self#getParentP ()))) in ();
         while ((Obj.magic !pathFindingNode) != (Obj.magic 0)) do
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic !pathFindingNode)#geographicMapCellPosition))));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-            pathFindingNode := Obj.repr (((Obj.magic !pathFindingNode)#getParentP ()))
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic (!pathFindingNode))#geographicMapCellPosition))));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+            pathFindingNode := Obj.repr (((Obj.magic (!pathFindingNode))#getParentP ()))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

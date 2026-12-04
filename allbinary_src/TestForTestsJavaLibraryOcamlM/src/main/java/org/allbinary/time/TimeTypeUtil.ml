@@ -32,13 +32,13 @@ class timeTypeUtil () =
     method getHourOfDay () : int =
         begin
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        (!calendar#get (java_calendar_HOUR_OF_DAY))
+        ((!calendar)#get (java_calendar_HOUR_OF_DAY))
         end
 
     method getHourOfDay_j0 () : int =
         begin
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        (!calendar#get (java_calendar_HOUR_OF_DAY))
+        ((!calendar)#get (java_calendar_HOUR_OF_DAY))
         end
     
 
@@ -56,8 +56,8 @@ class timeTypeUtil () =
     method getHourOfDay_j1 ((timeInMillis : int)) : int =
         begin
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        ignore (!calendar#setTimeInMillis (timeInMillis));
-        (!calendar#get (java_calendar_HOUR_OF_DAY))
+        ignore ((!calendar)#setTimeInMillis (timeInMillis));
+        ((!calendar)#get (java_calendar_HOUR_OF_DAY))
         end
     
 

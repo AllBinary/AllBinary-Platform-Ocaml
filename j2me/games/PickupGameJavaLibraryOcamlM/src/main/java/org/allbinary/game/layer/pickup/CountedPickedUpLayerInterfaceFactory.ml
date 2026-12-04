@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.ABHashtable *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class countedPickedUpLayerInterfaceFactory ((pickeUpLayerType : PickedUpLayerType.pickedUpLayerType), (iconLayer : IconLayer.iconLayer), (animationInterface : Animation.animation)) =
+class countedPickedUpLayerInterfaceFactory ((pickeUpLayerType : PickedUpLayerType.pickedUpLayerType), (iconLayer_arg : IconLayer.iconLayer), (animationInterface_arg : Animation.animation)) =
   object (self)
-    inherit PickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactory (pickeUpLayerType, iconLayer, animationInterface)
+    inherit PickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactory (pickeUpLayerType, iconLayer_arg, animationInterface_arg)
     val mutable id : int = 0
     method id = id
     method set_id value' = id <- value'
@@ -56,8 +56,8 @@ class countedPickedUpLayerInterfaceFactory ((pickeUpLayerType : PickedUpLayerTyp
         ();
         (* super(...) is the inherit clause *) ();
         let list : BasicArrayList.basicArrayList ref = ref ((((CountedPickedUpLayerInterfaceFactoryPool.getInstance ())#getList ()) :> BasicArrayList.basicArrayList)) in ();
-        id <- (!list#size ());
-        ignore (!list#add ((Obj.magic self)))
+        id <- ((!list)#size ());
+        ignore ((!list)#add ((Obj.magic self)))
       end
   end
 let () = java_register_constructor "CountedPickedUpLayerInterfaceFactory" (fun arguments -> Obj.repr (new countedPickedUpLayerInterfaceFactory (Obj.obj arguments)))

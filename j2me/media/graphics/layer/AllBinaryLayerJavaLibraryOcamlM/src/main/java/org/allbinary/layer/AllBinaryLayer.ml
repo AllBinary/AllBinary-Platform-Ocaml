@@ -144,7 +144,7 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
 
     method getZ2 () : int =
         begin
-        (java_to_int (Obj.repr ((((self#getZP ()) + (self#getDepth ()))))))
+        (((self#getZP ()) + (self#getDepth ())))
         end [@@warning "-7"]
     
 
@@ -252,23 +252,23 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
         let positionStrings : PositionStrings.positionStrings ref = ref (((PositionStrings.getInstance ()) :> PositionStrings.positionStrings)) in ();
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
         ignore ((Obj.magic stringBuffer)#append ((self#getName ())));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#cOLON));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#cOLON));
         ignore ((Obj.magic stringBuffer)#append (tYPE));
         ignore ((Obj.magic stringBuffer)#appendint ((self#getType ())));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#sPACE));
-        ignore ((Obj.magic stringBuffer)#append (!positionStrings#x_LABEL));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((Obj.magic stringBuffer)#append ((!positionStrings)#x_LABEL));
         ignore ((Obj.magic stringBuffer)#appendint ((self#getXP ())));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#sPACE));
-        ignore ((Obj.magic stringBuffer)#append (!positionStrings#y_LABEL));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((Obj.magic stringBuffer)#append ((!positionStrings)#y_LABEL));
         ignore ((Obj.magic stringBuffer)#appendint ((self#getYP ())));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#sPACE));
-        ignore ((Obj.magic stringBuffer)#append (!positionStrings#z_LABEL));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((Obj.magic stringBuffer)#append ((!positionStrings)#z_LABEL));
         ignore ((Obj.magic stringBuffer)#appendint ((self#getZP ())));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#sPACE));
-        ignore ((Obj.magic stringBuffer)#append (!commonLabels#wIDTH_LABEL));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((Obj.magic stringBuffer)#append ((!commonLabels)#wIDTH_LABEL));
         ignore ((Obj.magic stringBuffer)#appendint ((self#getWidth ())));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#sPACE));
-        ignore ((Obj.magic stringBuffer)#append (!commonLabels#hEIGHT_LABEL));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((Obj.magic stringBuffer)#append ((!commonLabels)#hEIGHT_LABEL));
         ignore ((Obj.magic stringBuffer)#appendint ((self#getHeight ())))
         end [@@warning "-7-20"]
     
@@ -277,7 +277,7 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         (self#toStringAppend (!stringBuffer));
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer
@@ -293,7 +293,7 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
         localName := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (name_arg))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))));
         name <- !localName;
         let point : GPoint.gPoint ref = ref (((rectangle#getPoint ()) :> GPoint.gPoint)) in ();
-        (self#setPosition ((!point#getX ()), (!point#getY ()), (!point#getZ ())));
+        (self#setPosition (((!point)#getX ()), ((!point)#getY ()), ((!point)#getZ ())));
         (self#setHalfWidth ((((self#getWidth ()) asr 1))));
         (self#setHalfHeight ((((self#getHeight ()) asr 1))));
         viewPosition <- viewPosition_arg;

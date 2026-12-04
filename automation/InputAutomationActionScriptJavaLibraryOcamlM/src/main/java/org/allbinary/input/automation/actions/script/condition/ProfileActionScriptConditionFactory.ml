@@ -37,11 +37,11 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         begin
         let profileActionScriptConditionInterface : ProfileActionScriptConditionInterface.profileActionScriptConditionInterface ref = ref (((Obj.magic 0) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)) in ();
         if ((DomSearchHelper.getNodeNoThrow ((ColorAtActionScriptConditionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptConditionInterface := ((Obj.obj (java_new "ColorAtActionScriptCondition" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
+            profileActionScriptConditionInterface := ((Obj.obj (java_new "ColorAtActionScriptCondition:1" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
         end else if ((DomSearchHelper.getNodeNoThrow ((TimeIntervalActionScriptConditionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptConditionInterface := ((Obj.obj (java_new "TimeIntervalActionScriptCondition" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
+            profileActionScriptConditionInterface := ((Obj.obj (java_new "TimeIntervalActionScriptCondition:1" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
         end else if ((DomSearchHelper.getNodeNoThrow ((AlwaysActionScriptConditionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptConditionInterface := ((Obj.obj (java_new "AlwaysActionScriptCondition" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
+            profileActionScriptConditionInterface := ((Obj.obj (java_new "AlwaysActionScriptCondition:1" (Obj.repr ((Obj.magic node))))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)
         end;
         (Obj.magic (!profileActionScriptConditionInterface))
         end [@@warning "-20"]

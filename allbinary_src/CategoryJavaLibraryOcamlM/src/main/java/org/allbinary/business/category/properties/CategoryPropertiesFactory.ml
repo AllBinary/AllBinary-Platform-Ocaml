@@ -24,7 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class categoryPropertiesFactory ((name : string)) =
+let jskip_categoryPropertiesFactory : bool ref = ref false
+class categoryPropertiesFactory () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
@@ -41,10 +42,10 @@ class categoryPropertiesFactory ((name : string)) =
         begin
         (try
             (Obj.magic ((Obj.magic categoryPropertiesInterface)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -52,13 +53,39 @@ class categoryPropertiesFactory ((name : string)) =
 
     initializer
       begin
+        let jskip = !jskip_categoryPropertiesFactory in jskip_categoryPropertiesFactory := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
-        categoryPropertiesInterface <- (Obj.magic (new CategoryProperties.categoryProperties (name)))
+        if not jskip then begin ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_categoryPropertiesFactory_1_String (jself : Obj.t) ((name : string)) : unit =
+  let self : categoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (CategoryProperties.new_categoryProperties_1_String (name))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_categoryPropertiesFactory_1_Node (jself : Obj.t) (node) : unit =
+  let self : categoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (CategoryProperties.new_categoryProperties_1_Node (node))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_categoryPropertiesFactory_1_HashMap (jself : Obj.t) ((categoryPropertiesHashMap : java_hash_map)) : unit =
+  let self : categoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (CategoryProperties.new_categoryProperties_1_HashMap (categoryPropertiesHashMap))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CategoryPropertiesFactory" (fun arguments -> Obj.repr (new categoryPropertiesFactory (Obj.obj arguments)))
+let new_categoryPropertiesFactory_1_String ((name : string)) =
+  let self = new categoryPropertiesFactory () in
+        self#set_categoryPropertiesInterface ((Obj.magic (CategoryProperties.new_categoryProperties_1_String (name))));
+  self [@@warning "-26-27"]
+let new_categoryPropertiesFactory_1_Node (node) =
+  let self = new categoryPropertiesFactory () in
+        self#set_categoryPropertiesInterface ((Obj.magic (CategoryProperties.new_categoryProperties_1_Node (node))));
+  self [@@warning "-26-27"]
+let new_categoryPropertiesFactory_1_HashMap ((categoryPropertiesHashMap : java_hash_map)) =
+  let self = new categoryPropertiesFactory () in
+        self#set_categoryPropertiesInterface ((Obj.magic (CategoryProperties.new_categoryProperties_1_HashMap (categoryPropertiesHashMap))));
+  self [@@warning "-26-27"]
 
 

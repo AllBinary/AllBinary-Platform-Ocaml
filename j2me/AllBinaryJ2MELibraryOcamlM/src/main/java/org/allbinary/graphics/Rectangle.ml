@@ -87,18 +87,18 @@ class rectangle ((point_arg : GPoint.gPoint), (width_arg : int), (height_arg : i
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getPoint ())))));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#wIDTH_LABEL));
-        ignore (!stringBuffer#appendint ((self#getWidth ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#hEIGHT_LABEL));
-        ignore (!stringBuffer#appendint ((self#getHeight ())));
-        ignore (!stringBuffer#append (" MaxX: "));
-        ignore (!stringBuffer#appendint ((self#getMaxX ())));
-        ignore (!stringBuffer#append (" MaxY: "));
-        ignore (!stringBuffer#appendint ((self#getMaxY ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#getPoint ())))));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#wIDTH_LABEL));
+        ignore ((!stringBuffer)#appendint ((self#getWidth ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#hEIGHT_LABEL));
+        ignore ((!stringBuffer)#appendint ((self#getHeight ())));
+        ignore ((!stringBuffer)#append (" MaxX: "));
+        ignore ((!stringBuffer)#appendint ((self#getMaxX ())));
+        ignore ((!stringBuffer)#append (" MaxY: "));
+        ignore ((!stringBuffer)#appendint ((self#getMaxY ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

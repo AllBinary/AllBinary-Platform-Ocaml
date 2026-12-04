@@ -131,14 +131,14 @@ class abSqlTableUtil () =
             end;
             let backupFilePath : AbPath.abPath ref = ref (((new AbPath.abPath (backupPath, !fileName)) :> AbPath.abPath)) in ();
             let backupFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!backupFilePath)))))) in ();
-            if ((Obj.magic !backupFile)#exists ()) then begin
+            if ((Obj.magic (!backupFile))#exists ()) then begin
                 ignore (self#backupFile (!backupFilePath, backupPath, tableName));
-                ignore ((Obj.magic !backupFile)#delete ())
+                ignore ((Obj.magic (!backupFile))#delete ())
             end;
-            ignore ((Obj.magic !backupFile)#createNewFile ());
+            ignore ((Obj.magic (!backupFile))#createNewFile ());
             let outputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileOutputStream" (Obj.repr ((Obj.magic !backupFile))))))) in ();
             (Obj.magic ((Obj.magic !outputStream)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Create File", (Obj.magic self), mETHOD_GET_OUTPUT_STREAM, e))
             end;
@@ -152,28 +152,28 @@ class abSqlTableUtil () =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let timeLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))) in ();
-            let time : string ref = ref ((string_of_int !timeLong)) in ();
+            let timeLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ())))))) in ();
+            let time : string ref = ref ((string_of_int (!timeLong))) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let fileName : string ref = ref ((tableName ^ eXTENSION)) in ();
-            ignore (!stringBuffer#append (backupPath));
-            ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-            ignore (!stringBuffer#append (!time));
-            let backupAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)))) :> AbPath.abPath)) in ();
+            ignore ((!stringBuffer)#append (backupPath));
+            ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+            ignore ((!stringBuffer)#append (!time));
+            let backupAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))))) :> AbPath.abPath)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
-                ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                ignore (!stringBuffer#append (sAVING_BACKUP_PATH));
-                ignore (!stringBuffer#append ((!backupAbPath#toFileSystemString ())));
-                ignore (!stringBuffer#append (fILE_LABEL));
-                ignore (!stringBuffer#append (!fileName));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_BACKUP_FILE))
+                ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                ignore ((!stringBuffer)#append (sAVING_BACKUP_PATH));
+                ignore ((!stringBuffer)#append (((!backupAbPath)#toFileSystemString ())));
+                ignore ((!stringBuffer)#append (fILE_LABEL));
+                ignore ((!stringBuffer)#append (!fileName));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_BACKUP_FILE))
             end;
             ignore (Directory.create (!backupAbPath));
-            let backupFileBak : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((!backupAbPath#toFileSystemString ()))))))) in ();
-            ignore ((Obj.magic !backupFileBak)#createNewFile ());
+            let backupFileBak : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (((!backupAbPath)#toFileSystemString ()))))))) in ();
+            ignore ((Obj.magic (!backupFileBak))#createNewFile ());
             ignore ((FileUtil.getInstance ())#copy ((Obj.magic path), !backupAbPath));
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), mETHOD_BACKUP_FILE, e))
             end;
@@ -191,17 +191,17 @@ class abSqlTableUtil () =
             index := (java_string_index_of_from value (Obj.repr (specialCharArray.(0))) (!lastIndex));
             if (!index <> (- 1)) then begin
                 let nextLine : string ref = ref ((String.sub value (!lastIndex) (((!index - 1)) - (!lastIndex)))) in ();
-                ignore (!stringBuffer#append (!nextLine));
-                ignore (!stringBuffer#append (nEW_LINE));
+                ignore ((!stringBuffer)#append (!nextLine));
+                ignore ((!stringBuffer)#append (nEW_LINE));
                 lastIndex := (!index + 1)
             end else begin
                 raise Java_break
             end
         done with Java_break -> ());
         if (!lastIndex < (String.length value)) then begin
-            ignore (!stringBuffer#append ((String.sub value (!lastIndex) (((String.length value)) - (!lastIndex)))))
+            ignore ((!stringBuffer)#append ((String.sub value (!lastIndex) (((String.length value)) - (!lastIndex)))))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -212,37 +212,37 @@ class abSqlTableUtil () =
         (try
             let count : int ref = ref (0) in ();
             let sqlStatement : string ref = ref ((sqlStrings#sELECT_ALL_FROM ^ !tableName)) in ();
-            let path : string ref = ref ((java_string_of (Obj.repr ((URLGLOBALS.getMainPath ()))) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#bACKUP_PATH)))) in ();
+            let path : string ref = ref (((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#bACKUP_PATH)))) in ();
             if (not (Directory.create ((new AbPath.abPath (!path))))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((eRROR_CREATING ^ !path), (Obj.magic self), mETHOD_BACKUP_TABLE))
                 end
             end;
             let rset : Obj.t ref = ref ((Obj.repr ((Obj.magic abSqlTable)#executeSQLStatement (!sqlStatement)))) in ();
-            let rsmd : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
-            let colNum : int ref = ref (((Obj.magic !rsmd)#getColumnCount ())) in ();
-            let qUERY_START : string ref = ref ((java_string_of (Obj.repr ((((new Allbinary_java_util.java_string_builder (Obj.repr (())))#append (sqlStrings#iNSERT_INTO))#append (!tableName))#append (sqlStrings#vALUES))))) in ();
+            let rsmd : Obj.t ref = ref ((Obj.repr ((Obj.magic (!rset))#getMetaData ()))) in ();
+            let colNum : int ref = ref (((Obj.magic (!rsmd))#getColumnCount ())) in ();
+            let qUERY_START : string ref = ref ((java_string_of (Obj.repr ((((Obj.magic (new Allbinary_java_util.java_string_builder (Obj.repr (()))))#append (sqlStrings#iNSERT_INTO))#append (!tableName))#append (sqlStrings#vALUES))))) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let outputStream : Obj.t ref = ref ((Obj.repr (self#getOutputStream (!path, !tableName)))) in ();
-            while ((Obj.magic !rset)#next ()) do
-                ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                ignore (!stringBuffer#append (!qUERY_START));
+            while ((Obj.magic (!rset))#next ()) do
+                ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                ignore ((!stringBuffer)#append (!qUERY_START));
                 for i = 1 to !colNum - 1 do
-                    let value : string ref = ref (((Obj.magic !rset)#getString (i))) in ();
-                    ignore (!stringBuffer#append ((self#convertNewLines (!value))));
-                    ignore (!stringBuffer#append (sqlStrings#sINGLE_QUOTE_COMMA_SEP))
+                    let value : string ref = ref (((Obj.magic (!rset))#getString (i))) in ();
+                    ignore ((!stringBuffer)#append ((self#convertNewLines (!value))));
+                    ignore ((!stringBuffer)#append (sqlStrings#sINGLE_QUOTE_COMMA_SEP))
                 done;
-                ignore (!stringBuffer#append (((Obj.magic !rset)#getString (!colNum))));
-                ignore (!stringBuffer#append (eND));
-                let sqlStatementLine : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+                ignore ((!stringBuffer)#append (((Obj.magic (!rset))#getString (!colNum))));
+                ignore ((!stringBuffer)#append (eND));
+                let sqlStatementLine : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((aPPENDING ^ !sqlStatementLine), (Obj.magic self), mETHOD_BACKUP_TABLE))
                 end;
-                ignore ((Obj.magic !outputStream)#write ((java_string_get_bytes !sqlStatementLine)))
+                ignore ((Obj.magic (!outputStream))#write ((java_string_get_bytes (!sqlStatementLine))))
             done;
             ignore ((StreamUtil.getInstance ())#close ((Obj.magic !outputStream)));
             ((tABLE_LABEL ^ !tableName) ^ bACKUP_SUCCESS)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Backup Table Failed\nSQL Statement", (Obj.magic self), mETHOD_BACKUP_TABLE, e))
             end;
@@ -257,7 +257,7 @@ class abSqlTableUtil () =
         begin
         let tableName : string ref = ref (((Obj.magic abSqlTable)#getTableName ())) in ();
         (try
-            let path : string ref = ref ((java_string_of (Obj.repr ((URLGLOBALS.getMainPath ()))) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#bACKUP_PATH)))) in ();
+            let path : string ref = ref (((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#bACKUP_PATH)))) in ();
             let current : int ref = ref ((java_int_value (Obj.repr ((Obj.magic portion)#getCurrent ())))) in ();
             if (!current = 0) then begin
                 if (Directory.create ((new AbPath.abPath (!path)))) then begin
@@ -268,7 +268,7 @@ class abSqlTableUtil () =
             end;
             let backupFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!path, (!tableName ^ eXTENSION))))))) in ();
             let bufferedLineReader : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "BufferedLineReader" (Obj.repr ((Obj.magic !backupFile))))))) in ();
-            let size : int ref = ref (((Obj.magic !bufferedLineReader)#getSize ())) in ();
+            let size : int ref = ref (((Obj.magic (!bufferedLineReader))#getSize ())) in ();
             let section : int ref = ref (((!size / (java_int_value (Obj.repr ((Obj.magic portion)#getTotal ())))) + 1)) in ();
             let start : int ref = ref ((!section * !current)) in ();
             let end_ : int ref = ref ((!start + !section)) in ();
@@ -276,37 +276,37 @@ class abSqlTableUtil () =
                 end_ := !size
             end;
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (tOTAL_LABEL));
-            ignore (!stringBuffer#append (!size));
-            ignore (!stringBuffer#append (sECTION_LABEL));
-            ignore (!stringBuffer#append (!start));
-            ignore (!stringBuffer#append (dASH));
-            ignore (!stringBuffer#append (!end_));
+            ignore ((!stringBuffer)#append (tOTAL_LABEL));
+            ignore ((!stringBuffer)#append (!size));
+            ignore ((!stringBuffer)#append (sECTION_LABEL));
+            ignore ((!stringBuffer)#append (!start));
+            ignore ((!stringBuffer)#append (dASH));
+            ignore ((!stringBuffer)#append (!end_));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), mETHOD_RESTORE_TABLE))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_RESTORE_TABLE))
             end;
-            ignore ((Obj.magic !bufferedLineReader)#readUpToLines (!start));
+            ignore ((Obj.magic (!bufferedLineReader))#readUpToLines (!start));
             let line : string ref = ref (stringUtil#eMPTY_STRING) in ();
-            while ((((Obj.magic !bufferedLineReader)#getCurrent ()) < !end_) && ((Obj.magic !bufferedLineReader)#ready ())) do
-                line := ((Obj.magic !bufferedLineReader)#readLine ());
-                if ((String.length !line) > 1) then begin
+            while ((((Obj.magic (!bufferedLineReader))#getCurrent ()) < !end_) && ((Obj.magic (!bufferedLineReader))#ready ())) do
+                line := ((Obj.magic (!bufferedLineReader))#readLine ());
+                if ((String.length (!line)) > 1) then begin
                     ignore ((Obj.magic abSqlTable)#executeSQLStatement (!line))
                 end
             done;
-            ignore (!stringBuffer#append (commonSeps#sPACE));
-            ignore (!stringBuffer#append (tABLE_LABEL));
-            ignore (!stringBuffer#append (!tableName));
-            ignore (!stringBuffer#append (pORTION_RESTORED));
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            ignore ((!stringBuffer)#append (commonSeps#sPACE));
+            ignore ((!stringBuffer)#append (tABLE_LABEL));
+            ignore ((!stringBuffer)#append (!tableName));
+            ignore ((!stringBuffer)#append (pORTION_RESTORED));
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Restore Table Failed\nSQL Statement", (Obj.magic self), mETHOD_RESTORE_TABLE, e))
             end;
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (tABLE_LABEL));
-            ignore (!stringBuffer#append (!tableName));
-            ignore (!stringBuffer#append (" Restoration Failed"));
-            (java_string_of (Obj.repr !stringBuffer))
+            ignore ((!stringBuffer)#append (tABLE_LABEL));
+            ignore ((!stringBuffer)#append (!tableName));
+            ignore ((!stringBuffer)#append (" Restoration Failed"));
+            (java_string_of (Obj.repr (!stringBuffer)))
         end)
         end [@@warning "-20"]
 

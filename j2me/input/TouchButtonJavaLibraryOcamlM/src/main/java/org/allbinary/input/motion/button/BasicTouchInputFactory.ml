@@ -122,7 +122,7 @@ class basicTouchInputFactory () =
         let touchButtonInput : TouchButtonInput.touchButtonInput ref = ref (((Obj.magic 0) :> TouchButtonInput.touchButtonInput)) in ();
         for index = (((Obj.magic list_arg)#size ()) - 1) downto 0 do
             touchButtonInput := (Obj.magic (Obj.magic list_arg)#objectArray.(index));
-            ignore (!touchButtonInput#update ((Obj.magic inputToGameKeyMapping)))
+            ignore ((!touchButtonInput)#update ((Obj.magic inputToGameKeyMapping)))
         done
         end [@@warning "-20"]
     

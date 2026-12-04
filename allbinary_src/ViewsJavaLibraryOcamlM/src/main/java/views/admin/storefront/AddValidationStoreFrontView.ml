@@ -37,9 +37,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 (* import views.ValidationOnlyTempUtil *)
 
-class addValidationStoreFrontView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class addValidationStoreFrontView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpContextView.httpContextView (transformInfoInterface) as super
+    inherit HttpContextView.httpContextView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -63,7 +63,7 @@ class addValidationStoreFrontView ((transformInfoInterface : TransformInfoInterf
                 valid := false
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -75,10 +75,10 @@ class addValidationStoreFrontView ((transformInfoInterface : TransformInfoInterf
     method getStoreViewsPath () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
-        ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
-        ignore (!stringBuffer#append ((newStoreFrontInterface#getName ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((URLGLOBALS.getMainPath ())));
+        ignore ((!stringBuffer)#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
+        ignore ((!stringBuffer)#append ((newStoreFrontInterface#getName ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 
@@ -87,16 +87,16 @@ class addValidationStoreFrontView ((transformInfoInterface : TransformInfoInterf
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if ((Obj.repr (newStoreFrontInterface#isValid ())) == (Obj.repr false)) then begin
-                ignore (!stringBuffer#append ((newStoreFrontInterface#validationInfo ())))
+                ignore ((!stringBuffer)#append ((newStoreFrontInterface#validationInfo ())))
             end;
             if ((StoreFrontFactory.getInstance ((newStoreFrontInterface#getName ()))) != (Obj.magic 0)) then begin
-                ignore (!stringBuffer#append ("Store name already used<br/>"))
+                ignore ((!stringBuffer)#append ("Store name already used<br/>"))
             end;
             if ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((new AbPath.abPath ((self#getStoreViewsPath ()), (StringUtil.getInstance ())#eMPTY_STRING))))))#isFile ()) then begin
-                ignore (!stringBuffer#append ("Store name clashes with template name<br/>"))
+                ignore ((!stringBuffer)#append ("Store name clashes with template name<br/>"))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;

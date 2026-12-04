@@ -124,47 +124,47 @@ class basicTouchButtonCellPositionFactory () =
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         let touchButtonLocationHelper : TouchButtonLocationHelper.touchButtonLocationHelper ref = ref (((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper)) in ();
         let cellPositionFactory : CellPositionFactory.cellPositionFactory ref = ref (((CellPositionFactory.getInstance ()) :> CellPositionFactory.cellPositionFactory)) in ();
-        ignore (!cellPositionFactory#init ((!touchButtonLocationHelper#getTotalColumns ()), (!touchButtonLocationHelper#getTotalRows ())));
-        tOP_LEFT <- (!cellPositionFactory#getInstanceColRow (0, 0));
-        tOP_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 1), 0));
-        bOTTOM_LEFT <- (!cellPositionFactory#getInstanceColRow (0, ((!touchButtonLocationHelper#getTotalRows ()) - 1)));
-        bOTTOM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 1), ((!touchButtonLocationHelper#getTotalRows ()) - 1)));
-        bOTTOM_SECOND_FROM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 2), ((!touchButtonLocationHelper#getTotalRows ()) - 1)));
-        sECOND_FROM_BOTTOM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 1), ((!touchButtonLocationHelper#getTotalRows ()) - 2)));
-        sECOND_FROM_BOTTOM_SECOND_FROM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 2), ((!touchButtonLocationHelper#getTotalRows ()) - 2)));
-        bOTTOM_SECOND_FROM_LEFT <- (!cellPositionFactory#getInstanceColRow (1, ((!touchButtonLocationHelper#getTotalRows ()) - 1)));
-        sECOND_FROM_BOTTOM_LEFT <- (!cellPositionFactory#getInstanceColRow (0, ((!touchButtonLocationHelper#getTotalRows ()) - 2)));
-        sECOND_FROM_BOTTOM_SECOND_FROM_LEFT <- (!cellPositionFactory#getInstanceColRow (1, ((!touchButtonLocationHelper#getTotalRows ()) - 2)));
-        if ((!touchButtonLocationHelper#getTotalRows ()) > 2) then begin
-            sECOND_FROM_TOP_LEFT <- (!cellPositionFactory#getInstanceColRow (0, 1));
-            sECOND_FROM_TOP_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 1), 1))
+        ignore ((!cellPositionFactory)#init (((!touchButtonLocationHelper)#getTotalColumns ()), ((!touchButtonLocationHelper)#getTotalRows ())));
+        tOP_LEFT <- ((!cellPositionFactory)#getInstanceColRow (0, 0));
+        tOP_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 1), 0));
+        bOTTOM_LEFT <- ((!cellPositionFactory)#getInstanceColRow (0, (((!touchButtonLocationHelper)#getTotalRows ()) - 1)));
+        bOTTOM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 1), (((!touchButtonLocationHelper)#getTotalRows ()) - 1)));
+        bOTTOM_SECOND_FROM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 2), (((!touchButtonLocationHelper)#getTotalRows ()) - 1)));
+        sECOND_FROM_BOTTOM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 1), (((!touchButtonLocationHelper)#getTotalRows ()) - 2)));
+        sECOND_FROM_BOTTOM_SECOND_FROM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 2), (((!touchButtonLocationHelper)#getTotalRows ()) - 2)));
+        bOTTOM_SECOND_FROM_LEFT <- ((!cellPositionFactory)#getInstanceColRow (1, (((!touchButtonLocationHelper)#getTotalRows ()) - 1)));
+        sECOND_FROM_BOTTOM_LEFT <- ((!cellPositionFactory)#getInstanceColRow (0, (((!touchButtonLocationHelper)#getTotalRows ()) - 2)));
+        sECOND_FROM_BOTTOM_SECOND_FROM_LEFT <- ((!cellPositionFactory)#getInstanceColRow (1, (((!touchButtonLocationHelper)#getTotalRows ()) - 2)));
+        if (((!touchButtonLocationHelper)#getTotalRows ()) > 2) then begin
+            sECOND_FROM_TOP_LEFT <- ((!cellPositionFactory)#getInstanceColRow (0, 1));
+            sECOND_FROM_TOP_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 1), 1))
         end else begin
-            sECOND_FROM_TOP_LEFT <- !cellPositionFactory#nONE;
-            sECOND_FROM_TOP_RIGHT <- !cellPositionFactory#nONE
+            sECOND_FROM_TOP_LEFT <- (!cellPositionFactory)#nONE;
+            sECOND_FROM_TOP_RIGHT <- (!cellPositionFactory)#nONE
         end;
-        if ((!touchButtonLocationHelper#getTotalRows ()) >= 4) then begin
-            tHIRD_FROM_BOTTOM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 1), ((!touchButtonLocationHelper#getTotalRows ()) - 3)));
-            fOURTH_FROM_BOTTOM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 1), ((!touchButtonLocationHelper#getTotalRows ()) - 4)));
-            tHIRD_FROM_BOTTOM_LEFT <- (!cellPositionFactory#getInstanceColRow (0, ((!touchButtonLocationHelper#getTotalRows ()) - 3)))
+        if (((!touchButtonLocationHelper)#getTotalRows ()) >= 4) then begin
+            tHIRD_FROM_BOTTOM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 1), (((!touchButtonLocationHelper)#getTotalRows ()) - 3)));
+            fOURTH_FROM_BOTTOM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 1), (((!touchButtonLocationHelper)#getTotalRows ()) - 4)));
+            tHIRD_FROM_BOTTOM_LEFT <- ((!cellPositionFactory)#getInstanceColRow (0, (((!touchButtonLocationHelper)#getTotalRows ()) - 3)))
         end else begin
-            tHIRD_FROM_BOTTOM_RIGHT <- !cellPositionFactory#nONE;
-            fOURTH_FROM_BOTTOM_RIGHT <- !cellPositionFactory#nONE;
-            tHIRD_FROM_BOTTOM_LEFT <- !cellPositionFactory#nONE
+            tHIRD_FROM_BOTTOM_RIGHT <- (!cellPositionFactory)#nONE;
+            fOURTH_FROM_BOTTOM_RIGHT <- (!cellPositionFactory)#nONE;
+            tHIRD_FROM_BOTTOM_LEFT <- (!cellPositionFactory)#nONE
         end;
-        if ((!touchButtonLocationHelper#getTotalColumns ()) >= 4) then begin
-            sECOND_FROM_BOTTOM_THIRD_FROM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 3), ((!touchButtonLocationHelper#getTotalRows ()) - 2)));
-            sECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 4), ((!touchButtonLocationHelper#getTotalRows ()) - 2)));
-            bOTTOM_THIRD_FROM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 3), ((!touchButtonLocationHelper#getTotalRows ()) - 1)));
-            bOTTOM_FOURTH_FROM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 4), ((!touchButtonLocationHelper#getTotalRows ()) - 1)));
-            tOP_SECOND_FROM_LEFT <- (!cellPositionFactory#getInstanceColRow (1, 0));
-            tOP_SECOND_FROM_RIGHT <- (!cellPositionFactory#getInstanceColRow (((!touchButtonLocationHelper#getTotalColumns ()) - 2), 0))
+        if (((!touchButtonLocationHelper)#getTotalColumns ()) >= 4) then begin
+            sECOND_FROM_BOTTOM_THIRD_FROM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 3), (((!touchButtonLocationHelper)#getTotalRows ()) - 2)));
+            sECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 4), (((!touchButtonLocationHelper)#getTotalRows ()) - 2)));
+            bOTTOM_THIRD_FROM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 3), (((!touchButtonLocationHelper)#getTotalRows ()) - 1)));
+            bOTTOM_FOURTH_FROM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 4), (((!touchButtonLocationHelper)#getTotalRows ()) - 1)));
+            tOP_SECOND_FROM_LEFT <- ((!cellPositionFactory)#getInstanceColRow (1, 0));
+            tOP_SECOND_FROM_RIGHT <- ((!cellPositionFactory)#getInstanceColRow ((((!touchButtonLocationHelper)#getTotalColumns ()) - 2), 0))
         end else begin
-            sECOND_FROM_BOTTOM_THIRD_FROM_RIGHT <- !cellPositionFactory#nONE;
-            sECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT <- !cellPositionFactory#nONE;
-            bOTTOM_THIRD_FROM_RIGHT <- !cellPositionFactory#nONE;
-            bOTTOM_FOURTH_FROM_RIGHT <- !cellPositionFactory#nONE;
-            tOP_SECOND_FROM_LEFT <- !cellPositionFactory#nONE;
-            tOP_SECOND_FROM_RIGHT <- !cellPositionFactory#nONE
+            sECOND_FROM_BOTTOM_THIRD_FROM_RIGHT <- (!cellPositionFactory)#nONE;
+            sECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT <- (!cellPositionFactory)#nONE;
+            bOTTOM_THIRD_FROM_RIGHT <- (!cellPositionFactory)#nONE;
+            bOTTOM_FOURTH_FROM_RIGHT <- (!cellPositionFactory)#nONE;
+            tOP_SECOND_FROM_LEFT <- (!cellPositionFactory)#nONE;
+            tOP_SECOND_FROM_RIGHT <- (!cellPositionFactory)#nONE
         end
       end
   end [@@warning "-20"]

@@ -214,8 +214,8 @@ class imageToolJFrame () =
         end)));
         let analysisActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic analysisActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic analysisActionJDialog)#getContentPane ())#setLayout ((Obj.magic !analysisActionJDialogLayout)));
-        ignore ((Obj.magic !analysisActionJDialogLayout)#setHorizontalGroup ((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#addContainerGap ())#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Obj.magic blueJLabel)))#add ((Obj.magic greenJLabel)))#add ((Obj.magic redJLabel)))#add ((Obj.magic colorRangeJLabel)))))#add (29, 29, 29))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, (Obj.magic minJLabel), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 58, 32767))#add (((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, false))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minBlueJTextField)))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minGreenJTextField)))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic minRedJTextField), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 42, 32767))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic okJButton)))))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, false))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic maxRedJTextField)))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add (1, 1, 1))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Obj.magic maxBlueJTextField)))#add ((Obj.magic maxGreenJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, 43, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED, 17, 32767))))#add ((Org.get_jdesktop ())#layout#groupLayout#lEADING, (Obj.magic maxJLabel), (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 61, 32767))))#addContainerGap ())))#add ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, ((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#add (25, 25, 25))))))))));
-        ignore ((Obj.magic !analysisActionJDialogLayout)#setVerticalGroup ((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add (((((((((((((((Obj.magic !analysisActionJDialogLayout)#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add ((((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minJLabel)))#add ((Obj.magic colorRangeJLabel)))#add ((Obj.magic maxJLabel)))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic redJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minRedJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxRedJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic greenJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minGreenJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxGreenJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#addPreferredGap ((Org.get_jdesktop ())#layout#layoutStyle#rELATED))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#tRAILING))#add ((Obj.magic blueJLabel)))#add (((((Obj.magic !analysisActionJDialogLayout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#bASELINE))#add ((Obj.magic minBlueJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#add ((Obj.magic maxBlueJTextField), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))))))#add (16, 16, 16))#add ((Obj.magic okJButton)))#addContainerGap ((Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))));
+        ignore ((Obj.magic (!analysisActionJDialogLayout))#setHorizontalGroup ((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add (((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#addContainerGap ())#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add (((((((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add (((((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((Obj.magic blueJLabel)))#add ((Obj.magic greenJLabel)))#add ((Obj.magic redJLabel)))#add ((Obj.magic colorRangeJLabel)))))#add (29, 29, 29))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((GroupLayout.get_tRAILING ()), (Obj.magic minJLabel), (GroupLayout.get_dEFAULT_SIZE ()), 58, 32767))#add (((((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ()), false))#add ((GroupLayout.get_lEADING ()), (Obj.magic minBlueJTextField)))#add ((GroupLayout.get_lEADING ()), (Obj.magic minGreenJTextField)))#add ((GroupLayout.get_lEADING ()), (Obj.magic minRedJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 42, 32767))#add ((GroupLayout.get_lEADING ()), (Obj.magic okJButton)))))))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ())))#add ((GroupLayout.get_lEADING ()), ((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ()), false))#add ((GroupLayout.get_lEADING ()), (Obj.magic maxRedJTextField)))#add ((GroupLayout.get_lEADING ()), ((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add (1, 1, 1))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((Obj.magic maxBlueJTextField)))#add ((Obj.magic maxGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 43, (GroupLayout.get_pREFERRED_SIZE ())))))))))#addPreferredGap ((LayoutStyle.get_rELATED ()), 17, 32767))))#add ((GroupLayout.get_lEADING ()), (Obj.magic maxJLabel), (GroupLayout.get_dEFAULT_SIZE ()), 61, 32767))))#addContainerGap ())))#add ((GroupLayout.get_tRAILING ()), ((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#add (25, 25, 25))))))))));
+        ignore ((Obj.magic (!analysisActionJDialogLayout))#setVerticalGroup ((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add (((((((((((((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add ((((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_bASELINE ())))#add ((Obj.magic minJLabel)))#add ((Obj.magic colorRangeJLabel)))#add ((Obj.magic maxJLabel)))))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ())))#add ((Obj.magic redJLabel)))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_bASELINE ())))#add ((Obj.magic minRedJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#add ((Obj.magic maxRedJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ())))#add ((Obj.magic greenJLabel)))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_bASELINE ())))#add ((Obj.magic minGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#add ((Obj.magic maxGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ())))#add ((Obj.magic blueJLabel)))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_bASELINE ())))#add ((Obj.magic minBlueJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#add ((Obj.magic maxBlueJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))))#add (16, 16, 16))#add ((Obj.magic okJButton)))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))));
         ignore (self#setDefaultCloseOperation ((WindowConstants.get_eXIT_ON_CLOSE ())));
         ignore ((self#getContentPane ())#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic jPanel1)#setLayout ((new GridLayout.gridLayout (1, 0))));
@@ -389,7 +389,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!imageUnifierJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!imageUnifierJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "createStripImageJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -405,7 +405,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#updateUI ());
             ignore ((Obj.magic analysisActionJDialog)#setVisible (false));
             imageProcessorInputCompositeInterface := (Obj.magic 0)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "okJButtonActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -422,7 +422,7 @@ class imageToolJFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "openImageJMenuItemActionPerformed"));
             ignore (fileJDialog#setVisible (true))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "openImageJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -452,7 +452,7 @@ class imageToolJFrame () =
                         let end_ : int ref = ref ((java_string_last_index_of name (Obj.repr ('.')))) in ();
                         let number : string ref = ref ((String.sub name (!start) ((!end_) - (!start)))) in ();
                         i := (int_of_string (!number))
-                    with e -> begin
+                    with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                         i := 0
                     end);
                     !i
@@ -470,7 +470,7 @@ class imageToolJFrame () =
             if (!imageProcessorInputCompositeInterface != (Obj.magic 0)) then begin
                 ignore (!imageProcessorInputCompositeInterface#setImageProcessorInput (imageProcessorInput))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onFiles", e))
         end)
         end [@@warning "-7"]
@@ -487,7 +487,7 @@ class imageToolJFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "analyzeJMenuItemActionPerformed"));
             ignore ((Obj.magic analysisActionJDialog)#setVisible (true))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "analyzeJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -502,7 +502,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!spriteImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!spriteImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateRotationSpriteJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -517,7 +517,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!imageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!imageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateRotationMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -532,7 +532,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!rotationImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!rotationImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateRotationMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -547,7 +547,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!resizeImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!resizeImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "scaleImagesJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -562,7 +562,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!createIconImagesJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!createIconImagesJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "scaleImagesJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -577,7 +577,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!resizeImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!resizeImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "scaleImagesJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -592,7 +592,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!spriteImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!spriteImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateMirrorSpriteJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -607,7 +607,7 @@ class imageToolJFrame () =
             ignore ((Obj.magic jPanel1)#add (!mirrorImageJPanel));
             ignore ((Obj.magic jPanel1)#updateUI ());
             imageProcessorInputCompositeInterface := (!mirrorImageJPanel :> ImageProcessorInputCompositeInterface.imageProcessorInputCompositeInterface)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generateMirrorJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -616,12 +616,12 @@ class imageToolJFrame () =
     method getColorRangeInterface : 'return. unit -> 'return = fun () ->
         begin
         let colorRangeInterface : ColorRangeInterface.colorRangeInterface ref = ref (((Obj.magic (new ColorRange.colorRange ())) :> ColorRangeInterface.colorRangeInterface)) in ();
-        ignore (!colorRangeInterface#setMinRed ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMinRedJTextField ())#getText ())))))))));
-        ignore (!colorRangeInterface#setMaxRed ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxRedJTextField ())#getText ())))))))));
-        ignore (!colorRangeInterface#setMinGreen ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMinGreenJTextField ())#getText ())))))))));
-        ignore (!colorRangeInterface#setMaxGreen ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxGreenJTextField ())#getText ())))))))));
-        ignore (!colorRangeInterface#setMinBlue ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMinBlueJTextField ())#getText ())))))))));
-        ignore (!colorRangeInterface#setMaxBlue ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxBlueJTextField ())#getText ())))))))));
+        ignore ((!colorRangeInterface)#setMinRed ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinRedJTextField ())#getText ())))))));
+        ignore ((!colorRangeInterface)#setMaxRed ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxRedJTextField ())#getText ())))))));
+        ignore ((!colorRangeInterface)#setMinGreen ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinGreenJTextField ())#getText ())))))));
+        ignore ((!colorRangeInterface)#setMaxGreen ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxGreenJTextField ())#getText ())))))));
+        ignore ((!colorRangeInterface)#setMinBlue ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinBlueJTextField ())#getText ())))))));
+        ignore ((!colorRangeInterface)#setMaxBlue ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxBlueJTextField ())#getText ())))))));
         (Obj.magic (!colorRangeInterface))
         end [@@warning "-7"]
     
@@ -740,9 +740,9 @@ class imageToolJFrame () =
         ignore ((self#getMaxRedJTextField ())#setText ("255"));
         ignore ((self#getMaxGreenJTextField ())#setText ("255"));
         ignore ((self#getMaxBlueJTextField ())#setText ("255"));
-        ignore ((self#getMinRedJTextField ())#setText (!commonPhoneStrings#zERO));
-        ignore ((self#getMinGreenJTextField ())#setText (!commonPhoneStrings#zERO));
-        ignore ((self#getMinBlueJTextField ())#setText (!commonPhoneStrings#zERO));
+        ignore ((self#getMinRedJTextField ())#setText ((!commonPhoneStrings)#zERO));
+        ignore ((self#getMinGreenJTextField ())#setText ((!commonPhoneStrings)#zERO));
+        ignore ((self#getMinBlueJTextField ())#setText ((!commonPhoneStrings)#zERO));
         fileJDialog <- (new FileJDialog.fileJDialog ());
         ignore (fileJDialog#addFinishedListener ((Obj.magic self)))
       end

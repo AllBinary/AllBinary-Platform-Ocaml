@@ -99,15 +99,15 @@ class touchScreenFactory () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("TouchScreen: "));
-        ignore (!stringBuffer#appendboolean ((self#isTouch ())));
-        ignore (!stringBuffer#append (" MultiTouch: "));
-        ignore (!stringBuffer#appendboolean ((self#isMultiTouch ())));
-        ignore (!stringBuffer#append (" Distinct MultiTouch: "));
-        ignore (!stringBuffer#appendboolean ((self#isMultiTouchDistinct ())));
-        ignore (!stringBuffer#append (" TouchScreenType: "));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((self#getTouchScreenType ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("TouchScreen: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isTouch ())));
+        ignore ((!stringBuffer)#append (" MultiTouch: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isMultiTouch ())));
+        ignore ((!stringBuffer)#append (" Distinct MultiTouch: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isMultiTouchDistinct ())));
+        ignore ((!stringBuffer)#append (" TouchScreenType: "));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((self#getTouchScreenType ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer
@@ -121,9 +121,9 @@ class touchScreenFactory () =
         (try
             (self#setTouch (true));
             (self#setMultiTouch (false))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic (get_sINGLETON ())), !commonStrings#gET_INSTANCE, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic (get_sINGLETON ())), (!commonStrings)#gET_INSTANCE, e))
         end)
       end
   end [@@warning "-20"]

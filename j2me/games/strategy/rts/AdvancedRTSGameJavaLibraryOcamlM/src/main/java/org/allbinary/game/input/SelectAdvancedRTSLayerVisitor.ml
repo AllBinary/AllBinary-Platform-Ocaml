@@ -40,18 +40,18 @@ class selectAdvancedRTSLayerVisitor ((selectedRTSLayersPlayerGameInput_arg : Sel
         let anyType = Obj.repr anyType in
         begin
         let selectedLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref (((Obj.magic anyType) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
-        if (((Obj.repr !selectedLayer) != (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ()))) && ((!selectedLayer#getType ()) == (BuildingLayer.getStaticType ()))) then begin
+        if (((Obj.repr !selectedLayer) != (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ()))) && (((!selectedLayer)#getType ()) == (BuildingLayer.getStaticType ()))) then begin
             let rtsGameLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic !selectedLayer) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
             let assignWaypointsUtil : AssignWaypointsUtil.assignWaypointsUtil ref = ref (((AssignWaypointsUtil.getInstance ()) :> AssignWaypointsUtil.assignWaypointsUtil)) in ();
             let list : BasicArrayList.basicArrayList ref = ref (((selectedRTSLayersPlayerGameInput#getSelectedBasicArrayList ()) :> BasicArrayList.basicArrayList)) in ();
             let currentRTSLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic 0) :> RTSLayer.rTSLayer)) in ();
             let unitLayer : UnitLayer.unitLayer ref = ref (((Obj.magic 0) :> UnitLayer.unitLayer)) in ();
-            for index = ((!list#size ()) - 1) downto 0 do
-                currentRTSLayer := (Obj.magic (!list#get (index)));
-                if ((!currentRTSLayer#getType ()) == (UnitLayer.getStaticType ())) then begin
+            for index = (((!list)#size ()) - 1) downto 0 do
+                currentRTSLayer := (Obj.magic ((!list)#get (index)));
+                if (((!currentRTSLayer)#getType ()) == (UnitLayer.getStaticType ())) then begin
                     unitLayer := (Obj.magic !currentRTSLayer);
-                    ignore (!unitLayer#setParentLayer (!rtsGameLayer));
-                    ignore (!assignWaypointsUtil#set (!unitLayer, !rtsGameLayer))
+                    ignore ((!unitLayer)#setParentLayer (!rtsGameLayer));
+                    ignore ((!assignWaypointsUtil)#set (!unitLayer, !rtsGameLayer))
                 end
             done
         end;

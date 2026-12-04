@@ -41,9 +41,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventListenerInterface *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographicMap), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographicMap), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (new Rectangle.rectangle (((PointFactory.getInstance ())#createXY (0, (viewPosition#getY ()))), ((geographicMapInterface#getAllBinaryTiledLayer ())#getWidth ()), ((geographicMapInterface#getAllBinaryTiledLayer ())#getHeight ()))), viewPosition)
+    inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (new Rectangle.rectangle (((PointFactory.getInstance ())#createXY (0, (viewPosition_arg#getY ()))), ((geographicMapInterface#getAllBinaryTiledLayer ())#getWidth ()), ((geographicMapInterface#getAllBinaryTiledLayer ())#getHeight ()))), viewPosition_arg)
     val mutable allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer = (Obj.magic 0)
     method allBinaryTiledLayer = allBinaryTiledLayer
     method set_allBinaryTiledLayer value' = allBinaryTiledLayer <- value'
@@ -105,10 +105,10 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
             end
         done with Java_break -> ());
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((geographicMapCellPositionFactory#getInstance (((Obj.magic geographicMapCellPositionEvent)#getGeographicMapCellPosition ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        let point : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
+        let point : GPoint.gPoint ref = ref ((((!geographicMapCellPosition)#getPoint ()) :> GPoint.gPoint)) in ();
         if (!layerIndex = (- 1)) then begin
             ignore (list#add (!colorCompositeInterface));
-            let basicColor : BasicColor.basicColor ref = ref (((!colorCompositeInterface#getBasicColorP ()) :> BasicColor.basicColor)) in ();
+            let basicColor : BasicColor.basicColor ref = ref ((((!colorCompositeInterface)#getBasicColorP ()) :> BasicColor.basicColor)) in ();
             ignore (basicColorList#add (!basicColor));
             ignore (positionList#add (!point));
             layerIndex := ((basicColorList#size ()) - 1)
@@ -123,16 +123,16 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
         begin
         let localPositionList : BasicArrayList.basicArrayList ref = ref ((positionList :> BasicArrayList.basicArrayList)) in ();
         let localBasicColorList : BasicArrayList.basicArrayList ref = ref ((basicColorList :> BasicArrayList.basicArrayList)) in ();
-        let length : int ref = ref ((!localPositionList#size ())) in ();
+        let length : int ref = ref (((!localPositionList)#size ())) in ();
         let point : GPoint.gPoint ref = ref (((Obj.magic 0) :> GPoint.gPoint)) in ();
         let basicColor : BasicColor.basicColor ref = ref (((Obj.magic 0) :> BasicColor.basicColor)) in ();
         let index : int ref = ref (!length) in ();
         while ((index := !index - 1; !index) >= 0) do
-            point := (Obj.magic (!localPositionList#get (!index)));
-            basicColor := (Obj.magic (!localBasicColorList#get (!index)));
-            ignore ((Obj.magic graphics)#setColor ((!basicColor#intValue ())));
+            point := (Obj.magic ((!localPositionList)#get (!index)));
+            basicColor := (Obj.magic ((!localBasicColorList)#get (!index)));
+            ignore ((Obj.magic graphics)#setColor (((!basicColor)#intValue ())));
             ignore (animationInterface#setBasicColorP (!basicColor));
-            ignore (animationInterface#paintXY ((Obj.magic graphics), ((!point#getX ()) + (self#x)), ((!point#getY ()) + (self#y))))
+            ignore (animationInterface#paintXY ((Obj.magic graphics), (((!point)#getX ()) + (self#x)), (((!point)#getY ()) + (self#y))))
         done
         end [@@warning "-7-20"]
     

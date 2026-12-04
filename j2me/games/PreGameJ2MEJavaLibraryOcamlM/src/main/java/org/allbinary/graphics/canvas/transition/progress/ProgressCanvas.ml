@@ -42,7 +42,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.thread.PathFindingThreadPool *)
 (* import org.allbinary.thread.ThreadPool *)
 
-class progressCanvas ((_title : string), (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class progressCanvas ((_title_arg : string), (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
     inherit RunnableCanvas.runnableCanvas ((NullCommandListener.get_nULL_COMMAND_LISTENER ()), (CanvasStrings.getInstance ())#eMPTY_CHILD_NAME_LIST, false)
     val mutable hasPainted : bool = false
@@ -115,7 +115,7 @@ class progressCanvas ((_title : string), (backgroundBasicColor_arg : BasicColor.
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        ignore ((Obj.magic gauge)#setHeight ((((Obj.magic !font)#getHeight ()) + 2)));
+        ignore ((Obj.magic gauge)#setHeight ((((Obj.magic (!font))#getHeight ()) + 2)));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     

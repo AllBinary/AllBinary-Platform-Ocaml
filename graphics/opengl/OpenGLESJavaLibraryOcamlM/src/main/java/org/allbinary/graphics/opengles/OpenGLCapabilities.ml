@@ -164,9 +164,9 @@ class openGLCapabilities () =
                     end;
                     shaderVersion <- (int_of_string ((java_string_replace glShaderVersionString (Obj.repr ((CommonSeps.getInstance ())#pERIOD)) (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))))
                 end
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))
             end);
             glRenderer <- ((Obj.magic gl)#glGetString ((Obj.magic (java_call_static "GL10.get_gL_RENDERER" (Obj.repr ())))));
             glVendor <- ((Obj.magic gl)#glGetString ((Obj.magic (java_call_static "GL10.get_gL_VENDOR" (Obj.repr ())))));
@@ -214,8 +214,8 @@ class openGLCapabilities () =
                 glExtensions <- stringUtil#eMPTY_STRING
             end;
             if possiblyAccelerated then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("VBO:?"))#appendboolean (((glInstanceVersion = vERSION_1_1))))#append ("||"))#appendboolean ((self#isExtension (!openGLFeatureFactory#oPENGL_VERTEX_BUFFER_OBJECT)))))), (Obj.magic self), !mETHOD_NAME))));
-                if (((glInstanceVersion = vERSION_1_1) || (self#isExtension (!openGLFeatureFactory#oPENGL_VERTEX_BUFFER_OBJECT)))) then begin
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("VBO:?"))#appendboolean (((glInstanceVersion = vERSION_1_1))))#append ("||"))#appendboolean ((self#isExtension ((!openGLFeatureFactory)#oPENGL_VERTEX_BUFFER_OBJECT)))))), (Obj.magic self), !mETHOD_NAME))));
+                if (((glInstanceVersion = vERSION_1_1) || (self#isExtension ((!openGLFeatureFactory)#oPENGL_VERTEX_BUFFER_OBJECT)))) then begin
                     if (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) then begin
                         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("VBO implementation was detected, but disabled by default for Android", (Obj.magic self), !mETHOD_NAME))))
                     end else begin
@@ -224,29 +224,29 @@ class openGLCapabilities () =
                 end
             end;
             let stringUtil_arg : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-            if (!features#isDefault (!openGLFeatureFactory#oPENGL_AUTO_SELECT)) then begin
+            if ((!features)#isDefault ((!openGLFeatureFactory)#oPENGL_AUTO_SELECT)) then begin
                 if vertexBufferObjectSupport then begin
-                    ignore ((Obj.magic !openGLImageSpecificFactory)#setImageFactory ((new OpenGLESGL11VBOImageFactory.openGLESGL11VBOImageFactory ())))
+                    ignore ((Obj.magic (!openGLImageSpecificFactory))#setImageFactory ((new OpenGLESGL11VBOImageFactory.openGLESGL11VBOImageFactory ())))
                 end else begin
-                    ignore (!stringBuffer#append ("OpenGL is on but "));
-                    ignore (!stringBuffer#append ((!stringUtil_arg#toString (!openGLFeatureFactory#oPENGL_DRAW_TEXTURE))));
-                    ignore (!stringBuffer#append (" was not available"));
-                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME))));
-                    ignore ((Obj.magic !openGLImageSpecificFactory)#setImageFactory ((new OpenGLESGL10ImageFactory.openGLESGL10ImageFactory ())))
+                    ignore ((!stringBuffer)#append ("OpenGL is on but "));
+                    ignore ((!stringBuffer)#append (((!stringUtil_arg)#toString ((!openGLFeatureFactory)#oPENGL_DRAW_TEXTURE))));
+                    ignore ((!stringBuffer)#append (" was not available"));
+                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME))));
+                    ignore ((Obj.magic (!openGLImageSpecificFactory))#setImageFactory ((new OpenGLESGL10ImageFactory.openGLESGL10ImageFactory ())))
                 end
             end else begin
-                ignore (!stringBuffer#append ((!stringUtil_arg#toString (!openGLFeatureFactory#oPENGL_AUTO_SELECT))));
-                ignore (!stringBuffer#append (" is not on"));
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME))));
-                ignore ((Obj.magic !openGLImageSpecificFactory)#setImageFactory ((new OpenGLESGL10ImageFactory.openGLESGL10ImageFactory ())))
+                ignore ((!stringBuffer)#append (((!stringUtil_arg)#toString ((!openGLFeatureFactory)#oPENGL_AUTO_SELECT))));
+                ignore ((!stringBuffer)#append (" is not on"));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME))));
+                ignore ((Obj.magic (!openGLImageSpecificFactory))#setImageFactory ((new OpenGLESGL10ImageFactory.openGLESGL10ImageFactory ())))
             end;
             let maxTextureSizeArray : int array ref = ref ((Array.make (1) 0)) in ();
             ignore ((Obj.magic gl)#glGetIntegerv ((Obj.magic (java_call_static "GL10.get_gL_MAX_TEXTURE_SIZE" (Obj.repr ()))), !maxTextureSizeArray, 0));
             maxTextureSize <- !maxTextureSizeArray.(0);
             initialized <- true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))
         end)
         end [@@warning "-20"]
     
@@ -343,38 +343,38 @@ class openGLCapabilities () =
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("GL_VERSION: "));
-        ignore (!stringBuffer#append (glVersionString));
-        ignore (!stringBuffer#append (" GL_SHADING_LANGUAGE_VERSION: "));
-        ignore (!stringBuffer#append (glShaderVersionString));
-        ignore (!stringBuffer#append (" GL_RENDERER: "));
-        ignore (!stringBuffer#append (glRenderer));
-        ignore (!stringBuffer#append (" GL_VENDOR: "));
-        ignore (!stringBuffer#append (glVendor));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (" Is Accelerated: "));
-        ignore (!stringBuffer#append (acceleratedString));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (" VBO Support: "));
-        ignore (!stringBuffer#appendboolean ((self#isVertexBufferObjectSupport ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (" Max Texture Size: "));
-        ignore (!stringBuffer#appendint (maxTextureSize));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (" GL_EXTENSIONS: "));
+        ignore ((!stringBuffer)#append ("GL_VERSION: "));
+        ignore ((!stringBuffer)#append (glVersionString));
+        ignore ((!stringBuffer)#append (" GL_SHADING_LANGUAGE_VERSION: "));
+        ignore ((!stringBuffer)#append (glShaderVersionString));
+        ignore ((!stringBuffer)#append (" GL_RENDERER: "));
+        ignore ((!stringBuffer)#append (glRenderer));
+        ignore ((!stringBuffer)#append (" GL_VENDOR: "));
+        ignore ((!stringBuffer)#append (glVendor));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (" Is Accelerated: "));
+        ignore ((!stringBuffer)#append (acceleratedString));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (" VBO Support: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isVertexBufferObjectSupport ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (" Max Texture Size: "));
+        ignore ((!stringBuffer)#appendint (maxTextureSize));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (" GL_EXTENSIONS: "));
         (try
-            let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer (!commonSeps#sPACE)) :> Tokenizer.tokenizer)) in ();
-            let list : BasicArrayList.basicArrayList ref = ref (((!tokenizer#getTokensFromString (glExtensions, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!list#size ())) in ();
+            let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((!commonSeps)#sPACE)) :> Tokenizer.tokenizer)) in ();
+            let list : BasicArrayList.basicArrayList ref = ref ((((!tokenizer)#getTokensFromString (glExtensions, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref (((!list)#size ())) in ();
             for index = 0 to !size - 1 do
-                ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-                ignore (!stringBuffer#append ((stringUtil#toString (!list#objectArray.(index)))))
+                ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+                ignore ((!stringBuffer)#append ((stringUtil#toString ((!list)#objectArray.(index)))))
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#tOSTRING, e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#tOSTRING, e))))
         end);
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

@@ -52,11 +52,11 @@ class uniqueIdGenerator () =
         (try
             ignore ((Obj.magic newFile)#createNewFile ());
             let idData : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic newFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
-            ignore (!idData#writeLong (value))
-        with e -> begin
+            ignore ((!idData)#writeLong (value))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "initialize", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "initialize", e))
             end
         end)
         end
@@ -78,16 +78,16 @@ class uniqueIdGenerator () =
         ) (fun () -> (try
             let idFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic newFile))))))) in ();
             idData := (new AbDataInputStream.abDataInputStream ((Obj.magic !idFile)));
-            id <- (!idData#readLong ());
+            id <- ((!idData)#readLong ());
             let idOutFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileOutputStream.createFromAbFile" (Obj.repr ((Obj.magic newFile))))))) in ();
             idOutData := (new AbDataOutputStream.abDataOutputStream ((Obj.magic !idOutFile)));
-            ignore (!idOutData#writeLong ((id + 1)));
+            ignore ((!idOutData)#writeLong ((id + 1)));
             let idLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (id))))) in ();
-            (string_of_int !idLong)
-        with e -> begin
+            (string_of_int (!idLong))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getNext", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "getNext", e))
             end;
             "Error"
         end))

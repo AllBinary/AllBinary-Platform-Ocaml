@@ -40,9 +40,9 @@ and getNameFromNode : 'any1. 'any1 -> string = fun (node) ->
         try
         begin
         let attributes : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getAttributes ()))) in ();
-        let attrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !attributes)#getNamedItem ((CategoryData.getInstance ())#lABEL))))) in ();
+        let attrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!attributes))#getNamedItem ((CategoryData.getInstance ())#lABEL))))) in ();
         if ((Obj.magic !attrNode) != (Obj.magic 0)) then begin
-            raise (Java_return (Obj.repr (((Obj.magic !attrNode)#getValue ()))))
+            raise (Java_return (Obj.repr (((Obj.magic (!attrNode))#getValue ()))))
         end else begin
             let labelNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((CategoryData.getInstance ())#lABEL, ((Obj.magic node)#getChildNodes ()))))) in ();
             if ((Obj.magic !labelNode) != (Obj.magic 0)) then begin

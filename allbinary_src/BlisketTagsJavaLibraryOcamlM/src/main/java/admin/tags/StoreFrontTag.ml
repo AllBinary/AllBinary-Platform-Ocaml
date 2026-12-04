@@ -65,10 +65,10 @@ class storeFrontTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new StoreFrontHelperFactory.storeFrontHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("getCurrentLocation", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -78,10 +78,10 @@ class storeFrontTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new StoreFrontHelperFactory.storeFrontHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("getCurrentHomeLocation", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -100,7 +100,7 @@ class storeFrontTag () =
                 end
             end;
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

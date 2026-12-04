@@ -30,7 +30,7 @@ class stringComparator () =
         begin
         let string : string ref = ref ((Obj.magic anyType)) in ();
         let string2 : string ref = ref ((Obj.magic object2)) in ();
-        (String.compare !string (!string2))
+        (String.compare (!string) (!string2))
         end
 
     initializer

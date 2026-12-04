@@ -54,33 +54,33 @@ class resourceUtil () =
                         inputStream := Obj.repr ((java_get_resource_as_stream (!resourcePath)));
                         if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
                             let rES : string ref = ref ("res") in ();
-                            resourcePath := (java_string_of (Obj.repr ((!stringMaker#append (!rES))#append ((String.sub resource (!index) (String.length resource - (!index)))))));
+                            resourcePath := (java_string_of (Obj.repr (((!stringMaker)#append (!rES))#append ((String.sub resource (!index) (String.length resource - (!index)))))));
                             inputStream := Obj.repr ((java_get_resource_as_stream (!resourcePath)));
                             if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
-                                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                                resourcePath := (java_string_of (Obj.repr (((!stringMaker#append ("/"))#append (!rES))#append ((String.sub resource (!index) (String.length resource - (!index)))))));
+                                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                                resourcePath := (java_string_of (Obj.repr ((((!stringMaker)#append ("/"))#append (!rES))#append ((String.sub resource (!index) (String.length resource - (!index)))))));
                                 inputStream := Obj.repr ((java_get_resource_as_stream (!resourcePath)));
                                 let cOLON : string ref = ref ((CommonSeps.getInstance ())#cOLON) in ();
                                 if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
-                                    ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                                    resourcePath := (java_string_of (Obj.repr (((!stringMaker#append (!rES))#append (!cOLON))#append ((String.sub resource (!index) (String.length resource - (!index)))))));
+                                    ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                                    resourcePath := (java_string_of (Obj.repr ((((!stringMaker)#append (!rES))#append (!cOLON))#append ((String.sub resource (!index) (String.length resource - (!index)))))));
                                     inputStream := Obj.repr ((java_get_resource_as_stream (!resourcePath)));
                                     if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
-                                        ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                                        resourcePath := (java_string_of (Obj.repr (((!stringMaker#append (!rES))#append (!cOLON))#append ((String.sub resource ((!index + 1)) (String.length resource - ((!index + 1))))))));
+                                        ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                                        resourcePath := (java_string_of (Obj.repr ((((!stringMaker)#append (!rES))#append (!cOLON))#append ((String.sub resource ((!index + 1)) (String.length resource - ((!index + 1))))))));
                                         inputStream := Obj.repr ((java_get_resource_as_stream (!resourcePath)));
                                         if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
                                             let rESOURCE_STRING : string ref = ref ("resource") in ();
-                                            ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                                            resourcePath := (java_string_of (Obj.repr (((!stringMaker#append (!rESOURCE_STRING))#append (!cOLON))#append ((String.sub resource (!index) (String.length resource - (!index)))))));
+                                            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                                            resourcePath := (java_string_of (Obj.repr ((((!stringMaker)#append (!rESOURCE_STRING))#append (!cOLON))#append ((String.sub resource (!index) (String.length resource - (!index)))))));
                                             inputStream := Obj.repr ((java_get_resource_as_stream (!resourcePath)));
                                             if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
-                                                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                                                resourcePath := (java_string_of (Obj.repr (((!stringMaker#append (!rESOURCE_STRING))#append (!cOLON))#append ((String.sub resource ((!index + 1)) (String.length resource - ((!index + 1))))))));
+                                                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                                                resourcePath := (java_string_of (Obj.repr ((((!stringMaker)#append (!rESOURCE_STRING))#append (!cOLON))#append ((String.sub resource ((!index + 1)) (String.length resource - ((!index + 1))))))));
                                                 inputStream := Obj.repr ((java_get_resource_as_stream (!resourcePath)));
                                                 if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
-                                                    ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                                                    raise (Failure ((java_string_of (Obj.repr ((!stringMaker#append ("Unable to obtain: "))#append (resource))))))
+                                                    ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                                                    raise (Failure ((java_string_of (Obj.repr (((!stringMaker)#append ("Unable to obtain: "))#append (resource))))))
                                                 end
                                             end
                                         end

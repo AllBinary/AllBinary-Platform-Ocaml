@@ -59,13 +59,13 @@ class basicTextEmailTag () =
         begin
         (try
             let propertiesHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!propertiesHashMap#put ("Subject", subject));
-            ignore (!propertiesHashMap#put ("Body", body));
+            ignore ((!propertiesHashMap)#put ("Subject", subject));
+            ignore ((!propertiesHashMap)#put ("Body", body));
             let anyType : Obj.t ref = ref ((Obj.repr ((new BasicTextEmailHelperFactory.basicTextEmailHelperFactory ())#getInstance (!propertiesHashMap, (self#pageContext))))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("send", (Obj.magic 0))))) in ();
-            ignore ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0)));
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            ignore ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0)));
             "Email Sent"
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to Send Email.") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "send()", e))
@@ -80,7 +80,7 @@ class basicTextEmailTag () =
         (try
             ignore (((self#pageContext)#getOut ())#print ((self#send ())));
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

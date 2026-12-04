@@ -103,14 +103,14 @@ class raceTrackGeographicMapCellTypeFactory () =
         fINISH_LINE_ROAD_CELL_TYPE <- ((GeographicMapCellType.get_nULL_GEOGRAPHIC_MAP_CELL_TYPE ()) :> GeographicMapCellType.geographicMapCellType);
         ();
         let raceTrackGeographicMapCellTypes : RaceTrackGeographicMapCellTypes.raceTrackGeographicMapCellTypes ref = ref (((RaceTrackGeographicMapCellTypes.getInstance ()) :> RaceTrackGeographicMapCellTypes.raceTrackGeographicMapCellTypes)) in ();
-        bOTTOM_LEFT_TURN_ROAD_CELL_TYPE <- !raceTrackGeographicMapCellTypes#bOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
-        bOTTOM_RIGHT_TURN_ROAD_CELL_TYPE <- !raceTrackGeographicMapCellTypes#bOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;
-        tOP_LEFT_TURN_ROAD_CELL_TYPE <- !raceTrackGeographicMapCellTypes#tOP_LEFT_TURN_ROAD_CELL_TYPE;
-        tOP_RIGHT_TURN_ROAD_CELL_TYPE <- !raceTrackGeographicMapCellTypes#tOP_RIGHT_TURN_ROAD_CELL_TYPE;
-        hORIZONTAL_STRAIGHT_ROAD_CELL_TYPE <- !raceTrackGeographicMapCellTypes#hORIZONTAL_STRAIGHT_ROAD_CELL_TYPE;
-        vERTICAL_STRAIGHT_ROAD_CELL_TYPE <- !raceTrackGeographicMapCellTypes#vERTICAL_STRAIGHT_ROAD_CELL_TYPE;
-        sTART_LINE_ROAD_CELL_TYPE <- !raceTrackGeographicMapCellTypes#sTART_LINE_ROAD_CELL_TYPE;
-        dEFAULT_FINISH_LINE_ROAD_CELL_TYPE <- !raceTrackGeographicMapCellTypes#dEFAULT_FINISH_LINE_ROAD_CELL_TYPE
+        bOTTOM_LEFT_TURN_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#bOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
+        bOTTOM_RIGHT_TURN_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#bOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;
+        tOP_LEFT_TURN_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#tOP_LEFT_TURN_ROAD_CELL_TYPE;
+        tOP_RIGHT_TURN_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#tOP_RIGHT_TURN_ROAD_CELL_TYPE;
+        hORIZONTAL_STRAIGHT_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#hORIZONTAL_STRAIGHT_ROAD_CELL_TYPE;
+        vERTICAL_STRAIGHT_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#vERTICAL_STRAIGHT_ROAD_CELL_TYPE;
+        sTART_LINE_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#sTART_LINE_ROAD_CELL_TYPE;
+        dEFAULT_FINISH_LINE_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#dEFAULT_FINISH_LINE_ROAD_CELL_TYPE
       end
   end
 let () = java_register_constructor "RaceTrackGeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new raceTrackGeographicMapCellTypeFactory (Obj.obj arguments)))

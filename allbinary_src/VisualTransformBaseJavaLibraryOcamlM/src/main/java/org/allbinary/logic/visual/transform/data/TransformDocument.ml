@@ -60,14 +60,14 @@ class transformDocument () =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if ((Obj.magic baseNode) != (Obj.magic 0)) then begin
-            ignore (!stringBuffer#append ("BaseNode: "));
-            ignore (!stringBuffer#append (((Obj.magic baseNode)#getNodeName ())))
+            ignore ((!stringBuffer)#append ("BaseNode: "));
+            ignore ((!stringBuffer)#append (((Obj.magic baseNode)#getNodeName ())))
         end else begin
-            ignore (!stringBuffer#append ("Log-Error: BaseNode is Null"))
+            ignore ((!stringBuffer)#append ("Log-Error: BaseNode is Null"))
         end;
-        ignore (!stringBuffer#append ("\nDocument: "));
-        ignore (!stringBuffer#append ((XmlDocumentHelper.toString ((Obj.magic document)))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("\nDocument: "));
+        ignore ((!stringBuffer)#append ((XmlDocumentHelper.toString ((Obj.magic document)))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer
@@ -85,7 +85,7 @@ class transformDocument () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#log ()), (Obj.magic self), commonStrings#cONSTRUCTOR))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;

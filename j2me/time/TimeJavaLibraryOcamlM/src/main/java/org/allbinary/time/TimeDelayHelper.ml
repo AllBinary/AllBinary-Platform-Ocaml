@@ -177,7 +177,7 @@ class timeDelayHelper ((delay_arg : int)) =
         if (!elapsed > 0) then begin
             let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
             let elapsedAsString : string ref = ref ((string_of_int (!elapsed))) in ();
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append (!commonLabels#sTART))#appendlong (startTime))#append (!commonLabels#cURRENT))#appendlong (currentTime))#append (!commonLabels#eLAPSED))#append (!elapsedAsString)))))))
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ((!commonLabels)#sTART))#appendlong (startTime))#append ((!commonLabels)#cURRENT))#appendlong (currentTime))#append ((!commonLabels)#eLAPSED))#append (!elapsedAsString)))))))
         end else begin
             raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
         end
@@ -193,7 +193,7 @@ class timeDelayHelper ((delay_arg : int)) =
         if (!elapsed > 0) then begin
             let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
             let elapsedAsString : string ref = ref ((string_of_int (!elapsed))) in ();
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append (!commonLabels#sTART))#appendlong (startTime))#append (!commonLabels#cURRENT))#appendlong (!currentTime))#append (!commonLabels#eLAPSED))#append (!elapsedAsString)))))))
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ((!commonLabels)#sTART))#appendlong (startTime))#append ((!commonLabels)#cURRENT))#appendlong (!currentTime))#append ((!commonLabels)#eLAPSED))#append (!elapsedAsString)))))))
         end else begin
             raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
         end

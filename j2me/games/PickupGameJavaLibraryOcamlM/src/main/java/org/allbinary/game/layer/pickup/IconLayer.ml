@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.view.ViewPosition *)
 
-class iconLayer ((animationInterface_arg : Animation.animation), (width : int), (height : int)) =
+class iconLayer ((animationInterface_arg : Animation.animation), (width_arg : int), (height_arg : int)) =
   object (self)
-    inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, width, height)), (ViewPosition.getInstanceD ()))
+    inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, width_arg, height_arg)), (ViewPosition.getInstanceD ()))
     val mutable animationInterface : Animation.animation = (Obj.magic 0)
     method animationInterface = animationInterface
     method set_animationInterface value' = animationInterface <- value'

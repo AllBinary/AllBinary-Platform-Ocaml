@@ -53,7 +53,7 @@ class allBinaryVisualDebugVibration () =
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        width <- ((Obj.magic !font)#stringWidth (vIBRATING));
+        width <- ((Obj.magic (!font))#stringWidth (vIBRATING));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     

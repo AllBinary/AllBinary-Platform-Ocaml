@@ -37,10 +37,10 @@ class mirrorMotionGestureEventUtil () =
         let previousNewX : int ref = ref ((self#getNewX ((((Obj.magic motionGestureEvent)#getPreviousPoint ())#getX ()), halfWidth))) in ();
         let currentNewX : int ref = ref ((self#getNewX ((((Obj.magic motionGestureEvent)#getCurrentPoint ())#getX ()), halfWidth))) in ();
         let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
-        let mirroredPreviousPoint : GPoint.gPoint ref = ref (((!pointFactory#createXY (!previousNewX, (((Obj.magic motionGestureEvent)#getPreviousPoint ())#getY ()))) :> GPoint.gPoint)) in ();
-        let mirroredCurrentPoint : GPoint.gPoint ref = ref (((!pointFactory#createXY (!currentNewX, (((Obj.magic motionGestureEvent)#getCurrentPoint ())#getY ()))) :> GPoint.gPoint)) in ();
-        ignore (!event#setPreviousPoint (!mirroredPreviousPoint));
-        ignore (!event#setCurrentPoint (!mirroredCurrentPoint));
+        let mirroredPreviousPoint : GPoint.gPoint ref = ref ((((!pointFactory)#createXY (!previousNewX, (((Obj.magic motionGestureEvent)#getPreviousPoint ())#getY ()))) :> GPoint.gPoint)) in ();
+        let mirroredCurrentPoint : GPoint.gPoint ref = ref ((((!pointFactory)#createXY (!currentNewX, (((Obj.magic motionGestureEvent)#getCurrentPoint ())#getY ()))) :> GPoint.gPoint)) in ();
+        ignore ((!event)#setPreviousPoint (!mirroredPreviousPoint));
+        ignore ((!event)#setCurrentPoint (!mirroredCurrentPoint));
         (Obj.magic (!event))
         end [@@warning "-20"]
     

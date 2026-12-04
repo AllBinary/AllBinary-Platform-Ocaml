@@ -105,9 +105,9 @@ class basicHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : i
             hudGraphicsPosition <- (self#getHudGraphicsPositionWH ((displayInfo#getLastWidth ()), (displayInfo#getLastHeight ()), updateMaxWidth, updateMaxHeight));
             x <- ((hudGraphicsPosition#getPoint ())#getX ());
             (self#setY (((hudGraphicsPosition#getPoint ())#getY ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings_arg : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings_arg#eXCEPTION, (Obj.magic self), canvasStrings#oN_DISPLAY_CHANGE_EVENT, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings_arg)#eXCEPTION, (Obj.magic self), canvasStrings#oN_DISPLAY_CHANGE_EVENT, e))
         end);
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-20"]
@@ -131,31 +131,31 @@ class basicHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : i
         let y_arg : int ref = ref (0) in ();
         let anchor : int ref = ref (0) in ();
         let basicHudFactory : BasicHudFactory.basicHudFactory ref = ref (((BasicHudFactory.getInstance ()) :> BasicHudFactory.basicHudFactory)) in ();
-        if (!basicHudFactory#bOTTOMLEFT = (self#getLocation ())) then begin
+        if ((!basicHudFactory)#bOTTOMLEFT = (self#getLocation ())) then begin
             x_arg := (bufferZone + 2);
             y_arg := ((height - maxHeight) - bufferZone);
             anchor := ((Obj.magic (java_call_static "Graphics.get_bOTTOM" (Obj.repr ()))) land (Obj.magic (java_call_static "Graphics.get_lEFT" (Obj.repr ()))))
-        end else if (!basicHudFactory#bOTTOMRIGHT = (self#getLocation ())) then begin
+        end else if ((!basicHudFactory)#bOTTOMRIGHT = (self#getLocation ())) then begin
             x_arg := (width - maxWidth);
             y_arg := ((height - maxHeight) - bufferZone);
             anchor := ((Obj.magic (java_call_static "Graphics.get_bOTTOM" (Obj.repr ()))) land (Obj.magic (java_call_static "Graphics.get_rIGHT" (Obj.repr ()))))
-        end else if (!basicHudFactory#tOPLEFT = (self#getLocation ())) then begin
+        end else if ((!basicHudFactory)#tOPLEFT = (self#getLocation ())) then begin
             x_arg := (bufferZone + 2);
             y_arg := bufferZoneY;
             anchor := (Anchor.get_tOP_LEFT ())
-        end else if (!basicHudFactory#tOPRIGHT = (self#getLocation ())) then begin
+        end else if ((!basicHudFactory)#tOPRIGHT = (self#getLocation ())) then begin
             x_arg := (width - maxWidth);
             y_arg := bufferZoneY;
             anchor := ((Obj.magic (java_call_static "Graphics.get_tOP" (Obj.repr ()))) land (Obj.magic (java_call_static "Graphics.get_rIGHT" (Obj.repr ()))))
-        end else if (!basicHudFactory#tOPCENTER = (self#getLocation ())) then begin
+        end else if ((!basicHudFactory)#tOPCENTER = (self#getLocation ())) then begin
             x_arg := ((((width - maxWidth)) / 2));
             y_arg := bufferZoneY;
             anchor := ((Obj.magic (java_call_static "Graphics.get_tOP" (Obj.repr ()))) land (Obj.magic (java_call_static "Graphics.get_hCENTER" (Obj.repr ()))))
-        end else if (!basicHudFactory#bOTTOMCENTER = (self#getLocation ())) then begin
+        end else if ((!basicHudFactory)#bOTTOMCENTER = (self#getLocation ())) then begin
             x_arg := ((((width - maxWidth)) / 2));
             y_arg := ((height - maxHeight) - bufferZone);
             anchor := ((Obj.magic (java_call_static "Graphics.get_bOTTOM" (Obj.repr ()))) land (Obj.magic (java_call_static "Graphics.get_hCENTER" (Obj.repr ()))))
-        end else if (!basicHudFactory#aBSOLUTE = (self#getLocation ())) then begin
+        end else if ((!basicHudFactory)#aBSOLUTE = (self#getLocation ())) then begin
             x_arg := maxHeight;
             y_arg := maxWidth;
             anchor := 0

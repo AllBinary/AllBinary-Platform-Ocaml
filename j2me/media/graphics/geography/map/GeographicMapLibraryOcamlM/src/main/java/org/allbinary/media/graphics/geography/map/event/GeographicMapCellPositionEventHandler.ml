@@ -70,8 +70,8 @@ class geographicMapCellPositionEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let miniMapLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (list#get (!index))))) in ();
-                ignore ((Obj.magic !miniMapLayer)#onGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((Obj.magic (!miniMapLayer))#onGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -87,20 +87,20 @@ class geographicMapCellPositionEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let miniMapLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (list#get (!index))))) in ();
-                ignore ((Obj.magic !miniMapLayer)#onRemoveGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((Obj.magic (!miniMapLayer))#onRemoveGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
         let eventListenerInterface : EventListenerInterface.eventListenerInterface ref = ref (((Obj.magic 0) :> EventListenerInterface.eventListenerInterface)) in ();
         let geographicMapCellPositionEventListenerInterface : GeographicMapCellPositionEventListenerInterface.geographicMapCellPositionEventListenerInterface ref = ref (((Obj.magic 0) :> GeographicMapCellPositionEventListenerInterface.geographicMapCellPositionEventListenerInterface)) in ();
-        let size : int ref = ref ((!list_arg#size ())) in ();
+        let size : int ref = ref (((!list_arg)#size ())) in ();
         for index = 0 to !size - 1 do
             (try
-                eventListenerInterface := (Obj.magic (!list_arg#get (index)));
+                eventListenerInterface := (Obj.magic ((!list_arg)#get (index)));
                 geographicMapCellPositionEventListenerInterface := ((Obj.magic !eventListenerInterface));
-                ignore (!geographicMapCellPositionEventListenerInterface#onRemoveGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((!geographicMapCellPositionEventListenerInterface)#onRemoveGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done
@@ -112,7 +112,7 @@ class geographicMapCellPositionEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let geographicMapCellPositionEventListenerInterface : GeographicMapCellPositionEventListenerInterface.geographicMapCellPositionEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> GeographicMapCellPositionEventListenerInterface.geographicMapCellPositionEventListenerInterface)) in ();
-        ignore (!geographicMapCellPositionEventListenerInterface#onGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!geographicMapCellPositionEventListenerInterface)#onGeographicMapCellPositionEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

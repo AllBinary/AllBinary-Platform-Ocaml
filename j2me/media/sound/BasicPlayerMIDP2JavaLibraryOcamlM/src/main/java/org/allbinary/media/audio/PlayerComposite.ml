@@ -110,7 +110,7 @@ class playerComposite (player_arg, (repeatTime : int)) =
         begin
         (try
             ignore ((Obj.magic player)#prefetch ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "prefetch", e))
         end)
         end
@@ -120,7 +120,7 @@ class playerComposite (player_arg, (repeatTime : int)) =
         begin
         (try
             ignore ((Obj.magic player)#realize ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "realize", e))
         end)
         end
@@ -142,7 +142,7 @@ class playerComposite (player_arg, (repeatTime : int)) =
         begin
         (try
             ((Obj.magic player)#setMediaTime (now))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "setMediaTime", e));
             (- 1)
         end)
@@ -155,7 +155,7 @@ class playerComposite (player_arg, (repeatTime : int)) =
             if (timeElapsedHelper#isTime (gameTickTimeDelayHelper#startTime)) then begin
                 ignore ((Obj.magic player)#start ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sTART_METHOD_NAME, e))
         end)
         end
@@ -165,7 +165,7 @@ class playerComposite (player_arg, (repeatTime : int)) =
         begin
         (try
             ignore ((Obj.magic player)#stop ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "stop", e))
         end)
         end
@@ -186,7 +186,7 @@ class playerComposite (player_arg, (repeatTime : int)) =
     method setVolume ((leftVolume : int), (rightVolume : int)) : unit =
         begin
         let controllable2 : Controllable2.controllable2 ref = ref ((((Obj.magic (Obj.magic player))) :> Controllable2.controllable2)) in ();
-        ignore (!controllable2#setVolume (leftVolume, rightVolume))
+        ignore ((!controllable2)#setVolume (leftVolume, rightVolume))
         end
     
 

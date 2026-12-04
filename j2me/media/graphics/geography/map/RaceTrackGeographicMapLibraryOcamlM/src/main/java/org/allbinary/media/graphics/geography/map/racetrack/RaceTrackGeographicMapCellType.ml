@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellType *)
 
-class raceTrackGeographicMapCellType ((name_arg : string), (type_ : int), (travelCost_arg : int), (reset : int)) =
+class raceTrackGeographicMapCellType ((name_arg : string), (type__arg : int), (travelCost_arg : int), (reset : int)) =
   object
-    inherit GeographicMapCellType.geographicMapCellType (type_, reset)
+    inherit GeographicMapCellType.geographicMapCellType (type__arg, reset)
     val mutable name : string = ""
     method name = name
     method set_name value' = name <- value'

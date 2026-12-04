@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class deleteValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class deleteValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit WorkFlowView.workFlowView (transformInfoInterface) as super
+    inherit WorkFlowView.workFlowView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -54,7 +54,7 @@ class deleteValidationView ((transformInfoInterface : TransformInfoInterface.tra
                 raise (Java_return (Obj.repr (false)))
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -69,16 +69,16 @@ class deleteValidationView ((transformInfoInterface : TransformInfoInterface.tra
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if (workFlowName = (Obj.magic 0)) then begin
-                ignore (!stringBuffer#append ("WorkFlow name is invalid<br />"))
+                ignore ((!stringBuffer)#append ("WorkFlow name is invalid<br />"))
             end;
             if ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (workFlowName, ((self#getWeblisketSession ())#getStoreName ()))) == (Obj.magic 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("WorkFlow does not exist.", (Obj.magic self), "validationInfo()"))
                 end;
-                ignore (!stringBuffer#append ("WorkFlow does not exist<br />"))
+                ignore ((!stringBuffer)#append ("WorkFlow does not exist<br />"))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;

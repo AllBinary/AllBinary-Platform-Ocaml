@@ -92,25 +92,25 @@ class orderHistoryHelper ((propertiesHashMap_arg : java_hash_map), pageContext_a
         (try
             let success : string ref = ref (("Status successfully set to: " ^ status)) in ();
             let orderReviewInterface : OrderHistoryInterface.orderHistoryInterface ref = ref (((OrderHistoryFactory.getInstance (id)) :> OrderHistoryInterface.orderHistoryInterface)) in ();
-            let status_arg : string ref = ref ((!orderReviewInterface#getStatus ())) in ();
-            if ((String.compare !status_arg ((OrderHistoryData.get_cANCELLED ()))) == 0) then begin
+            let status_arg : string ref = ref (((!orderReviewInterface)#getStatus ())) in ();
+            if ((String.compare (!status_arg) ((OrderHistoryData.get_cANCELLED ()))) == 0) then begin
                 raise (Java_return (Obj.repr ((("Order " ^ id) ^ " Already Cancelled<br/>"))))
-            end else if ((String.compare !status_arg ((OrderHistoryData.get_sHIPPED ()))) == 0) then begin
+            end else if ((String.compare (!status_arg) ((OrderHistoryData.get_sHIPPED ()))) == 0) then begin
                 raise (Java_return (Obj.repr ((("Order " ^ id) ^ " Already Shipped. You can't cancel a shipped order.<br/>"))))
-            end else if ((String.compare !status_arg ((OrderHistoryData.get_pREPROCESSING ()))) == 0) then begin
+            end else if ((String.compare (!status_arg) ((OrderHistoryData.get_pREPROCESSING ()))) == 0) then begin
                 raise (Java_return (Obj.repr ((("Order " ^ id) ^ " has been cancelled.<br/>"))))
-            end else if ((String.compare !status_arg ((OrderHistoryData.get_pARTIALLYSHIPPED ()))) == 0) then begin
+            end else if ((String.compare (!status_arg) ((OrderHistoryData.get_pARTIALLYSHIPPED ()))) == 0) then begin
                 raise (Java_return (Obj.repr ((("Order " ^ id) ^ " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"))))
-            end else if ((String.compare !status_arg ((OrderHistoryData.get_pROCESSING ()))) == 0) then begin
+            end else if ((String.compare (!status_arg) ((OrderHistoryData.get_pROCESSING ()))) == 0) then begin
                 let orderHistoryEntityInterface : OrderHistoryEntityInterface.orderHistoryEntityInterface ref = ref (((OrderHistoryEntityFactory.getInstance ()) :> OrderHistoryEntityInterface.orderHistoryEntityInterface)) in ();
-                ignore (!orderHistoryEntityInterface#setStatus (id, newStatus));
+                ignore ((!orderHistoryEntityInterface)#setStatus (id, newStatus));
                 raise (Java_return (Obj.repr ((("Order " ^ id) ^ " has been cancelled.<br/>"))))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "setOrderStatus()"))
             end;
             "Error Setting Order Status"
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to set order status") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setOrderStatus()", e))

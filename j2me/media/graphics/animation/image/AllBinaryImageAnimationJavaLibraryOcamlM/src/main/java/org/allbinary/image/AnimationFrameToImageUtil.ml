@@ -34,12 +34,12 @@ class animationFrameToImageUtil () =
         let animationInterface = Obj.repr animationInterface in
         begin
         let image : Obj.t ref = ref ((Obj.repr ((GameFeatureImageCacheFactory.getInstance ())#get ((java_get_class (Obj.repr (Obj.magic (get_instance ())))), ((((width * 3)) asr 1)), ((((height * 3)) asr 1)))))) in ();
-        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !image)#getGraphics ()))) in ();
+        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!image))#getGraphics ()))) in ();
         let tranlateX : int ref = ref (((width asr 2))) in ();
         let tranlateY : int ref = ref (((height asr 2))) in ();
-        ignore ((Obj.magic !graphics)#translate (!tranlateX, !tranlateY));
+        ignore ((Obj.magic (!graphics))#translate (!tranlateX, !tranlateY));
         ignore ((Obj.magic animationInterface)#paintXY ((Obj.magic !graphics), 0, 0));
-        ignore ((Obj.magic !graphics)#translate ((- !tranlateX), (- !tranlateY)));
+        ignore ((Obj.magic (!graphics))#translate ((- !tranlateX), (- !tranlateY)));
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-20"]
     
@@ -48,7 +48,7 @@ class animationFrameToImageUtil () =
         let animationInterface = Obj.repr animationInterface in
         begin
         let image : Obj.t ref = ref ((Obj.repr ((GameFeatureImageCacheFactory.getInstance ())#get ((java_get_class (Obj.repr (Obj.magic (get_instance ())))), width, height)))) in ();
-        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !image)#getGraphics ()))) in ();
+        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!image))#getGraphics ()))) in ();
         ignore ((Obj.magic animationInterface)#paintXY ((Obj.magic !graphics), 0, 0));
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-20"]

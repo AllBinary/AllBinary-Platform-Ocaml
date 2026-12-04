@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleInfo *)
 (* import org.allbinary.media.image.ImageToRotationImageArrayUtil *)
 
-class allBinaryArrayImageRotationAnimationFactory (image, (width : int), (height : int), (angleIncrement_arg : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class allBinaryArrayImageRotationAnimationFactory (image_arg, (width : int), (height : int), (angleIncrement_arg : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory_arg)
     val mutable imageArray : Obj.t = Obj.repr 0
     method imageArray : 'r. 'r = Obj.magic imageArray
     method set_imageArray : 'v. 'v -> unit = fun value' -> imageArray <- Obj.repr value'
@@ -58,12 +58,12 @@ class allBinaryArrayImageRotationAnimationFactory (image, (width : int), (height
         try
         begin
         let scaledImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic imageArray))) (Obj.magic 0)))) in ();
-        let size : int ref = ref ((Array.length (Obj.magic !scaledImageArray))) in ();
+        let size : int ref = ref ((Array.length (Obj.magic (!scaledImageArray)))) in ();
         let image : Obj.t ref = ref ((Obj.repr (self#getImage ()))) in ();
         for index = 0 to !size - 1 do
-            (Obj.magic !scaledImageArray).(index) <- ((self#animationFactoryImageScaleUtil)#createImage ((Obj.magic !image), ((Obj.magic !image)#getWidth ()), ((Obj.magic !image)#getHeight ()), (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight))
+            (Obj.magic !scaledImageArray).(index) <- ((self#animationFactoryImageScaleUtil)#createImage ((Obj.magic !image), ((Obj.magic (!image))#getWidth ()), ((Obj.magic (!image))#getHeight ()), (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight))
         done;
-        if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
+        if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
             raise (Java_return (Obj.repr ((new AdjustedImageArrayRotationAnimation.adjustedImageArrayRotationAnimation ((Obj.magic !scaledImageArray), (AngleInfo.getInstance ((self#getAngleIncrement ()))), (java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE))), (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
@@ -101,7 +101,7 @@ let createFactory : 'any1 'return. 'any1 * int * int -> 'return = fun (image, (d
         let image = Obj.repr image in
         begin
         let arrayImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryArrayImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), ((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())), (AnimationBehaviorFactory.getInstance ()))))) in ();
-        ignore ((Obj.magic !arrayImageRotationAnimationFactory)#initDXY (dx, dy));
+        ignore ((Obj.magic (!arrayImageRotationAnimationFactory))#initDXY (dx, dy));
         (Obj.magic ((Obj.magic !arrayImageRotationAnimationFactory)))
         end [@@warning "-20"]
 
@@ -109,7 +109,7 @@ and createFactoryA : 'any1 'return. 'any1 * int * int * int -> 'return = fun (im
         let image = Obj.repr image in
         begin
         let arrayImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryArrayImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), angleIncrement_arg, (AnimationBehaviorFactory.getInstance ()))))) in ();
-        ignore ((Obj.magic !arrayImageRotationAnimationFactory)#initDXY (dx, dy));
+        ignore ((Obj.magic (!arrayImageRotationAnimationFactory))#initDXY (dx, dy));
         (Obj.magic ((Obj.magic !arrayImageRotationAnimationFactory)))
         end [@@warning "-20"]
 let () = java_register_static "AllBinaryArrayImageRotationAnimationFactory.createFactory" (fun arguments -> Obj.repr (createFactory (Obj.obj arguments)))

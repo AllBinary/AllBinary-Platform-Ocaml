@@ -59,18 +59,18 @@ class vectorRotationGenerator () =
             let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
             let size : int ref = ref ((Array.length points)) in ();
             for index = 0 to !size - 1 do
-                ignore (!pointBasicArrayList#add ((!pointFactory#createXY (points.(index).(0), points.(index).(1)))))
+                ignore ((!pointBasicArrayList)#add (((!pointFactory)#createXY (points.(index).(0), points.(index).(1)))))
             done;
             let index : int ref = ref (0) in ();
             while (!index < !totalAngle) do
-                ignore (!pointsBasicArrayList#add ((self#getListAtAngle (width, height, !pointBasicArrayList, (angleFactory#getAt (!index))))));
+                ignore ((!pointsBasicArrayList)#add ((self#getListAtAngle (width, height, !pointBasicArrayList, (angleFactory#getAt (!index))))));
                 index := (!index + !angleIncrement)
             done;
-            let newPoints : int array array array ref = ref ((vectorAnimationUtil#toAnimationArrayFromListOfPointListWithPointsPerFrame (!pointsBasicArrayList, (!pointBasicArrayList#size ())))) in ();
+            let newPoints : int array array array ref = ref ((vectorAnimationUtil#toAnimationArrayFromListOfPointListWithPointsPerFrame (!pointsBasicArrayList, ((!pointBasicArrayList)#size ())))) in ();
             !newPoints
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e));
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e));
             (NullUtil.getInstance ())#nULL_INT_ARRAY_ARRAY_ARRAY
         end)
         end
@@ -81,11 +81,11 @@ class vectorRotationGenerator () =
         let angle = Obj.repr angle in
         begin
         let graphicsPipe : BasicGraphicsPipeline.basicGraphicsPipeline ref = ref (((new BasicGraphicsPipeline.basicGraphicsPipeline ((Obj.magic pointBasicArrayList))) :> BasicGraphicsPipeline.basicGraphicsPipeline)) in ();
-        ignore (!graphicsPipe#createMatrix ());
-        ignore (!graphicsPipe#translate ((- ((width asr 1))), (- ((height asr 1)))));
-        ignore (!graphicsPipe#rotateToAngle ((Obj.magic angle)));
-        ignore (!graphicsPipe#translate (((width asr 1)), ((height asr 1))));
-        (Obj.magic ((!graphicsPipe#getMatrix ())))
+        ignore ((!graphicsPipe)#createMatrix ());
+        ignore ((!graphicsPipe)#translate ((- ((width asr 1))), (- ((height asr 1)))));
+        ignore ((!graphicsPipe)#rotateToAngle ((Obj.magic angle)));
+        ignore ((!graphicsPipe)#translate (((width asr 1)), ((height asr 1))));
+        (Obj.magic (((!graphicsPipe)#getMatrix ())))
         end [@@warning "-20"]
 
     initializer

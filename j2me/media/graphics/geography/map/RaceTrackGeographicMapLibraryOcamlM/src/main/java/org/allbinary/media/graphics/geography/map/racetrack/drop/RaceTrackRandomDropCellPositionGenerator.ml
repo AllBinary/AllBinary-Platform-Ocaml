@@ -62,8 +62,8 @@ class raceTrackRandomDropCellPositionGenerator () =
         begin
         ignore (super#update ((Obj.magic allBinaryGameLayerManager), (Obj.magic geographicMapInterface)));
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        cellWidth <- ((!tiledLayer#getCellWidth ()) / cellsPerRowOrColumn);
-        cellHeight <- ((!tiledLayer#getCellHeight ()) / cellsPerRowOrColumn)
+        cellWidth <- (((!tiledLayer)#getCellWidth ()) / cellsPerRowOrColumn);
+        cellHeight <- (((!tiledLayer)#getCellHeight ()) / cellsPerRowOrColumn)
         end [@@warning "-7-20"]
     
 
@@ -71,16 +71,16 @@ class raceTrackRandomDropCellPositionGenerator () =
         let allBinaryLayerManager = Obj.repr allBinaryLayerManager in
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((self#list)#get (index))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        let point : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
+        let point : GPoint.gPoint ref = ref ((((!geographicMapCellPosition)#getPoint ()) :> GPoint.gPoint)) in ();
         let randomCell : int ref = ref ((myRandomFactory#getAbsoluteNextInt (totalCells))) in ();
         let row : int ref = ref (rowArray.(!randomCell)) in ();
         let column : int ref = ref (columnArray.(!randomCell)) in ();
-        let x : int ref = ref (((!point#getX ()) + ((!row * cellWidth)))) in ();
-        let y : int ref = ref (((!point#getY ()) + ((!column * cellHeight)))) in ();
+        let x : int ref = ref ((((!point)#getX ()) + ((!row * cellWidth)))) in ();
+        let y : int ref = ref ((((!point)#getY ()) + ((!column * cellHeight)))) in ();
         let pickedUpLayerInterfaceFactory : PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface ref = ref ((((DropLayerFactory.getInstance ())#getRandomInstance ()) :> PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface)) in ();
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((self#raceTrackGeographicMap)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let pickupLayer : RaceTrackPickupLayer.raceTrackPickupLayer ref = ref (((Obj.magic ((PickupLayerCircularStaticPool.getInstance ())#getInstanceXYZ (!pickedUpLayerInterfaceFactory, !x, !y, ((!tiledLayer#getZP ()) + 3)))) :> RaceTrackPickupLayer.raceTrackPickupLayer)) in ();
-        ignore (!pickupLayer#setTiledLayer (!tiledLayer));
+        let pickupLayer : RaceTrackPickupLayer.raceTrackPickupLayer ref = ref (((Obj.magic ((PickupLayerCircularStaticPool.getInstance ())#getInstanceXYZ (!pickedUpLayerInterfaceFactory, !x, !y, (((!tiledLayer)#getZP ()) + 3)))) :> RaceTrackPickupLayer.raceTrackPickupLayer)) in ();
+        ignore ((!pickupLayer)#setTiledLayer (!tiledLayer));
         ignore ((Obj.magic allBinaryLayerManager)#append (!pickupLayer))
         end [@@warning "-7-20"]
 

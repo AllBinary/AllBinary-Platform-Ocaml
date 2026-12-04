@@ -47,7 +47,7 @@ class inputFeatureFactory () =
         try
         begin
         let features : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Features.getInstance" (Obj.repr ()))))) in ();
-        if (((Obj.magic !features)#isFeature ((Obj.magic sINGLE_KEY_REPEAT_PRESS))) || ((Obj.magic !features)#isFeature ((Obj.magic sINGLE_KEY_PRESS)))) then begin
+        if (((Obj.magic (!features))#isFeature ((Obj.magic sINGLE_KEY_REPEAT_PRESS))) || ((Obj.magic (!features))#isFeature ((Obj.magic sINGLE_KEY_PRESS)))) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))

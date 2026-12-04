@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 let init () : unit =
         begin
         let commonPhoneStrings : CommonPhoneStrings.commonPhoneStrings ref = ref (((CommonPhoneStrings.getInstance ()) :> CommonPhoneStrings.commonPhoneStrings)) in ();
-        ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("jdk.xml.maxElementDepth", !commonPhoneStrings#zERO))));
-        ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("jdk.xml.xpathExprOpLimit", !commonPhoneStrings#zERO))));
-        ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("jdk.xml.xpathTotalOpLimit", !commonPhoneStrings#zERO))));
+        ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("jdk.xml.maxElementDepth", (!commonPhoneStrings)#zERO))));
+        ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("jdk.xml.xpathExprOpLimit", (!commonPhoneStrings)#zERO))));
+        ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("jdk.xml.xpathTotalOpLimit", (!commonPhoneStrings)#zERO))));
         let lIMIT : string ref = ref ("500000") in ();
         ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("jdk.xml.maxGeneralEntitySizeLimit", !lIMIT))));
         ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("jdk.xml.totalEntitySizeLimit", !lIMIT))))
@@ -40,10 +40,10 @@ and create : 'return. unit -> 'return = fun () ->
         begin
         (try
             let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
-            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
-            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#newDocument ()))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic (!factory))#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic (!builder))#newDocument ()))) in ();
             (Obj.magic ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.magic ((Obj.magic 0)))
         end)
         end
@@ -51,10 +51,10 @@ and create_j0 : 'return. unit -> 'return = fun () ->
         begin
         (try
             let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
-            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
-            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#newDocument ()))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic (!factory))#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic (!builder))#newDocument ()))) in ();
             (Obj.magic ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.magic ((Obj.magic 0)))
         end)
         end
@@ -64,10 +64,10 @@ and create_j1 : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
         begin
         (try
             let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
-            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
-            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#parse ((Obj.magic inputStream))))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic (!factory))#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic (!builder))#parse ((Obj.magic inputStream))))) in ();
             (Obj.magic ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -76,10 +76,10 @@ and create_j1_InputStream : 'any1 'return. 'any1 -> 'return = fun (inputStream) 
         begin
         (try
             let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
-            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
-            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#parse ((Obj.magic inputStream))))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic (!factory))#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic (!builder))#parse ((Obj.magic inputStream))))) in ();
             (Obj.magic ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -88,10 +88,10 @@ and create_j1_String : 'return. string -> 'return = fun ((xmlString : string)) -
         begin
         (try
             let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
-            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
-            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#parse ((new StringBufferInputStream.stringBufferInputStream (xmlString)))))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic (!factory))#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic (!builder))#parse ((new StringBufferInputStream.stringBufferInputStream (xmlString)))))) in ();
             (Obj.magic ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end

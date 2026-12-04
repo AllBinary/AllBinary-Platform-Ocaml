@@ -42,7 +42,7 @@ class objectPermutationVisitor ((data_arg : Obj.t array)) =
         let tsUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))))) in ();
         let size : int ref = ref ((Array.length data_arg)) in ();
         for i = 0 to !size - 1 do
-            ignore ((Obj.magic stringBuilder_arg)#appendint (((Obj.magic !tsUtil)#hashCode (data_arg.(i)))));
+            ignore ((Obj.magic stringBuilder_arg)#appendint (((Obj.magic (!tsUtil))#hashCode (data_arg.(i)))));
             ignore ((Obj.magic stringBuilder_arg)#append ((CommonSeps.getInstance ())#sPACE))
         done;
         (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (Obj.magic stringBuilder_arg)))))))
@@ -54,7 +54,7 @@ class objectPermutationVisitor ((data_arg : Obj.t array)) =
         let tsUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))))) in ();
         let size : int ref = ref ((Array.length data_arg)) in ();
         for i = 0 to !size - 1 do
-            ignore ((Obj.magic stringBuilder_arg)#appendint (((Obj.magic !tsUtil)#hashCode (data_arg.(i)))));
+            ignore ((Obj.magic stringBuilder_arg)#appendint (((Obj.magic (!tsUtil))#hashCode (data_arg.(i)))));
             ignore ((Obj.magic stringBuilder_arg)#append ((CommonSeps.getInstance ())#sPACE))
         done;
         (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (Obj.magic stringBuilder_arg)))))))

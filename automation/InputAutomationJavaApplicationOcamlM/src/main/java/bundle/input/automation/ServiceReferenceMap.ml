@@ -27,7 +27,7 @@ open Allbinary_java [@@warning "-33"]
 let toString : 'any1. 'any1 -> string = fun (_map) ->
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]
 
 let () = java_register_static "ServiceReferenceMap.toString" (fun arguments -> Obj.repr (toString (Obj.obj arguments)))

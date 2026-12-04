@@ -51,13 +51,13 @@ class transactionResultEntity () =
         begin
         (try
             let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!whereHashMap#put ((OrderData.get_iD ()), (Obj.magic orderNumber)));
-            ignore (!whereHashMap#put ((UserData.get_uSERNAME ()), userName));
+            ignore ((!whereHashMap)#put ((OrderData.get_iD ()), (Obj.magic orderNumber)));
+            ignore ((!whereHashMap)#put ((UserData.get_uSERNAME ()), userName));
             ignore (super#deleteWhere_j1 (!whereHashMap));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "remove"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "remove", e))
             end
@@ -70,18 +70,18 @@ class transactionResultEntity () =
         begin
         (try
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!values#add (orderNumber));
-            ignore (!values#add (userName));
-            ignore (!values#addAllList (((Obj.magic transactionResultInterface)#getValues ())));
+            ignore ((!values)#add (orderNumber));
+            ignore ((!values)#add (userName));
+            ignore ((!values)#addAllList (((Obj.magic transactionResultInterface)#getValues ())));
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))) in ();
-            ignore (!values#add (!time));
-            ignore (!values#add (!time));
+            let time : string ref = ref ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))) in ();
+            ignore ((!values)#add (!time));
+            ignore ((!values)#add (!time));
             ignore (super#insert (!values));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "add"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "add", e))
             end
@@ -95,10 +95,10 @@ class transactionResultEntity () =
         (try
             let resultHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             let updateKeyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!updateKeyAndValue#put ((OrderData.get_iD ()), orderNumber));
+            ignore ((!updateKeyAndValue)#put ((OrderData.get_iD ()), orderNumber));
             resultHashMap := (super#getRow (!updateKeyAndValue));
             if (!resultHashMap != (Obj.magic 0)) then begin
-                let transactionResult : TransactionResult.transactionResult ref = ref (((new TransactionResult.transactionResult (!resultHashMap)) :> TransactionResult.transactionResult)) in ();
+                let transactionResult : TransactionResult.transactionResult ref = ref (((TransactionResult.new_transactionResult_1_HashMap (!resultHashMap)) :> TransactionResult.transactionResult)) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "getTransactionResultInterface"))
                 end;
@@ -106,7 +106,7 @@ class transactionResultEntity () =
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "getTransactionResultInterface", e))
             end;
@@ -120,17 +120,17 @@ class transactionResultEntity () =
         begin
         let paymentTransactionKeysFactory : PaymentTransactionKeysFactory.paymentTransactionKeysFactory ref = ref (((PaymentTransactionKeysFactory.getInstance ()) :> PaymentTransactionKeysFactory.paymentTransactionKeysFactory)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (((((((!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append ((OrderData.get_iD ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((UserData.get_uSERNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore ((((!stringBuffer#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#rESULT))))#append ((self#sqlTypeStrings)#mAX_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#pNREF))))#append ((self#sqlTypeStrings)#tWELVE_CHAR_COLUMN_NOT_NULL));
-        ignore ((((((!stringBuffer#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#rESPMSG))))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#aUTHCODE))))#append ((self#sqlTypeStrings)#sIX_CHAR_COLUMN_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#aVSADDR))))#append ((self#sqlTypeStrings)#oNE_CHAR_COLUMN_NOT_NULL));
-        ignore ((((((!stringBuffer#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#aVSZIP))))#append ((self#sqlTypeStrings)#oNE_CHAR_COLUMN_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#oRIGRESULT))))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#sTATUS))))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore ((!stringBuffer#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#fRAUDCODE))))#append ((self#sqlTypeStrings)#tWO_INT_NOT_NULL));
-        ignore ((!stringBuffer#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#fRAUDMSG))))#append ((self#sqlTypeStrings)#mAX_INT_NOT_NULL));
-        ignore ((!stringBuffer#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eRRCODE))))#append ((self#sqlTypeStrings)#mAX_INT_NOT_NULL));
-        ignore ((!stringBuffer#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#sCORE))))#append ((self#sqlTypeStrings)#tHREE_INT_NOT_NULL));
-        ignore (((((!stringBuffer#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#rEASON1))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#rEASON2))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#rEASON3))));
-        ignore ((((((((((((((((((((((!stringBuffer#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION1))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION2))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION3))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION4))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION5))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION6))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr !paymentTransactionKeysFactory#eXCEPTION7))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((EntryData.getInstance ())#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append ((OrderData.get_iD ())))#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((((((((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append ((OrderData.get_iD ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((UserData.get_uSERNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore (((((!stringBuffer)#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#rESULT))))#append ((self#sqlTypeStrings)#mAX_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#pNREF))))#append ((self#sqlTypeStrings)#tWELVE_CHAR_COLUMN_NOT_NULL));
+        ignore (((((((!stringBuffer)#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#rESPMSG))))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#aUTHCODE))))#append ((self#sqlTypeStrings)#sIX_CHAR_COLUMN_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#aVSADDR))))#append ((self#sqlTypeStrings)#oNE_CHAR_COLUMN_NOT_NULL));
+        ignore (((((((!stringBuffer)#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#aVSZIP))))#append ((self#sqlTypeStrings)#oNE_CHAR_COLUMN_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#oRIGRESULT))))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#sTATUS))))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore (((!stringBuffer)#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#fRAUDCODE))))#append ((self#sqlTypeStrings)#tWO_INT_NOT_NULL));
+        ignore (((!stringBuffer)#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#fRAUDMSG))))#append ((self#sqlTypeStrings)#mAX_INT_NOT_NULL));
+        ignore (((!stringBuffer)#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#eRRCODE))))#append ((self#sqlTypeStrings)#mAX_INT_NOT_NULL));
+        ignore (((!stringBuffer)#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#sCORE))))#append ((self#sqlTypeStrings)#tHREE_INT_NOT_NULL));
+        ignore ((((((!stringBuffer)#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#rEASON1))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#rEASON2))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#rEASON3))));
+        ignore (((((((((((((((((((((((!stringBuffer)#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#eXCEPTION1))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#eXCEPTION2))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#eXCEPTION3))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#eXCEPTION4))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#eXCEPTION5))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#eXCEPTION6))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((java_string_of (Obj.repr (!paymentTransactionKeysFactory)#eXCEPTION7))))#append ((self#sqlTypeStrings)#fOUR_INT_NOT_NULL))#append ((EntryData.getInstance ())#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append ((OrderData.get_iD ())))#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

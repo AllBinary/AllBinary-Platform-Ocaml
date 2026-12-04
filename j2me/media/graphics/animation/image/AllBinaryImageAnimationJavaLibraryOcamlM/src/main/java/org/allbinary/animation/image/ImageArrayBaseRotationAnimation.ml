@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.ImageModifierUtil *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo : AngleInfo.angleInfo), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo_arg : AngleInfo.angleInfo), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit RotationAnimation.rotationAnimation (angleInfo, (CircularIndexUtil.createInstance ((360 / ((angleInfo#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior) as super
+    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((360 / ((angleInfo_arg#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior) as super
     val mutable imageModifierUtil : Obj.t = Obj.repr 0
     method imageModifierUtil : 'r. 'r = Obj.magic imageModifierUtil
     method set_imageModifierUtil : 'v. 'v -> unit = fun value' -> imageModifierUtil <- Obj.repr value'
@@ -61,7 +61,7 @@ class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo : Angl
 
     method setAlpha ((alpha : int)) : unit =
         begin
-        if ((self#alphaP) != alpha) then begin
+        if ((self#alphaP) <> alpha) then begin
             ignore (super#setAlpha (alpha));
             ignore ((Obj.magic imageModifierUtil)#reset ());
             let index : int ref = ref (((self#circularIndexUtil)#getIndex ())) in ();
@@ -114,7 +114,7 @@ class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo : Angl
         begin
         imageArray <- Obj.repr ((Obj.magic imageArray_arg));
         totalFrames <- (Array.length (Obj.magic imageArray_arg));
-        (self#set_circularIndexUtil) ((CircularIndexUtil.createInstance (totalFrames)))
+        (self#set_circularIndexUtil) (Obj.magic ((CircularIndexUtil.createInstance (totalFrames))))
         end [@@warning "-7-20"]
     
 
@@ -130,13 +130,13 @@ class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo : Angl
         let disposalUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "DisposalUtil.getInstance" (Obj.repr ()))))) in ();
         let size2 : int ref = ref ((Array.length (Obj.magic imageArray))) in ();
         for index = 0 to !size2 - 1 do
-            ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic imageArray).(index)))
+            ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic imageArray).(index)))
         done;
         let size : int ref = ref ((Array.length (Obj.magic originalImageArray))) in ();
         for index = 0 to !size - 1 do
-            ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic originalImageArray).(index)))
+            ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic originalImageArray).(index)))
         done;
-        ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic currentImage)))
+        ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic currentImage)))
         end [@@warning "-7"]
     
 
@@ -145,13 +145,13 @@ class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo : Angl
         let disposalUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "DisposalUtil.getInstance" (Obj.repr ()))))) in ();
         let size2 : int ref = ref ((Array.length (Obj.magic imageArray))) in ();
         for index = 0 to !size2 - 1 do
-            ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic imageArray).(index)))
+            ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic imageArray).(index)))
         done;
         let size : int ref = ref ((Array.length (Obj.magic originalImageArray))) in ();
         for index = 0 to !size - 1 do
-            ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic originalImageArray).(index)))
+            ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic originalImageArray).(index)))
         done;
-        ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic currentImage)))
+        ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic currentImage)))
         end [@@warning "-7"]
 
     initializer

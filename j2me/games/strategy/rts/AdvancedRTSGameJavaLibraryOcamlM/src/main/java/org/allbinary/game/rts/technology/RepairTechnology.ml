@@ -99,7 +99,7 @@ class repairTechnology ((maxLevel_arg : int)) =
         begin
         level <- level + 1;
         let unitTechnologySingletonFactory : UnitTechnologySingletonFactory.unitTechnologySingletonFactory ref = ref (((UnitTechnologySingletonFactory.getInstance ()) :> UnitTechnologySingletonFactory.unitTechnologySingletonFactory)) in ();
-        ignore (!unitTechnologySingletonFactory#setRepair (((!unitTechnologySingletonFactory#getRepair ()) + (((self#getLevel ()) * 10)))))
+        ignore ((!unitTechnologySingletonFactory)#setRepair ((((!unitTechnologySingletonFactory)#getRepair ()) + (((self#getLevel ()) * 10)))))
         end
     
 

@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class autoValidationInventoryView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class autoValidationInventoryView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object
-    inherit InventoryView.inventoryView (transformInfoInterface) as super
+    inherit InventoryView.inventoryView (transformInfoInterface_arg) as super
     
     
 

@@ -32,9 +32,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.ImageToRotationImageArrayUtil *)
 (* import org.allbinary.vector.VectorInfo *)
 
-class vectorToImageArrayRotationAnimationFactory ((vectorInfo : VectorInfo.vectorInfo), (basicColor : BasicColor.basicColor), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class vectorToImageArrayRotationAnimationFactory ((vectorInfo : VectorInfo.vectorInfo), (basicColor : BasicColor.basicColor), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (((AnimationFrameToImageUtil.getInstance ())#getInstanceTranslate ((vectorInfo#getWidth ()), (vectorInfo#getHeight ()), (VectorAnimation.createVectorAnimation ((vectorInfo#getPoints ()), basicColor, (animationBehaviorFactory#getOrCreateInstance ()))))), (PrimitiveIntUtil.getArrayInstance ()), 0, 0, 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (((AnimationFrameToImageUtil.getInstance ())#getInstanceTranslate ((vectorInfo#getWidth ()), (vectorInfo#getHeight ()), (VectorAnimation.createVectorAnimation ((vectorInfo#getPoints ()), basicColor, (animationBehaviorFactory_arg#getOrCreateInstance ()))))), (PrimitiveIntUtil.getArrayInstance ()), 0, 0, 0, 0, animationBehaviorFactory_arg)
     val mutable imageArray : Obj.t = Obj.repr 0
     method imageArray : 'r. 'r = Obj.magic imageArray
     method set_imageArray : 'v. 'v -> unit = fun value' -> imageArray <- Obj.repr value'
@@ -47,15 +47,15 @@ class vectorToImageArrayRotationAnimationFactory ((vectorInfo : VectorInfo.vecto
     method init () : unit =
         begin
         let angleFactory : AngleFactory.angleFactory ref = ref (((AngleFactory.getInstance ()) :> AngleFactory.angleFactory)) in ();
-        angleIncrement <- (!angleFactory#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ()));
-        imageArray <- Obj.repr (((ImageToRotationImageArrayUtil.getInstance ())#generate ((self#getImage ()), (self#getAngleIncrement ()), !angleFactory#tOTAL_ANGLE)))
+        angleIncrement <- ((!angleFactory)#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ()));
+        imageArray <- Obj.repr (((ImageToRotationImageArrayUtil.getInstance ())#generate ((self#getImage ()), (self#getAngleIncrement ()), (!angleFactory)#tOTAL_ANGLE)))
         end [@@warning "-7"]
     
 
     method getInstance : 'return. int -> 'return = fun ((_instanceId : int)) ->
         try
         begin
-        if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
+        if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             raise (Java_return (Obj.repr ((new AdjustedImageArrayRotationAnimation.adjustedImageArrayRotationAnimation ((Obj.magic imageArray), (AngleInfo.getInstance ((self#getAngleIncrement ()))), (java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE))), (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
             raise (Java_return (Obj.repr ((AdjustedImageArrayRotationAnimation.createAnimation ((Obj.magic imageArray), (AngleInfo.getInstance (angleIncrement)), (java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE))), ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))

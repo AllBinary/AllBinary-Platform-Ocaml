@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.form.LockablePaintable *)
 (* import org.allbinary.graphics.form.ScrollCurrentSelectionForm *)
 
-class preGameLockablePaintable ((paintableForm_arg : ScrollCurrentSelectionForm.scrollCurrentSelectionForm), (lockedIndex : int)) =
+class preGameLockablePaintable ((paintableForm_arg : ScrollCurrentSelectionForm.scrollCurrentSelectionForm), (lockedIndex_arg : int)) =
   object (self)
-    inherit LockablePaintable.lockablePaintable (lockedIndex)
+    inherit LockablePaintable.lockablePaintable (lockedIndex_arg)
     val mutable halfWidth : int = 0
     method halfWidth = halfWidth
     method set_halfWidth value' = halfWidth <- value'

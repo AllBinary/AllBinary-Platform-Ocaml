@@ -53,8 +53,8 @@ class basicGeographicMapCellPositionFactory (geographicMapInterface_arg) =
         let tiledLayer_arg : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((tiledLayer :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let columns_arg : int ref = ref ((self#getColumns ())) in ();
         let rows_arg : int ref = ref ((self#getRows ())) in ();
-        let width : int ref = ref ((!tiledLayer_arg#getCellWidth ())) in ();
-        let height : int ref = ref ((!tiledLayer_arg#getCellHeight ())) in ();
+        let width : int ref = ref (((!tiledLayer_arg)#getCellWidth ())) in ();
+        let height : int ref = ref (((!tiledLayer_arg)#getCellHeight ())) in ();
         for column = 0 to !columns_arg - 1 do
             for row = 0 to !rows_arg - 1 do
                 ignore (self#createInstance (column, row, !width, !height))
@@ -77,9 +77,9 @@ class basicGeographicMapCellPositionFactory (geographicMapInterface_arg) =
                     ignore ((Obj.magic geographicMapCelPositionFactoryInitVisitorInterface)#visit (!tiledLayer_arg, !cellPosition))
                 done
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append (!commonSeps#bRACKET_OPEN))#appendint (!rows_arg))#append (!commonSeps#bRACKET_CLOSE))#append (!commonSeps#bRACKET_OPEN))#appendint (!columns_arg))#append (!commonSeps#bRACKET_CLOSE)))), (Obj.magic self), "visit", e));
+            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ((!commonSeps)#bRACKET_OPEN))#appendint (!rows_arg))#append ((!commonSeps)#bRACKET_CLOSE))#append ((!commonSeps)#bRACKET_OPEN))#appendint (!columns_arg))#append ((!commonSeps)#bRACKET_CLOSE)))), (Obj.magic self), "visit", e));
             raise e
         end)
         end [@@warning "-20"]

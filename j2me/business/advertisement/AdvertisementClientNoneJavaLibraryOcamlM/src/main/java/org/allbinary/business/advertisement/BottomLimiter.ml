@@ -48,12 +48,12 @@ class bottomLimiter () =
         begin
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let gameAdState : Obj.t ref = ref ((Obj.repr ((GameAdStateFactory.getInstance ())#getCurrentInstance ()))) in ();
-        if ((Obj.magic !gameAdState)#isShowingAt ()) then begin
+        if ((Obj.magic (!gameAdState))#isShowingAt ()) then begin
             deltaY <- higher
         end else begin
             deltaY <- lower
         end;
-        bottom <- ((!displayInfo#getLastHeight ()) - deltaY)
+        bottom <- (((!displayInfo)#getLastHeight ()) - deltaY)
         end
     
 

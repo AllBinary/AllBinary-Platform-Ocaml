@@ -73,9 +73,9 @@ class completeMotionGestureInputEvent ((name_arg : string), (motionGestureInput_
         (self#setName (name_arg));
         (try
             (self#setMotionGestureInput (motionGestureInput_arg))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "InputToGameKeyEventAction", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "InputToGameKeyEventAction", e))
         end)
       end
   end [@@warning "-20"]

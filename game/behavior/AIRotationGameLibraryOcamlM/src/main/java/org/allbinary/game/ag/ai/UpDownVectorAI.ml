@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 (* import org.allbinary.logic.math.BasicDecimal *)
 
-class upDownVectorAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class upDownVectorAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput)
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg)
     val mutable velocityInterface : BasicVelocityProperties.basicVelocityProperties = (Obj.magic 0)
     method velocityInterface = velocityInterface
     method set_velocityInterface value' = velocityInterface <- value'
@@ -43,13 +43,13 @@ class upDownVectorAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (ga
         let y : int ref = ref ((((self#getOwnerLayerInterface ())#getHeight ()) * 270)) in ();
         if (index < 5) then begin
             let basicDecimal : BasicDecimal.basicDecimal ref = ref (((velocityInterface#getVelocityYBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
-            ignore (!basicDecimal#setint (0));
-            ignore (!basicDecimal#addint (!y));
+            ignore ((!basicDecimal)#setint (0));
+            ignore ((!basicDecimal)#addint (!y));
             index <- index + 1
         end else if (index < 10) then begin
             let basicDecimal : BasicDecimal.basicDecimal ref = ref (((velocityInterface#getVelocityYBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
-            ignore (!basicDecimal#setint (0));
-            ignore (!basicDecimal#subtractint (!y));
+            ignore ((!basicDecimal)#setint (0));
+            ignore ((!basicDecimal)#subtractint (!y));
             index <- index + 1
         end else begin
             index <- 0;
@@ -64,7 +64,7 @@ class upDownVectorAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (ga
         ();
         (* super(...) is the inherit clause *) ();
         let velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface)) in ();
-        velocityInterface <- (!velocityInterfaceCompositeInterface#getVelocityProperties ());
+        velocityInterface <- ((!velocityInterfaceCompositeInterface)#getVelocityProperties ());
         ignore ((velocityInterface#getVelocityYBasicDecimalP ())#setint (0))
       end
   end

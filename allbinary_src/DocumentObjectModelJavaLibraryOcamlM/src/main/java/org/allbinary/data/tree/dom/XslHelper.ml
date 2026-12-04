@@ -42,10 +42,10 @@ class xslHelper () =
         begin
         (try
             let transformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformerFactory)#newTransformer ((Obj.magic xsltStreamSource))))) in ();
-            ignore ((Obj.magic !transformer)#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
+            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!transformerFactory))#newTransformer ((Obj.magic xsltStreamSource))))) in ();
+            ignore ((Obj.magic (!transformer))#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
             (Obj.magic (((Obj.magic streamResult)#getOutputStream ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -57,10 +57,10 @@ class xslHelper () =
         begin
         (try
             let transformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformerFactory)#newTransformer ((Obj.magic xsltStreamSource))))) in ();
-            ignore ((Obj.magic !transformer)#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
+            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!transformerFactory))#newTransformer ((Obj.magic xsltStreamSource))))) in ();
+            ignore ((Obj.magic (!transformer))#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
             (Obj.magic (((Obj.magic streamResult)#getOutputStream ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -72,10 +72,10 @@ class xslHelper () =
         begin
         (try
             let transformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformerFactory)#newTransformer ((Obj.magic xsltStreamSource))))) in ();
-            ignore ((Obj.magic !transformer)#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
+            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!transformerFactory))#newTransformer ((Obj.magic xsltStreamSource))))) in ();
+            ignore ((Obj.magic (!transformer))#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
             (Obj.magic (((Obj.magic streamResult)#getOutputStream ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -89,11 +89,11 @@ class xslHelper () =
         begin
         (try
             let tFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-            ignore ((Obj.magic !tFactory)#setURIResolver ((Obj.magic resolver)));
-            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !tFactory)#newTransformer ((Obj.magic xsltStreamSource))))) in ();
-            ignore ((Obj.magic !transformer)#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
+            ignore ((Obj.magic (!tFactory))#setURIResolver ((Obj.magic resolver)));
+            let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!tFactory))#newTransformer ((Obj.magic xsltStreamSource))))) in ();
+            ignore ((Obj.magic (!transformer))#transform ((Obj.magic xmlStreamSource), (Obj.magic streamResult)));
             (Obj.magic (((Obj.magic streamResult)#getOutputStream ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -107,8 +107,8 @@ class xslHelper () =
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             let streamResult : Obj.t ref = ref ((Obj.repr (new StreamResult.streamResult (!outputStream)))) in ();
             ignore (((Obj.magic templates)#newTransformer ())#transform ((Obj.magic xmlStreamSource), (Obj.magic !streamResult)));
-            (java_string_of (Obj.repr ((Obj.magic !streamResult)#getOutputStream ())))
-        with e -> begin
+            (java_string_of (Obj.repr ((Obj.magic (!streamResult))#getOutputStream ())))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -121,7 +121,7 @@ class xslHelper () =
         (try
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             (java_string_of (Obj.repr (self#translate_j3_StreamSource_StreamSource_StreamResult ((Obj.magic xsltStreamSource), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic xmlDocument))))))), (new StreamResult.streamResult (!outputStream))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -133,7 +133,7 @@ class xslHelper () =
         (try
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             (java_string_of (Obj.repr (self#translate_j3_StreamSource_StreamSource_StreamResult ((Obj.magic xsltStreamSource), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic xmlDocument))))))), (new StreamResult.streamResult (!outputStream))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -146,7 +146,7 @@ class xslHelper () =
         (try
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             (java_string_of (Obj.repr (self#translate_j3_StreamSource_StreamSource_StreamResult ((Obj.magic xsltStreamSource), (Obj.magic xmlStreamSource), (new StreamResult.streamResult (!outputStream))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -160,7 +160,7 @@ class xslHelper () =
         (try
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             (java_string_of (Obj.repr (self#translate_j4 ((Obj.magic resolver), (Obj.magic xsltStreamSource), (Obj.magic xmlStreamSource), (new StreamResult.streamResult (!outputStream))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -172,7 +172,7 @@ class xslHelper () =
         (try
             ignore (outputFile#createNewFile ());
             ignore (self#translate_j3_StreamSource_StreamSource_StreamResult ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic xmlDocument))))))), (new StreamResult.streamResult (outputFile))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]

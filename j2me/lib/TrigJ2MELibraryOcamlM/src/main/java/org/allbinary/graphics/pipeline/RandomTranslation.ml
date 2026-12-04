@@ -25,12 +25,12 @@ let getInstance : 'any1 'return. 'any1 * int -> 'return = fun (vector, (howMuch 
         let vector = Obj.repr vector in
         begin
         let myRandomFactory : MyRandomFactory.myRandomFactory ref = ref (((MyRandomFactory.getInstance ()) :> MyRandomFactory.myRandomFactory)) in ();
-        let x : int ref = ref ((- (!myRandomFactory#getNextInt (howMuch)))) in ();
-        let y : int ref = ref ((!myRandomFactory#getNextInt (howMuch))) in ();
+        let x : int ref = ref ((- ((!myRandomFactory)#getNextInt (howMuch)))) in ();
+        let y : int ref = ref (((!myRandomFactory)#getNextInt (howMuch))) in ();
         let graphicsPipe : BasicGraphicsPipeline.basicGraphicsPipeline ref = ref (((new BasicGraphicsPipeline.basicGraphicsPipeline ((Obj.magic vector))) :> BasicGraphicsPipeline.basicGraphicsPipeline)) in ();
-        ignore (!graphicsPipe#createMatrix ());
-        ignore (!graphicsPipe#translate (!x, !y));
-        (Obj.magic ((!graphicsPipe#getMatrix ())))
+        ignore ((!graphicsPipe)#createMatrix ());
+        ignore ((!graphicsPipe)#translate (!x, !y));
+        (Obj.magic (((!graphicsPipe)#getMatrix ())))
         end [@@warning "-20"]
 
 let () = java_register_static "RandomTranslation.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

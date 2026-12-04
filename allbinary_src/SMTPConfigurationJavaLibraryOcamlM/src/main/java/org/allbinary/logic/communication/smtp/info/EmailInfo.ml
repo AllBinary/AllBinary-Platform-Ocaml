@@ -22,6 +22,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_emailInfo : bool ref = ref false
 class emailInfo ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -74,19 +75,40 @@ class emailInfo ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo)) =
 
     initializer
       begin
+        let jskip = !jskip_emailInfo in jskip_emailInfo := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicEmailInfo <- ((Obj.magic 0) :> BasicEmailInfo.basicEmailInfo);
         htmlAttachment <- "";
         contentBase <- "";
         ();
+        if not jskip then begin ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end;
         (self#init (basicEmailInfo_arg, (Obj.magic 0), (Obj.magic 0)))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_emailInfo_3 (jself : Obj.t) ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo), (_htmlAttachment_arg : string), (_contentBase_arg : string)) : unit =
+  let self : emailInfo = Obj.magic jself in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
+        end;
+        (self#init (basicEmailInfo_arg, (Obj.magic 0), (Obj.magic 0)));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "EmailInfo" (fun arguments -> Obj.repr (new emailInfo (Obj.obj arguments)))
+let new_emailInfo_3 ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo), (_htmlAttachment_arg : string), (_contentBase_arg : string)) =
+  jskip_emailInfo := true;
+  let self = new emailInfo ((Obj.magic basicEmailInfo_arg)) in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
+        end;
+        (self#init (basicEmailInfo_arg, (Obj.magic 0), (Obj.magic 0)));
+  self [@@warning "-26-27"]
+let () = java_register_constructor "EmailInfo:3" (fun arguments -> Obj.repr (new_emailInfo_3 (Obj.obj arguments)))
 
 

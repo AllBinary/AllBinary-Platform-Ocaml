@@ -45,16 +45,16 @@ class waypointInfoHudPaintable () =
         begin
         ignore (super#updateMeasurement ((Obj.magic graphics)));
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        textLine2Y <- (((self#y) + ((Obj.magic !font)#getHeight ())))
+        textLine2Y <- (((self#y) + ((Obj.magic (!font))#getHeight ())))
         end [@@warning "-7-20"]
     
 
     method updateSelectionInfo () : unit =
         begin
         let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic rtsLayerP) :> RTSLayer.rTSLayer)) in ();
-        ignore (self#setName ((!rtsLayer#getName ())));
-        ignore (self#setAnimationInterface ((!rtsLayer#getVerticleBuildAnimationInterface ())));
-        ignore (keyvalueDrawString#update (((!rtsLayer#getParentLayer ())#getName ())))
+        ignore (self#setName (((!rtsLayer)#getName ())));
+        ignore (self#setAnimationInterface (((!rtsLayer)#getVerticleBuildAnimationInterface ())));
+        ignore (keyvalueDrawString#update ((((!rtsLayer)#getParentLayer ())#getName ())))
         end [@@warning "-7"]
     
 

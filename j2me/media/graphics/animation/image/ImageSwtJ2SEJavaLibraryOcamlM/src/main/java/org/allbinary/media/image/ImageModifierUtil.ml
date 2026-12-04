@@ -56,32 +56,32 @@ class imageModifierUtil () =
         let newBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if ((Obj.magic image)#isMutable ()) then begin
             let swtImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic !swtImage)#getImage ())))
+            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic (!swtImage))#getImage ())))
         end else begin
             let swtImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic !swtImage)#getImage ())))
+            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic (!swtImage))#getImage ())))
         end;
         let r : int ref = ref ((Obj.magic basicColor)#red) in ();
         let g : int ref = ref ((Obj.magic basicColor)#green) in ();
         let b : int ref = ref ((Obj.magic basicColor)#blue) in ();
         let width : int ref = ref (((Obj.magic image)#getWidth ())) in ();
         let height : int ref = ref (((Obj.magic image)#getHeight ())) in ();
-        let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#getImageData ()))) in ();
-        if ((Obj.magic !imageData)#depth = 24) then begin
+        let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#getImageData ()))) in ();
+        if ((Obj.magic (!imageData))#depth = 24) then begin
             let rx : int ref = ref (0) in ();
             let gx : int ref = ref (0) in ();
             let bx : int ref = ref (0) in ();
             let index3 : int ref = ref (0) in ();
             for index = 0 to !width - 1 do
                 for index2 = 0 to !height - 1 do
-                    index3 := (((index2 * (Obj.magic !imageData)#bytesPerLine)) + ((index * 4)));
-                    rx := ((((Obj.magic !imageData)#data.(!index3) land 0xFF)) lsl 16);
-                    gx := ((((Obj.magic !imageData)#data.((!index3 + 1)) land 0xFF)) lsl 8);
-                    bx := (((Obj.magic !imageData)#data.((!index3 + 2)) land 0xFF));
+                    index3 := (((index2 * (Obj.magic (!imageData))#bytesPerLine)) + ((index * 4)));
+                    rx := ((((Obj.magic (!imageData))#data.(!index3) land 0xFF)) lsl 16);
+                    gx := ((((Obj.magic (!imageData))#data.((!index3 + 1)) land 0xFF)) lsl 8);
+                    bx := (((Obj.magic (!imageData))#data.((!index3 + 2)) land 0xFF));
                     if (((!rx <> 0) || (!gx <> 0)) || (!bx <> 0)) then begin
-                        (Obj.magic !imageData)#data.(!index3) <- !r;
-                        (Obj.magic !imageData)#data.((!index3 + 1)) <- !g;
-                        (Obj.magic !imageData)#data.((!index3 + 2)) <- !b
+                        (Obj.magic (!imageData))#data.(!index3) <- !r;
+                        (Obj.magic (!imageData))#data.((!index3 + 1)) <- !g;
+                        (Obj.magic (!imageData))#data.((!index3 + 2)) <- !b
                     end
                 done
             done
@@ -97,20 +97,20 @@ class imageModifierUtil () =
         if (features#isFeature ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
             if (((Obj.magic image)#getType ()) >= (Obj.magic (java_call_static "OpenGLESImage.get_tYPE" (Obj.repr ())))) then begin
                 let openGLESImage : Obj.t ref = ref ((Obj.repr (SwtOpenGLESImageBridge.getOpenGLESImage ((Obj.magic image))))) in ();
-                ignore ((Obj.magic (Obj.magic !openGLESImage))#set_imageProcessor ((Obj.magic (java_call_static "ModifierOpenGLESImageProcessor.getInstance" (Obj.repr ())))));
-                ignore ((Obj.magic (Obj.magic !openGLESImage))#openGLESImageProperties#set_redf (((Obj.magic basicColor)#getRedComponent ())));
-                ignore ((Obj.magic (Obj.magic !openGLESImage))#openGLESImageProperties#set_greenf (((Obj.magic basicColor)#getGreenComponent ())));
-                ignore ((Obj.magic (Obj.magic !openGLESImage))#openGLESImageProperties#set_bluef (((Obj.magic basicColor)#getBlueComponent ())));
+                ignore ((Obj.magic (Obj.magic (!openGLESImage)))#set_imageProcessor ((Obj.magic (java_call_static "ModifierOpenGLESImageProcessor.getInstance" (Obj.repr ())))));
+                ignore ((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties#set_redf (((Obj.magic basicColor)#getRedComponent ())));
+                ignore ((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties#set_greenf (((Obj.magic basicColor)#getGreenComponent ())));
+                ignore ((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties#set_bluef (((Obj.magic basicColor)#getBlueComponent ())));
                 raise (Java_return (Obj.repr (())))
             end
         end;
         let newBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if ((Obj.magic image)#isMutable ()) then begin
             let swtImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic !swtImage)#getImage ())))
+            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic (!swtImage))#getImage ())))
         end else begin
             let swtImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic !swtImage)#getImage ())))
+            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic (!swtImage))#getImage ())))
         end;
         let mAX : float ref = ref (255.) in ();
         let r : float ref = ref ((((float_of_int ((Obj.magic basicColor)#red))) /. !mAX)) in ();
@@ -119,20 +119,20 @@ class imageModifierUtil () =
         let rx : int ref = ref (0) in ();
         let gx : int ref = ref (0) in ();
         let bx : int ref = ref (0) in ();
-        let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#getImageData ()))) in ();
-        if ((Obj.magic !imageData)#depth = 24) then begin
-            let size : int ref = ref ((Array.length (Obj.magic !imageData)#data)) in ();
+        let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#getImageData ()))) in ();
+        if ((Obj.magic (!imageData))#depth = 24) then begin
+            let size : int ref = ref ((Array.length (Obj.magic (!imageData))#data)) in ();
             let index : int ref = ref (0) in ();
             while (!index < !size) do
-                rx := ((((Obj.magic !imageData)#data.(!index) land 0xFF)) lsl 16);
-                gx := ((((Obj.magic !imageData)#data.((!index + 1)) land 0xFF)) lsl 8);
-                bx := (((Obj.magic !imageData)#data.((!index + 2)) land 0xFF));
-                rx := (int_of_float ((!rx *. !r)));
-                gx := (int_of_float ((!gx *. !g)));
-                bx := (int_of_float ((!bx *. !b)));
-                (Obj.magic !imageData)#data.(!index) <- !rx;
-                (Obj.magic !imageData)#data.((!index + 1)) <- !gx;
-                (Obj.magic !imageData)#data.((!index + 2)) <- !bx;
+                rx := ((((Obj.magic (!imageData))#data.(!index) land 0xFF)) lsl 16);
+                gx := ((((Obj.magic (!imageData))#data.((!index + 1)) land 0xFF)) lsl 8);
+                bx := (((Obj.magic (!imageData))#data.((!index + 2)) land 0xFF));
+                rx := (int_of_float (((float_of_int (!rx)) *. !r)));
+                gx := (int_of_float (((float_of_int (!gx)) *. !g)));
+                bx := (int_of_float (((float_of_int (!bx)) *. !b)));
+                (Obj.magic (!imageData))#data.(!index) <- !rx;
+                (Obj.magic (!imageData))#data.((!index + 1)) <- !gx;
+                (Obj.magic (!imageData))#data.((!index + 2)) <- !bx;
                 index := (!index + 4)
             done
         end
@@ -147,8 +147,8 @@ class imageModifierUtil () =
         if (features#isFeature ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
             if (((Obj.magic image)#getType ()) >= (Obj.magic (java_call_static "OpenGLESImage.get_tYPE" (Obj.repr ())))) then begin
                 let openGLESImage : Obj.t ref = ref ((Obj.repr (SwtOpenGLESImageBridge.getOpenGLESImage ((Obj.magic image))))) in ();
-                ignore ((Obj.magic (Obj.magic !openGLESImage))#set_imageProcessor ((Obj.magic (java_call_static "ModifierOpenGLESImageProcessor.getInstance" (Obj.repr ())))));
-                ignore ((Obj.magic (Obj.magic !openGLESImage))#openGLESImageProperties#set_alphaf ((((float_of_int (alphaInt))) /. 255.)));
+                ignore ((Obj.magic (Obj.magic (!openGLESImage)))#set_imageProcessor ((Obj.magic (java_call_static "ModifierOpenGLESImageProcessor.getInstance" (Obj.repr ())))));
+                ignore ((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties#set_alphaf ((((float_of_int (alphaInt))) /. 255.)));
                 raise (Java_return (Obj.repr (())))
             end
         end;
@@ -164,12 +164,12 @@ class imageModifierUtil () =
         let newBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if ((Obj.magic image)#isMutable ()) then begin
             let swtImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic !swtImage)#getImage ())))
+            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic (!swtImage))#getImage ())))
         end else begin
             let swtImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic !swtImage)#getImage ())))
+            newBufferedImage := Obj.repr ((Obj.magic ((Obj.magic (!swtImage))#getImage ())))
         end;
-        ignore (((Obj.magic !newBufferedImage)#getImageData ())#set_alpha (!alpha))
+        ignore (((Obj.magic (!newBufferedImage))#getImageData ())#set_alpha (!alpha))
         end [@@warning "-20"]
     
 
@@ -178,7 +178,7 @@ class imageModifierUtil () =
         begin
         (try
             let newImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic originalImageArray))) (Obj.magic 0)))) in ();
-            let size : int ref = ref ((Array.length (Obj.magic !newImageArray))) in ();
+            let size : int ref = ref ((Array.length (Obj.magic (!newImageArray)))) in ();
             let originalImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             for index = 0 to !size - 1 do
                 originalImage := Obj.repr ((Obj.magic originalImageArray).(index));
@@ -186,9 +186,9 @@ class imageModifierUtil () =
                 (Obj.magic !newImageArray).(index) <- (Obj.magic !image)
             done;
             (Obj.magic ((Obj.magic !newImageArray)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), "getImageArray", e))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "getImageArray", e))));
             (Obj.magic ((Obj.magic originalImageArray)))
         end)
         end [@@warning "-20"]

@@ -63,7 +63,7 @@ class countedLayerInterfaceFactoryPart ((total_arg : int), (countedPickedUpLayer
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        (self#setXOffset ((((Obj.magic !font)#charsWidth (totalString, 0, (primitiveLongUtil#getCurrentTotalDigits ()))) + ((((Obj.magic !font)#getSize ()) asr 1)))));
+        (self#setXOffset ((((Obj.magic (!font))#charsWidth (totalString, 0, (primitiveLongUtil#getCurrentTotalDigits ()))) + ((((Obj.magic (!font))#getSize ()) asr 1)))));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-20"]
     

@@ -57,13 +57,13 @@ class magicalImageServlet () =
         ) (fun () -> (try
             ignore ((BlisketServletUtil.getInstance ())#init ((Obj.magic request)));
             let requestURI : string ref = ref (((Obj.magic request)#getRequestURI ())) in ();
-            let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ !requestURI))))))) in ();
+            let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (((URLGLOBALS.getWebappPath ()) ^ !requestURI))))))) in ();
             inputStream := Obj.repr (((CloudStreamUtil.getInstance ())#getFileAnyWhere ((Obj.magic !file))));
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             let byteArray : int array ref = ref (((StreamUtil.getInstance ())#getByteArray ((Obj.magic !inputStream), !outputStream, (Array.make (16384) 0)))) in ();
             ignore ((Obj.magic response)#setContentType ("image/jpeg;charset=utf-8"));
             ignore (((Obj.magic response)#getOutputStream ())#write (!byteArray))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "processRequest()", e))
             end

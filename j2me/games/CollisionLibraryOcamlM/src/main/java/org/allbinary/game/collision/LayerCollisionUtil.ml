@@ -43,7 +43,7 @@ class layerCollisionUtil () =
         ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let gameFeatureFactory : GameFeatureFactory.gameFeatureFactory ref = ref (((GameFeatureFactory.getInstance ()) :> GameFeatureFactory.gameFeatureFactory)) in ();
-        if (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) && (not (!features#isFeature (!gameFeatureFactory#cOLLISIONS_FORCED_TWO_DIMENSIONAL)))) then begin
+        if (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) && (not ((!features)#isFeature ((!gameFeatureFactory)#cOLLISIONS_FORCED_TWO_DIMENSIONAL)))) then begin
             collisionProcessor <- ((new CollisionThreedProcessor.collisionThreedProcessor ()) :> CollisionProcessor.collisionProcessor)
         end else begin
             collisionProcessor <- ((new Collision2DProcessor.collision2DProcessor ()) :> CollisionProcessor.collisionProcessor)

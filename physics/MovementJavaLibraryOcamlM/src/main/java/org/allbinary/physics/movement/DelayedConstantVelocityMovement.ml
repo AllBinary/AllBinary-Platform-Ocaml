@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.GameTickTimeDelayHelperFactory *)
 (* import org.allbinary.time.TimeDelayHelper *)
 
-class delayedConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal), (velocityProperties : BasicVelocityProperties.basicVelocityProperties)) =
+class delayedConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal), (velocityProperties_arg : BasicVelocityProperties.basicVelocityProperties)) =
   object
-    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (basicDecimal, velocityProperties) as super
+    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (basicDecimal, velocityProperties_arg) as super
     val mutable timeDelayHelper : TimeDelayHelper.timeDelayHelper = (Obj.magic 0)
     method timeDelayHelper = timeDelayHelper
     method set_timeDelayHelper value' = timeDelayHelper <- value'

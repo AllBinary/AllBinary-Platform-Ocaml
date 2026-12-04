@@ -44,12 +44,12 @@ class progressMidlet ((clientInformationFactory : ClientInformationFactory.clien
         (try
             let primaryThreadPool : Obj.t ref = ref ((Obj.repr (PrimaryThreadPool.getInstance ()))) in ();
             let runnable : java_runnable ref = ref (((new ExitRunnable.exitRunnable ((Obj.magic self), !processor, isProgress)) :> java_runnable)) in ();
-            ignore ((Obj.magic !primaryThreadPool)#runTask (!runnable))
-        with e -> begin
+            ignore ((Obj.magic (!primaryThreadPool))#runTask (!runnable))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "exit", e));
             (try
-                ignore (!processor#process ())
-            with e2 -> begin
+                ignore ((!processor)#process ())
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e2 -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "exit", e))
             end)
         end)

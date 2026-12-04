@@ -64,8 +64,8 @@ class completeMotionGestureInputEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let completeMotionGestureInputEventListener : CompleteMotionGestureInputEventListener.completeMotionGestureInputEventListener ref = ref (((Obj.magic list#objectArray.(!index)) :> CompleteMotionGestureInputEventListener.completeMotionGestureInputEventListener)) in ();
-                ignore (!completeMotionGestureInputEventListener#onCompleteMotionGestureInputEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((!completeMotionGestureInputEventListener)#onCompleteMotionGestureInputEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -78,7 +78,7 @@ class completeMotionGestureInputEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let completeMotionGestureInputEventListenerInterface : CompleteMotionGestureInputEventListenerInterface.completeMotionGestureInputEventListenerInterface ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> CompleteMotionGestureInputEventListenerInterface.completeMotionGestureInputEventListenerInterface)) in ();
-        ignore (!completeMotionGestureInputEventListenerInterface#onCompleteMotionGestureInputEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!completeMotionGestureInputEventListenerInterface)#onCompleteMotionGestureInputEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

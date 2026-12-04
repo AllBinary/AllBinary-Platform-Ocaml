@@ -54,8 +54,8 @@ class basePathFinderGraphVisitor ((geographicMapInterface_arg : BasicGeographicM
         let startPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic 0) :> PathFindingNode.pathFindingNode)) in ();
         for index = (((Obj.magic startPathFindingNodeList)#size ()) - 1) downto 0 do
             startPathFindingNode := (Obj.magic ((Obj.magic startPathFindingNodeList)#get (index)));
-            ignore ((Obj.magic pathList)#remove (!startPathFindingNode#geographicMapCellPosition));
-            ignore ((Obj.magic pathList)#addAt (0, !startPathFindingNode#geographicMapCellPosition))
+            ignore ((Obj.magic pathList)#remove ((!startPathFindingNode)#geographicMapCellPosition));
+            ignore ((Obj.magic pathList)#addAt (0, (!startPathFindingNode)#geographicMapCellPosition))
         done
         end [@@warning "-7-20"]
     

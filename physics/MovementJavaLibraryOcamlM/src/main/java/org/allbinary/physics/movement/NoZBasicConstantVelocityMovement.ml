@@ -45,7 +45,7 @@ class noZBasicConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecima
         begin
         speedBasicDecimal <- (Obj.magic speedBasicDecimal_arg);
         let angleFactory : AngleFactory.angleFactory ref = ref (((AngleFactory.getInstance ()) :> AngleFactory.angleFactory)) in ();
-        ignore (velocityProperties#setVelocityWithBigDecimal ((Obj.magic speedBasicDecimal_arg), (!angleFactory#getAt (angle)), (!angleFactory#getAt (otherAngle))))
+        ignore (velocityProperties#setVelocityWithBigDecimal ((Obj.magic speedBasicDecimal_arg), ((!angleFactory)#getAt (angle)), ((!angleFactory)#getAt (otherAngle))))
         end [@@warning "-7-20"]
     
 

@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.ImageModifierUtil *)
 (* import org.allbinary.media.image.ImageRotationUtil *)
 
-class allBinaryJ2SEImageRotationAnimation (originalImage, image, (angleInfo : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class allBinaryJ2SEImageRotationAnimation (originalImage, image_arg, (angleInfo_arg : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageBaseRotationAnimation.imageBaseRotationAnimation (image, angleInfo, totalAngle, animationBehavior) as super
+    inherit ImageBaseRotationAnimation.imageBaseRotationAnimation (image_arg, angleInfo_arg, totalAngle, animationBehavior) as super
     val mutable imageRotationUtil : Obj.t = Obj.repr 0
     method imageRotationUtil : 'r. 'r = Obj.magic imageRotationUtil
     method set_imageRotationUtil : 'v. 'v -> unit = fun value' -> imageRotationUtil <- Obj.repr value'
@@ -89,7 +89,7 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image, (angleInfo : An
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) != ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             changed := true
         end;
         ignore (super#setBasicColorP ((Obj.magic basicColor)));
@@ -104,7 +104,7 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image, (angleInfo : An
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getChangeBasicColor ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getChangeBasicColor ()))) != ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((self#getChangeBasicColor ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getChangeBasicColor ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             changed := true
         end;
         ignore (super#changeBasicColor ((Obj.magic basicColor)));
@@ -118,7 +118,7 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image, (angleInfo : An
     method setAlpha ((alpha : int)) : unit =
         begin
         let changed : bool ref = ref (false) in ();
-        if ((self#alphaP) != alpha) then begin
+        if ((self#alphaP) <> alpha) then begin
             changed := true
         end;
         ignore (super#setAlpha (alpha));
@@ -206,14 +206,14 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image, (angleInfo : An
         let disposalUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "DisposalUtil.getInstance" (Obj.repr ()))))) in ();
         let size2 : int ref = ref ((Array.length (Obj.magic twoImages))) in ();
         for index = 0 to !size2 - 1 do
-            ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic twoImages).(index)))
+            ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic twoImages).(index)))
         done;
         let size : int ref = ref ((Array.length (Obj.magic originalImageArray))) in ();
         for index = 0 to !size - 1 do
-            ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic originalImageArray).(index)))
+            ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic originalImageArray).(index)))
         done;
-        ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic realOriginalImage)));
-        ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic imageToShow)))
+        ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic realOriginalImage)));
+        ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic imageToShow)))
         end [@@warning "-7"]
     
 
@@ -223,14 +223,14 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image, (angleInfo : An
         let disposalUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "DisposalUtil.getInstance" (Obj.repr ()))))) in ();
         let size2 : int ref = ref ((Array.length (Obj.magic twoImages))) in ();
         for index = 0 to !size2 - 1 do
-            ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic twoImages).(index)))
+            ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic twoImages).(index)))
         done;
         let size : int ref = ref ((Array.length (Obj.magic originalImageArray))) in ();
         for index = 0 to !size - 1 do
-            ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic originalImageArray).(index)))
+            ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic originalImageArray).(index)))
         done;
-        ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic realOriginalImage)));
-        ignore ((Obj.magic !disposalUtil)#disposeImage ((Obj.magic imageToShow)))
+        ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic realOriginalImage)));
+        ignore ((Obj.magic (!disposalUtil))#disposeImage ((Obj.magic imageToShow)))
         end [@@warning "-7"]
 
     initializer
@@ -256,9 +256,9 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image, (angleInfo : An
         (* super(...) is the inherit clause *) ();
         realOriginalImage <- Obj.repr (originalImage);
         (Obj.magic originalImageArray).(0) <- originalImage;
-        imageToShow <- Obj.repr (image);
-        (Obj.magic twoImages).(0) <- image;
-        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImageForRotation (image))
+        imageToShow <- Obj.repr (image_arg);
+        (Obj.magic twoImages).(0) <- image_arg;
+        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImageForRotation (image_arg))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryJ2SEImageRotationAnimation" (fun arguments -> Obj.repr (new allBinaryJ2SEImageRotationAnimation (Obj.obj arguments)))

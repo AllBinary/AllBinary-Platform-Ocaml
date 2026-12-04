@@ -67,19 +67,19 @@ class raceTrackAdjacentDropCellPositionGenerator () =
         begin
         let nonRoadGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((self#raceTrackGeographicMap)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
-        surroundingCellPositions.(0) <- ((!geographicMapCellPositionFactory#getAt (column, (row - 1))) :> GeographicMapCellPosition.geographicMapCellPosition);
-        surroundingCellPositions.(1) <- ((!geographicMapCellPositionFactory#getAt (column, (row + 1))) :> GeographicMapCellPosition.geographicMapCellPosition);
-        surroundingCellPositions.(2) <- ((!geographicMapCellPositionFactory#getAt ((column - 1), row)) :> GeographicMapCellPosition.geographicMapCellPosition);
-        surroundingCellPositions.(3) <- ((!geographicMapCellPositionFactory#getAt ((column + 1), row)) :> GeographicMapCellPosition.geographicMapCellPosition);
+        surroundingCellPositions.(0) <- (((!geographicMapCellPositionFactory)#getAt (column, (row - 1))) :> GeographicMapCellPosition.geographicMapCellPosition);
+        surroundingCellPositions.(1) <- (((!geographicMapCellPositionFactory)#getAt (column, (row + 1))) :> GeographicMapCellPosition.geographicMapCellPosition);
+        surroundingCellPositions.(2) <- (((!geographicMapCellPositionFactory)#getAt ((column - 1), row)) :> GeographicMapCellPosition.geographicMapCellPosition);
+        surroundingCellPositions.(3) <- (((!geographicMapCellPositionFactory)#getAt ((column + 1), row)) :> GeographicMapCellPosition.geographicMapCellPosition);
         let baseRaceTrackGeographicMap : BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap ref = ref (((Obj.magic (self#raceTrackGeographicMap)) :> BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap)) in ();
-        let raceTrackGeographicMapCellTypeFactory : RaceTrackGeographicMapCellTypeFactory.raceTrackGeographicMapCellTypeFactory ref = ref (((Obj.magic (!baseRaceTrackGeographicMap#getGeographicMapCellTypeFactory ())) :> RaceTrackGeographicMapCellTypeFactory.raceTrackGeographicMapCellTypeFactory)) in ();
+        let raceTrackGeographicMapCellTypeFactory : RaceTrackGeographicMapCellTypeFactory.raceTrackGeographicMapCellTypeFactory ref = ref (((Obj.magic ((!baseRaceTrackGeographicMap)#getGeographicMapCellTypeFactory ())) :> RaceTrackGeographicMapCellTypeFactory.raceTrackGeographicMapCellTypeFactory)) in ();
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic 0) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let raceTrackGeographicMapCellType : RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ref = ref (((Obj.magic 0) :> RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType)) in ();
         (try let index : int ref = ref ((Array.length surroundingCellPositions)) in ();
         while ((index := !index - 1; !index) >= 0) do
             geographicMapCellPosition := surroundingCellPositions.(!index);
             raceTrackGeographicMapCellType := (Obj.magic ((self#raceTrackGeographicMap)#getCellTypeAt (!geographicMapCellPosition)));
-            if (not (!raceTrackGeographicMapCellTypeFactory#isPath (!raceTrackGeographicMapCellType))) then begin
+            if (not ((!raceTrackGeographicMapCellTypeFactory)#isPath (!raceTrackGeographicMapCellType))) then begin
                 nonRoadGeographicMapCellPosition := !geographicMapCellPosition;
                 raise Java_break
             end
@@ -102,12 +102,12 @@ class raceTrackAdjacentDropCellPositionGenerator () =
         try
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((self#list)#get (index))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        let randomGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((self#getFirstNonRoadAdjacentCellPosition ((!geographicMapCellPosition#getColumn ()), (!geographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let randomGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((self#getFirstNonRoadAdjacentCellPosition (((!geographicMapCellPosition)#getColumn ()), ((!geographicMapCellPosition)#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if (!randomGeographicMapCellPosition == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (())))
         end;
         let dropCellPositionHistory : DropCellPositionHistory.dropCellPositionHistory ref = ref (((DropCellPositionHistory.getInstance ()) :> DropCellPositionHistory.dropCellPositionHistory)) in ();
-        if (not (!dropCellPositionHistory#isCellPositionWithDrop (!geographicMapCellPosition))) then begin
+        if (not ((!dropCellPositionHistory)#isCellPositionWithDrop (!geographicMapCellPosition))) then begin
             let direction : Direction.direction ref = ref (((geographicMapDirectionUtil#getDirectionFromCellPositionToAdjacentCellPosition (!randomGeographicMapCellPosition, !geographicMapCellPosition)) :> Direction.direction)) in ();
             let objectCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get (groupCommonFactory#iD)))) in ();
             if (!objectCanBeNull != (Obj.magic 0)) then begin
@@ -116,25 +116,25 @@ class raceTrackAdjacentDropCellPositionGenerator () =
                 ignore ((Obj.magic hashtable)#put (groupCommonFactory#iD, (BasicGroupFactory.getInstance ())#nONE_ARRAY))
             end;
             ignore ((Obj.magic hashtable)#put ((DirectionFactory.getInstance ())#nAME, !direction));
-            let point : GPoint.gPoint ref = ref (((!randomGeographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
-            let x : int ref = ref ((!point#getX ())) in ();
-            let y : int ref = ref ((!point#getY ())) in ();
-            let z : int ref = ref ((!point#getZ ())) in ();
+            let point : GPoint.gPoint ref = ref ((((!randomGeographicMapCellPosition)#getPoint ()) :> GPoint.gPoint)) in ();
+            let x : int ref = ref (((!point)#getX ())) in ();
+            let y : int ref = ref (((!point)#getY ())) in ();
+            let z : int ref = ref (((!point)#getZ ())) in ();
             let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((((RaceTrackAdjacentDropLayerFactory.getInstance ())#getRandomInstance ())#getNextInstance ((Obj.magic hashtable), !x, !y, !z)) :> AllBinaryLayer.allBinaryLayer)) in ();
             let baseRaceTrackGeographicMap : BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap ref = ref (((Obj.magic (self#raceTrackGeographicMap)) :> BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap)) in ();
             let list : BasicArrayList.basicArrayList ref = ref (((layerCoveringCellPositionsUtil#getAll (!baseRaceTrackGeographicMap, !randomGeographicMapCellPosition, !layerInterface, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
-            if (!dropCellPositionHistory#anyCellPositionWithDrop (!list)) then begin
+            if ((!dropCellPositionHistory)#anyCellPositionWithDrop (!list)) then begin
                 raise (Java_return (Obj.repr (())))
             end;
             let geographicMapCellType : GeographicMapCellType.geographicMapCellType ref = ref (((Obj.magic 0) :> GeographicMapCellType.geographicMapCellType)) in ();
-            let index2 : int ref = ref ((!list#size ())) in ();
+            let index2 : int ref = ref (((!list)#size ())) in ();
             while ((index2 := !index2 - 1; !index2) >= 0) do
-                geographicMapCellType := ((self#raceTrackGeographicMap)#getCellTypeAt ((Obj.magic (!list#get (!index2)))));
+                geographicMapCellType := ((self#raceTrackGeographicMap)#getCellTypeAt ((Obj.magic ((!list)#get (!index2)))));
                 if ((self#raceTrackGeographicMapCellTypeFactory)#isPath (!geographicMapCellType)) then begin
                     raise (Java_return (Obj.repr (())))
                 end
             done;
-            ignore (!dropCellPositionHistory#addAll (!list, !layerInterface));
+            ignore ((!dropCellPositionHistory)#addAll (!list, !layerInterface));
             ignore ((Obj.magic allBinaryLayerManager)#append (!layerInterface))
         end
         end

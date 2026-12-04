@@ -47,10 +47,10 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("getName", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Reflection Exception") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getName()", e))
@@ -64,10 +64,10 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("getStoreName", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Reflection Exception") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getStoreName()", e))
@@ -81,10 +81,10 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod (commonStrings#pROCESS, (Obj.magic 0))))) in ();
-            let result : int ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : int ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Reflection Exception") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#pROCESS, e))

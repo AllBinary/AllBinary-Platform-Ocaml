@@ -84,7 +84,7 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        let isOpenGL : bool ref = ref ((!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) in ();
+        let isOpenGL : bool ref = ref (((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) in ();
         ignore (drawStringUtil#updateMeasurement ((Obj.magic graphics), label));
         let bORDER_arg : int ref = ref (0) in ();
         if ((J2MEUtil.isHTML ()) || !isOpenGL) then begin
@@ -95,13 +95,13 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
             bORDER_arg := ((MyFontProcessor.defaultCharWidth ((Obj.magic !font))) * 2)
         end;
         bORDER <- !bORDER_arg;
-        heightOffset <- ((rectangle#getHeight ()) - ((((Obj.magic !font)#getHeight ()) * (String.length nAME))));
+        heightOffset <- ((rectangle#getHeight ()) - ((((Obj.magic (!font))#getHeight ()) * (String.length nAME))));
         if ((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) then begin
-            heightOffset <- (heightOffset - (((Obj.magic !font)#getHeight ()) + 2));
+            heightOffset <- (heightOffset - (((Obj.magic (!font))#getHeight ()) + 2));
             if (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) then begin
-                heightOffset <- ((Obj.magic !font)#getHeight ())
+                heightOffset <- ((Obj.magic (!font))#getHeight ())
             end else begin
-                heightOffset <- (heightOffset - (((Obj.magic !font)#getHeight ()) + 2))
+                heightOffset <- (heightOffset - (((Obj.magic (!font))#getHeight ()) + 2))
             end
         end;
         offset <- (((heightOffset asr 1)) + ((if ((Obj.magic (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ())))#isJOGL ()) then 4 else 0)));
@@ -119,8 +119,8 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
             ()
         end else begin
             let rectangleFilledAnimation : RectangleFilledAnimation.rectangleFilledAnimation ref = ref (((Obj.magic animationInterface) :> RectangleFilledAnimation.rectangleFilledAnimation)) in ();
-            ignore (!rectangleFilledAnimation#setWidth (!width));
-            ignore (!rectangleFilledAnimation#setHeight (!height))
+            ignore ((!rectangleFilledAnimation)#setWidth (!width));
+            ignore ((!rectangleFilledAnimation)#setHeight (!height))
         end
         end [@@warning "-7-20"]
     
@@ -130,8 +130,8 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
         begin
         ignore (myFontProcessor#process ((Obj.magic graphics)));
         let point : GPoint.gPoint ref = ref (((rectangle#getPoint ()) :> GPoint.gPoint)) in ();
-        let x : int ref = ref ((!point#getX ())) in ();
-        let y : int ref = ref ((!point#getY ())) in ();
+        let x : int ref = ref (((!point)#getX ())) in ();
+        let y : int ref = ref (((!point)#getY ())) in ();
         let width : int ref = ref ((rectangle#getWidth ())) in ();
         let height : int ref = ref ((rectangle#getHeight ())) in ();
         ignore (animationInterface#paintXY ((Obj.magic graphics), !x, !y));

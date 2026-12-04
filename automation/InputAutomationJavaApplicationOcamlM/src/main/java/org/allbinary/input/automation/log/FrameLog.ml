@@ -81,20 +81,20 @@ class frameLog ((frame_arg : int)) =
     method write () : unit =
         begin
         let filePathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!filePathStringBuffer#append ((ImageOutputData.get_sAVE_PATH ())));
-        ignore (!filePathStringBuffer#append ((LongUtil.fillIn ((string_of_int frame)))));
-        ignore (!filePathStringBuffer#append (".txt"));
-        let filePath : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer))) in ();
+        ignore ((!filePathStringBuffer)#append ((ImageOutputData.get_sAVE_PATH ())));
+        ignore ((!filePathStringBuffer)#append ((LongUtil.fillIn ((string_of_int frame)))));
+        ignore ((!filePathStringBuffer)#append (".txt"));
+        let filePath : string ref = ref ((java_string_of (Obj.repr (!filePathStringBuffer)))) in ();
         let fileOutputStream : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr ((new java_file (Obj.repr (!filePath)))))) :> java_file_output_stream)) in ();
-        ignore (!fileOutputStream#write ((Obj.obj (get_frameBytes ()) : int array)));
-        ignore (!fileOutputStream#write ((java_string_get_bytes (string_of_int (self#getFrame ())))));
-        ignore (!fileOutputStream#write ('\n'));
-        ignore (!fileOutputStream#write ((Obj.obj (get_info ()) : int array)));
-        ignore (!fileOutputStream#write ((java_string_get_bytes (java_string_of (Obj.repr infoStringBuffer)))));
-        ignore (!fileOutputStream#write ('\n'));
-        ignore (!fileOutputStream#write ((Obj.obj (get_actions ()) : int array)));
-        ignore (!fileOutputStream#write ((java_string_get_bytes (java_string_of (Obj.repr actionsStringBuffer)))));
-        ignore (!fileOutputStream#close ())
+        ignore ((!fileOutputStream)#write ((Obj.obj (get_frameBytes ()) : int array)));
+        ignore ((!fileOutputStream)#write ((java_string_get_bytes (string_of_int (self#getFrame ())))));
+        ignore ((!fileOutputStream)#write ('\n'));
+        ignore ((!fileOutputStream)#write ((Obj.obj (get_info ()) : int array)));
+        ignore ((!fileOutputStream)#write ((java_string_get_bytes (java_string_of (Obj.repr infoStringBuffer)))));
+        ignore ((!fileOutputStream)#write ('\n'));
+        ignore ((!fileOutputStream)#write ((Obj.obj (get_actions ()) : int array)));
+        ignore ((!fileOutputStream)#write ((java_string_get_bytes (java_string_of (Obj.repr actionsStringBuffer)))));
+        ignore ((!fileOutputStream)#close ())
         end
     
 
@@ -114,10 +114,10 @@ class frameLog ((frame_arg : int)) =
   end
 let () = java_register_constructor "FrameLog" (fun arguments -> Obj.repr (new frameLog (Obj.obj arguments)))
 
-let () = frameBytes_cell := lazy (Obj.repr (((Obj.obj (java_new "String" (Obj.repr ("Frame: "))))#getBytes ())))
+let () = frameBytes_cell := lazy (Obj.repr ((java_string_get_bytes (Obj.obj (java_new "String" (Obj.repr ("Frame: ")))))))
 
-let () = info_cell := lazy (Obj.repr (((Obj.obj (java_new "String" (Obj.repr ("Info: \n"))))#getBytes ())))
+let () = info_cell := lazy (Obj.repr ((java_string_get_bytes (Obj.obj (java_new "String" (Obj.repr ("Info: \n")))))))
 
-let () = actions_cell := lazy (Obj.repr (((Obj.obj (java_new "String" (Obj.repr ("Actions: \n"))))#getBytes ())))
+let () = actions_cell := lazy (Obj.repr ((java_string_get_bytes (Obj.obj (java_new "String" (Obj.repr ("Actions: \n")))))))
 
 

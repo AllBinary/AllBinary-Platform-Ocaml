@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.collision.CollisionTypeFactory *)
 (* import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior *)
 
-class collidableRTSBehavior ((collidable : bool)) =
+class collidableRTSBehavior ((collidable_arg : bool)) =
   object (self)
-    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable) as super
+    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable_arg) as super
     
     
 
@@ -34,9 +34,9 @@ class collidableRTSBehavior ((collidable : bool)) =
         begin
         let collisionTypeFactory : CollisionTypeFactory.collisionTypeFactory ref = ref (((CollisionTypeFactory.getInstance ()) :> CollisionTypeFactory.collisionTypeFactory)) in ();
         let collisionType : CollisionType.collisionType ref = ref (((((Obj.magic collidableInterfaceCompositeInterface)#getCollidableInferface ())#getCollisionTypeWith ((Obj.magic ownerLayer))) :> CollisionType.collisionType)) in ();
-        if ((Obj.repr !collisionType) == (Obj.repr !collisionTypeFactory#pICKUP)) then begin
+        if ((Obj.repr !collisionType) == (Obj.repr (!collisionTypeFactory)#pICKUP)) then begin
             ()
-        end else if ((Obj.repr !collisionType) == (Obj.repr !collisionTypeFactory#cOLLISION)) then begin
+        end else if ((Obj.repr !collisionType) == (Obj.repr (!collisionTypeFactory)#cOLLISION)) then begin
             raise (Java_return (Obj.repr ((super#isCollision ((Obj.magic ownerLayer), (Obj.magic collidableInterfaceCompositeInterface))))))
         end else begin
             if ((((((Obj.magic collidableInterfaceCompositeInterface)#getX2 ()) <= ((Obj.magic ownerLayer)#getXP ())) || (((Obj.magic collidableInterfaceCompositeInterface)#getY2 ()) <= ((Obj.magic ownerLayer)#getYP ()))) || (((Obj.magic collidableInterfaceCompositeInterface)#getYP ()) >= ((Obj.magic ownerLayer)#getY2 ()))) || (((Obj.magic collidableInterfaceCompositeInterface)#getXP ()) >= ((Obj.magic ownerLayer)#getX2 ()))) then begin
@@ -56,9 +56,9 @@ class collidableRTSBehavior ((collidable : bool)) =
         begin
         let collisionTypeFactory : CollisionTypeFactory.collisionTypeFactory ref = ref (((CollisionTypeFactory.getInstance ()) :> CollisionTypeFactory.collisionTypeFactory)) in ();
         let collisionType : CollisionType.collisionType ref = ref (((((Obj.magic collidableInterfaceCompositeInterface)#getCollidableInferface ())#getCollisionTypeWith ((Obj.magic ownerLayer))) :> CollisionType.collisionType)) in ();
-        if ((Obj.repr !collisionType) == (Obj.repr !collisionTypeFactory#pICKUP)) then begin
+        if ((Obj.repr !collisionType) == (Obj.repr (!collisionTypeFactory)#pICKUP)) then begin
             ()
-        end else if ((Obj.repr !collisionType) == (Obj.repr !collisionTypeFactory#cOLLISION)) then begin
+        end else if ((Obj.repr !collisionType) == (Obj.repr (!collisionTypeFactory)#cOLLISION)) then begin
             ignore (super#collide ((Obj.magic ownerLayer), (Obj.magic collidableInterfaceCompositeInterface)))
         end else begin
             (self#collideNone ((Obj.magic ownerLayer), (Obj.magic collidableInterfaceCompositeInterface)))

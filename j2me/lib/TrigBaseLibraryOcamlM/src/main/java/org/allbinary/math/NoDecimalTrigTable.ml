@@ -112,15 +112,15 @@ class noDecimalTrigTable () =
             done
         end;
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Invalid Ratio: "));
-        ignore (!stringBuffer#appendlong (!ratio));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append ((PositionStrings.getInstance ())#dX_LABEL));
-        ignore (!stringBuffer#appendint (dx));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append ((PositionStrings.getInstance ())#dX_LABEL));
-        ignore (!stringBuffer#appendint (dy));
-        raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+        ignore ((!stringBuffer)#append ("Invalid Ratio: "));
+        ignore ((!stringBuffer)#appendlong (!ratio));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((PositionStrings.getInstance ())#dX_LABEL));
+        ignore ((!stringBuffer)#appendint (dx));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((PositionStrings.getInstance ())#dX_LABEL));
+        ignore ((!stringBuffer)#appendint (dy));
+        raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end
         with Java_return value -> Obj.obj value
     
@@ -130,7 +130,7 @@ class noDecimalTrigTable () =
         let mETHOD_NAME : string ref = ref ("antiTanDebug") in ();
         let tARGET_ANGLE : string ref = ref (" Targeting angle: ") in ();
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((((((!stringMaker#append ("screenX: "))#appendint (screenX))#append (" screenY: "))#appendint (screenY))#append (" targetX: "))#appendint (targetX))#append (" targetY: "))#appendint (targetY)))), (Obj.magic self), !mETHOD_NAME))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((((((!stringMaker)#append ("screenX: "))#appendint (screenX))#append (" screenY: "))#appendint (screenY))#append (" targetX: "))#appendint (targetX))#append (" targetY: "))#appendint (targetY)))), (Obj.magic self), !mETHOD_NAME))));
         let targetX2 : int ref = ref ((- targetX)) in ();
         let targetY2 : int ref = ref ((- targetY)) in ();
         let screenX2 : int ref = ref ((- screenX)) in ();
@@ -148,12 +148,12 @@ class noDecimalTrigTable () =
         let angleOfTarget : int ref = ref (0) in ();
         let angleFactory : AngleFactory.angleFactory ref = ref (((AngleFactory.getInstance ()) :> AngleFactory.angleFactory)) in ();
         let angle : Angle.angle ref = ref (((Obj.magic 0) :> Angle.angle)) in ();
-        for index = 0 to (Array.length !dx) - 1 do
-            for index2 = 0 to (Array.length !dy) - 1 do
+        for index = 0 to (Array.length (!dx)) - 1 do
+            for index2 = 0 to (Array.length (!dy)) - 1 do
                 angleOfTarget := (self#antiTan (!dx.(index), !dy.(index2)));
-                angle := (!angleFactory#getAt (!angleOfTarget));
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((((((((((!stringMaker#append ((CommonLabels.getInstance ())#iNDEX_LABEL))#appendint (index))#append (" index2: "))#appendint (index2))#append ((PositionStrings.getInstance ())#dX_LABEL))#appendint (!dx.(index)))#append ((PositionStrings.getInstance ())#dY_LABEL))#appendint (!dy.(index2)))#append (!tARGET_ANGLE))#appendshort (!angleOfTarget))#append ((CommonSeps.getInstance ())#eQUALS))#appendshort ((!angle#getValue ()))))), (Obj.magic self), !mETHOD_NAME))))
+                angle := ((!angleFactory)#getAt (!angleOfTarget));
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((((((((((!stringMaker)#append ((CommonLabels.getInstance ())#iNDEX_LABEL))#appendint (index))#append (" index2: "))#appendint (index2))#append ((PositionStrings.getInstance ())#dX_LABEL))#appendint (!dx.(index)))#append ((PositionStrings.getInstance ())#dY_LABEL))#appendint (!dy.(index2)))#append (!tARGET_ANGLE))#appendshort (!angleOfTarget))#append ((CommonSeps.getInstance ())#eQUALS))#appendshort (((!angle)#getValue ()))))), (Obj.magic self), !mETHOD_NAME))))
             done
         done;
         angleOfTarget := (self#antiTan (!dx.(0), !dy.(0)));

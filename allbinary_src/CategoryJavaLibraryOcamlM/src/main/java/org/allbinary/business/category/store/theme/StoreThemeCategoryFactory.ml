@@ -52,7 +52,7 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         (try
             let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new RootStoreThemeCategoryPropertiesFactory.rootStoreThemeCategoryPropertiesFactory (transformInfoInterface))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, !categoryPropertiesFactoryInterface, 0)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getRootInstance()", e))
             end;
@@ -65,7 +65,7 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         (try
             let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new RootStoreThemeCategoryPropertiesFactory.rootStoreThemeCategoryPropertiesFactory (transformInfoInterface))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, !categoryPropertiesFactoryInterface, 0)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getRootInstance()", e))
             end;
@@ -79,9 +79,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         begin
         (try
             let level : int ref = ref ((CategoryUtil.getPathLevel ((Obj.magic categoryAbPath)))) in ();
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new RootStoreThemeCategoryPropertiesFactory.rootStoreThemeCategoryPropertiesFactory (transformInfoInterface, (Obj.magic categoryAbPath)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (RootStoreThemeCategoryPropertiesFactory.new_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (Obj.magic (transformInfoInterface, (Obj.magic categoryAbPath))))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, !categoryPropertiesFactoryInterface, !level)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getRootInstance(String)", e))
             end;
@@ -94,11 +94,11 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         let node = Obj.repr node in
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new RootStoreThemeCategoryPropertiesFactory.rootStoreThemeCategoryPropertiesFactory (transformInfoInterface, (Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (RootStoreThemeCategoryPropertiesFactory.new_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_Node (Obj.magic (transformInfoInterface, (Obj.magic node))))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             let categoryPath : AbPath.abPath ref = ref (((new AbPath.abPath ((CategoryUtil.getNameFromNode ((Obj.magic node))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
             let level : int ref = ref ((CategoryUtil.getPathLevel (!categoryPath))) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, (Obj.magic node), !categoryPropertiesFactoryInterface, !level)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getRootInstance(node)", e))
             end;
@@ -110,9 +110,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
     method getInstance : 'return. string * int -> 'return = fun ((categoryPath : string), (level : int)) ->
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, !categoryPropertiesFactoryInterface, level)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
@@ -123,9 +123,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
     method getInstance_j2 : 'return. string * int -> 'return = fun ((categoryPath : string), (level : int)) ->
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, !categoryPropertiesFactoryInterface, level)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
@@ -136,9 +136,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
     method getInstance_j2_String_int : 'return. string * int -> 'return = fun ((categoryPath : string), (level : int)) ->
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, !categoryPropertiesFactoryInterface, level)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
@@ -152,9 +152,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         let parentCategoryInterface = Obj.repr parentCategoryInterface in
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, (Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface , String, int)", e))
             end;
@@ -167,9 +167,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         let parentCategoryInterface = Obj.repr parentCategoryInterface in
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryPath))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, (Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface , String, int)", e))
             end;
@@ -182,9 +182,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         let node = Obj.repr node in
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_Node ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, !categoryPropertiesFactoryInterface, level)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(Node, int)", e))
             end;
@@ -199,9 +199,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         let node = Obj.repr node in
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_Node ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, (Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, Node, int)", e))
             end;
@@ -213,9 +213,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
     method getInstance_j2_HashMap_int : 'return. java_hash_map * int -> 'return = fun ((categoryPropertiesHashMap : java_hash_map), (level : int)) ->
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPropertiesHashMap))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_HashMap (categoryPropertiesHashMap))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, !categoryPropertiesFactoryInterface, level)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(HashMap)", e))
             end;
@@ -229,9 +229,9 @@ class storeThemeCategoryFactory ((transformInfoInterface_arg : TransformInfoInte
         let parentCategoryInterface = Obj.repr parentCategoryInterface in
         begin
         (try
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPropertiesHashMap))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_HashMap (categoryPropertiesHashMap))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Obj.obj (java_new "StoreThemeCategory" (Obj.repr (transformInfoInterface, (Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, HashMap)", e))
             end;

@@ -42,7 +42,7 @@ class fullScreenUtil () =
         begin
         let mainFeatureFactory : MainFeatureFactory.mainFeatureFactory ref = ref (((MainFeatureFactory.getInstance ()) :> MainFeatureFactory.mainFeatureFactory)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (!features#isFeature (!mainFeatureFactory#fULL_SCREEN)) then begin
+        if ((!features)#isFeature ((!mainFeatureFactory)#fULL_SCREEN)) then begin
             ignore ((Obj.magic fullScreenInterface)#setFullScreenMode (true))
         end else begin
             ignore ((Obj.magic fullScreenInterface)#setFullScreenMode (false))
@@ -55,7 +55,7 @@ class fullScreenUtil () =
         begin
         let mainFeatureFactory : MainFeatureFactory.mainFeatureFactory ref = ref (((MainFeatureFactory.getInstance ()) :> MainFeatureFactory.mainFeatureFactory)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if ((!features#isFeature (!mainFeatureFactory#fULL_SCREEN)) <> isFullScreen) then begin
+        if (((!features)#isFeature ((!mainFeatureFactory)#fULL_SCREEN)) <> isFullScreen) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false

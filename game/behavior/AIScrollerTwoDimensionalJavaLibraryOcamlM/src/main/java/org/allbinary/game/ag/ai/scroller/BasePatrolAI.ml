@@ -41,9 +41,9 @@ let get_sPEED () = !sPEED
 let set_sPEED value' = sPEED := value'
 let () = java_register_static "BasePatrolAI.get_sPEED" (fun _ -> Obj.repr (get_sPEED ()))
 let () = java_register_static "BasePatrolAI.set_sPEED" (fun value' -> set_sPEED (Obj.obj value'); Obj.repr ())
-class basePatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class basePatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput)
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg)
     val mutable maxDistance : int = (Obj.magic 0)
     method maxDistance = maxDistance
     method set_maxDistance value' = maxDistance <- value'
@@ -72,15 +72,15 @@ class basePatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLa
     method updateTotalDistance () : unit =
         begin
         let velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface)) in ();
-        let velocityProperties : BasicVelocityProperties.basicVelocityProperties ref = ref (((!velocityInterfaceCompositeInterface#getVelocityProperties ()) :> BasicVelocityProperties.basicVelocityProperties)) in ();
-        xTotalDistance <- (xTotalDistance + ((!velocityProperties#getVelocityXBasicDecimalP ())#getScaled ()))
+        let velocityProperties : BasicVelocityProperties.basicVelocityProperties ref = ref ((((!velocityInterfaceCompositeInterface)#getVelocityProperties ()) :> BasicVelocityProperties.basicVelocityProperties)) in ();
+        xTotalDistance <- (xTotalDistance + (((!velocityProperties)#getVelocityXBasicDecimalP ())#getScaled ()))
         end [@@warning "-7"]
     
 
     method changeDirectionIfReachedPacingAreaMax () : unit =
         begin
         let mathUtil : MathUtil.mathUtil ref = ref (((MathUtil.getInstance ()) :> MathUtil.mathUtil)) in ();
-        let totalDistance : int ref = ref ((!mathUtil#abs (xTotalDistance))) in ();
+        let totalDistance : int ref = ref (((!mathUtil)#abs (xTotalDistance))) in ();
         if (!totalDistance > currentDistance) then begin
             (self#nextDirection ())
         end

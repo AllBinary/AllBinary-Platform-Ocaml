@@ -53,11 +53,11 @@ class inputAutomationServiceConsumer ((registryName_arg : string), bundleContext
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#pROCESS));
         let vector : BasicArrayList.basicArrayList ref = ref (((osgiServiceUtil#getServicesObjectVector ((self#getBundleContext ()), (self#getServiceReferences ()))) :> BasicArrayList.basicArrayList)) in ();
-        ignore ((Obj.magic logUtil)#putF ((("Processing " ^ java_string_of (Obj.repr ((!vector#size ())))) ^ " Services"), (Obj.magic self), commonStrings#pROCESS));
-        let size : int ref = ref ((!vector#size ())) in ();
+        ignore ((Obj.magic logUtil)#putF ((("Processing " ^ java_string_of (Obj.repr (((!vector)#size ())))) ^ " Services"), (Obj.magic self), commonStrings#pROCESS));
+        let size : int ref = ref (((!vector)#size ())) in ();
         let osgiServiceInterface : OSGIServiceInterface.oSGIServiceInterface ref = ref (((Obj.magic 0) :> OSGIServiceInterface.oSGIServiceInterface)) in ();
         for index = 0 to !size - 1 do
-            osgiServiceInterface := (Obj.magic (!vector#get (index)));
+            osgiServiceInterface := (Obj.magic ((!vector)#get (index)));
             if (not ((self#getOsgiServiceVisitorInterface ())#visit (!osgiServiceInterface))) then begin
                 raise (Failure (("Unable to process service: " ^ java_string_of (Obj.repr (!osgiServiceInterface)))))
             end

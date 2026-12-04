@@ -50,7 +50,7 @@ let () = java_register_static "LoggingInitInfo.set_hasRead" (fun value' -> set_h
 
 let getDoc : 'return. unit -> 'return = fun () ->
         begin
-        let path : string ref = ref ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ java_string_of (Obj.repr (pACKAGE)))) in ();
+        let path : string ref = ref (((URLGLOBALS.getWebappPath ()) ^ java_string_of (Obj.repr (pACKAGE)))) in ();
         let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (!path, iNITFILENAME)) :> AbPath.abPath)) in ();
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_InputStream ((new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic !file))))))) in ();
@@ -61,7 +61,7 @@ and write () : unit =
         begin
         (try
             hasRead := false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end
@@ -90,7 +90,7 @@ class loggingInitInfo () =
         begin
         (try
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end
@@ -107,7 +107,7 @@ class loggingInitInfo () =
         (try
             let document : Obj.t ref = ref ((Obj.repr (getDoc ()))) in ();
             (XmlDocumentHelper.toString ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             "Error"
         end)
         end
@@ -124,17 +124,17 @@ let rec read () : unit =
         begin
         (try
             let document : Obj.t ref = ref ((Obj.repr (getDoc ()))) in ();
-            let logConfigsNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((LogConfigsData.getInstance ())#nAME)))) in ();
-            let logConfigsNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !logConfigsNodeList)#item (0)))) in ();
-            let logConfigNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((LogConfigData.getInstance ())#nAME, ((Obj.magic !logConfigsNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            let logConfigsNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!document))#getElementsByTagName ((LogConfigsData.getInstance ())#nAME)))) in ();
+            let logConfigsNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!logConfigsNodeList))#item (0)))) in ();
+            let logConfigNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((LogConfigData.getInstance ())#nAME, ((Obj.magic (!logConfigsNode))#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             logConfigInfoList := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-            let size : int ref = ref ((!logConfigNodeVector#size ())) in ();
+            let size : int ref = ref (((!logConfigNodeVector)#size ())) in ();
             for i = 0 to !size - 1 do
-                let node : Obj.t ref = ref ((Obj.repr (Obj.magic (!logConfigNodeVector#get (i))))) in ();
+                let node : Obj.t ref = ref ((Obj.repr (Obj.magic ((!logConfigNodeVector)#get (i))))) in ();
                 let logConfigInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "LogConfig" (Obj.repr ((Obj.magic !node))))))) in ();
                 ignore (!logConfigInfoList#add ((Obj.magic !logConfigInfo)))
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end
@@ -163,9 +163,9 @@ and getTypeNameList : 'return. unit -> 'return = fun () ->
         let size : int ref = ref ((!logConfigInfoList#size ())) in ();
         for index = 0 to !size - 1 do
             let logConfigInfo : Obj.t ref = ref ((Obj.repr (Obj.magic !logConfigInfoList#objectArray.(index)))) in ();
-            let logTypeVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic !logConfigInfo)#getTypeVector ()) :> BasicArrayList.basicArrayList)) in ();
-            if ((Obj.magic !logConfigInfo)#isEnabled ()) then begin
-                ignore (!allLogTypeVector#addAllList (!logTypeVector))
+            let logTypeVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!logConfigInfo))#getTypeVector ()) :> BasicArrayList.basicArrayList)) in ();
+            if ((Obj.magic (!logConfigInfo))#isEnabled ()) then begin
+                ignore ((!allLogTypeVector)#addAllList (!logTypeVector))
             end
         done;
         (Obj.magic (!allLogTypeVector))
@@ -178,9 +178,9 @@ and getTypeList : 'return. unit -> 'return = fun () ->
         let size : int ref = ref ((!logConfigInfoList#size ())) in ();
         for index = 0 to !size - 1 do
             let logConfigInfo : Obj.t ref = ref ((Obj.repr (Obj.magic !logConfigInfoList#objectArray.(index)))) in ();
-            let logTypeVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic !logConfigInfo)#getTypeVector ()) :> BasicArrayList.basicArrayList)) in ();
-            if ((Obj.magic !logConfigInfo)#isEnabled ()) then begin
-                ignore (!allLogTypeVector#addAllList (!logTypeVector))
+            let logTypeVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!logConfigInfo))#getTypeVector ()) :> BasicArrayList.basicArrayList)) in ();
+            if ((Obj.magic (!logConfigInfo))#isEnabled ()) then begin
+                ignore ((!allLogTypeVector)#addAllList (!logTypeVector))
             end
         done;
         (Obj.magic (!allLogTypeVector))

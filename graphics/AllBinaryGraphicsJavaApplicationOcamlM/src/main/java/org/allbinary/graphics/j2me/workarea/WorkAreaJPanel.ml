@@ -56,6 +56,7 @@ let getDocument : 'return. unit -> 'return = fun () ->
         end
 
 let () = java_register_static "WorkAreaJPanel.getDocument" (fun arguments -> Obj.repr (getDocument (Obj.obj arguments)))
+let jskip_workAreaJPanel : bool ref = ref false
 class workAreaJPanel (workAreaDom, dimension) =
   object (self)
     inherit JPanel.jPanel () as super
@@ -101,33 +102,33 @@ class workAreaJPanel (workAreaDom, dimension) =
         let gridBagLayout : Obj.t ref = ref ((Obj.repr (new GridBagLayout.gridBagLayout ()))) in ();
         let gridBagConstraints : Obj.t ref = ref ((Obj.repr (new GridBagConstraints.gridBagConstraints ()))) in ();
         ignore ((Obj.magic innerJPanel)#setLayout ((Obj.magic !gridBagLayout)));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridx (0));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridy (0));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridwidth (1));
-        ignore ((Obj.magic !gridBagConstraints)#set_fill ((GridBagConstraints.get_bOTH ())));
-        ignore ((Obj.magic !gridBagConstraints)#set_weightx (.05));
-        ignore ((Obj.magic !gridBagConstraints)#set_weighty (.05));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridx (0));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridy (0));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridwidth (1));
+        ignore ((Obj.magic (!gridBagConstraints))#set_fill ((GridBagConstraints.get_bOTH ())));
+        ignore ((Obj.magic (!gridBagConstraints))#set_weightx (.05));
+        ignore ((Obj.magic (!gridBagConstraints))#set_weighty (.05));
         let toolJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "ToolJPanel" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !gridBagLayout)#setConstraints ((Obj.magic !toolJPanel), (Obj.magic !gridBagConstraints)));
+        ignore ((Obj.magic (!gridBagLayout))#setConstraints ((Obj.magic !toolJPanel), (Obj.magic !gridBagConstraints)));
         ignore ((Obj.magic innerJPanel)#add ((Obj.magic !toolJPanel)));
         gridBagConstraints := Obj.repr ((new GridBagConstraints.gridBagConstraints ()));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridx (1));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridy (0));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridwidth (6));
-        ignore ((Obj.magic !gridBagConstraints)#set_fill ((GridBagConstraints.get_bOTH ())));
-        ignore ((Obj.magic !gridBagConstraints)#set_weightx (1));
-        ignore ((Obj.magic !gridBagConstraints)#set_weighty (1));
-        ignore ((Obj.magic !gridBagLayout)#setConstraints ((Obj.magic canvasHolderJPanel), (Obj.magic !gridBagConstraints)));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridx (1));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridy (0));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridwidth (6));
+        ignore ((Obj.magic (!gridBagConstraints))#set_fill ((GridBagConstraints.get_bOTH ())));
+        ignore ((Obj.magic (!gridBagConstraints))#set_weightx (1));
+        ignore ((Obj.magic (!gridBagConstraints))#set_weighty (1));
+        ignore ((Obj.magic (!gridBagLayout))#setConstraints ((Obj.magic canvasHolderJPanel), (Obj.magic !gridBagConstraints)));
         ignore ((Obj.magic innerJPanel)#add ((Obj.magic canvasHolderJPanel)));
         gridBagConstraints := Obj.repr ((new GridBagConstraints.gridBagConstraints ()));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridx (8));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridy (0));
-        ignore ((Obj.magic !gridBagConstraints)#set_gridwidth ((GridBagConstraints.get_rEMAINDER ())));
-        ignore ((Obj.magic !gridBagConstraints)#set_fill ((GridBagConstraints.get_bOTH ())));
-        ignore ((Obj.magic !gridBagConstraints)#set_weightx (.1));
-        ignore ((Obj.magic !gridBagConstraints)#set_weighty (.1));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridx (8));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridy (0));
+        ignore ((Obj.magic (!gridBagConstraints))#set_gridwidth ((GridBagConstraints.get_rEMAINDER ())));
+        ignore ((Obj.magic (!gridBagConstraints))#set_fill ((GridBagConstraints.get_bOTH ())));
+        ignore ((Obj.magic (!gridBagConstraints))#set_weightx (.1));
+        ignore ((Obj.magic (!gridBagConstraints))#set_weighty (.1));
         propertiesJPanel <- (new PropertiesJPanel.propertiesJPanel ());
-        ignore ((Obj.magic !gridBagLayout)#setConstraints (propertiesJPanel, (Obj.magic !gridBagConstraints)));
+        ignore ((Obj.magic (!gridBagLayout))#setConstraints (propertiesJPanel, (Obj.magic !gridBagConstraints)));
         ignore ((Obj.magic innerJPanel)#add (propertiesJPanel));
         ignore (MyCanvasEventService.addListener ((Obj.magic (Obj.magic self))))
         end [@@warning "-7-20"]
@@ -139,7 +140,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         let size : int ref = ref ((canvasJPanelList#size ())) in ();
         for index = 0 to !size - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
-            ignore (!canvasJPanelHashMap#put (((Obj.magic !canvasJPanel)#getTreeNode ()), (Obj.obj (java_new "Integer" (Obj.repr (index))))))
+            ignore ((!canvasJPanelHashMap)#put (((Obj.magic (!canvasJPanel))#getTreeNode ()), (Obj.obj (java_new "Integer" (Obj.repr (index))))))
         done;
         (!canvasJPanelHashMap :> java_hash_map)
         end [@@warning "-7"]
@@ -199,7 +200,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         if (((Obj.magic canvasHolderJPanel)#getComponentCount ()) == 1) then begin
             let component : Obj.t ref = ref ((Obj.repr ((Obj.magic canvasHolderJPanel)#getComponent (0)))) in ();
             if ((Obj.magic !component) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !component)#repaint ())
+                ignore ((Obj.magic (!component))#repaint ())
             end
         end
         end [@@warning "-7"]
@@ -210,7 +211,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         if (((Obj.magic canvasHolderJPanel)#getComponentCount ()) == 1) then begin
             let component : Obj.t ref = ref ((Obj.repr ((Obj.magic canvasHolderJPanel)#getComponent (0)))) in ();
             if ((Obj.magic !component) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !component)#repaint ())
+                ignore ((Obj.magic (!component))#repaint ())
             end
         end
         end [@@warning "-7"]
@@ -221,7 +222,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         let size : int ref = ref ((canvasJPanelList#size ())) in ();
         for index = 0 to !size - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
-            ignore (((Obj.magic !canvasJPanel)#getGrid ())#setZoom (((((Obj.magic !canvasJPanel)#getGrid ())#getZoom ()) + factor)))
+            ignore (((Obj.magic (!canvasJPanel))#getGrid ())#setZoom (((((Obj.magic (!canvasJPanel))#getGrid ())#getZoom ()) + factor)))
         done
         end [@@warning "-7"]
     
@@ -246,10 +247,10 @@ class workAreaJPanel (workAreaDom, dimension) =
         let treeNode = Obj.repr treeNode in
         begin
         let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
-        if (!canvasJPanelHashMap#containsKey ((Obj.magic treeNode))) then begin
-            let frameInteger : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get ((Obj.magic treeNode))))) in ();
-            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (!frameInteger))))) in ();
-            (self#initDuplicate (((Obj.magic !canvasJPanel)#duplicate_j0 ())))
+        if ((!canvasJPanelHashMap)#containsKey ((Obj.magic treeNode))) then begin
+            let frameInteger : int ref = ref ((Obj.magic ((!canvasJPanelHashMap)#get ((Obj.magic treeNode))))) in ();
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get ((!frameInteger)))))) in ();
+            (self#initDuplicate (((Obj.magic (!canvasJPanel))#duplicate_j0 ())))
         end
         end [@@warning "-7-20"]
 
@@ -257,10 +258,10 @@ class workAreaJPanel (workAreaDom, dimension) =
         let treeNode = Obj.repr treeNode in
         begin
         let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
-        if (!canvasJPanelHashMap#containsKey ((Obj.magic treeNode))) then begin
-            let frameInteger : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get ((Obj.magic treeNode))))) in ();
-            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (!frameInteger))))) in ();
-            (self#initDuplicate (((Obj.magic !canvasJPanel)#duplicate_j0 ())))
+        if ((!canvasJPanelHashMap)#containsKey ((Obj.magic treeNode))) then begin
+            let frameInteger : int ref = ref ((Obj.magic ((!canvasJPanelHashMap)#get ((Obj.magic treeNode))))) in ();
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get ((!frameInteger)))))) in ();
+            (self#initDuplicate (((Obj.magic (!canvasJPanel))#duplicate_j0 ())))
         end
         end [@@warning "-7-20"]
     
@@ -270,8 +271,8 @@ class workAreaJPanel (workAreaDom, dimension) =
         let incrementAngle : int ref = ref (((totalAngle / increments))) in ();
         for index = 1 to increments - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate_j0 ()))) in ();
-            ignore ((Obj.magic !newCanvasJPanel)#setAngle ((!incrementAngle * index)));
+            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic (!canvasJPanel))#duplicate_j0 ()))) in ();
+            ignore ((Obj.magic (!newCanvasJPanel))#setAngle ((!incrementAngle * index)));
             (self#initDuplicate ((Obj.magic !newCanvasJPanel)))
         done
         end [@@warning "-7"]
@@ -280,7 +281,7 @@ class workAreaJPanel (workAreaDom, dimension) =
     method explodeAll () : unit =
         begin
         let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-        ignore ((Obj.magic !canvasJPanel)#explodeAll ())
+        ignore ((Obj.magic (!canvasJPanel))#explodeAll ())
         end [@@warning "-7"]
     
 
@@ -288,8 +289,8 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         for index = 1 to numberOfFrames - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate_j0 ()))) in ();
-            ignore ((Obj.magic !newCanvasJPanel)#explode ((index + 1), explodeType));
+            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic (!canvasJPanel))#duplicate_j0 ()))) in ();
+            ignore ((Obj.magic (!newCanvasJPanel))#explode ((index + 1), explodeType));
             (self#initDuplicate ((Obj.magic !newCanvasJPanel)))
         done
         end [@@warning "-7"]
@@ -298,8 +299,8 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         for index = 1 to numberOfFrames - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate_j0 ()))) in ();
-            ignore ((Obj.magic !newCanvasJPanel)#explode ((index + 1), explodeType));
+            let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic (!canvasJPanel))#duplicate_j0 ()))) in ();
+            ignore ((Obj.magic (!newCanvasJPanel))#explode ((index + 1), explodeType));
             (self#initDuplicate ((Obj.magic !newCanvasJPanel)))
         done
         end [@@warning "-7"]
@@ -308,8 +309,8 @@ class workAreaJPanel (workAreaDom, dimension) =
     method autoMirror () : unit =
         begin
         let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-        let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasJPanel)#duplicate_j0 ()))) in ();
-        ignore ((Obj.magic !newCanvasJPanel)#mirror ());
+        let newCanvasJPanel : Obj.t ref = ref ((Obj.repr ((Obj.magic (!canvasJPanel))#duplicate_j0 ()))) in ();
+        ignore ((Obj.magic (!newCanvasJPanel))#mirror ());
         (self#initDuplicate ((Obj.magic !newCanvasJPanel)))
         end [@@warning "-7"]
     
@@ -322,9 +323,9 @@ class workAreaJPanel (workAreaDom, dimension) =
                 ignore ((Obj.magic canvasHolderJPanel)#removeAll ());
                 ignore ((Obj.magic canvasHolderJPanel)#add ((Obj.magic !canvasJPanel)));
                 selectedFrame <- index;
-                ignore ((Obj.magic !canvasJPanel)#changed ());
+                ignore ((Obj.magic (!canvasJPanel))#changed ());
                 ignore ((Obj.magic canvasHolderJPanel)#repaint ());
-                ignore ((Obj.magic !canvasJPanel)#repaint ())
+                ignore ((Obj.magic (!canvasJPanel))#repaint ())
             end
         end
         end [@@warning "-7"]
@@ -337,9 +338,9 @@ class workAreaJPanel (workAreaDom, dimension) =
                 ignore ((Obj.magic canvasHolderJPanel)#removeAll ());
                 ignore ((Obj.magic canvasHolderJPanel)#add ((Obj.magic !canvasJPanel)));
                 selectedFrame <- index;
-                ignore ((Obj.magic !canvasJPanel)#changed ());
+                ignore ((Obj.magic (!canvasJPanel))#changed ());
                 ignore ((Obj.magic canvasHolderJPanel)#repaint ());
-                ignore ((Obj.magic !canvasJPanel)#repaint ())
+                ignore ((Obj.magic (!canvasJPanel))#repaint ())
             end
         end
         end [@@warning "-7"]
@@ -349,9 +350,9 @@ class workAreaJPanel (workAreaDom, dimension) =
         let treeNode = Obj.repr treeNode in
         begin
         let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
-        let frameInteger : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get ((Obj.magic treeNode))))) in ();
+        let frameInteger : int ref = ref ((Obj.magic ((!canvasJPanelHashMap)#get ((Obj.magic treeNode))))) in ();
         if (!frameInteger != (Obj.magic 0)) then begin
-            (self#select_j1 (!frameInteger))
+            (self#select_j1_int ((!frameInteger)))
         end
         end [@@warning "-7-20"]
     
@@ -362,15 +363,15 @@ class workAreaJPanel (workAreaDom, dimension) =
         let workAreaNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createElement ((WorkAreaDom.get_wORKAREA ()))))) in ();
         let nameNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createElement ((WorkAreaDom.get_nAME ()))))) in ();
         let nameTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createTextNode (name)))) in ();
-        ignore ((Obj.magic !nameNode)#appendChild ((Obj.magic !nameTextNode)));
+        ignore ((Obj.magic (!nameNode))#appendChild ((Obj.magic !nameTextNode)));
         let framesNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createElement ((WorkAreaDom.get_fRAMES ()))))) in ();
         let size : int ref = ref ((canvasJPanelList#size ())) in ();
         for index = 0 to !size - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
-            ignore ((Obj.magic !framesNode)#appendChild (((Obj.magic !canvasJPanel)#toDom ())))
+            ignore ((Obj.magic (!framesNode))#appendChild (((Obj.magic (!canvasJPanel))#toDom ())))
         done;
-        ignore ((Obj.magic !workAreaNode)#appendChild ((Obj.magic !nameNode)));
-        ignore ((Obj.magic !workAreaNode)#appendChild ((Obj.magic !framesNode)));
+        ignore ((Obj.magic (!workAreaNode))#appendChild ((Obj.magic !nameNode)));
+        ignore ((Obj.magic (!workAreaNode))#appendChild ((Obj.magic !framesNode)));
         ignore ((Obj.magic !document)#appendChild ((Obj.magic !workAreaNode)));
         (Obj.magic ((Obj.magic !document)))
         end [@@warning "-7"]
@@ -449,11 +450,11 @@ class workAreaJPanel (workAreaDom, dimension) =
         let evt = Obj.repr evt in
         begin
         let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
-        if (!canvasJPanelHashMap#containsKey (((Obj.magic evt)#getTreeNode ()))) then begin
+        if ((!canvasJPanelHashMap)#containsKey (((Obj.magic evt)#getTreeNode ()))) then begin
             ignore ((Obj.magic canvasHolderJPanel)#removeAll ());
-            let frameInt : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get (((Obj.magic evt)#getTreeNode ()))))) in ();
-            ignore (canvasJPanelList#remove (!frameInt));
-            (self#select_j1 (!frameInt))
+            let frameInt : int ref = ref ((Obj.magic ((!canvasJPanelHashMap)#get (((Obj.magic evt)#getTreeNode ()))))) in ();
+            ignore (canvasJPanelList#remove ((!frameInt)));
+            (self#select_j1_int ((!frameInt)))
         end
         end [@@warning "-7-20"]
     
@@ -478,11 +479,11 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
         let treeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic evt)#getTreeNode ()))) in ();
-        let frameInt : int ref = ref ((Obj.magic (!canvasJPanelHashMap#get (((Obj.magic evt)#getTreeNode ()))))) in ();
-        let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (!frameInt))))) in ();
+        let frameInt : int ref = ref ((Obj.magic ((!canvasJPanelHashMap)#get (((Obj.magic evt)#getTreeNode ()))))) in ();
+        let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get ((!frameInt)))))) in ();
         if ((Obj.magic !canvasJPanel) != (Obj.magic 0)) then begin
-            ignore ((Obj.magic !canvasJPanel)#addAngle (((Obj.magic evt)#getAngle ())));
-            (self#select_j1 (!frameInt))
+            ignore ((Obj.magic (!canvasJPanel))#addAngle (((Obj.magic evt)#getAngle ())));
+            (self#select_j1_int ((!frameInt)))
         end;
         ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Canvas Rotated"))
         end [@@warning "-7-20"]
@@ -503,13 +504,13 @@ class workAreaJPanel (workAreaDom, dimension) =
     method center () : unit =
         begin
         let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-        ignore ((Obj.magic !canvasJPanel)#center ())
+        ignore ((Obj.magic (!canvasJPanel))#center ())
         end [@@warning "-7"]
 
     method center_j0 () : unit =
         begin
         let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCurrentFrame ())))) in ();
-        ignore ((Obj.magic !canvasJPanel)#center ())
+        ignore ((Obj.magic (!canvasJPanel))#center ())
         end [@@warning "-7"]
     
 
@@ -537,13 +538,14 @@ class workAreaJPanel (workAreaDom, dimension) =
                 end;
                 ignore (Unix.sleepf (Float.of_int (250) /. 1000.0))
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ()
         end)
         end [@@warning "-7"]
 
     initializer
       begin
+        let jskip = !jskip_workAreaJPanel in jskip_workAreaJPanel := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         canvasJPanelList <- ((Obj.magic 0) :> java_vector);
         canvasHolderJPanel <- (Obj.repr (Obj.magic 0));
@@ -554,29 +556,65 @@ class workAreaJPanel (workAreaDom, dimension) =
         isPlaying <- false;
         innerJPanel <- (Obj.repr (Obj.magic 0));
         ();
+        if not jskip then begin ();
         (try
             (self#initComponents ());
             name <- (workAreaDom#getName ());
             (self#initMyComponents (dimension));
             let canvasNodeList : BasicArrayList.basicArrayList ref = ref (((workAreaDom#getCanvasNodes ()) :> BasicArrayList.basicArrayList)) in ();
-            let numberOfFrames : int ref = ref ((!canvasNodeList#size ())) in ();
+            let numberOfFrames : int ref = ref (((!canvasNodeList)#size ())) in ();
             for index = 0 to !numberOfFrames - 1 do
-                let node : Obj.t ref = ref ((Obj.repr (Obj.magic (!canvasNodeList#get (index))))) in ();
+                let node : Obj.t ref = ref ((Obj.repr (Obj.magic ((!canvasNodeList)#get (index))))) in ();
                 let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CanvasJPanel" (Obj.repr ((Obj.magic workAreaJTreeJPanel), (self#getSize ()), (Obj.obj (java_new "CanvasDom" (Obj.repr ((Obj.magic !node))))))))))) in ();
                 ignore (canvasJPanelList#add ((Obj.magic !canvasJPanel)))
             done;
             selectedFrame <- 0;
             ignore ((Obj.magic canvasHolderJPanel)#add ((Obj.magic (self#getCurrentFrame ()))));
             ignore (propertiesJPanel#set ((Obj.magic workAreaJTreeJPanel)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if (LOGGING.contains ((LOGGING.get_lOADINGERROR ()))) then begin
                 ignore ((Obj.magic logUtil)#put ("Constructor Error", (Obj.magic self), "WorkAreaJPanel", e))
             end;
             raise e
         end)
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_workAreaJPanel_4 (jself : Obj.t) ((name_arg : string), dimension, (x : int), (y : int)) : unit =
+  let self : workAreaJPanel = Obj.magic jself in
+        (try
+            (self#initComponents ());
+            self#set_name (name_arg);
+            (self#initMyComponents (dimension));
+            self#set_workAreaJTreeJPanel ((new WorkAreaJTreeJPanel.workAreaJTreeJPanel (self#name)));
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CanvasJPanel:4" (Obj.repr ((Obj.magic self#workAreaJTreeJPanel), (self#getSize ()), x, y)))))) in ();
+            ignore (self#canvasJPanelList#add ((Obj.magic !canvasJPanel)));
+            self#set_selectedFrame (0);
+            ignore (self#propertiesJPanel#set ((Obj.magic self#workAreaJTreeJPanel)));
+            ignore ((Obj.magic self#canvasHolderJPanel)#add ((Obj.magic (Obj.magic !canvasJPanel))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            raise e
+        end);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "WorkAreaJPanel" (fun arguments -> Obj.repr (new workAreaJPanel (Obj.obj arguments)))
+let new_workAreaJPanel_4 ((name_arg : string), dimension, (x : int), (y : int)) =
+  jskip_workAreaJPanel := true;
+  let self = new workAreaJPanel ((Obj.magic 0), (Obj.magic dimension)) in
+        (try
+            (self#initComponents ());
+            self#set_name (name_arg);
+            (self#initMyComponents (dimension));
+            self#set_workAreaJTreeJPanel ((new WorkAreaJTreeJPanel.workAreaJTreeJPanel (self#name)));
+            let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CanvasJPanel:4" (Obj.repr ((Obj.magic self#workAreaJTreeJPanel), (self#getSize ()), x, y)))))) in ();
+            ignore (self#canvasJPanelList#add ((Obj.magic !canvasJPanel)));
+            self#set_selectedFrame (0);
+            ignore (self#propertiesJPanel#set ((Obj.magic self#workAreaJTreeJPanel)));
+            ignore ((Obj.magic self#canvasHolderJPanel)#add ((Obj.magic (Obj.magic !canvasJPanel))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            raise e
+        end);
+  self [@@warning "-26-27"]
+let () = java_register_constructor "WorkAreaJPanel:4" (fun arguments -> Obj.repr (new_workAreaJPanel_4 (Obj.obj arguments)))
 
 

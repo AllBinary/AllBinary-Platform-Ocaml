@@ -47,10 +47,10 @@ class zipFileUtil () =
         begin
         (try
             let zipFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (outFilename)))))) in ();
-            if ((Obj.magic !zipFile)#exists ()) then begin
-                ignore ((Obj.magic !zipFile)#delete ())
+            if ((Obj.magic (!zipFile))#exists ()) then begin
+                ignore ((Obj.magic (!zipFile))#delete ())
             end;
-            ignore ((Obj.magic !zipFile)#createNewFile ());
+            ignore ((Obj.magic (!zipFile))#createNewFile ());
             let outputStream : Obj.t ref = ref ((Obj.repr (new ZipOutputStream.zipOutputStream ((Obj.magic (java_call_static "AbFileOutputStream.createFromAbFile" (Obj.repr ((Obj.magic !zipFile))))))))) in ();
             let streamUtil : StreamUtil.streamUtil ref = ref (((StreamUtil.getInstance ()) :> StreamUtil.streamUtil)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -60,28 +60,28 @@ class zipFileUtil () =
             let current : int ref = ref (0) in ();
             for i = 0 to !size - 1 do
                 let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic fileBasicArrayList)#get (i))))) in ();
-                if ((Obj.magic !file)#isDirectory ()) then begin
+                if ((Obj.magic (!file))#isDirectory ()) then begin
                     ()
-                end else if ((Obj.magic !file)#isFile ()) then begin
-                    ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                    ignore (!stringBuffer#appendint (!current));
-                    ignore (!stringBuffer#append (" Creating Zip File Entry: "));
-                    ignore (!stringBuffer#append (((Obj.magic !file)#getPath ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "create()"));
+                end else if ((Obj.magic (!file))#isFile ()) then begin
+                    ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                    ignore ((!stringBuffer)#appendint (!current));
+                    ignore ((!stringBuffer)#append (" Creating Zip File Entry: "));
+                    ignore ((!stringBuffer)#append (((Obj.magic (!file))#getPath ())));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "create()"));
                     (try
                         fileInputStream := Obj.repr ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic !file))))));
-                        ignore ((Obj.magic !outputStream)#putNextEntry ((new ZipEntry.zipEntry (((Obj.magic !file)#getPath ())))));
-                        ignore (!streamUtil#get ((Obj.magic !fileInputStream), (Obj.magic !outputStream), !byteArray));
-                        ignore ((Obj.magic !outputStream)#closeEntry ());
-                        ignore (!streamUtil#close ((Obj.magic !fileInputStream)))
-                    with e -> begin
-                        ignore ((Obj.magic logUtil)#putF (("Skipping File (Probably Local): " ^ java_string_of (Obj.repr (((Obj.magic !file)#getPath ())))), (Obj.magic self), "create()"))
+                        ignore ((Obj.magic (!outputStream))#putNextEntry ((new ZipEntry.zipEntry (((Obj.magic (!file))#getPath ())))));
+                        ignore ((!streamUtil)#get ((Obj.magic !fileInputStream), (Obj.magic !outputStream), !byteArray));
+                        ignore ((Obj.magic (!outputStream))#closeEntry ());
+                        ignore ((!streamUtil)#close ((Obj.magic !fileInputStream)))
+                    with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                        ignore ((Obj.magic logUtil)#putF (("Skipping File (Probably Local): " ^ java_string_of (Obj.repr (((Obj.magic (!file))#getPath ())))), (Obj.magic self), "create()"))
                     end)
                 end;
                 current := !current + 1
             done;
-            ignore (!streamUtil#close ((Obj.magic !outputStream)))
-        with e -> begin
+            ignore ((!streamUtil)#close ((Obj.magic !outputStream)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "create", e))
         end)
         end [@@warning "-20"]
@@ -99,26 +99,26 @@ class zipFileUtil () =
             let zipEntry : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let fileUtil : FileUtil.fileUtil ref = ref (((FileUtil.getInstance ()) :> FileUtil.fileUtil)) in ();
-            while (((zipEntry := Obj.repr (((Obj.magic !inputStream)#getNextEntry ())); (Obj.magic !zipEntry))) != (Obj.magic 0)) do
-                let entryName : string ref = ref (((Obj.magic !zipEntry)#getName ())) in ();
-                if ((Obj.magic !zipEntry)#isDirectory ()) then begin
+            while (((zipEntry := Obj.repr (((Obj.magic (!inputStream))#getNextEntry ())); (Obj.magic !zipEntry))) != (Obj.magic 0)) do
+                let entryName : string ref = ref (((Obj.magic (!zipEntry))#getName ())) in ();
+                if ((Obj.magic (!zipEntry))#isDirectory ()) then begin
                     ()
                 end else begin
                     let entryFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((path ^ !entryName))))))) in ();
-                    ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                    ignore (!stringBuffer#append ("ZipEntry Name: "));
-                    ignore (!stringBuffer#append (!entryName));
-                    ignore (!stringBuffer#append (" isFile: "));
-                    ignore (!stringBuffer#appendboolean (((Obj.magic !entryFile)#isFile ())));
-                    ignore (!stringBuffer#append (" isDirectory: "));
-                    ignore (!stringBuffer#appendboolean (((Obj.magic !entryFile)#isDirectory ())));
-                    ignore (!stringBuffer#append (" getParent: "));
-                    ignore (!stringBuffer#append (((Obj.magic !entryFile)#getParent ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "unzip"));
+                    ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                    ignore ((!stringBuffer)#append ("ZipEntry Name: "));
+                    ignore ((!stringBuffer)#append (!entryName));
+                    ignore ((!stringBuffer)#append (" isFile: "));
+                    ignore ((!stringBuffer)#appendboolean (((Obj.magic (!entryFile))#isFile ())));
+                    ignore ((!stringBuffer)#append (" isDirectory: "));
+                    ignore ((!stringBuffer)#appendboolean (((Obj.magic (!entryFile))#isDirectory ())));
+                    ignore ((!stringBuffer)#append (" getParent: "));
+                    ignore ((!stringBuffer)#append (((Obj.magic (!entryFile))#getParent ())));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "unzip"));
                     let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !entryFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
-                    ignore (!fileUtil#write_j3 ((Obj.magic !inputStream), !dataOutputStream, !buffer))
+                    ignore ((!fileUtil)#write_j3 ((Obj.magic !inputStream), !dataOutputStream, !buffer))
                 end;
-                ignore ((Obj.magic !inputStream)#closeEntry ())
+                ignore ((Obj.magic (!inputStream))#closeEntry ())
             done
         with exception_value -> raise exception_value))
         end [@@warning "-20"]

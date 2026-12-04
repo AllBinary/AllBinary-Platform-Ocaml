@@ -69,12 +69,12 @@ class rTSLayerUtil () =
         begin
         ignore ((Obj.magic rtsLayer)#setLevel ((((Obj.magic rtsLayer)#getLevel ()) - 1)));
         let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic rtsLayer)#getPartInterfaceArray ())) in ();
-        let size : int ref = ref ((Array.length !partInterfaceArray)) in ();
+        let size : int ref = ref ((Array.length (!partInterfaceArray))) in ();
         let partInterface : BasicWeaponPart.basicWeaponPart ref = ref (((Obj.magic 0) :> BasicWeaponPart.basicWeaponPart)) in ();
         let index : int ref = ref (!size) in ();
         while ((index := !index - 1; !index) >= 0) do
             partInterface := (Obj.magic !partInterfaceArray.(!index));
-            ignore (!partInterface#setWeaponProperties ((self#createWeaponProperties ((!partInterface#getWeaponProperties ()), ((Obj.magic rtsLayer)#getLevel ()), (((Obj.magic rtsLayer)#getLevel ()) + 1)))))
+            ignore ((!partInterface)#setWeaponProperties ((self#createWeaponProperties (((!partInterface)#getWeaponProperties ()), ((Obj.magic rtsLayer)#getLevel ()), (((Obj.magic rtsLayer)#getLevel ()) + 1)))))
         done;
         ignore ((Obj.magic rtsLayer)#select ())
         end [@@warning "-20"]
@@ -85,12 +85,12 @@ class rTSLayerUtil () =
         begin
         ignore ((Obj.magic rtsLayer)#setLevel ((((Obj.magic rtsLayer)#getLevel ()) + 1)));
         let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic rtsLayer)#getPartInterfaceArray ())) in ();
-        let size : int ref = ref ((Array.length !partInterfaceArray)) in ();
+        let size : int ref = ref ((Array.length (!partInterfaceArray))) in ();
         let partInterface : BasicWeaponPart.basicWeaponPart ref = ref (((Obj.magic 0) :> BasicWeaponPart.basicWeaponPart)) in ();
         let index : int ref = ref (!size) in ();
         while ((index := !index - 1; !index) >= 0) do
             partInterface := (Obj.magic !partInterfaceArray.(!index));
-            ignore (!partInterface#setWeaponProperties ((self#createWeaponProperties ((!partInterface#getWeaponProperties ()), ((Obj.magic rtsLayer)#getLevel ()), (((Obj.magic rtsLayer)#getLevel ()) - 1)))))
+            ignore ((!partInterface)#setWeaponProperties ((self#createWeaponProperties (((!partInterface)#getWeaponProperties ()), ((Obj.magic rtsLayer)#getLevel ()), (((Obj.magic rtsLayer)#getLevel ()) - 1)))))
         done;
         ignore ((Obj.magic rtsLayer)#select ())
         end [@@warning "-20"]
@@ -116,12 +116,12 @@ class rTSLayerUtil () =
         begin
         let total : int ref = ref (0) in ();
         let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic rtsLayer)#getPartInterfaceArray ())) in ();
-        let size : int ref = ref ((Array.length !partInterfaceArray)) in ();
+        let size : int ref = ref ((Array.length (!partInterfaceArray))) in ();
         let partInterface : BasicWeaponPart.basicWeaponPart ref = ref (((Obj.magic 0) :> BasicWeaponPart.basicWeaponPart)) in ();
         let weaponProperties : WeaponProperties.weaponProperties ref = ref (((Obj.magic 0) :> WeaponProperties.weaponProperties)) in ();
         for index = (!size - 1) downto 0 do
             partInterface := (Obj.magic !partInterfaceArray.(index));
-            weaponProperties := (!partInterface#getWeaponProperties ());
+            weaponProperties := ((!partInterface)#getWeaponProperties ());
             total := (!total + (self#getWeaponPropertiesCost (!weaponProperties)))
         done;
         !total
@@ -132,7 +132,7 @@ class rTSLayerUtil () =
         let rtsLayer = Obj.repr rtsLayer in
         begin
         let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic rtsLayer)#getPartInterfaceArray ())) in ();
-        let size : int ref = ref ((Array.length !partInterfaceArray)) in ();
+        let size : int ref = ref ((Array.length (!partInterfaceArray))) in ();
         let downgradeCost : int ref = ref (0) in ();
         let partInterface : BasicWeaponPart.basicWeaponPart ref = ref (((Obj.magic 0) :> BasicWeaponPart.basicWeaponPart)) in ();
         let weaponProperties : WeaponProperties.weaponProperties ref = ref (((Obj.magic 0) :> WeaponProperties.weaponProperties)) in ();
@@ -140,7 +140,7 @@ class rTSLayerUtil () =
         let currentWeaponCost : int ref = ref (0) in ();
         for index = (!size - 1) downto 0 do
             partInterface := (Obj.magic !partInterfaceArray.(index));
-            weaponProperties := (!partInterface#getWeaponProperties ());
+            weaponProperties := ((!partInterface)#getWeaponProperties ());
             downgradeWeaponCost := (self#getWeaponPropertiesCost ((self#createWeaponProperties (!weaponProperties, (((Obj.magic rtsLayer)#getLevel ()) - 1), ((Obj.magic rtsLayer)#getLevel ())))));
             currentWeaponCost := (self#getWeaponPropertiesCost (!weaponProperties));
             downgradeCost := (!downgradeCost + ((!currentWeaponCost - !downgradeWeaponCost)))
@@ -156,14 +156,14 @@ class rTSLayerUtil () =
         begin
         let upgradeCost : int ref = ref (0) in ();
         let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic rtsLayer)#getPartInterfaceArray ())) in ();
-        let size : int ref = ref ((Array.length !partInterfaceArray)) in ();
+        let size : int ref = ref ((Array.length (!partInterfaceArray))) in ();
         let partInterface : BasicWeaponPart.basicWeaponPart ref = ref (((Obj.magic 0) :> BasicWeaponPart.basicWeaponPart)) in ();
         let weaponProperties : WeaponProperties.weaponProperties ref = ref (((Obj.magic 0) :> WeaponProperties.weaponProperties)) in ();
         let upgradedWeaponCost : int ref = ref (0) in ();
         let currentWeaponCost : int ref = ref (0) in ();
         for index = (!size - 1) downto 0 do
             partInterface := (Obj.magic !partInterfaceArray.(index));
-            weaponProperties := (!partInterface#getWeaponProperties ());
+            weaponProperties := ((!partInterface)#getWeaponProperties ());
             upgradedWeaponCost := (self#getWeaponPropertiesCost ((self#createWeaponProperties (!weaponProperties, (((Obj.magic rtsLayer)#getLevel ()) + 1), ((Obj.magic rtsLayer)#getLevel ())))));
             currentWeaponCost := (self#getWeaponPropertiesCost (!weaponProperties));
             upgradeCost := (!upgradeCost + ((!upgradedWeaponCost - !currentWeaponCost)))
@@ -179,7 +179,7 @@ class rTSLayerUtil () =
         let rtsLayer : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = (((Obj.magic list)#size ()) - 1) downto 0 do
             rtsLayer := Obj.repr ((Obj.magic ((Obj.magic list)#get (index))));
-            ignore ((Obj.magic !rtsLayer)#setDestroyed (true))
+            ignore ((Obj.magic (!rtsLayer))#setDestroyed (true))
         done;
         ignore ((Obj.magic list)#clear ())
         end [@@warning "-20"]
@@ -190,10 +190,10 @@ class rTSLayerUtil () =
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
         let layerManager : FakeLayerManager.fakeLayerManager ref = ref (((new FakeLayerManager.fakeLayerManager ((GameInfo.get_nONE ()))) :> FakeLayerManager.fakeLayerManager)) in ();
-        ignore (!layerManager#setGeographicMapInterface ([| (Obj.magic baseRaceTrackGeographicMap) |]));
-        ignore ((Obj.magic !hashtable)#put ((AllBinaryGameLayerManager.get_iD ()), !layerManager));
-        ignore ((Obj.magic !hashtable)#put ((DirectionFactory.getInstance ())#nAME, (DirectionFactory.getInstance ())#lEFT));
-        ignore ((Obj.magic !hashtable)#put (groupCommonFactory#iD, (BasicGroupFactory.getInstance ())#nONE_ARRAY));
+        ignore ((!layerManager)#setGeographicMapInterface ([| (Obj.magic baseRaceTrackGeographicMap) |]));
+        ignore ((Obj.magic (!hashtable))#put ((AllBinaryGameLayerManager.get_iD ()), !layerManager));
+        ignore ((Obj.magic (!hashtable))#put ((DirectionFactory.getInstance ())#nAME, (DirectionFactory.getInstance ())#lEFT));
+        ignore ((Obj.magic (!hashtable))#put (groupCommonFactory#iD, (BasicGroupFactory.getInstance ())#nONE_ARRAY));
         (Obj.magic ((Obj.magic !hashtable)))
         end [@@warning "-20"]
 

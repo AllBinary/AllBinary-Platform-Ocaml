@@ -31,7 +31,7 @@ class abXslHelper () =
         let xslFile = Obj.repr xslFile in
         let xmlFile = Obj.repr xmlFile in
         begin
-        (self#translate (((Obj.magic xslFile)#getAbsolutePath ()), ((Obj.magic xmlFile)#getAbsolutePath ())))
+        (self#translate_j2_String_String (((Obj.magic xslFile)#getAbsolutePath ()), ((Obj.magic xmlFile)#getAbsolutePath ())))
         end [@@warning "-20"]
     
 
@@ -48,7 +48,7 @@ class abXslHelper () =
         (try
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             (java_string_of (Obj.repr ((XslHelper.getInstance ())#translate ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource (xmlFilePath)), (new StreamResult.streamResult (!outputStream))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end
@@ -58,7 +58,7 @@ class abXslHelper () =
         (try
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             (java_string_of (Obj.repr ((XslHelper.getInstance ())#translate ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource (xmlFilePath)), (new StreamResult.streamResult (!outputStream))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end

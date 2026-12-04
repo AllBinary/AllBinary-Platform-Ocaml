@@ -53,23 +53,23 @@ class categoryView ((categoryInterface_arg : CategoryInterface.categoryInterface
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((CategoryData.getInstance ())#nAME)))) in ();
         let childCategoryVector : BasicArrayList.basicArrayList ref = ref (((categoryInterface#getChildNodes ()) :> BasicArrayList.basicArrayList)) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Number Of Children: " ^ java_string_of (Obj.repr ((!childCategoryVector#size ())))), (Obj.magic self), "toXmlNode"))
+            ignore ((Obj.magic logUtil)#putF (("Number Of Children: " ^ java_string_of (Obj.repr (((!childCategoryVector)#size ())))), (Obj.magic self), "toXmlNode"))
         end;
-        let size : int ref = ref ((!childCategoryVector#size ())) in ();
+        let size : int ref = ref (((!childCategoryVector)#size ())) in ();
         for i = 0 to !size - 1 do
-            let anyType : Obj.t ref = ref ((Obj.repr (!childCategoryVector#get (i)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((!childCategoryVector)#get (i)))) in ();
             let categoryPropertiesInterface : CategoryPropertiesInterface.categoryPropertiesInterface ref = ref (((Obj.magic 0) :> CategoryPropertiesInterface.categoryPropertiesInterface)) in ();
             if (InterfaceUtil.isImplemented_j2_String_Object ("CategoryPropertiesInterface", !anyType)) then begin
                 categoryPropertiesInterface := (Obj.magic !anyType)
             end else if (InterfaceUtil.isImplemented_j2_String_Object ("CategoryInterface", !anyType)) then begin
                 let categoryInterface_arg : CategoryInterface.categoryInterface ref = ref (((Obj.magic !anyType) :> CategoryInterface.categoryInterface)) in ();
-                categoryPropertiesInterface := (!categoryInterface_arg#getProperties ())
+                categoryPropertiesInterface := ((!categoryInterface_arg)#getProperties ())
             end else begin
-                let isImpl : string ref = ref ((InterfaceUtil.viewAll ((java_get_class (Obj.repr !anyType)), (CommonSeps.getInstance ())#nEW_LINE))) in ();
+                let isImpl : string ref = ref ((InterfaceUtil.viewAll ((java_get_class (Obj.repr (!anyType))), (CommonSeps.getInstance ())#nEW_LINE))) in ();
                 raise (Failure ((("CategoryView found unknown object.\n" ^ "Show Testing:") ^ !isImpl)))
             end;
             let childCategoryNode : Obj.t ref = ref ((Obj.repr ((new CategoryPropertiesView.categoryPropertiesView (!categoryPropertiesInterface))#toXmlNode ((Obj.magic document))))) in ();
-            ignore ((Obj.magic !node)#appendChild ((Obj.magic !childCategoryNode)))
+            ignore ((Obj.magic (!node))#appendChild ((Obj.magic !childCategoryNode)))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]

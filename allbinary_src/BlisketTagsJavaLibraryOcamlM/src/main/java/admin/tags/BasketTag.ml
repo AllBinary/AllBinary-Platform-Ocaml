@@ -66,10 +66,10 @@ class basketTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new BasketHelperFactory.basketHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("isBasketEmpty", (Obj.magic 0))))) in ();
-            let emptyBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !emptyBoolean
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let emptyBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!emptyBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -79,10 +79,10 @@ class basketTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new BasketRequestHelperFactory.basketRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("addItemToBasket", (Obj.magic 0))))) in ();
-            let emptyBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !emptyBoolean
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let emptyBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!emptyBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -92,10 +92,10 @@ class basketTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new BasketRequestHelperFactory.basketRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("removeItemFromBasket", (Obj.magic 0))))) in ();
-            let emptyBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !emptyBoolean
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let emptyBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!emptyBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -105,10 +105,10 @@ class basketTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new BasketRequestHelperFactory.basketRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("adjustBasket", (Obj.magic 0))))) in ();
-            let emptyBoolean : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
-            !emptyBoolean
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let emptyBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
+            (!emptyBoolean)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -138,7 +138,7 @@ class basketTag () =
                 end
             end;
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

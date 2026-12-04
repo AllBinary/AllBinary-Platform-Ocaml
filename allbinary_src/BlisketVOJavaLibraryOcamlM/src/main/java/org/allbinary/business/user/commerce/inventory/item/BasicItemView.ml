@@ -59,25 +59,25 @@ class basicItemView ((itemInterface_arg : ItemInterface.itemInterface), (vector_
         end;
         let hashMap : java_hash_map ref = ref (((itemInterface#toHashMap ()) :> java_hash_map)) in ();
         let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-        ignore (!hashMap#put (basicItemData#iMAGE, !eMPTY_STRING));
+        ignore ((!hashMap)#put (basicItemData#iMAGE, !eMPTY_STRING));
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let keySet : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
+        let keySet : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement (basicItemData#iTEM)))) in ();
-        let nameArray : Obj.t array ref = ref (((Obj.magic !keySet)#toArray ())) in ();
-        let size2 : int ref = ref ((Array.length !nameArray)) in ();
+        let nameArray : Obj.t array ref = ref (((Obj.magic (!keySet))#toArray ())) in ();
+        let size2 : int ref = ref ((Array.length (!nameArray))) in ();
         for index = 0 to !size2 - 1 do
             let name : string ref = ref ((Obj.magic !nameArray.(index))) in ();
-            let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
-            value := (!stringUtil#getNonNull (!value));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
+            let value : string ref = ref ((Obj.magic ((!hashMap)#get (!name)))) in ();
+            value := ((!stringUtil)#getNonNull (!value));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
         done;
         let totalNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), basicItemData#tOTAL, (java_string_of (Obj.repr (itemInterface#getTotal ()))))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !totalNode)));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !totalNode)));
         let size : int ref = ref ((vector#size ())) in ();
         for index = 0 to !size - 1 do
             let domNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic (vector#get (index))) :> DomNodeInterface.domNodeInterface)) in ();
-            let customNode : Obj.t ref = ref ((Obj.repr (!domNodeInterface#toXmlNode ((Obj.magic document))))) in ();
-            ignore ((Obj.magic !node)#appendChild ((Obj.magic !customNode)))
+            let customNode : Obj.t ref = ref ((Obj.repr ((!domNodeInterface)#toXmlNode ((Obj.magic document))))) in ();
+            ignore ((Obj.magic (!node))#appendChild ((Obj.magic !customNode)))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]

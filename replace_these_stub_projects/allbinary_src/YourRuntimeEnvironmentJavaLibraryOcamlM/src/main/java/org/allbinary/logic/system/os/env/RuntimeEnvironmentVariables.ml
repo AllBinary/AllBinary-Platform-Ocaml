@@ -34,7 +34,7 @@ class runtimeEnvironmentVariables () =
     method getVariable ((var : string)) : string =
         begin
         let environmentVariables : Allbinary_java_util.java_properties ref = ref (((self#get ()) :> Allbinary_java_util.java_properties)) in ();
-        (!environmentVariables#getProperty (var))
+        ((!environmentVariables)#getProperty (var))
         end
     
 
@@ -44,31 +44,31 @@ class runtimeEnvironmentVariables () =
             let process : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let environmentVariables : Allbinary_java_util.java_properties ref = ref (((new Allbinary_java_util.java_properties ()) :> Allbinary_java_util.java_properties)) in ();
             let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
-            let osName : string ref = ref ((!operatingSystemInterface#getName ())) in ();
+            let osName : string ref = ref (((!operatingSystemInterface)#getName ())) in ();
             let linuxCommand : string ref = ref ("env") in ();
             let windowsCommand : string ref = ref ("cmd.exe /c set") in ();
             let solarisCommand : string ref = ref (!linuxCommand) in ();
             let operatingSystems : OperatingSystems.operatingSystems ref = ref (((OperatingSystems.getInstance ()) :> OperatingSystems.operatingSystems)) in ();
-            if ((String.compare !osName (!operatingSystems#lINUX)) == 0) then begin
-                process := Obj.repr ((Allbinary_java_text.java_runtime_exec (Obj.repr (!linuxCommand))))
-            end else if ((java_string_index_of !osName (Obj.repr (!operatingSystems#wINDOWS))) >= 0) then begin
-                process := Obj.repr ((Allbinary_java_text.java_runtime_exec (Obj.repr (!windowsCommand))))
-            end else if ((String.compare !osName (!operatingSystems#sOLARIS)) == 0) then begin
-                process := Obj.repr ((Allbinary_java_text.java_runtime_exec (Obj.repr (!solarisCommand))))
+            if ((String.compare (!osName) ((!operatingSystems)#lINUX)) == 0) then begin
+                process := Obj.repr ((let jcommand = Obj.repr (!linuxCommand) in let jargs = if Obj.is_block jcommand && Obj.tag jcommand = Obj.string_tag then Stdlib.Array.of_list (Stdlib.List.filter (fun jpart -> jpart <> "") (Stdlib.String.split_on_char ' ' (Obj.obj jcommand : string))) else (Obj.obj jcommand : string array) in Obj.magic (Unix.create_process jargs.(0) jargs Unix.stdin Unix.stdout Unix.stderr)))
+            end else if ((java_string_index_of (!osName) (Obj.repr ((!operatingSystems)#wINDOWS))) >= 0) then begin
+                process := Obj.repr ((let jcommand = Obj.repr (!windowsCommand) in let jargs = if Obj.is_block jcommand && Obj.tag jcommand = Obj.string_tag then Stdlib.Array.of_list (Stdlib.List.filter (fun jpart -> jpart <> "") (Stdlib.String.split_on_char ' ' (Obj.obj jcommand : string))) else (Obj.obj jcommand : string array) in Obj.magic (Unix.create_process jargs.(0) jargs Unix.stdin Unix.stdout Unix.stderr)))
+            end else if ((String.compare (!osName) ((!operatingSystems)#sOLARIS)) == 0) then begin
+                process := Obj.repr ((let jcommand = Obj.repr (!solarisCommand) in let jargs = if Obj.is_block jcommand && Obj.tag jcommand = Obj.string_tag then Stdlib.Array.of_list (Stdlib.List.filter (fun jpart -> jpart <> "") (Stdlib.String.split_on_char ' ' (Obj.obj jcommand : string))) else (Obj.obj jcommand : string array) in Obj.magic (Unix.create_process jargs.(0) jargs Unix.stdin Unix.stdout Unix.stderr)))
             end else begin
                 raise (Failure ("Exception"))
             end;
-            let processInputStreamReader : java_input_stream_reader ref = ref (((new java_input_stream_reader (Obj.repr (((Obj.magic !process)#getInputStream ())))) :> java_input_stream_reader)) in ();
+            let processInputStreamReader : java_input_stream_reader ref = ref (((new java_input_stream_reader (Obj.repr (((Obj.magic (!process))#getInputStream ())))) :> java_input_stream_reader)) in ();
             let bufferedReader : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr (!processInputStreamReader))) :> java_buffered_reader)) in ();
             let keyValuePair : string ref = ref ("") in ();
-            while (((keyValuePair := (!bufferedReader#readLine ()); !keyValuePair)) != (Obj.magic 0)) do
-                let index : int ref = ref ((java_string_index_of !keyValuePair (Obj.repr ('=')))) in ();
-                let key : string ref = ref ((String.sub !keyValuePair (0) ((!index) - (0)))) in ();
-                let value : string ref = ref ((String.sub !keyValuePair ((!index + 1)) (String.length !keyValuePair - ((!index + 1))))) in ();
-                ignore (!environmentVariables#put (!key, !value))
+            while (((keyValuePair := ((!bufferedReader)#readLine ()); !keyValuePair)) != (Obj.magic 0)) do
+                let index : int ref = ref ((java_string_index_of (!keyValuePair) (Obj.repr ('=')))) in ();
+                let key : string ref = ref ((String.sub (!keyValuePair) (0) ((!index) - (0)))) in ();
+                let value : string ref = ref ((String.sub (!keyValuePair) ((!index + 1)) (String.length (!keyValuePair) - ((!index + 1))))) in ();
+                ignore ((!environmentVariables)#put (!key, !value))
             done;
             (Obj.magic (!environmentVariables))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "get()", e))
             end;
@@ -81,7 +81,7 @@ class runtimeEnvironmentVariables () =
         begin
         (try
             (java_system_get_property ("java.io.tmpdir"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getTempDir()", e))
             end;
@@ -94,7 +94,7 @@ class runtimeEnvironmentVariables () =
         begin
         (try
             (java_system_get_property ("java.library.path"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getLibraryPath()", e))
             end;
@@ -107,7 +107,7 @@ class runtimeEnvironmentVariables () =
         begin
         (try
             (java_system_get_property ("java.class.path"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getClassPath()", e))
             end;
@@ -121,7 +121,7 @@ class runtimeEnvironmentVariables () =
         (try
             let existingPath : string ref = ref ((self#getLibraryPath ())) in ();
             ignore (Obj.magic (java_call_static "System.setProperty" (Obj.repr ("java.library.path", ((libPath ^ ":") ^ !existingPath)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "updateLibraryPath()", e))
             end
@@ -133,7 +133,7 @@ class runtimeEnvironmentVariables () =
         begin
         (try
             (java_system_get_property ("user.home"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getUserHome()", e))
             end;
@@ -146,7 +146,7 @@ class runtimeEnvironmentVariables () =
         begin
         (try
             (java_system_get_property ("user.dir"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getUserDir()", e))
             end;
@@ -159,7 +159,7 @@ class runtimeEnvironmentVariables () =
         begin
         (try
             ()
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "get()", e))
             end
@@ -173,18 +173,18 @@ class runtimeEnvironmentVariables () =
             let process : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
             let operatingSystems : OperatingSystems.operatingSystems ref = ref (((OperatingSystems.getInstance ()) :> OperatingSystems.operatingSystems)) in ();
-            let osName : string ref = ref ((!operatingSystemInterface#getName ())) in ();
+            let osName : string ref = ref (((!operatingSystemInterface)#getName ())) in ();
             let windowsCommand : string ref = ref (((("cmd.exe /c set" ^ var) ^ "=") ^ val_)) in ();
-            if ((String.compare !osName (!operatingSystems#lINUX)) == 0) then begin
+            if ((String.compare (!osName) ((!operatingSystems)#lINUX)) == 0) then begin
                 raise (Failure ("Exception"))
-            end else if ((java_string_index_of !osName (Obj.repr (!operatingSystems#wINDOWS))) >= 0) then begin
-                process := Obj.repr ((Allbinary_java_text.java_runtime_exec (Obj.repr (!windowsCommand))))
-            end else if ((String.compare !osName (!operatingSystems#sOLARIS)) == 0) then begin
+            end else if ((java_string_index_of (!osName) (Obj.repr ((!operatingSystems)#wINDOWS))) >= 0) then begin
+                process := Obj.repr ((let jcommand = Obj.repr (!windowsCommand) in let jargs = if Obj.is_block jcommand && Obj.tag jcommand = Obj.string_tag then Stdlib.Array.of_list (Stdlib.List.filter (fun jpart -> jpart <> "") (Stdlib.String.split_on_char ' ' (Obj.obj jcommand : string))) else (Obj.obj jcommand : string array) in Obj.magic (Unix.create_process jargs.(0) jargs Unix.stdin Unix.stdout Unix.stderr)))
+            end else if ((String.compare (!osName) ((!operatingSystems)#sOLARIS)) == 0) then begin
                 raise (Failure ("Exception"))
             end else begin
                 raise (Failure ("Exception"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "setVariable()", e))
             end

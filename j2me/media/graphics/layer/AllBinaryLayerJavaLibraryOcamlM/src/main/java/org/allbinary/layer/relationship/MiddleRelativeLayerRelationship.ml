@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
-class middleRelativeLayerRelationship ((layer : AllBinaryLayer.allBinaryLayer)) =
+class middleRelativeLayerRelationship ((layer_arg : AllBinaryLayer.allBinaryLayer)) =
   object
-    inherit RelativeLayerRelationship.relativeLayerRelationship (layer, ((PointFactory.getInstance ())#createXY ((layer#getHalfWidth ()), (layer#getHalfHeight ()))), ((BasicArrayListUtil.getInstance ())#getImmutableInstance ()))
+    inherit RelativeLayerRelationship.relativeLayerRelationship (layer_arg, ((PointFactory.getInstance ())#createXY ((layer_arg#getHalfWidth ()), (layer_arg#getHalfHeight ()))), ((BasicArrayListUtil.getInstance ())#getImmutableInstance ()))
     
 
     initializer

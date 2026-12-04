@@ -54,11 +54,11 @@ let () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let sTATIC_BLOCK : string ref = ref ("Static Block") in ();
         (try
-            ignore ((Obj.magic !logUtil)#putF (!commonStrings#sTART, "ColorCacheFactory", !sTATIC_BLOCK));
+            ignore ((Obj.magic (!logUtil))#putF ((!commonStrings)#sTART, "ColorCacheFactory", !sTATIC_BLOCK));
             cacheInterface := (Obj.magic (java_call_static "AutomaticCacheInterfaceFactory.getInstance" (Obj.repr ((new ColorCacheableFactory.colorCacheableFactory ()), (Obj.magic (java_call_static "CacheTypeFactory.getInstance" (Obj.repr ())))#cACHE, (CachePolicyFactory.getInstance ())#tHIRTY_MINUTES_TEN_THOUSAND_MAX))));
-            ignore ((Obj.magic !logUtil)#putF (!commonStrings#eND, "ColorCacheFactory", !sTATIC_BLOCK))
-        with e -> begin
-            ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "ColorCacheFactory", !sTATIC_BLOCK, e))
+            ignore ((Obj.magic (!logUtil))#putF ((!commonStrings)#eND, "ColorCacheFactory", !sTATIC_BLOCK))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, "ColorCacheFactory", !sTATIC_BLOCK, e))
         end)
         end
 

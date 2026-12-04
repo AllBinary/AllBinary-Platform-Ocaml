@@ -55,17 +55,17 @@ class inventorySearchProductUtil () =
         begin
         (try
             let inventoryEntityInterface : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
-            let itemInterface : ItemInterface.itemInterface ref = ref (((!inventoryEntityInterface#getItem (product)) :> ItemInterface.itemInterface)) in ();
+            let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntityInterface)#getItem (product)) :> ItemInterface.itemInterface)) in ();
             if (!itemInterface != (Obj.magic 0)) then begin
                 let viewDocumentInterface : TransformDocumentInterface.transformDocumentInterface ref = ref (((TransformStoreDocumentFactory.getInstance_j1 ((Obj.magic searchRequest))) :> TransformDocumentInterface.transformDocumentInterface)) in ();
-                ignore ((!viewDocumentInterface#getBaseNode ())#appendChild (((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList)))#toXmlNode ((!viewDocumentInterface#getDoc ())))));
-                let success : string ref = ref ((XmlDocumentHelper.toString ((!viewDocumentInterface#getDoc ())))) in ();
+                ignore (((!viewDocumentInterface)#getBaseNode ())#appendChild (((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList)))#toXmlNode (((!viewDocumentInterface)#getDoc ())))));
+                let success : string ref = ref ((XmlDocumentHelper.toString (((!viewDocumentInterface)#getDoc ())))) in ();
                 let outputStr : string ref = ref (((new StoreTransformer.storeTransformer ((Obj.magic abeClientInformation), (Obj.magic (new TransformInfoHttpSearch.transformInfoHttpSearch ((Obj.magic searchRequest))))))#translate (!success))) in ();
                 raise (Java_return (Obj.repr (!outputStr)))
             end else begin
                 raise (Java_return (Obj.repr (iTEM_NOT_FOUND)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "getProduct", e))
             end;

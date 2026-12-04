@@ -45,10 +45,10 @@ class allBinaryCollisionManager () =
         begin
         let collidableBase2 : CollidableBaseBehavior.collidableBaseBehavior ref = ref ((((Obj.magic collidableInterfaceCompositeInterface2)#getCollidableInferface ()) :> CollidableBaseBehavior.collidableBaseBehavior)) in ();
         let collidableBase : CollidableBaseBehavior.collidableBaseBehavior ref = ref ((((Obj.magic collidableInterfaceCompositeInterface)#getCollidableInferface ()) :> CollidableBaseBehavior.collidableBaseBehavior)) in ();
-        if (!collidableBase2#isCollidable ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)))) then begin
-            if (!collidableBase#isCollisionInterface ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)), (Obj.magic collidableInterfaceCompositeInterface2))) then begin
-                ignore (!collidableBase#collideInterface ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)), (Obj.magic collidableInterfaceCompositeInterface2)));
-                ignore (!collidableBase2#collideInterface ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)), (Obj.magic collidableInterfaceCompositeInterface)))
+        if ((!collidableBase2)#isCollidable ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)))) then begin
+            if ((!collidableBase)#isCollisionInterface ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)), (Obj.magic collidableInterfaceCompositeInterface2))) then begin
+                ignore ((!collidableBase)#collideInterface ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)), (Obj.magic collidableInterfaceCompositeInterface2)));
+                ignore ((!collidableBase2)#collideInterface ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)), (Obj.magic collidableInterfaceCompositeInterface)))
             end
         end
         end [@@warning "-20"]

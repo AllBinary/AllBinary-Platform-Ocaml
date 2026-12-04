@@ -16,6 +16,7 @@
 (* package org.allbinary.data.tree.dom.document *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.logic.string.regex.replace.Replace *)
 
@@ -42,7 +43,7 @@ let remove ((documentString : string), (start : string), (end_ : string)) : stri
         try
         begin
         let startIndex : int ref = ref (0) in ();
-        while (((startIndex := (java_string_index_of documentString (Obj.repr (start))); !startIndex)) != (- 1)) do
+        while (((startIndex := (java_string_index_of documentString (Obj.repr (start))); !startIndex)) <> (- 1)) do
             if (!startIndex >= 0) then begin
                 let endIndex : int ref = ref ((java_string_index_of_from documentString (Obj.repr (end_)) (!startIndex))) in ();
                 if (!endIndex >= 0) then begin
@@ -74,8 +75,8 @@ let convertDocumentToNodeString ((documentString : string)) : string =
         begin
         documentString := (remove (!documentString, xMLJSPROOTSTART, xMLEND));
         documentString := (remove (!documentString, xMLJSPROOTENDSTART, xMLEND));
-        let replaceXmlRoot : Replace.replace ref = ref (((new Replace.replace (xMLROOT, (StringUtil.getInstance ())#eMPTY_STRING)) :> Replace.replace)) in ();
-        (!replaceXmlRoot#all (!documentString))
+        let replaceXmlRoot : Replace.replace ref = ref (((Replace.new_replace_2_String_String (Obj.magic (xMLROOT, (StringUtil.getInstance ())#eMPTY_STRING))) :> Replace.replace)) in ();
+        ((!replaceXmlRoot)#all (!documentString))
         end
 
 and removeXmlDefinitionFromDocumentString ((documentString : string)) : string =

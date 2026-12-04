@@ -32,9 +32,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.BasicGeographicMap *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap), (list : BasicArrayList.basicArrayList), (playerInputId : int)) =
+class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap), (list : BasicArrayList.basicArrayList), (playerInputId_arg : int)) =
   object (self)
-    inherit PlayerGameInput.playerGameInput (list, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId)
+    inherit PlayerGameInput.playerGameInput (list, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId_arg)
     val mutable inputProcessorArray : GameInputProcessor.gameInputProcessor array = (Obj.magic 0)
     method inputProcessorArray = inputProcessorArray
     method set_inputProcessorArray value' = inputProcessorArray <- value'
@@ -65,7 +65,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
     method move ((dx : int), (dy : int)) : unit =
         begin
         let terrainTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        ignore (!terrainTiledLayer#moveDXY ((- dx), (- dy)));
+        ignore ((!terrainTiledLayer)#moveDXY ((- dx), (- dy)));
         ignore (scrollMapEvent#setDxDy ((- dx), (- dy)));
         ignore ((ScrollMapEventHandler.getInstance ())#fireEvent (scrollMapEvent))
         end [@@warning "-7"]
@@ -82,12 +82,12 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         begin
         let terrainTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        (self#move ((- (!terrainTiledLayer#getXP ())), 0));
-        if ((!terrainTiledLayer#getWidth ()) < (!displayInfo#getLastWidth ())) then begin
-            let diffX : int ref = ref ((((((!displayInfo#getLastWidth ()) - (!terrainTiledLayer#getWidth ()))) asr 1))) in ();
+        (self#move ((- ((!terrainTiledLayer)#getXP ())), 0));
+        if (((!terrainTiledLayer)#getWidth ()) < ((!displayInfo)#getLastWidth ())) then begin
+            let diffX : int ref = ref (((((((!displayInfo)#getLastWidth ()) - ((!terrainTiledLayer)#getWidth ()))) asr 1))) in ();
             (self#move ((- !diffX), 0))
         end else begin
-            let diffX : int ref = ref ((((((!terrainTiledLayer#getWidth ()) - (!displayInfo#getLastWidth ()))) asr 1))) in ();
+            let diffX : int ref = ref (((((((!terrainTiledLayer)#getWidth ()) - ((!displayInfo)#getLastWidth ()))) asr 1))) in ();
             (self#move (!diffX, 0))
         end
         end [@@warning "-7"]
@@ -101,11 +101,11 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
             ignore ((self#logUtil)#putF ("Top", (Obj.magic self), "scrollY"))
         end else if (anchor = (Obj.magic (java_call_static "Graphics.get_bOTTOM" (Obj.repr ())))) then begin
             ignore ((self#logUtil)#putF ("Bottom", (Obj.magic self), "scrollY"));
-            let diffY : int ref = ref ((((!terrainTiledLayer#getHeight ()) - (!displayInfo#getLastHeight ())))) in ();
+            let diffY : int ref = ref (((((!terrainTiledLayer)#getHeight ()) - ((!displayInfo)#getLastHeight ())))) in ();
             (self#move (0, !diffY))
         end else if (anchor = (Obj.magic (java_call_static "Graphics.get_vCENTER" (Obj.repr ())))) then begin
             ignore ((self#logUtil)#putF ("Center", (Obj.magic self), "scrollY"));
-            let diffY : int ref = ref (((((!terrainTiledLayer#getHeight ()) - (!displayInfo#getLastHeight ()))) / 2)) in ();
+            let diffY : int ref = ref ((((((!terrainTiledLayer)#getHeight ()) - ((!displayInfo)#getLastHeight ()))) / 2)) in ();
             (self#move (0, !diffY))
         end else begin
             raise (Failure ("No Such Anchor Supported"))
@@ -172,7 +172,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
             let key : int ref = ref (0) in ();
             for index = 0 to !size - 1 do
                 let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic (inputList#get (index))) :> GameKeyEvent.gameKeyEvent)) in ();
-                key := (!gameKeyEvent#getKey ());
+                key := ((!gameKeyEvent)#getKey ());
                 (self#processInputKey (!key))
             done;
             if isSingleKeyProcessing then begin
@@ -180,7 +180,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
             end else begin
                 ignore (self#update ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#pROCESS_INPUT, e))
         end)
         end [@@warning "-7-20"]
@@ -191,10 +191,10 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         begin
         let terrainTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        if ((!terrainTiledLayer#getHeight ()) > (!displayInfo#getLastHeight ())) then begin
-            raise (Java_return (Obj.repr (((!terrainTiledLayer#getHeight ()) - (!displayInfo#getLastHeight ())))))
+        if (((!terrainTiledLayer)#getHeight ()) > ((!displayInfo)#getLastHeight ())) then begin
+            raise (Java_return (Obj.repr ((((!terrainTiledLayer)#getHeight ()) - ((!displayInfo)#getLastHeight ())))))
         end else begin
-            raise (Java_return (Obj.repr ((((!displayInfo#getLastHeight ()) - (!terrainTiledLayer#getHeight ())) + (!terrainTiledLayer#getCellHeight ())))))
+            raise (Java_return (Obj.repr (((((!displayInfo)#getLastHeight ()) - ((!terrainTiledLayer)#getHeight ())) + ((!terrainTiledLayer)#getCellHeight ())))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
@@ -205,10 +205,10 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         begin
         let terrainTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        if ((!terrainTiledLayer#getWidth ()) > (!displayInfo#getLastWidth ())) then begin
-            raise (Java_return (Obj.repr (((!terrainTiledLayer#getWidth ()) - (!displayInfo#getLastWidth ())))))
+        if (((!terrainTiledLayer)#getWidth ()) > ((!displayInfo)#getLastWidth ())) then begin
+            raise (Java_return (Obj.repr ((((!terrainTiledLayer)#getWidth ()) - ((!displayInfo)#getLastWidth ())))))
         end else begin
-            raise (Java_return (Obj.repr ((((!displayInfo#getLastWidth ()) - (!terrainTiledLayer#getWidth ())) + (!terrainTiledLayer#getCellWidth ())))))
+            raise (Java_return (Obj.repr (((((!displayInfo)#getLastWidth ()) - ((!terrainTiledLayer)#getWidth ())) + ((!terrainTiledLayer)#getCellWidth ())))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]

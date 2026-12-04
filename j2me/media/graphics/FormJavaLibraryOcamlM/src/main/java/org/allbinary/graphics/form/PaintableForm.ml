@@ -45,8 +45,8 @@ class paintableForm ((title : string), items, (backgroundBasicColor : BasicColor
         begin
         rectangle <- (Obj.magic rectangle_arg);
         let point : GPoint.gPoint ref = ref (((rectangle#getPoint ()) :> GPoint.gPoint)) in ();
-        x <- (!point#getX ());
-        y <- (!point#getY ());
+        x <- ((!point)#getX ());
+        y <- ((!point)#getY ());
         formType <- (Obj.magic formType_arg)
         end [@@warning "-7-20"]
     

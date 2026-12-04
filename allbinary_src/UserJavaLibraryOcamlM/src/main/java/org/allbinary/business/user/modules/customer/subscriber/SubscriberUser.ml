@@ -22,6 +22,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.subscription.Subscription *)
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface *)
 
+let jskip_subscriberUser : bool ref = ref false
 class subscriberUser () =
   object (self)
     inherit User.user () as super
@@ -54,13 +55,26 @@ class subscriberUser () =
 
     initializer
       begin
+        let jskip = !jskip_subscriberUser in jskip_subscriberUser := false;
         ();
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         subscription <- (new Subscription.subscription ())
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_subscriberUser_1 (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =
+  let self : subscriberUser = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        self#set_subscription ((new Subscription.subscription ()));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "SubscriberUser" (fun arguments -> Obj.repr (new subscriberUser (Obj.obj arguments)))
+let new_subscriberUser_1 jarguments =
+  let self = new subscriberUser () in
+  jinit_subscriberUser_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "SubscriberUser:1" (fun arguments -> Obj.repr (new_subscriberUser_1 (Obj.obj arguments)))
 
 

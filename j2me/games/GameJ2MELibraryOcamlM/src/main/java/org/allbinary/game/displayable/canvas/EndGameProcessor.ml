@@ -45,9 +45,9 @@ class endGameProcessor (gameCanvas_arg) =
             if (((Obj.magic gameCanvas)#getGameStateTimeHelper ())#isElapsedTNT (wAIT)) then begin
                 if ((Obj.repr ((Obj.magic gameCanvas)#getGameState ())) == (Obj.repr gameStateFactory#sHOW_END_RESULT_GAME_STATE)) then begin
                     let highScoresBase : HighScoresHelperBase.highScoresHelperBase ref = ref (((Obj.magic (Obj.magic gameCanvas)#highScoresHelper) :> HighScoresHelperBase.highScoresHelperBase)) in ();
-                    let highScores : Obj.t ref = ref ((Obj.repr (!highScoresBase#getSelectedHighScores ()))) in ();
+                    let highScores : Obj.t ref = ref ((Obj.repr ((!highScoresBase)#getSelectedHighScores ()))) in ();
                     if ((Obj.repr (Obj.magic !highScores)) != (Obj.repr (NullHighScoresSingletonFactory.getInstance ()))) then begin
-                        ignore (!highScoresBase#selectHighScores ());
+                        ignore ((!highScoresBase)#selectHighScores ());
                         ignore (((Obj.magic gameCanvas)#getRealHighScoresPaintable ())#setHighScores ((Obj.magic !highScores)));
                         ignore ((Obj.magic gameCanvas)#setGameState (gameStateFactory#sHOW_HIGH_SCORE_GAME_STATE));
                         ignore ((Obj.magic gameCanvas)#setHighScoresPaintable (((Obj.magic gameCanvas)#getRealHighScoresPaintable ())))

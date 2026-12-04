@@ -51,8 +51,8 @@ class vectorExplosionGenerator () =
         let points : int array array ref = ref ((Array.make_matrix (!size) (2) 0)) in ();
         for index = 0 to !size - 1 do
             point := (Obj.magic (Obj.magic list)#objectArray.(index));
-            !points.(index).(0) <- (!point#getX ());
-            !points.(index).(1) <- (!point#getY ())
+            !points.(index).(0) <- ((!point)#getX ());
+            !points.(index).(1) <- ((!point)#getY ())
         done;
         (Obj.magic ((self#createListFromPoints ((Obj.magic list), !points, howMuch, (Obj.magic type_)))))
         end [@@warning "-20"]
@@ -62,8 +62,8 @@ class vectorExplosionGenerator () =
         let type_ = Obj.repr type_ in
         begin
         let pointsBasicArrayList : BasicArrayList.basicArrayList ref = ref (((self#getInstanceStartFrame (points, howMuch, (Obj.magic type_), true)) :> BasicArrayList.basicArrayList)) in ();
-        let tempBasicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic !pointsBasicArrayList#objectArray.(0)) :> BasicArrayList.basicArrayList)) in ();
-        let newPoints : int array array array ref = ref ((vectorAnimationUtil#toAnimationArrayFromListOfPointListWithPointsPerFrame (!pointsBasicArrayList, (!tempBasicArrayList#size ())))) in ();
+        let tempBasicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic (!pointsBasicArrayList)#objectArray.(0)) :> BasicArrayList.basicArrayList)) in ();
+        let newPoints : int array array array ref = ref ((vectorAnimationUtil#toAnimationArrayFromListOfPointListWithPointsPerFrame (!pointsBasicArrayList, ((!tempBasicArrayList)#size ())))) in ();
         !newPoints
         end [@@warning "-20"]
     
@@ -73,21 +73,21 @@ class vectorExplosionGenerator () =
         begin
         (try
             let pointsBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListS.basicArrayListS (howMuch)) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!pointsBasicArrayList#add ((self#createPointsBasicArrayList (points))));
+            ignore ((!pointsBasicArrayList)#add ((self#createPointsBasicArrayList (points))));
             let frameIndex : int ref = ref (0) in ();
             let tempBasicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
             let pointBasicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
             while (!frameIndex < howMuch) do
-                tempBasicArrayList := (Obj.magic !pointsBasicArrayList#objectArray.(!frameIndex));
+                tempBasicArrayList := (Obj.magic (!pointsBasicArrayList)#objectArray.(!frameIndex));
                 pointBasicArrayList := (self#createListFromPoints (!tempBasicArrayList, points, howMuch, (Obj.magic type_)));
-                ignore (!pointsBasicArrayList#add (!pointBasicArrayList));
+                ignore ((!pointsBasicArrayList)#add (!pointBasicArrayList));
                 frameIndex := !frameIndex + 1
             done;
             if (not startFrame) then begin
-                ignore (!pointsBasicArrayList#removeAt (0))
+                ignore ((!pointsBasicArrayList)#removeAt (0))
             end;
             (Obj.magic (!pointsBasicArrayList))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -103,7 +103,7 @@ class vectorExplosionGenerator () =
         (try while (!index < (Array.length points)) do
             sectionBasicArrayList := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
             (try while (points.(!index).(0) != 1000) do
-                ignore (!sectionBasicArrayList#add ((Obj.magic tempBasicArrayList)#objectArray.(!index)));
+                ignore ((!sectionBasicArrayList)#add ((Obj.magic tempBasicArrayList)#objectArray.(!index)));
                 index := !index + 1;
                 if (!index >= (Array.length points)) then begin
                     raise Java_break
@@ -113,14 +113,14 @@ class vectorExplosionGenerator () =
             if ((Obj.repr (Obj.magic type_)) == (Obj.repr rOTATION)) then begin
                 sectionBasicArrayList := (randomRotationFactory#getInstanceList (!sectionBasicArrayList, howMuch))
             end;
-            let size : int ref = ref ((!sectionBasicArrayList#size ())) in ();
+            let size : int ref = ref (((!sectionBasicArrayList)#size ())) in ();
             for index2 = 0 to !size - 1 do
-                ignore (!pointBasicArrayList#add (!sectionBasicArrayList#objectArray.(index2)))
+                ignore ((!pointBasicArrayList)#add ((!sectionBasicArrayList)#objectArray.(index2)))
             done;
             if (!index >= (Array.length points)) then begin
                 raise Java_break
             end else if (points.(!index).(0) == 1000) then begin
-                ignore (!pointBasicArrayList#add ((Obj.magic tempBasicArrayList)#objectArray.(!index)));
+                ignore ((!pointBasicArrayList)#add ((Obj.magic tempBasicArrayList)#objectArray.(!index)));
                 index := !index + 1
             end
         done with Java_break -> ());
@@ -136,7 +136,7 @@ class vectorExplosionGenerator () =
         let firstPointBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListS.basicArrayListS ((Array.length points))) :> BasicArrayList.basicArrayList)) in ();
         let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
         for index = 0 to (Array.length points) - 1 do
-            ignore (!firstPointBasicArrayList#add ((!pointFactory#createXY (points.(index).(0), points.(index).(1)))))
+            ignore ((!firstPointBasicArrayList)#add (((!pointFactory)#createXY (points.(index).(0), points.(index).(1)))))
         done;
         (Obj.magic (!firstPointBasicArrayList))
         end

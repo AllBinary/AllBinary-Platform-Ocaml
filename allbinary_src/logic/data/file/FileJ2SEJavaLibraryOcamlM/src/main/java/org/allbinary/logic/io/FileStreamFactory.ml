@@ -43,9 +43,9 @@ class fileStreamFactory () =
         begin
         let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (path, fileName)) :> AbPath.abPath)) in ();
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
-        if ((Obj.magic !file)#exists ()) then begin
-            ignore ((Obj.magic !file)#delete ());
-            ignore ((Obj.magic !file)#createNewFile ())
+        if ((Obj.magic (!file))#exists ()) then begin
+            ignore ((Obj.magic (!file))#delete ());
+            ignore ((Obj.magic (!file))#createNewFile ())
         end;
         (Obj.magic ((Obj.magic (java_call_static "AbFileOutputStream.createFromAbFile" (Obj.repr ((Obj.magic !file)))))))
         end
@@ -55,7 +55,7 @@ class fileStreamFactory () =
         begin
         let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (path, fileName)) :> AbPath.abPath)) in ();
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
-        ignore ((Obj.magic !file)#delete ())
+        ignore ((Obj.magic (!file))#delete ())
         end
 
     initializer

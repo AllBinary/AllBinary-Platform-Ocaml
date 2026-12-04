@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellType *)
 (* import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory *)
 
-class geographicMapTopViewGameLayerBehavior2 ((maxGravityActionIndex : int), (autoStepBlocks_arg : bool), (offsetY_arg : int)) =
+class geographicMapTopViewGameLayerBehavior2 ((maxGravityActionIndex_arg : int), (autoStepBlocks_arg : bool), (offsetY_arg : int)) =
   object (self)
-    inherit GeographicMapTopViewLayerBehavior.geographicMapTopViewLayerBehavior (maxGravityActionIndex)
+    inherit GeographicMapTopViewLayerBehavior.geographicMapTopViewLayerBehavior (maxGravityActionIndex_arg)
     val mutable gravityUtil : GravityUtil.gravityUtil = (Obj.magic 0)
     method gravityUtil = gravityUtil
     method set_gravityUtil value' = gravityUtil <- value'
@@ -160,7 +160,7 @@ class geographicMapTopViewGameLayerBehavior2 ((maxGravityActionIndex : int), (au
         if ((Obj.repr (Obj.magic geographicMapCellPosition)) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
             let possibleStepGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic geographicMapCellPosition) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((geographicMapInterfaceArray.(0)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-            if (((((!possibleStepGeographicMapCellPosition#getColumn ()) > 0) && ((!possibleStepGeographicMapCellPosition#getRow ()) > 0)) && ((!possibleStepGeographicMapCellPosition#getColumn ()) < (!tiledLayer#getColumns ()))) && ((!possibleStepGeographicMapCellPosition#getRow ()) < (!tiledLayer#getRows ()))) then begin
+            if ((((((!possibleStepGeographicMapCellPosition)#getColumn ()) > 0) && (((!possibleStepGeographicMapCellPosition)#getRow ()) > 0)) && (((!possibleStepGeographicMapCellPosition)#getColumn ()) < ((!tiledLayer)#getColumns ()))) && (((!possibleStepGeographicMapCellPosition)#getRow ()) < ((!tiledLayer)#getRows ()))) then begin
                 ignore (geographicMapBehavior#getCellTypeAt (geographicMapInterfaceArray, geographicMapCellTypeArray, !possibleStepGeographicMapCellPosition));
                 let hasSolidBlock : bool ref = ref ((self#hasSolidBlock (geographicMapInterfaceArray, geographicMapCellTypeArray))) in ();
                 let hasOffMap : bool ref = ref ((self#isOffMap (geographicMapInterfaceArray, geographicMapCellTypeArray))) in ();
@@ -187,7 +187,7 @@ class geographicMapTopViewGameLayerBehavior2 ((maxGravityActionIndex : int), (au
         begin
         if ((Obj.repr (Obj.magic geographicMapCellPosition)) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
             let topViewCharacterInterface : TopViewCharacterInterface.topViewCharacterInterface ref = ref ((((Obj.magic (Obj.magic layer))) :> TopViewCharacterInterface.topViewCharacterInterface)) in ();
-            ignore (!topViewCharacterInterface#terrainMove (geographicMapInterfaceArray, geographicMapCellTypeArray, x, y))
+            ignore ((!topViewCharacterInterface)#terrainMove (geographicMapInterfaceArray, geographicMapCellTypeArray, x, y))
         end else begin
             ()
         end
@@ -216,19 +216,19 @@ class geographicMapTopViewGameLayerBehavior2 ((maxGravityActionIndex : int), (au
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((self#getLeftPosition (geographicMapInterfaceArray, (Obj.magic layer))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if ((Obj.repr !geographicMapCellPosition) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
-            let possibleStepGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((geographicMapInterfaceArray.(0)#getGeographicMapCellPositionFactory ())#getAt ((!geographicMapCellPosition#getColumn ()), ((!geographicMapCellPosition#getRow ()) - 1))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            let possibleStepGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((geographicMapInterfaceArray.(0)#getGeographicMapCellPositionFactory ())#getAt (((!geographicMapCellPosition)#getColumn ()), (((!geographicMapCellPosition)#getRow ()) - 1))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             ignore (geographicMapBehavior#getCellTypeAt (geographicMapInterfaceArray, geographicMapCellTypeArray, !possibleStepGeographicMapCellPosition));
             let hasSolidBlock : bool ref = ref ((self#hasSolidBlock (geographicMapInterfaceArray, geographicMapCellTypeArray))) in ();
             if !hasSolidBlock then begin
                 if autoStepBlocks then begin
                     let topViewCharacterInterface : TopViewCharacterInterface.topViewCharacterInterface ref = ref ((((Obj.magic (Obj.magic layer))) :> TopViewCharacterInterface.topViewCharacterInterface)) in ();
-                    ignore (!topViewCharacterInterface#leftp ())
+                    ignore ((!topViewCharacterInterface)#leftp ())
                 end else begin
                     ignore (((Obj.magic velocityProperties)#getVelocityXBasicDecimalP ())#setint (0))
                 end
             end else begin
                 let topViewCharacterInterface : TopViewCharacterInterface.topViewCharacterInterface ref = ref ((((Obj.magic (Obj.magic layer))) :> TopViewCharacterInterface.topViewCharacterInterface)) in ();
-                ignore (!topViewCharacterInterface#leftp ())
+                ignore ((!topViewCharacterInterface)#leftp ())
             end
         end
         end [@@warning "-7-20"]
@@ -240,19 +240,19 @@ class geographicMapTopViewGameLayerBehavior2 ((maxGravityActionIndex : int), (au
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((self#getRightPosition (geographicMapInterfaceArray, (Obj.magic layer))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if ((Obj.repr !geographicMapCellPosition) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
-            let possibleStepGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((geographicMapInterfaceArray.(0)#getGeographicMapCellPositionFactory ())#getAt ((!geographicMapCellPosition#getColumn ()), ((!geographicMapCellPosition#getRow ()) - 1))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            let possibleStepGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((geographicMapInterfaceArray.(0)#getGeographicMapCellPositionFactory ())#getAt (((!geographicMapCellPosition)#getColumn ()), (((!geographicMapCellPosition)#getRow ()) - 1))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             ignore (geographicMapBehavior#getCellTypeAt (geographicMapInterfaceArray, geographicMapCellTypeArray, !possibleStepGeographicMapCellPosition));
             let hasSolidBlock : bool ref = ref ((self#hasSolidBlock (geographicMapInterfaceArray, geographicMapCellTypeArray))) in ();
             if !hasSolidBlock then begin
                 if autoStepBlocks then begin
                     let topViewCharacterInterface : TopViewCharacterInterface.topViewCharacterInterface ref = ref ((((Obj.magic (Obj.magic layer))) :> TopViewCharacterInterface.topViewCharacterInterface)) in ();
-                    ignore (!topViewCharacterInterface#rightp ())
+                    ignore ((!topViewCharacterInterface)#rightp ())
                 end else begin
                     ignore (((Obj.magic velocityProperties)#getVelocityXBasicDecimalP ())#setint (0))
                 end
             end else begin
                 let topViewCharacterInterface : TopViewCharacterInterface.topViewCharacterInterface ref = ref ((((Obj.magic (Obj.magic layer))) :> TopViewCharacterInterface.topViewCharacterInterface)) in ();
-                ignore (!topViewCharacterInterface#rightp ())
+                ignore ((!topViewCharacterInterface)#rightp ())
             end
         end
         end [@@warning "-7-20"]

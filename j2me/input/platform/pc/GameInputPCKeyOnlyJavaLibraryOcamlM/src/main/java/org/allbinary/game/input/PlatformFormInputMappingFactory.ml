@@ -44,16 +44,16 @@ class platformFormInputMappingFactory () =
                 let pcKeyFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))) in ();
                 let inputToGameKeyMapping_arg : InputToGameKeyMapping.inputToGameKeyMapping ref = ref (((new InputToGameKeyMapping.inputToGameKeyMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping)) in ();
                 let gameKeyFactory : GameKeyFactory.gameKeyFactory ref = ref (((GameKeyFactory.getInstance ()) :> GameKeyFactory.gameKeyFactory)) in ();
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#uP, (Obj.magic (Obj.magic !pcKeyFactory))#dPAD_UP));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#dOWN, (Obj.magic (Obj.magic !pcKeyFactory))#dPAD_DOWN));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#lEFT, (Obj.magic (Obj.magic !pcKeyFactory))#dPAD_LEFT));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#rIGHT, (Obj.magic (Obj.magic !pcKeyFactory))#dPAD_RIGHT));
-                ignore (!inputToGameKeyMapping_arg#add (!gameKeyFactory#kEY_NUM1, (Obj.magic (Obj.magic !pcKeyFactory))#eNTER));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#uP, (Obj.magic (Obj.magic (!pcKeyFactory)))#dPAD_UP));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#dOWN, (Obj.magic (Obj.magic (!pcKeyFactory)))#dPAD_DOWN));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#lEFT, (Obj.magic (Obj.magic (!pcKeyFactory)))#dPAD_LEFT));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#rIGHT, (Obj.magic (Obj.magic (!pcKeyFactory)))#dPAD_RIGHT));
+                ignore ((!inputToGameKeyMapping_arg)#add ((!gameKeyFactory)#kEY_NUM1, (Obj.magic (Obj.magic (!pcKeyFactory)))#eNTER));
                 inputToGameKeyMapping <- !inputToGameKeyMapping_arg
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
         end);
         (Obj.magic (inputToGameKeyMapping))
         end

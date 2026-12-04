@@ -35,9 +35,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class addTaxValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class addTaxValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit ShippingAddressView.shippingAddressView (transformInfoInterface) as super
+    inherit ShippingAddressView.shippingAddressView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -48,29 +48,29 @@ class addTaxValidationView ((transformInfoInterface : TransformInfoInterface.tra
         try
         begin
         (try
-            (self#set_streetAddress) ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ()))));
+            (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ())))));
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
             let taxInterface : TaxModuleInterface.taxModuleInterface ref = ref ((((TaxFactory.getInstance ())#getInstance ((self#abeClientInformation), !storeFrontInterface)) :> TaxModuleInterface.taxModuleInterface)) in ();
             if (!taxInterface == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((Obj.repr (!taxInterface#isValid ((self#streetAddress), !storeFrontInterface))) == (Obj.repr false)) then begin
+            if ((Obj.repr ((!taxInterface)#isValid ((self#streetAddress), !storeFrontInterface))) == (Obj.repr false)) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
-            let streetAddressList : BasicArrayList.basicArrayList ref = ref (((!billingAddressesEntity#get_j0 ()) :> BasicArrayList.basicArrayList)) in ();
+            let streetAddressList : BasicArrayList.basicArrayList ref = ref ((((!billingAddressesEntity)#get_j0 ()) :> BasicArrayList.basicArrayList)) in ();
             if (!streetAddressList == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            let size : int ref = ref ((!streetAddressList#size ())) in ();
+            let size : int ref = ref (((!streetAddressList)#size ())) in ();
             for index = 0 to !size - 1 do
-                let aStreetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic (!streetAddressList#get (index))) :> StreetAddress.streetAddress)) in ();
-                if ((String.compare (!aStreetAddress#getName ()) ((ShippingAddressData.get_tAX ()))) == 0) then begin
+                let aStreetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic ((!streetAddressList)#get (index))) :> StreetAddress.streetAddress)) in ();
+                if ((String.compare ((!aStreetAddress)#getName ()) ((ShippingAddressData.get_tAX ()))) == 0) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             done;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -87,23 +87,23 @@ class addTaxValidationView ((transformInfoInterface : TransformInfoInterface.tra
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
             let taxInterface : TaxModuleInterface.taxModuleInterface ref = ref ((((TaxFactory.getInstance ())#getInstance ((self#abeClientInformation), !storeFrontInterface)) :> TaxModuleInterface.taxModuleInterface)) in ();
             if (!taxInterface == (Obj.magic 0)) then begin
-                ignore (!stringBuffer#append ("Unable to Load Tax Component<br/>"))
+                ignore ((!stringBuffer)#append ("Unable to Load Tax Component<br/>"))
             end else begin
-                if ((Obj.repr (!taxInterface#isValid ((self#streetAddress), !storeFrontInterface))) == (Obj.repr false)) then begin
-                    ignore (!stringBuffer#append ("Unable to validate address with Tax Component<br/>"))
+                if ((Obj.repr ((!taxInterface)#isValid ((self#streetAddress), !storeFrontInterface))) == (Obj.repr false)) then begin
+                    ignore ((!stringBuffer)#append ("Unable to validate address with Tax Component<br/>"))
                 end
             end;
             let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
-            let streetAddressList : BasicArrayList.basicArrayList ref = ref (((!billingAddressesEntity#get_j0 ()) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!streetAddressList#size ())) in ();
+            let streetAddressList : BasicArrayList.basicArrayList ref = ref ((((!billingAddressesEntity)#get_j0 ()) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref (((!streetAddressList)#size ())) in ();
             for index = 0 to !size - 1 do
-                let aStreetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic (!streetAddressList#get (index))) :> StreetAddress.streetAddress)) in ();
-                if ((String.compare (!aStreetAddress#getName ()) ((ShippingAddressData.get_tAX ()))) == 0) then begin
-                    ignore (!stringBuffer#append ("Not a valid tax location<br/>"))
+                let aStreetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic ((!streetAddressList)#get (index))) :> StreetAddress.streetAddress)) in ();
+                if ((String.compare ((!aStreetAddress)#getName ()) ((ShippingAddressData.get_tAX ()))) == 0) then begin
+                    ignore ((!stringBuffer)#append ("Not a valid tax location<br/>"))
                 end
             done;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to create validateInfo", (Obj.magic self), "validationInfo()", e))
             end;

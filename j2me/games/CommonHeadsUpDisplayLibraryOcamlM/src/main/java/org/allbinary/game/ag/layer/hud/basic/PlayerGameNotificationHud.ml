@@ -39,9 +39,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.TimeDelayHelper *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class playerGameNotificationHud ((location : int), (direction : int), (bufferZone : int), (basicColor : BasicColor.basicColor)) =
+class playerGameNotificationHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit GameNotificationHud.gameNotificationHud (location, direction, bufferZone, basicColor) as super
+    inherit GameNotificationHud.gameNotificationHud (location_arg, direction_arg, bufferZone_arg, basicColor_arg) as super
     val mutable gameTickTimeDelayHelper : GameTickTimeDelayHelper.gameTickTimeDelayHelper = (Obj.magic 0)
     method gameTickTimeDelayHelper = gameTickTimeDelayHelper
     method set_gameTickTimeDelayHelper value' = gameTickTimeDelayHelper <- value'
@@ -96,13 +96,13 @@ class playerGameNotificationHud ((location : int), (direction : int), (bufferZon
         (try
             ignore (super#updateMeasurement ((Obj.magic graphics)));
             let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-            width <- ((Obj.magic !font)#stringWidth (string));
+            width <- ((Obj.magic (!font))#stringWidth (string));
             ignore (processor#process ());
             processor <- (Processor.getInstance ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#uPDATE, e))
+            ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#uPDATE, e))
         end)
         end [@@warning "-7-20"]
     
@@ -136,7 +136,7 @@ class playerGameNotificationHud ((location : int), (direction : int), (bufferZon
         begin
         if (timeDelayHelper#isTime (gameTickTimeDelayHelper#startTime)) then begin
             let gameAdState : Obj.t ref = ref ((Obj.repr ((GameAdStateFactory.getInstance ())#getCurrentInstance ()))) in ();
-            if ((Obj.magic !gameAdState)#isShowingAtLocation ((self#getLocation ()))) then begin
+            if ((Obj.magic (!gameAdState))#isShowingAtLocation ((self#getLocation ()))) then begin
                 (self#set_offsetY) ((- 54))
             end else begin
                 (self#set_offsetY) (0)
@@ -165,7 +165,7 @@ class playerGameNotificationHud ((location : int), (direction : int), (bufferZon
         ignore (point#setX ((self#getX ())));
         ignore (point#setY ((self#getY ())));
         let time : int ref = ref ((Obj.magic (gameNotification#timeList#removeAt (0)))) in ();
-        let iTime : int ref = ref ((!time * 1000)) in ();
+        let iTime : int ref = ref (((!time) * 1000)) in ();
         if (!iTime = 0) then begin
             iTime := 500
         end;
@@ -189,7 +189,7 @@ class playerGameNotificationHud ((location : int), (direction : int), (bufferZon
         ignore (point#setX ((self#getX ())));
         ignore (point#setY ((self#getY ())));
         let time : int ref = ref ((Obj.magic permanentGameNotification#timeList#objectArray.(!index))) in ();
-        timeDelayHelper#set_delay ((!time * 1000));
+        timeDelayHelper#set_delay (((!time) * 1000));
         ignore (self#setBasicColorP ((Obj.magic permanentGameNotification#colorList#objectArray.(!index))));
         ignore (circularIndexUtil#next ())
         end [@@warning "-7"]
@@ -230,8 +230,8 @@ class playerGameNotificationHud ((location : int), (direction : int), (bufferZon
         (* super(...) is the inherit clause *) ();
         circularIndexUtil <- (CircularIndexUtil.createInstance (0));
         let gameNotificationEventHandler : GameNotificationEventHandler.gameNotificationEventHandler ref = ref (((GameNotificationEventHandler.getInstance ()) :> GameNotificationEventHandler.gameNotificationEventHandler)) in ();
-        ignore (!gameNotificationEventHandler#removeAllListeners ());
-        ignore (!gameNotificationEventHandler#addListenerInterface ((Obj.magic self)))
+        ignore ((!gameNotificationEventHandler)#removeAllListeners ());
+        ignore ((!gameNotificationEventHandler)#addListenerInterface ((Obj.magic self)))
       end
   end
 let () = java_register_constructor "PlayerGameNotificationHud" (fun arguments -> Obj.repr (new playerGameNotificationHud (Obj.obj arguments)))

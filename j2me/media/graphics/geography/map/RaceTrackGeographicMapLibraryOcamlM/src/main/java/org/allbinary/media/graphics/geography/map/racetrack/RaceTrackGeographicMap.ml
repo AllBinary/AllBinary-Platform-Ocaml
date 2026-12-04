@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface *)
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory *)
 
-class raceTrackGeographicMap ((raceTrackInfo : RaceTrackInfo.raceTrackInfo), (raceTrackData : RaceTrackData.raceTrackData), (tiledLayerFactoryInterface : AllBinaryTiledLayerFactoryInterface.allBinaryTiledLayerFactoryInterface), (geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface.geographicMapCellPositionFactoryInterface), (geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory), (geographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory), customMapGeneratorBaseFactory) =
+class raceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackInfo), (raceTrackData_arg : RaceTrackData.raceTrackData), (tiledLayerFactoryInterface : AllBinaryTiledLayerFactoryInterface.allBinaryTiledLayerFactoryInterface), (geographicMapCellPositionFactoryInterface_arg : GeographicMapCellPositionFactoryInterface.geographicMapCellPositionFactoryInterface), (geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory), (geographicMapCellTypeFactory_arg : GeographicMapCellTypeFactory.geographicMapCellTypeFactory), customMapGeneratorBaseFactory) =
   object (self)
-    inherit BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap (raceTrackInfo, raceTrackData, (tiledLayerFactoryInterface#getInstance (raceTrackInfo, raceTrackData)), ((new BasicGeographicMapFactory.basicGeographicMapFactory ())#getInstance (raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory)), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+    inherit BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap (raceTrackInfo_arg, raceTrackData_arg, (tiledLayerFactoryInterface#getInstance (raceTrackInfo_arg, raceTrackData_arg)), ((new BasicGeographicMapFactory.basicGeographicMapFactory ())#getInstance (raceTrackInfo_arg, raceTrackData_arg, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface_arg, geographicMapCellTypeFactory_arg)), geographicMapCellPositionFactoryInterface_arg, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory_arg)
     val mutable customMapGenerator : CustomMapGeneratorBase.customMapGeneratorBase = (Obj.magic 0)
     method customMapGenerator = customMapGenerator
     method set_customMapGenerator value' = customMapGenerator <- value'
@@ -45,24 +45,24 @@ class raceTrackGeographicMap ((raceTrackInfo : RaceTrackInfo.raceTrackInfo), (ra
         let customMapArray : int array array ref = ref ((customMapGenerator#getCustomMapArray ())) in ();
         if (((Obj.magic geographicMapCellPosition)#getColumn ()) >= (Array.length !customMapArray.(0))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Column: "));
-            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic geographicMapCellPosition)#getColumn ()))))));
-            ignore (!stringBuffer#append (" not in: "));
-            ignore (!stringBuffer#appendint ((Array.length !customMapArray.(0))));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID));
+            ignore ((!stringBuffer)#append ("Column: "));
+            ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr (((Obj.magic geographicMapCellPosition)#getColumn ()))))));
+            ignore ((!stringBuffer)#append (" not in: "));
+            ignore ((!stringBuffer)#appendint ((Array.length !customMapArray.(0))));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID));
             if (((Obj.magic geographicMapCellPosition)#getColumn ()) == (Array.length !customMapArray.(0))) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 raise (Java_return (Obj.repr (false)))
             end
-        end else if (((Obj.magic geographicMapCellPosition)#getRow ()) > (Array.length !customMapArray)) then begin
+        end else if (((Obj.magic geographicMapCellPosition)#getRow ()) > (Array.length (!customMapArray))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Row: "));
-            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic geographicMapCellPosition)#getRow ()))))));
-            ignore (!stringBuffer#append (" not in: "));
-            ignore (!stringBuffer#appendint ((Array.length !customMapArray)));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID));
-            if (((Obj.magic geographicMapCellPosition)#getRow ()) == (Array.length !customMapArray)) then begin
+            ignore ((!stringBuffer)#append ("Row: "));
+            ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr (((Obj.magic geographicMapCellPosition)#getRow ()))))));
+            ignore ((!stringBuffer)#append (" not in: "));
+            ignore ((!stringBuffer)#appendint ((Array.length (!customMapArray))));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID));
+            if (((Obj.magic geographicMapCellPosition)#getRow ()) == (Array.length (!customMapArray))) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 raise (Java_return (Obj.repr (false)))

@@ -91,51 +91,51 @@ class testInputForMotionRectanglesResultsWorker () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
-            ignore (!timeHelper#setStartTimeTNT ());
+            ignore ((!timeHelper)#setStartTimeTNT ());
             let motionRectangles : MotionRectangles.motionRectangles ref = ref (((Obj.magic ((self#getMotionRectanglesVector ())#get (0))) :> MotionRectangles.motionRectangles)) in ();
-            let motionRectangleVector : BasicArrayList.basicArrayList ref = ref (((!motionRectangles#getVector ()) :> BasicArrayList.basicArrayList)) in ();
-            if ((!motionRectangleVector#size ()) > 0) then begin
-                let rectangle : Obj.t ref = ref ((Obj.repr (Obj.magic (!motionRectangleVector#get (0))))) in ();
+            let motionRectangleVector : BasicArrayList.basicArrayList ref = ref ((((!motionRectangles)#getVector ()) :> BasicArrayList.basicArrayList)) in ();
+            if (((!motionRectangleVector)#size ()) > 0) then begin
+                let rectangle : Obj.t ref = ref ((Obj.repr (Obj.magic ((!motionRectangleVector)#get (0))))) in ();
                 let robotHashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get ()))) in ();
-                let inputTypeNameArray : Obj.t array ref = ref ((((Obj.magic !robotHashtable)#keySet ())#toArray ())) in ();
-                let size : int ref = ref ((Array.length !inputTypeNameArray)) in ();
+                let inputTypeNameArray : Obj.t array ref = ref ((((Obj.magic (!robotHashtable))#keySet ())#toArray ())) in ();
+                let size : int ref = ref ((Array.length (!inputTypeNameArray))) in ();
                 for index_arg = 0 to !size - 1 do
                     let inputTypeNameString : string ref = ref ((Obj.magic !inputTypeNameArray.(index_arg))) in ();
-                    let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic ((Obj.magic !robotHashtable)#get (!inputTypeNameString))) :> InputRobotInterface.inputRobotInterface)) in ();
-                    ignore (!inputRobotInterface#mouseMoveToTarget_j1 ((Obj.magic !rectangle)));
-                    if ((String.compare (!inputRobotInterface#getName ()) ((TempInputRobotNames.get_dX_NAME ()))) == 0) then begin
-                        ignore (!inputRobotInterface#mousePress ((InputEvent.get_bUTTON1_MASK ())));
+                    let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic ((Obj.magic (!robotHashtable))#get (!inputTypeNameString))) :> InputRobotInterface.inputRobotInterface)) in ();
+                    ignore ((!inputRobotInterface)#mouseMoveToTarget_j1 ((Obj.magic !rectangle)));
+                    if ((String.compare ((!inputRobotInterface)#getName ()) ((TempInputRobotNames.get_dX_NAME ()))) == 0) then begin
+                        ignore ((!inputRobotInterface)#mousePress ((InputEvent.get_bUTTON1_MASK ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
-                        ignore (!inputRobotInterface#mouseRelease ((InputEvent.get_bUTTON1_MASK ())));
-                        ignore (!inputRobotInterface#mousePress ((InputEvent.get_bUTTON2_MASK ())));
+                        ignore ((!inputRobotInterface)#mouseRelease ((InputEvent.get_bUTTON1_MASK ())));
+                        ignore ((!inputRobotInterface)#mousePress ((InputEvent.get_bUTTON2_MASK ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
-                        ignore (!inputRobotInterface#mouseRelease ((InputEvent.get_bUTTON2_MASK ())));
-                        ignore (!inputRobotInterface#mousePress ((InputEvent.get_bUTTON3_MASK ())));
+                        ignore ((!inputRobotInterface)#mouseRelease ((InputEvent.get_bUTTON2_MASK ())));
+                        ignore ((!inputRobotInterface)#mousePress ((InputEvent.get_bUTTON3_MASK ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
-                        ignore (!inputRobotInterface#mouseRelease ((InputEvent.get_bUTTON3_MASK ())));
-                        ignore (!inputRobotInterface#keyPress ((KeyEvent.get_vK_1 ())));
+                        ignore ((!inputRobotInterface)#mouseRelease ((InputEvent.get_bUTTON3_MASK ())));
+                        ignore ((!inputRobotInterface)#keyPress ((KeyEvent.get_vK_1 ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
-                        ignore (!inputRobotInterface#keyRelease ((KeyEvent.get_vK_1 ())));
-                        ignore (!inputRobotInterface#keyPress ((KeyEvent.get_vK_2 ())));
+                        ignore ((!inputRobotInterface)#keyRelease ((KeyEvent.get_vK_1 ())));
+                        ignore ((!inputRobotInterface)#keyPress ((KeyEvent.get_vK_2 ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
-                        ignore (!inputRobotInterface#keyRelease ((KeyEvent.get_vK_2 ())));
-                        ignore (!inputRobotInterface#keyPress ((KeyEvent.get_vK_3 ())));
+                        ignore ((!inputRobotInterface)#keyRelease ((KeyEvent.get_vK_2 ())));
+                        ignore ((!inputRobotInterface)#keyPress ((KeyEvent.get_vK_3 ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
-                        ignore (!inputRobotInterface#keyRelease ((KeyEvent.get_vK_3 ())));
-                        ignore (!inputRobotInterface#keyPress ((KeyEvent.get_vK_4 ())));
+                        ignore ((!inputRobotInterface)#keyRelease ((KeyEvent.get_vK_3 ())));
+                        ignore ((!inputRobotInterface)#keyPress ((KeyEvent.get_vK_4 ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
-                        ignore (!inputRobotInterface#keyRelease ((KeyEvent.get_vK_4 ())));
-                        ignore (!inputRobotInterface#keyPress ((KeyEvent.get_vK_F1 ())));
+                        ignore ((!inputRobotInterface)#keyRelease ((KeyEvent.get_vK_4 ())));
+                        ignore ((!inputRobotInterface)#keyPress ((KeyEvent.get_vK_F1 ())));
                         ignore (Unix.sleepf (Float.of_int (300) /. 1000.0));
-                        ignore (!inputRobotInterface#keyRelease ((KeyEvent.get_vK_F1 ())))
+                        ignore ((!inputRobotInterface)#keyRelease ((KeyEvent.get_vK_F1 ())))
                     end
                 done
             end;
             index <- index + 1;
             ignore ((self#getMotionRectanglesVector ())#remove (!motionRectangles));
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr (((!timeHelper)#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end

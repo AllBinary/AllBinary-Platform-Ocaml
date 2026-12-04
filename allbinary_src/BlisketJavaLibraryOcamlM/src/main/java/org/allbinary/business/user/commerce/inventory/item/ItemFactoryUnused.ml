@@ -26,17 +26,17 @@ open Allbinary_java [@@warning "-33"]
 
 let getInstance : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
         begin
-        (Obj.magic ((Obj.magic (new Item.item (hashMap)))))
+        (Obj.magic ((Obj.magic (Item.new_item_1 (hashMap)))))
         end
 and getInstance_j1_HashMap : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
         begin
-        (Obj.magic ((Obj.magic (new Item.item (hashMap)))))
+        (Obj.magic ((Obj.magic (Item.new_item_1 (hashMap)))))
         end
 
 and getInstance_j1_HttpServletRequest : 'any1 'return. 'any1 -> 'return = fun (request) ->
         let request = Obj.repr request in
         begin
-        (Obj.magic ((Obj.magic (new Item.item (((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic request)))#toHashMap ()))))))
+        (Obj.magic ((Obj.magic (Item.new_item_1 (((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic request)))#toHashMap ()))))))
         end [@@warning "-20"]
 
 let () = java_register_static "ItemFactoryUnused.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

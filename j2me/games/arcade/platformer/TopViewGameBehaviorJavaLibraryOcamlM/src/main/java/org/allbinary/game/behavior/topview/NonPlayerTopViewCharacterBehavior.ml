@@ -53,9 +53,9 @@ class nonPlayerTopViewCharacterBehavior () =
             let nextTerrainGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref (((geographicMapInterfaceArray.(0)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
             if ((Obj.repr (Obj.magic direction)) == (Obj.repr (DirectionFactory.getInstance ())#lEFT)) then begin
-                nextTerrainGeographicMapCellPosition := (!geographicMapCellPositionFactory#getAt ((((Obj.magic geographicMapCellPosition)#getColumn ()) - 1), ((Obj.magic geographicMapCellPosition)#getRow ())))
+                nextTerrainGeographicMapCellPosition := ((!geographicMapCellPositionFactory)#getAt ((((Obj.magic geographicMapCellPosition)#getColumn ()) - 1), ((Obj.magic geographicMapCellPosition)#getRow ())))
             end else if ((Obj.repr (Obj.magic direction)) == (Obj.repr (DirectionFactory.getInstance ())#rIGHT)) then begin
-                nextTerrainGeographicMapCellPosition := (!geographicMapCellPositionFactory#getAt ((((Obj.magic geographicMapCellPosition)#getColumn ()) + 1), ((Obj.magic geographicMapCellPosition)#getRow ())))
+                nextTerrainGeographicMapCellPosition := ((!geographicMapCellPositionFactory)#getAt ((((Obj.magic geographicMapCellPosition)#getColumn ()) + 1), ((Obj.magic geographicMapCellPosition)#getRow ())))
             end;
             ignore (geographicMapBehavior#getCellTypeAt (geographicMapInterfaceArray, geographicMapCellTypeArray, !nextTerrainGeographicMapCellPosition));
             let hasSolidBlock : bool ref = ref ((self#hasSolidBlock (geographicMapInterfaceArray, geographicMapCellTypeArray))) in ();

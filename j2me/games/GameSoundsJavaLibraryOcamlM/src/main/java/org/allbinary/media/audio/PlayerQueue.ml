@@ -48,7 +48,7 @@ class playerQueue ((max_arg : int)) =
             if (not (list#contains ((Obj.magic sound)))) then begin
                 ignore (list#add ((Obj.magic sound)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#aDD))))
         end)
         end [@@warning "-20"]
@@ -62,7 +62,7 @@ class playerQueue ((max_arg : int)) =
             if ((list#size ()) > 0) then begin
                 sound := (Obj.magic (list#removeAt (0)));
                 if (!sound != (Obj.magic 0)) then begin
-                    ignore ((!sound#getPlayerP ())#start ())
+                    ignore (((!sound)#getPlayerP ())#start ())
                 end;
                 while ((list#size ()) > max) do
                     ignore (list#removeAt (0))
@@ -70,10 +70,10 @@ class playerQueue ((max_arg : int)) =
                 played := true
             end;
             !played
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let resource : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if (!sound != (Obj.magic 0)) then begin
-                resource := (!sound#getResource ())
+                resource := ((!sound)#getResource ())
             end;
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append (!resource)))), (Obj.magic self), commonStrings#pROCESS))));
             false

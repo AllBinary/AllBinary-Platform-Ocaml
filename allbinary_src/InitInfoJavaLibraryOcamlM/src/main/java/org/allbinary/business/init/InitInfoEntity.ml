@@ -69,7 +69,7 @@ class initInfoEntity () =
         begin
         (try
             let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!keyAndValue#put (nOTHING, nOTHING));
+            ignore ((!keyAndValue)#put (nOTHING, nOTHING));
             let hashMap : java_hash_map ref = ref (((self#getRow (!keyAndValue)) :> java_hash_map)) in ();
             if (!hashMap != (Obj.magic 0)) then begin
                 ignore ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#set (!hashMap));
@@ -80,7 +80,7 @@ class initInfoEntity () =
                 end;
                 raise (Java_return (Obj.repr (false)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((self#commonStrings)#eXCEPTION, nAME, mETHOD_GET, e))))
             end;
@@ -95,7 +95,7 @@ class initInfoEntity () =
         begin
         (try
             let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!keyAndValue#put (nOTHING, nOTHING));
+            ignore ((!keyAndValue)#put (nOTHING, nOTHING));
             let hashMap : java_hash_map ref = ref (((self#getRow (!keyAndValue)) :> java_hash_map)) in ();
             if (!hashMap != (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (true)))
@@ -105,7 +105,7 @@ class initInfoEntity () =
                 end;
                 raise (Java_return (Obj.repr (false)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((self#commonStrings)#eXCEPTION, nAME, mETHOD_IS, e))))
             end;
@@ -125,12 +125,12 @@ class initInfoEntity () =
         begin
         (try
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!values#add (nOTHING));
-            ignore (!values#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getTesting ())));
-            ignore (!values#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getTestHtmlPath ())));
-            ignore (!values#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getMainPath ())));
+            ignore ((!values)#add (nOTHING));
+            ignore ((!values)#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getTesting ())));
+            ignore ((!values)#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getTestHtmlPath ())));
+            ignore ((!values)#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getMainPath ())));
             ignore (self#insert (!values))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((self#commonStrings)#eXCEPTION, nAME, mETHOD_ADD, e))))
             end
@@ -145,10 +145,10 @@ class initInfoEntity () =
             raise (Java_return (Obj.repr ((tableName ^ cREATED_SUCCESS))))
         end else begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (fAILED_TO_CREATE));
-            ignore (!stringBuffer#append (tableData));
-            ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+            ignore ((!stringBuffer)#append (fAILED_TO_CREATE));
+            ignore ((!stringBuffer)#append (tableData));
+            ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
@@ -168,21 +168,21 @@ class initInfoEntity () =
         ();
         (* super(...) is the inherit clause *) ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE));
-        ignore (!stringBuffer#append (tableName));
-        ignore (!stringBuffer#append ((self#sqlStrings)#sTART));
-        ignore (!stringBuffer#append (nOTHING));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#tESTING));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#tESTHTMLPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#mAINPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((self#sqlStrings)#pRIMARY_KEY));
-        ignore (!stringBuffer#append (nOTHING));
-        ignore (!stringBuffer#append ((self#sqlStrings)#eND));
-        tableData <- (java_string_of (Obj.repr !stringBuffer));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE));
+        ignore ((!stringBuffer)#append (tableName));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#sTART));
+        ignore ((!stringBuffer)#append (nOTHING));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#tESTING));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#tESTHTMLPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#mAINPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#pRIMARY_KEY));
+        ignore ((!stringBuffer)#append (nOTHING));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#eND));
+        tableData <- (java_string_of (Obj.repr (!stringBuffer)));
         ignore (self#setTable (tableName))
       end
   end

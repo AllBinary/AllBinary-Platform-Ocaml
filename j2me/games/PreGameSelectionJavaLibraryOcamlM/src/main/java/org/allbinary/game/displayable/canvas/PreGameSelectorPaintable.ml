@@ -41,7 +41,7 @@ class preGameSelectorPaintable ((title_arg : string), (preGameScrollSelectionFor
     method update () : unit =
         begin
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        canvasDrawLineString <- (new CanvasDrawLineString.canvasDrawLineString ((!displayInfo#getLastHalfWidth ()), 0))
+        canvasDrawLineString <- (new CanvasDrawLineString.canvasDrawLineString (((!displayInfo)#getLastHalfWidth ()), 0))
         end [@@warning "-7"]
     
 
@@ -67,7 +67,7 @@ class preGameSelectorPaintable ((title_arg : string), (preGameScrollSelectionFor
         ();
         title <- title_arg;
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        canvasDrawLineString <- (new CanvasDrawLineString.canvasDrawLineString ((!displayInfo#getLastHalfWidth ()), 0));
+        canvasDrawLineString <- (new CanvasDrawLineString.canvasDrawLineString (((!displayInfo)#getLastHalfWidth ()), 0));
         preGameScrollSelectionForm <- preGameScrollSelectionForm_arg
       end
   end

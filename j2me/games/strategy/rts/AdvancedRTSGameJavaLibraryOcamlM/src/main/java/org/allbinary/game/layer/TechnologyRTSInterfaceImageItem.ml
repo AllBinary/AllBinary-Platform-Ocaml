@@ -84,11 +84,11 @@ class technologyRTSInterfaceImageItem ((label : string), img, (layout : int), (a
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        let fontHeight : int ref = ref (((Obj.magic !font)#getHeight ())) in ();
+        let fontHeight : int ref = ref (((Obj.magic (!font))#getHeight ())) in ();
         let imageHeight : int ref = ref (0) in ();
         let image : Obj.t ref = ref ((Obj.repr (self#getImage ()))) in ();
         if ((Obj.repr (Obj.magic !image)) != (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
-            imageHeight := ((Obj.magic !image)#getHeight ())
+            imageHeight := ((Obj.magic (!image))#getHeight ())
         end;
         adjustedCostLabelY <- (((- (self#yOffset)) + !imageHeight) - ((3 * !fontHeight)));
         adjustedCostY <- (((- (self#yOffset)) + !imageHeight) - ((2 * !fontHeight)));

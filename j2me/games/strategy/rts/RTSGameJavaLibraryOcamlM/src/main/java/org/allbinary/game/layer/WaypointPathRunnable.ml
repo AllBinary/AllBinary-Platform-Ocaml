@@ -39,12 +39,12 @@ class waypointPathRunnable () =
             if (!geographicMapCellPosition == (Obj.magic 0)) then begin
                 raise (Failure ("Should never be running here"))
             end;
-            ignore (!waypointBehavior#setWaypointPathsList (((((self#targetPathFindingLayer)#getWaypointBehavior ())#getWaypoint ())#getPathsListRunnable (!geographicMapCellPosition))));
+            ignore ((!waypointBehavior)#setWaypointPathsList (((((self#targetPathFindingLayer)#getWaypointBehavior ())#getWaypoint ())#getPathsListRunnable (!geographicMapCellPosition))));
             ignore (((self#pathFindingLayer)#getWaypointRunnableLogHelper ())#end_ ((self#pathFindingLayer)));
             ignore (Unix.sleepf (Float.of_int ((15 + (((self#priorityP) * 2)))) /. 1000.0))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e));
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e));
             ignore (self#setRunning (false))
         end)
         end [@@warning "-7"]

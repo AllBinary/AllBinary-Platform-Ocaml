@@ -60,14 +60,14 @@ class imageModifierUtil () =
         let bx : int ref = ref (0) in ();
         for index = 0 to !width - 1 do
             for index2 = 0 to !height - 1 do
-                colorModel := Obj.repr (((Obj.magic !newBufferedImage)#getColorModel ()));
-                dataElements := (Obj.repr ((((Obj.magic !newBufferedImage)#getRaster ())#getDataElements (index, index2, (Obj.magic 0)))));
-                ax := ((Obj.magic !colorModel)#getAlpha (!dataElements));
-                rx := ((Obj.magic !colorModel)#getRed (!dataElements));
-                gx := ((Obj.magic !colorModel)#getGreen (!dataElements));
-                bx := ((Obj.magic !colorModel)#getBlue (!dataElements));
+                colorModel := Obj.repr (((Obj.magic (!newBufferedImage))#getColorModel ()));
+                dataElements := (Obj.repr ((((Obj.magic (!newBufferedImage))#getRaster ())#getDataElements (index, index2, (Obj.magic 0)))));
+                ax := ((Obj.magic (!colorModel))#getAlpha (!dataElements));
+                rx := ((Obj.magic (!colorModel))#getRed (!dataElements));
+                gx := ((Obj.magic (!colorModel))#getGreen (!dataElements));
+                bx := ((Obj.magic (!colorModel))#getBlue (!dataElements));
                 if (((!rx <> 0) || (!gx <> 0)) || (!bx <> 0)) then begin
-                    ignore ((Obj.magic !newBufferedImage)#setRGB (index, index2, (((((!ax lsl 24)) lor ((!r lsl 16))) lor ((!g lsl 8))) lor (!b))))
+                    ignore ((Obj.magic (!newBufferedImage))#setRGB (index, index2, (((((!ax lsl 24)) lor ((!r lsl 16))) lor ((!g lsl 8))) lor (!b))))
                 end
             done
         done
@@ -93,16 +93,16 @@ class imageModifierUtil () =
         let bx : int ref = ref (0) in ();
         for index = 0 to !width - 1 do
             for index2 = 0 to !height - 1 do
-                colorModel := Obj.repr (((Obj.magic !newBufferedImage)#getColorModel ()));
-                dataElements := (Obj.repr ((((Obj.magic !newBufferedImage)#getRaster ())#getDataElements (index, index2, (Obj.magic 0)))));
-                ax := ((Obj.magic !colorModel)#getAlpha (!dataElements));
-                rx := ((Obj.magic !colorModel)#getRed (!dataElements));
-                gx := ((Obj.magic !colorModel)#getGreen (!dataElements));
-                bx := ((Obj.magic !colorModel)#getBlue (!dataElements));
-                rx := (int_of_float ((!rx *. !r)));
-                gx := (int_of_float ((!gx *. !g)));
-                bx := (int_of_float ((!bx *. !b)));
-                ignore ((Obj.magic !newBufferedImage)#setRGB (index, index2, (((((!ax lsl 24)) lor ((!rx lsl 16))) lor ((!gx lsl 8))) lor (!bx))))
+                colorModel := Obj.repr (((Obj.magic (!newBufferedImage))#getColorModel ()));
+                dataElements := (Obj.repr ((((Obj.magic (!newBufferedImage))#getRaster ())#getDataElements (index, index2, (Obj.magic 0)))));
+                ax := ((Obj.magic (!colorModel))#getAlpha (!dataElements));
+                rx := ((Obj.magic (!colorModel))#getRed (!dataElements));
+                gx := ((Obj.magic (!colorModel))#getGreen (!dataElements));
+                bx := ((Obj.magic (!colorModel))#getBlue (!dataElements));
+                rx := (int_of_float (((float_of_int (!rx)) *. !r)));
+                gx := (int_of_float (((float_of_int (!gx)) *. !g)));
+                bx := (int_of_float (((float_of_int (!bx)) *. !b)));
+                ignore ((Obj.magic (!newBufferedImage))#setRGB (index, index2, (((((!ax lsl 24)) lor ((!rx lsl 16))) lor ((!gx lsl 8))) lor (!bx))))
             done
         done
         end [@@warning "-20"]
@@ -115,12 +115,12 @@ class imageModifierUtil () =
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#getBufferedImage ((Obj.magic image))))) in ();
         let width : int ref = ref (((Obj.magic image)#getWidth ())) in ();
         let height : int ref = ref (((Obj.magic image)#getHeight ())) in ();
-        let raster : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#getAlphaRaster ()))) in ();
+        let raster : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#getAlphaRaster ()))) in ();
         for index = 0 to !width - 1 do
             for index2 = 0 to !height - 1 do
-                ignore ((Obj.magic !raster)#getPixel (index, index2, colorArray));
+                ignore ((Obj.magic (!raster))#getPixel (index, index2, colorArray));
                 colorArray.(0) <- (!alpha land colorArray.(0));
-                ignore ((Obj.magic !raster)#setPixel (index, index2, colorArray))
+                ignore ((Obj.magic (!raster))#setPixel (index, index2, colorArray))
             done
         done
         end [@@warning "-20"]
@@ -131,18 +131,18 @@ class imageModifierUtil () =
         begin
         (try
             let newImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic originalImageArray))) (Obj.magic 0)))) in ();
-            let size : int ref = ref ((Array.length (Obj.magic !newImageArray))) in ();
+            let size : int ref = ref ((Array.length (Obj.magic (!newImageArray)))) in ();
             let originalImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             for index = 0 to !size - 1 do
                 originalImage := Obj.repr ((Obj.magic originalImageArray).(index));
-                let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH (((Obj.magic !originalImage)#getWidth ()), ((Obj.magic !originalImage)#getHeight ()))))) in ();
-                ignore (((Obj.magic !image)#getGraphics ())#drawImage ((Obj.magic !originalImage), 0, 0, (Anchor.get_tOP_LEFT ())));
+                let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH (((Obj.magic (!originalImage))#getWidth ()), ((Obj.magic (!originalImage))#getHeight ()))))) in ();
+                ignore (((Obj.magic (!image))#getGraphics ())#drawImage ((Obj.magic !originalImage), 0, 0, (Anchor.get_tOP_LEFT ())));
                 (Obj.magic !newImageArray).(index) <- (Obj.magic !image)
             done;
             (Obj.magic ((Obj.magic !newImageArray)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), "getImageArray", e))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "getImageArray", e))));
             (Obj.magic ((Obj.magic originalImageArray)))
         end)
         end [@@warning "-20"]

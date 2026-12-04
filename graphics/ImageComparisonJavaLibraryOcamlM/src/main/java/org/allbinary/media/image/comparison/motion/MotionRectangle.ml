@@ -62,7 +62,7 @@ class motionRectangle (rectangle_arg) =
     method clone () : Obj.t =
         begin
         let motionRectangle : Obj.t ref = ref ((Obj.repr (new motionRectangle ((Obj.magic ((self#getRectangle ())#clone ())))))) in ();
-        ignore ((Obj.magic !motionRectangle)#setPixelDeltaVector ((Obj.magic ((self#getPixelDeltaVector ())#clone ()))));
+        ignore ((Obj.magic (!motionRectangle))#setPixelDeltaVector ((Obj.magic ((self#getPixelDeltaVector ())#clone ()))));
         (Obj.repr ((Obj.magic !motionRectangle)))
         end
 

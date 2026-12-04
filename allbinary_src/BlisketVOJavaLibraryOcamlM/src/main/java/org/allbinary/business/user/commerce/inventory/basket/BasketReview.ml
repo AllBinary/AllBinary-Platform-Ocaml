@@ -57,10 +57,10 @@ class basketReview () =
     method removeItem ((id : string)) : unit =
         begin
         let itemArray : Obj.t array ref = ref ((items#toArray ())) in ();
-        let size : int ref = ref ((Array.length !itemArray)) in ();
+        let size : int ref = ref ((Array.length (!itemArray))) in ();
         for index = 0 to !size - 1 do
             let item : Item.item ref = ref (((Obj.magic !itemArray.(index)) :> Item.item)) in ();
-            if (((!item#getId ())#compareTo (id)) == 0) then begin
+            if ((((!item)#getId ())#compareTo (id)) == 0) then begin
                 ignore (items#remove (!item))
             end
         done
@@ -70,11 +70,11 @@ class basketReview () =
     method adjustItem ((id : string), (num : string)) : unit =
         begin
         let itemArray : Obj.t array ref = ref ((items#toArray ())) in ();
-        let size : int ref = ref ((Array.length !itemArray)) in ();
+        let size : int ref = ref ((Array.length (!itemArray))) in ();
         for index = 0 to !size - 1 do
             let item : Item.item ref = ref (((Obj.magic !itemArray.(index)) :> Item.item)) in ();
-            if (((!item#getId ())#compareTo (id)) == 0) then begin
-                ignore (!item#setNumber (num))
+            if ((((!item)#getId ())#compareTo (id)) == 0) then begin
+                ignore ((!item)#setNumber (num))
             end
         done
         end
@@ -84,12 +84,12 @@ class basketReview () =
         begin
         let weightFloat : float ref = ref (0.) in ();
         let itemArray : Obj.t array ref = ref ((items#toArray ())) in ();
-        let size : int ref = ref ((Array.length !itemArray)) in ();
+        let size : int ref = ref ((Array.length (!itemArray))) in ();
         for index = 0 to !size - 1 do
             let item : Item.item ref = ref (((Obj.magic !itemArray.(index)) :> Item.item)) in ();
-            weightFloat := (!weightFloat +. (java_double_value (Obj.repr (!item#getWeight ()))))
+            weightFloat := (!weightFloat +. ((!item)#getWeight ()))
         done;
-        (java_string_of (Obj.repr !weightFloat))
+        (java_float_string !weightFloat)
         end
     
 
@@ -103,10 +103,10 @@ class basketReview () =
         begin
         let idSet : java_hash_set ref = ref (((new java_hash_set ()) :> java_hash_set)) in ();
         let itemArray : Obj.t array ref = ref ((items#toArray ())) in ();
-        let size : int ref = ref ((Array.length !itemArray)) in ();
+        let size : int ref = ref ((Array.length (!itemArray))) in ();
         for index = 0 to !size - 1 do
             let item : Item.item ref = ref (((Obj.magic !itemArray.(index)) :> Item.item)) in ();
-            ignore (!idSet#add ((!item#getId ())))
+            ignore ((!idSet)#add (((!item)#getId ())))
         done;
         (Obj.magic ((Obj.magic !idSet)))
         end
@@ -116,11 +116,11 @@ class basketReview () =
         try
         begin
         let itemArray : Obj.t array ref = ref ((items#toArray ())) in ();
-        let size : int ref = ref ((Array.length !itemArray)) in ();
+        let size : int ref = ref ((Array.length (!itemArray))) in ();
         for index = 0 to !size - 1 do
             let item : Item.item ref = ref (((Obj.magic !itemArray.(index)) :> Item.item)) in ();
-            if (((!item#getId ())#compareTo (id)) == 0) then begin
-                raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr ((!item#getNumber ()))))))))
+            if ((((!item)#getId ())#compareTo (id)) == 0) then begin
+                raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (((!item)#getNumber ()))))))))
             end
         done;
         (Obj.obj (java_new "Integer" (Obj.repr (0))))
@@ -133,10 +133,10 @@ class basketReview () =
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_bASKET ()))))) in ();
         let itemArray : Obj.t array ref = ref ((items#toArray ())) in ();
-        let size : int ref = ref ((Array.length !itemArray)) in ();
+        let size : int ref = ref ((Array.length (!itemArray))) in ();
         for index = 0 to !size - 1 do
             let item : Item.item ref = ref (((Obj.magic !itemArray.(index)) :> Item.item)) in ();
-            ignore ((Obj.magic !node)#appendChild (((new ItemView.itemView ((!item : Item.item :> OrderItemInterface.orderItemInterface), ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList)))#toXmlNode ((Obj.magic document)))))
+            ignore ((Obj.magic (!node))#appendChild (((new ItemView.itemView ((!item : Item.item :> OrderItemInterface.orderItemInterface), ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList)))#toXmlNode ((Obj.magic document)))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]

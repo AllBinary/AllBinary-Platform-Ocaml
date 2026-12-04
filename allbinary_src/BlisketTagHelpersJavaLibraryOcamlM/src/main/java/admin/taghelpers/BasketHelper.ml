@@ -57,12 +57,12 @@ class basketHelper ((hashMap : java_hash_map), pageContext_arg) =
         begin
         (try
             let basket : BasketInterface.basketInterface ref = ref ((((weblisketSession#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
-            if ((java_int_value (Obj.repr (!basket#getNumberOfItems ()))) <= 0) then begin
+            if ((java_int_value (Obj.repr ((!basket)#getNumberOfItems ()))) <= 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 raise (Java_return (Obj.repr (false)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "isBasketEmpty()", e))
             end;
@@ -86,7 +86,7 @@ class basketHelper ((hashMap : java_hash_map), pageContext_arg) =
         if (!storeName <> (Obj.magic 0)) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end;
-        weblisketSession <- (new WeblisketSession.weblisketSession (hashMap, pageContext_arg))
+        weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext_arg))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "BasketHelper" (fun arguments -> Obj.repr (new basketHelper (Obj.obj arguments)))

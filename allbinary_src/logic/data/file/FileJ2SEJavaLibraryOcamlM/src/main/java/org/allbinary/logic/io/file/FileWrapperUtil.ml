@@ -38,7 +38,7 @@ let wrapFiles : 'return. Obj.t array -> 'return = fun ((files : Obj.t array)) ->
                 (Obj.magic !abFileArray).(index) <- (Obj.obj (java_new "AbFile" (Obj.repr ((Obj.magic files.(index))))))
             done;
             (Obj.magic ((Obj.magic !abFileArray)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putSE" (Obj.repr ("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", e))));
             (Obj.magic ((Array.make (0) (Obj.magic 0))))
         end)
@@ -48,7 +48,7 @@ and wrapFile : 'return. java_file -> 'return = fun ((file : java_file)) ->
         begin
         (try
             (Obj.magic ((Obj.obj (java_new "AbFile" (Obj.repr (file))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putSE" (Obj.repr ("Exception Wrapping File", "FileWrapperUtil", "wrapFile", e))));
             (Obj.magic ((Obj.magic (java_call_static "AbFile.get_nULL_FILE" (Obj.repr ())))))
         end)

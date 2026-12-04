@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.input.event.GameKeyEvent *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class specialAnalogDownGameInputProcessor ((collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) =
+class specialAnalogDownGameInputProcessor ((collidableDestroyableDamageableLayer_arg : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) =
   object (self)
-    inherit SpecialGameInputProcessor.specialGameInputProcessor (collidableDestroyableDamageableLayer)
+    inherit SpecialGameInputProcessor.specialGameInputProcessor (collidableDestroyableDamageableLayer_arg)
     
     
 

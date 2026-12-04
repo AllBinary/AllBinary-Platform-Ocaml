@@ -27,7 +27,7 @@ class vectorUtil () =
         let anyType = Obj.repr anyType in
         begin
         let vector : java_vector ref = ref (((Obj.magic anyType) :> java_vector)) in ();
-        (!vector#size ())
+        ((!vector)#size ())
         end
     
 
@@ -35,7 +35,7 @@ class vectorUtil () =
         let anyType = Obj.repr anyType in
         begin
         let vector : java_vector ref = ref (((Obj.magic anyType) :> java_vector)) in ();
-        (Obj.repr ((!vector#elementAt (index))))
+        (Obj.repr (((!vector)#elementAt (index))))
         end
 
     initializer

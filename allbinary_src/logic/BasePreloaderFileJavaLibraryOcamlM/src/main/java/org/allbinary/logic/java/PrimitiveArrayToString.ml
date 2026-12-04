@@ -23,9 +23,9 @@ let toString ((floats : float array)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         for index = 0 to (Array.length floats) - 1 do
-            ignore (!stringBuffer#appendfloat (floats.(index)))
+            ignore ((!stringBuffer)#appendfloat (floats.(index)))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 let () = java_register_static "PrimitiveArrayToString.toString" (fun arguments -> Obj.repr (toString (Obj.obj arguments)))

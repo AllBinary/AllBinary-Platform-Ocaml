@@ -62,7 +62,7 @@ class highScoresHelper2 () =
         ignore (circularIndexUtil#next ());
         let highScores : Obj.t ref = ref ((Obj.repr (self#highScoresArrayP).((circularIndexUtil#getIndex ())))) in ();
         let index : int ref = ref (0) in ();
-        while ((((Obj.magic !highScores)#getTotal ()) < 1) && (!index < (Array.length (self#highScoresArrayP)))) do
+        while ((((Obj.magic (!highScores))#getTotal ()) < 1) && (!index < (Array.length (self#highScoresArrayP)))) do
             highScores := Obj.repr ((self#highScoresArrayP).((circularIndexUtil#next ())));
             index := !index + 1
         done;

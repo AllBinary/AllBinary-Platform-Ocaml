@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleInfo *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class vectorBaseRotationAnimation ((angleInfo : AngleInfo.angleInfo), (currentPoints_arg : int array array array), (basicColor : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class vectorBaseRotationAnimation ((angleInfo_arg : AngleInfo.angleInfo), (currentPoints_arg : int array array array), (basicColor_arg : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit RotationAnimation.rotationAnimation (angleInfo, (CircularIndexUtil.createInstance ((360 / ((angleInfo#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior) as super
+    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((360 / ((angleInfo_arg#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior) as super
     val mutable currentPoints : int array array array = (Obj.magic 0)
     method currentPoints = currentPoints
     method set_currentPoints value' = currentPoints <- value'
@@ -91,7 +91,7 @@ class vectorBaseRotationAnimation ((angleInfo : AngleInfo.angleInfo), (currentPo
             let nextPoint : int array ref = ref ((Obj.magic 0)) in ();
             let point : int array ref = ref ((Obj.magic 0)) in ();
             let currentPointsFrame : int array array ref = ref (currentPoints.(((self#circularIndexUtil)#getIndex ()))) in ();
-            let size : int ref = ref ((Array.length !currentPointsFrame)) in ();
+            let size : int ref = ref ((Array.length (!currentPointsFrame))) in ();
             let index : int ref = ref ((!size - 2)) in ();
             while ((index := !index - 1; !index) >= 0) do
                 nextPoint := !currentPointsFrame.(!index);
@@ -104,7 +104,7 @@ class vectorBaseRotationAnimation ((angleInfo : AngleInfo.angleInfo), (currentPo
                     index := !index - 1
                 end
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "paintVectors", e))
         end)
         end [@@warning "-7-20"]
@@ -119,7 +119,7 @@ class vectorBaseRotationAnimation ((angleInfo : AngleInfo.angleInfo), (currentPo
     method setPoints ((currentPoints_arg : int array array array)) : unit =
         begin
         currentPoints <- currentPoints_arg;
-        (self#set_circularIndexUtil) ((CircularIndexUtil.createInstance ((Array.length currentPoints))))
+        (self#set_circularIndexUtil) (Obj.magic ((CircularIndexUtil.createInstance ((Array.length currentPoints)))))
         end [@@warning "-7"]
     
 
@@ -141,7 +141,7 @@ class vectorBaseRotationAnimation ((angleInfo : AngleInfo.angleInfo), (currentPo
         ();
         (* super(...) is the inherit clause *) ();
         (self#setPoints (currentPoints_arg));
-        (self#setBasicColorP (basicColor))
+        (self#setBasicColorP (basicColor_arg))
       end
   end
 let () = java_register_constructor "VectorBaseRotationAnimation" (fun arguments -> Obj.repr (new vectorBaseRotationAnimation (Obj.obj arguments)))

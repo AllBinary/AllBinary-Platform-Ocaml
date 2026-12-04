@@ -30,7 +30,7 @@ let allPointsInside : 'any5. int * int * int * int * 'any5 -> bool = fun ((rectX
         let index : int ref = ref (((Obj.magic list)#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             point := (Obj.magic (Obj.magic list)#objectArray.(!index));
-            if (not (!rectangleCollisionUtil#isInside (rectX1, rectY1, rectX2, rectY2, (!point#getX ()), (!point#getY ())))) then begin
+            if (not ((!rectangleCollisionUtil)#isInside (rectX1, rectY1, rectX2, rectY2, ((!point)#getX ()), ((!point)#getY ())))) then begin
                 raise (Java_return (Obj.repr (false)))
             end
         done;
@@ -47,7 +47,7 @@ and allPointsInsideCell : 'any5. int * int * int * int * 'any5 * int * int -> bo
         let index : int ref = ref (((Obj.magic list)#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             point := (Obj.magic (Obj.magic list)#objectArray.(!index));
-            if (not (!rectangleCollisionUtil#isInside (rectX1, rectY1, rectX2, rectY2, ((!point#getX ()) * xCellSize), ((!point#getY ()) * yCellSize)))) then begin
+            if (not ((!rectangleCollisionUtil)#isInside (rectX1, rectY1, rectX2, rectY2, (((!point)#getX ()) * xCellSize), (((!point)#getY ()) * yCellSize)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end
         done;

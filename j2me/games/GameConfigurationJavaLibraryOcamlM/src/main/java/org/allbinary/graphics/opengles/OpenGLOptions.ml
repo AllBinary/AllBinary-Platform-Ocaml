@@ -28,17 +28,17 @@ class openGLOptions () =
     method init () : unit =
         begin
         let openGLFeatureFactory : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
-        if ((Features.getInstance ())#isFeature (!openGLFeatureFactory#oPENGL_OPTIONS)) then begin
+        if ((Features.getInstance ())#isFeature ((!openGLFeatureFactory)#oPENGL_OPTIONS)) then begin
             let openGLMultipleList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!openGLMultipleList#add (!openGLFeatureFactory#oPENGL));
+            ignore ((!openGLMultipleList)#add ((!openGLFeatureFactory)#oPENGL));
             ignore ((GameFeatureChoiceGroups.getMultipleInstance ())#add ("OpenGL (Complete Restart)", !openGLMultipleList));
             let openGLVersionSelectorMultipleList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!openGLVersionSelectorMultipleList#add (!openGLFeatureFactory#oPENGL_AUTO_SELECT));
-            ignore (!openGLVersionSelectorMultipleList#add (!openGLFeatureFactory#oPENGL_MINIMUM));
+            ignore ((!openGLVersionSelectorMultipleList)#add ((!openGLFeatureFactory)#oPENGL_AUTO_SELECT));
+            ignore ((!openGLVersionSelectorMultipleList)#add ((!openGLFeatureFactory)#oPENGL_MINIMUM));
             ignore ((GameFeatureChoiceGroups.getExclusiveInstance ())#add ("OpenGL Version Selector", !openGLVersionSelectorMultipleList));
             let openGLImageColorMultipleList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!openGLImageColorMultipleList#add (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444));
-            ignore (!openGLImageColorMultipleList#add (!openGLFeatureFactory#iMAGE_COLOR_DEPTH_8888));
+            ignore ((!openGLImageColorMultipleList)#add ((!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_4444));
+            ignore ((!openGLImageColorMultipleList)#add ((!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_8888));
             ignore ((GameFeatureChoiceGroups.getExclusiveInstance ())#add ("OpenGL Image Color RGBA", !openGLImageColorMultipleList))
         end
         end

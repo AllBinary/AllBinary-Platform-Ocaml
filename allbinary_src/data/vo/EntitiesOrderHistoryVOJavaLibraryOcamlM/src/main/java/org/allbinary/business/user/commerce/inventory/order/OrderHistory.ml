@@ -38,6 +38,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
+let jskip_orderHistory : bool ref = ref false
 class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
   object (self)
     inherit Order.order (basketInterface) as super
@@ -251,20 +252,20 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((UserData.get_uSERNAME ()), userName));
-        ignore (!hashMap#put ((OrderHistoryData.get_oRDERDATE ()), orderDate));
-        ignore (!hashMap#put ((OrderHistoryData.get_sHIPPEDDATE ()), shipDate));
-        ignore (!hashMap#put ((OrderHistoryData.get_tRANSDATE ()), transDate));
-        ignore (!hashMap#put ((OrderHistoryData.get_cANCELDATE ()), cancelDate));
-        ignore (!hashMap#put ((OrderHistoryData.get_oRDERDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (orderDate))))))))))))));
-        ignore (!hashMap#put ((OrderHistoryData.get_sHIPPEDDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (shipDate))))))))))))));
-        ignore (!hashMap#put ((OrderHistoryData.get_tRANSDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (transDate))))))))))))));
-        ignore (!hashMap#put ((OrderHistoryData.get_cANCELDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (cancelDate))))))))))))));
-        ignore (!hashMap#put ((OrderHistoryData.get_sTATUS ()), status));
-        ignore (!hashMap#put ((OrderHistoryData.get_sUBTOTAL ()), (java_string_of (Obj.repr subTotal))));
-        ignore (!hashMap#put ((OrderHistoryData.get_tOTAL ()), (java_string_of (Obj.repr total))));
-        ignore (!hashMap#put ((OrderHistoryData.get_sHIPPINGCOST ()), (java_string_of (Obj.repr shippingCost))));
-        ignore (!hashMap#put ((OrderHistoryData.get_tAX ()), (java_string_of (Obj.repr taxes))));
+        ignore ((!hashMap)#put ((UserData.get_uSERNAME ()), userName));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_oRDERDATE ()), orderDate));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATE ()), shipDate));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_tRANSDATE ()), transDate));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_cANCELDATE ()), cancelDate));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_oRDERDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (orderDate))))))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (shipDate))))))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_tRANSDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (transDate))))))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_cANCELDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (cancelDate))))))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_sTATUS ()), status));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_sUBTOTAL ()), (java_string_of (Obj.repr subTotal))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_tOTAL ()), (java_string_of (Obj.repr total))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPINGCOST ()), (java_string_of (Obj.repr shippingCost))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_tAX ()), (java_string_of (Obj.repr taxes))));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -273,23 +274,23 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        let keySet : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
-        let keyArray : Obj.t array ref = ref (((Obj.magic !keySet)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !keyArray)) in ();
+        let keySet : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keySet))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((OrderHistoryData.get_oRDERHISTORY ()))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((super#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild ((super#toXmlNode ((Obj.magic document)))));
         let billingAddressNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BillingAddressData.get_bILLINGADDRESS ()))))) in ();
-        ignore ((Obj.magic !billingAddressNode)#appendChild ((billingAddress#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!billingAddressNode))#appendChild ((billingAddress#toXmlNode ((Obj.magic document)))));
         let shippingAddressNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((ShippingAddressData.get_sHIPPINGADDRESS ()))))) in ();
-        ignore ((Obj.magic !shippingAddressNode)#appendChild ((shippingAddress#toXmlNode ((Obj.magic document)))));
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !billingAddressNode)));
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !shippingAddressNode)));
-        ignore ((Obj.magic !node)#appendChild ((payment#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!shippingAddressNode))#appendChild ((shippingAddress#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !billingAddressNode)));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !shippingAddressNode)));
+        ignore ((Obj.magic (!node))#appendChild ((payment#toXmlNode ((Obj.magic document)))));
         for i = 0 to !size - 1 do
             let name : string ref = ref ((Obj.magic !keyArray.(i))) in ();
-            let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
+            let value : string ref = ref ((Obj.magic ((!hashMap)#get (!name)))) in ();
             value := ((StringUtil.getInstance ())#getNonNull (!value));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
@@ -302,6 +303,7 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
 
     initializer
       begin
+        let jskip = !jskip_orderHistory in jskip_orderHistory := false;
         ();
         ();
         ();
@@ -316,10 +318,66 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
         ();
         ();
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_orderHistory_2_BasketInterface_OrderHistory (jself : Obj.t) ((basketInterface : BasketInterface.basketInterface), orderHistory) : unit =
+  let self : orderHistory = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        self#set_userName ((orderHistory#getUserName ()));
+        self#set_shippingAddress ((orderHistory#getShippingAddress ()));
+        self#set_billingAddress ((orderHistory#getBillingAddress ()));
+        self#set_payment ((orderHistory#getPaymentInfo ()));
+        self#set_shipDate ((orderHistory#getShipDate ()));
+        self#set_orderDate ((orderHistory#getOrderDate ()));
+        self#set_transDate ((orderHistory#getTransDate ()));
+        self#set_cancelDate ((orderHistory#getCancelDate ()));
+        self#set_status ((orderHistory#getStatus ()));
+        self#set_subTotal ((orderHistory#getSubTotal ()));
+        self#set_shippingCost ((orderHistory#getShippingCost ()));
+        self#set_taxes ((orderHistory#getTaxes ()));
+        self#set_total ((orderHistory#getTotal ()));
+        ignore (self#setUserComments ((Obj.magic (orderHistory#getUserComments ()))));
+        ignore (self#setUserCancelComments ((Obj.magic (orderHistory#getUserCancelComments ()))));
+        ignore (self#setStoreComments ((Obj.magic (orderHistory#getStoreComments ()))));
+        ignore (self#setStoreCancelComments ((Obj.magic (orderHistory#getStoreCancelComments ()))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_orderHistory_2_BasketInterface_HashMap (jself : Obj.t) ((basketInterface : BasketInterface.basketInterface), (orderHistoryHashMap : java_hash_map)) : unit =
+  let self : orderHistory = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        self#set_shippingAddress ((StreetAddress.new_streetAddress_6 ((Obj.magic (orderHistoryHashMap#get ((ShippingAddressData.get_nAME ())))), (Obj.magic (orderHistoryHashMap#get ((ShippingAddressData.get_sTREET ())))), (Obj.magic (orderHistoryHashMap#get ((ShippingAddressData.get_cITY ())))), (Obj.magic (orderHistoryHashMap#get ((ShippingAddressData.get_sTATE ())))), (Obj.magic (orderHistoryHashMap#get ((ShippingAddressData.get_cODE ())))), (Obj.magic (orderHistoryHashMap#get ((ShippingAddressData.get_cOUNTRY ())))))));
+        self#set_billingAddress ((StreetAddress.new_streetAddress_6 ((Obj.magic (orderHistoryHashMap#get ((BillingAddressData.get_nAME ())))), (Obj.magic (orderHistoryHashMap#get ((BillingAddressData.get_sTREET ())))), (Obj.magic (orderHistoryHashMap#get ((BillingAddressData.get_cITY ())))), (Obj.magic (orderHistoryHashMap#get ((BillingAddressData.get_sTATE ())))), (Obj.magic (orderHistoryHashMap#get ((BillingAddressData.get_cODE ())))), (Obj.magic (orderHistoryHashMap#get ((BillingAddressData.get_cOUNTRY ())))))));
+        self#set_payment ((Payment.new_payment_1_HashMap (orderHistoryHashMap)));
+        self#set_userName ((Obj.magic (orderHistoryHashMap#get ((UserData.get_uSERNAME ())))));
+        self#set_orderDate ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_oRDERDATE ())))));
+        self#set_shipDate ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_sHIPPEDDATE ())))));
+        self#set_transDate ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_tRANSDATE ())))));
+        self#set_cancelDate ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_cANCELDATE ())))));
+        self#set_status ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_sTATUS ())))));
+        self#set_subTotal ((Money.new_money_1_String ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_sUBTOTAL ())))))));
+        self#set_total ((Money.new_money_1_String ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_tOTAL ())))))));
+        self#set_shippingCost ((Money.new_money_1_String ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_sHIPPINGCOST ())))))));
+        self#set_taxes ((Money.new_money_1_String ((Obj.magic (orderHistoryHashMap#get ((OrderHistoryData.get_tAX ())))))));
+        ignore (self#setUserComments ((Obj.magic (orderHistoryHashMap#get ((OrderData.get_cUSTOMERCOMMENT ()))))));
+        ignore (self#setUserCancelComments ((Obj.magic (orderHistoryHashMap#get ((OrderData.get_cUSTOMERCANCELCOMMENT ()))))));
+        ignore (self#setStoreComments ((Obj.magic (orderHistoryHashMap#get ((OrderData.get_sTORECOMMENT ()))))));
+        ignore (self#setStoreCancelComments ((Obj.magic (orderHistoryHashMap#get ((OrderData.get_sTORECANCELCOMMENT ()))))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "OrderHistory" (fun arguments -> Obj.repr (new orderHistory (Obj.obj arguments)))
+let new_orderHistory_2_BasketInterface_OrderHistory jarguments =
+  jskip_orderHistory := true;
+  let self = new orderHistory ((Obj.magic 0)) in
+  jinit_orderHistory_2_BasketInterface_OrderHistory (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "OrderHistory:2_BasketInterface_OrderHistory" (fun arguments -> Obj.repr (new_orderHistory_2_BasketInterface_OrderHistory (Obj.obj arguments)))
+let new_orderHistory_2_BasketInterface_HashMap jarguments =
+  jskip_orderHistory := true;
+  let self = new orderHistory ((Obj.magic 0)) in
+  jinit_orderHistory_2_BasketInterface_HashMap (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "OrderHistory:2_BasketInterface_HashMap" (fun arguments -> Obj.repr (new_orderHistory_2_BasketInterface_HashMap (Obj.obj arguments)))
 
 

@@ -58,15 +58,15 @@ class requestHandler () =
             let out : Obj.t ref = ref ((Obj.repr ((Obj.magic response)#getWriter ()))) in ();
             let workflowInterface : WorkFlowInterface.workFlowInterface ref = ref (((RequestWorkFlowFactory.getInstance_j4 ((Obj.magic (Obj.magic request)), (Obj.magic (Obj.magic response)), (self#getServletConfig ()), (self#getServletContext ()))) :> WorkFlowInterface.workFlowInterface)) in ();
             if (!workflowInterface != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !out)#print ((!workflowInterface#process ())))
+                ignore ((Obj.magic (!out))#print (((!workflowInterface)#process ())))
             end;
-            ignore ((Obj.magic !out)#flush ());
-            ignore ((Obj.magic !out)#close ())
-        with e -> begin
+            ignore ((Obj.magic (!out))#flush ());
+            ignore ((Obj.magic (!out))#close ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sERVLETERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Servlet LicensingException", (Obj.magic self), "processRequest()", e))
             end;
-            ignore ((Obj.magic response)#sendRedirect ((Obj.magic abcs)#globals#uRLGLOBALS#lICENSEERRORPAGE))
+            ignore ((Obj.magic response)#sendRedirect ((Obj.magic (Obj.magic abcs))#globals#uRLGLOBALS#lICENSEERRORPAGE))
         end)
         end [@@warning "-7-20"]
     

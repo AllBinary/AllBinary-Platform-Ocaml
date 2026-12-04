@@ -31,7 +31,7 @@ class hardwareFactory () =
         begin
         (try
             (Obj.magic (sINGLETON))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]

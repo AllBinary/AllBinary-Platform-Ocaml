@@ -92,40 +92,40 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         ();
         ();
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
-        let weblisketSession : WeblisketSession.weblisketSession ref = ref (((new WeblisketSession.weblisketSession ((!httpTransformInfoInterface#getPropertiesHashMap ()), (!httpTransformInfoInterface#getPageContext ()))) :> WeblisketSession.weblisketSession)) in ();
+        let weblisketSession : WeblisketSession.weblisketSession ref = ref (((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> WeblisketSession.weblisketSession)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((URLGLOBALS.getWebappPath ())));
-        ignore (!stringBuffer#append ((!weblisketSession#getStoreName ())));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        let abPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-        let fileName : string ref = ref ((Obj.magic ((!httpTransformInfoInterface#getPropertiesHashMap ())#get ((InputOutputTypeData.getInstance ())#fILE)))) in ();
+        ignore ((!stringBuffer)#append ((URLGLOBALS.getWebappPath ())));
+        ignore ((!stringBuffer)#append (((!weblisketSession)#getStoreName ())));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        let abPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+        let fileName : string ref = ref ((Obj.magic (((!httpTransformInfoInterface)#getPropertiesHashMap ())#get ((InputOutputTypeData.getInstance ())#fILE)))) in ();
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (!stringValidationUtil#isEmpty (!fileName)) then begin
+        if ((!stringValidationUtil)#isEmpty (!fileName)) then begin
             let transformInfoHttpStoreInterface : TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface)) in ();
-            fileName := (String.sub (transformInfoInterface#getName ()) (((String.length (!transformInfoHttpStoreInterface#getStoreName ())) + 1)) (String.length (transformInfoInterface#getName ()) - (((String.length (!transformInfoHttpStoreInterface#getStoreName ())) + 1))));
+            fileName := (String.sub (transformInfoInterface#getName ()) (((String.length ((!transformInfoHttpStoreInterface)#getStoreName ())) + 1)) (String.length (transformInfoInterface#getName ()) - (((String.length ((!transformInfoHttpStoreInterface)#getStoreName ())) + 1))));
             let outputMappingHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!outputMappingHashMap#put ((TransformInfosData.getInstance ())#pREVIEW, "Preview"));
-            ignore (!outputMappingHashMap#put ((TransformInfosData.getInstance ())#sMALL_PREVIEW, "SmallPreview"));
-            ignore (!outputMappingHashMap#put ((CommonSeps.getInstance ())#sPACE, (StringUtil.getInstance ())#eMPTY_STRING));
+            ignore ((!outputMappingHashMap)#put ((TransformInfosData.getInstance ())#pREVIEW, "Preview"));
+            ignore ((!outputMappingHashMap)#put ((TransformInfosData.getInstance ())#sMALL_PREVIEW, "SmallPreview"));
+            ignore ((!outputMappingHashMap)#put ((CommonSeps.getInstance ())#sPACE, (StringUtil.getInstance ())#eMPTY_STRING));
             let replace : Replace.replace ref = ref (((new Replace.replace (!outputMappingHashMap)) :> Replace.replace)) in ();
-            fileName := (!replace#all (!fileName))
+            fileName := ((!replace)#all (!fileName))
         end;
-        if (!stringValidationUtil#isEmpty (!fileName)) then begin
+        if ((!stringValidationUtil)#isEmpty (!fileName)) then begin
             raise (Failure ("TransformInfoObjectConfigGenerator FileName Not Specified"))
         end;
-        let tempOutput : string ref = ref ((Obj.magic ((!httpTransformInfoInterface#getPropertiesHashMap ())#get ((InputOutputTypeData.getInstance ())#nAME)))) in ();
-        if (!stringValidationUtil#isEmpty (!tempOutput)) then begin
+        let tempOutput : string ref = ref ((Obj.magic (((!httpTransformInfoInterface)#getPropertiesHashMap ())#get ((InputOutputTypeData.getInstance ())#nAME)))) in ();
+        if ((!stringValidationUtil)#isEmpty (!tempOutput)) then begin
             tempOutput := (InputOutputTypeData.getInstance ())#dEFAULT
         end;
         output <- !tempOutput;
-        if (!stringValidationUtil#isEmpty (output)) then begin
+        if ((!stringValidationUtil)#isEmpty (output)) then begin
             raise (Failure ("TransformInfoObjectConfigGenerator Output=extension Not Specified"))
         end;
         stringBuffer := (new StringMaker.stringMaker ());
-        ignore (!stringBuffer#append (!fileName));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
-        ignore (!stringBuffer#append (output));
-        abPath := (new AbPath.abPath ((java_string_of (Obj.repr !abPath)), (java_string_of (Obj.repr !stringBuffer))));
+        ignore ((!stringBuffer)#append (!fileName));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
+        ignore ((!stringBuffer)#append (output));
+        abPath := (new AbPath.abPath ((java_string_of (Obj.repr (!abPath))), (java_string_of (Obj.repr (!stringBuffer)))));
         fileAbPath <- !abPath;
         file <- Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (fileAbPath)))));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin

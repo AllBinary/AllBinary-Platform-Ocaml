@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.NullUtil *)
 (* import org.allbinary.logic.math.PrimitiveLongUtil *)
 
-class levelHudWidget ((maxlevel_arg : int), (location : int), (direction : int)) =
+class levelHudWidget ((maxlevel_arg : int), (location_arg : int), (direction_arg : int)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, 2, (BasicColorFactory.getInstance ())#gREY) as super
+    inherit BasicHud.basicHud (location_arg, direction_arg, 2, (BasicColorFactory.getInstance ())#gREY) as super
     val mutable level : int = 0
     method level = level
     method set_level value' = level <- value'
@@ -56,8 +56,8 @@ class levelHudWidget ((maxlevel_arg : int), (location : int), (direction : int))
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        (self#set_updateMaxWidth) ((((Obj.magic !font)#getSize ()) * 4));
-        offset <- (((Obj.magic !font)#charsWidth (levelString, 0, (Array.length levelString))) + ((Obj.magic !font)#getSize ()));
+        (self#set_updateMaxWidth) ((((Obj.magic (!font))#getSize ()) * 4));
+        offset <- (((Obj.magic (!font))#charsWidth (levelString, 0, (Array.length levelString))) + ((Obj.magic (!font))#getSize ()));
         ignore (super#updateMeasurement ((Obj.magic graphics)))
         end [@@warning "-7-20"]
     
@@ -130,7 +130,7 @@ class levelHudWidget ((maxlevel_arg : int), (location : int), (direction : int))
         (* super(...) is the inherit clause *) ();
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (1000));
         let lEVEL : string ref = ref ("Lv ") in ();
-        levelString <- (Array.init (String.length !lEVEL) (String.get !lEVEL));
+        levelString <- (Array.init (String.length (!lEVEL)) (String.get (!lEVEL)));
         maxlevel <- maxlevel_arg;
         level <- maxlevel_arg;
         (self#update ());

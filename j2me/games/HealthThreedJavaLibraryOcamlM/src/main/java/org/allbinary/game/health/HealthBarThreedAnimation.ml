@@ -30,9 +30,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (location : int)) =
+class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (location_arg : int)) =
   object (self)
-    inherit HealthBarAnimation.healthBarAnimation (layerInterface, location) as super
+    inherit HealthBarAnimation.healthBarAnimation (layerInterface, location_arg) as super
     val mutable rectangle : Obj.t = Obj.repr 0
     method rectangle : 'r. 'r = Obj.magic rectangle
     method set_rectangle : 'v. 'v -> unit = fun value' -> rectangle <- Obj.repr value'
@@ -48,10 +48,10 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
     method updateColor () : unit =
         begin
         let colorBufferList : Obj.t ref = ref ((Obj.repr (((Obj.magic rectangle)#getVertices ())#getColor4BufferList ()))) in ();
-        let size : int ref = ref (((Obj.magic !colorBufferList)#size ())) in ();
+        let size : int ref = ref (((Obj.magic (!colorBufferList))#size ())) in ();
         let index : int ref = ref (!size) in ();
         while ((index := !index - 1; !index) >= 0) do
-            ignore ((Obj.magic !colorBufferList)#set (!index, (self#basicColor)))
+            ignore ((Obj.magic (!colorBufferList))#set (!index, (self#basicColor)))
         done
         end [@@warning "-7"]
     
@@ -74,7 +74,7 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
         while (!row <= !segsH) do
             col := 0;
             while (!col <= !segsW) do
-                ignore ((Obj.magic !number3dBufferList)#set ((let value = !index in index := !index + 1; value), (((float_of_int (!col)) *. !w) -. !width5), (((float_of_int (!row)) *. !h) -. !height5), 0.));
+                ignore ((Obj.magic (!number3dBufferList))#set ((let value = !index in index := !index + 1; value), (((float_of_int (!col)) *. !w) -. !width5), (((float_of_int (!row)) *. !h) -. !height5), 0.));
                 col := !col + 1
             done;
             row := !row + 1
@@ -94,12 +94,12 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
         let graphics = Obj.repr graphics in
         begin
         let openGLESGraphics : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic graphics)))) in ();
-        let gl : Obj.t ref = ref ((Obj.repr ((Obj.magic !openGLESGraphics)#getGl10 ()))) in ();
+        let gl : Obj.t ref = ref ((Obj.repr ((Obj.magic (!openGLESGraphics))#getGl10 ()))) in ();
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref ((((self#allbinaryLayer)#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
         let positionNumber3d : Obj.t ref = ref ((Obj.repr ((Obj.magic rectangle)#getPosition ()))) in ();
-        ignore ((Obj.magic !positionNumber3d)#set_x ((-. ((java_to_float (Obj.repr ((!viewPosition#getX ()))))))));
-        ignore ((Obj.magic !positionNumber3d)#set_z ((-. ((java_to_float (Obj.repr ((!viewPosition#getY ()))))))));
-        ignore ((Obj.magic !positionNumber3d)#set_y (((!viewPosition#getZ ()) + ((self#allbinaryLayer)#getHeight ()))));
+        ignore ((Obj.magic (!positionNumber3d))#set_x ((-. ((java_to_float (Obj.repr (((!viewPosition)#getX ()))))))));
+        ignore ((Obj.magic (!positionNumber3d))#set_z ((-. ((java_to_float (Obj.repr (((!viewPosition)#getY ()))))))));
+        ignore ((Obj.magic (!positionNumber3d))#set_y ((float_of_int ((((!viewPosition)#getZ ()) + ((self#allbinaryLayer)#getHeight ()))))));
         ignore (object3dProcessor#drawObject ((Obj.magic !gl), (Obj.magic rectangle)))
         end [@@warning "-7-20"]
 
@@ -110,8 +110,8 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
         object3dProcessor <- (((Object3dProcessorUtil.getInstance ())#getInstanceObject3dProcessor ()) :> Object3dProcessor.object3dProcessor);
         ();
         (* super(...) is the inherit clause *) ();
-        (self#set_basicColor) (basicColorFactory#gREEN);
-        (self#set_colorP) ((java_int_value (Obj.repr (self#basicColor))));
+        (self#set_basicColor) (Obj.magic (basicColorFactory#gREEN));
+        (self#set_colorP) (((self#basicColor)#intValue ()));
         rectangle <- Obj.repr ((Obj.obj (java_new "Rectangle" (Obj.repr (0, 0, 1, 1, (self#basicColor))))));
         ignore ((Obj.magic rectangle)#setDoubleSidedEnabled (true));
         ignore ((Obj.magic rectangle)#setNormalsEnabled (false));

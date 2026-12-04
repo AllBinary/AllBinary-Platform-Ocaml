@@ -31,9 +31,9 @@ class playerOwnedRTSLayers () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("All: "));
-        ignore (!stringBuffer#appendint ((rtsLayerList#size ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("All: "));
+        ignore ((!stringBuffer)#appendint ((rtsLayerList#size ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

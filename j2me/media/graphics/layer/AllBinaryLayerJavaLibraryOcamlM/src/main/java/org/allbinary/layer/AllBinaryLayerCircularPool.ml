@@ -29,7 +29,7 @@ class allBinaryLayerCircularPool () =
     method initAllBinaryLayerCircularPool : 'any1. 'any1 * int -> unit = fun (allbinaryLayerFactoryInterface, (total : int)) ->
         let allbinaryLayerFactoryInterface = Obj.repr allbinaryLayerFactoryInterface in
         begin
-        (self#set_circularIndexUtil) ((CircularIndexUtil.createInstance (total)));
+        (self#set_circularIndexUtil) (Obj.magic ((CircularIndexUtil.createInstance (total))));
         (self#set_oBJECT_ARRAY) ((Array.make (total) (Obj.magic 0)));
         for localIndex = 0 to total - 1 do
             (self#oBJECT_ARRAY).(localIndex) <- (Obj.magic (((Obj.magic allbinaryLayerFactoryInterface)#getInstance ())))

@@ -55,7 +55,7 @@ class logUtil () =
         let anyType = Obj.repr anyType in
         let exception_ = Obj.repr exception_ in
         begin
-        ignore (FileLog.put_j4 (specialMessage, anyType, functionName, (Obj.magic exception_)))
+        ignore (FileLog.put_j4_String_Object_String_Throwable (specialMessage, anyType, functionName, (Obj.magic exception_)))
         end
 
     initializer

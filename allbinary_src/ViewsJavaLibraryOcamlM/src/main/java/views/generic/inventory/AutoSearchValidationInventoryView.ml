@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class autoSearchValidationInventoryView ((searchRequest : SearchRequest.searchRequest)) =
+class autoSearchValidationInventoryView ((searchRequest_arg : SearchRequest.searchRequest)) =
   object
-    inherit InventorySearch.inventorySearch (searchRequest)
+    inherit InventorySearch.inventorySearch (searchRequest_arg)
     
     
 

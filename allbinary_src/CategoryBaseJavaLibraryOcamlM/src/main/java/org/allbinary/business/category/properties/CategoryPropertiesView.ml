@@ -36,7 +36,7 @@ class categoryPropertiesView ((categoryPropertiesInterface_arg : CategoryPropert
         begin
         let categoryNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((CategoryData.getInstance ())#nAME)))) in ();
         let newCategoryNode : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !categoryNode)))) in ();
-        ignore ((Obj.magic !newCategoryNode)#setAttribute ((CategoryData.getInstance ())#lABEL, (categoryPropertiesInterface#getValue ())));
+        ignore ((Obj.magic (!newCategoryNode))#setAttribute ((CategoryData.getInstance ())#lABEL, (categoryPropertiesInterface#getValue ())));
         (Obj.magic ((Obj.magic !categoryNode)))
         end [@@warning "-20"]
 

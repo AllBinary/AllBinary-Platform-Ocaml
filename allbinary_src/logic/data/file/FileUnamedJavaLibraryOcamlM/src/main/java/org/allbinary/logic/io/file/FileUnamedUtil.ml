@@ -29,8 +29,8 @@ class fileUnamedUtil () =
     method process ((string : string)) : string =
         begin
         let simplifiedString : string ref = ref ((String.lowercase_ascii string)) in ();
-        simplifiedString := (java_string_replace !simplifiedString (Obj.repr (commonSeps#sPACE)) (Obj.repr (commonSeps#uNDERSCORE)));
-        simplifiedString := (java_string_replace !simplifiedString (Obj.repr (commonSeps#dASH)) (Obj.repr (commonSeps#uNDERSCORE)));
+        simplifiedString := (java_string_replace (!simplifiedString) (Obj.repr (commonSeps#sPACE)) (Obj.repr (commonSeps#uNDERSCORE)));
+        simplifiedString := (java_string_replace (!simplifiedString) (Obj.repr (commonSeps#dASH)) (Obj.repr (commonSeps#uNDERSCORE)));
         !simplifiedString
         end
 

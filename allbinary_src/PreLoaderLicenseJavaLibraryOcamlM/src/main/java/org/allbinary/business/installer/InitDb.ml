@@ -65,10 +65,10 @@ class initDb () =
         begin
         (try
             let dynamicClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!dynamicClass#getMethod (mETHOD_CALL_GET_HOST_NAME, (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.magic 0)
         end)
         end
@@ -78,10 +78,10 @@ class initDb () =
         begin
         (try
             let dynamicClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!dynamicClass#getMethod (mETHOD_CALL_ADD_USERS, (Obj.magic 0))))) in ();
-            let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
-            !result
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
+            (!result)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end
@@ -91,10 +91,10 @@ class initDb () =
         begin
         (try
             let dynamicClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!dynamicClass#getMethod (mETHOD_CALL_ADD_DATABASES, (Obj.magic 0))))) in ();
-            let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
-            !result
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
+            (!result)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end
@@ -104,10 +104,10 @@ class initDb () =
         begin
         (try
             let dynamicClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!dynamicClass#getMethod (mETHOD_CALL_ADD_TABLES, (Obj.magic 0))))) in ();
-            let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
-            !result
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
+            (!result)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end
@@ -117,10 +117,10 @@ class initDb () =
         begin
         (try
             let dynamicClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!dynamicClass#getMethod (mETHOD_CALL_TEMP_MAIN_PATH, (Obj.magic 0))))) in ();
-            let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
-            !result
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
+            (!result)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end
@@ -130,10 +130,10 @@ class initDb () =
         begin
         (try
             let dynamicClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!dynamicClass#getMethod (mETHOD_CALL_MAIN_PATH, (Obj.magic 0))))) in ();
-            let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (anyType, (Obj.magic 0))))) in ();
-            !result
-        with e -> begin
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
+            (!result)
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end
@@ -152,6 +152,9 @@ class initDb () =
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_initDb_1 (jself : Obj.t) ((_dbConnectionInfo : DbConnectionInfo.dbConnectionInfo)) : unit =
+  let self : initDb = Obj.magic jself in
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "InitDb" (fun arguments -> Obj.repr (new initDb (Obj.obj arguments)))
 let rec new_initDb_1 ((_dbConnectionInfo : DbConnectionInfo.dbConnectionInfo)) = new initDb ()
 let () = java_register_constructor "InitDb:1" (fun arguments -> Obj.repr (new_initDb_1 (Obj.obj arguments)))

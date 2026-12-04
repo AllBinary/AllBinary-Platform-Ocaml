@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.ABHashtable *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class flockingAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class flockingAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput)
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg)
     val mutable allowedDistance : int = 0
     method allowedDistance = allowedDistance
     method set_allowedDistance value' = allowedDistance <- value'
@@ -43,13 +43,13 @@ class flockingAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLaye
         let maxDistance : int ref = ref (0) in ();
         let farAllbinaryLayer : AllBinaryLayer.allBinaryLayer ref = ref (((AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()) :> AllBinaryLayer.allBinaryLayer)) in ();
         let groupLayerManagerListener : GroupLayerManagerListener.groupLayerManagerListener ref = ref (((GroupLayerManagerListener.getInstance ()) :> GroupLayerManagerListener.groupLayerManagerListener)) in ();
-        let list : BasicArrayList.basicArrayList ref = ref (((!groupLayerManagerListener#getList ((BasicGroupFactory.getInstance ())#eNEMY)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let list : BasicArrayList.basicArrayList ref = ref ((((!groupLayerManagerListener)#getList ((BasicGroupFactory.getInstance ())#eNEMY)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         let allBinaryLayer : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic 0) :> AllBinaryLayer.allBinaryLayer)) in ();
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic 0) :> AllBinaryLayer.allBinaryLayer)) in ();
         (try for index = 0 to !size - 1 do
-            allBinaryLayer := (Obj.magic (!list#get (index)));
-            if ((!allBinaryLayer#getType ()) <> (WeaponLayer.getStaticType ())) then begin
+            allBinaryLayer := (Obj.magic ((!list)#get (index)));
+            if (((!allBinaryLayer)#getType ()) <> (WeaponLayer.getStaticType ())) then begin
                 let distance : int ref = ref ((self#getXYDistance (!allBinaryLayer))) in ();
                 if (!distance > !maxDistance) then begin
                     maxDistance := !distance;
@@ -63,13 +63,13 @@ class flockingAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLaye
         if (!maxDistance > allowedDistance) then begin
             if ((Obj.repr !farAllbinaryLayer) != (Obj.repr (AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()))) then begin
                 ownerLayerInterface := (self#getOwnerLayerInterface ());
-                if ((!farAllbinaryLayer#getXP ()) < (!ownerLayerInterface#getXP ())) then begin
+                if (((!farAllbinaryLayer)#getXP ()) < ((!ownerLayerInterface)#getXP ())) then begin
                     ignore (self#processKeyAI ((Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))
-                end else if ((!farAllbinaryLayer#getXP ()) > (!ownerLayerInterface#getXP ())) then begin
+                end else if (((!farAllbinaryLayer)#getXP ()) > ((!ownerLayerInterface)#getXP ())) then begin
                     ignore (self#processKeyAI ((Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))
-                end else if ((!farAllbinaryLayer#getYP ()) > (!ownerLayerInterface#getYP ())) then begin
+                end else if (((!farAllbinaryLayer)#getYP ()) > ((!ownerLayerInterface)#getYP ())) then begin
                     ignore (self#processKeyAI ((Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))))
-                end else if ((!farAllbinaryLayer#getYP ()) < (!ownerLayerInterface#getYP ())) then begin
+                end else if (((!farAllbinaryLayer)#getYP ()) < ((!ownerLayerInterface)#getYP ())) then begin
                     ignore (self#processKeyAI ((Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ())))))
                 end
             end
@@ -81,10 +81,10 @@ class flockingAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLaye
         let allBinaryLayer = Obj.repr allBinaryLayer in
         begin
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let xTotalDistance : int ref = ref ((((((Obj.magic allBinaryLayer)#getXP ()) + ((Obj.magic allBinaryLayer)#getHalfWidth ()))) - (((!ownerLayerInterface#getXP ()) + (!ownerLayerInterface#getHalfWidth ()))))) in ();
-        let yTotalDistance : int ref = ref ((((((Obj.magic allBinaryLayer)#getYP ()) + ((Obj.magic allBinaryLayer)#getHalfHeight ()))) - (((!ownerLayerInterface#getYP ()) + (!ownerLayerInterface#getHalfHeight ()))))) in ();
+        let xTotalDistance : int ref = ref ((((((Obj.magic allBinaryLayer)#getXP ()) + ((Obj.magic allBinaryLayer)#getHalfWidth ()))) - ((((!ownerLayerInterface)#getXP ()) + ((!ownerLayerInterface)#getHalfWidth ()))))) in ();
+        let yTotalDistance : int ref = ref ((((((Obj.magic allBinaryLayer)#getYP ()) + ((Obj.magic allBinaryLayer)#getHalfHeight ()))) - ((((!ownerLayerInterface)#getYP ()) + ((!ownerLayerInterface)#getHalfHeight ()))))) in ();
         let mathUtil : MathUtil.mathUtil ref = ref (((MathUtil.getInstance ()) :> MathUtil.mathUtil)) in ();
-        let totalDistance : int ref = ref (((!mathUtil#abs (!xTotalDistance)) + (!mathUtil#abs (!yTotalDistance)))) in ();
+        let totalDistance : int ref = ref ((((!mathUtil)#abs (!xTotalDistance)) + ((!mathUtil)#abs (!yTotalDistance)))) in ();
         !totalDistance
         end [@@warning "-7-20"]
 
@@ -94,7 +94,7 @@ class flockingAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLaye
         ();
         (* super(...) is the inherit clause *) ();
         let allowedDistance_arg : int ref = ref ((Obj.magic (hashtable#get ((BasePatrolAI.get_mAX_DISTANCE ()))))) in ();
-        allowedDistance <- !allowedDistance_arg
+        allowedDistance <- (!allowedDistance_arg)
       end
   end
 let () = java_register_constructor "FlockingAI" (fun arguments -> Obj.repr (new flockingAI (Obj.obj arguments)))

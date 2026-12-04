@@ -95,6 +95,13 @@ class ftpConfiguration () =
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_ftpConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : ftpConfiguration = Obj.magic jself in
+        self#set_ftpServer ((Obj.magic (hashMap#get ((FtpConfigurationData.get_sERVER ())))));
+        self#set_ftpPath ((Obj.magic (hashMap#get ((FtpConfigurationData.get_pATH ())))));
+        self#set_ftpUserName ((Obj.magic (hashMap#get ((FtpConfigurationData.get_uSERNAME ())))));
+        self#set_ftpPassword ((Obj.magic (hashMap#get ((FtpConfigurationData.get_pASSWORD ())))));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "FtpConfiguration" (fun arguments -> Obj.repr (new ftpConfiguration (Obj.obj arguments)))
 let rec new_ftpConfiguration_1 ((hashMap : java_hash_map)) =
   let self = new ftpConfiguration () in

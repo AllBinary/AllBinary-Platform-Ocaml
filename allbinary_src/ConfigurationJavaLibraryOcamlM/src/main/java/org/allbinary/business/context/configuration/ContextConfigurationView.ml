@@ -26,7 +26,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
 
-class contextConfigurationView (node) =
+let jskip_contextConfigurationView : bool ref = ref false
+class contextConfigurationView () =
   object (self)
     val mutable contextConfigurationInterface : ContextConfigurationInterface.contextConfigurationInterface = (Obj.magic 0)
     method contextConfigurationInterface = contextConfigurationInterface
@@ -45,23 +46,45 @@ class contextConfigurationView (node) =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((ContextConfigurationData.getInstance ())#nAME)))) in ();
-        let emailServerConfigurationView : EmailServerConfigurationView.emailServerConfigurationView ref = ref (((new EmailServerConfigurationView.emailServerConfigurationView (((self#getContextConfigurationInterface ())#getEmailServerConfigurationInterface ()))) :> EmailServerConfigurationView.emailServerConfigurationView)) in ();
-        ignore ((Obj.magic !node)#appendChild ((!emailServerConfigurationView#toXmlNode ((Obj.magic document)))));
+        let emailServerConfigurationView : EmailServerConfigurationView.emailServerConfigurationView ref = ref (((EmailServerConfigurationView.new_emailServerConfigurationView_1_Node (((self#getContextConfigurationInterface ())#getEmailServerConfigurationInterface ()))) :> EmailServerConfigurationView.emailServerConfigurationView)) in ();
+        ignore ((Obj.magic (!node))#appendChild (((!emailServerConfigurationView)#toXmlNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 
     initializer
       begin
+        let jskip = !jskip_contextConfigurationView in jskip_contextConfigurationView := false;
         ();
         ();
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
-        contextConfigurationInterface <- ((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface);
-        let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EmailServerConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
-        let emailServerConfigurationView : EmailServerConfigurationView.emailServerConfigurationView ref = ref (((new EmailServerConfigurationView.emailServerConfigurationView ((Obj.magic !emailConfigurationNode))) :> EmailServerConfigurationView.emailServerConfigurationView)) in ();
-        ignore (contextConfigurationInterface#setEmailServerConfigurationInterface ((Obj.magic (!emailServerConfigurationView#getEmailConfigurationInterface ()))))
+        if not jskip then begin ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_contextConfigurationView_1_Node (jself : Obj.t) (node) : unit =
+  let self : contextConfigurationView = Obj.magic jself in
+        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        self#set_contextConfigurationInterface (((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface));
+        let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EmailServerConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
+        let emailServerConfigurationView : EmailServerConfigurationView.emailServerConfigurationView ref = ref (((EmailServerConfigurationView.new_emailServerConfigurationView_1_Node ((Obj.magic !emailConfigurationNode))) :> EmailServerConfigurationView.emailServerConfigurationView)) in ();
+        ignore (self#contextConfigurationInterface#setEmailServerConfigurationInterface ((Obj.magic ((!emailServerConfigurationView)#getEmailConfigurationInterface ()))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_contextConfigurationView_1_ContextConfigurationInterface (jself : Obj.t) ((contextConfigurationInterface_arg : ContextConfigurationInterface.contextConfigurationInterface)) : unit =
+  let self : contextConfigurationView = Obj.magic jself in
+        self#set_contextConfigurationInterface (contextConfigurationInterface_arg);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "ContextConfigurationView" (fun arguments -> Obj.repr (new contextConfigurationView (Obj.obj arguments)))
+let new_contextConfigurationView_1_Node (node) =
+  let self = new contextConfigurationView () in
+        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        self#set_contextConfigurationInterface (((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface));
+        let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EmailServerConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
+        let emailServerConfigurationView : EmailServerConfigurationView.emailServerConfigurationView ref = ref (((EmailServerConfigurationView.new_emailServerConfigurationView_1_Node ((Obj.magic !emailConfigurationNode))) :> EmailServerConfigurationView.emailServerConfigurationView)) in ();
+        ignore (self#contextConfigurationInterface#setEmailServerConfigurationInterface ((Obj.magic ((!emailServerConfigurationView)#getEmailConfigurationInterface ()))));
+  self [@@warning "-26-27"]
+let new_contextConfigurationView_1_ContextConfigurationInterface ((contextConfigurationInterface_arg : ContextConfigurationInterface.contextConfigurationInterface)) =
+  let self = new contextConfigurationView () in
+        self#set_contextConfigurationInterface (contextConfigurationInterface_arg);
+  self [@@warning "-26-27"]
 
 

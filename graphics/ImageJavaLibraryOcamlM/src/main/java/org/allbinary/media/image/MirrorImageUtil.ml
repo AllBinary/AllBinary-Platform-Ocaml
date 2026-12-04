@@ -39,22 +39,22 @@ class mirrorImageUtil () =
         let bufferedImage = ref bufferedImage in
         begin
         ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "getImage"));
-        let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic !bufferedImage)#getWidth ((Obj.magic 0))), ((Obj.magic !bufferedImage)#getHeight ((Obj.magic 0))))))) in ();
-        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
+        let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic (!bufferedImage))#getWidth ((Obj.magic 0))), ((Obj.magic (!bufferedImage))#getHeight ((Obj.magic 0))))))) in ();
+        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#createGraphics ()))) in ();
         if verticle then begin
             let tx : Obj.t ref = ref ((Obj.repr (AffineTransform.getScaleInstance (1, (- 1))))) in ();
-            ignore ((Obj.magic !tx)#translate (0, (- ((Obj.magic !bufferedImage)#getHeight ((Obj.magic 0))))));
+            ignore ((Obj.magic (!tx))#translate (0, (- ((Obj.magic (!bufferedImage))#getHeight ((Obj.magic 0))))));
             let op : Obj.t ref = ref ((Obj.repr (new AffineTransformOp.affineTransformOp ((Obj.magic !tx), (AffineTransformOp.get_tYPE_NEAREST_NEIGHBOR ()))))) in ();
-            bufferedImage := Obj.repr (((Obj.magic !op)#filter ((Obj.magic !bufferedImage), (Obj.magic 0))))
+            bufferedImage := Obj.repr (((Obj.magic (!op))#filter ((Obj.magic !bufferedImage), (Obj.magic 0))))
         end;
         if horizontal then begin
             let tx : Obj.t ref = ref ((Obj.repr (AffineTransform.getScaleInstance ((- 1), 1)))) in ();
-            ignore ((Obj.magic !tx)#translate ((- ((Obj.magic !bufferedImage)#getWidth ((Obj.magic 0)))), 0));
+            ignore ((Obj.magic (!tx))#translate ((- ((Obj.magic (!bufferedImage))#getWidth ((Obj.magic 0)))), 0));
             let op : Obj.t ref = ref ((Obj.repr (new AffineTransformOp.affineTransformOp ((Obj.magic !tx), (AffineTransformOp.get_tYPE_NEAREST_NEIGHBOR ()))))) in ();
-            bufferedImage := Obj.repr (((Obj.magic !op)#filter ((Obj.magic !bufferedImage), (Obj.magic 0))))
+            bufferedImage := Obj.repr (((Obj.magic (!op))#filter ((Obj.magic !bufferedImage), (Obj.magic 0))))
         end;
-        ignore ((Obj.magic !g)#drawImage ((Obj.magic !bufferedImage), 0, 0, ((Obj.magic !bufferedImage)#getWidth ((Obj.magic 0))), ((Obj.magic !bufferedImage)#getHeight ((Obj.magic 0))), (Obj.magic 0)));
-        ignore ((Obj.magic !g)#dispose ());
+        ignore ((Obj.magic (!g))#drawImage ((Obj.magic !bufferedImage), 0, 0, ((Obj.magic (!bufferedImage))#getWidth ((Obj.magic 0))), ((Obj.magic (!bufferedImage))#getHeight ((Obj.magic 0))), (Obj.magic 0)));
+        ignore ((Obj.magic (!g))#dispose ());
         (Obj.magic ((Obj.magic !newBufferedImage)))
         end [@@warning "-20"]
     

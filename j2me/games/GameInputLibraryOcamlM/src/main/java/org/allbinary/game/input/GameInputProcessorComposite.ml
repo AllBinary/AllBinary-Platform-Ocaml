@@ -42,7 +42,7 @@ class gameInputProcessorComposite ((name_arg : string), (gameInputProcessorInter
         (try
             let list : BasicArrayList.basicArrayList ref = ref (((self#getGameKeyEventList ()) :> BasicArrayList.basicArrayList)) in ();
             ignore (gameInputProcessorInterface#onInput (!list))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#uPDATE, e))
         end)
         end [@@warning "-7"]

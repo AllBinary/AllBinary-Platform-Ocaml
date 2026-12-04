@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class horizontalManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class horizontalManeuverAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput) as super
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg) as super
     val mutable currentRelativeAngle : int = 0
     method currentRelativeAngle = currentRelativeAngle
     method set_currentRelativeAngle value' = currentRelativeAngle <- value'
@@ -39,12 +39,12 @@ class horizontalManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer
     method processAI : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let x : int ref = ref ((!ownerLayerInterface#getXP ())) in ();
-        if (((!ownerLayerInterface#getXP ()) - currentSpeed) <= 0) then begin
+        let x : int ref = ref (((!ownerLayerInterface)#getXP ())) in ();
+        if ((((!ownerLayerInterface)#getXP ()) - currentSpeed) <= 0) then begin
             (self#reverse ());
             (self#drop ())
         end;
-        if (((!ownerLayerInterface#getX2 ()) + currentSpeed) > ((DisplayInfoSingleton.getInstance ())#getLastWidth ())) then begin
+        if ((((!ownerLayerInterface)#getX2 ()) + currentSpeed) > ((DisplayInfoSingleton.getInstance ())#getLastWidth ())) then begin
             (self#reverse ());
             (self#accelerate ());
             (self#drop ())
@@ -54,7 +54,7 @@ class horizontalManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer
         end else if (currentRelativeAngle = 180) then begin
             x := (!x - currentSpeed)
         end;
-        ignore (!ownerLayerInterface#setPosition (!x, (!ownerLayerInterface#getYP ()), (!ownerLayerInterface#getZP ())));
+        ignore ((!ownerLayerInterface)#setPosition (!x, ((!ownerLayerInterface)#getYP ()), ((!ownerLayerInterface)#getZP ())));
         if (currentRelativeAngle = 0) then begin
             ignore (super#processKeyAI ((Obj.magic (java_call_static "Canvas.get_kEY_NUM0" (Obj.repr ())))))
         end else if (currentRelativeAngle = 180) then begin
@@ -84,13 +84,13 @@ class horizontalManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer
     method drop () : unit =
         begin
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let y : int ref = ref ((!ownerLayerInterface#getYP ())) in ();
-        if (((!ownerLayerInterface#getY2 ()) + (!ownerLayerInterface#getHeight ())) > ((DisplayInfoSingleton.getInstance ())#getLastHeight ())) then begin
+        let y : int ref = ref (((!ownerLayerInterface)#getYP ())) in ();
+        if ((((!ownerLayerInterface)#getY2 ()) + ((!ownerLayerInterface)#getHeight ())) > ((DisplayInfoSingleton.getInstance ())#getLastHeight ())) then begin
             y := 0
         end else begin
-            y := (!y + ((!ownerLayerInterface#getHeight ()) + 1))
+            y := (!y + (((!ownerLayerInterface)#getHeight ()) + 1))
         end;
-        ignore (!ownerLayerInterface#setPosition ((!ownerLayerInterface#getXP ()), !y, (!ownerLayerInterface#getZP ())))
+        ignore ((!ownerLayerInterface)#setPosition (((!ownerLayerInterface)#getXP ()), !y, ((!ownerLayerInterface)#getZP ())))
         end [@@warning "-7"]
 
     initializer

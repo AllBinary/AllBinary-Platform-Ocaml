@@ -50,16 +50,18 @@ class cryptService () =
     method getDecryptedInputStream : 'any1 'any3 'return. 'any1 * string * 'any3 -> 'return = fun (abeClientInformation, (name : string), inputStream) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         let inputStream = Obj.repr inputStream in
+        try
         begin
         (try
             let key : string ref = ref (((AbKeys.getInstance ())#getKey ((Obj.magic abeClientInformation), name))) in ();
             let decrypted : int array ref = ref ((abCryptUtil#decrypt ((Obj.magic inputStream), !key))) in ();
-            (Obj.magic ((new java_byte_array_input_stream (!decrypted))))
-        with e -> begin
+            raise (Java_return (Obj.repr ((new java_byte_array_input_stream (!decrypted)))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (self#showLicenseDialog ((Obj.magic abeClientInformation), e))
         end);
         (Obj.magic ((Obj.magic 0)))
-        end [@@warning "-20"]
+        end
+        with Java_return value -> Obj.obj value [@@warning "-20"]
     
 
     method showLicenseDialog : 'any1. 'any1 * exn -> unit = fun (abeClientInformation, (e : exn)) ->
@@ -71,16 +73,16 @@ class cryptService () =
             (try
                 let abeLicenseInterface : AbeLicenseInterface.abeLicenseInterface ref = ref ((((AbeLicenseInterfaceFactory.getInstance ())#getLicenseInstance ((Obj.magic abeClientInformation))) :> AbeLicenseInterface.abeLicenseInterface)) in ();
                 if ((Obj.repr !abeLicenseInterface) != (Obj.repr (AbeNoLicense.getInstance ()))) then begin
-                    if (!abeLicenseInterface#isValid ()) then begin
-                        ignore (!basicTextJDialog#setText ("Subscription Invalid"))
+                    if ((!abeLicenseInterface)#isValid ()) then begin
+                        ignore ((!basicTextJDialog)#setText ("Subscription Invalid"))
                     end
                 end
-            with e2 -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e2 -> begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e2))
             end);
-            ignore (!basicTextJDialog#addCloseListener ((new ExitCloseListener.exitCloseListener ())));
-            ignore (!basicTextJDialog#setVisible (true))
-        with e3 -> begin
+            ignore ((!basicTextJDialog)#addCloseListener ((new ExitCloseListener.exitCloseListener ())));
+            ignore ((!basicTextJDialog)#setVisible (true))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e3 -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e3))
         end)
         end [@@warning "-20"]
@@ -92,7 +94,7 @@ class cryptService () =
         abCryptUtil <- ((AbCryptUtil.getInstance ()) :> AbCryptUtil.abCryptUtil);
         ();
         ignore ((Globals.getInstance ())#init ((Obj.magic java_null), "./"));
-        ignore ((Obj.magic logUtil)#putF (("Set Globals: " ^ java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
+        ignore ((Obj.magic logUtil)#putF (("Set Globals: " ^ (URLGLOBALS.getWebappPath ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "CryptService" (fun arguments -> Obj.repr (new cryptService (Obj.obj arguments)))

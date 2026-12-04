@@ -60,8 +60,8 @@ class simpleTextPaintable ((text_arg : string), (basicColor_arg : BasicColor.bas
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        topScoresWidth <- ((((Obj.magic !font)#stringWidth (text)) asr 1));
-        fontHeight <- ((Obj.magic !font)#getHeight ());
+        topScoresWidth <- ((((Obj.magic (!font))#stringWidth (text)) asr 1));
+        fontHeight <- ((Obj.magic (!font))#getHeight ());
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     

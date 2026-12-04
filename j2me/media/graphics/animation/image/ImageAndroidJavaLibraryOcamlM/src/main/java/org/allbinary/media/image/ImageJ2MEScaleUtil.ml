@@ -30,7 +30,7 @@ class imageJ2MEScaleUtil () =
         begin
         for index = 0 to (Array.length (Obj.magic images)) - 1 do
             let image : Obj.t ref = ref ((Obj.repr (Obj.magic images).(index))) in ();
-            (Obj.magic images).(index) <- ((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((GameFeatureImageCacheFactory.getInstance ()), (Obj.magic !image), ((float_of_int (width)) /. 2.), (float_of_int (((Obj.magic !image)#getWidth ()))), (float_of_int (height)), (float_of_int (((Obj.magic !image)#getHeight ()))), false))
+            (Obj.magic images).(index) <- ((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((GameFeatureImageCacheFactory.getInstance ()), (Obj.magic !image), ((float_of_int (width)) /. 2.), (float_of_int (((Obj.magic (!image))#getWidth ()))), (float_of_int (height)), (float_of_int (((Obj.magic (!image))#getHeight ()))), false))
         done;
         (Obj.magic ((Obj.magic images)))
         end [@@warning "-20"]

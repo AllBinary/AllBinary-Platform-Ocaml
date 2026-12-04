@@ -18,9 +18,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.PreLogUtil *)
 (* import org.allbinary.logic.string.StringMaker *)
 
-class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaintableFactory : ItemPaintableFactory.itemPaintableFactory), (border : int), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaintableFactory : ItemPaintableFactory.itemPaintableFactory), (border_arg : int), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit ScrollSelectionForm.scrollSelectionForm (title, items, formPaintableFactory, border, 3, backgroundBasicColor, foregroundBasicColor) as super
+    inherit ScrollSelectionForm.scrollSelectionForm (title, items, formPaintableFactory, border_arg, 3, backgroundBasicColor, foregroundBasicColor) as super
     val mutable rectPaintable : Paintable.paintable = (Obj.magic 0)
     method rectPaintable = rectPaintable
     method set_rectPaintable value' = rectPaintable <- value'
@@ -56,14 +56,14 @@ class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaint
         begin
         ignore (super#init ((Obj.magic rectangle), (Obj.magic formType)));
         let formTypeFactory : FormTypeFactory.formTypeFactory ref = ref (((FormTypeFactory.getInstance ()) :> FormTypeFactory.formTypeFactory)) in ();
-        if ((Obj.repr (Obj.magic formType)) == (Obj.repr !formTypeFactory#hORIZONTAL_FORM)) then begin
+        if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#hORIZONTAL_FORM)) then begin
             multipleScrollSelectionHorizontalFormTypeItemIndexPaintable <- ((Obj.obj (java_new "MultipleScrollSelectionFormHorizontalPaintable" (Obj.repr ((Obj.magic self))))) :> ItemIndexPaintable.itemIndexPaintable)
-        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr !formTypeFactory#vERTICAL_CENTER_FORM)) then begin
+        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#vERTICAL_CENTER_FORM)) then begin
             multipleScrollSelectionHorizontalFormTypeItemIndexPaintable <- ((Obj.obj (java_new "MultipleScrollSelectionFormVerticalPaintable" (Obj.repr ((Obj.magic self))))) :> ItemIndexPaintable.itemIndexPaintable)
-        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr !formTypeFactory#nULL_FORM_TYPE)) then begin
+        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#nULL_FORM_TYPE)) then begin
             ()
         end else begin
-            raise (Failure (!formTypeFactory#uNK))
+            raise (Failure ((!formTypeFactory)#uNK))
         end
         end [@@warning "-7-20"]
     
@@ -72,7 +72,7 @@ class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaint
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeight <- ((Obj.magic !font)#getHeight ());
+        fontHeight <- ((Obj.magic (!font))#getHeight ());
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     
@@ -129,7 +129,7 @@ class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaint
                 end;
                 dx := (multipleScrollSelectionHorizontalFormTypeItemIndexPaintable#paint ((Obj.magic graphics), index, (Obj.magic !item), !dx, !dy))
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#canvasStrings)#pAINT))))
         end)
         end [@@warning "-7-20"]
@@ -161,7 +161,7 @@ let createForm : 'any2 'any3 'any4 'any6 'any7 'return. string * 'any2 * 'any3 *
         let foregroundBasicColor = Obj.repr foregroundBasicColor in
         begin
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref (((new multipleScrollSelectionHorizontalForm (title, (Obj.magic items), (ItemPaintableFactory.getInstance ()), border, (Obj.magic backgroundBasicColor), (Obj.magic foregroundBasicColor))) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-        ignore (!scrollSelectionForm#init ((Obj.magic rectangle), (Obj.magic formType)));
+        ignore ((!scrollSelectionForm)#init ((Obj.magic rectangle), (Obj.magic formType)));
         (Obj.magic (!scrollSelectionForm))
         end [@@warning "-20"]
 let () = java_register_static "MultipleScrollSelectionHorizontalForm.createForm" (fun arguments -> Obj.repr (createForm (Obj.obj arguments)))

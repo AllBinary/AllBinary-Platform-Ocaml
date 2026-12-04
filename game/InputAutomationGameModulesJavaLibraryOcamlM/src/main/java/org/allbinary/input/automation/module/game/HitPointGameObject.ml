@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
 
-class hitPointGameObject (bufferedImage, (minX : int), (maxX : int), (y : int)) =
+class hitPointGameObject (bufferedImage, (minX_arg : int), (maxX_arg : int), (y_arg : int)) =
   object (self)
-    inherit MeteredGameObject.meteredGameObject (bufferedImage, minX, maxX, y) as super
+    inherit MeteredGameObject.meteredGameObject (bufferedImage, minX_arg, maxX_arg, y_arg) as super
     val mutable damaged : bool = false
     method damaged = damaged
     method set_damaged value' = damaged <- value'
@@ -81,15 +81,15 @@ class hitPointGameObject (bufferedImage, (minX : int), (maxX : int), (y : int)) 
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (hP_LABEL));
-        ignore (!stringBuffer#append ((super#toString ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (iS_DAMAGED_LABEL));
-        ignore (!stringBuffer#appendboolean ((self#isDamaged ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (iS_CLOSE_DEATH_LABEL));
-        ignore (!stringBuffer#appendboolean ((self#isCloseDeath ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (hP_LABEL));
+        ignore ((!stringBuffer)#append ((super#toString ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (iS_DAMAGED_LABEL));
+        ignore ((!stringBuffer)#appendboolean ((self#isDamaged ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (iS_CLOSE_DEATH_LABEL));
+        ignore ((!stringBuffer)#appendboolean ((self#isCloseDeath ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

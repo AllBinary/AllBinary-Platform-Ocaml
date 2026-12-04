@@ -52,11 +52,11 @@ class abBasicCrypt ((algorithm_arg : string), (key_arg : string)) =
             ignore (java_security_add_provider (!sunJce));
             let keySpec : Obj.t ref = ref ((Obj.repr ((KeySpecFactory.getInstance ())#getInstance (algorithm, key)))) in ();
             let keyFactory : java_secret_key_factory ref = ref (((java_secret_key_factory_get_instance (algorithm)) :> java_secret_key_factory)) in ();
-            secretKey <- (!keyFactory#generateSecret ((Obj.magic !keySpec)));
+            secretKey <- ((!keyFactory)#generateSecret ((Obj.magic !keySpec)));
             cipher <- (java_cipher_get_instance (algorithm))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("init Failed", (Obj.magic self), !commonStrings#iNIT, e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("init Failed", (Obj.magic self), (!commonStrings)#iNIT, e))))
         end)
         end
     
@@ -67,16 +67,16 @@ class abBasicCrypt ((algorithm_arg : string), (key_arg : string)) =
             ignore (cipher#init (java_cipher_ENCRYPT_MODE, secretKey));
             let ivArray : int array ref = ref ((secretKey#getEncoded ())) in ();
             let encrypted : int array ref = ref ((cipher#doFinal (array))) in ();
-            let result : int array ref = ref ((Array.make (((Array.length !ivArray) + (Array.length !encrypted))) 0)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("ivArray Length: " ^ java_string_of (Obj.repr ((Array.length !ivArray)))), (Obj.magic self), "encrypt"))));
-            for index = 0 to (Array.length !ivArray) - 1 do
+            let result : int array ref = ref ((Array.make (((Array.length (!ivArray)) + (Array.length (!encrypted)))) 0)) in ();
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("ivArray Length: " ^ java_string_of (Obj.repr ((Array.length (!ivArray))))), (Obj.magic self), "encrypt"))));
+            for index = 0 to (Array.length (!ivArray)) - 1 do
                 !result.(index) <- !ivArray.(index)
             done;
-            for index = 0 to (Array.length !encrypted) - 1 do
-                !result.((index + (Array.length !ivArray))) <- !encrypted.(index)
+            for index = 0 to (Array.length (!encrypted)) - 1 do
+                !result.((index + (Array.length (!ivArray)))) <- !encrypted.(index)
             done;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("Encrypt Failed", (Obj.magic self), "encrypt", e))));
             (Obj.magic 0)
         end)
@@ -91,14 +91,14 @@ class abBasicCrypt ((algorithm_arg : string), (key_arg : string)) =
             for index = 0 to 8 - 1 do
                 !ivArray.(index) <- array.(index)
             done;
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("ivArray Length: " ^ java_string_of (Obj.repr ((Array.length !ivArray)))), (Obj.magic self), "encrypt"))));
-            let result : int array ref = ref ((Array.make (((Array.length array) - (Array.length !ivArray))) 0)) in ();
-            for index = (Array.length !ivArray) to (Array.length array) - 1 do
-                !result.((index - (Array.length !ivArray))) <- array.(index)
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("ivArray Length: " ^ java_string_of (Obj.repr ((Array.length (!ivArray))))), (Obj.magic self), "encrypt"))));
+            let result : int array ref = ref ((Array.make (((Array.length array) - (Array.length (!ivArray)))) 0)) in ();
+            for index = (Array.length (!ivArray)) to (Array.length array) - 1 do
+                !result.((index - (Array.length (!ivArray)))) <- array.(index)
             done;
             let decrypted : int array ref = ref ((cipher#doFinal (!result))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("decrypt Failed", (Obj.magic self), "decrypt", e))));
             (Obj.magic 0)
         end)
@@ -115,9 +115,9 @@ class abBasicCrypt ((algorithm_arg : string), (key_arg : string)) =
             algorithm <- algorithm_arg;
             key <- (java_string_get_bytes key_arg);
             (self#init ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), "AbCrypt(alg,key)", e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "AbCrypt(alg,key)", e))))
         end)
       end
   end

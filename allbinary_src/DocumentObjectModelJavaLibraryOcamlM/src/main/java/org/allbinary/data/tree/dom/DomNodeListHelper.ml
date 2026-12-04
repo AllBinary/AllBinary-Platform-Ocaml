@@ -29,7 +29,7 @@ let getVector : 'any1 'return. 'any1 -> 'return = fun (nodeList) ->
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref (((Obj.magic nodeList)#getLength ())) in ();
         for index = 0 to !size - 1 do
-            ignore (!vector#add ((DomNodeHelper.getTextNodeValue_j1 (((Obj.magic nodeList)#item (index))))))
+            ignore ((!vector)#add ((DomNodeHelper.getTextNodeValue_j1 (((Obj.magic nodeList)#item (index))))))
         done;
         (Obj.magic (!vector))
         end [@@warning "-20"]

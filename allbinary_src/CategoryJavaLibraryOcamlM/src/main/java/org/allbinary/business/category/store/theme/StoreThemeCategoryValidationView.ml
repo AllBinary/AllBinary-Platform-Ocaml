@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class storeThemeCategoryValidationView ((categoryInterface : StoreThemeCategoryInterface.storeThemeCategoryInterface)) =
+class storeThemeCategoryValidationView ((categoryInterface_arg : StoreThemeCategoryInterface.storeThemeCategoryInterface)) =
   object
-    inherit StoreThemeCategoryView.storeThemeCategoryView ((Obj.magic categoryInterface))
+    inherit StoreThemeCategoryView.storeThemeCategoryView ((Obj.magic categoryInterface_arg))
     
     
 

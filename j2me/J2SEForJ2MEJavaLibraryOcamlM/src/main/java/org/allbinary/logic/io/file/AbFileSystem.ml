@@ -38,7 +38,7 @@ class abFileSystem () =
     method isDirectoryOrFile ((path : string)) : bool =
         begin
         let file : java_file ref = ref (((new java_file (Obj.repr (path))) :> java_file)) in ();
-        ((!file#isDirectory ()) || (!file#isFile ()))
+        (((!file)#isDirectory ()) || ((!file)#isFile ()))
         end
     
 
@@ -52,8 +52,8 @@ class abFileSystem () =
         try
         begin
         let file : java_file ref = ref (((new java_file (Obj.repr (currentDirPath))) :> java_file)) in ();
-        if (!file#exists ()) then begin
-            raise (Java_return (Obj.repr ((!file#list ()))))
+        if ((!file)#exists ()) then begin
+            raise (Java_return (Obj.repr (((!file)#list ()))))
         end else begin
             raise (Java_return (Obj.repr (((StringUtil.getInstance ())#getArrayInstance ()))))
         end
@@ -77,11 +77,11 @@ class abFileSystem () =
         ) (fun () -> (try
             let idFile : Obj.t ref = ref ((Obj.repr (new java_file_input_stream (Obj.repr (fileName))))) in ();
             closeable := (Obj.repr ((Obj.magic !idFile)));
-            let size : int ref = ref (((Obj.magic !idFile)#read (bytes))) in ();
+            let size : int ref = ref (((Obj.magic (!idFile))#read (bytes))) in ();
             if (!size > 0) then begin
                 raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr (bytes, 0, !size)))))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "readAsString", e))
         end));
         (StringUtil.getInstance ())#eMPTY_STRING
@@ -97,11 +97,11 @@ class abFileSystem () =
         ) (fun () -> (try
             let idFile : Obj.t ref = ref ((Obj.repr (new java_file_input_stream (Obj.repr (fileName))))) in ();
             closeable := (Obj.repr ((Obj.magic !idFile)));
-            let size : int ref = ref (((Obj.magic !idFile)#read (bytes))) in ();
+            let size : int ref = ref (((Obj.magic (!idFile))#read (bytes))) in ();
             if (!size > 0) then begin
                 raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr (bytes, 0, !size)))))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "readAsString", e))
         end));
         (StringUtil.getInstance ())#eMPTY_STRING
@@ -115,10 +115,10 @@ class abFileSystem () =
         (try
             if (closeable != (Obj.magic 0)) then begin
                 let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic closeable)))) in ();
-                ignore ((Obj.magic !inputStream)#close ())
+                ignore ((Obj.magic (!inputStream))#close ())
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cLOSE, e));
             false
         end)

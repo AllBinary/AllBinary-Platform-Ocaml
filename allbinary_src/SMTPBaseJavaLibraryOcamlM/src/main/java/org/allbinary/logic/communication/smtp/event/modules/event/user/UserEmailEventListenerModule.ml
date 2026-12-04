@@ -43,7 +43,7 @@ class userEmailEventListenerModule ((userInterface_arg : UserInterface.userInter
         begin
         let to_ : string ref = ref ((userInterface#getSecondaryEmail ())) in ();
         let email : BasicEmail.basicEmail ref = ref (((new BasicEmail.basicEmail (((Obj.magic emailEvent)#getEmailInfo ()), !to_)) :> BasicEmail.basicEmail)) in ();
-        ignore ((EmailQueueFactory.getInstance ())#offer ((Obj.magic (!email#getEmail ()))))
+        ignore ((EmailQueueFactory.getInstance ())#offer ((Obj.magic ((!email)#getEmail ()))))
         end [@@warning "-20"]
     
 
@@ -55,7 +55,7 @@ class userEmailEventListenerModule ((userInterface_arg : UserInterface.userInter
         end;
         let to_ : string ref = ref ((userInterface#getMainEmail ())) in ();
         let email : BasicEmail.basicEmail ref = ref (((new BasicEmail.basicEmail (((Obj.magic emailEvent)#getEmailInfo ()), !to_)) :> BasicEmail.basicEmail)) in ();
-        ignore ((EmailQueueFactory.getInstance ())#offer ((Obj.magic (!email#getEmail ()))))
+        ignore ((EmailQueueFactory.getInstance ())#offer ((Obj.magic ((!email)#getEmail ()))))
         end [@@warning "-20"]
 
     initializer

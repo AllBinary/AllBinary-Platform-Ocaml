@@ -63,8 +63,8 @@ class imageWaitCompleteUtil () =
         let timeDelayHelper_arg = Obj.repr timeDelayHelper_arg in
         begin
         let playnImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        let playnCoreImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !playnImage)#getImage ())))) in ();
-        while ((not ((Obj.magic !playnCoreImage)#isReady ())) || ((((Obj.magic !playnCoreImage)#width ()) + ((Obj.magic !playnCoreImage)#height ())) <= 0)) do
+        let playnCoreImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!playnImage))#getImage ())))) in ();
+        while ((not ((Obj.magic (!playnCoreImage))#isReady ())) || ((((Obj.magic (!playnCoreImage))#width ()) + ((Obj.magic (!playnCoreImage))#height ())) <= 0)) do
             if ((Obj.magic timeDelayHelper_arg)#isTimeTNT ()) then begin
                 raise (Failure (("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name)))
             end
@@ -80,10 +80,10 @@ class imageWaitCompleteUtil () =
         ignore (allTimeDelayHelper#setStartTimeTNT ());
         let hashtable : Obj.t ref = ref ((Obj.repr ((GameFeatureImageCacheFactory.getInstance ())#getHashtableP ()))) in ();
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray ((Obj.magic !hashtable)))) in ();
-        let size : int ref = ref ((Array.length !objectArray)) in ();
+        let size : int ref = ref ((Array.length (!objectArray))) in ();
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Image Total: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "waitForAll"))));
         for index = 0 to !size - 1 do
-            (self#waitForATime ((Obj.magic ((Obj.magic !hashtable)#get (!objectArray.(index)))), (Obj.magic !objectArray.(index)), allTimeDelayHelper))
+            (self#waitForATime ((Obj.magic ((Obj.magic (!hashtable))#get (!objectArray.(index)))), (Obj.magic !objectArray.(index)), allTimeDelayHelper))
         done
         end [@@warning "-7"]
 

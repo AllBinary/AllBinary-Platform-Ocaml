@@ -6,7 +6,7 @@ open Allbinary_java [@@warning "-33"]
 
 class appNameLicensingAdConfiguration () =
   object
-    inherit AdConfiguration.adConfiguration ([| (StringUtil.getInstance ())#eMPTY_STRING; (StringUtil.getInstance ())#eMPTY_STRING; (StringUtil.getInstance ())#eMPTY_STRING |])
+    inherit AdConfiguration.adConfiguration ([| (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)); (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)); (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)) |])
     
 
     initializer

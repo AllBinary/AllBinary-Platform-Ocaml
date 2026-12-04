@@ -28,13 +28,13 @@ class directoryBooleanFileVisitor () =
     method visit : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        (Obj.repr ((Obj.magic (self#visit ((Obj.magic anyType))))))
+        (Obj.repr ((Obj.magic (self#visit_j1_AbFile ((Obj.magic anyType))))))
         end
 
     method visit_j1_Object : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        (Obj.repr ((Obj.magic (self#visit ((Obj.magic anyType))))))
+        (Obj.repr ((Obj.magic (self#visit_j1_AbFile ((Obj.magic anyType))))))
         end
     
 

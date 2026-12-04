@@ -82,7 +82,7 @@ class userEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
@@ -101,14 +101,14 @@ class userEntity () =
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let usersVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!keysAndValues#put ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))), (java_string_of (Obj.repr (UserRoleFactory.getInstance ())#sTOREMANAGER))));
-        ignore (!keysAndValues#put ((UserData.get_pERMISSIONS ()), ((Obj.magic storeFrontInterface)#getName ())));
+        ignore ((!keysAndValues)#put ((UserRoleData.get_nAME ()), (java_string_of (Obj.repr (UserRoleFactory.getInstance ())#sTOREMANAGER))));
+        ignore ((!keysAndValues)#put ((UserData.get_pERMISSIONS ()), ((Obj.magic storeFrontInterface)#getName ())));
         let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!usersHashMapVector#size ())) in ();
+        let size : int ref = ref (((!usersHashMapVector)#size ())) in ();
         for i = 0 to !size - 1 do
-            let userHashMap : java_hash_map ref = ref (((Obj.magic (!usersHashMapVector#get (i))) :> java_hash_map)) in ();
+            let userHashMap : java_hash_map ref = ref (((Obj.magic ((!usersHashMapVector)#get (i))) :> java_hash_map)) in ();
             if (!userHashMap != (Obj.magic 0)) then begin
-                ignore (!usersVector#add ((User.new_user_1_HttpServletRequest (!userHashMap))))
+                ignore ((!usersVector)#add ((User.new_user_1_HashMap (!userHashMap))))
             end
         done;
         (Obj.magic (!usersVector))
@@ -126,13 +126,13 @@ class userEntity () =
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let usersVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!keysAndValues#put ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))), (java_string_of (Obj.repr (Obj.magic userRole)))));
+        ignore ((!keysAndValues)#put ((UserRoleData.get_nAME ()), (java_string_of (Obj.repr (Obj.magic userRole)))));
         let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!usersHashMapVector#size ())) in ();
+        let size : int ref = ref (((!usersHashMapVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let userHashMap : java_hash_map ref = ref (((Obj.magic (!usersHashMapVector#get (index))) :> java_hash_map)) in ();
+            let userHashMap : java_hash_map ref = ref (((Obj.magic ((!usersHashMapVector)#get (index))) :> java_hash_map)) in ();
             if (!userHashMap != (Obj.magic 0)) then begin
-                ignore (!usersVector#add ((User.new_user_1_HttpServletRequest (!userHashMap))))
+                ignore ((!usersVector)#add ((User.new_user_1_HashMap (!userHashMap))))
             end
         done;
         (Obj.magic (!usersVector))
@@ -144,13 +144,13 @@ class userEntity () =
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let usersVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, ((Obj.magic storeFrontInterface)#getName ())));
+        ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, ((Obj.magic storeFrontInterface)#getName ())));
         let usersHashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!usersHashMapVector#size ())) in ();
+        let size : int ref = ref (((!usersHashMapVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let userHashMap : java_hash_map ref = ref (((Obj.magic (!usersHashMapVector#get (index))) :> java_hash_map)) in ();
+            let userHashMap : java_hash_map ref = ref (((Obj.magic ((!usersHashMapVector)#get (index))) :> java_hash_map)) in ();
             if (!userHashMap != (Obj.magic 0)) then begin
-                ignore (!usersVector#add ((User.new_user_1_HttpServletRequest (!userHashMap))))
+                ignore ((!usersVector)#add ((User.new_user_1_HashMap (!userHashMap))))
             end
         done;
         (Obj.magic (!usersVector))
@@ -161,7 +161,7 @@ class userEntity () =
         try
         begin
         let row : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!row#put ((UserData.get_uSERNAME ()), userName));
+        ignore ((!row)#put ((UserData.get_uSERNAME ()), userName));
         let userHashMap : java_hash_map ref = ref (((super#getRow (!row)) :> java_hash_map)) in ();
         if (!userHashMap != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr ((CreateUserFactory.getInstance (!userHashMap)))))
@@ -179,7 +179,7 @@ class userEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "deleteWhere"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "deleteWhere", e))
             end
@@ -193,7 +193,7 @@ class userEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "deleteWhere"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "deleteWhere", e))
             end
@@ -208,8 +208,8 @@ class userEntity () =
             let isUserNameAndPasswordCorrect : int ref = ref (0) in ();
             let result : string ref = ref ((super#getField_j3 ((UserData.get_uSERNAME ()), userName, (UserData.get_pASSWORD ())))) in ();
             let encryption : string ref = ref ((super#getField_j3 ((UserData.get_uSERNAME ()), userName, (EntryData.getInstance ())#eNCRYPTION))) in ();
-            if ((!encryption <> (Obj.magic 0)) && ((String.compare !encryption ((self#stringUtil)#eMPTY_STRING)) != 0)) then begin
-                isUserNameAndPasswordCorrect := (String.compare !result (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))))#encrypt (password))))
+            if ((!encryption <> (Obj.magic 0)) && ((String.compare (!encryption) ((self#stringUtil)#eMPTY_STRING)) != 0)) then begin
+                isUserNameAndPasswordCorrect := (String.compare (!result) (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))#encrypt (password))))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((("Command Success but login failed for user: " ^ userName) ^ " because user did not exist"), (Obj.magic self), "login"))
@@ -219,30 +219,30 @@ class userEntity () =
             if (!isUserNameAndPasswordCorrect = 0) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append (cOMMAND_SUCCESS_FOR_USER));
-                    ignore (!stringBuffer#append (userName));
-                    ignore (!stringBuffer#append (pASSWORD_LABEL));
-                    ignore (!stringBuffer#append (password));
-                    ignore (!stringBuffer#append (eQUALS));
-                    ignore (!stringBuffer#append (!result));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "login"))
+                    ignore ((!stringBuffer)#append (cOMMAND_SUCCESS_FOR_USER));
+                    ignore ((!stringBuffer)#append (userName));
+                    ignore ((!stringBuffer)#append (pASSWORD_LABEL));
+                    ignore ((!stringBuffer)#append (password));
+                    ignore ((!stringBuffer)#append (eQUALS));
+                    ignore ((!stringBuffer)#append (!result));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "login"))
                 end;
                 raise (Java_return (Obj.repr ((GLOBALS2.get_lOGINSUCCESS ()))))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append (cOMMAND_SUCCESS_BUT_LOGIN_FAILED));
-                    ignore (!stringBuffer#append (userName));
-                    ignore (!stringBuffer#append (iNVALID_PASSWORD_LABEL));
-                    ignore (!stringBuffer#append (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))))#encrypt (password))));
-                    ignore (!stringBuffer#append (nOT_EQUAL));
-                    ignore (!stringBuffer#append (!result));
-                    ignore (!stringBuffer#append (eND_QUOTES));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "login"))
+                    ignore ((!stringBuffer)#append (cOMMAND_SUCCESS_BUT_LOGIN_FAILED));
+                    ignore ((!stringBuffer)#append (userName));
+                    ignore ((!stringBuffer)#append (iNVALID_PASSWORD_LABEL));
+                    ignore ((!stringBuffer)#append (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))#encrypt (password))));
+                    ignore ((!stringBuffer)#append (nOT_EQUAL));
+                    ignore ((!stringBuffer)#append (!result));
+                    ignore ((!stringBuffer)#append (eND_QUOTES));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "login"))
                 end;
                 raise (Java_return (Obj.repr ((GLOBALS2.get_lOGINFAILED ()))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "login", e))
             end;
@@ -268,8 +268,8 @@ class userEntity () =
         begin
         let entryData : EntryData.entryData ref = ref (((EntryData.getInstance ()) :> EntryData.entryData)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore ((((((((((((((((((((((((((((((((((((((((((((((((((((((((!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append ((UserData.get_uSERNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((UserData.get_pREFIXNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_fIRSTNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_lASTNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_mIDDLENAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_sUFFIXNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_cOMPANY ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_pOSITIONATCOMPANY ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_mAINEMAIL ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((UserData.get_sECONDARYEMAIL ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_hOMEPHONE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_cELLPHONE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_wORKPHONE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_oTHERCONTACT ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_eLECTRONICDEVICE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_fAX ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((java_string_of (Obj.repr (UserRoleData.get_nAME ())))))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((UserData.get_cONFIGURATION ())))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((UserData.get_pERMISSIONS ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append (!entryData#eNCRYPTION))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((UserData.get_sECRET ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_pASSWORD ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append (!entryData#eNABLE))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append (!entryData#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append (!entryData#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append ((UserData.get_uSERNAME ())))#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore (((((((((((((((((((((((((((((((((((((((((((((((((((((((((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append ((UserData.get_uSERNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((UserData.get_pREFIXNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_fIRSTNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_lASTNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_mIDDLENAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_sUFFIXNAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_cOMPANY ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_pOSITIONATCOMPANY ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_mAINEMAIL ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((UserData.get_sECONDARYEMAIL ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_hOMEPHONE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_cELLPHONE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_wORKPHONE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_oTHERCONTACT ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_eLECTRONICDEVICE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_fAX ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserRoleData.get_nAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((UserData.get_cONFIGURATION ())))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((UserData.get_pERMISSIONS ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((!entryData)#eNCRYPTION))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((UserData.get_sECRET ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((UserData.get_pASSWORD ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((!entryData)#eNABLE))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN))#append ((!entryData)#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((!entryData)#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append ((UserData.get_uSERNAME ())))#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

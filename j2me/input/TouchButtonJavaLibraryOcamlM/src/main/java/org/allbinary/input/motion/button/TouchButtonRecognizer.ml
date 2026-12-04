@@ -76,12 +76,12 @@ class touchButtonRecognizer () =
             let rectangle : Rectangle.rectangle ref = ref (((Obj.magic 0) :> Rectangle.rectangle)) in ();
             let point : GPoint.gPoint ref = ref (((Obj.magic 0) :> GPoint.gPoint)) in ();
             let touchButton : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-            for index = ((!list#size ()) - 1) downto 0 do
-                touchButton := Obj.repr ((Obj.magic !list#objectArray.(index)));
-                rectangle := ((Obj.magic !touchButton)#getRectangle ());
-                point := (!rectangle#getPoint ());
-                if (rectangleCollisionUtil#isInside ((!point#getX ()), (!point#getY ()), (!rectangle#getMaxX ()), (!rectangle#getMaxY ()), x, y)) then begin
-                    touchButtonInput := ((Obj.magic !touchButton)#getTouchButtonInput ());
+            for index = (((!list)#size ()) - 1) downto 0 do
+                touchButton := Obj.repr ((Obj.magic (!list)#objectArray.(index)));
+                rectangle := ((Obj.magic (!touchButton))#getRectangle ());
+                point := ((!rectangle)#getPoint ());
+                if (rectangleCollisionUtil#isInside (((!point)#getX ()), ((!point)#getY ()), ((!rectangle)#getMaxX ()), ((!rectangle)#getMaxY ()), x, y)) then begin
+                    touchButtonInput := ((Obj.magic (!touchButton))#getTouchButtonInput ());
                     (self#processRelease (!touchButtonInput, deviceId));
                     raise (Java_return (Obj.repr (true)))
                 end
@@ -101,17 +101,17 @@ class touchButtonRecognizer () =
         let touchButton : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let touchButtonInput : TouchButtonInput.touchButtonInput ref = ref (((Obj.magic 0) :> TouchButtonInput.touchButtonInput)) in ();
         let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
-        for index = ((!list#size ()) - 1) downto 0 do
-            touchButton := Obj.repr ((Obj.magic !list#objectArray.(index)));
-            rectangle := ((Obj.magic !touchButton)#getRectangle ());
-            point := (!rectangle#getPoint ());
-            if (rectangleCollisionUtil#isInside ((!point#getX ()), (!point#getY ()), (!rectangle#getMaxX ()), (!rectangle#getMaxY ()), x, y)) then begin
-                touchButtonInput := ((Obj.magic !touchButton)#getTouchButtonInput ());
+        for index = (((!list)#size ()) - 1) downto 0 do
+            touchButton := Obj.repr ((Obj.magic (!list)#objectArray.(index)));
+            rectangle := ((Obj.magic (!touchButton))#getRectangle ());
+            point := ((!rectangle)#getPoint ());
+            if (rectangleCollisionUtil#isInside (((!point)#getX ()), ((!point)#getY ()), ((!rectangle)#getMaxX ()), ((!rectangle)#getMaxY ()), x, y)) then begin
+                touchButtonInput := ((Obj.magic (!touchButton))#getTouchButtonInput ());
                 if (not (currentlyPressedTouchButtonSingleton#contains (!touchButtonInput))) then begin
                     ignore ((Obj.magic releaseHelper)#release (!touchButtonInput, deviceId));
                     lastPressedTouchButtonInput <- !touchButtonInput;
                     ignore (currentlyPressedTouchButtonSingleton#add (!touchButtonInput));
-                    gameKeyEvent := (!touchButtonInput#getGameKeyEvent ());
+                    gameKeyEvent := ((!touchButtonInput)#getGameKeyEvent ());
                     ignore (downGameKeyEventHandler#fireEvent (!gameKeyEvent));
                     ignore ((downGameKeyEventHandler#getInstanceForDevice (deviceId))#fireEvent (!gameKeyEvent))
                 end;

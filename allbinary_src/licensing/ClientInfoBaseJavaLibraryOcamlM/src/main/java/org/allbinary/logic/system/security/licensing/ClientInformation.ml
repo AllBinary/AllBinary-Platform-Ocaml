@@ -121,17 +121,17 @@ class clientInformation ((name_arg : string), (version_arg : string), (specialNa
         let abeClientInformationData : AbeClientInformationData.abeClientInformationData ref = ref (((AbeClientInformationData.getInstance ()) :> AbeClientInformationData.abeClientInformationData)) in ();
         let genericOperatingSystem : GenericOperatingSystem.genericOperatingSystem ref = ref (((self#getOperatingSystemInterface ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
         let clientInfoHashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#nAME, name));
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#vERSION, version));
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#sPECIALNAME, specialName));
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#lICENSEID, (self#getLicenseId ())));
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#oSNAME, (!genericOperatingSystem#getName ())));
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#oSARCH, (!genericOperatingSystem#getArch ())));
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#oSVERSION, (!genericOperatingSystem#getVersion ())));
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#oS, (java_string_of (Obj.repr !genericOperatingSystem))));
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#nAME, name));
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#vERSION, version));
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#sPECIALNAME, specialName));
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#lICENSEID, (self#getLicenseId ())));
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#oSNAME, ((!genericOperatingSystem)#getName ())));
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#oSARCH, ((!genericOperatingSystem)#getArch ())));
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#oSVERSION, ((!genericOperatingSystem)#getVersion ())));
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#oS, (java_string_of (Obj.repr (!genericOperatingSystem)))));
         let hardwareInterface : HardwareInterface.hardwareInterface ref = ref ((((SystemHardwareFactory.getInstance ())#getInstance (!genericOperatingSystem)) :> HardwareInterface.hardwareInterface)) in ();
-        let hardwareString : string ref = ref ((java_string_of (Obj.repr !hardwareInterface))) in ();
-        ignore ((Obj.magic !clientInfoHashtable)#put (!abeClientInformationData#hARDWARE, !hardwareString));
+        let hardwareString : string ref = ref ((java_string_of (Obj.repr (!hardwareInterface)))) in ();
+        ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#hARDWARE, !hardwareString));
         (Obj.magic ((Obj.magic !clientInfoHashtable)))
         end
     

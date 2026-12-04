@@ -34,13 +34,13 @@ class booleanUtil () =
         begin
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
-        if (!stringValidationUtil#isEmpty (booleanString)) then begin
+        if ((!stringValidationUtil)#isEmpty (booleanString)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         let booleanStringLowerCase : string ref = ref ((String.lowercase_ascii booleanString)) in ();
-        if (((Obj.magic tsUtil)#compareTo (!booleanStringLowerCase, !booleanFactory#tRUE_STRING)) = 0) then begin
+        if (((Obj.magic tsUtil)#compareTo (!booleanStringLowerCase, (!booleanFactory)#tRUE_STRING)) = 0) then begin
             raise (Java_return (Obj.repr (true)))
-        end else if (((Obj.magic tsUtil)#compareTo (!booleanStringLowerCase, !booleanFactory#fALSE_STRING)) = 0) then begin
+        end else if (((Obj.magic tsUtil)#compareTo (!booleanStringLowerCase, (!booleanFactory)#fALSE_STRING)) = 0) then begin
             raise (Java_return (Obj.repr (false)))
         end else begin
             raise (Failure ("Invalid booleanString - Must be true or false"))
@@ -54,7 +54,7 @@ class booleanUtil () =
         begin
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
         let booleanStringLowerCase : string ref = ref ((String.lowercase_ascii booleanString)) in ();
-        if (((String.compare !booleanStringLowerCase (!booleanFactory#tRUE_STRING)) == 0) || ((String.compare !booleanStringLowerCase (!booleanFactory#fALSE_STRING)) == 0)) then begin
+        if (((String.compare (!booleanStringLowerCase) ((!booleanFactory)#tRUE_STRING)) == 0) || ((String.compare (!booleanStringLowerCase) ((!booleanFactory)#fALSE_STRING)) == 0)) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false
@@ -67,9 +67,9 @@ class booleanUtil () =
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let size : int ref = ref ((Array.length booleanArray)) in ();
         for index = 0 to !size - 1 do
-            ignore (!stringMaker#appendboolean (booleanArray.(index)))
+            ignore ((!stringMaker)#appendboolean (booleanArray.(index)))
         done;
-        (java_string_of (Obj.repr !stringMaker))
+        (java_string_of (Obj.repr (!stringMaker)))
         end
 
     initializer

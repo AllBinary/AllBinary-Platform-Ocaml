@@ -161,10 +161,10 @@ class searchParams (request) =
         let document = Obj.repr document in
         begin
         let paramsNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_pARAMS ()), (SearchData.get_pARAMS ()))))) in ();
-        ignore ((Obj.magic !paramsNode)#appendChild ((self#getFieldsNode ((Obj.magic document)))));
-        ignore ((Obj.magic !paramsNode)#appendChild ((self#getOrderNode ((Obj.magic document)))));
-        ignore ((Obj.magic !paramsNode)#appendChild ((self#getSortByNode ((Obj.magic document)))));
-        ignore ((Obj.magic !paramsNode)#appendChild ((self#getLengthNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!paramsNode))#appendChild ((self#getFieldsNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!paramsNode))#appendChild ((self#getOrderNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!paramsNode))#appendChild ((self#getSortByNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!paramsNode))#appendChild ((self#getLengthNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !paramsNode)))
         end [@@warning "-20"]
     
@@ -172,14 +172,14 @@ class searchParams (request) =
     method getFieldsNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        let fieldsNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_fIELDS ()), (java_string_of (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr ((columnsAndSearchValues#size ()))))))))))) in ();
+        let fieldsNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_fIELDS ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr ((columnsAndSearchValues#size ())))))))))) in ();
         let set : Obj.t ref = ref ((Obj.repr (columnsAndSearchValues#keySet ()))) in ();
-        let searchValueArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !searchValueArray)) in ();
+        let searchValueArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!searchValueArray))) in ();
         for index = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !searchValueArray.(index))) in ();
             let searchValue : string ref = ref ((Obj.magic (columnsAndSearchValues#get (!key)))) in ();
-            ignore ((Obj.magic !fieldsNode)#appendChild ((ModDomHelper.createNameValueNodes_j4 ((Obj.magic document), (SearchData.get_fIELD ()), !key, (ToDomHelper.convertNull (!searchValue))))))
+            ignore ((Obj.magic (!fieldsNode))#appendChild ((ModDomHelper.createNameValueNodes_j4_Document_String_String_String ((Obj.magic document), (SearchData.get_fIELD ()), !key, (ToDomHelper.convertNull (!searchValue))))))
         done;
         (Obj.magic ((Obj.magic !fieldsNode)))
         end [@@warning "-20"]
@@ -188,21 +188,21 @@ class searchParams (request) =
     method getOrderNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        (Obj.magic ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (SearchData.get_oRDER ()), (ToDomHelper.convertNull ((self#getOrder ())))))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_oRDER ()), (ToDomHelper.convertNull ((self#getOrder ())))))))
         end [@@warning "-20"]
     
 
     method getSortByNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        (Obj.magic ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (SearchData.get_sORTBY ()), (ToDomHelper.convertNull ((self#getSortBy ())))))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_sORTBY ()), (ToDomHelper.convertNull ((self#getSortBy ())))))))
         end [@@warning "-20"]
     
 
     method getLengthNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        (Obj.magic ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (SearchData.get_lENGTH ()), (ToDomHelper.convertNull ((self#getLength ())))))))
+        (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_lENGTH ()), (ToDomHelper.convertNull ((self#getLength ())))))))
         end [@@warning "-20"]
 
     initializer

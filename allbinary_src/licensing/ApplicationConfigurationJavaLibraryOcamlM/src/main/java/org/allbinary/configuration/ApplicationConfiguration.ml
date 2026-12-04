@@ -49,9 +49,9 @@ class applicationConfiguration () =
     method read () : unit =
         begin
         let fileInputStreamFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))) in ();
-        let fileInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !fileInputStreamFactory)#getFileInputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, fILE)))) in ();
+        let fileInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!fileInputStreamFactory))#getFileInputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, fILE)))) in ();
         let dataInputStream : AbDataInputStream.abDataInputStream ref = ref (((new AbDataInputStream.abDataInputStream ((Obj.magic !fileInputStream))) :> AbDataInputStream.abDataInputStream)) in ();
-        let fullScreen : int ref = ref ((!dataInputStream#readInt ())) in ();
+        let fullScreen : int ref = ref (((!dataInputStream)#readInt ())) in ();
         if (!fullScreen = 0) then begin
             (self#setFullscreen (false))
         end else if (!fullScreen = 1) then begin
@@ -59,7 +59,7 @@ class applicationConfiguration () =
         end else begin
             raise (Failure ("Invalid FullScreen ActivityConfiguration"))
         end;
-        let progressBarView_arg : int ref = ref ((!dataInputStream#readInt ())) in ();
+        let progressBarView_arg : int ref = ref (((!dataInputStream)#readInt ())) in ();
         if (!progressBarView_arg = 0) then begin
             (self#setProgressBarView (false))
         end else if (!progressBarView_arg = 1) then begin
@@ -67,7 +67,7 @@ class applicationConfiguration () =
         end else begin
             raise (Failure ("Invalid ProgressBarView ActivityConfiguration"))
         end;
-        let showTitleBar_arg : int ref = ref ((!dataInputStream#readInt ())) in ();
+        let showTitleBar_arg : int ref = ref (((!dataInputStream)#readInt ())) in ();
         if (!showTitleBar_arg = 0) then begin
             (self#setShowTitleBar (false))
         end else if (!showTitleBar_arg = 1) then begin
@@ -87,26 +87,26 @@ class applicationConfiguration () =
         ) (fun () -> (try
             ignore ((Obj.magic logUtil)#putF (("Write Configuration: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), "write"));
             let fileInputStreamFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))) in ();
-            let fileOutputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !fileInputStreamFactory)#getFileOutputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, fILE)))) in ();
+            let fileOutputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!fileInputStreamFactory))#getFileOutputStreamInstance ((StringUtil.getInstance ())#eMPTY_STRING, fILE)))) in ();
             let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref (((new AbDataOutputStream.abDataOutputStream ((Obj.magic !fileOutputStream))) :> AbDataOutputStream.abDataOutputStream)) in ();
             closeable := Obj.repr (!dataOutputStream);
             if (self#isFullscreen ()) then begin
-                ignore (!dataOutputStream#writeInt (1))
+                ignore ((!dataOutputStream)#writeInt (1))
             end else begin
-                ignore (!dataOutputStream#writeInt (0))
+                ignore ((!dataOutputStream)#writeInt (0))
             end;
             if (self#isProgressBarView ()) then begin
-                ignore (!dataOutputStream#writeInt (1))
+                ignore ((!dataOutputStream)#writeInt (1))
             end else begin
-                ignore (!dataOutputStream#writeInt (0))
+                ignore ((!dataOutputStream)#writeInt (0))
             end;
             if (self#isShowTitleBar ()) then begin
-                ignore (!dataOutputStream#writeInt (1))
+                ignore ((!dataOutputStream)#writeInt (1))
             end else begin
-                ignore (!dataOutputStream#writeInt (0))
+                ignore ((!dataOutputStream)#writeInt (0))
             end;
-            ignore (!dataOutputStream#flush ())
-        with e -> begin
+            ignore ((!dataOutputStream)#flush ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end))
         end
@@ -117,7 +117,7 @@ class applicationConfiguration () =
         begin
         if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (MainFeatureFactory.getInstance ())#fULL_SCREEN)) then begin
             let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-            if (!features#isFeature ((Obj.magic gameFeature))) then begin
+            if ((!features)#isFeature ((Obj.magic gameFeature))) then begin
                 if (not (self#isFullscreen ())) then begin
                     (self#setFullscreen (true));
                     (self#write ())
@@ -171,13 +171,13 @@ class applicationConfiguration () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("isFullscreen: "));
-        ignore (!stringBuffer#appendboolean ((self#isFullscreen ())));
-        ignore (!stringBuffer#append (" isProgressBarView: "));
-        ignore (!stringBuffer#appendboolean ((self#isProgressBarView ())));
-        ignore (!stringBuffer#append (" isShowTitleBar: "));
-        ignore (!stringBuffer#appendboolean ((self#isShowTitleBar ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("isFullscreen: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isFullscreen ())));
+        ignore ((!stringBuffer)#append (" isProgressBarView: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isProgressBarView ())));
+        ignore ((!stringBuffer)#append (" isShowTitleBar: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isShowTitleBar ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer
@@ -194,9 +194,9 @@ class applicationConfiguration () =
             end else begin
                 (self#write ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]

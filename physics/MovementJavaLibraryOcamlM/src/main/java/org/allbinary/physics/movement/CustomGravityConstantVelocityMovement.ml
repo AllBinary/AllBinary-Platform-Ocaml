@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.physics.velocity.VelocityProperties *)
 (* import org.allbinary.logic.math.BasicDecimal *)
 
-class customGravityConstantVelocityMovement ((speedBasicDecimal : BasicDecimal.basicDecimal), (customGravity_arg : int)) =
+class customGravityConstantVelocityMovement ((speedBasicDecimal_arg : BasicDecimal.basicDecimal), (customGravity_arg : int)) =
   object (self)
-    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (speedBasicDecimal, ((new VelocityProperties.velocityProperties ((speedBasicDecimal#getUnscaled ()), (speedBasicDecimal#getUnscaled ()))) : VelocityProperties.velocityProperties :> BasicVelocityProperties.basicVelocityProperties)) as super
+    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (speedBasicDecimal_arg, ((new VelocityProperties.velocityProperties ((speedBasicDecimal_arg#getUnscaled ()), (speedBasicDecimal_arg#getUnscaled ()))) : VelocityProperties.velocityProperties :> BasicVelocityProperties.basicVelocityProperties)) as super
     val mutable customGravity : int = 0
     method customGravity = customGravity
     method set_customGravity value' = customGravity <- value'
@@ -40,7 +40,7 @@ class customGravityConstantVelocityMovement ((speedBasicDecimal : BasicDecimal.b
         ignore (super#process ((Obj.magic layer)));
         ignore (gravityUtil#process ((self#getVelocityProperties ()), customGravity));
         let velocityProperties : VelocityProperties.velocityProperties ref = ref (((Obj.magic (self#getVelocityProperties ())) :> VelocityProperties.velocityProperties)) in ();
-        ignore (!velocityProperties#limitMaxYForwardVelocity ())
+        ignore ((!velocityProperties)#limitMaxYForwardVelocity ())
         end [@@warning "-7-20"]
 
     initializer

@@ -64,20 +64,20 @@ class animationDamageFloaters ((layerInterface_arg : AllBinaryLayer.allBinaryLay
         begin
         (try
             let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((layerInterface#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-            let x : int ref = ref ((!viewPosition#getX ())) in ();
-            let y : int ref = ref ((!viewPosition#getY ())) in ();
+            let x : int ref = ref (((!viewPosition)#getX ())) in ();
+            let y : int ref = ref (((!viewPosition)#getY ())) in ();
             for index = 0 to (Array.length animationInterfaceArray) - 1 do
                 let animationInterface : IndexedAnimation.indexedAnimation ref = ref ((animationInterfaceArray.(index) :> IndexedAnimation.indexedAnimation)) in ();
-                if ((!animationInterface#getFrame ()) < ((!animationInterface#getAnimationSize ()) - 1)) then begin
-                    let delta : int ref = ref (((!animationInterface#getFrame ()) * 20)) in ();
-                    ignore (!animationInterface#paintXY ((Obj.magic graphics), (!x + dx), ((!y - !delta) + dy)));
-                    ignore (!animationInterface#nextFrame ())
+                if (((!animationInterface)#getFrame ()) < (((!animationInterface)#getAnimationSize ()) - 1)) then begin
+                    let delta : int ref = ref ((((!animationInterface)#getFrame ()) * 20)) in ();
+                    ignore ((!animationInterface)#paintXY ((Obj.magic graphics), (!x + dx), ((!y - !delta) + dy)));
+                    ignore ((!animationInterface)#nextFrame ())
                 end
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             let canvasStrings : CanvasStrings.canvasStrings ref = ref (((CanvasStrings.getInstance ()) :> CanvasStrings.canvasStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !canvasStrings#pAINT, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!canvasStrings)#pAINT, e))
         end)
         end [@@warning "-7-20"]
 

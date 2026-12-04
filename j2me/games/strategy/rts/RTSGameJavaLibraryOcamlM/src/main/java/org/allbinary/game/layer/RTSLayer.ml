@@ -85,9 +85,9 @@ and getMaxStaticType () : int =
 
 let () = java_register_static "RTSLayer.getMinStaticType" (fun arguments -> Obj.repr (getMinStaticType (Obj.obj arguments)))
 let () = java_register_static "RTSLayer.getMaxStaticType" (fun arguments -> Obj.repr (getMaxStaticType (Obj.obj arguments)))
-class rTSLayer (remoteInfo, (groupInterface : Group.group array), (rootName_arg : string), (name : string), (healthInterface_arg : Health.health), rtsFormInput_arg, (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x : int), (y : int), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_arg : string), (name_arg : string), (healthInterface_arg : Health.health), rtsFormInput_arg, (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x_arg : int), (y_arg : int), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit MultiPlayerGameLayer.multiPlayerGameLayer (remoteInfo, groupInterface, name, rectangle, viewPosition) as super
+    inherit MultiPlayerGameLayer.multiPlayerGameLayer (remoteInfo, groupInterface_arg, name_arg, rectangle, viewPosition_arg) as super
     val mutable debug : bool = false
     method debug = debug
     method set_debug value' = debug <- value'
@@ -204,10 +204,10 @@ class rTSLayer (remoteInfo, (groupInterface : Group.group array), (rootName_arg 
         begin
         ignore (super#setAllBinaryGameLayerManager ((Obj.magic allBinaryGameLayerManager)));
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let viewPosition2 : TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ref = ref (((Obj.magic (self#getViewPosition ())) :> TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition)) in ();
-        ignore (!viewPosition2#setTiledLayer (!tiledLayer));
+        ignore ((!viewPosition2)#setTiledLayer (!tiledLayer));
         (self#updateWaypointBehavior (!geographicMapInterface))
         end [@@warning "-7-20"]
     
@@ -289,7 +289,7 @@ class rTSLayer (remoteInfo, (groupInterface : Group.group array), (rootName_arg 
             end else begin
                 (self#build ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "processTick", e))
         end)
         end [@@warning "-7-20"]
@@ -324,8 +324,8 @@ class rTSLayer (remoteInfo, (groupInterface : Group.group array), (rootName_arg 
         begin
         ignore (super#paintFirst ((Obj.magic graphics)));
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((self#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        let viewX : int ref = ref ((!viewPosition#getX ())) in ();
-        let viewY : int ref = ref ((!viewPosition#getY ())) in ();
+        let viewX : int ref = ref (((!viewPosition)#getX ())) in ();
+        let viewY : int ref = ref (((!viewPosition)#getY ())) in ();
         ignore ((self#getAnimationInterface ())#paintXY ((Obj.magic graphics), !viewX, !viewY))
         end [@@warning "-7-20"]
     
@@ -462,7 +462,7 @@ class rTSLayer (remoteInfo, (groupInterface : Group.group array), (rootName_arg 
         begin
         let anotherTargetDistance : int ref = ref ((layerDistanceUtil#getDistance ((Obj.magic (Obj.magic self)), (Obj.magic (Obj.magic targetGameLayer))))) in ();
         let waypointBehaviorBase : WaypointBehaviorBase.waypointBehaviorBase ref = ref (((self#getWaypointBehavior ()) :> WaypointBehaviorBase.waypointBehaviorBase)) in ();
-        ignore (!waypointBehaviorBase#setTargetWithDistance ((Obj.magic (Obj.magic targetGameLayer)), !anotherTargetDistance))
+        ignore ((!waypointBehaviorBase)#setTargetWithDistance ((Obj.magic (Obj.magic targetGameLayer)), !anotherTargetDistance))
         end [@@warning "-7-20"]
     
 
@@ -767,7 +767,7 @@ class rTSLayer (remoteInfo, (groupInterface : Group.group array), (rootName_arg 
         rootName <- rootName_arg;
         healthInterface <- healthInterface_arg;
         rtsFormInput <- Obj.repr (rtsFormInput_arg);
-        ignore (self#setPosition (x, y, (self#z)));
+        ignore (self#setPosition (x_arg, y_arg, (self#z)));
         verticleBuildAnimationInterface <- (Obj.magic (verticleBuildAnimationInterfaceFactoryInterface#getInstance (0)));
         buildAnimationInterface <- (buildAnimationInterfaceFactoryInterface#getInstance (0));
         baseAnimationInterface <- (baseAnimationInterfaceFactoryInterface#getInstance (0));

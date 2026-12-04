@@ -33,6 +33,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_headingValidation : bool ref = ref false
 class headingValidation () =
   object (self)
     inherit Validation.validation ()
@@ -52,8 +53,8 @@ class headingValidation () =
 
     method getFormData ((hashMap : java_hash_map)) : unit =
         begin
-        title <- (TitleValidation.new_titleValidation_1_Node (hashMap));
-        logo <- (LogoValidation.new_logoValidation_1_Node (hashMap))
+        title <- (TitleValidation.new_titleValidation_1_HashMap (hashMap));
+        logo <- (LogoValidation.new_logoValidation_1_HashMap (hashMap))
         end [@@warning "-7"]
     
 
@@ -74,14 +75,14 @@ class headingValidation () =
             end else begin
                 ignore (logo#processLogoFile ())
             end;
-            if ((not !titleValid) && (not !logoValid)) then begin
+            if ((not (!titleValid)) && (not (!logoValid))) then begin
                 valid := false
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("HeadingValidation: " ^ java_string_of (Obj.repr (!valid))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -103,14 +104,14 @@ class headingValidation () =
             if (not (java_boolean_value (Obj.repr (logo#isValid ())))) then begin
                 logoValid := false
             end;
-            if ((not !titleValid) && (not !logoValid)) then begin
+            if ((not (!titleValid)) && (not (!logoValid))) then begin
                 valid := false
             end;
-            if (not !valid) then begin
-                ignore (!stringBuffer#append ("Include a title and/or logo for the header."))
+            if (not (!valid)) then begin
+                ignore ((!stringBuffer)#append ("Include a title and/or logo for the header."))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -135,28 +136,43 @@ class headingValidation () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((HeadingData.get_nAME ()))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((logo#toXmlNode ((Obj.magic document)))));
-        ignore ((Obj.magic !node)#appendChild ((title#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild ((logo#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild ((title#toXmlNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
 
     initializer
       begin
+        let jskip = !jskip_headingValidation in jskip_headingValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
         ();
+        if not jskip then begin ();
         title <- (new TitleValidation.titleValidation ());
         logo <- (new LogoValidation.logoValidation ())
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_headingValidation_1_Document (jself : Obj.t) (document) : unit =
+  let self : headingValidation = Obj.magic jself in
+        let headingNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((HeadingData.get_nAME ()))))) in ();
+        let titleNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, (((Obj.magic (!headingNodeList))#item (0))#getChildNodes ()))))) in ();
+        let logoNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((LogoData.getInstance ())#nAME, (((Obj.magic (!headingNodeList))#item (0))#getChildNodes ()))))) in ();
+        self#set_title ((TitleValidation.new_titleValidation_1_Node ((Obj.magic !titleNode))));
+        self#set_logo ((LogoValidation.new_logoValidation_1_Node ((Obj.magic !logoNode))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_headingValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : headingValidation = Obj.magic jself in
+        (self#getFormData (hashMap));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "HeadingValidation" (fun arguments -> Obj.repr (new headingValidation (Obj.obj arguments)))
 let new_headingValidation_1_Document (document) =
   let self = new headingValidation () in
         let headingNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((HeadingData.get_nAME ()))))) in ();
-        let titleNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, (((Obj.magic !headingNodeList)#item (0))#getChildNodes ()))))) in ();
-        let logoNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((LogoData.getInstance ())#nAME, (((Obj.magic !headingNodeList)#item (0))#getChildNodes ()))))) in ();
+        let titleNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, (((Obj.magic (!headingNodeList))#item (0))#getChildNodes ()))))) in ();
+        let logoNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((LogoData.getInstance ())#nAME, (((Obj.magic (!headingNodeList))#item (0))#getChildNodes ()))))) in ();
         self#set_title ((TitleValidation.new_titleValidation_1_Node ((Obj.magic !titleNode))));
         self#set_logo ((LogoValidation.new_logoValidation_1_Node ((Obj.magic !logoNode))));
   self [@@warning "-26-27"]

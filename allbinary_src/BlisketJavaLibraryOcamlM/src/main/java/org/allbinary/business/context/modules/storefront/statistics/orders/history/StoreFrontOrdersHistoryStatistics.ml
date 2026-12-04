@@ -81,11 +81,11 @@ class storeFrontOrdersHistoryStatistics ((storeFrontInterface : StoreFrontInterf
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let storeFrontOrdersHistoryStatisticsData : StoreFrontOrdersHistoryStatisticsData.storeFrontOrdersHistoryStatisticsData ref = ref (((StoreFrontOrdersHistoryStatisticsData.getInstance ()) :> StoreFrontOrdersHistoryStatisticsData.storeFrontOrdersHistoryStatisticsData)) in ();
-        ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#nUMBEROFORDERS, (string_of_int (self#getNumberOfOrders ()))));
-        ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#sUBTOTAL, (java_string_of (Obj.repr (self#getSubTotal ())))));
-        ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#sHIPPINGCOST, (java_string_of (Obj.repr (self#getShippingCost ())))));
-        ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#tAXES, (java_string_of (Obj.repr (self#getTaxes ())))));
-        ignore (!hashMap#put (!storeFrontOrdersHistoryStatisticsData#tOTAL, (java_string_of (Obj.repr (self#getTotal ())))));
+        ignore ((!hashMap)#put ((!storeFrontOrdersHistoryStatisticsData)#nUMBEROFORDERS, (string_of_int (self#getNumberOfOrders ()))));
+        ignore ((!hashMap)#put ((!storeFrontOrdersHistoryStatisticsData)#sUBTOTAL, (java_string_of (Obj.repr (self#getSubTotal ())))));
+        ignore ((!hashMap)#put ((!storeFrontOrdersHistoryStatisticsData)#sHIPPINGCOST, (java_string_of (Obj.repr (self#getShippingCost ())))));
+        ignore ((!hashMap)#put ((!storeFrontOrdersHistoryStatisticsData)#tAXES, (java_string_of (Obj.repr (self#getTaxes ())))));
+        ignore ((!hashMap)#put ((!storeFrontOrdersHistoryStatisticsData)#tOTAL, (java_string_of (Obj.repr (self#getTotal ())))));
         (!hashMap :> java_hash_map)
         end
     
@@ -114,17 +114,17 @@ class storeFrontOrdersHistoryStatistics ((storeFrontInterface : StoreFrontInterf
         taxesMoney <- (new Money.money ());
         totalMoney <- (new Money.money ());
         let orderHistoryEntityInterface : OrderHistoryEntityInterface.orderHistoryEntityInterface ref = ref (((OrderHistoryEntityFactory.getInstance ()) :> OrderHistoryEntityInterface.orderHistoryEntityInterface)) in ();
-        let orderHistoryInterfaceVector : BasicArrayList.basicArrayList ref = ref (((!orderHistoryEntityInterface#getStoreOrders (storeFrontInterface)) :> BasicArrayList.basicArrayList)) in ();
+        let orderHistoryInterfaceVector : BasicArrayList.basicArrayList ref = ref ((((!orderHistoryEntityInterface)#getStoreOrders (storeFrontInterface)) :> BasicArrayList.basicArrayList)) in ();
         let numberOfOrders : int ref = ref (0) in ();
         let orderHistoryInterface : OrderHistoryInterface.orderHistoryInterface ref = ref (((Obj.magic 0) :> OrderHistoryInterface.orderHistoryInterface)) in ();
-        let size : int ref = ref ((!orderHistoryInterfaceVector#size ())) in ();
+        let size : int ref = ref (((!orderHistoryInterfaceVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            orderHistoryInterface := (Obj.magic (!orderHistoryInterfaceVector#get (index)));
+            orderHistoryInterface := (Obj.magic ((!orderHistoryInterfaceVector)#get (index)));
             numberOfOrders := (!numberOfOrders + 1);
-            ignore (subTotalMoney#add ((!orderHistoryInterface#getSubTotal ())));
-            ignore (shippingCostMoney#add ((!orderHistoryInterface#getShippingCost ())));
-            ignore (taxesMoney#add ((!orderHistoryInterface#getTaxes ())));
-            ignore (totalMoney#add ((!orderHistoryInterface#getTotal ())))
+            ignore (subTotalMoney#add (((!orderHistoryInterface)#getSubTotal ())));
+            ignore (shippingCostMoney#add (((!orderHistoryInterface)#getShippingCost ())));
+            ignore (taxesMoney#add (((!orderHistoryInterface)#getTaxes ())));
+            ignore (totalMoney#add (((!orderHistoryInterface)#getTotal ())))
         done;
         numberOfOrdersLong <- (Obj.obj (java_new "Long" (Obj.repr (!numberOfOrders))))
       end

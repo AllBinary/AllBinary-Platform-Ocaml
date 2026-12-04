@@ -169,17 +169,17 @@ class selectionTool (canvasJPanel_arg) =
         let yRect : int ref = ref ((self#getYRect ())) in ();
         let yRect2 : int ref = ref (((abs (((endPoint#getY ()) - (startPoint#getY ())))) + !yRect)) in ();
         let hashMap : java_hash_map ref = ref ((((Obj.magic canvasJPanel)#getGraphicItemHashMap ()) :> java_hash_map)) in ();
-        let graphicItemArray : Obj.t array ref = ref (((!hashMap#keySet ())#toArray ())) in ();
-        let size : int ref = ref ((Array.length !graphicItemArray)) in ();
+        let graphicItemArray : Obj.t array ref = ref ((((!hashMap)#keySet ())#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!graphicItemArray))) in ();
         for index = 0 to !size - 1 do
-            let item : Obj.t ref = ref ((Obj.repr (Obj.magic (!hashMap#get (!graphicItemArray.(index)))))) in ();
-            if (((Obj.magic !item)#getName ()) = (Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ())))) then begin
-                if (RectangleCollisionPointUtil.allPointsInsideCell (!xRect, !yRect, !xRect2, !yRect2, (((Obj.magic !item)#getPointsInterface ())#getPoints ()), ((Obj.magic canvasJPanel)#getXPixelsPerWorkAreaPixel ()), ((Obj.magic canvasJPanel)#getYPixelsPerWorkAreaPixel ()))) then begin
-                    ignore ((Obj.magic !item)#setColor ((Color.get_yELLOW ())));
-                    ignore ((Obj.magic !item)#activate ())
+            let item : Obj.t ref = ref ((Obj.repr (Obj.magic ((!hashMap)#get (!graphicItemArray.(index)))))) in ();
+            if (((Obj.magic (!item))#getName ()) = (Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ())))) then begin
+                if (RectangleCollisionPointUtil.allPointsInsideCell (!xRect, !yRect, !xRect2, !yRect2, (((Obj.magic (!item))#getPointsInterface ())#getPoints ()), ((Obj.magic canvasJPanel)#getXPixelsPerWorkAreaPixel ()), ((Obj.magic canvasJPanel)#getYPixelsPerWorkAreaPixel ()))) then begin
+                    ignore ((Obj.magic (!item))#setColor ((Color.get_yELLOW ())));
+                    ignore ((Obj.magic (!item))#activate ())
                 end else if (not controlIdDown) then begin
-                    ignore ((Obj.magic !item)#setColor ((Color.get_wHITE ())));
-                    ignore ((Obj.magic !item)#deactivate ())
+                    ignore ((Obj.magic (!item))#setColor ((Color.get_wHITE ())));
+                    ignore ((Obj.magic (!item))#deactivate ())
                 end
             end
         done

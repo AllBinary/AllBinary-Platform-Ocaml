@@ -27,7 +27,7 @@ class centerStaticViewPositionFactory () =
     method getInstance : 'return. int -> 'return = fun ((z : int)) ->
         begin
         let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        (Obj.magic ((new StaticViewPosition.staticViewPosition ((((!displayInfoSingleton#getLastWidth ()) asr 1)), (((!displayInfoSingleton#getLastHeight ()) asr 1)), z))))
+        (Obj.magic ((new StaticViewPosition.staticViewPosition (((((!displayInfoSingleton)#getLastWidth ()) asr 1)), ((((!displayInfoSingleton)#getLastHeight ()) asr 1)), z))))
         end
 
     initializer

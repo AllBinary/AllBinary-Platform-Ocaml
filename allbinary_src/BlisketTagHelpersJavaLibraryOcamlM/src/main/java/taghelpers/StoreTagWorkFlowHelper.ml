@@ -50,7 +50,7 @@ class storeTagWorkFlowHelper ((hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF ("Process", (Obj.magic self), (self#commonStrings)#pROCESS))
             end;
             (storeWorkFlowInterface#process ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to process workflow: ") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))

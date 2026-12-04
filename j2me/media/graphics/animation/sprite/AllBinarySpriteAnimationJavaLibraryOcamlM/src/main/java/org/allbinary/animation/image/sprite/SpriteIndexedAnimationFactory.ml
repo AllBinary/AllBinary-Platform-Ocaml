@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil *)
 (* import org.allbinary.logic.math.PrimitiveIntUtil *)
 
-class spriteIndexedAnimationFactory (image, (basicColorArray_arg : BasicColor.basicColor array), (sequenceArray : int array), (width : int), (height : int), (dx : int), (dy : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class spriteIndexedAnimationFactory (image_arg, (basicColorArray_arg : BasicColor.basicColor array), (sequenceArray_arg : int array), (width : int), (height : int), (dx : int), (dy : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, sequenceArray_arg, width, height, dx, dy, animationBehaviorFactory_arg)
     val mutable animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil.animationFactorySpriteScaleUtil = (Obj.magic 0)
     method animationFactorySpriteScaleUtil = animationFactorySpriteScaleUtil
     method set_animationFactorySpriteScaleUtil value' = animationFactorySpriteScaleUtil <- value'
@@ -55,7 +55,7 @@ class spriteIndexedAnimationFactory (image, (basicColorArray_arg : BasicColor.ba
         try
         begin
         let sprite : Obj.t ref = ref ((Obj.repr (animationFactorySpriteScaleUtil#createImage ((self#getImage ()), (self#animationFactoryInitializationVisitor)#width, (self#animationFactoryInitializationVisitor)#height, (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight)))) in ();
-        if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
+        if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             raise (Java_return (Obj.repr ((new AdjustedSpriteIndexedAnimation.adjustedSpriteIndexedAnimation ((Obj.magic !sprite), (self#getImage ()), basicColorArray, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
             raise (Java_return (Obj.repr ((new SpriteIndexedAnimation.spriteIndexedAnimation ((Obj.magic !sprite), (self#getImage ()), basicColorArray, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
@@ -92,7 +92,7 @@ and createCWH : 'any1 'any5 'return. 'any1 * BasicColor.basicColor array * int *
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let spriteIndexedAnimationFactory : Obj.t ref = ref ((Obj.repr (new spriteIndexedAnimationFactory ((Obj.magic image), basicColorArray_arg, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, (Obj.magic animationBehaviorFactory))))) in ();
-        ignore ((Obj.magic !spriteIndexedAnimationFactory)#initHWH ());
+        ignore ((Obj.magic (!spriteIndexedAnimationFactory))#initHWH ());
         (Obj.magic ((Obj.magic !spriteIndexedAnimationFactory)))
         end [@@warning "-20"]
 

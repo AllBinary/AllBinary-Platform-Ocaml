@@ -32,25 +32,25 @@ let rec tokenize ((d : string)) : string array =
         for i = 0 to (String.length d) - 1 do
             let c : char ref = ref ((String.get d (i))) in ();
             if (((((!c = ' ') || (!c = ',')) || (!c = '\t')) || (!c = '\n')) || (!c = '\r')) then begin
-                if (((Obj.magic !sb)#length ()) > 0) then begin
-                    ignore (!tokens#add ((java_string_of (Obj.repr (Obj.magic !sb)))));
-                    ignore ((Obj.magic !sb)#setLength (0))
+                if (((Obj.magic (!sb))#length ()) > 0) then begin
+                    ignore ((!tokens)#add ((java_string_of (Obj.repr (Obj.magic (!sb))))));
+                    ignore ((Obj.magic (!sb))#setLength (0))
                 end
             end else if ((((((((((!c = 'M') || (!c = 'm')) || (!c = 'L')) || (!c = 'l')) || (!c = 'V')) || (!c = 'v')) || (!c = 'C')) || (!c = 'c')) || (!c = 'Z')) || (!c = 'z')) then begin
-                if (((Obj.magic !sb)#length ()) > 0) then begin
-                    ignore (!tokens#add ((java_string_of (Obj.repr (Obj.magic !sb)))));
-                    ignore ((Obj.magic !sb)#setLength (0))
+                if (((Obj.magic (!sb))#length ()) > 0) then begin
+                    ignore ((!tokens)#add ((java_string_of (Obj.repr (Obj.magic (!sb))))));
+                    ignore ((Obj.magic (!sb))#setLength (0))
                 end;
-                ignore (!tokens#add ((java_string_of (Obj.repr (!c)))))
+                ignore ((!tokens)#add ((java_string_of (Obj.repr (!c)))))
             end else begin
-                ignore ((Obj.magic !sb)#append (!c))
+                ignore ((Obj.magic (!sb))#append (!c))
             end
         done;
-        if (((Obj.magic !sb)#length ()) > 0) then begin
-            ignore (!tokens#add ((java_string_of (Obj.repr (Obj.magic !sb)))))
+        if (((Obj.magic (!sb))#length ()) > 0) then begin
+            ignore ((!tokens)#add ((java_string_of (Obj.repr (Obj.magic (!sb))))))
         end;
-        let res : string array ref = ref ((Array.make ((!tokens#size ())) (Obj.magic 0))) in ();
-        ignore (!tokens#toArrayType (!res));
+        let res : string array ref = ref ((Array.make (((!tokens)#size ())) (Obj.magic 0))) in ();
+        ignore ((!tokens)#toArrayType ((Obj.magic (!res))));
         !res
         end
 
@@ -64,12 +64,12 @@ and parsePath ((d : string), (outX : int array), (outY : int array), (maxPoints 
         let startX : int ref = ref (0) in ();
         let startY : int ref = ref (0) in ();
         let idx : int ref = ref (0) in ();
-        while (!idx < (Array.length !tokens)) do
+        while (!idx < (Array.length (!tokens))) do
             let tok : string ref = ref (!tokens.((let value = !idx in idx := !idx + 1; value))) in ();
-            let cmd : char ref = ref ((String.get !tok (0))) in ();
+            let cmd : char ref = ref ((String.get (!tok) (0))) in ();
             if ((!cmd = 'M') || (!cmd = 'm')) then begin
-                let x : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
-                let y : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let x : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let y : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
                 if (!cmd = 'm') then begin
                     x := (!x + !curX);
                     y := (!y + !curY)
@@ -82,8 +82,8 @@ and parsePath ((d : string), (outX : int array), (outY : int array), (maxPoints 
                 outY.(!count.(0)) <- !curY;
                 !count.(0) <- !count.(0) + 1
             end else if ((!cmd = 'L') || (!cmd = 'l')) then begin
-                let x : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
-                let y : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let x : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let y : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
                 if (!cmd = 'l') then begin
                     x := (!x + !curX);
                     y := (!y + !curY)
@@ -94,7 +94,7 @@ and parsePath ((d : string), (outX : int array), (outY : int array), (maxPoints 
                 outY.(!count.(0)) <- !curY;
                 !count.(0) <- !count.(0) + 1
             end else if ((!cmd = 'V') || (!cmd = 'v')) then begin
-                let y : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let y : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
                 if (!cmd = 'v') then begin
                     y := (!y + !curY)
                 end;
@@ -103,12 +103,12 @@ and parsePath ((d : string), (outX : int array), (outY : int array), (maxPoints 
                 outY.(!count.(0)) <- !curY;
                 !count.(0) <- !count.(0) + 1
             end else if ((!cmd = 'C') || (!cmd = 'c')) then begin
-                let x1 : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
-                let y1 : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
-                let x2 : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
-                let y2 : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
-                let x3 : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
-                let y3 : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let x1 : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let y1 : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let x2 : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let y2 : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let x3 : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                let y3 : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
                 if (!cmd = 'c') then begin
                     x1 := (!x1 + !curX);
                     y1 := (!y1 + !curY);
@@ -127,10 +127,10 @@ and parsePath ((d : string), (outX : int array), (outY : int array), (maxPoints 
                 outY.(!count.(0)) <- !curY;
                 !count.(0) <- !count.(0) + 1
             end;
-            while ((!idx < (Array.length !tokens)) && (not (isCommand (!tokens.(!idx))))) do
+            while ((!idx < (Array.length (!tokens))) && (not (isCommand (!tokens.(!idx))))) do
                 if ((((!cmd = 'M') || (!cmd = 'm')) || (!cmd = 'L')) || (!cmd = 'l')) then begin
-                    let x : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
-                    let y : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                    let x : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                    let y : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
                     if ((!cmd = 'm') || (!cmd = 'l')) then begin
                         x := (!x + !curX);
                         y := (!y + !curY)
@@ -141,7 +141,7 @@ and parsePath ((d : string), (outX : int array), (outY : int array), (maxPoints 
                     outY.(!count.(0)) <- !curY;
                     !count.(0) <- !count.(0) + 1
                 end else if ((!cmd = 'V') || (!cmd = 'v')) then begin
-                    let y : int ref = ref ((!fixedPoint#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
+                    let y : int ref = ref (((!fixedPoint)#toFixed ((float_of_string (!tokens.((let value = !idx in idx := !idx + 1; value))))))) in ();
                     if (!cmd = 'v') then begin
                         y := (!y + !curY)
                     end;

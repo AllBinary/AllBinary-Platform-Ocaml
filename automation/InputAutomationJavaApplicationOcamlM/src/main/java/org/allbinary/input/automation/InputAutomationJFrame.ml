@@ -199,12 +199,12 @@ class inputAutomationJFrame () =
     method init () : unit =
         begin
         let inputAutomationConfigurationFactory : InputAutomationConfigurationFactory.inputAutomationConfigurationFactory ref = ref (((InputAutomationConfigurationFactory.getInstance ()) :> InputAutomationConfigurationFactory.inputAutomationConfigurationFactory)) in ();
-        ignore (!inputAutomationConfigurationFactory#init ((InputAutomationClientInformationFactory.getInstance ())));
-        let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr (!inputAutomationConfigurationFactory#inputAutomationConfiguration#getInputAutomationModuleConfigurationList ()))) in ();
+        ignore ((!inputAutomationConfigurationFactory)#init ((InputAutomationClientInformationFactory.getInstance ())));
+        let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr ((!inputAutomationConfigurationFactory)#inputAutomationConfiguration#getInputAutomationModuleConfigurationList ()))) in ();
         if ((Obj.magic !inputAutomationModuleConfigurationList) == (Obj.magic 0)) then begin
             ()
         end else begin
-            inputAutomationModuleConfigurations <- (new InputAutomationModuleConfigurations.inputAutomationModuleConfigurations ((Obj.magic !inputAutomationModuleConfigurationList)))
+            inputAutomationModuleConfigurations <- (InputAutomationModuleConfigurations.new_inputAutomationModuleConfigurations_1 ((Obj.magic !inputAutomationModuleConfigurationList)))
         end;
         inputAutomationModuleFactory <- (new InputAutomationModuleFactoryFactory.inputAutomationModuleFactoryFactory (inputAutomationModuleConfigurations, (Obj.magic self)));
         ignore (((new JListSwingWorker.jListSwingWorker ((Obj.magic inputAutomationModuleJList), (inputAutomationModuleFactory#getListModel ()))))#execute ());
@@ -238,8 +238,8 @@ class inputAutomationJFrame () =
         ignore ((Obj.magic noModuleSelectedJLabel)#setText ("Please Select A Module"));
         let noModuleSelectedJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic noModuleSelectedJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic noModuleSelectedJDialog)#getContentPane ())#setLayout ((Obj.magic !noModuleSelectedJDialogLayout)));
-        ignore ((Obj.magic !noModuleSelectedJDialogLayout)#setHorizontalGroup ((((Obj.magic !noModuleSelectedJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !noModuleSelectedJDialogLayout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic noModuleSelectedJLabel)))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))));
-        ignore ((Obj.magic !noModuleSelectedJDialogLayout)#setVerticalGroup ((((Obj.magic !noModuleSelectedJDialogLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic noModuleSelectedJLabel), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 48, 32767))));
+        ignore ((Obj.magic (!noModuleSelectedJDialogLayout))#setHorizontalGroup ((((Obj.magic (!noModuleSelectedJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic (!noModuleSelectedJDialogLayout))#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic noModuleSelectedJLabel)))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))));
+        ignore ((Obj.magic (!noModuleSelectedJDialogLayout))#setVerticalGroup ((((Obj.magic (!noModuleSelectedJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic noModuleSelectedJLabel), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 48, 32767))));
         ignore (self#setDefaultCloseOperation ((WindowConstants.get_eXIT_ON_CLOSE ())));
         ignore (self#setMinimumSize ((new Dimension.dimension (325, 215))));
         ignore (self#setResizable (false));
@@ -292,13 +292,13 @@ class inputAutomationJFrame () =
         ignore ((Obj.magic jScrollPane1)#setViewportView ((Obj.magic inputAutomationModuleJList)));
         let inputAutomationModuleJPanelLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic inputAutomationModuleJPanel))))) in ();
         ignore ((Obj.magic inputAutomationModuleJPanel)#setLayout ((Obj.magic !inputAutomationModuleJPanelLayout)));
-        ignore ((Obj.magic !inputAutomationModuleJPanelLayout)#setHorizontalGroup ((((Obj.magic !inputAutomationModuleJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !inputAutomationModuleJPanelLayout)#createSequentialGroup ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_pREFERRED_SIZE ()), 199, (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap (367, 32767))))));
-        ignore ((Obj.magic !inputAutomationModuleJPanelLayout)#setVerticalGroup ((((Obj.magic !inputAutomationModuleJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !inputAutomationModuleJPanelLayout)#createSequentialGroup ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_pREFERRED_SIZE ()), 330, (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))));
+        ignore ((Obj.magic (!inputAutomationModuleJPanelLayout))#setHorizontalGroup ((((Obj.magic (!inputAutomationModuleJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!inputAutomationModuleJPanelLayout))#createSequentialGroup ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_pREFERRED_SIZE ()), 199, (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap (367, 32767))))));
+        ignore ((Obj.magic (!inputAutomationModuleJPanelLayout))#setVerticalGroup ((((Obj.magic (!inputAutomationModuleJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!inputAutomationModuleJPanelLayout))#createSequentialGroup ())#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_pREFERRED_SIZE ()), 330, (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))));
         ignore ((Obj.magic gameRobotJTabbedPane)#addTab ("Modules", (Obj.magic inputAutomationModuleJPanel)));
         let automationModuleConfigurationJPanelLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic automationModuleConfigurationJPanel))))) in ();
         ignore ((Obj.magic automationModuleConfigurationJPanel)#setLayout ((Obj.magic !automationModuleConfigurationJPanelLayout)));
-        ignore ((Obj.magic !automationModuleConfigurationJPanelLayout)#setHorizontalGroup ((((Obj.magic !automationModuleConfigurationJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 566, 32767))));
-        ignore ((Obj.magic !automationModuleConfigurationJPanelLayout)#setVerticalGroup ((((Obj.magic !automationModuleConfigurationJPanelLayout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 334, 32767))));
+        ignore ((Obj.magic (!automationModuleConfigurationJPanelLayout))#setHorizontalGroup ((((Obj.magic (!automationModuleConfigurationJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 566, 32767))));
+        ignore ((Obj.magic (!automationModuleConfigurationJPanelLayout))#setVerticalGroup ((((Obj.magic (!automationModuleConfigurationJPanelLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 334, 32767))));
         ignore ((Obj.magic gameRobotJTabbedPane)#addTab ("Configuration", (Obj.magic automationModuleConfigurationJPanel)));
         ignore ((Obj.magic processingJMenu)#setText ("Processing"));
         ignore ((Obj.magic processingJMenu)#setToolTipText ("Set module processing state"));
@@ -418,8 +418,8 @@ class inputAutomationJFrame () =
         ignore (self#setJMenuBar ((Obj.magic mainJMenuBar)));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((self#getContentPane ()))))) in ();
         ignore ((self#getContentPane ())#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic gameRobotJTabbedPane), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 571, 32767))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic gameRobotJTabbedPane), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 359, 32767))));
+        ignore ((Obj.magic (!layout))#setHorizontalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic gameRobotJTabbedPane), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 571, 32767))));
+        ignore ((Obj.magic (!layout))#setVerticalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic gameRobotJTabbedPane), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 359, 32767))));
         ignore (self#pack ())
         end [@@warning "-7"]
     
@@ -428,7 +428,7 @@ class inputAutomationJFrame () =
         begin
         (try
             ignore ((Obj.magic java_null)#browse (uri))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "subscriptionJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -438,7 +438,7 @@ class inputAutomationJFrame () =
         begin
         (try
             ignore ((Obj.magic java_null)#browse (uri))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "updatesJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -447,8 +447,8 @@ class inputAutomationJFrame () =
     method aboutJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         let textJDialog : Obj.t ref = ref ((Obj.repr (new BasicTextJDialog.basicTextJDialog ("Copyright (c) 2002-2007 AllBinary")))) in ();
-        ignore ((Obj.magic !textJDialog)#setVisible (true));
-        ignore ((Obj.magic !textJDialog)#setLocationRelativeTo ((Obj.magic self)))
+        ignore ((Obj.magic (!textJDialog))#setVisible (true));
+        ignore ((Obj.magic (!textJDialog))#setLocationRelativeTo ((Obj.magic self)))
         end [@@warning "-7-20"]
     
 
@@ -456,7 +456,7 @@ class inputAutomationJFrame () =
         begin
         (try
             ignore ((Obj.obj (java_new "DesktopBundle" (Obj.repr ())))#start ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "modulesJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -517,15 +517,15 @@ class inputAutomationJFrame () =
                 inputAutomationModuleInterface <- (inputAutomationModuleFactory#getInstance (!gameAutomationRobotModuleNameString));
                 ignore ((self#getAutomationModuleConfigurationJPanel ())#removeAll ());
                 let layout : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getAutomationModuleConfigurationJPanel ())#getLayout ())))) in ();
-                ignore ((Obj.magic !layout)#setHorizontalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 395, 32767))#addComponent ((inputAutomationModuleInterface#getConfigurationJPanel ()), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
-                ignore ((Obj.magic !layout)#setVerticalGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 256, 32767))#addComponent ((inputAutomationModuleInterface#getConfigurationJPanel ()), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
+                ignore ((Obj.magic (!layout))#setHorizontalGroup (((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 395, 32767))#addComponent ((inputAutomationModuleInterface#getConfigurationJPanel ()), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
+                ignore ((Obj.magic (!layout))#setVerticalGroup (((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 256, 32767))#addComponent ((inputAutomationModuleInterface#getConfigurationJPanel ()), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))));
                 ignore ((Obj.magic gameRobotJTabbedPane)#setEnabledAt (1, true));
                 ignore ((Obj.magic logUtil)#putF ((("Setting Module: " ^ !gameAutomationRobotModuleNameString) ^ " and Configuration JPanel"), (Obj.magic self), "gameAutomationRobotModuleJListValueChanged"))
             end else begin
                 ignore ((Obj.magic logUtil)#putF ("Module name was null", (Obj.magic self), "gameAutomationRobotModuleJListValueChanged"));
                 ignore ((Obj.magic gameRobotJTabbedPane)#setEnabledAt (1, false))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "gameAutomationRobotModuleJListValueChanged", e))
         end)
         end [@@warning "-7-20"]
@@ -562,7 +562,7 @@ class inputAutomationJFrame () =
                 ignore ((Obj.magic noModuleSelectedJDialog)#setVisible (true));
                 ignore ((Obj.magic noModuleSelectedJDialog)#setLocationRelativeTo ((Obj.magic self)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "startJMenuItemActionPerformed", e))
         end)
         end [@@warning "-7-20"]
@@ -587,7 +587,7 @@ class inputAutomationJFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "onAdd"));
             ignore ((InputRobotFactory.getInstance ())#add ((((Obj.magic inputAutomationRobotChangeEvent)#getInputAutomationRobotInterfaceWrapper ())#getInputRobotInterface ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onAdd", e))
         end)
         end [@@warning "-7-20"]
@@ -598,7 +598,7 @@ class inputAutomationJFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "onAdd"));
             ignore ((InputRobotFactory.getInstance ())#add ((((Obj.magic inputAutomationRobotChangeEvent)#getInputAutomationRobotInterfaceWrapper ())#getInputRobotInterface ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onAdd", e))
         end)
         end [@@warning "-7-20"]
@@ -610,7 +610,7 @@ class inputAutomationJFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "onRemove"));
             ignore ((InputRobotFactory.getInstance ())#add ((((Obj.magic inputAutomationRobotChangeEvent)#getInputAutomationRobotInterfaceWrapper ())#getInputRobotInterface ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onRemove", e))
         end)
         end [@@warning "-7-20"]
@@ -621,7 +621,7 @@ class inputAutomationJFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "onRemove"));
             ignore ((InputRobotFactory.getInstance ())#add ((((Obj.magic inputAutomationRobotChangeEvent)#getInputAutomationRobotInterfaceWrapper ())#getInputRobotInterface ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onRemove", e))
         end)
         end [@@warning "-7-20"]
@@ -634,7 +634,7 @@ class inputAutomationJFrame () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "onAdd"));
             ignore (inputAutomationModuleConfigurations#add (((Obj.magic inputAutomationConfigurationChangeEvent)#getInputAutomationModuleConfiguration ())));
             (self#init ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onAdd", e))
         end)
         end [@@warning "-7-20"]
@@ -646,17 +646,17 @@ class inputAutomationJFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "onRemove"));
             let inputAutomationConfiguration : InputAutomationConfiguration.inputAutomationConfiguration ref = ref (((InputAutomationConfigurationFactory.getInstance ())#inputAutomationConfiguration :> InputAutomationConfiguration.inputAutomationConfiguration)) in ();
-            let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr (!inputAutomationConfiguration#getInputAutomationModuleConfigurationList ()))) in ();
+            let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr ((!inputAutomationConfiguration)#getInputAutomationModuleConfigurationList ()))) in ();
             if ((Obj.magic !inputAutomationModuleConfigurationList) == (Obj.magic 0)) then begin
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 let commonStrings_arg : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic !logUtil_arg)#putF (("inputAutomationModuleConfigurationList: " ^ java_string_of (Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList)))), (Obj.magic self), !commonStrings_arg#iNIT));
+                ignore ((Obj.magic (!logUtil_arg))#putF (("inputAutomationModuleConfigurationList: " ^ java_string_of (Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList)))), (Obj.magic self), (!commonStrings_arg)#iNIT));
                 raise (Failure ("Exception"))
             end;
-            let inputAutomationModuleConfigurations_arg : InputAutomationModuleConfigurations.inputAutomationModuleConfigurations ref = ref (((new InputAutomationModuleConfigurations.inputAutomationModuleConfigurations ((!inputAutomationConfiguration#getInputAutomationModuleConfigurationList ()))) :> InputAutomationModuleConfigurations.inputAutomationModuleConfigurations)) in ();
-            ignore (!inputAutomationModuleConfigurations_arg#remove (((Obj.magic inputAutomationConfigurationChangeEvent)#getInputAutomationModuleConfiguration ())));
+            let inputAutomationModuleConfigurations_arg : InputAutomationModuleConfigurations.inputAutomationModuleConfigurations ref = ref (((InputAutomationModuleConfigurations.new_inputAutomationModuleConfigurations_1 (((!inputAutomationConfiguration)#getInputAutomationModuleConfigurationList ()))) :> InputAutomationModuleConfigurations.inputAutomationModuleConfigurations)) in ();
+            ignore ((!inputAutomationModuleConfigurations_arg)#remove (((Obj.magic inputAutomationConfigurationChangeEvent)#getInputAutomationModuleConfiguration ())));
             (self#init ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "onRemove", e))
         end)
         end [@@warning "-7-20"]
@@ -698,7 +698,7 @@ class inputAutomationJFrame () =
         helpSet <- Obj.repr (((JavaHelpUtil.getInstance ())#getHelpSet (!url)));
         url := ((java_get_class (Obj.repr self))#getResource ("/resources/allbinaryicon8bit.jpg"));
         let imageIcon : Obj.t ref = ref ((Obj.repr (new ImageIcon.imageIcon (!url)))) in ();
-        ignore (self#setIconImage (((Obj.magic !imageIcon)#getImage ())));
+        ignore (self#setIconImage (((Obj.magic (!imageIcon))#getImage ())));
         (self#init ())
       end
   end [@@warning "-20"]
@@ -709,7 +709,7 @@ let rec create : 'any1. 'any1 -> unit = fun (inputAutomationBundleActivatorListe
         begin
         ignore (Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())));
         let appUrlGlobals : AppUrlGlobals.appUrlGlobals ref = ref (((new AppUrlGlobals.appUrlGlobals ()) :> AppUrlGlobals.appUrlGlobals)) in ();
-        ignore (!appUrlGlobals#setWebappPath ("G:/mnt/bc/mydev/work_automation/automation/run/"));
+        ignore ((!appUrlGlobals)#setWebappPath ("G:/mnt/bc/mydev/work_automation/automation/run/"));
         ignore (URLGLOBALS.init (!appUrlGlobals));
         ignore (WebappClassLoaderInfo.setLoader ((Obj.magic java_null)));
         ignore (EventQueue.invokeLater ((object (self)
@@ -721,7 +721,7 @@ let rec create : 'any1. 'any1 -> unit = fun (inputAutomationBundleActivatorListe
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 let commonStrings_arg : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 (try
-                    ignore ((Obj.magic !logUtil_arg)#putF ("Running", (Obj.magic self), !commonStrings_arg#rUN));
+                    ignore ((Obj.magic (!logUtil_arg))#putF ("Running", (Obj.magic self), (!commonStrings_arg)#rUN));
                     iNPUTAUTOMATION_JFRAME := Obj.repr ((new inputAutomationJFrame ()));
                     ignore ((InputRobotFactory.getInstance ())#addListener ((getInstance ())));
                     if ((Obj.magic inputAutomationBundleActivatorListenerInterface) != (Obj.magic 0)) then begin
@@ -729,8 +729,8 @@ let rec create : 'any1. 'any1 -> unit = fun (inputAutomationBundleActivatorListe
                         ignore ((Obj.magic inputAutomationBundleActivatorListenerInterface)#useServices ())
                     end;
                     ignore ((Obj.magic !iNPUTAUTOMATION_JFRAME)#setVisible (true))
-                with e -> begin
-                    ignore ((Obj.magic !logUtil_arg)#put (!commonStrings_arg#eXCEPTION, (Obj.magic self), !commonStrings_arg#rUN, e))
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings_arg)#eXCEPTION, (Obj.magic self), (!commonStrings_arg)#rUN, e))
                 end)
                 end
         end)))

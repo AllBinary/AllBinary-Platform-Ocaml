@@ -36,9 +36,9 @@ open Allbinary_java [@@warning "-33"]
 let hashTable : Obj.t = (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
 let get_hashTable () = Obj.magic hashTable
 let () = java_register_static "RemoteHighScores.get_hashTable" (fun _ -> Obj.repr (get_hashTable ()))
-class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (softwareInformation_arg : SoftwareInformation.softwareInformation), (gameInfo : GameInfo.gameInfo), (heading : string), (columnTwoHeading : string), (ascending_arg : bool), (preload : bool)) =
+class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (softwareInformation_arg : SoftwareInformation.softwareInformation), (gameInfo : GameInfo.gameInfo), (heading_arg : string), (columnTwoHeading_arg : string), (ascending_arg : bool), (preload : bool)) =
   object (self)
-    inherit HighScores.highScores ((java_string_of (Obj.repr gameInfo)), heading, columnTwoHeading)
+    inherit HighScores.highScores ((java_string_of (Obj.repr gameInfo)), heading_arg, columnTwoHeading_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -73,11 +73,11 @@ class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterfac
         ignore ((self#getList ())#clear ());
         let vector : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (RemoteHighScoresData.getInstance ())#hIGH_SCORES)))) :> BasicArrayList.basicArrayList)) in ();
         if (!vector != (Obj.magic 0)) then begin
-            let size : int ref = ref ((!vector#size ())) in ();
+            let size : int ref = ref (((!vector)#size ())) in ();
             for index = 0 to !size - 1 do
-                let highScoreVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic (!vector#get (index))) :> BasicArrayList.basicArrayList)) in ();
-                let displayName : string ref = ref ((Obj.magic (!highScoreVector#get (0)))) in ();
-                let score : string ref = ref ((Obj.magic (!highScoreVector#get (1)))) in ();
+                let highScoreVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((!vector)#get (index))) :> BasicArrayList.basicArrayList)) in ();
+                let displayName : string ref = ref ((Obj.magic ((!highScoreVector)#get (0)))) in ();
+                let score : string ref = ref ((Obj.magic ((!highScoreVector)#get (1)))) in ();
                 let longScore : int ref = ref ((int_of_string (!score))) in ();
                 let highScore : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "HighScore" (Obj.repr ((- 1), !displayName, (Obj.magic 0), !longScore)))))) in ();
                 ignore ((self#getList ())#add ((Obj.magic !highScore)))
@@ -89,7 +89,7 @@ class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterfac
             let nextElement : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             while (enumerationUtil#hasMoreElements (!enumeration)) do
                 nextElement := (Obj.repr ((enumerationUtil#nextElement (!enumeration))));
-                ignore ((Obj.magic logUtil)#putF ((!nEXT_ELEMENT ^ java_string_of (Obj.repr (!nextElement))), (Obj.magic self), !commonStrings#pROCESS))
+                ignore ((Obj.magic logUtil)#putF ((!nEXT_ELEMENT ^ java_string_of (Obj.repr (!nextElement))), (Obj.magic self), (!commonStrings)#pROCESS))
             done
         end
         end [@@warning "-7-20"]
@@ -153,9 +153,9 @@ and getInstancePreload : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 * stri
                 ignore ((Obj.magic hashTable)#put ((Obj.magic gameInfo), (Obj.magic !highScores)))
             end;
             (Obj.magic ((Obj.magic !highScores)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, (RemoteErrorHighScoresSingletonFactory.getInstance ()), !commonStrings#gET_INSTANCE, e));
+            ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, (RemoteErrorHighScoresSingletonFactory.getInstance ()), (!commonStrings)#gET_INSTANCE, e));
             (Obj.magic ((RemoteErrorHighScoresSingletonFactory.getInstance ())))
         end)
         end [@@warning "-20"]

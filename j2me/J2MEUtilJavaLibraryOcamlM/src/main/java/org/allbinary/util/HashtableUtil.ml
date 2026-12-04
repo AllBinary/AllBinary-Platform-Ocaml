@@ -65,7 +65,7 @@ class hashtableUtil () =
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListS.basicArrayListS (((Obj.magic hashtable)#size ()))) :> BasicArrayList.basicArrayList)) in ();
         let enumeration : java_enumeration ref = ref ((((Obj.magic hashtable)#keys ()) :> java_enumeration)) in ();
         while (enumerationUtil#hasMoreElements (!enumeration)) do
-            ignore (!list#add ((enumerationUtil#nextElement (!enumeration))))
+            ignore ((!list)#add ((enumerationUtil#nextElement (!enumeration))))
         done;
         (Obj.magic (!list))
         end [@@warning "-20"]

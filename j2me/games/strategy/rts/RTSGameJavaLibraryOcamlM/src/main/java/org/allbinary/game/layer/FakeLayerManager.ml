@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellType *)
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface *)
 
-class fakeLayerManager ((gameInfo : GameInfo.gameInfo)) =
+class fakeLayerManager ((gameInfo_arg : GameInfo.gameInfo)) =
   object
-    inherit AllBinaryGameLayerManager.allBinaryGameLayerManager ((BasicColorFactory.getInstance ())#bLACK, (BasicColorFactory.getInstance ())#wHITE, gameInfo)
+    inherit AllBinaryGameLayerManager.allBinaryGameLayerManager ((BasicColorFactory.getInstance ())#bLACK, (BasicColorFactory.getInstance ())#wHITE, gameInfo_arg)
     val mutable geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array = (Obj.magic 0)
     method geographicMapInterfaceArray = geographicMapInterfaceArray
     method set_geographicMapInterfaceArray value' = geographicMapInterfaceArray <- value'

@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior *)
 (* import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer *)
 
-class collidableVehicleBehavior ((collidable : bool)) =
+class collidableVehicleBehavior ((collidable_arg : bool)) =
   object (self)
-    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable) as super
+    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable_arg) as super
     val mutable totalImpactVelocity : int = 0
     method totalImpactVelocity = totalImpactVelocity
     method set_totalImpactVelocity value' = totalImpactVelocity <- value'
@@ -46,10 +46,10 @@ class collidableVehicleBehavior ((collidable : bool)) =
         begin
         let collisionTypeFactory : CollisionTypeFactory.collisionTypeFactory ref = ref (((CollisionTypeFactory.getInstance ()) :> CollisionTypeFactory.collisionTypeFactory)) in ();
         let collisionType : CollisionType.collisionType ref = ref (((((Obj.magic collidableInterfaceCompositeInterface)#getCollidableInferface ())#getCollisionTypeWith ((Obj.magic ownerLayer))) :> CollisionType.collisionType)) in ();
-        if ((Obj.repr !collisionType) == (Obj.repr !collisionTypeFactory#pICKUP)) then begin
+        if ((Obj.repr !collisionType) == (Obj.repr (!collisionTypeFactory)#pICKUP)) then begin
             let collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref ((((Obj.magic (Obj.magic ownerLayer))) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
-            ignore ((!collidableDestroyableDamageableLayer#getPickupBehavior ())#doPickupLayer ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface))))
-        end else if ((Obj.repr !collisionType) == (Obj.repr !collisionTypeFactory#cOLLISION)) then begin
+            ignore (((!collidableDestroyableDamageableLayer)#getPickupBehavior ())#doPickupLayer ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface))))
+        end else if ((Obj.repr !collisionType) == (Obj.repr (!collisionTypeFactory)#cOLLISION)) then begin
             ignore (super#collide ((Obj.magic ownerLayer), (Obj.magic collidableInterfaceCompositeInterface)))
         end else begin
             (self#collideVehicle ((Obj.magic ownerLayer), (Obj.magic (Obj.magic collidableInterfaceCompositeInterface))))
@@ -68,21 +68,21 @@ class collidableVehicleBehavior ((collidable : bool)) =
         let vehiclePropertiesCompositeInterface = Obj.repr vehiclePropertiesCompositeInterface in
         begin
         let ownerVehicleLayerInterface : VehiclePropertiesCompositeInterface.vehiclePropertiesCompositeInterface ref = ref ((((Obj.magic (Obj.magic ownerLayer))) :> VehiclePropertiesCompositeInterface.vehiclePropertiesCompositeInterface)) in ();
-        let ownerVehicleProperties : VehicleProperties.vehicleProperties ref = ref (((!ownerVehicleLayerInterface#getVehicleProperties ()) :> VehicleProperties.vehicleProperties)) in ();
+        let ownerVehicleProperties : VehicleProperties.vehicleProperties ref = ref ((((!ownerVehicleLayerInterface)#getVehicleProperties ()) :> VehicleProperties.vehicleProperties)) in ();
         let vehicleProperties : VehicleProperties.vehicleProperties ref = ref ((((Obj.magic vehiclePropertiesCompositeInterface)#getVehicleProperties ()) :> VehicleProperties.vehicleProperties)) in ();
-        let impactVelocityX : int ref = ref (((((!ownerVehicleProperties#getVelocityProperties ())#getVelocityXBasicDecimalP ())#getUnscaled ()) - (((!vehicleProperties#getVelocityProperties ())#getVelocityXBasicDecimalP ())#getUnscaled ()))) in ();
-        let impactVelocityY : int ref = ref (((((!ownerVehicleProperties#getVelocityProperties ())#getVelocityYBasicDecimalP ())#getUnscaled ()) - (((!vehicleProperties#getVelocityProperties ())#getVelocityYBasicDecimalP ())#getUnscaled ()))) in ();
+        let impactVelocityX : int ref = ref ((((((!ownerVehicleProperties)#getVelocityProperties ())#getVelocityXBasicDecimalP ())#getUnscaled ()) - ((((!vehicleProperties)#getVelocityProperties ())#getVelocityXBasicDecimalP ())#getUnscaled ()))) in ();
+        let impactVelocityY : int ref = ref ((((((!ownerVehicleProperties)#getVelocityProperties ())#getVelocityYBasicDecimalP ())#getUnscaled ()) - ((((!vehicleProperties)#getVelocityProperties ())#getVelocityYBasicDecimalP ())#getUnscaled ()))) in ();
         if (!impactVelocityX <> 0) then begin
             halfImpactVelocityX <- ((!impactVelocityX asr 1));
-            ignore (((!ownerVehicleProperties#getVelocityProperties ())#getVelocityXBasicDecimalP ())#addlong (halfImpactVelocityX));
-            ignore (((!vehicleProperties#getVelocityProperties ())#getVelocityXBasicDecimalP ())#addlong (halfImpactVelocityX))
+            ignore ((((!ownerVehicleProperties)#getVelocityProperties ())#getVelocityXBasicDecimalP ())#addlong (halfImpactVelocityX));
+            ignore ((((!vehicleProperties)#getVelocityProperties ())#getVelocityXBasicDecimalP ())#addlong (halfImpactVelocityX))
         end else begin
             ()
         end;
         if (!impactVelocityY <> 0) then begin
             halfImpactVelocityY <- ((!impactVelocityY asr 1));
-            ignore (((!ownerVehicleProperties#getVelocityProperties ())#getVelocityYBasicDecimalP ())#addlong (halfImpactVelocityY));
-            ignore (((!vehicleProperties#getVelocityProperties ())#getVelocityXBasicDecimalP ())#addlong (halfImpactVelocityY))
+            ignore ((((!ownerVehicleProperties)#getVelocityProperties ())#getVelocityYBasicDecimalP ())#addlong (halfImpactVelocityY));
+            ignore ((((!vehicleProperties)#getVelocityProperties ())#getVelocityXBasicDecimalP ())#addlong (halfImpactVelocityY))
         end else begin
             ()
         end;
@@ -96,7 +96,7 @@ class collidableVehicleBehavior ((collidable : bool)) =
         let vehiclePropertiesCompositeInterface = Obj.repr vehiclePropertiesCompositeInterface in
         begin
         let vehicleFrictionProperties : VehicleFrictionProperties.vehicleFrictionProperties ref = ref (((((Obj.magic vehiclePropertiesCompositeInterface)#getVehicleProperties ())#getVehicleFrictionProperties ()) :> VehicleFrictionProperties.vehicleFrictionProperties)) in ();
-        ignore ((((Obj.magic vehiclePropertiesCompositeInterface)#getVehicleProperties ())#getVehicleFrictionProperties ())#friction ((((Obj.magic vehiclePropertiesCompositeInterface)#getVehicleProperties ())#getVelocityProperties ()), (!vehicleFrictionProperties#getCrashFrictionNominator ())))
+        ignore ((((Obj.magic vehiclePropertiesCompositeInterface)#getVehicleProperties ())#getVehicleFrictionProperties ())#friction ((((Obj.magic vehiclePropertiesCompositeInterface)#getVehicleProperties ())#getVelocityProperties ()), ((!vehicleFrictionProperties)#getCrashFrictionNominator ())))
         end [@@warning "-7-20"]
 
     initializer

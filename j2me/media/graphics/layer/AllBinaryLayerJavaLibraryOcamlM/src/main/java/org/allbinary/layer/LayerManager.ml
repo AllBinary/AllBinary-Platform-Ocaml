@@ -55,7 +55,7 @@ class layerManager (layerManagerLogging_arg) =
             let size : int ref = ref ((list#size ())) in ();
             for index = 0 to !size - 1 do
                 nextLayerInterface := (Obj.magic (list#get (index)));
-                if (((Obj.magic layerInterface)#getZP ()) > (!nextLayerInterface#getZP ())) then begin
+                if (((Obj.magic layerInterface)#getZP ()) > ((!nextLayerInterface)#getZP ())) then begin
                     ignore (list#addAt (index, (Obj.magic layerInterface)));
                     raise (Java_return (Obj.repr (())))
                 end
@@ -74,7 +74,7 @@ class layerManager (layerManagerLogging_arg) =
         let size : int ref = ref ((list#size ())) in ();
         for index = 0 to !size - 1 do
             nextLayerInterface := (Obj.magic (list#get (index)));
-            if (((Obj.magic layerInterface)#getZP ()) > (!nextLayerInterface#getZP ())) then begin
+            if (((Obj.magic layerInterface)#getZP ()) > ((!nextLayerInterface)#getZP ())) then begin
                 (self#appendAt ((Obj.magic layerInterface), index));
                 raise (Java_return (Obj.repr (())))
             end
@@ -142,8 +142,8 @@ class layerManager (layerManagerLogging_arg) =
             let index : int ref = ref ((list#size ())) in ();
             while ((index := !index - 1; !index) >= 0) do
                 comp := (Obj.magic list#objectArray.(!index));
-                if ((!comp != (Obj.magic 0)) && (!comp#isVisible ())) then begin
-                    ignore (!comp#paint ((Obj.magic g)))
+                if ((!comp != (Obj.magic 0)) && ((!comp)#isVisible ())) then begin
+                    ignore ((!comp)#paint ((Obj.magic g)))
                 end
             done
         end

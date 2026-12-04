@@ -30,9 +30,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.font.UpdateMyFontProcessor *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class highScoresCanvasLevelChangeInputProcessor ((highScoresCanvas : HighScoresCanvas.highScoresCanvas)) =
+class highScoresCanvasLevelChangeInputProcessor ((highScoresCanvas_arg : HighScoresCanvas.highScoresCanvas)) =
   object (self)
-    inherit HighScoresCanvasInputProcessor.highScoresCanvasInputProcessor (highScoresCanvas)
+    inherit HighScoresCanvasInputProcessor.highScoresCanvasInputProcessor (highScoresCanvas_arg)
     val mutable displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton = (Obj.magic 0)
     method displayInfoSingleton = displayInfoSingleton
     method set_displayInfoSingleton value' = displayInfoSingleton <- value'
@@ -55,7 +55,7 @@ class highScoresCanvasLevelChangeInputProcessor ((highScoresCanvas : HighScoresC
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeight <- ((Obj.magic !font)#getHeight ());
+        fontHeight <- ((Obj.magic (!font))#getHeight ());
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     
@@ -75,9 +75,9 @@ class highScoresCanvasLevelChangeInputProcessor ((highScoresCanvas : HighScoresC
     method update () : unit =
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#getGameKeyEventList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         for index = 0 to !size - 1 do
-            let anyType : Obj.t ref = ref ((Obj.repr !list#objectArray.(index))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr (!list)#objectArray.(index))) in ();
             let key : int ref = ref ((GameKeyEventUtil.getKey (!anyType))) in ();
             if (!key = (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))) then begin
                 ignore (((self#getHighScoresCanvas ())#getGameInfo ())#nextGameLevel ())
@@ -86,7 +86,7 @@ class highScoresCanvasLevelChangeInputProcessor ((highScoresCanvas : HighScoresC
             end;
             ignore ((self#getHighScoresCanvas ())#executeUpdate ())
         done;
-        ignore (!list#clear ())
+        ignore ((!list)#clear ())
         end [@@warning "-7"]
     
 

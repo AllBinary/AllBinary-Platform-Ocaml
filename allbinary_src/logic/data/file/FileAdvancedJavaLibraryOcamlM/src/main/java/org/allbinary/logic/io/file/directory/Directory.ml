@@ -50,14 +50,14 @@ class directory () =
         begin
         (try
             let directoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (directory)))) in ();
-            if (not ((Obj.magic !directoryFile)#isDirectory ())) then begin
+            if (not ((Obj.magic (!directoryFile))#isDirectory ())) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Creating Directories: " ^ directory), (Obj.magic self), "create"))));
-                if (not ((Obj.magic !directoryFile)#mkdirs ())) then begin
+                if (not ((Obj.magic (!directoryFile))#mkdirs ())) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Error Creating Directories: " ^ directory), (Obj.magic self), "create", e))));
             false
         end)
@@ -69,14 +69,14 @@ class directory () =
         begin
         (try
             let directoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (directory)))) in ();
-            if (not ((Obj.magic !directoryFile)#isDirectory ())) then begin
+            if (not ((Obj.magic (!directoryFile))#isDirectory ())) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Creating Directories: " ^ directory), (Obj.magic self), "create"))));
-                if (not ((Obj.magic !directoryFile)#mkdirs ())) then begin
+                if (not ((Obj.magic (!directoryFile))#mkdirs ())) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("Error Creating Directories: " ^ directory), (Obj.magic self), "create", e))));
             false
         end)
@@ -87,10 +87,10 @@ class directory () =
     method remove ((existingDirectory : string)) : unit =
         begin
         let existingDirectoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (existingDirectory)))) in ();
-        if ((Obj.magic !existingDirectoryFile)#isDirectory ()) then begin
-            if ((Array.length ((Obj.magic !existingDirectoryFile)#list ())) > 0) then begin
+        if ((Obj.magic (!existingDirectoryFile))#isDirectory ()) then begin
+            if ((Array.length ((Obj.magic (!existingDirectoryFile))#list ())) > 0) then begin
                 raise (Failure ((("Did not remove category: " ^ existingDirectory) ^ " because files exist")))
-            end else if ((Obj.magic !existingDirectoryFile)#delete ()) then begin
+            end else if ((Obj.magic (!existingDirectoryFile))#delete ()) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Successfully Removed: " ^ existingDirectory), "Directory", "remove"))))
             end
         end else begin
@@ -101,10 +101,10 @@ class directory () =
     method remove_j1_String ((existingDirectory : string)) : unit =
         begin
         let existingDirectoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (existingDirectory)))) in ();
-        if ((Obj.magic !existingDirectoryFile)#isDirectory ()) then begin
-            if ((Array.length ((Obj.magic !existingDirectoryFile)#list ())) > 0) then begin
+        if ((Obj.magic (!existingDirectoryFile))#isDirectory ()) then begin
+            if ((Array.length ((Obj.magic (!existingDirectoryFile))#list ())) > 0) then begin
                 raise (Failure ((("Did not remove category: " ^ existingDirectory) ^ " because files exist")))
-            end else if ((Obj.magic !existingDirectoryFile)#delete ()) then begin
+            end else if ((Obj.magic (!existingDirectoryFile))#delete ()) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Successfully Removed: " ^ existingDirectory), "Directory", "remove"))))
             end
         end else begin
@@ -151,12 +151,12 @@ class directory () =
             if ((Obj.magic !files) == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
-            let size : int ref = ref ((Array.length (Obj.magic !files))) in ();
+            let size : int ref = ref ((Array.length (Obj.magic (!files)))) in ();
             for index = 0 to !size - 1 do
-                ignore (!fileList#add ((Obj.magic !files).(index)));
+                ignore ((!fileList)#add ((Obj.magic !files).(index)));
                 if isRecursiveSearch then begin
                     recursiveFileList := (self#search_j3_FileFilter_AbFile_boolean ((Obj.magic fileFilter), (Obj.magic !files).(index), isRecursiveSearch));
-                    ignore (!fileList#addAllList (!recursiveFileList))
+                    ignore ((!fileList)#addAllList (!recursiveFileList))
                 end
             done
         end;
@@ -180,12 +180,12 @@ class directory () =
             if ((Obj.magic !files) == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
-            let size : int ref = ref ((Array.length (Obj.magic !files))) in ();
+            let size : int ref = ref ((Array.length (Obj.magic (!files)))) in ();
             for index = 0 to !size - 1 do
-                ignore (!fileList#add ((Obj.magic !files).(index)));
+                ignore ((!fileList)#add ((Obj.magic !files).(index)));
                 if isRecursiveSearch then begin
                     recursiveFileList := (self#search_j3_FileFilter_AbFile_boolean ((Obj.magic fileFilter), (Obj.magic !files).(index), isRecursiveSearch));
-                    ignore (!fileList#addAllList (!recursiveFileList))
+                    ignore ((!fileList)#addAllList (!recursiveFileList))
                 end
             done
         end;
@@ -216,11 +216,11 @@ class directory () =
             if ((Obj.magic !files) == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
-            for index = 0 to (Array.length (Obj.magic !files)) - 1 do
-                ignore (!fileList#add ((Obj.magic !files).(index)));
+            for index = 0 to (Array.length (Obj.magic (!files))) - 1 do
+                ignore ((!fileList)#add ((Obj.magic !files).(index)));
                 if isRecursiveSearch then begin
                     recursiveFileList := (self#search_j2_AbFile_boolean ((Obj.magic !files).(index), isRecursiveSearch));
-                    ignore (!fileList#addAllList (!recursiveFileList))
+                    ignore ((!fileList)#addAllList (!recursiveFileList))
                 end
             done
         end;
@@ -251,13 +251,13 @@ class directory () =
             if ((Obj.magic !files) == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
-            for index = 0 to (Array.length (Obj.magic !files)) - 1 do
+            for index = 0 to (Array.length (Obj.magic (!files))) - 1 do
                 if ((((Obj.magic !files).(index)#getPath ())#indexOf (searchValue)) >= 0) then begin
-                    ignore (!fileList#add ((Obj.magic !files).(index)))
+                    ignore ((!fileList)#add ((Obj.magic !files).(index)))
                 end;
                 if isRecursiveSearch then begin
                     recursiveFileList := (self#search_j3_String_AbFile_boolean (searchValue, (Obj.magic !files).(index), isRecursiveSearch));
-                    ignore (!fileList#addAllList (!recursiveFileList))
+                    ignore ((!fileList)#addAllList (!recursiveFileList))
                 end
             done
         end;
@@ -288,13 +288,13 @@ class directory () =
             if ((Obj.magic !files) == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
-            for index = 0 to (Array.length (Obj.magic !files)) - 1 do
-                ignore (!fileList#add ((Obj.magic !files).(index)));
+            for index = 0 to (Array.length (Obj.magic (!files))) - 1 do
+                ignore ((!fileList)#add ((Obj.magic !files).(index)));
                 if (level <= 0) then begin
                     raise (Java_return (Obj.repr (!fileList)))
                 end;
                 recursiveFileList := (self#search_j3_int_AbFile_boolean ((level - 1), (Obj.magic !files).(index), isRecursiveSearch));
-                ignore (!fileList#addAllList (!recursiveFileList))
+                ignore ((!fileList)#addAllList (!recursiveFileList))
             done
         end;
         (Obj.magic (!fileList))

@@ -31,9 +31,9 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (genericProfile) ->
         try
         begin
         let vector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic genericProfile)#getGenericProfileDataWorkerTypeVector ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let genericProfileDataWorkerType : GenericProfileDataWorkerType.genericProfileDataWorkerType ref = ref (((Obj.magic (!vector#get (index))) :> GenericProfileDataWorkerType.genericProfileDataWorkerType)) in ();
+            let genericProfileDataWorkerType : GenericProfileDataWorkerType.genericProfileDataWorkerType ref = ref (((Obj.magic ((!vector)#get (index))) :> GenericProfileDataWorkerType.genericProfileDataWorkerType)) in ();
             if ((Obj.repr !genericProfileDataWorkerType) == (Obj.repr (GenericProfileDataWorkerType.get_sCREEN_CAPTURE ()))) then begin
                 raise (Java_return (Obj.repr ((new ScreenCaptureImagesWorker.screenCaptureImagesWorker ()))))
             end else if ((Obj.repr !genericProfileDataWorkerType) == (Obj.repr (GenericProfileDataWorkerType.get_sAVED_CAPTURE ()))) then begin

@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import playn.core.CanvasImage *)
 (* import playn.core.CanvasSurface *)
 
-class allBinaryHTMLImageRotationAnimation (originalImage_arg, image, (angleInfo : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class allBinaryHTMLImageRotationAnimation (originalImage_arg, image_arg, (angleInfo_arg : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageBaseRotationAnimation.imageBaseRotationAnimation (image, angleInfo, totalAngle, animationBehavior) as super
+    inherit ImageBaseRotationAnimation.imageBaseRotationAnimation (image_arg, angleInfo_arg, totalAngle, animationBehavior) as super
     val mutable imageRotationUtil : Obj.t = Obj.repr 0
     method imageRotationUtil : 'r. 'r = Obj.magic imageRotationUtil
     method set_imageRotationUtil : 'v. 'v -> unit = fun value' -> imageRotationUtil <- Obj.repr value'
@@ -63,9 +63,9 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image, (angleInfo 
         let image = Obj.repr image in
         begin
         let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
-        let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic !htmlImage)#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
-        ignore ((Obj.magic !canvasSurface)#translate ((((Obj.magic originalImage)#getWidth ()) / 2), (((Obj.magic originalImage)#getHeight ()) / 2)));
+        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!htmlImage))#getImage ())))) in ();
+        let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic (!htmlImage))#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
+        ignore ((Obj.magic (!canvasSurface))#translate ((((Obj.magic originalImage)#getWidth ()) / 2), (((Obj.magic originalImage)#getHeight ()) / 2)));
         (Obj.magic ((Obj.magic !canvasSurface)))
         end [@@warning "-7-20"]
     
@@ -74,7 +74,7 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image, (angleInfo 
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) != ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             changed := true
         end;
         ignore (super#setBasicColorP ((Obj.magic basicColor)));
@@ -87,7 +87,7 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image, (angleInfo 
     method setAlpha ((alpha : int)) : unit =
         begin
         let changed : bool ref = ref (false) in ();
-        if ((self#alphaP) != alpha) then begin
+        if ((self#alphaP) <> alpha) then begin
             changed := true
         end;
         ignore (super#setAlpha (alpha));
@@ -115,11 +115,11 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image, (angleInfo 
     method updateImage () : unit =
         begin
         let canvasSurface : Obj.t ref = ref ((Obj.repr (Obj.magic canvasSurfaceArray).(bufferedImageIndex))) in ();
-        ignore ((Obj.magic !canvasSurface)#save ());
+        ignore ((Obj.magic (!canvasSurface))#save ());
         ignore ((Obj.magic imageRotationUtil)#rotateImageCanvasSurfaceClear ((Obj.magic originalImage), (Obj.magic twoImages).(bufferedImageIndex), (Obj.magic !canvasSurface), (((self#angleInfo)#getAngle ()) + 90)));
         ignore (alphaProcessor#setAlpha ((Obj.magic imageModifierUtil), (Obj.magic originalImage), (Obj.magic twoImages).(bufferedImageIndex), (self#alphaP)));
         ignore ((Obj.magic imageRotationUtil)#drawImage ((Obj.magic originalImage), (Obj.magic imageToShow), (Obj.magic !canvasSurface)));
-        ignore ((Obj.magic !canvasSurface)#restore ());
+        ignore ((Obj.magic (!canvasSurface))#restore ());
         (self#swap ())
         end [@@warning "-7"]
     
@@ -161,9 +161,9 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image, (angleInfo 
         ();
         (* super(...) is the inherit clause *) ();
         originalImage <- Obj.repr (originalImage_arg);
-        imageToShow <- Obj.repr (image);
-        (Obj.magic twoImages).(0) <- image;
-        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage (image));
+        imageToShow <- Obj.repr (image_arg);
+        (Obj.magic twoImages).(0) <- image_arg;
+        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage (image_arg));
         (Obj.magic canvasSurfaceArray).(0) <- (self#getCanvasSurface ((Obj.magic twoImages).(0)));
         (Obj.magic canvasSurfaceArray).(1) <- (self#getCanvasSurface ((Obj.magic twoImages).(1)))
       end

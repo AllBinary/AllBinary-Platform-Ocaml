@@ -17,9 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class graphicsFeature ((name : string)) =
+class graphicsFeature ((name_arg : string)) =
   object
-    inherit Feature.feature (name)
+    inherit Feature.feature (name_arg)
     
 
     initializer

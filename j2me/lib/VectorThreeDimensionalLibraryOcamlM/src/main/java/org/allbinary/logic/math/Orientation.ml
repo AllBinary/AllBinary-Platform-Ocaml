@@ -36,13 +36,13 @@ class orientation ((yaw_arg : int), (pitch_arg : int), (roll_arg : int)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Y: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr yaw))));
-        ignore (!stringBuffer#append (" P: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr pitch))));
-        ignore (!stringBuffer#append (" R: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr roll))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("Y: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr yaw))));
+        ignore ((!stringBuffer)#append (" P: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr pitch))));
+        ignore ((!stringBuffer)#append (" R: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr roll))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

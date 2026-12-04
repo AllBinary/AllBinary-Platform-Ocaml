@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.TimeDelayHelper *)
 (* import org.allbinary.util.ABHashtable *)
 
-class multiKeyPressesAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class multiKeyPressesAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit KeyPressesAI.keyPressesAI (hashtable, ownerLayerInterface, gameInput) as super
+    inherit KeyPressesAI.keyPressesAI (hashtable, ownerLayerInterface_arg, gameInput_arg) as super
     val mutable toggleTimeHelper : TimeDelayHelper.timeDelayHelper = (Obj.magic 0)
     method toggleTimeHelper = toggleTimeHelper
     method set_toggleTimeHelper value' = toggleTimeHelper <- value'
@@ -47,19 +47,19 @@ class multiKeyPressesAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBin
         begin
         let gameInput : GameInput.gameInput ref = ref (((self#getGameInput ()) :> GameInput.gameInput)) in ();
         let keys : int array ref = ref ((self#keys)) in ();
-        let size : int ref = ref ((Array.length !keys)) in ();
+        let size : int ref = ref ((Array.length (!keys))) in ();
         if (self#isOn ()) then begin
             for index = 0 to !size - 1 do
                 let key : int ref = ref ((java_int_value (Obj.repr !keys.(index)))) in ();
                 if (!key <> (- 1)) then begin
-                    ignore (!gameInput#add (((self#gameKeyEventFactory)#getInstanceForKey ((Obj.magic self), !key))))
+                    ignore ((!gameInput)#add (((self#gameKeyEventFactory)#getInstanceForKey ((Obj.magic self), !key))))
                 end
             done
         end else begin
             for index = 0 to !size - 1 do
                 let key : int ref = ref ((java_int_value (Obj.repr !keys.(index)))) in ();
                 if (!key <> (- 1)) then begin
-                    ignore (!gameInput#addForRemoval (((self#gameKeyEventFactory)#getInstanceForKey ((Obj.magic self), !key))))
+                    ignore ((!gameInput)#addForRemoval (((self#gameKeyEventFactory)#getInstanceForKey ((Obj.magic self), !key))))
                 end
             done
         end

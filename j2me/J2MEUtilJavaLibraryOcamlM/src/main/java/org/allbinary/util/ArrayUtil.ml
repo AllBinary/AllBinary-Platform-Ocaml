@@ -133,15 +133,15 @@ class arrayUtil () =
         let endIndex : int ref = ref ((Array.length twoDimensionalIntArray)) in ();
         let endIndex2 : int ref = ref ((Array.length twoDimensionalIntArray.(0))) in ();
         for index = 0 to !endIndex - 1 do
-            ignore (!stringBuffer#append (!commonSeps#bRACE_OPEN));
+            ignore ((!stringBuffer)#append ((!commonSeps)#bRACE_OPEN));
             for index2 = 0 to !endIndex2 - 1 do
-                ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (twoDimensionalIntArray.(index).(index2))))));
-                ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP))
+                ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr (twoDimensionalIntArray.(index).(index2))))));
+                ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP))
             done;
-            ignore (!stringBuffer#append (!commonSeps#bRACE_CLOSE));
-            ignore (!stringBuffer#append (!commonSeps#nEW_LINE))
+            ignore ((!stringBuffer)#append ((!commonSeps)#bRACE_CLOSE));
+            ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -150,10 +150,10 @@ class arrayUtil () =
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         for index = 0 to (Array.length objectArray) - 1 do
-            ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (objectArray.(index)))));
-            ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP))
+            ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (objectArray.(index)))));
+            ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -162,10 +162,10 @@ class arrayUtil () =
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         for index = 0 to (Array.length byteArray) - 1 do
-            ignore (!stringBuffer#appendbyte (byteArray.(index)));
-            ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP))
+            ignore ((!stringBuffer)#appendbyte (byteArray.(index)));
+            ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

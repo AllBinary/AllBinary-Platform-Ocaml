@@ -44,13 +44,13 @@ class storeCustomizerComponentUtil () =
             ignore ((Obj.magic logUtil)#putF (("Generating Modified Views For: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "generateModifiedViews()"))
         end;
         let customizerUtil : CustomizerUtil.customizerUtil ref = ref (((CustomizerUtil.getInstance ()) :> CustomizerUtil.customizerUtil)) in ();
-        let allCustomizedViews : BasicArrayList.basicArrayList ref = ref (((!customizerUtil#getTransformInfoObjectConfigGroupComponentNodes ((Obj.magic transformInfoInterface))) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!allCustomizedViews#size ())) in ();
+        let allCustomizedViews : BasicArrayList.basicArrayList ref = ref ((((!customizerUtil)#getTransformInfoObjectConfigGroupComponentNodes ((Obj.magic transformInfoInterface))) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref (((!allCustomizedViews)#size ())) in ();
         for index = 0 to !size - 1 do
-            let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic (!allCustomizedViews#get (index))) :> TransformInfo.transformInfo)) in ();
-            let allViewsToBeModified : BasicArrayList.basicArrayList ref = ref (((!customizerUtil#getTransformInfoObjectConfigComponentNodesToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> BasicArrayList.basicArrayList)) in ();
+            let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((!allCustomizedViews)#get (index))) :> TransformInfo.transformInfo)) in ();
+            let allViewsToBeModified : BasicArrayList.basicArrayList ref = ref ((((!customizerUtil)#getTransformInfoObjectConfigComponentNodesToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("View or component that was modified by a Customizer: " ^ (!nextTransformInfoInterface#getName ())), (Obj.magic self), "generateModifiedViews()"))
+                ignore ((Obj.magic logUtil)#putF (("View or component that was modified by a Customizer: " ^ ((!nextTransformInfoInterface)#getName ())), (Obj.magic self), "generateModifiedViews()"))
             end;
             ignore (self#generate_j3 ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), !allViewsToBeModified))
         done;
@@ -67,9 +67,9 @@ class storeCustomizerComponentUtil () =
         let size : int ref = ref (((Obj.magic allViewsToBeModifiedVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((Obj.magic allViewsToBeModifiedVector)#get (index))) :> TransformInfo.transformInfo)) in ();
-            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!customizerUtil#getTransformInfoInterfaceToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> TransformInfoInterface.transformInfoInterface)) in ();
+            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!customizerUtil)#getTransformInfoInterfaceToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> TransformInfoInterface.transformInfoInterface)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Retrieved: " ^ (!specifiedTransformInfoInterface#getName ())), (Obj.magic self), "generateModifiedViews()"))
+                ignore ((Obj.magic logUtil)#putF (("Retrieved: " ^ ((!specifiedTransformInfoInterface)#getName ())), (Obj.magic self), "generateModifiedViews()"))
             end;
             ignore ((TransformGeneratorUtil.getInstance ())#generate ((Obj.magic abeClientInformation), !nextTransformInfoInterface, !specifiedTransformInfoInterface))
         done
@@ -84,9 +84,9 @@ class storeCustomizerComponentUtil () =
         let size : int ref = ref (((Obj.magic allViewsToBeModifiedVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((Obj.magic allViewsToBeModifiedVector)#get (index))) :> TransformInfo.transformInfo)) in ();
-            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!customizerUtil#getTransformInfoInterfaceToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> TransformInfoInterface.transformInfoInterface)) in ();
+            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!customizerUtil)#getTransformInfoInterfaceToCustomize ((Obj.magic transformInfoInterface), !nextTransformInfoInterface)) :> TransformInfoInterface.transformInfoInterface)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Retrieved: " ^ (!specifiedTransformInfoInterface#getName ())), (Obj.magic self), "generateModifiedViews()"))
+                ignore ((Obj.magic logUtil)#putF (("Retrieved: " ^ ((!specifiedTransformInfoInterface)#getName ())), (Obj.magic self), "generateModifiedViews()"))
             end;
             ignore ((TransformGeneratorUtil.getInstance ())#generate ((Obj.magic abeClientInformation), !nextTransformInfoInterface, !specifiedTransformInfoInterface))
         done

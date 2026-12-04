@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringUtil *)
 
-class gameKey ((key : int), (name : string)) =
+class gameKey ((key : int), (name_arg : string)) =
   object
-    inherit Input.input (key, name) as super
+    inherit Input.input (key, name_arg) as super
     
     
 

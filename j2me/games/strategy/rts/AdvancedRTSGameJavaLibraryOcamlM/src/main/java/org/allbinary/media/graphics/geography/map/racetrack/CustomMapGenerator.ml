@@ -47,7 +47,7 @@ class customMapGenerator ((raceTrackGeographicMap_arg : RaceTrackGeographicMap.r
         begin
         let mapArray : int array array ref = ref (((raceTrackGeographicMap#getRaceTrackData ())#getMapArray ())) in ();
         let startIndex2 : int ref = ref (((Array.length !mapArray.(0)) - 1)) in ();
-        for index = ((Array.length !mapArray) - 1) downto 0 do
+        for index = ((Array.length (!mapArray)) - 1) downto 0 do
             for index2 = !startIndex2 downto 0 do
                 customMapArray.(index).(index2) <- (self#getCustomType (index2, index, !mapArray.(index).(index2)))
             done
@@ -60,14 +60,14 @@ class customMapGenerator ((raceTrackGeographicMap_arg : RaceTrackGeographicMap.r
         begin
         let emptyType : int ref = ref ((geographicMapCellTypeFactory#getEmptyType ())) in ();
         let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref (((raceTrackGeographicMap#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
-        let cellPosition : CellPosition.cellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (column, row)) :> CellPosition.cellPosition)) in ();
+        let cellPosition : CellPosition.cellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt (column, row)) :> CellPosition.cellPosition)) in ();
         if (dropCellPositionHistory#isCellPositionWithDrop (!cellPosition)) then begin
             let layer : AllBinaryLayer.allBinaryLayer ref = ref (((dropCellPositionHistory#getLayerInterface (!cellPosition)) :> AllBinaryLayer.allBinaryLayer)) in ();
             if ((Obj.repr !layer) == (Obj.repr (AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()))) then begin
                 raise (Java_return (Obj.repr (!emptyType)))
             end;
             let rtsLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic !layer) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
-            if (not (((!rtsLayer#getType ()) == (Obj.magic (java_call_static "WaypointLayer.getStaticType" (Obj.repr ())))))) then begin
+            if (not ((((!rtsLayer)#getType ()) == (Obj.magic (java_call_static "WaypointLayer.getStaticType" (Obj.repr ())))))) then begin
                 raise (Java_return (Obj.repr (!emptyType)))
             end
         end;
@@ -92,8 +92,8 @@ class customMapGenerator ((raceTrackGeographicMap_arg : RaceTrackGeographicMap.r
         geographicMapCellTypeFactory <- (raceTrackGeographicMap#getGeographicMapCellTypeFactory ());
         let mapArray : int array array ref = ref (((raceTrackGeographicMap_arg#getRaceTrackData ())#getMapArray ())) in ();
         let size2 : int ref = ref ((Array.length !mapArray.(0))) in ();
-        customMapArray <- (Array.make_matrix ((Array.length !mapArray)) (!size2) 0);
-        if (((Array.length !mapArray) <> (Array.length customMapArray)) || ((Array.length !mapArray.(0)) <> (Array.length customMapArray.(0)))) then begin
+        customMapArray <- (Array.make_matrix ((Array.length (!mapArray))) (!size2) 0);
+        if (((Array.length (!mapArray)) <> (Array.length customMapArray)) || ((Array.length !mapArray.(0)) <> (Array.length customMapArray.(0)))) then begin
             raise (Failure ("Array Incorrect"))
         end
       end

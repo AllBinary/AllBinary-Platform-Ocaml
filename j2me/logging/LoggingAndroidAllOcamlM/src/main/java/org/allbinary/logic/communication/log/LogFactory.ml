@@ -25,7 +25,7 @@ let getInstanceD : 'return. unit -> 'return = fun () ->
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         let nullUtil : NullUtil.nullUtil ref = ref (((NullUtil.getInstance ()) :> NullUtil.nullUtil)) in ();
-        (Obj.magic ((new Log.log (!stringUtil#eMPTY_STRING, (Obj.repr (!nullUtil#nULL_OBJECT)), !stringUtil#eMPTY_STRING, (Obj.repr (!nullUtil#nULL_OBJECT))))))
+        (Obj.magic ((new Log.log ((!stringUtil)#eMPTY_STRING, (Obj.repr ((!nullUtil)#nULL_OBJECT)), (!stringUtil)#eMPTY_STRING, (Obj.repr ((!nullUtil)#nULL_OBJECT))))))
         end
 
 and getInstanceNoF : 'any2 'any3 'return. string * 'any2 * 'any3 -> 'return = fun ((specialMessage : string), anyType, exception_) ->

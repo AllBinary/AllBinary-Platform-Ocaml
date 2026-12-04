@@ -43,8 +43,8 @@ class commonButtons () =
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let commonButtonSize : int ref = ref (128) in ();
         (try while (!commonButtonSize > 64) do
-            let totalColumns : int ref = ref (((!displayInfo#getLastWidth ()) / !commonButtonSize)) in ();
-            let totalRows : int ref = ref (((!displayInfo#getLastHeight ()) / !commonButtonSize)) in ();
+            let totalColumns : int ref = ref ((((!displayInfo)#getLastWidth ()) / !commonButtonSize)) in ();
+            let totalRows : int ref = ref ((((!displayInfo)#getLastHeight ()) / !commonButtonSize)) in ();
             let max : int ref = ref (!totalColumns) in ();
             if (!totalRows > !max) then begin
                 max := !totalRows

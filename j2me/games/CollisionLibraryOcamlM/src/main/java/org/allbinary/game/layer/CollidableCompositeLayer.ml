@@ -37,9 +37,9 @@ let get_nULL_COLLIDABLE_COMPOSITE_LAYER () = !nULL_COLLIDABLE_COMPOSITE_LAYER
 let set_nULL_COLLIDABLE_COMPOSITE_LAYER value' = nULL_COLLIDABLE_COMPOSITE_LAYER := value'
 let () = java_register_static "CollidableCompositeLayer.get_nULL_COLLIDABLE_COMPOSITE_LAYER" (fun _ -> Obj.repr (get_nULL_COLLIDABLE_COMPOSITE_LAYER ()))
 let () = java_register_static "CollidableCompositeLayer.set_nULL_COLLIDABLE_COMPOSITE_LAYER" (fun value' -> set_nULL_COLLIDABLE_COMPOSITE_LAYER (Obj.obj value'); Obj.repr ())
-class collidableCompositeLayer ((name : string), (layerInfo : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase), collidableBaseBehaviorFactory) =
+class collidableCompositeLayer ((name_arg : string), (layerInfo : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase), collidableBaseBehaviorFactory) =
   object (self)
-    inherit AllBinaryGameLayer.allBinaryGameLayer (name, layerInfo, viewPosition) as super
+    inherit AllBinaryGameLayer.allBinaryGameLayer (name_arg, layerInfo, viewPosition_arg) as super
     val mutable collidableInferface : Obj.t = Obj.repr 0
     method collidableInferface : 'r. 'r = Obj.magic collidableInferface
     method set_collidableInferface : 'v. 'v -> unit = fun value' -> collidableInferface <- Obj.repr value'
@@ -77,7 +77,7 @@ class collidableCompositeLayer ((name : string), (layerInfo : Rectangle.rectangl
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         ignore (super#toStringAppend ((Obj.magic stringBuffer)));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#nEW_LINE));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#nEW_LINE));
         ignore ((Obj.magic stringBuffer)#append ((java_string_of (Obj.repr (self#getCollidableInferface ())))))
         end [@@warning "-7-20"]
     
@@ -86,7 +86,7 @@ class collidableCompositeLayer ((name : string), (layerInfo : Rectangle.rectangl
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         (self#toStringAppend (!stringBuffer));
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

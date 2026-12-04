@@ -45,7 +45,8 @@ let () = java_register_static "Initializer.get_mIN" (fun _ -> Obj.repr (get_mIN 
 let mINPASSWORD : int = 0
 let get_mINPASSWORD () = mINPASSWORD
 let () = java_register_static "Initializer.get_mINPASSWORD" (fun _ -> Obj.repr (get_mINPASSWORD ()))
-class initializer (map) =
+let jskip_initializer : bool ref = ref false
+class initializer () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
@@ -163,42 +164,42 @@ class initializer (map) =
         begin
         (try
             let initializerData : InitializerData.initializerData ref = ref (((InitializerData.getInstance ()) :> InitializerData.initializerData)) in ();
-            userJdbcDriver <- (Obj.magic (hashMap#get (!initializerData#cUSTOMERJDBCDRIVER)));
-            userName <- (Obj.magic (hashMap#get (!initializerData#cUSTOMERNAME)));
-            userUserName <- (Obj.magic (hashMap#get (!initializerData#cUSTOMERUSERNAME)));
-            userPassword <- (Obj.magic (hashMap#get (!initializerData#cUSTOMERPASSWORD)));
-            userSchema <- (Obj.magic (hashMap#get (!initializerData#cUSTOMERSCHEMA)));
-            userServer <- (Obj.magic (hashMap#get (!initializerData#cUSTOMERSERVER)));
-            userPort <- (Obj.magic (hashMap#get (!initializerData#cUSTOMERPORT)));
-            historyJdbcDriver <- (Obj.magic (hashMap#get (!initializerData#hISTORYJDBCDRIVER)));
-            historyName <- (Obj.magic (hashMap#get (!initializerData#hISTORYNAME)));
-            historyUserName <- (Obj.magic (hashMap#get (!initializerData#hISTORYUSERNAME)));
-            historyPassword <- (Obj.magic (hashMap#get (!initializerData#hISTORYPASSWORD)));
-            historySchema <- (Obj.magic (hashMap#get (!initializerData#hISTORYSCHEMA)));
-            historyServer <- (Obj.magic (hashMap#get (!initializerData#hISTORYSERVER)));
-            historyPort <- (Obj.magic (hashMap#get (!initializerData#hISTORYPORT)));
-            logJdbcDriver <- (Obj.magic (hashMap#get (!initializerData#lOGJDBCDRIVER)));
-            logName <- (Obj.magic (hashMap#get (!initializerData#lOGNAME)));
-            logUserName <- (Obj.magic (hashMap#get (!initializerData#lOGUSERNAME)));
-            logPassword <- (Obj.magic (hashMap#get (!initializerData#lOGPASSWORD)));
-            logSchema <- (Obj.magic (hashMap#get (!initializerData#lOGSCHEMA)));
-            logServer <- (Obj.magic (hashMap#get (!initializerData#lOGSERVER)));
-            logPort <- (Obj.magic (hashMap#get (!initializerData#lOGPORT)));
-            inventoryJdbcDriver <- (Obj.magic (hashMap#get (!initializerData#iNVENTORYJDBCDRIVER)));
-            inventoryName <- (Obj.magic (hashMap#get (!initializerData#iNVENTORYNAME)));
-            inventoryUserName <- (Obj.magic (hashMap#get (!initializerData#iNVENTORYUSERNAME)));
-            inventoryPassword <- (Obj.magic (hashMap#get (!initializerData#iNVENTORYPASSWORD)));
-            inventorySchema <- (Obj.magic (hashMap#get (!initializerData#iNVENTORYSCHEMA)));
-            inventoryServer <- (Obj.magic (hashMap#get (!initializerData#iNVENTORYSERVER)));
-            inventoryPort <- (Obj.magic (hashMap#get (!initializerData#iNVENTORYPORT)));
-            staticPagesJdbcDriver <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESJDBCDRIVER)));
-            staticPagesName <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESNAME)));
-            staticPagesUserName <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESUSERNAME)));
-            staticPagesPassword <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESPASSWORD)));
-            staticPagesSchema <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESSCHEMA)));
-            staticPagesServer <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESSERVER)));
-            staticPagesPort <- (Obj.magic (hashMap#get (!initializerData#sTATICPAGESPORT)))
-        with e -> begin
+            userJdbcDriver <- (Obj.magic (hashMap#get ((!initializerData)#cUSTOMERJDBCDRIVER)));
+            userName <- (Obj.magic (hashMap#get ((!initializerData)#cUSTOMERNAME)));
+            userUserName <- (Obj.magic (hashMap#get ((!initializerData)#cUSTOMERUSERNAME)));
+            userPassword <- (Obj.magic (hashMap#get ((!initializerData)#cUSTOMERPASSWORD)));
+            userSchema <- (Obj.magic (hashMap#get ((!initializerData)#cUSTOMERSCHEMA)));
+            userServer <- (Obj.magic (hashMap#get ((!initializerData)#cUSTOMERSERVER)));
+            userPort <- (Obj.magic (hashMap#get ((!initializerData)#cUSTOMERPORT)));
+            historyJdbcDriver <- (Obj.magic (hashMap#get ((!initializerData)#hISTORYJDBCDRIVER)));
+            historyName <- (Obj.magic (hashMap#get ((!initializerData)#hISTORYNAME)));
+            historyUserName <- (Obj.magic (hashMap#get ((!initializerData)#hISTORYUSERNAME)));
+            historyPassword <- (Obj.magic (hashMap#get ((!initializerData)#hISTORYPASSWORD)));
+            historySchema <- (Obj.magic (hashMap#get ((!initializerData)#hISTORYSCHEMA)));
+            historyServer <- (Obj.magic (hashMap#get ((!initializerData)#hISTORYSERVER)));
+            historyPort <- (Obj.magic (hashMap#get ((!initializerData)#hISTORYPORT)));
+            logJdbcDriver <- (Obj.magic (hashMap#get ((!initializerData)#lOGJDBCDRIVER)));
+            logName <- (Obj.magic (hashMap#get ((!initializerData)#lOGNAME)));
+            logUserName <- (Obj.magic (hashMap#get ((!initializerData)#lOGUSERNAME)));
+            logPassword <- (Obj.magic (hashMap#get ((!initializerData)#lOGPASSWORD)));
+            logSchema <- (Obj.magic (hashMap#get ((!initializerData)#lOGSCHEMA)));
+            logServer <- (Obj.magic (hashMap#get ((!initializerData)#lOGSERVER)));
+            logPort <- (Obj.magic (hashMap#get ((!initializerData)#lOGPORT)));
+            inventoryJdbcDriver <- (Obj.magic (hashMap#get ((!initializerData)#iNVENTORYJDBCDRIVER)));
+            inventoryName <- (Obj.magic (hashMap#get ((!initializerData)#iNVENTORYNAME)));
+            inventoryUserName <- (Obj.magic (hashMap#get ((!initializerData)#iNVENTORYUSERNAME)));
+            inventoryPassword <- (Obj.magic (hashMap#get ((!initializerData)#iNVENTORYPASSWORD)));
+            inventorySchema <- (Obj.magic (hashMap#get ((!initializerData)#iNVENTORYSCHEMA)));
+            inventoryServer <- (Obj.magic (hashMap#get ((!initializerData)#iNVENTORYSERVER)));
+            inventoryPort <- (Obj.magic (hashMap#get ((!initializerData)#iNVENTORYPORT)));
+            staticPagesJdbcDriver <- (Obj.magic (hashMap#get ((!initializerData)#sTATICPAGESJDBCDRIVER)));
+            staticPagesName <- (Obj.magic (hashMap#get ((!initializerData)#sTATICPAGESNAME)));
+            staticPagesUserName <- (Obj.magic (hashMap#get ((!initializerData)#sTATICPAGESUSERNAME)));
+            staticPagesPassword <- (Obj.magic (hashMap#get ((!initializerData)#sTATICPAGESPASSWORD)));
+            staticPagesSchema <- (Obj.magic (hashMap#get ((!initializerData)#sTATICPAGESSCHEMA)));
+            staticPagesServer <- (Obj.magic (hashMap#get ((!initializerData)#sTATICPAGESSERVER)));
+            staticPagesPort <- (Obj.magic (hashMap#get ((!initializerData)#sTATICPAGESPORT)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Unable to get form data", (Obj.magic self), "getFormData()", e))
         end)
         end
@@ -209,10 +210,10 @@ class initializer (map) =
         (try
             ignore ((Obj.magic (java_call_static "Class.forName" (Obj.repr (jdbcDriverClassPathString))))#newInstance ());
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -226,61 +227,61 @@ class initializer (map) =
             isValid := false
         end;
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (not (!stringValidationUtil#isValidRequired (userName, mIN, mAXDB))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (userName, mIN, mAXDB))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (userUserName, mIN, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (userUserName, mIN, mAX))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (userPassword, mINPASSWORD, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (userPassword, mINPASSWORD, mAX))) then begin
             isValid := false
         end;
         if (not (self#isJdbcDriverValid (historyJdbcDriver))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (historyName, mIN, mAXDB))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (historyName, mIN, mAXDB))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (historyUserName, mIN, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (historyUserName, mIN, mAX))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (historyPassword, mINPASSWORD, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (historyPassword, mINPASSWORD, mAX))) then begin
             isValid := false
         end;
         if (not (self#isJdbcDriverValid (logJdbcDriver))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (logName, mIN, mAXDB))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (logName, mIN, mAXDB))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (logUserName, mIN, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (logUserName, mIN, mAX))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (logPassword, mINPASSWORD, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (logPassword, mINPASSWORD, mAX))) then begin
             isValid := false
         end;
         if (not (self#isJdbcDriverValid (inventoryJdbcDriver))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (inventoryName, mIN, mAXDB))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (inventoryName, mIN, mAXDB))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (inventoryUserName, mIN, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (inventoryUserName, mIN, mAX))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (inventoryPassword, mINPASSWORD, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (inventoryPassword, mINPASSWORD, mAX))) then begin
             isValid := false
         end;
         if (not (self#isJdbcDriverValid (staticPagesJdbcDriver))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (staticPagesName, mIN, mAXDB))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (staticPagesName, mIN, mAXDB))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidRequired (staticPagesUserName, mIN, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (staticPagesUserName, mIN, mAX))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (staticPagesPassword, mINPASSWORD, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (staticPagesPassword, mINPASSWORD, mAX))) then begin
             isValid := false
         end;
         !isValid
@@ -290,26 +291,26 @@ class initializer (map) =
     method getJdbcDriverValidationInfo ((jdbcDriver : string)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("The JDBC driver ("));
-        ignore (!stringBuffer#append (jdbcDriver));
-        ignore (!stringBuffer#append (") you have provided is not valid.<br/>"));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("The JDBC driver ("));
+        ignore ((!stringBuffer)#append (jdbcDriver));
+        ignore ((!stringBuffer)#append (") you have provided is not valid.<br/>"));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
     method getJdbcDriverSolutionInfo () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"));
-        ignore (!stringBuffer#append ("1. A JDBC driver you specified is not in your classpath.<br/>"));
-        ignore (!stringBuffer#append ("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"));
-        ignore (!stringBuffer#append ("Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"));
-        ignore (!stringBuffer#append ("Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"));
-        ignore (!stringBuffer#append ("2. The JDBC driver you specified does not exit.<br/>"));
-        ignore (!stringBuffer#append ("Solution: Get a JDBC driver. <br/>"));
-        ignore (!stringBuffer#append ("3. The JDBC driver you specified is not valid.<br/>"));
-        ignore (!stringBuffer#append ("Solution: Use a valid JDBC driver.<p/>"));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"));
+        ignore ((!stringBuffer)#append ("1. A JDBC driver you specified is not in your classpath.<br/>"));
+        ignore ((!stringBuffer)#append ("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"));
+        ignore ((!stringBuffer)#append ("Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"));
+        ignore ((!stringBuffer)#append ("Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"));
+        ignore ((!stringBuffer)#append ("2. The JDBC driver you specified does not exit.<br/>"));
+        ignore ((!stringBuffer)#append ("Solution: Get a JDBC driver. <br/>"));
+        ignore ((!stringBuffer)#append ("3. The JDBC driver you specified is not valid.<br/>"));
+        ignore ((!stringBuffer)#append ("Solution: Use a valid JDBC driver.<p/>"));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -319,135 +320,136 @@ class initializer (map) =
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if (not (self#isJdbcDriverValid (userJdbcDriver))) then begin
             isJdbcDriversValid := false;
-            ignore (!stringBuffer#append ((self#getJdbcDriverValidationInfo (userJdbcDriver))))
+            ignore ((!stringBuffer)#append ((self#getJdbcDriverValidationInfo (userJdbcDriver))))
         end;
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (not (!stringValidationUtil#isValidRequired (userName, mIN, mAXDB))) then begin
-            ignore (!stringBuffer#append ((((("User db name should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (userName, mIN, mAXDB))) then begin
+            ignore ((!stringBuffer)#append ((((("User db name should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidRequired (userUserName, mIN, mAX))) then begin
-            ignore (!stringBuffer#append ((((("User db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (userUserName, mIN, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("User db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (userPassword, mINPASSWORD, mAX))) then begin
-            ignore (!stringBuffer#append ((((("User DB password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidNotRequired (userPassword, mINPASSWORD, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("User DB password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
         end;
         if (not (self#isJdbcDriverValid (historyJdbcDriver))) then begin
             isJdbcDriversValid := false;
-            ignore (!stringBuffer#append ((self#getJdbcDriverValidationInfo (historyJdbcDriver))))
+            ignore ((!stringBuffer)#append ((self#getJdbcDriverValidationInfo (historyJdbcDriver))))
         end;
-        if (not (!stringValidationUtil#isValidRequired (historyName, mIN, mAXDB))) then begin
-            ignore (!stringBuffer#append ((((("History db should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (historyName, mIN, mAXDB))) then begin
+            ignore ((!stringBuffer)#append ((((("History db should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidRequired (historyUserName, mIN, mAX))) then begin
-            ignore (!stringBuffer#append ((((("History db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (historyUserName, mIN, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("History db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (historyPassword, mINPASSWORD, mAX))) then begin
-            ignore (!stringBuffer#append ((((("History db password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidNotRequired (historyPassword, mINPASSWORD, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("History db password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
         end;
         if (not (self#isJdbcDriverValid (logJdbcDriver))) then begin
             isJdbcDriversValid := false;
-            ignore (!stringBuffer#append ((self#getJdbcDriverValidationInfo (logJdbcDriver))))
+            ignore ((!stringBuffer)#append ((self#getJdbcDriverValidationInfo (logJdbcDriver))))
         end;
-        if (not (!stringValidationUtil#isValidRequired (logName, mIN, mAXDB))) then begin
-            ignore (!stringBuffer#append ((((("Log db should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (logName, mIN, mAXDB))) then begin
+            ignore ((!stringBuffer)#append ((((("Log db should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidRequired (logUserName, mIN, mAX))) then begin
-            ignore (!stringBuffer#append ((((("Log db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (logUserName, mIN, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("Log db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (logPassword, mINPASSWORD, mAX))) then begin
-            ignore (!stringBuffer#append ((((("Log db password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidNotRequired (logPassword, mINPASSWORD, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("Log db password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
         end;
         if (not (self#isJdbcDriverValid (inventoryJdbcDriver))) then begin
             isJdbcDriversValid := false;
-            ignore (!stringBuffer#append ((self#getJdbcDriverValidationInfo (inventoryJdbcDriver))))
+            ignore ((!stringBuffer)#append ((self#getJdbcDriverValidationInfo (inventoryJdbcDriver))))
         end;
-        if (not (!stringValidationUtil#isValidRequired (inventoryName, mIN, mAXDB))) then begin
-            ignore (!stringBuffer#append ((((("Inventory db should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (inventoryName, mIN, mAXDB))) then begin
+            ignore ((!stringBuffer)#append ((((("Inventory db should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidRequired (inventoryUserName, mIN, mAX))) then begin
-            ignore (!stringBuffer#append ((((("Inventory db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (inventoryUserName, mIN, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("Inventory db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (inventoryPassword, mINPASSWORD, mAX))) then begin
-            ignore (!stringBuffer#append ((((("Inventory DB password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidNotRequired (inventoryPassword, mINPASSWORD, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("Inventory DB password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
         end;
         if (not (self#isJdbcDriverValid (staticPagesJdbcDriver))) then begin
             isJdbcDriversValid := false;
-            ignore (!stringBuffer#append ((self#getJdbcDriverValidationInfo (staticPagesJdbcDriver))))
+            ignore ((!stringBuffer)#append ((self#getJdbcDriverValidationInfo (staticPagesJdbcDriver))))
         end;
-        if (not (!stringValidationUtil#isValidRequired (staticPagesName, mIN, mAXDB))) then begin
-            ignore (!stringBuffer#append ((((("Static Pages db should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (staticPagesName, mIN, mAXDB))) then begin
+            ignore ((!stringBuffer)#append ((((("Static Pages db should be < " ^ java_string_of (Obj.repr (mAXDB))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidRequired (staticPagesUserName, mIN, mAX))) then begin
-            ignore (!stringBuffer#append ((((("Static Pages db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (staticPagesUserName, mIN, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("Static Pages db username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (staticPagesPassword, mINPASSWORD, mAX))) then begin
-            ignore (!stringBuffer#append ((((("Static Pages DB password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidNotRequired (staticPagesPassword, mINPASSWORD, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("Static Pages DB password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
         end;
         if (not !isJdbcDriversValid) then begin
-            ignore (!stringBuffer#append ((self#getJdbcDriverSolutionInfo ())))
+            ignore ((!stringBuffer)#append ((self#getJdbcDriverSolutionInfo ())))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
     method set () : unit =
         begin
         ignore ((Obj.magic logUtil)#putF ("Creating DB connection files", (Obj.magic self), "set()"));
-        let userDbInitInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "UserDbInitInfo" (Obj.repr (false)))))) in ();
-        ignore ((Obj.magic !userDbInitInfo)#setJdbcDriver (userJdbcDriver));
-        ignore ((Obj.magic !userDbInitInfo)#setName (userName));
-        ignore ((Obj.magic !userDbInitInfo)#setUserName (userUserName));
-        ignore ((Obj.magic !userDbInitInfo)#setPassword (userPassword));
-        ignore ((Obj.magic !userDbInitInfo)#setSchema (userSchema));
-        ignore ((Obj.magic !userDbInitInfo)#setServer (userServer));
-        ignore ((Obj.magic !userDbInitInfo)#setPort (userPort));
-        ignore ((Obj.magic !userDbInitInfo)#setHasRead (true));
-        ignore ((Obj.magic !userDbInitInfo)#write ());
-        let historyDbInitInfo : HistoryDbInitInfo.historyDbInitInfo ref = ref (((new HistoryDbInitInfo.historyDbInitInfo (false)) :> HistoryDbInitInfo.historyDbInitInfo)) in ();
-        ignore (!historyDbInitInfo#setJdbcDriver (historyJdbcDriver));
-        ignore (!historyDbInitInfo#setName (historyName));
-        ignore (!historyDbInitInfo#setUserName (historyUserName));
-        ignore (!historyDbInitInfo#setPassword (historyPassword));
-        ignore (!historyDbInitInfo#setSchema (historySchema));
-        ignore (!historyDbInitInfo#setServer (historyServer));
-        ignore (!historyDbInitInfo#setPort (historyPort));
-        ignore (!historyDbInitInfo#setHasRead (true));
-        ignore (!historyDbInitInfo#write ());
-        let logDbInitInfo : LogDbInitInfo.logDbInitInfo ref = ref (((new LogDbInitInfo.logDbInitInfo (false)) :> LogDbInitInfo.logDbInitInfo)) in ();
-        ignore (!logDbInitInfo#setJdbcDriver (logJdbcDriver));
-        ignore (!logDbInitInfo#setName (logName));
-        ignore (!logDbInitInfo#setUserName (logUserName));
-        ignore (!logDbInitInfo#setPassword (logPassword));
-        ignore (!logDbInitInfo#setSchema (logSchema));
-        ignore (!logDbInitInfo#setServer (logServer));
-        ignore (!logDbInitInfo#setPort (logPort));
-        ignore (!logDbInitInfo#setHasRead (true));
-        ignore (!logDbInitInfo#write ());
-        let staticPagesDbInitInfo : StaticPagesDbInitInfo.staticPagesDbInitInfo ref = ref (((new StaticPagesDbInitInfo.staticPagesDbInitInfo (false)) :> StaticPagesDbInitInfo.staticPagesDbInitInfo)) in ();
-        ignore (!staticPagesDbInitInfo#setJdbcDriver (staticPagesJdbcDriver));
-        ignore (!staticPagesDbInitInfo#setName (staticPagesName));
-        ignore (!staticPagesDbInitInfo#setUserName (staticPagesUserName));
-        ignore (!staticPagesDbInitInfo#setPassword (staticPagesPassword));
-        ignore (!staticPagesDbInitInfo#setSchema (staticPagesSchema));
-        ignore (!staticPagesDbInitInfo#setServer (staticPagesServer));
-        ignore (!staticPagesDbInitInfo#setPort (staticPagesPort));
-        ignore (!staticPagesDbInitInfo#setHasRead (true));
-        ignore (!staticPagesDbInitInfo#write ());
-        let inventoryDbInitInfo : InventoryDbInitInfo.inventoryDbInitInfo ref = ref (((new InventoryDbInitInfo.inventoryDbInitInfo (false)) :> InventoryDbInitInfo.inventoryDbInitInfo)) in ();
-        ignore (!inventoryDbInitInfo#setJdbcDriver (inventoryJdbcDriver));
-        ignore (!inventoryDbInitInfo#setName (inventoryName));
-        ignore (!inventoryDbInitInfo#setUserName (inventoryUserName));
-        ignore (!inventoryDbInitInfo#setPassword (inventoryPassword));
-        ignore (!inventoryDbInitInfo#setSchema (inventorySchema));
-        ignore (!inventoryDbInitInfo#setServer (inventoryServer));
-        ignore (!inventoryDbInitInfo#setPort (inventoryPort));
-        ignore (!inventoryDbInitInfo#setHasRead (true));
-        ignore (!inventoryDbInitInfo#write ());
+        let userDbInitInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "UserDbInitInfo:1" (Obj.repr (false)))))) in ();
+        ignore ((Obj.magic (!userDbInitInfo))#setJdbcDriver (userJdbcDriver));
+        ignore ((Obj.magic (!userDbInitInfo))#setName (userName));
+        ignore ((Obj.magic (!userDbInitInfo))#setUserName (userUserName));
+        ignore ((Obj.magic (!userDbInitInfo))#setPassword (userPassword));
+        ignore ((Obj.magic (!userDbInitInfo))#setSchema (userSchema));
+        ignore ((Obj.magic (!userDbInitInfo))#setServer (userServer));
+        ignore ((Obj.magic (!userDbInitInfo))#setPort (userPort));
+        ignore ((Obj.magic (!userDbInitInfo))#setHasRead (true));
+        ignore ((Obj.magic (!userDbInitInfo))#write ());
+        let historyDbInitInfo : HistoryDbInitInfo.historyDbInitInfo ref = ref (((HistoryDbInitInfo.new_historyDbInitInfo_1 (false)) :> HistoryDbInitInfo.historyDbInitInfo)) in ();
+        ignore ((!historyDbInitInfo)#setJdbcDriver (historyJdbcDriver));
+        ignore ((!historyDbInitInfo)#setName (historyName));
+        ignore ((!historyDbInitInfo)#setUserName (historyUserName));
+        ignore ((!historyDbInitInfo)#setPassword (historyPassword));
+        ignore ((!historyDbInitInfo)#setSchema (historySchema));
+        ignore ((!historyDbInitInfo)#setServer (historyServer));
+        ignore ((!historyDbInitInfo)#setPort (historyPort));
+        ignore ((!historyDbInitInfo)#setHasRead (true));
+        ignore ((!historyDbInitInfo)#write ());
+        let logDbInitInfo : LogDbInitInfo.logDbInitInfo ref = ref (((LogDbInitInfo.new_logDbInitInfo_1 (false)) :> LogDbInitInfo.logDbInitInfo)) in ();
+        ignore ((!logDbInitInfo)#setJdbcDriver (logJdbcDriver));
+        ignore ((!logDbInitInfo)#setName (logName));
+        ignore ((!logDbInitInfo)#setUserName (logUserName));
+        ignore ((!logDbInitInfo)#setPassword (logPassword));
+        ignore ((!logDbInitInfo)#setSchema (logSchema));
+        ignore ((!logDbInitInfo)#setServer (logServer));
+        ignore ((!logDbInitInfo)#setPort (logPort));
+        ignore ((!logDbInitInfo)#setHasRead (true));
+        ignore ((!logDbInitInfo)#write ());
+        let staticPagesDbInitInfo : StaticPagesDbInitInfo.staticPagesDbInitInfo ref = ref (((StaticPagesDbInitInfo.new_staticPagesDbInitInfo_1 (false)) :> StaticPagesDbInitInfo.staticPagesDbInitInfo)) in ();
+        ignore ((!staticPagesDbInitInfo)#setJdbcDriver (staticPagesJdbcDriver));
+        ignore ((!staticPagesDbInitInfo)#setName (staticPagesName));
+        ignore ((!staticPagesDbInitInfo)#setUserName (staticPagesUserName));
+        ignore ((!staticPagesDbInitInfo)#setPassword (staticPagesPassword));
+        ignore ((!staticPagesDbInitInfo)#setSchema (staticPagesSchema));
+        ignore ((!staticPagesDbInitInfo)#setServer (staticPagesServer));
+        ignore ((!staticPagesDbInitInfo)#setPort (staticPagesPort));
+        ignore ((!staticPagesDbInitInfo)#setHasRead (true));
+        ignore ((!staticPagesDbInitInfo)#write ());
+        let inventoryDbInitInfo : InventoryDbInitInfo.inventoryDbInitInfo ref = ref (((InventoryDbInitInfo.new_inventoryDbInitInfo_1 (false)) :> InventoryDbInitInfo.inventoryDbInitInfo)) in ();
+        ignore ((!inventoryDbInitInfo)#setJdbcDriver (inventoryJdbcDriver));
+        ignore ((!inventoryDbInitInfo)#setName (inventoryName));
+        ignore ((!inventoryDbInitInfo)#setUserName (inventoryUserName));
+        ignore ((!inventoryDbInitInfo)#setPassword (inventoryPassword));
+        ignore ((!inventoryDbInitInfo)#setSchema (inventorySchema));
+        ignore ((!inventoryDbInitInfo)#setServer (inventoryServer));
+        ignore ((!inventoryDbInitInfo)#setPort (inventoryPort));
+        ignore ((!inventoryDbInitInfo)#setHasRead (true));
+        ignore ((!inventoryDbInitInfo)#write ());
         ignore ((Obj.magic logUtil)#putF ("Created DB connection files", (Obj.magic self), "set()"))
         end
 
     initializer
       begin
+        let jskip = !jskip_initializer in jskip_initializer := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         userJdbcDriver <- "";
         userName <- "";
@@ -485,26 +487,59 @@ class initializer (map) =
         staticPagesServer <- "";
         staticPagesPort <- "";
         ();
-        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        let keys : Obj.t ref = ref ((Obj.repr (map#keySet ()))) in ();
-        let keyArray : Obj.t array ref = ref (((Obj.magic !keys)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !keyArray)) in ();
-        for index = 0 to !size - 1 do
-            let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
-            let values : string array ref = ref ((Obj.magic (map#get (!key)))) in ();
-            ignore (!hashMap#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append ("key: "));
-            ignore (!stringBuffer#append (!key));
-            ignore (!stringBuffer#append (" Value: "));
-            ignore (!stringBuffer#append (!values.(0)));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getFormData()"))
-        done;
-        (self#getFormData (!hashMap))
+        if not jskip then begin ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_initializer_1_Map (jself : Obj.t) (map) : unit =
+  let self : initializer = Obj.magic jself in
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let keys : Obj.t ref = ref ((Obj.repr (map#keySet ()))) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
+        for index = 0 to !size - 1 do
+            let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
+            let values : string array ref = ref ((Obj.magic (map#get (!key)))) in ();
+            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append ("key: "));
+            ignore ((!stringBuffer)#append (!key));
+            ignore ((!stringBuffer)#append (" Value: "));
+            ignore ((!stringBuffer)#append (!values.(0)));
+            ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "getFormData()"))
+        done;
+        (self#getFormData (!hashMap));
+  ignore self [@@warning "-26-27-32"]
+let jinit_initializer_1_HashMap (jself : Obj.t) ((initHashMap : java_hash_map)) : unit =
+  let self : initializer = Obj.magic jself in
+        (self#getFormData (initHashMap));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "Initializer" (fun arguments -> Obj.repr (new initializer (Obj.obj arguments)))
+let new_initializer_1_Map (map) =
+  let self = new initializer () in
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let keys : Obj.t ref = ref ((Obj.repr (map#keySet ()))) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
+        for index = 0 to !size - 1 do
+            let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
+            let values : string array ref = ref ((Obj.magic (map#get (!key)))) in ();
+            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append ("key: "));
+            ignore ((!stringBuffer)#append (!key));
+            ignore ((!stringBuffer)#append (" Value: "));
+            ignore ((!stringBuffer)#append (!values.(0)));
+            ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "getFormData()"))
+        done;
+        (self#getFormData (!hashMap));
+  self [@@warning "-26-27"]
+let new_initializer_1_HashMap ((initHashMap : java_hash_map)) =
+  let self = new initializer () in
+        (self#getFormData (initHashMap));
+  self [@@warning "-26-27"]
 
 

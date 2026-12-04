@@ -9,9 +9,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.math.MathUtil *)
 (* import org.allbinary.logic.math.ScaleFactorFactory *)
 
-class preciseConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal), (velocityProperties : BasicVelocityProperties.basicVelocityProperties)) =
+class preciseConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal), (velocityProperties_arg : BasicVelocityProperties.basicVelocityProperties)) =
   object (self)
-    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (basicDecimal, velocityProperties)
+    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (basicDecimal, velocityProperties_arg)
     val mutable accumulatedX : int = 0
     method accumulatedX = accumulatedX
     method set_accumulatedX value' = accumulatedX <- value'
@@ -38,17 +38,17 @@ class preciseConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal
         begin
         let mathUtil : MathUtil.mathUtil ref = ref (((MathUtil.getInstance ()) :> MathUtil.mathUtil)) in ();
         let velocityProperties : BasicVelocityProperties.basicVelocityProperties ref = ref (((self#getVelocityProperties ()) :> BasicVelocityProperties.basicVelocityProperties)) in ();
-        accumulatedX <- (java_to_int (Obj.repr (((accumulatedX + ((!velocityProperties#getVelocityXBasicDecimalP ())#getUnscaled ()))))));
-        accumulatedY <- (java_to_int (Obj.repr (((accumulatedY + ((!velocityProperties#getVelocityYBasicDecimalP ())#getUnscaled ()))))));
-        accumulatedZ <- (java_to_int (Obj.repr (((accumulatedZ + ((!velocityProperties#getVelocityZBasicDecimalP ())#getUnscaled ()))))));
+        accumulatedX <- ((accumulatedX + (((!velocityProperties)#getVelocityXBasicDecimalP ())#getUnscaled ())));
+        accumulatedY <- ((accumulatedY + (((!velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ())));
+        accumulatedZ <- ((accumulatedZ + (((!velocityProperties)#getVelocityZBasicDecimalP ())#getUnscaled ())));
         ignore ((Obj.magic layer)#moveDXYZ ((accumulatedX / factorValue), (accumulatedY / factorValue), (accumulatedZ / factorValue)));
-        if ((!mathUtil#abs (accumulatedX)) > factorValue) then begin
+        if (((!mathUtil)#abs (accumulatedX)) > factorValue) then begin
             accumulatedX <- 0
         end;
-        if ((!mathUtil#abs (accumulatedY)) > factorValue) then begin
+        if (((!mathUtil)#abs (accumulatedY)) > factorValue) then begin
             accumulatedY <- 0
         end;
-        if ((!mathUtil#abs (accumulatedZ)) > factorValue) then begin
+        if (((!mathUtil)#abs (accumulatedZ)) > factorValue) then begin
             accumulatedZ <- 0
         end
         end [@@warning "-7-20"]

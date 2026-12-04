@@ -39,7 +39,7 @@ class wholesaleUserFactory () =
 
     method getInstance_j1 : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
         begin
-        (Obj.magic ((Obj.obj (java_new "WholesaleUser" (Obj.repr (hashMap))))))
+        (Obj.magic ((Obj.obj (java_new "WholesaleUser:1" (Obj.repr (hashMap))))))
         end
 
     initializer

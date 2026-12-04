@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-class basicMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList), (playerInputId : int), gameCanvas) =
+class basicMenuInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (playerInputId_arg : int), gameCanvas) =
   object
-    inherit PlayerGameInput.playerGameInput (gameKeyEventList, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId)
+    inherit PlayerGameInput.playerGameInput (gameKeyEventList_arg, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId_arg)
     val mutable motionGestureEventList : BasicArrayList.basicArrayList = (Obj.magic 0)
     method motionGestureEventList = motionGestureEventList
     method set_motionGestureEventList value' = motionGestureEventList <- value'

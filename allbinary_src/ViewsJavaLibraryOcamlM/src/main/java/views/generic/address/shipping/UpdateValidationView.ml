@@ -23,16 +23,16 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class updateValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class updateValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit ShippingAddressView.shippingAddressView (transformInfoInterface) as super
+    inherit ShippingAddressView.shippingAddressView (transformInfoInterface_arg) as super
     
     
 
     method isValid () : bool =
         try
         begin
-        (self#set_streetAddress) ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ()))));
+        (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ())))));
         if ((Obj.repr ((self#streetAddress)#isValid ())) == (Obj.repr false)) then begin
             raise (Java_return (Obj.repr (false)))
         end;

@@ -25,6 +25,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_cssElementValidation : bool ref = ref false
 class cssElementValidation () =
   object (self)
     inherit CssElementView.cssElementView ()
@@ -46,7 +47,7 @@ class cssElementValidation () =
                 ignore ((Obj.magic logUtil)#putF (("CssElementValidation: " ^ java_string_of (Obj.repr (!valid))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate data", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -59,10 +60,10 @@ class cssElementValidation () =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((self#getValue ())));
-            ignore (!stringBuffer#append (" Css Style is not valid."));
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            ignore ((!stringBuffer)#append ((self#getValue ())));
+            ignore ((!stringBuffer)#append (" Css Style is not valid."));
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation info error", (Obj.magic self), "validationInfo()", e))
             end;
@@ -84,12 +85,24 @@ class cssElementValidation () =
 
     initializer
       begin
+        let jskip = !jskip_cssElementValidation in jskip_cssElementValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_cssElementValidation_1 (jself : Obj.t) (node) : unit =
+  let self : cssElementValidation = Obj.magic jself in
+  ignore (CssElementView.jinit_cssElementView_1 jself (Obj.magic (node)));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CssElementValidation" (fun arguments -> Obj.repr (new cssElementValidation (Obj.obj arguments)))
+let new_cssElementValidation_1 jarguments =
+  let self = new cssElementValidation () in
+  jinit_cssElementValidation_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "CssElementValidation:1" (fun arguments -> Obj.repr (new_cssElementValidation_1 (Obj.obj arguments)))
 
 

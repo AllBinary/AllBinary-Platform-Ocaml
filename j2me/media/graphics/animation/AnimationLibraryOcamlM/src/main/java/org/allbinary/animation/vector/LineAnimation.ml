@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.PositionInterface *)
 (* import org.allbinary.logic.NullUtil *)
 
-class lineAnimation ((basicColor : BasicColor.basicColor)) =
+class lineAnimation ((basicColor_arg : BasicColor.basicColor)) =
   object (self)
     inherit Animation.animation () as super
     val mutable newLine : int array array = (Obj.magic 0)
@@ -96,7 +96,7 @@ class lineAnimation ((basicColor : BasicColor.basicColor)) =
         tempLine <- (NullUtil.getInstance ())#nULL_INT_ARRAY_ARRAY;
         line <- (Array.make_matrix (2) (2) 0);
         ();
-        (self#setBasicColorP (basicColor))
+        (self#setBasicColorP (basicColor_arg))
       end
   end
 let () = java_register_constructor "LineAnimation" (fun arguments -> Obj.repr (new lineAnimation (Obj.obj arguments)))

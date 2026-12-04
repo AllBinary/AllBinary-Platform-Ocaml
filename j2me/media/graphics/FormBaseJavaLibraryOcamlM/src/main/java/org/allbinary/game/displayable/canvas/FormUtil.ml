@@ -30,7 +30,7 @@ class formUtil () =
         begin
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
-        let rectangle : Rectangle.rectangle ref = ref (((new Rectangle.rectangle ((!pointFactory#createXY (30, 10)), ((!displayInfo#getLastWidth ()) - 30), ((!displayInfo#getLastHeight ()) - 35))) :> Rectangle.rectangle)) in ();
+        let rectangle : Rectangle.rectangle ref = ref (((new Rectangle.rectangle (((!pointFactory)#createXY (30, 10)), (((!displayInfo)#getLastWidth ()) - 30), (((!displayInfo)#getLastHeight ()) - 35))) :> Rectangle.rectangle)) in ();
         (Obj.magic (!rectangle))
         end
 

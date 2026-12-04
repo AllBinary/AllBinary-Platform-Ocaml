@@ -99,9 +99,9 @@ class rawKeyEventHandler () =
             (try
                 eventListenerInterface := (Obj.magic (eventListenerInterfaceList#get (!index)));
                 (self#process (keyCode, deviceId, repeated, !eventListenerInterface))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end);
             index := !index + 1
         done
@@ -124,22 +124,22 @@ class rawKeyEventHandler () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (tOTAL_LISTENERS));
-        ignore (!stringBuffer#appendint ((eventListenerInterfaceList#size ())));
+        ignore ((!stringBuffer)#append (tOTAL_LISTENERS));
+        ignore ((!stringBuffer)#appendint ((eventListenerInterfaceList#size ())));
         let eventListenerInterface : RawKeyEventListener.rawKeyEventListener ref = ref (((Obj.magic 0) :> RawKeyEventListener.rawKeyEventListener)) in ();
         let index : int ref = ref (0) in ();
         while (!index < (eventListenerInterfaceList#size ())) do
             (try
                 eventListenerInterface := (Obj.magic (eventListenerInterfaceList#get (!index)));
-                ignore (!stringBuffer#append (lISTENER_LABEL));
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr !eventListenerInterface))))
-            with e -> begin
+                ignore ((!stringBuffer)#append (lISTENER_LABEL));
+                ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!eventListenerInterface)))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#tOSTRING, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#tOSTRING, e))
             end);
             index := !index + 1
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

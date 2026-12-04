@@ -41,15 +41,15 @@ class hardwareFactory () =
         begin
         (try
             let operatingSystems : OperatingSystems.operatingSystems ref = ref (((OperatingSystems.getInstance ()) :> OperatingSystems.operatingSystems)) in ();
-            if (((Obj.magic tsUtil)#compareTo (((Obj.magic os)#getName ()), !operatingSystems#aNDROID)) = 0) then begin
+            if (((Obj.magic tsUtil)#compareTo (((Obj.magic os)#getName ()), (!operatingSystems)#aNDROID)) = 0) then begin
                 raise (Java_return (Obj.repr ((new AndroidHardware.androidHardware ()))))
-            end else if (((Obj.magic tsUtil)#compareTo (((Obj.magic os)#getName ()), !operatingSystems#hARMONY)) = 0) then begin
+            end else if (((Obj.magic tsUtil)#compareTo (((Obj.magic os)#getName ()), (!operatingSystems)#hARMONY)) = 0) then begin
                 raise (Java_return (Obj.repr ((new AndroidHardware.androidHardware ()))))
             end;
             raise (Failure (("No Hardware Imp for: " ^ ((Obj.magic os)#getName ()))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put ("Ignoring Exception Returning NoHardware", (Obj.magic self), !commonStrings#gET_INSTANCE, e));
+            ignore ((Obj.magic logUtil)#put ("Ignoring Exception Returning NoHardware", (Obj.magic self), (!commonStrings)#gET_INSTANCE, e));
             (Obj.magic ((new NoHardware.noHardware ())))
         end)
         end

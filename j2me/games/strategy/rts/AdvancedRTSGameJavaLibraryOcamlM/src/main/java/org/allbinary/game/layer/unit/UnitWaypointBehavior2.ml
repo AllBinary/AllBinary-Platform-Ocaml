@@ -229,8 +229,8 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         if ((not (self#isCloseRange ((Obj.magic layerInterface), anotherTargetDistance))) && (self#canInsertWaypoint (0, (self#currentTargetLayerInterfaceP)))) then begin
             let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((self#associatedAdvancedRTSGameLayer)#getCurrentGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let pathFindingLayerInterface : PathFindingLayerInterface.pathFindingLayerInterface ref = ref ((((Obj.magic (self#currentTargetLayerInterfaceP))) :> PathFindingLayerInterface.pathFindingLayerInterface)) in ();
-            let waypoint : WaypointBase.waypointBase ref = ref ((((!pathFindingLayerInterface#getWaypointBehavior ())#getWaypoint ()) :> WaypointBase.waypointBase)) in ();
-            let list : BasicArrayList.basicArrayList ref = ref (((!waypoint#getPathsListFromCacheOnly (!geographicMapCellPosition)) :> BasicArrayList.basicArrayList)) in ();
+            let waypoint : WaypointBase.waypointBase ref = ref (((((!pathFindingLayerInterface)#getWaypointBehavior ())#getWaypoint ()) :> WaypointBase.waypointBase)) in ();
+            let list : BasicArrayList.basicArrayList ref = ref ((((!waypoint)#getPathsListFromCacheOnly (!geographicMapCellPosition)) :> BasicArrayList.basicArrayList)) in ();
             ignore (self#setWaypointPathsList (!list));
             if ((self#waypointPathsListP) == (Obj.magic 0)) then begin
                 targetWithoutCachedPathLayerInterface <- (self#currentTargetLayerInterfaceP)
@@ -277,7 +277,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         if (!size > 0) then begin
             let targetLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic ((self#targetList)#get (0))) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
             ignore ((self#associatedAdvancedRTSGameLayer)#waypoint2LogHelperP#processWaypoint ((self#associatedAdvancedRTSGameLayer), (Obj.magic self), !targetLayer, !size));
-            if (!targetLayer#isDestroyed ()) then begin
+            if ((!targetLayer)#isDestroyed ()) then begin
                 ignore (((self#associatedAdvancedRTSGameLayer)#getCaptionAnimationHelper ())#update (unitWaypointStrings#wAYPOINT_DESTROYED_SHORT, basicColorFactory#yELLOW));
                 (self#removeWaypoint (!targetLayer, unitWaypointStrings#wAYPOINT_DESTROYED))
             end else begin
@@ -289,12 +289,12 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
                     end;
                     if (((self#currentGeographicMapCellHistoryP)#isAllVisited2 ()) && ((Obj.repr (self#currentTargetLayerInterfaceP)) != (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ())))) then begin
                         let oldWaypointLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic (self#currentTargetLayerInterfaceP)) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
-                        ignore (((!oldWaypointLayer#getWaypointBehavior ())#getWaypoint ())#visit ((self#associatedAdvancedRTSGameLayer)));
+                        ignore ((((!oldWaypointLayer)#getWaypointBehavior ())#getWaypoint ())#visit ((self#associatedAdvancedRTSGameLayer)));
                         ignore (((self#associatedAdvancedRTSGameLayer)#getCaptionAnimationHelper ())#update (unitWaypointStrings#aLL_VISITED_SHORT, basicColorFactory#gREEN));
                         (self#removeWaypoint ((Obj.magic (self#currentTargetLayerInterfaceP)), unitWaypointStrings#aLL_VISITED))
                     end
                 end else if (((self#currentTargetLayerInterfaceP) == (Obj.magic 0)) || (self#waypointOverridesAttacking)) then begin
-                    let list : BasicArrayList.basicArrayList ref = ref (((((!targetLayer#getWaypointBehavior ())#getWaypoint ())#getPathsListFromCacheOnly (!geographicMapCellPosition)) :> BasicArrayList.basicArrayList)) in ();
+                    let list : BasicArrayList.basicArrayList ref = ref ((((((!targetLayer)#getWaypointBehavior ())#getWaypoint ())#getPathsListFromCacheOnly (!geographicMapCellPosition)) :> BasicArrayList.basicArrayList)) in ();
                     ignore (self#setWaypointPathsList (!list));
                     if ((self#waypointPathsListP) == (Obj.magic 0)) then begin
                         waitingOnWaypointPath <- true;
@@ -336,23 +336,23 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
             let beyondMidPoint : bool ref = ref (true) in ();
             if ((Obj.repr ((Obj.magic geographicMapCellPosition)#getColumn ())) == (Obj.repr (afterNextUnvisitedPathGeographicMapCellPosition#getColumn ()))) then begin
                 ()
-            end else if ((!point#getX ()) < (!afterNextPoint#getX ())) then begin
-                if ((((Obj.magic !unitLayer)#getXP ()) + ((Obj.magic !unitLayer)#getHalfWidth ())) < (!point#getX ())) then begin
+            end else if (((!point)#getX ()) < ((!afterNextPoint)#getX ())) then begin
+                if ((((Obj.magic (!unitLayer))#getXP ()) + ((Obj.magic (!unitLayer))#getHalfWidth ())) < ((!point)#getX ())) then begin
                     beyondMidPoint := false
                 end
             end else begin
-                if ((((Obj.magic !unitLayer)#getXP ()) + ((Obj.magic !unitLayer)#getHalfWidth ())) > (!point#getX ())) then begin
+                if ((((Obj.magic (!unitLayer))#getXP ()) + ((Obj.magic (!unitLayer))#getHalfWidth ())) > ((!point)#getX ())) then begin
                     beyondMidPoint := false
                 end
             end;
             if ((Obj.repr ((Obj.magic geographicMapCellPosition)#getRow ())) == (Obj.repr (afterNextUnvisitedPathGeographicMapCellPosition#getRow ()))) then begin
                 ()
-            end else if ((!point#getY ()) < (!afterNextPoint#getY ())) then begin
-                if ((((Obj.magic !unitLayer)#getYP ()) + ((Obj.magic !unitLayer)#getHalfHeight ())) < (!point#getY ())) then begin
+            end else if (((!point)#getY ()) < ((!afterNextPoint)#getY ())) then begin
+                if ((((Obj.magic (!unitLayer))#getYP ()) + ((Obj.magic (!unitLayer))#getHalfHeight ())) < ((!point)#getY ())) then begin
                     beyondMidPoint := false
                 end
             end else begin
-                if ((((Obj.magic !unitLayer)#getYP ()) + ((Obj.magic !unitLayer)#getHalfHeight ())) > (!point#getY ())) then begin
+                if ((((Obj.magic (!unitLayer))#getYP ()) + ((Obj.magic (!unitLayer))#getHalfHeight ())) > ((!point)#getY ())) then begin
                     beyondMidPoint := false
                 end
             end;
@@ -370,7 +370,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         targetWithoutCachedPathLayerInterface <- (CollidableDestroyableDamageableLayer.getNullInstance ());
         for index = (((self#getPossibleTargetList ())#size ()) - 1) downto 0 do
             let layerInterface : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic ((self#getPossibleTargetList ())#get (index))) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
-            if (!layerInterface#isDestroyed ()) then begin
+            if ((!layerInterface)#isDestroyed ()) then begin
                 ignore ((self#getPossibleTargetList ())#remove (!layerInterface))
             end else begin
                 (self#onEnemyMovement (!layerInterface))
@@ -400,8 +400,8 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
             if (self#isTrackingWaypoint ()) then begin
                 (self#updateCurrentPathGeographicMapCellPosition ());
                 let point : GPoint.gPoint ref = ref (((nextUnvisitedPathGeographicMapCellPosition#getMidPoint ()) :> GPoint.gPoint)) in ();
-                dx := ((((self#associatedAdvancedRTSGameLayer)#getXP ()) + ((self#associatedAdvancedRTSGameLayer)#getHalfWidth ())) - (!point#getX ()));
-                dy := ((((self#associatedAdvancedRTSGameLayer)#getYP ()) + ((self#associatedAdvancedRTSGameLayer)#getHalfHeight ())) - (!point#getY ()));
+                dx := ((((self#associatedAdvancedRTSGameLayer)#getXP ()) + ((self#associatedAdvancedRTSGameLayer)#getHalfWidth ())) - ((!point)#getX ()));
+                dy := ((((self#associatedAdvancedRTSGameLayer)#getYP ()) + ((self#associatedAdvancedRTSGameLayer)#getHalfHeight ())) - ((!point)#getY ()));
                 ignore ((self#associatedAdvancedRTSGameLayer)#waypoint2LogHelperP#processTargeting ((self#associatedAdvancedRTSGameLayer), !dx, !dy))
             end else begin
                 ignore ((self#associatedAdvancedRTSGameLayer)#waypoint2LogHelperP#processTargetingNonWayPoint ((self#associatedAdvancedRTSGameLayer), !dx, !dy));
@@ -493,12 +493,12 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         try
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#targetList) :> BasicArrayList.basicArrayList)) in ();
-        if ((!list#size ()) = 0) then begin
+        if (((!list)#size ()) = 0) then begin
             raise (Java_return (Obj.repr (true)))
         end;
-        for index = ((!list#size ()) - 1) downto 0 do
-            let layerInterface : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic (!list#get (index))) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
-            if (!layerInterface#isWaypointListEmptyOrOnlyTargets ()) then begin
+        for index = (((!list)#size ()) - 1) downto 0 do
+            let layerInterface : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic ((!list)#get (index))) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
+            if ((!layerInterface)#isWaypointListEmptyOrOnlyTargets ()) then begin
                 raise (Java_return (Obj.repr (false)))
             end
         done;
@@ -525,15 +525,15 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if ((Obj.repr (self#currentTargetLayerInterfaceP)) != (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ()))) then begin
-            ignore (!stringBuffer#append (tARGET_LAYER));
-            ignore (!stringBuffer#append ((self#commonSeps)#sPACE));
-            ignore (!stringBuffer#append (((self#currentTargetLayerInterfaceP)#getName ())));
-            ignore (!stringBuffer#append (" with "));
-            ignore (!stringBuffer#append (tARGET_DISTANCE));
-            ignore (!stringBuffer#append ((self#commonSeps)#sPACE));
-            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((self#getCurrentTargetDistance ()))))))
+            ignore ((!stringBuffer)#append (tARGET_LAYER));
+            ignore ((!stringBuffer)#append ((self#commonSeps)#sPACE));
+            ignore ((!stringBuffer)#append (((self#currentTargetLayerInterfaceP)#getName ())));
+            ignore ((!stringBuffer)#append (" with "));
+            ignore ((!stringBuffer)#append (tARGET_DISTANCE));
+            ignore ((!stringBuffer)#append ((self#commonSeps)#sPACE));
+            ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr ((self#getCurrentTargetDistance ()))))))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

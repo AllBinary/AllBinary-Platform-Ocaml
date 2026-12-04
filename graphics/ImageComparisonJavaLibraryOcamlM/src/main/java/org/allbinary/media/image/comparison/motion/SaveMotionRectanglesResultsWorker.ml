@@ -82,14 +82,14 @@ class saveMotionRectanglesResultsWorker () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
-            ignore (!timeHelper#setStartTimeTNT ());
+            ignore ((!timeHelper)#setStartTimeTNT ());
             let motionRectanglesResultsEvent : MotionRectanglesResultsEvent.motionRectanglesResultsEvent ref = ref (((Obj.magic ((self#getMotionRectanglesVector ())#get (0))) :> MotionRectanglesResultsEvent.motionRectanglesResultsEvent)) in ();
-            let motionRectangles : MotionRectangles.motionRectangles ref = ref (((!motionRectanglesResultsEvent#getMotionRectangles ()) :> MotionRectangles.motionRectangles)) in ();
-            ignore ((new MotionRectanglesImageInputOutput.motionRectanglesImageInputOutput ())#save (!motionRectangles, (!motionRectanglesResultsEvent#getFrame ())));
+            let motionRectangles : MotionRectangles.motionRectangles ref = ref ((((!motionRectanglesResultsEvent)#getMotionRectangles ()) :> MotionRectangles.motionRectangles)) in ();
+            ignore ((new MotionRectanglesImageInputOutput.motionRectanglesImageInputOutput ())#save_j2 (!motionRectangles, ((!motionRectanglesResultsEvent)#getFrame ())));
             ignore ((self#getMotionRectanglesVector ())#remove (!motionRectangles));
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr (((!timeHelper)#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end

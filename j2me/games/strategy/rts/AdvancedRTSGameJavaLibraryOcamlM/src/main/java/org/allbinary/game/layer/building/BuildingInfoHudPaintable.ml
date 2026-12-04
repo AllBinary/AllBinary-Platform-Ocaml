@@ -72,7 +72,7 @@ class buildingInfoHudPaintable () =
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         let totalLength : int ref = ref (((String.length hEALTH) + ((MathUtil.getInstance ())#getTotalDigits (currentHealth)))) in ();
         ignore (maxHealthHud#setX (((self#textX) + (MyFontProcessor.defaultStringWidth ((Obj.magic !font), !totalLength)))));
-        (self#set_myFontProcessor) ((MyFontProcessor.getInstance ()))
+        (self#set_myFontProcessor) (Obj.magic ((MyFontProcessor.getInstance ())))
         end [@@warning "-7-20"]
     
 
@@ -103,14 +103,14 @@ class buildingInfoHudPaintable () =
     method updateSelectionInfo () : unit =
         begin
         let buildingLayer : Obj.t ref = ref ((Obj.repr (Obj.magic rtsLayer))) in ();
-        ignore (self#setName (((Obj.magic !buildingLayer)#getName ())));
-        ignore (self#setAnimationInterface (((Obj.magic !buildingLayer)#getVerticleBuildAnimationInterface ())));
-        ignore (productivityHud#set (((Obj.magic !buildingLayer)#getProductivity ())));
-        ignore (efficiencyHud#set ((((Obj.magic !buildingLayer)#getEfficiency ()) / 100)));
-        currentHealth <- (((Obj.magic !buildingLayer)#getHealthInterface ())#getHealth ());
+        ignore (self#setName (((Obj.magic (!buildingLayer))#getName ())));
+        ignore (self#setAnimationInterface (((Obj.magic (!buildingLayer))#getVerticleBuildAnimationInterface ())));
+        ignore (productivityHud#set (((Obj.magic (!buildingLayer))#getProductivity ())));
+        ignore (efficiencyHud#set ((((Obj.magic (!buildingLayer))#getEfficiency ()) / 100)));
+        currentHealth <- (((Obj.magic (!buildingLayer))#getHealthInterface ())#getHealth ());
         ignore (healthHud#set (currentHealth));
-        (self#set_myFontProcessor) ((self#updateMyFontProcessor));
-        ignore (maxHealthHud#set ((((Obj.magic !buildingLayer)#getHealthInterface ())#getMaxHealth ())))
+        (self#set_myFontProcessor) (Obj.magic ((self#updateMyFontProcessor)));
+        ignore (maxHealthHud#set ((((Obj.magic (!buildingLayer))#getHealthInterface ())#getMaxHealth ())))
         end [@@warning "-7"]
     
 
@@ -132,10 +132,10 @@ class buildingInfoHudPaintable () =
         currentHealth <- 0;
         ();
         let numberStringHudFactory : NumberStringHudFactory.numberStringHudFactory ref = ref (((NumberStringHudFactory.getInstance ()) :> NumberStringHudFactory.numberStringHudFactory)) in ();
-        let productivityHud_arg : NumberStringHud.numberStringHud ref = ref ((!numberStringHudFactory#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
-        let efficiencyHud_arg : NumberStringHud.numberStringHud ref = ref ((!numberStringHudFactory#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
-        let healthHud_arg : NumberStringHud.numberStringHud ref = ref ((!numberStringHudFactory#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
-        let maxHealthHud_arg : NumberStringHud.numberStringHud ref = ref ((!numberStringHudFactory#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
+        let productivityHud_arg : NumberStringHud.numberStringHud ref = ref (((!numberStringHudFactory)#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
+        let efficiencyHud_arg : NumberStringHud.numberStringHud ref = ref (((!numberStringHudFactory)#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
+        let healthHud_arg : NumberStringHud.numberStringHud ref = ref (((!numberStringHudFactory)#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
+        let maxHealthHud_arg : NumberStringHud.numberStringHud ref = ref (((!numberStringHudFactory)#nULL_NUMBER_STRING_HUD :> NumberStringHud.numberStringHud)) in ();
         (try
             let basicHudFactory : BasicHudFactory.basicHudFactory ref = ref (((BasicHudFactory.getInstance ()) :> BasicHudFactory.basicHudFactory)) in ();
             let basicColor : BasicColor.basicColor ref = ref (((self#getBasicColorP ()) :> BasicColor.basicColor)) in ();
@@ -145,9 +145,9 @@ class buildingInfoHudPaintable () =
             efficiencyHud_arg := ((new BuildingNumberHud.buildingNumberHud ("Efficiency:", 999, !basicHudFactory, !basicColor, !textX, !y, 2, 0, false)) :> NumberStringHud.numberStringHud);
             healthHud_arg := ((new BuildingNumberHud.buildingNumberHud (hEALTH, 99999, !basicHudFactory, !basicColor, !textX, !y, 3, 0, true)) :> NumberStringHud.numberStringHud);
             maxHealthHud_arg := ((new BuildingNumberHud.buildingNumberHud ("/ ", 99999, !basicHudFactory, !basicColor, !textX, !y, 3, ((String.length hEALTH) + 1), false)) :> NumberStringHud.numberStringHud)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end);
         productivityHud <- !productivityHud_arg;
         efficiencyHud <- !efficiencyHud_arg;

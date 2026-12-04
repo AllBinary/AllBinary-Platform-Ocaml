@@ -22,33 +22,33 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class scrollOverXImmediateYStopAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class scrollOverXImmediateYStopAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput)
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg)
     
     
 
     method processAI : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let x : int ref = ref ((!ownerLayerInterface#getXP ())) in ();
-        let y : int ref = ref ((!ownerLayerInterface#getYP ())) in ();
-        let x2 : int ref = ref ((!ownerLayerInterface#getX2 ())) in ();
-        let y2 : int ref = ref ((!ownerLayerInterface#getY2 ())) in ();
-        let width : int ref = ref ((!ownerLayerInterface#getWidth ())) in ();
-        let height : int ref = ref ((!ownerLayerInterface#getHeight ())) in ();
+        let x : int ref = ref (((!ownerLayerInterface)#getXP ())) in ();
+        let y : int ref = ref (((!ownerLayerInterface)#getYP ())) in ();
+        let x2 : int ref = ref (((!ownerLayerInterface)#getX2 ())) in ();
+        let y2 : int ref = ref (((!ownerLayerInterface)#getY2 ())) in ();
+        let width : int ref = ref (((!ownerLayerInterface)#getWidth ())) in ();
+        let height : int ref = ref (((!ownerLayerInterface)#getHeight ())) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        if (!x2 > (!displayInfo#getLastWidth ())) then begin
-            ignore (!ownerLayerInterface#setPosition (0, !y, (!ownerLayerInterface#getZP ())))
+        if (!x2 > ((!displayInfo)#getLastWidth ())) then begin
+            ignore ((!ownerLayerInterface)#setPosition (0, !y, ((!ownerLayerInterface)#getZP ())))
         end;
-        if (!y2 > (!displayInfo#getLastHeight ())) then begin
-            ignore (!ownerLayerInterface#setPosition (!x, ((!displayInfo#getLastHeight ()) - !height), (!ownerLayerInterface#getZP ())))
+        if (!y2 > ((!displayInfo)#getLastHeight ())) then begin
+            ignore ((!ownerLayerInterface)#setPosition (!x, (((!displayInfo)#getLastHeight ()) - !height), ((!ownerLayerInterface)#getZP ())))
         end;
         if (!x < 0) then begin
-            ignore (!ownerLayerInterface#setPosition (((!displayInfo#getLastWidth ()) - !width), !y, (!ownerLayerInterface#getZP ())))
+            ignore ((!ownerLayerInterface)#setPosition ((((!displayInfo)#getLastWidth ()) - !width), !y, ((!ownerLayerInterface)#getZP ())))
         end;
         if (!y < 0) then begin
-            ignore (!ownerLayerInterface#setPosition (!x, 0, (!ownerLayerInterface#getZP ())))
+            ignore ((!ownerLayerInterface)#setPosition (!x, 0, ((!ownerLayerInterface)#getZP ())))
         end
         end [@@warning "-7-20"]
 

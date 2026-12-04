@@ -102,12 +102,12 @@ class highScores ((name_arg : string), (heading_arg : string), (columnTwoHeading
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("HighScores: "));
-        ignore (!stringBuffer#append (heading));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#tOTAL_LABEL));
-        ignore (!stringBuffer#appendint ((orderedHighScoresList#size ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("HighScores: "));
+        ignore ((!stringBuffer)#append (heading));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#tOTAL_LABEL));
+        ignore ((!stringBuffer)#appendint ((orderedHighScoresList#size ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

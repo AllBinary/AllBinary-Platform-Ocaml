@@ -37,7 +37,7 @@ class inputAutomationGenericModuleServiceFactory () =
             let inputAutomationModuleInterfaceArray : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
             !inputAutomationModuleInterfaceArray.(0) <- ((new GenericModuleFactory.genericModuleFactory ()) :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface);
             ignore (self#setInputAutomationModuleInterfaceArray (!inputAutomationModuleInterfaceArray))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))
         end)
       end

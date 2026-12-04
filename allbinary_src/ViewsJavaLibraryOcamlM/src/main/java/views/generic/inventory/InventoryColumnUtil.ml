@@ -41,12 +41,12 @@ class inventoryColumnUtil () =
         ignore ((Obj.magic logUtil)#putF (("Start Category: " ^ category), (Obj.magic self), "getKeywords"));
         let keywords : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let vectorOfHashMaps : BasicArrayList.basicArrayList ref = ref ((((Obj.magic inventoryEntity)#getAllRows ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vectorOfHashMaps#size ())) in ();
+        let size : int ref = ref (((!vectorOfHashMaps)#size ())) in ();
         for index = 0 to !size - 1 do
-            let hashMap : java_hash_map ref = ref (((Obj.magic (!vectorOfHashMaps#get (index))) :> java_hash_map)) in ();
-            let categoryName : string ref = ref ((Obj.magic (!hashMap#get (basicItemData#cATEGORY)))) in ();
-            if ((not ((StringValidationUtil.getInstance ())#isEmpty (!categoryName))) && (String.starts_with ~prefix:(category) !categoryName)) then begin
-                ignore (!keywords#add ((!hashMap#get (column))))
+            let hashMap : java_hash_map ref = ref (((Obj.magic ((!vectorOfHashMaps)#get (index))) :> java_hash_map)) in ();
+            let categoryName : string ref = ref ((Obj.magic ((!hashMap)#get (basicItemData#cATEGORY)))) in ();
+            if ((not ((StringValidationUtil.getInstance ())#isEmpty (!categoryName))) && (String.starts_with ~prefix:(category) (!categoryName))) then begin
+                ignore ((!keywords)#add (((!hashMap)#get (column))))
             end
         done;
         (Obj.magic (!keywords))

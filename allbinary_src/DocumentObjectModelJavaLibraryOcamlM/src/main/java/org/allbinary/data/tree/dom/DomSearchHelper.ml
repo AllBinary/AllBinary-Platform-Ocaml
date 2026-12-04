@@ -30,7 +30,7 @@ let getNodeNoThrow : 'any2 'return. string * 'any2 -> 'return = fun ((nodeName :
         let numberOfNodes : int ref = ref (((Obj.magic nodeList)#getLength ())) in ();
         for index = 0 to !numberOfNodes - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            if ((((Obj.magic !node)#getNodeName ())#compareTo (nodeName)) == 0) then begin
+            if ((((Obj.magic (!node))#getNodeName ())#compareTo (nodeName)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
         done;
@@ -45,8 +45,8 @@ and getAllNodesNoThrow : 'any2 'return. string * 'any2 -> 'return = fun ((nodeNa
         let numberOfNodes : int ref = ref (((Obj.magic nodeList)#getLength ())) in ();
         for index = 0 to !numberOfNodes - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            if ((((Obj.magic !node)#getNodeName ())#compareTo (nodeName)) == 0) then begin
-                ignore (!nodeVector#add ((Obj.magic !node)))
+            if ((((Obj.magic (!node))#getNodeName ())#compareTo (nodeName)) == 0) then begin
+                ignore ((!nodeVector)#add ((Obj.magic !node)))
             end
         done;
         (Obj.magic (!nodeVector))
@@ -83,7 +83,7 @@ and getChildNodeList : 'any2 'return. string * 'any2 -> 'return = fun ((nodeName
         let nodeList = Obj.repr nodeList in
         begin
         let node : Obj.t ref = ref ((Obj.repr (getNode (nodeName, (Obj.magic nodeList))))) in ();
-        (Obj.magic (((Obj.magic !node)#getChildNodes ())))
+        (Obj.magic (((Obj.magic (!node))#getChildNodes ())))
         end [@@warning "-20"]
 
 and getAllNodes : 'any2 'return. string * 'any2 -> 'return = fun ((nodeName : string), nodeList) ->

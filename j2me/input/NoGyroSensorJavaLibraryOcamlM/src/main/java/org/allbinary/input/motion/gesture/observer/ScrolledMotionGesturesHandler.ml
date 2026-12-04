@@ -32,7 +32,7 @@ class scrolledMotionGesturesHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let baseMotionGestureEventListener : BaseMotionGestureEventListener.baseMotionGestureEventListener ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> BaseMotionGestureEventListener.baseMotionGestureEventListener)) in ();
-        ignore (!baseMotionGestureEventListener#onScrolledMotionGestureEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!baseMotionGestureEventListener)#onScrolledMotionGestureEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

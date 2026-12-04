@@ -24,19 +24,19 @@ open Allbinary_java [@@warning "-33"]
 let viewAll ((myClass : string), (lineBreak : string)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let method_ : Obj.t ref = ref ((Obj.repr (myClass#getMethods ()))) in ();
-        ignore (!stringBuffer#append ("Methods: "));
-        ignore (!stringBuffer#append (lineBreak));
-        for index = 0 to (Array.length (Obj.magic !method_)) - 1 do
-            ignore (!stringBuffer#append ((((Obj.magic !method_).(index)#getReturnType ())#getName ())));
-            ignore (!stringBuffer#append (" "));
-            ignore (!stringBuffer#append (((Obj.magic !method_).(index)#getName ())));
-            ignore (!stringBuffer#append ("("));
+        let method_ : Obj.t ref = ref ((Obj.repr [||])) in ();
+        ignore ((!stringBuffer)#append ("Methods: "));
+        ignore ((!stringBuffer)#append (lineBreak));
+        for index = 0 to (Array.length (Obj.magic (!method_))) - 1 do
+            ignore ((!stringBuffer)#append ((((Obj.magic !method_).(index)#getReturnType ())#getName ())));
+            ignore ((!stringBuffer)#append (" "));
+            ignore ((!stringBuffer)#append (((Obj.magic !method_).(index)#getName ())));
+            ignore ((!stringBuffer)#append ("("));
             ignore (ParamsUtil.viewParams (((Obj.magic !method_).(index)#getParameterTypes ())));
-            ignore (!stringBuffer#append (")"));
-            ignore (!stringBuffer#append (lineBreak))
+            ignore ((!stringBuffer)#append (")"));
+            ignore ((!stringBuffer)#append (lineBreak))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 let () = java_register_static "MethodUtil.viewAll" (fun arguments -> Obj.repr (viewAll (Obj.obj arguments)))

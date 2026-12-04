@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.graphics.color.BasicColorFactory *)
 
-class colorLessVectorAnimation ((currentPoints : int array array array), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class colorLessVectorAnimation ((currentPoints_arg : int array array array), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit VectorAnimation.vectorAnimation (currentPoints, (BasicColorFactory.getInstance ())#wHITE, animationBehavior)
+    inherit VectorAnimation.vectorAnimation (currentPoints_arg, (BasicColorFactory.getInstance ())#wHITE, animationBehavior)
     
     
 

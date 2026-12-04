@@ -50,7 +50,7 @@ class groupFactory () =
     method getNextGroupByName : 'return. string -> 'return = fun ((name : string)) ->
         begin
         let group : Group.group ref = ref (((self#getNextGroup ()) :> Group.group)) in ();
-        ignore (!group#setName (name));
+        ignore ((!group)#setName (name));
         (Obj.magic (!group))
         end
     
@@ -65,12 +65,12 @@ class groupFactory () =
         let size : int ref = ref ((list#size ())) in ();
         let name : string ref = ref ("") in ();
         while (!size < groups) do
-            name := !stringUtil#eMPTY_STRING;
+            name := (!stringUtil)#eMPTY_STRING;
             if (!size < (Array.length nameArray)) then begin
                 name := nameArray.(!size)
             end else begin
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                name := (java_string_of (Obj.repr ((!stringMaker#append (!tEAM))#appendint (!size))))
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                name := (java_string_of (Obj.repr (((!stringMaker)#append (!tEAM))#appendint (!size))))
             end;
             ignore (list#add ((new Group.group (!name, ((!size + 3))))));
             size := !size + 1

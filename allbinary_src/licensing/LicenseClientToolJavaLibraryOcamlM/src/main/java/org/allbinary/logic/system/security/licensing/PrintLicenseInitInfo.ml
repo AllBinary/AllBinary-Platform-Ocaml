@@ -35,10 +35,10 @@ class printLicenseInitInfo ((_options : string array)) =
         try
         begin
         let licenseInitInfoUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))) in ();
-        if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile (((Obj.magic !licenseInitInfoUtil)#getFilePath ()))) then begin
-            raise (Java_return (Obj.repr (((Obj.magic !licenseInitInfoUtil)#read ()))))
+        if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile (((Obj.magic (!licenseInitInfoUtil))#getFilePath ()))) then begin
+            raise (Java_return (Obj.repr (((Obj.magic (!licenseInitInfoUtil))#read ()))))
         end else begin
-            (print_endline (java_string_of (Obj.repr (("No Licence File at: " ^ java_string_of (Obj.repr (((Obj.magic !licenseInitInfoUtil)#getFilePath ()))))))));
+            (print_endline (java_string_of (Obj.repr (("No Licence File at: " ^ java_string_of (Obj.repr (((Obj.magic (!licenseInitInfoUtil))#getFilePath ()))))))));
             raise (Java_return (Obj.repr ((Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))))
         end
         end
@@ -49,13 +49,13 @@ class printLicenseInitInfo ((_options : string array)) =
         begin
         (try
             let licenseInitInfo : Obj.t ref = ref ((Obj.repr (self#getLicenseInitInfo ()))) in ();
-            (print_endline (java_string_of (Obj.repr (("License ID: " ^ java_string_of (Obj.repr (((Obj.magic !licenseInitInfo)#getLicenseId ()))))))));
-            let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic !licenseInitInfo)#getServerList ()) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!list#size ())) in ();
+            (print_endline (java_string_of (Obj.repr (("License ID: " ^ java_string_of (Obj.repr (((Obj.magic (!licenseInitInfo))#getLicenseId ()))))))));
+            let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!licenseInitInfo))#getServerList ()) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref (((!list)#size ())) in ();
             for index = 0 to !size - 1 do
-                (print_endline (java_string_of (Obj.repr (("Lic Serv: " ^ java_string_of (Obj.repr ((!list#get (index)))))))))
+                (print_endline (java_string_of (Obj.repr (("Lic Serv: " ^ java_string_of (Obj.repr (((!list)#get (index)))))))))
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_string (java_string_of (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))));
             ignore (prerr_endline (Printexc.to_string e))
         end)
@@ -72,7 +72,7 @@ let () = java_register_constructor "PrintLicenseInitInfo" (fun arguments -> Obj.
 let main ((args : string array)) : unit =
         begin
         let initInfo : Obj.t ref = ref ((Obj.repr (new printLicenseInitInfo (args)))) in ();
-        ignore ((Obj.magic !initInfo)#printInitInfo ())
+        ignore ((Obj.magic (!initInfo))#printInitInfo ())
         end
 let () = java_register_static "PrintLicenseInitInfo.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
 

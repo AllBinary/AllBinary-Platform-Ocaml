@@ -34,10 +34,10 @@ class ftpConfigurationMapping ((ftpConfigurationInterface_arg : FtpConfiguration
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((FtpConfigurationData.get_sERVER ()), (ftpConfigurationInterface#getServer ())));
-        ignore (!hashMap#put ((FtpConfigurationData.get_uSERNAME ()), (ftpConfigurationInterface#getUserName ())));
-        ignore (!hashMap#put ((FtpConfigurationData.get_pASSWORD ()), (ftpConfigurationInterface#getPassword ())));
-        ignore (!hashMap#put ((FtpConfigurationData.get_pATH ()), (ftpConfigurationInterface#getPath ())));
+        ignore ((!hashMap)#put ((FtpConfigurationData.get_sERVER ()), (ftpConfigurationInterface#getServer ())));
+        ignore ((!hashMap)#put ((FtpConfigurationData.get_uSERNAME ()), (ftpConfigurationInterface#getUserName ())));
+        ignore ((!hashMap)#put ((FtpConfigurationData.get_pASSWORD ()), (ftpConfigurationInterface#getPassword ())));
+        ignore ((!hashMap)#put ((FtpConfigurationData.get_pATH ()), (ftpConfigurationInterface#getPath ())));
         (!hashMap :> java_hash_map)
         end
     
@@ -51,10 +51,10 @@ class ftpConfigurationMapping ((ftpConfigurationInterface_arg : FtpConfiguration
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!vector#add ((ftpConfigurationInterface#getServer ())));
-        ignore (!vector#add ((ftpConfigurationInterface#getUserName ())));
-        ignore (!vector#add ((ftpConfigurationInterface#getPassword ())));
-        ignore (!vector#add ((ftpConfigurationInterface#getPath ())));
+        ignore ((!vector)#add ((ftpConfigurationInterface#getServer ())));
+        ignore ((!vector)#add ((ftpConfigurationInterface#getUserName ())));
+        ignore ((!vector)#add ((ftpConfigurationInterface#getPassword ())));
+        ignore ((!vector)#add ((ftpConfigurationInterface#getPath ())));
         (Obj.magic (!vector))
         end
 

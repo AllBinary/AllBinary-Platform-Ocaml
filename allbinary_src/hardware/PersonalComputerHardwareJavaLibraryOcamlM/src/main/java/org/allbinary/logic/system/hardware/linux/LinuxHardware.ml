@@ -109,7 +109,7 @@ class linuxHardware () =
         let lineNumberReader : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         (try
             (self#init_j2 ((Obj.magic !lineNumberReader), filePath))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                 ignore ((Obj.magic logUtil)#put (("Hardware Data: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;
@@ -124,7 +124,7 @@ class linuxHardware () =
         begin
         Fun.protect ~finally:(fun () -> 
             if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !lineNumberReader)#close ())
+                ignore ((Obj.magic (!lineNumberReader))#close ())
             end
         ) (fun () -> (try
             componentInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
@@ -143,9 +143,9 @@ class linuxHardware () =
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
             if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
                 let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
-                if (not (!fileVector#isEmpty ())) then begin
-                    let file : Obj.t ref = ref ((Obj.repr (Obj.magic (!fileVector#get (0))))) in ();
-                    lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic !file)#getPath ())))))))
+                if (not ((!fileVector)#isEmpty ())) then begin
+                    let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((!fileVector)#get (0))))) in ();
+                    lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
                 end;
                 if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
                     raise (Failure ("No Linux File Data"))
@@ -155,31 +155,31 @@ class linuxHardware () =
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ("PCI File Found", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
-                let nextLine : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
+                let nextLine : string ref = ref (((Obj.magic (!lineNumberReader))#readLine ())) in ();
                 (try while (!nextLine <> (Obj.magic 0)) do
                     if (self#isNextHardware (!nextLine)) then begin
                         raise Java_break
                     end;
-                    nextLine := ((Obj.magic !lineNumberReader)#readLine ())
+                    nextLine := ((Obj.magic (!lineNumberReader))#readLine ())
                 done with Java_break -> ());
                 while (self#isNextHardware (!nextLine)) do
                     let componentData : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                         ignore ((Obj.magic logUtil)#putF (("Found Hardware Device: " ^ java_string_of (Obj.repr ((componentInterfaceVector#size ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
                     end;
-                    ignore (!componentData#append (!nextLine));
-                    ignore (!componentData#append ((CommonSeps.getInstance ())#nEW_LINE));
-                    nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+                    ignore ((!componentData)#append (!nextLine));
+                    ignore ((!componentData)#append ((CommonSeps.getInstance ())#nEW_LINE));
+                    nextLine := ((Obj.magic (!lineNumberReader))#readLine ());
                     let componentType : string ref = ref (((PCComponentFactory.getInstance ())#getComponentType (!nextLine))) in ();
                     (try while true do
-                        ignore (!componentData#append (!nextLine));
-                        ignore (!componentData#append ((CommonSeps.getInstance ())#nEW_LINE));
-                        nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+                        ignore ((!componentData)#append (!nextLine));
+                        ignore ((!componentData)#append ((CommonSeps.getInstance ())#nEW_LINE));
+                        nextLine := ((Obj.magic (!lineNumberReader))#readLine ());
                         if ((!nextLine = (Obj.magic 0)) || (self#isNextHardware (!nextLine))) then begin
                             raise Java_break
                         end
                     done with Java_break -> ());
-                    let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref ((((PCComponentFactory.getInstance ())#getInstance (!componentType, (java_string_of (Obj.repr !componentData)))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
+                    let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref ((((PCComponentFactory.getInstance ())#getInstance (!componentType, (java_string_of (Obj.repr (!componentData))))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
                     if (!componentInterface != (Obj.magic 0)) then begin
                         ignore (componentInterfaceVector#add (!componentInterface))
                     end
@@ -189,7 +189,7 @@ class linuxHardware () =
                     ignore ((Obj.magic logUtil)#putF ("Could not load PCI File", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end
             end;
-            ignore ((Obj.magic !lineNumberReader)#close ())
+            ignore ((Obj.magic (!lineNumberReader))#close ())
         with exception_value -> raise exception_value))
         end [@@warning "-20"]
 
@@ -199,7 +199,7 @@ class linuxHardware () =
         begin
         Fun.protect ~finally:(fun () -> 
             if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !lineNumberReader)#close ())
+                ignore ((Obj.magic (!lineNumberReader))#close ())
             end
         ) (fun () -> (try
             componentInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
@@ -218,9 +218,9 @@ class linuxHardware () =
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
             if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
                 let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
-                if (not (!fileVector#isEmpty ())) then begin
-                    let file : Obj.t ref = ref ((Obj.repr (Obj.magic (!fileVector#get (0))))) in ();
-                    lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic !file)#getPath ())))))))
+                if (not ((!fileVector)#isEmpty ())) then begin
+                    let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((!fileVector)#get (0))))) in ();
+                    lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
                 end;
                 if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
                     raise (Failure ("No Linux File Data"))
@@ -230,31 +230,31 @@ class linuxHardware () =
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ("PCI File Found", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
-                let nextLine : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
+                let nextLine : string ref = ref (((Obj.magic (!lineNumberReader))#readLine ())) in ();
                 (try while (!nextLine <> (Obj.magic 0)) do
                     if (self#isNextHardware (!nextLine)) then begin
                         raise Java_break
                     end;
-                    nextLine := ((Obj.magic !lineNumberReader)#readLine ())
+                    nextLine := ((Obj.magic (!lineNumberReader))#readLine ())
                 done with Java_break -> ());
                 while (self#isNextHardware (!nextLine)) do
                     let componentData : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                         ignore ((Obj.magic logUtil)#putF (("Found Hardware Device: " ^ java_string_of (Obj.repr ((componentInterfaceVector#size ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
                     end;
-                    ignore (!componentData#append (!nextLine));
-                    ignore (!componentData#append ((CommonSeps.getInstance ())#nEW_LINE));
-                    nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+                    ignore ((!componentData)#append (!nextLine));
+                    ignore ((!componentData)#append ((CommonSeps.getInstance ())#nEW_LINE));
+                    nextLine := ((Obj.magic (!lineNumberReader))#readLine ());
                     let componentType : string ref = ref (((PCComponentFactory.getInstance ())#getComponentType (!nextLine))) in ();
                     (try while true do
-                        ignore (!componentData#append (!nextLine));
-                        ignore (!componentData#append ((CommonSeps.getInstance ())#nEW_LINE));
-                        nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+                        ignore ((!componentData)#append (!nextLine));
+                        ignore ((!componentData)#append ((CommonSeps.getInstance ())#nEW_LINE));
+                        nextLine := ((Obj.magic (!lineNumberReader))#readLine ());
                         if ((!nextLine = (Obj.magic 0)) || (self#isNextHardware (!nextLine))) then begin
                             raise Java_break
                         end
                     done with Java_break -> ());
-                    let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref ((((PCComponentFactory.getInstance ())#getInstance (!componentType, (java_string_of (Obj.repr !componentData)))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
+                    let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref ((((PCComponentFactory.getInstance ())#getInstance (!componentType, (java_string_of (Obj.repr (!componentData))))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
                     if (!componentInterface != (Obj.magic 0)) then begin
                         ignore (componentInterfaceVector#add (!componentInterface))
                     end
@@ -264,7 +264,7 @@ class linuxHardware () =
                     ignore ((Obj.magic logUtil)#putF ("Could not load PCI File", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end
             end;
-            ignore ((Obj.magic !lineNumberReader)#close ())
+            ignore ((Obj.magic (!lineNumberReader))#close ())
         with exception_value -> raise exception_value))
         end [@@warning "-20"]
     
@@ -347,13 +347,13 @@ class linuxHardware () =
         let size : int ref = ref ((componentInterfaceVector#size ())) in ();
         for index = 0 to !size - 1 do
             let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref (((Obj.magic (componentInterfaceVector#get (index))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
-            ignore (!hardwareBuffer#append ("Component "));
-            ignore (!hardwareBuffer#appendint (index));
-            ignore (!hardwareBuffer#append (": \n"));
-            ignore (!hardwareBuffer#append ((java_string_of (Obj.repr !componentInterface))));
-            ignore (!hardwareBuffer#append ((CommonSeps.getInstance ())#nEW_LINE))
+            ignore ((!hardwareBuffer)#append ("Component "));
+            ignore ((!hardwareBuffer)#appendint (index));
+            ignore ((!hardwareBuffer)#append (": \n"));
+            ignore ((!hardwareBuffer)#append ((java_string_of (Obj.repr (!componentInterface)))));
+            ignore ((!hardwareBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE))
         done;
-        (java_string_of (Obj.repr !hardwareBuffer))
+        (java_string_of (Obj.repr (!hardwareBuffer)))
         end
     
 
@@ -416,6 +416,10 @@ class linuxHardware () =
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_linuxHardware_1 (jself : Obj.t) ((path : string)) : unit =
+  let self : linuxHardware = Obj.magic jself in
+        (self#init_j1 (path));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "LinuxHardware" (fun arguments -> Obj.repr (new linuxHardware (Obj.obj arguments)))
 let rec new_linuxHardware_1 ((path : string)) =
   let self = new linuxHardware () in

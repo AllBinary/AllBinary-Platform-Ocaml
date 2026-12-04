@@ -53,13 +53,13 @@ and getInstance_j1 : 'any1 'return. 'any1 -> 'return = fun (os) ->
         begin
         (try
             let operatingSystems : OperatingSystems.operatingSystems ref = ref (((OperatingSystems.getInstance ()) :> OperatingSystems.operatingSystems)) in ();
-            if ((String.compare ((Obj.magic os)#getName ()) (!operatingSystems#lINUX)) == 0) then begin
+            if ((String.compare ((Obj.magic os)#getName ()) ((!operatingSystems)#lINUX)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "LinuxHardware" (Obj.repr ())))))))
-            end else if ((java_string_index_of ((Obj.magic os)#getName ()) (Obj.repr (!operatingSystems#wINDOWS))) >= 0) then begin
+            end else if ((java_string_index_of ((Obj.magic os)#getName ()) (Obj.repr ((!operatingSystems)#wINDOWS))) >= 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "WindowsHardware" (Obj.repr ())))))))
             end;
             raise (Failure (("No Hardware Imp for: " ^ ((Obj.magic os)#getName ()))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end

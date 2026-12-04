@@ -37,11 +37,11 @@ class orderedObjectArrayPermutationUtil () =
         let length : int ref = ref ((Array.length data)) in ();
         let i : int ref = ref ((!length - 1)) in ();
         let tsUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))))) in ();
-        while (((Obj.magic !tsUtil)#hashCode (data.((!i - 1)))) >= ((Obj.magic !tsUtil)#hashCode (data.(!i)))) do
+        while (((Obj.magic (!tsUtil))#hashCode (data.((!i - 1)))) >= ((Obj.magic (!tsUtil))#hashCode (data.(!i)))) do
             i := (!i - 1)
         done;
         let j : int ref = ref (!length) in ();
-        while (((Obj.magic !tsUtil)#hashCode (data.((!j - 1)))) <= ((Obj.magic !tsUtil)#hashCode (data.((!i - 1))))) do
+        while (((Obj.magic (!tsUtil))#hashCode (data.((!j - 1)))) <= ((Obj.magic (!tsUtil))#hashCode (data.((!i - 1))))) do
             j := (!j - 1)
         done;
         (self#swap (data, (!i - 1), (!j - 1)));
@@ -118,7 +118,7 @@ and main ((_args : string array)) : unit =
         let permutationVisitor : ObjectPermutationVisitor.objectPermutationVisitor ref = ref (((new ObjectPermutationVisitor.objectPermutationVisitor (!data)) :> ObjectPermutationVisitor.objectPermutationVisitor)) in ();
         let oRIGINAL_DATA_LABEL : string ref = ref ("Original Data: ") in ();
         (print_string (java_string_of (Obj.repr (!oRIGINAL_DATA_LABEL))));
-        ignore (!permutationVisitor#visit (!data));
+        ignore ((!permutationVisitor)#visit (!data));
         ignore ((getInstance ())#generate (!data, !permutationVisitor))
         end
 let () = java_register_static "OrderedObjectArrayPermutationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

@@ -124,7 +124,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#onWaypointEvent ((Obj.magic associatedAdvancedRTSGameLayer), !advancedRTSGameLayer));
         if ((Obj.magic associatedAdvancedRTSGameLayer)#isSelected ()) then begin
             (self#addWaypointFromUser (!advancedRTSGameLayer))
-        end else if (!advancedRTSGameLayer#shouldAddWaypointFromBuilding ()) then begin
+        end else if ((!advancedRTSGameLayer)#shouldAddWaypointFromBuilding ()) then begin
             (self#addWaypointFromBuilding (!advancedRTSGameLayer))
         end
         end [@@warning "-7-20"]
@@ -240,7 +240,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((Obj.magic associatedAdvancedRTSGameLayer)#getCurrentGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (Obj.magic buildingLayer))#geographicMapCellPositionAreaBase#getOccupyingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)) in ();
-        if (!list#contains (!geographicMapCellPosition)) then begin
+        if ((!list)#contains (!geographicMapCellPosition)) then begin
             if (self#insertWaypoint (0, fAKE_WAYPOINT_LAYER)) then begin
                 ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#moveAwayFromBuilding ((Obj.magic associatedAdvancedRTSGameLayer)));
                 (self#setCurrentTargetLayerInterface ((Obj.magic fAKE_WAYPOINT_LAYER)));
@@ -271,19 +271,19 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
     method getMovementLogicAsString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("isTrackingWaypoint: "));
-        ignore (!stringBuffer#appendboolean ((self#isTrackingWaypoint ())));
-        ignore (!stringBuffer#append (" sensorAction: "));
-        ignore (!stringBuffer#append (sensorAction#name));
-        ignore (!stringBuffer#append (" getCurrentTargetLayerInterface: "));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (currentTargetLayerInterfaceP))));
+        ignore ((!stringBuffer)#append ("isTrackingWaypoint: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isTrackingWaypoint ())));
+        ignore ((!stringBuffer)#append (" sensorAction: "));
+        ignore ((!stringBuffer)#append (sensorAction#name));
+        ignore ((!stringBuffer)#append (" getCurrentTargetLayerInterface: "));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (currentTargetLayerInterfaceP))));
         if ((Obj.repr currentTargetLayerInterfaceP) != (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ()))) then begin
-            ignore (!stringBuffer#append (" Target Range: "));
-            ignore (!stringBuffer#appendint ((self#getCurrentTargetDistance ())));
-            ignore (!stringBuffer#append (" >= "));
-            ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((longWeaponRange + (currentTargetLayerInterfaceP#getHalfHeight ())))))))
+            ignore ((!stringBuffer)#append (" Target Range: "));
+            ignore ((!stringBuffer)#appendint ((self#getCurrentTargetDistance ())));
+            ignore ((!stringBuffer)#append (" >= "));
+            ignore ((!stringBuffer)#appendint ((longWeaponRange + (currentTargetLayerInterfaceP#getHalfHeight ()))))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

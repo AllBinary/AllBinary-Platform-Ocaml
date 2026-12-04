@@ -31,9 +31,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class usersView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class usersView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpContextView.httpContextView (transformInfoInterface) as super
+    inherit HttpContextView.httpContextView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -53,13 +53,13 @@ class usersView ((transformInfoInterface : TransformInfoInterface.transformInfoI
                 let userInterface : User.user ref = ref (((Obj.magic (userVector#get (index))) :> User.user)) in ();
                 if (!userInterface != (Obj.magic 0)) then begin
                     let node : Obj.t ref = ref ((Obj.repr ((new UserDomNode.userDomNode ((!userInterface : User.user :> TableMappingInterface.tableMappingInterface)))#toXmlNode ((Obj.magic document))))) in ();
-                    ignore ((Obj.magic !usersNode)#appendChild ((Obj.magic !node)))
+                    ignore ((Obj.magic (!usersNode))#appendChild ((Obj.magic !node)))
                 end else begin
                     ignore ((Obj.magic logUtil)#putF ("UserHelper", (Obj.magic self), "toXmlNode"))
                 end
             done;
             (Obj.magic ((Obj.magic !usersNode)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
@@ -79,7 +79,7 @@ class usersView ((transformInfoInterface : TransformInfoInterface.transformInfoI
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;

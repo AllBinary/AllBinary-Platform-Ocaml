@@ -52,11 +52,11 @@ class drawVerticalStringUtil () =
         begin
         let openGLFeatureUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ()))))) in ();
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        charHeight <- ((Obj.magic !font)#getHeight ());
+        charHeight <- ((Obj.magic (!font))#getHeight ());
         offsetY <- 0;
         if (J2MEUtil.isHTML ()) then begin
             charHeight <- (charHeight + 1)
-        end else if ((Obj.magic !openGLFeatureUtil)#isAnyThreed ()) then begin
+        end else if ((Obj.magic (!openGLFeatureUtil))#isAnyThreed ()) then begin
             charHeight <- (charHeight + 2);
             if (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) then begin
                 ()
@@ -69,8 +69,8 @@ class drawVerticalStringUtil () =
         let offsetXArray_arg : int array ref = ref ((Array.make (!size) 0)) in ();
         for index = (!size - 1) downto 0 do
             aChar := (String.get string (index));
-            if ((Obj.magic !openGLFeatureUtil)#isAnyThreed ()) then begin
-                !offsetXArray_arg.(index) <- (((Obj.magic !font)#charWidth (!aChar)) / 2)
+            if ((Obj.magic (!openGLFeatureUtil))#isAnyThreed ()) then begin
+                !offsetXArray_arg.(index) <- (((Obj.magic (!font))#charWidth (!aChar)) / 2)
             end
         done;
         offsetXArray <- !offsetXArray_arg
@@ -95,7 +95,7 @@ class drawVerticalStringUtil () =
         let width : int ref = ref ((((((Obj.magic graphics)#getFont ())#substringWidth (string, offset, length)) asr 1))) in ();
         (try
             ignore ((Obj.magic graphics)#drawSubstring (string, offset, length, (x - !width), y, anchor))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Exception: stringLength: "))#appendint ((String.length string)))#append (" offset: "))#appendint (offset))#append (" currentLength: "))#appendint (length)))), (Obj.magic self), "drawCenterString"))))
         end)
         end [@@warning "-20"]
@@ -113,10 +113,10 @@ class drawVerticalStringUtil () =
                 if (!width > maxWidth) then begin
                     minTotalLines := (((!width / maxWidth)) + 1)
                 end;
-                let linePortion : int ref = ref (((String.length !string) / !minTotalLines)) in ();
+                let linePortion : int ref = ref (((String.length (!string)) / !minTotalLines)) in ();
                 let offset : int ref = ref (0) in ();
                 let currentLength : int ref = ref (!linePortion) in ();
-                let size : int ref = ref ((String.length !string)) in ();
+                let size : int ref = ref ((String.length (!string))) in ();
                 while (!offset < !size) do
                     if ((!offset + !currentLength) > !size) then begin
                         currentLength := (!size - !offset)

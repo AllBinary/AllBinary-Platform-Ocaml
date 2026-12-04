@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition *)
 
-class geologicalGeographicMapCellPosition ((column : int), (row : int), (columns : int), (rows : int), (width : int), (height : int), (geologicalResource_arg : GeologicalResource.geologicalResource)) =
+class geologicalGeographicMapCellPosition ((column_arg : int), (row_arg : int), (columns : int), (rows : int), (width : int), (height : int), (geologicalResource_arg : GeologicalResource.geologicalResource)) =
   object
-    inherit GeographicMapCellPosition.geographicMapCellPosition (column, row, columns, rows, width, height)
+    inherit GeographicMapCellPosition.geographicMapCellPosition (column_arg, row_arg, columns, rows, width, height)
     val mutable geologicalResource : GeologicalResource.geologicalResource = (Obj.magic 0)
     method geologicalResource = geologicalResource
     method set_geologicalResource value' = geologicalResource <- value'

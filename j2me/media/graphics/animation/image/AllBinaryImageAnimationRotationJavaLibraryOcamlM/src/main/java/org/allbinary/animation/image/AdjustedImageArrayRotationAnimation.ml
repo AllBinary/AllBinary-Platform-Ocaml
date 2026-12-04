@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.AnimationBehavior *)
 (* import org.allbinary.math.AngleInfo *)
 
-class adjustedImageArrayRotationAnimation (imageArray, (angleInfo : AngleInfo.angleInfo), (totalAngle : int), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class adjustedImageArrayRotationAnimation (imageArray_arg, (angleInfo_arg : AngleInfo.angleInfo), (totalAngle : int), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageArrayRotationAnimation.imageArrayRotationAnimation (imageArray, angleInfo, totalAngle, animationBehavior) as super
+    inherit ImageArrayRotationAnimation.imageArrayRotationAnimation (imageArray_arg, angleInfo_arg, totalAngle, animationBehavior) as super
     val mutable dx : int = 0
     method dx = dx
     method set_dx value' = dx <- value'
@@ -87,7 +87,7 @@ let createAdjustedImageArrayRotationAnimationInfo : 'any1 'any2 'return. 'any1 *
         let animationBehavior = Obj.repr animationBehavior in
         begin
         let imageRotationAnimationInfo : ImageArrayRotationAnimationInfo.imageArrayRotationAnimationInfo ref = ref (((Obj.magic anyType) :> ImageArrayRotationAnimationInfo.imageArrayRotationAnimationInfo)) in ();
-        (Obj.magic ((new adjustedImageArrayRotationAnimation ((!imageRotationAnimationInfo#getImageArray ()), (!imageRotationAnimationInfo#getAngleInfoP ()), (!imageRotationAnimationInfo#getTotalAngle ()), (!imageRotationAnimationInfo#getDx ()), (!imageRotationAnimationInfo#getDy ()), (Obj.magic animationBehavior)))))
+        (Obj.magic ((new adjustedImageArrayRotationAnimation (((!imageRotationAnimationInfo)#getImageArray ()), ((!imageRotationAnimationInfo)#getAngleInfoP ()), ((!imageRotationAnimationInfo)#getTotalAngle ()), ((!imageRotationAnimationInfo)#getDx ()), ((!imageRotationAnimationInfo)#getDy ()), (Obj.magic animationBehavior)))))
         end [@@warning "-20"]
 
 and createAnimation : 'any1 'any2 'any4 'return. 'any1 * 'any2 * int * 'any4 -> 'return = fun (imageArray, angleInfo, (totalAngle : int), animationBehavior) ->

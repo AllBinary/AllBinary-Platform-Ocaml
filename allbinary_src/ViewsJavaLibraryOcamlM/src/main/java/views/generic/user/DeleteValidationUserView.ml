@@ -31,9 +31,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class deleteValidationUserView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class deleteValidationUserView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit UserView.userView (transformInfoInterface) as super
+    inherit UserView.userView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -48,7 +48,7 @@ class deleteValidationUserView ((transformInfoInterface : TransformInfoInterface
         begin
         (try
             if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
-                (self#set_user) (((UserEntityFactory.getInstance ())#getUser (userName)));
+                (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
                 if ((self#user) == (Obj.magic 0)) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
@@ -56,7 +56,7 @@ class deleteValidationUserView ((transformInfoInterface : TransformInfoInterface
                 raise (Java_return (Obj.repr (false)))
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -71,15 +71,15 @@ class deleteValidationUserView ((transformInfoInterface : TransformInfoInterface
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
-                (self#set_user) (((UserEntityFactory.getInstance ())#getUser (userName)));
+                (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
                 if ((self#user) == (Obj.magic 0)) then begin
-                    ignore (!stringBuffer#append ("User does not exist.<br />"))
+                    ignore ((!stringBuffer)#append ("User does not exist.<br />"))
                 end
             end else begin
-                ignore (!stringBuffer#append ("User Name is not valid.<br />"))
+                ignore ((!stringBuffer)#append ("User Name is not valid.<br />"))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -113,7 +113,7 @@ class deleteValidationUserView ((transformInfoInterface : TransformInfoInterface
         (* super(...) is the inherit clause *) ();
         let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getPageContext ())#getRequest ())))) in ();
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic !httpServletRequest)))#toHashMap ()) :> java_hash_map)) in ();
-        userName <- ((new UserName.userName (!hashMap))#get ());
+        userName <- ((UserName.new_userName_1 (!hashMap))#get ());
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("User Name: " ^ userName), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end

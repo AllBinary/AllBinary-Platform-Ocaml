@@ -23,7 +23,7 @@ let getKey : 'any1. 'any1 -> int = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
         let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic anyType) :> GameKeyEvent.gameKeyEvent)) in ();
-        (!gameKeyEvent#getKey ())
+        ((!gameKeyEvent)#getKey ())
         end
 
 let () = java_register_static "GameKeyEventUtil.getKey" (fun arguments -> Obj.repr (getKey (Obj.obj arguments)))

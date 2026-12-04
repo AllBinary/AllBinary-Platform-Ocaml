@@ -60,8 +60,8 @@ class staticPathGenerator () =
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic 0) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         for index = 0 to !size - 1 do
             basicGeographicMapCellPosition := (Obj.magic ((Obj.magic pathList)#get (index)));
-            geographicMapCellPosition := ((Obj.magic geographicMapCellPositionFactory)#getAt ((!basicGeographicMapCellPosition#getColumn ()), (!basicGeographicMapCellPosition#getRow ())));
-            ignore (!list#add (!geographicMapCellPosition))
+            geographicMapCellPosition := ((Obj.magic geographicMapCellPositionFactory)#getAt (((!basicGeographicMapCellPosition)#getColumn ()), ((!basicGeographicMapCellPosition)#getRow ())));
+            ignore ((!list)#add (!geographicMapCellPosition))
         done;
         (Obj.magic (!list))
         end [@@warning "-20"]
@@ -74,26 +74,26 @@ class staticPathGenerator () =
         (try
             let pathCacheFactory : PathCacheFactory.pathCacheFactory ref = ref (((PathCacheFactory.getInstance ()) :> PathCacheFactory.pathCacheFactory)) in ();
             let mapIdInteger : int ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ())#getDataId ())) in ();
-            let list : BasicArrayList.basicArrayList ref = ref (((!pathCacheFactory#getOrCreate (!mapIdInteger)) :> BasicArrayList.basicArrayList)) in ();
+            let list : BasicArrayList.basicArrayList ref = ref ((((!pathCacheFactory)#getOrCreate (!mapIdInteger)) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.repr !list) == (Obj.repr (basicArrayListUtil#getImmutableInstance ()))) then begin
                 list := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
                 let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
                 let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((Obj.magic geographicMapInterface)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
-                let id : int ref = ref (((PathData.getInstance ())#oFFSET + !mapIdInteger)) in ();
-                let basicList : BasicArrayList.basicArrayList ref = ref (((!pathCacheFactory#getOrCreate ((!smallIntegerSingletonFactory#getAt (!id)))) :> BasicArrayList.basicArrayList)) in ();
-                let size : int ref = ref ((!basicList#size ())) in ();
+                let id : int ref = ref (((PathData.getInstance ())#oFFSET + (!mapIdInteger))) in ();
+                let basicList : BasicArrayList.basicArrayList ref = ref ((((!pathCacheFactory)#getOrCreate (((!smallIntegerSingletonFactory)#getAt (!id)))) :> BasicArrayList.basicArrayList)) in ();
+                let size : int ref = ref (((!basicList)#size ())) in ();
                 let pathList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
                 for index = 0 to !size - 1 do
-                    pathList := (self#getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList (!geographicMapCellPositionFactory, (Obj.magic (!basicList#get (index)))));
-                    ignore (!list#add (!pathList))
+                    pathList := (self#getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList (!geographicMapCellPositionFactory, (Obj.magic ((!basicList)#get (index)))));
+                    ignore ((!list)#add (!pathList))
                 done;
-                ignore (!pathCacheFactory#add (!mapIdInteger, !list));
-                ignore (!pathCacheFactory#remove ((!smallIntegerSingletonFactory#getAt (!id))))
+                ignore ((!pathCacheFactory)#add (!mapIdInteger, !list));
+                ignore ((!pathCacheFactory)#remove (((!smallIntegerSingletonFactory)#getAt (!id))))
             end;
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Cached Path(s): "))#append (((StringUtil.getInstance ())#toString (!list)))))), (Obj.magic self), !commonStrings#gET_INSTANCE));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Cached Path(s): "))#append (((StringUtil.getInstance ())#toString (!list)))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
             (Obj.magic (!list))
-        with e -> begin
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e));
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e));
             (Obj.magic ((new BasicArrayListD.basicArrayListD ())))
         end)
         end [@@warning "-20"]

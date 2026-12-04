@@ -44,10 +44,10 @@ class domHelper () =
         begin
         (try
             let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
-            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
-            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#newDocument ()))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic (!factory))#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic (!builder))#newDocument ()))) in ();
             (Obj.magic ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.magic ((Obj.magic 0)))
         end)
         end
@@ -56,10 +56,10 @@ class domHelper () =
         begin
         (try
             let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
-            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
-            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#newDocument ()))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic (!factory))#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic (!builder))#newDocument ()))) in ();
             (Obj.magic ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.magic ((Obj.magic 0)))
         end)
         end
@@ -69,10 +69,10 @@ class domHelper () =
         begin
         (try
             let factory : Obj.t ref = ref ((Obj.repr (DocumentBuilderFactory.newInstance ()))) in ();
-            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic !factory)#newDocumentBuilder ()))) in ();
-            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic !builder)#parse (xmlFile)))) in ();
+            let builder : Obj.t ref = ref ((Obj.repr ((Obj.magic (!factory))#newDocumentBuilder ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr ((Obj.magic (!builder))#parse (xmlFile)))) in ();
             (Obj.magic ((Obj.magic !document)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end
@@ -86,10 +86,10 @@ class domHelper () =
             let byteArrayOutputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             let streamResult : Obj.t ref = ref ((Obj.repr (new StreamResult.streamResult (!byteArrayOutputStream)))) in ();
             let copyTransformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-            let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !copyTransformerFactory)#newTransformer ()))) in ();
-            ignore ((Obj.magic !copyTransformer)#transform ((Obj.magic !domSource), (Obj.magic !streamResult)));
-            (java_string_of (Obj.repr !byteArrayOutputStream))
-        with e -> begin
+            let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!copyTransformerFactory))#newTransformer ()))) in ();
+            ignore ((Obj.magic (!copyTransformer))#transform ((Obj.magic !domSource), (Obj.magic !streamResult)));
+            (java_string_of (Obj.repr (!byteArrayOutputStream)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -100,12 +100,12 @@ class domHelper () =
         begin
         (try
             let copyTransformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-            let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !copyTransformerFactory)#newTransformer ()))) in ();
+            let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!copyTransformerFactory))#newTransformer ()))) in ();
             let domSource : Obj.t ref = ref ((Obj.repr (new DOMSource.dOMSource ((Obj.magic document))))) in ();
             ignore (file#createNewFile ());
             let streamResult : Obj.t ref = ref ((Obj.repr (new StreamResult.streamResult (file)))) in ();
-            ignore ((Obj.magic !copyTransformer)#transform ((Obj.magic !domSource), (Obj.magic !streamResult)))
-        with e -> begin
+            ignore ((Obj.magic (!copyTransformer))#transform ((Obj.magic !domSource), (Obj.magic !streamResult)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -118,8 +118,8 @@ class domHelper () =
         let numberOfNodes : int ref = ref (((Obj.magic nodeList)#getLength ())) in ();
         for index = 0 to !numberOfNodes - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            if ((((Obj.magic !node)#getNodeName ())#compareTo (nodeName)) == 0) then begin
-                raise (Java_return (Obj.repr (((Obj.magic !node)#getChildNodes ()))))
+            if ((((Obj.magic (!node))#getNodeName ())#compareTo (nodeName)) == 0) then begin
+                raise (Java_return (Obj.repr (((Obj.magic (!node))#getChildNodes ()))))
             end
         done;
         raise (Failure ((nodeName ^ " Node Not Found")))
@@ -132,11 +132,11 @@ class domHelper () =
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let childNodeList : Obj.t ref = ref ((Obj.repr (self#getChildNodeList (nodeName, (Obj.magic nodeList))))) in ();
-        let numberOfChildren : int ref = ref (((Obj.magic !childNodeList)#getLength ())) in ();
+        let numberOfChildren : int ref = ref (((Obj.magic (!childNodeList))#getLength ())) in ();
         for index = 0 to !numberOfChildren - 1 do
-            let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !childNodeList)#item (index)))) in ();
-            if ((Obj.repr ((Obj.magic !node)#getNodeType ())) != (Obj.repr (Node.get_tEXT_NODE ()))) then begin
-                ignore (!list#add ((Obj.magic !node)))
+            let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!childNodeList))#item (index)))) in ();
+            if ((Obj.repr ((Obj.magic (!node))#getNodeType ())) != (Obj.repr (Node.get_tEXT_NODE ()))) then begin
+                ignore ((!list)#add ((Obj.magic !node)))
             end
         done;
         (Obj.magic (!list))
@@ -150,8 +150,8 @@ class domHelper () =
         let numberOfChildren : int ref = ref (((Obj.magic nodeList)#getLength ())) in ();
         for index = 0 to !numberOfChildren - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            if ((Obj.repr ((Obj.magic !node)#getNodeType ())) != (Obj.repr (Node.get_tEXT_NODE ()))) then begin
-                ignore (!list#add ((Obj.magic !node)))
+            if ((Obj.repr ((Obj.magic (!node))#getNodeType ())) != (Obj.repr (Node.get_tEXT_NODE ()))) then begin
+                ignore ((!list)#add ((Obj.magic !node)))
             end
         done;
         (Obj.magic (!list))
@@ -165,8 +165,8 @@ class domHelper () =
         let numberOfNodes : int ref = ref (((Obj.magic nodeList)#getLength ())) in ();
         for index = 0 to !numberOfNodes - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            ignore ((Obj.magic logUtil)#putF (("NodeName: " ^ java_string_of (Obj.repr (((Obj.magic !node)#getNodeName ())))), (Obj.magic self), "searchNodeList"));
-            if ((((Obj.magic !node)#getNodeName ())#compareTo (nodeName)) == 0) then begin
+            ignore ((Obj.magic logUtil)#putF (("NodeName: " ^ java_string_of (Obj.repr (((Obj.magic (!node))#getNodeName ())))), (Obj.magic self), "searchNodeList"));
+            if ((((Obj.magic (!node))#getNodeName ())#compareTo (nodeName)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
         done;
@@ -181,8 +181,8 @@ class domHelper () =
         let numberOfNodes : int ref = ref (((Obj.magic nodeList)#getLength ())) in ();
         for index = 0 to !numberOfNodes - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            ignore ((Obj.magic logUtil)#putF (("NodeName: " ^ java_string_of (Obj.repr (((Obj.magic !node)#getNodeName ())))), (Obj.magic self), "searchNodeList"));
-            if ((((Obj.magic !node)#getNodeName ())#compareTo (nodeName)) == 0) then begin
+            ignore ((Obj.magic logUtil)#putF (("NodeName: " ^ java_string_of (Obj.repr (((Obj.magic (!node))#getNodeName ())))), (Obj.magic self), "searchNodeList"));
+            if ((((Obj.magic (!node))#getNodeName ())#compareTo (nodeName)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
         done;
@@ -198,8 +198,8 @@ class domHelper () =
         let numberOfNodes : int ref = ref (((Obj.magic nodeList)#size ())) in ();
         for index = 0 to !numberOfNodes - 1 do
             let node : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic nodeList)#get (index))))) in ();
-            ignore ((Obj.magic logUtil)#putF (("NodeName: " ^ java_string_of (Obj.repr (((Obj.magic !node)#getNodeName ())))), (Obj.magic self), "searchNodeList"));
-            if ((((Obj.magic !node)#getNodeName ())#compareTo (nodeName)) == 0) then begin
+            ignore ((Obj.magic logUtil)#putF (("NodeName: " ^ java_string_of (Obj.repr (((Obj.magic (!node))#getNodeName ())))), (Obj.magic self), "searchNodeList"));
+            if ((((Obj.magic (!node))#getNodeName ())#compareTo (nodeName)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
         done;

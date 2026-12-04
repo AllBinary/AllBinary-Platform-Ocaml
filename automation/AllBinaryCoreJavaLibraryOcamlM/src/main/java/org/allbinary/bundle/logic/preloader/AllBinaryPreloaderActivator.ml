@@ -60,7 +60,7 @@ class allBinaryPreloaderActivator () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "start"));
             context := Obj.repr ((Obj.magic context_arg));
             (self#registerAsService ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "start", e));
             raise e
         end)
@@ -71,7 +71,7 @@ class allBinaryPreloaderActivator () =
         begin
         let properties : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
         let serviceRegistration : Obj.t ref = ref ((Obj.repr ((Obj.magic !context)#registerService (cRYPT_REGISTRY_NAME, (new CryptServiceFactory.cryptServiceFactory ()), (Obj.magic !properties))))) in ();
-        let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic !serviceRegistration)#getReference ()))) in ();
+        let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic (!serviceRegistration))#getReference ()))) in ();
         serviceReference := Obj.repr (((Obj.magic !context)#getServiceReference (cRYPT_REGISTRY_NAME)));
         if ((Obj.magic !serviceReference) == (Obj.magic 0)) then begin
             raise (Failure ("No Such Service Reference"))

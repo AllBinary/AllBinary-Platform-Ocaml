@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.io.file.AbFile *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class excludeFileExtensionsBooleanFileVisitor ((filterStringBasicArrayList : BasicArrayList.basicArrayList)) =
+class excludeFileExtensionsBooleanFileVisitor ((filterStringBasicArrayList_arg : BasicArrayList.basicArrayList)) =
   object (self)
-    inherit BooleanFileVisitor.booleanFileVisitor (filterStringBasicArrayList) as super
+    inherit BooleanFileVisitor.booleanFileVisitor (filterStringBasicArrayList_arg) as super
     
     
 
@@ -54,10 +54,10 @@ class excludeFileExtensionsBooleanFileVisitor ((filterStringBasicArrayList : Bas
         try
         begin
         let fileNameAndExtension : string ref = ref (((Obj.magic file)#getPath ())) in ();
-        if ((String.length !fileNameAndExtension) > (String.length fileNameString)) then begin
-            let startIndex : int ref = ref (((String.length !fileNameAndExtension) - (String.length fileNameString))) in ();
-            let fileName : string ref = ref ((String.sub !fileNameAndExtension (!startIndex) (String.length !fileNameAndExtension - (!startIndex)))) in ();
-            if ((String.compare !fileName (fileNameString)) == 0) then begin
+        if ((String.length (!fileNameAndExtension)) > (String.length fileNameString)) then begin
+            let startIndex : int ref = ref (((String.length (!fileNameAndExtension)) - (String.length fileNameString))) in ();
+            let fileName : string ref = ref ((String.sub (!fileNameAndExtension) (!startIndex) (String.length (!fileNameAndExtension) - (!startIndex)))) in ();
+            if ((String.compare (!fileName) (fileNameString)) == 0) then begin
                 raise (Java_return (Obj.repr (false)))
             end
         end;
@@ -70,10 +70,10 @@ class excludeFileExtensionsBooleanFileVisitor ((filterStringBasicArrayList : Bas
         try
         begin
         let fileNameAndExtension : string ref = ref (((Obj.magic file)#getPath ())) in ();
-        if ((String.length !fileNameAndExtension) > (String.length fileNameString)) then begin
-            let startIndex : int ref = ref (((String.length !fileNameAndExtension) - (String.length fileNameString))) in ();
-            let fileName : string ref = ref ((String.sub !fileNameAndExtension (!startIndex) (String.length !fileNameAndExtension - (!startIndex)))) in ();
-            if ((String.compare !fileName (fileNameString)) == 0) then begin
+        if ((String.length (!fileNameAndExtension)) > (String.length fileNameString)) then begin
+            let startIndex : int ref = ref (((String.length (!fileNameAndExtension)) - (String.length fileNameString))) in ();
+            let fileName : string ref = ref ((String.sub (!fileNameAndExtension) (!startIndex) (String.length (!fileNameAndExtension) - (!startIndex)))) in ();
+            if ((String.compare (!fileName) (fileNameString)) == 0) then begin
                 raise (Java_return (Obj.repr (false)))
             end
         end;

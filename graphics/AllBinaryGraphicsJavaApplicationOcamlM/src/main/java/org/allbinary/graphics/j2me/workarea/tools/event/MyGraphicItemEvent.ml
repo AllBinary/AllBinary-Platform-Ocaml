@@ -41,21 +41,21 @@ class myGraphicItemEvent ((source : Obj.t)) =
     method getCommand () : string =
         begin
         let myEventSource : MyGraphicItemEventSource.myGraphicItemEventSource ref = ref (((Obj.magic (self#getSource ())) :> MyGraphicItemEventSource.myGraphicItemEventSource)) in ();
-        (!myEventSource#getCommand ())
+        ((!myEventSource)#getCommand ())
         end [@@warning "-7"]
     
 
     method getTreeNode : 'return. unit -> 'return = fun () ->
         begin
         let myEventSource : MyGraphicItemEventSource.myGraphicItemEventSource ref = ref (((Obj.magic (self#getSource ())) :> MyGraphicItemEventSource.myGraphicItemEventSource)) in ();
-        (Obj.magic ((!myEventSource#getTreeNode ())))
+        (Obj.magic (((!myEventSource)#getTreeNode ())))
         end [@@warning "-7"]
     
 
     method getAngle () : float =
         begin
         let myEventSource : MyGraphicItemEventSource.myGraphicItemEventSource ref = ref (((Obj.magic (self#getSource ())) :> MyGraphicItemEventSource.myGraphicItemEventSource)) in ();
-        (!myEventSource#getAngle ())
+        ((!myEventSource)#getAngle ())
         end [@@warning "-7"]
 
     initializer

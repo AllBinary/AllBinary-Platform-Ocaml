@@ -41,6 +41,10 @@ class basicProfileActionScriptProcessorNode () =
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_basicProfileActionScriptProcessorNode_1 (jself : Obj.t) (node) : unit =
+  let self : basicProfileActionScriptProcessorNode = Obj.magic jself in
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptProcessorData.get_nAME ()), (node#getChildNodes ()))))) in ();
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "BasicProfileActionScriptProcessorNode" (fun arguments -> Obj.repr (new basicProfileActionScriptProcessorNode (Obj.obj arguments)))
 let rec new_basicProfileActionScriptProcessorNode_1 (node) =
   let self = new basicProfileActionScriptProcessorNode () in

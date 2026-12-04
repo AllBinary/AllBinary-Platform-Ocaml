@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class validationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class validationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit ShippingAddressesView.shippingAddressesView (transformInfoInterface) as super
+    inherit ShippingAddressesView.shippingAddressesView (transformInfoInterface_arg) as super
     
     
 
@@ -34,14 +34,14 @@ class validationView ((transformInfoInterface : TransformInfoInterface.transform
         try
         begin
         let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
-        (self#set_streetAddressList) ((!billingAddressesEntity#get_j0 ()));
+        (self#set_streetAddressList) (Obj.magic (((!billingAddressesEntity)#get_j0 ())));
         if ((self#streetAddressList) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         let size : int ref = ref (((self#streetAddressList)#size ())) in ();
         for index = 0 to !size - 1 do
             let streetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic ((Obj.magic streetAddressList)#get (index))) :> StreetAddress.streetAddress)) in ();
-            if ((Obj.repr (!streetAddress#isValid ())) == (Obj.repr false)) then begin
+            if ((Obj.repr ((!streetAddress)#isValid ())) == (Obj.repr false)) then begin
                 ignore ((Obj.magic streetAddressList)#remove (!streetAddress))
             end
         done;

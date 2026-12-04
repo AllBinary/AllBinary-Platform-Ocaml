@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import bundle.input.automation.robot.InputAutomationRobotServiceInterface *)
 (* import org.allbinary.osgi.service.InputAutomationServiceConsumer *)
 
-class inputAutomationRobotServiceConsumer (bundleContext) =
+class inputAutomationRobotServiceConsumer (bundleContext_arg) =
   object
-    inherit InputAutomationServiceConsumer.inputAutomationServiceConsumer ("InputAutomationRobotServiceInterface", bundleContext, ((new InputAutomationRobotOSGIServiceVisitor.inputAutomationRobotOSGIServiceVisitor ()) : InputAutomationRobotOSGIServiceVisitor.inputAutomationRobotOSGIServiceVisitor :> OSGIServiceVisitorInterface.oSGIServiceVisitorInterface))
+    inherit InputAutomationServiceConsumer.inputAutomationServiceConsumer ("InputAutomationRobotServiceInterface", bundleContext_arg, ((new InputAutomationRobotOSGIServiceVisitor.inputAutomationRobotOSGIServiceVisitor ()) : InputAutomationRobotOSGIServiceVisitor.inputAutomationRobotOSGIServiceVisitor :> OSGIServiceVisitorInterface.oSGIServiceVisitorInterface))
     
 
     initializer

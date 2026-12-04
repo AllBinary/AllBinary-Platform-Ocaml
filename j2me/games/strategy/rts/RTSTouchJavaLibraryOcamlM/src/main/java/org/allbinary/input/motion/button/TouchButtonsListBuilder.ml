@@ -35,7 +35,7 @@ class touchButtonsListBuilder () =
         let baseTouchInput : BaseTouchInput.baseTouchInput ref = ref (((Obj.magic 0) :> BaseTouchInput.baseTouchInput)) in ();
         for index = 0 to !size - 1 do
             baseTouchInput := (Obj.magic (baseTouchInputList#get (index)));
-            ignore ((Obj.magic list)#addAllList ((!baseTouchInput#getList ())))
+            ignore ((Obj.magic list)#addAllList (((!baseTouchInput)#getList ())))
         done
         end [@@warning "-7-20"]
     

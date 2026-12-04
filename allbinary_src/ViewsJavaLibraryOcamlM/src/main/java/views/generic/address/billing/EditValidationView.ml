@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class editValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit BillingAddressView.billingAddressView (transformInfoInterface) as super
+    inherit BillingAddressView.billingAddressView (transformInfoInterface_arg) as super
     val mutable value : string = ""
     method value = value
     method set_value value' = value <- value'
@@ -40,7 +40,7 @@ class editValidationView ((transformInfoInterface : TransformInfoInterface.trans
             raise (Java_return (Obj.repr (false)))
         end;
         let billingAddressesEntity : BillingAddressesEntity.billingAddressesEntity ref = ref (((new BillingAddressesEntity.billingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> BillingAddressesEntity.billingAddressesEntity)) in ();
-        (self#set_streetAddress) ((!billingAddressesEntity#get_j1 ((Obj.obj (java_new "Integer" (Obj.repr (value)))))));
+        (self#set_streetAddress) (Obj.magic (((!billingAddressesEntity)#get_j1 ((Obj.obj (java_new "Integer" (Obj.repr (value))))))));
         if ((self#streetAddress) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;

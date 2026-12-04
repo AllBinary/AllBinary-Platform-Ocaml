@@ -51,8 +51,8 @@ class imageCopyUtil () =
         try
         begin
         let image : Obj.t ref = ref ((Obj.repr (imageCreationUtil#getInstance (((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ()))))) in ();
-        if ((Obj.magic !image)#isMutable ()) then begin
-            ignore (((Obj.magic !image)#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
+        if ((Obj.magic (!image))#isMutable ()) then begin
+            ignore (((Obj.magic (!image))#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
             raise (Failure ("Not Mutable"))
@@ -76,11 +76,11 @@ class imageCopyUtil () =
             end
         end;
         let image : Obj.t ref = ref ((Obj.repr (imageCreationUtil#getInstance (!newWidth, !newHeight)))) in ();
-        if ((Obj.magic !image)#isMutable ()) then begin
+        if ((Obj.magic (!image))#isMutable ()) then begin
             let halfWidthDelta : int ref = ref ((((!newWidth - ((Obj.magic originalImage)#getWidth ()))) / 2)) in ();
             let halfHeightDelta : int ref = ref ((((!newHeight - ((Obj.magic originalImage)#getHeight ()))) / 2)) in ();
-            let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !image)#getGraphics ()))) in ();
-            ignore ((Obj.magic !graphics)#drawImage ((Obj.magic originalImage), !halfWidthDelta, !halfHeightDelta, anchor));
+            let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!image))#getGraphics ()))) in ();
+            ignore ((Obj.magic (!graphics))#drawImage ((Obj.magic originalImage), !halfWidthDelta, !halfHeightDelta, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
             raise (Failure ("Not Mutable"))

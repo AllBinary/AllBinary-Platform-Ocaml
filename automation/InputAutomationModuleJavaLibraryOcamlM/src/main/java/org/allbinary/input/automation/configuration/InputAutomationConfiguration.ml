@@ -83,11 +83,11 @@ class inputAutomationConfiguration () =
         begin
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
         let file : java_file ref = ref (((new java_file (Obj.repr (fILENAME))) :> java_file)) in ();
-        ignore ((FileUtil.getInstance ())#copy ((new AbPath.abPath ((!file#getAbsolutePath ()), (StringUtil.getInstance ())#eMPTY_STRING)), (new AbPath.abPath ((java_string_of (Obj.repr ((!file#getAbsolutePath ()))) ^ ".bak.xml"), (StringUtil.getInstance ())#eMPTY_STRING))));
+        ignore ((FileUtil.getInstance ())#copy ((new AbPath.abPath (((!file)#getAbsolutePath ()), (StringUtil.getInstance ())#eMPTY_STRING)), (new AbPath.abPath ((((!file)#getAbsolutePath ()) ^ ".bak.xml"), (StringUtil.getInstance ())#eMPTY_STRING))));
         let jaxbContext : Obj.t ref = ref ((Obj.repr (JAXBContext.newInstance ("InputAutomationConfiguration")))) in ();
-        let marshaller : Obj.t ref = ref ((Obj.repr ((Obj.magic !jaxbContext)#createMarshaller ()))) in ();
-        ignore ((Obj.magic !marshaller)#setProperty ((Marshaller.get_jAXB_FORMATTED_OUTPUT ()), true));
-        ignore ((Obj.magic !marshaller)#marshal ((Obj.magic self), (Obj.magic !document)));
+        let marshaller : Obj.t ref = ref ((Obj.repr ((Obj.magic (!jaxbContext))#createMarshaller ()))) in ();
+        ignore ((Obj.magic (!marshaller))#setProperty ((Marshaller.get_jAXB_FORMATTED_OUTPUT ()), true));
+        ignore ((Obj.magic (!marshaller))#marshal ((Obj.magic self), (Obj.magic !document)));
         ignore (DomDocumentFileHelper.save ((Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (!file)))), (Obj.magic !document)))
         end
 

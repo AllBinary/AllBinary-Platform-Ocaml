@@ -46,9 +46,9 @@ open Allbinary_java [@@warning "-33"]
 let hashTable : Obj.t = (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
 let get_hashTable () = Obj.magic hashTable
 let () = java_register_static "RecordStoreHighScores.get_hashTable" (fun _ -> Obj.repr (get_hashTable ()))
-class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (gameInfo_arg : GameInfo.gameInfo), (name : string), (heading : string), (columnTwoHeading : string), recordComparatorInterface_arg) =
+class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (gameInfo_arg : GameInfo.gameInfo), (name_arg : string), (heading_arg : string), (columnTwoHeading_arg : string), recordComparatorInterface_arg) =
   object (self)
-    inherit HighScores.highScores (name, heading, columnTwoHeading) as super
+    inherit HighScores.highScores (name_arg, heading_arg, columnTwoHeading_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -94,9 +94,9 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
             (try
                 if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), commonStrings#aDD))));
-                    ignore ((Obj.magic !recordStore)#closeRecordStore ())
+                    ignore ((Obj.magic (!recordStore))#closeRecordStore ())
                 end
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#aDD, e))
             end)
         ) (fun () -> (try
@@ -107,9 +107,9 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
             end;
             recordStore := Obj.repr ((Obj.magic (java_call_static "RecordStore.openRecordStore" (Obj.repr ((self#getRecordId (abeClientInformation)), true)))));
             let highScoreBytes : int array ref = ref (((Obj.magic newHighScore)#getAsBytes ())) in ();
-            let recordId : int ref = ref (((Obj.magic !recordStore)#addRecord (!highScoreBytes, 0, (Array.length !highScoreBytes)))) in ();
+            let recordId : int ref = ref (((Obj.magic (!recordStore))#addRecord (!highScoreBytes, 0, (Array.length (!highScoreBytes))))) in ();
             (self#load ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#aDD, e))
         end))
         end [@@warning "-7-20"]
@@ -122,38 +122,38 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
             (try
                 if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), "removeLowestHighScore"))));
-                    ignore ((Obj.magic !recordStore)#closeRecordStore ())
+                    ignore ((Obj.magic (!recordStore))#closeRecordStore ())
                 end
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "removeLowestHighScore", e))
             end)
         ) (fun () -> (try
             recordStore := Obj.repr ((Obj.magic (java_call_static "RecordStore.openRecordStore" (Obj.repr ((self#getRecordId (abeClientInformation)), true)))));
-            let recordEnum : Obj.t ref = ref ((Obj.repr ((Obj.magic !recordStore)#enumerateRecords ((NullRecordFilter.get_nULL_RECORD_FILTER ()), (NullRecordComparator.get_nULL_RECORD_COMPARATOR ()), true)))) in ();
+            let recordEnum : Obj.t ref = ref ((Obj.repr ((Obj.magic (!recordStore))#enumerateRecords ((NullRecordFilter.get_nULL_RECORD_FILTER ()), (NullRecordComparator.get_nULL_RECORD_COMPARATOR ()), true)))) in ();
             let scoreComparator : ScoreComparator.scoreComparator ref = ref ((((Obj.magic (Obj.magic recordComparatorInterface))) :> ScoreComparator.scoreComparator)) in ();
-            let bestHighScore : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "HighScore" (Obj.repr ((- 1), "none", (GameInfo.get_nONE ()), (!scoreComparator#getBestScore ()))))))) in ();
+            let bestHighScore : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "HighScore" (Obj.repr ((- 1), "none", (GameInfo.get_nONE ()), ((!scoreComparator)#getBestScore ()))))))) in ();
             let recordAsBytes : int array ref = ref ((Obj.magic 0)) in ();
             let byteArrayInputStream : java_byte_array_input_stream ref = ref (((Obj.magic 0) :> java_byte_array_input_stream)) in ();
             let inputStream : java_data_input_stream ref = ref (((Obj.magic 0) :> java_data_input_stream)) in ();
-            while ((Obj.magic !recordEnum)#hasNextElement ()) do
-                let id : int ref = ref (((Obj.magic !recordEnum)#nextRecordId ())) in ();
+            while ((Obj.magic (!recordEnum))#hasNextElement ()) do
+                let id : int ref = ref (((Obj.magic (!recordEnum))#nextRecordId ())) in ();
                 recordAsBytes := ((Obj.magic tsUtil)#getRecord ((Obj.magic !recordStore), !id));
                 if (!recordAsBytes != (Obj.magic 0)) then begin
                     byteArrayInputStream := (new java_byte_array_input_stream (!recordAsBytes));
                     inputStream := (Obj.obj (java_new "DataInputStream" (Obj.repr (!byteArrayInputStream))));
-                    let name : string ref = ref ((!inputStream#readUTF ())) in ();
-                    let nextScore : int ref = ref ((!inputStream#readLong ())) in ();
+                    let name : string ref = ref (((!inputStream)#readUTF ())) in ();
+                    let nextScore : int ref = ref (((!inputStream)#readLong ())) in ();
                     let nextCurrentHighScore : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "HighScore" (Obj.repr (!id, !name, (GameInfo.get_nONE ()), !nextScore)))))) in ();
-                    if (((Obj.magic recordComparatorInterface)#compare (((Obj.magic !nextCurrentHighScore)#getAsBytes ()), ((Obj.magic !bestHighScore)#getAsBytes ()))) = (Obj.magic (java_call_static "RecordComparator.get_fOLLOWS" (Obj.repr ())))) then begin
+                    if (((Obj.magic recordComparatorInterface)#compare (((Obj.magic (!nextCurrentHighScore))#getAsBytes ()), ((Obj.magic (!bestHighScore))#getAsBytes ()))) = (Obj.magic (java_call_static "RecordComparator.get_fOLLOWS" (Obj.repr ())))) then begin
                         bestHighScore := Obj.repr ((Obj.magic !nextCurrentHighScore))
                     end
                 end
             done;
-            if (((Obj.magic !bestHighScore)#getId ()) <> (- 1)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Removing Lowest HighScore: "))#appendlong (((Obj.magic !bestHighScore)#getScore ()))))), (Obj.magic self), commonStrings#lOAD));
-                ignore ((Obj.magic !recordStore)#deleteRecord (((Obj.magic !bestHighScore)#getId ())))
+            if (((Obj.magic (!bestHighScore))#getId ()) <> (- 1)) then begin
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Removing Lowest HighScore: "))#appendlong (((Obj.magic (!bestHighScore))#getScore ()))))), (Obj.magic self), commonStrings#lOAD));
+                ignore ((Obj.magic (!recordStore))#deleteRecord (((Obj.magic (!bestHighScore))#getId ())))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "removeLowestHighScore", e))
         end))
         end [@@warning "-7"]
@@ -166,46 +166,46 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
             (try
                 if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), commonStrings#lOAD))));
-                    ignore ((Obj.magic !recordStore)#closeRecordStore ())
+                    ignore ((Obj.magic (!recordStore))#closeRecordStore ())
                 end
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#lOAD, e))
             end)
         ) (fun () -> (try
             recordStore := Obj.repr ((Obj.magic (java_call_static "RecordStore.openRecordStore" (Obj.repr ((self#getRecordId (abeClientInformation)), true)))));
             ignore (self#setList ((new BasicArrayListD.basicArrayListD ())));
-            let recordEnum : Obj.t ref = ref ((Obj.repr ((Obj.magic !recordStore)#enumerateRecords ((NullRecordFilter.get_nULL_RECORD_FILTER ()), (NullRecordComparator.get_nULL_RECORD_COMPARATOR ()), true)))) in ();
+            let recordEnum : Obj.t ref = ref ((Obj.repr ((Obj.magic (!recordStore))#enumerateRecords ((NullRecordFilter.get_nULL_RECORD_FILTER ()), (NullRecordComparator.get_nULL_RECORD_COMPARATOR ()), true)))) in ();
             let recordAsBytes : int array ref = ref ((Obj.magic 0)) in ();
             let byteArrayInputStream : java_byte_array_input_stream ref = ref (((Obj.magic 0) :> java_byte_array_input_stream)) in ();
             let inputStream : java_data_input_stream ref = ref (((Obj.magic 0) :> java_data_input_stream)) in ();
-            while ((Obj.magic !recordEnum)#hasNextElement ()) do
-                let id : int ref = ref (((Obj.magic !recordEnum)#nextRecordId ())) in ();
+            while ((Obj.magic (!recordEnum))#hasNextElement ()) do
+                let id : int ref = ref (((Obj.magic (!recordEnum))#nextRecordId ())) in ();
                 recordAsBytes := ((Obj.magic tsUtil)#getRecord ((Obj.magic !recordStore), !id));
                 if (!recordAsBytes != (Obj.magic 0)) then begin
                     byteArrayInputStream := (new java_byte_array_input_stream (!recordAsBytes));
                     inputStream := (Obj.obj (java_new "DataInputStream" (Obj.repr (!byteArrayInputStream))));
                     (try
-                        let name : string ref = ref ((!inputStream#readUTF ())) in ();
-                        let score : int ref = ref ((!inputStream#readLong ())) in ();
+                        let name : string ref = ref (((!inputStream)#readUTF ())) in ();
+                        let score : int ref = ref (((!inputStream)#readLong ())) in ();
                         let newHighScore : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "HighScore" (Obj.repr (!id, !name, (GameInfo.get_nONE ()), !score)))))) in ();
                         let list : BasicArrayList.basicArrayList ref = ref (((self#getList ()) :> BasicArrayList.basicArrayList)) in ();
-                        let size : int ref = ref ((!list#size ())) in ();
+                        let size : int ref = ref (((!list)#size ())) in ();
                         let lastIndex : int ref = ref (!size) in ();
                         (try for index = 0 to !size - 1 do
-                            let highScore : Obj.t ref = ref ((Obj.repr (Obj.magic !list#objectArray.(index)))) in ();
-                            if (((Obj.magic recordComparatorInterface)#compare (((Obj.magic !newHighScore)#getAsBytes ()), ((Obj.magic !highScore)#getAsBytes ()))) = (Obj.magic (java_call_static "RecordComparator.get_pRECEDES" (Obj.repr ())))) then begin
+                            let highScore : Obj.t ref = ref ((Obj.repr (Obj.magic (!list)#objectArray.(index)))) in ();
+                            if (((Obj.magic recordComparatorInterface)#compare (((Obj.magic (!newHighScore))#getAsBytes ()), ((Obj.magic (!highScore))#getAsBytes ()))) = (Obj.magic (java_call_static "RecordComparator.get_pRECEDES" (Obj.repr ())))) then begin
                                 lastIndex := index;
                                 raise Java_break
                             end
                         done with Java_break -> ());
-                        ignore (!list#addAt (!lastIndex, (Obj.magic !newHighScore)))
-                    with e -> begin
+                        ignore ((!list)#addAt (!lastIndex, (Obj.magic !newHighScore)))
+                    with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                         ignore ((Obj.magic logUtil)#put ("EOF", (Obj.magic self), commonStrings#lOAD, e));
                         raise e
                     end)
                 end
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("No High Scores", (Obj.magic self), commonStrings#lOAD, e))
         end))
         end [@@warning "-7"]
@@ -234,10 +234,10 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 let list : BasicArrayList.basicArrayList ref = ref (((self#getList ()) :> BasicArrayList.basicArrayList)) in ();
-                let size : int ref = ref ((!list#size ())) in ();
+                let size : int ref = ref (((!list)#size ())) in ();
                 for index = 0 to !size - 1 do
-                    let highScore : Obj.t ref = ref ((Obj.repr (Obj.magic !list#objectArray.(index)))) in ();
-                    if (((Obj.magic recordComparatorInterface)#compare (((Obj.magic newHighScore)#getAsBytes ()), ((Obj.magic !highScore)#getAsBytes ()))) = (Obj.magic (java_call_static "RecordComparator.get_fOLLOWS" (Obj.repr ())))) then begin
+                    let highScore : Obj.t ref = ref ((Obj.repr (Obj.magic (!list)#objectArray.(index)))) in ();
+                    if (((Obj.magic recordComparatorInterface)#compare (((Obj.magic newHighScore)#getAsBytes ()), ((Obj.magic (!highScore))#getAsBytes ()))) = (Obj.magic (java_call_static "RecordComparator.get_fOLLOWS" (Obj.repr ())))) then begin
                         ignore ((Obj.magic logUtil)#putF ("Obtained a High Score", (Obj.magic self), "isBestScore"));
                         raise (Java_return (Obj.repr (true)))
                     end
@@ -245,7 +245,7 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
             end;
             ignore ((Obj.magic logUtil)#putF ("Not a High Score", (Obj.magic self), "isBestScore"));
             false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#aDD, e));
             raise e
         end)
@@ -256,15 +256,15 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((super#toString ())));
+        ignore ((!stringBuffer)#append ((super#toString ())));
         let list : BasicArrayList.basicArrayList ref = ref (((self#getList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         for index = 0 to !size - 1 do
-            let highScore : Obj.t ref = ref ((Obj.repr (Obj.magic !list#objectArray.(index)))) in ();
-            ignore (!stringBuffer#append (((Obj.magic !highScore)#getScoreString ())));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#cOMMA_SEP))
+            let highScore : Obj.t ref = ref ((Obj.repr (Obj.magic (!list)#objectArray.(index)))) in ();
+            ignore ((!stringBuffer)#append (((Obj.magic (!highScore))#getScoreString ())));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#cOMMA_SEP))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer
@@ -297,7 +297,7 @@ let getInstance : 'any1 'any2 'any6 'return. 'any1 * 'any2 * string * string * s
         let highScoresCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashTable)#get ((Obj.magic highScoreName))))) in ();
         if (!highScoresCanBeNull == (Obj.magic 0)) then begin
             let highScores : Obj.t ref = ref ((Obj.repr (new recordStoreHighScores ((Obj.magic abeClientInformation_arg), (Obj.magic gameInfo_arg), highScoreName, heading, columnTwoHeading, (Obj.magic recordComparatorInterface_arg))))) in ();
-            ignore ((Obj.magic hashTable)#put (((Obj.magic !highScores)#getName ()), (Obj.magic !highScores)));
+            ignore ((Obj.magic hashTable)#put (((Obj.magic (!highScores))#getName ()), (Obj.magic !highScores)));
             raise (Java_return (Obj.repr ((Obj.magic !highScores))))
         end;
         (Obj.magic ((Obj.magic !highScoresCanBeNull)))

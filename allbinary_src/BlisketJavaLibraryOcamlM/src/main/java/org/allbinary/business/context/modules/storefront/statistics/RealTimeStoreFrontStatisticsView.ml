@@ -48,17 +48,17 @@ class realTimeStoreFrontStatisticsView ((storeFrontStatisticsInterface_arg : Sto
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StoreFrontStatisticsData.getInstance ())#nAME)))) in ();
         let storeFrontAdvertisementsStatisticsInterface : StoreFrontAdvertisementsStatisticsInterface.storeFrontAdvertisementsStatisticsInterface ref = ref (((storeFrontStatisticsInterface#getAdvertisements ()) :> StoreFrontAdvertisementsStatisticsInterface.storeFrontAdvertisementsStatisticsInterface)) in ();
         let storeFrontAdvertisementsStatisticsDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((new StoreFrontAdvertisementsStatisticsView.storeFrontAdvertisementsStatisticsView (!storeFrontAdvertisementsStatisticsInterface)) :> DomNodeInterface.domNodeInterface)) in ();
-        ignore ((Obj.magic !node)#appendChild ((!storeFrontAdvertisementsStatisticsDomNodeInterface#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild (((!storeFrontAdvertisementsStatisticsDomNodeInterface)#toXmlNode ((Obj.magic document)))));
         let storeFrontInventoryStatisticsInterface : StoreFrontInventoryStatisticsInterface.storeFrontInventoryStatisticsInterface ref = ref (((storeFrontStatisticsInterface#getInventory ()) :> StoreFrontInventoryStatisticsInterface.storeFrontInventoryStatisticsInterface)) in ();
         let storeFrontInventoryStatisticsDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((new StoreFrontInventoryStatisticsView.storeFrontInventoryStatisticsView (!storeFrontInventoryStatisticsInterface)) :> DomNodeInterface.domNodeInterface)) in ();
-        ignore ((Obj.magic !node)#appendChild ((!storeFrontInventoryStatisticsDomNodeInterface#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild (((!storeFrontInventoryStatisticsDomNodeInterface)#toXmlNode ((Obj.magic document)))));
         let storeFrontOrdersHistoryStatisticsInterface : StoreFrontOrdersHistoryStatisticsInterface.storeFrontOrdersHistoryStatisticsInterface ref = ref (((storeFrontStatisticsInterface#getOrders ()) :> StoreFrontOrdersHistoryStatisticsInterface.storeFrontOrdersHistoryStatisticsInterface)) in ();
         let storeFrontOrdersHistoryStatisticsDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((new StoreFrontOrdersHistoryStatisticsView.storeFrontOrdersHistoryStatisticsView (!storeFrontOrdersHistoryStatisticsInterface)) :> DomNodeInterface.domNodeInterface)) in ();
-        ignore ((Obj.magic !node)#appendChild ((!storeFrontOrdersHistoryStatisticsDomNodeInterface#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild (((!storeFrontOrdersHistoryStatisticsDomNodeInterface)#toXmlNode ((Obj.magic document)))));
         if ((Obj.repr userRole) == (Obj.repr (UserRoleFactory.getInstance ())#aDMINISTRATOR)) then begin
             let storeFrontUsersStatisticsInterface : StoreFrontUsersStatisticsInterface.storeFrontUsersStatisticsInterface ref = ref (((storeFrontStatisticsInterface#getUsers ()) :> StoreFrontUsersStatisticsInterface.storeFrontUsersStatisticsInterface)) in ();
             let storeFrontUsersStatisticsDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((new StoreFrontUsersStatisticsView.storeFrontUsersStatisticsView (!storeFrontUsersStatisticsInterface)) :> DomNodeInterface.domNodeInterface)) in ();
-            ignore ((Obj.magic !node)#appendChild ((!storeFrontUsersStatisticsDomNodeInterface#toXmlNode ((Obj.magic document)))))
+            ignore ((Obj.magic (!node))#appendChild (((!storeFrontUsersStatisticsDomNodeInterface)#toXmlNode ((Obj.magic document)))))
         end;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]

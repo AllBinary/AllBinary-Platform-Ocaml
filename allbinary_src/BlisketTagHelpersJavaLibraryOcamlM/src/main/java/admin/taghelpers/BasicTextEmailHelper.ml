@@ -50,7 +50,7 @@ class basicTextEmailHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         let adminBasicEmailInfo : BasicEmailInfo.basicEmailInfo ref = ref (((Obj.magic (new AdminEmailInfo.adminEmailInfo (!adminEmailSubject, !adminEmailTextBody))) :> BasicEmailInfo.basicEmailInfo)) in ();
         let adminEmailInfo : EmailInfo.emailInfo ref = ref (((new EmailInfo.emailInfo (!adminBasicEmailInfo)) :> EmailInfo.emailInfo)) in ();
         let adminUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((AdminUserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, (UserEmailEventNameData.get_iNSTALLER ()))) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-        ignore (!adminUserEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_iNSTALLER ()), !adminEmailInfo))
+        ignore ((!adminUserEmailEventHandler)#receiveEmailInfo ((UserEmailEventNameData.get_iNSTALLER ()), !adminEmailInfo))
         end [@@warning "-7"]
 
     initializer

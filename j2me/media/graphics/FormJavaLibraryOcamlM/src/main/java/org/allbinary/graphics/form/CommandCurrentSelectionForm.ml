@@ -30,9 +30,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.form.item.CommandTextItem *)
 (* import org.allbinary.graphics.form.item.ABCustomItem *)
 
-class commandCurrentSelectionForm ((title : string), items, (border : int), (moveForSmallScreen : bool), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class commandCurrentSelectionForm ((title : string), items, (border_arg : int), (moveForSmallScreen_arg : bool), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit ScrollCurrentSelectionForm.scrollCurrentSelectionForm (title, items, (ItemPaintableFactory.getInstance ()), border, (- 3), moveForSmallScreen, backgroundBasicColor, foregroundBasicColor) as super
+    inherit ScrollCurrentSelectionForm.scrollCurrentSelectionForm (title, items, (ItemPaintableFactory.getInstance ()), border_arg, (- 3), moveForSmallScreen_arg, backgroundBasicColor, foregroundBasicColor) as super
     val mutable selectedAnimationArray : Animation.animation array = (Obj.magic 0)
     method selectedAnimationArray = selectedAnimationArray
     method set_selectedAnimationArray value' = selectedAnimationArray <- value'
@@ -78,8 +78,8 @@ class commandCurrentSelectionForm ((title : string), items, (border : int), (mov
         let item = Obj.repr item in
         begin
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        let buttonColor : BasicColor.basicColor ref = ref ((!basicColorFactory#tRANSPARENT_GREY :> BasicColor.basicColor)) in ();
-        let selectedButtonColor : BasicColor.basicColor ref = ref ((!basicColorFactory#tRANSPARENT_RED :> BasicColor.basicColor)) in ();
+        let buttonColor : BasicColor.basicColor ref = ref (((!basicColorFactory)#tRANSPARENT_GREY :> BasicColor.basicColor)) in ();
+        let selectedButtonColor : BasicColor.basicColor ref = ref (((!basicColorFactory)#tRANSPARENT_RED :> BasicColor.basicColor)) in ();
         let width : int ref = ref (((Obj.magic item)#getMinimumWidth ())) in ();
         let height : int ref = ref (((Obj.magic item)#getMinimumHeight ())) in ();
         let adjustedBorder : int ref = ref (3) in ();
@@ -116,8 +116,8 @@ class commandCurrentSelectionForm ((title : string), items, (border : int), (mov
         let item = Obj.repr item in
         begin
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        let buttonColor : BasicColor.basicColor ref = ref ((!basicColorFactory#tRANSPARENT_GREY :> BasicColor.basicColor)) in ();
-        let selectedButtonColor : BasicColor.basicColor ref = ref ((!basicColorFactory#tRANSPARENT_RED :> BasicColor.basicColor)) in ();
+        let buttonColor : BasicColor.basicColor ref = ref (((!basicColorFactory)#tRANSPARENT_GREY :> BasicColor.basicColor)) in ();
+        let selectedButtonColor : BasicColor.basicColor ref = ref (((!basicColorFactory)#tRANSPARENT_RED :> BasicColor.basicColor)) in ();
         let width : int ref = ref (((Obj.magic item)#getMinimumWidth ())) in ();
         let height : int ref = ref (((Obj.magic item)#getMinimumHeight ())) in ();
         let adjustedBorder : int ref = ref (3) in ();
@@ -126,34 +126,34 @@ class commandCurrentSelectionForm ((title : string), items, (border : int), (mov
         let rectHeight : int ref = ref (((!height + (self#border)) - !adjustedBorder)) in ();
         if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
             let rectangleAdjustedAnimation : RectangleAdjustedAnimation.rectangleAdjustedAnimation ref = ref (((Obj.magic selectedAnimationArray.(index)) :> RectangleAdjustedAnimation.rectangleAdjustedAnimation)) in ();
-            ignore (!rectangleAdjustedAnimation#setWidth (!rectWidth));
-            ignore (!rectangleAdjustedAnimation#setHeight (!rectHeight));
-            ignore (!rectangleAdjustedAnimation#setOffsetX (!offset));
-            ignore (!rectangleAdjustedAnimation#setOffsetY (!offset));
-            ignore (!rectangleAdjustedAnimation#setBasicColorP (!selectedButtonColor))
+            ignore ((!rectangleAdjustedAnimation)#setWidth (!rectWidth));
+            ignore ((!rectangleAdjustedAnimation)#setHeight (!rectHeight));
+            ignore ((!rectangleAdjustedAnimation)#setOffsetX (!offset));
+            ignore ((!rectangleAdjustedAnimation)#setOffsetY (!offset));
+            ignore ((!rectangleAdjustedAnimation)#setBasicColorP (!selectedButtonColor))
         end else begin
             let rectangleAdjustedAnimation : RectangleFilledAdjustedAnimation.rectangleFilledAdjustedAnimation ref = ref (((Obj.magic selectedAnimationArray.(index)) :> RectangleFilledAdjustedAnimation.rectangleFilledAdjustedAnimation)) in ();
-            ignore (!rectangleAdjustedAnimation#setWidth (!rectWidth));
-            ignore (!rectangleAdjustedAnimation#setHeight (!rectHeight));
-            ignore (!rectangleAdjustedAnimation#setOffsetX (!offset));
-            ignore (!rectangleAdjustedAnimation#setOffsetY (!offset));
-            ignore (!rectangleAdjustedAnimation#setBasicColorP (!selectedButtonColor))
+            ignore ((!rectangleAdjustedAnimation)#setWidth (!rectWidth));
+            ignore ((!rectangleAdjustedAnimation)#setHeight (!rectHeight));
+            ignore ((!rectangleAdjustedAnimation)#setOffsetX (!offset));
+            ignore ((!rectangleAdjustedAnimation)#setOffsetY (!offset));
+            ignore ((!rectangleAdjustedAnimation)#setBasicColorP (!selectedButtonColor))
         end;
         adjustedBorder := 4;
         if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
             let rectangleAdjustedAnimation : RectangleAdjustedAnimation.rectangleAdjustedAnimation ref = ref (((Obj.magic unSelectedAnimationArray.(index)) :> RectangleAdjustedAnimation.rectangleAdjustedAnimation)) in ();
-            ignore (!rectangleAdjustedAnimation#setWidth (!rectWidth));
-            ignore (!rectangleAdjustedAnimation#setHeight (!rectHeight));
-            ignore (!rectangleAdjustedAnimation#setOffsetX (!offset));
-            ignore (!rectangleAdjustedAnimation#setOffsetY (!offset));
-            ignore (!rectangleAdjustedAnimation#setBasicColorP (!buttonColor))
+            ignore ((!rectangleAdjustedAnimation)#setWidth (!rectWidth));
+            ignore ((!rectangleAdjustedAnimation)#setHeight (!rectHeight));
+            ignore ((!rectangleAdjustedAnimation)#setOffsetX (!offset));
+            ignore ((!rectangleAdjustedAnimation)#setOffsetY (!offset));
+            ignore ((!rectangleAdjustedAnimation)#setBasicColorP (!buttonColor))
         end else begin
             let rectangleAdjustedAnimation : RectangleFilledAdjustedAnimation.rectangleFilledAdjustedAnimation ref = ref (((Obj.magic unSelectedAnimationArray.(index)) :> RectangleFilledAdjustedAnimation.rectangleFilledAdjustedAnimation)) in ();
-            ignore (!rectangleAdjustedAnimation#setWidth (!rectWidth));
-            ignore (!rectangleAdjustedAnimation#setHeight (!rectHeight));
-            ignore (!rectangleAdjustedAnimation#setOffsetX (!offset));
-            ignore (!rectangleAdjustedAnimation#setOffsetY (!offset));
-            ignore (!rectangleAdjustedAnimation#setBasicColorP (!buttonColor))
+            ignore ((!rectangleAdjustedAnimation)#setWidth (!rectWidth));
+            ignore ((!rectangleAdjustedAnimation)#setHeight (!rectHeight));
+            ignore ((!rectangleAdjustedAnimation)#setOffsetX (!offset));
+            ignore ((!rectangleAdjustedAnimation)#setOffsetY (!offset));
+            ignore ((!rectangleAdjustedAnimation)#setBasicColorP (!buttonColor))
         end
         end [@@warning "-7-20"]
     
@@ -162,7 +162,7 @@ class commandCurrentSelectionForm ((title : string), items, (border : int), (mov
         begin
         let index : int ref = ref ((super#getSelectedIndex ())) in ();
         let commandTextItem : CommandTextItem.commandTextItem ref = ref (((Obj.magic (self#get (!index))) :> CommandTextItem.commandTextItem)) in ();
-        (Obj.magic ((!commandTextItem#getCommand ())))
+        (Obj.magic (((!commandTextItem)#getCommand ())))
         end [@@warning "-7"]
     
 

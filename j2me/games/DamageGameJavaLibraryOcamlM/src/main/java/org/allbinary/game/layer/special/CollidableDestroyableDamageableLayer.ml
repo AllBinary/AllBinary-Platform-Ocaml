@@ -50,9 +50,9 @@ let () = java_register_static "CollidableDestroyableDamageableLayer.set_nULL_COL
 let rEADYFOREXPLOSION : string = "ReadyForExplosion: "
 let get_rEADYFOREXPLOSION () = rEADYFOREXPLOSION
 let () = java_register_static "CollidableDestroyableDamageableLayer.get_rEADYFOREXPLOSION" (fun _ -> Obj.repr (get_rEADYFOREXPLOSION ()))
-class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group array), (name : string), (layerInfo : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group array), (name_arg : string), (layerInfo : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit CollidableCompositeLayer.collidableCompositeLayer (name, layerInfo, viewPosition, (CollidableNeverCollideBehaviorFactory.getInstance ())) as super
+    inherit CollidableCompositeLayer.collidableCompositeLayer (name_arg, layerInfo, viewPosition_arg, (CollidableNeverCollideBehaviorFactory.getInstance ())) as super
     val mutable groupInterface : Group.group array = (Obj.magic 0)
     method groupInterface = groupInterface
     method set_groupInterface value' = groupInterface <- value'
@@ -343,29 +343,29 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let positionStrings : PositionStrings.positionStrings ref = ref (((PositionStrings.getInstance ()) :> PositionStrings.positionStrings)) in ();
         ignore (super#toStringAppend ((Obj.magic stringBuffer)));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#nEW_LINE));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#nEW_LINE));
         let groupInterfaceArray : Group.group array ref = ref ((self#getGroupInterface ())) in ();
-        let size : int ref = ref ((Array.length !groupInterfaceArray)) in ();
+        let size : int ref = ref ((Array.length (!groupInterfaceArray))) in ();
         for index = 0 to !size - 1 do
             ignore ((Obj.magic stringBuffer)#append ((java_string_of (Obj.repr !groupInterfaceArray.(index)))));
-            ignore ((Obj.magic stringBuffer)#append (!commonSeps#cOMMA))
+            ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#cOMMA))
         done;
         let pickupBehavior_arg : Obj.t ref = ref ((Obj.repr (self#getPickupBehavior ()))) in ();
         if ((Obj.magic !pickupBehavior_arg) != (Obj.magic 0)) then begin
-            ignore ((Obj.magic stringBuffer)#append (!commonSeps#nEW_LINE));
-            ignore ((Obj.magic stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic !pickupBehavior_arg)))))
+            ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#nEW_LINE));
+            ignore ((Obj.magic stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic (!pickupBehavior_arg))))))
         end;
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#nEW_LINE));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#nEW_LINE));
         ignore ((Obj.magic stringBuffer)#append (rEADYFOREXPLOSION));
         ignore ((Obj.magic stringBuffer)#appendboolean (readyForExplosion));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#nEW_LINE));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#nEW_LINE));
         ignore ((Obj.magic stringBuffer)#append ((self#commonStrings)#iNIT));
-        ignore ((Obj.magic stringBuffer)#append (!commonSeps#sPACE));
-        ignore ((Obj.magic stringBuffer)#append (!positionStrings#x_LABEL));
+        ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((Obj.magic stringBuffer)#append ((!positionStrings)#x_LABEL));
         ignore ((Obj.magic stringBuffer)#appendint (initX));
-        ignore ((Obj.magic stringBuffer)#append (!positionStrings#y_LABEL));
+        ignore ((Obj.magic stringBuffer)#append ((!positionStrings)#y_LABEL));
         ignore ((Obj.magic stringBuffer)#appendint (initX));
-        ignore ((Obj.magic stringBuffer)#append (!positionStrings#z_LABEL));
+        ignore ((Obj.magic stringBuffer)#append ((!positionStrings)#z_LABEL));
         ignore ((Obj.magic stringBuffer)#appendint (initZ))
         end [@@warning "-7-20"]
     
@@ -374,7 +374,7 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         (self#toStringAppend (!stringBuffer));
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

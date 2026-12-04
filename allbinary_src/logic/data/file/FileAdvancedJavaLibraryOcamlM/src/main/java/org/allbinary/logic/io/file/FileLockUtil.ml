@@ -44,14 +44,14 @@ class fileLockUtil () =
             let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic vector)#get (index))))) in ();
             let fileLock : Obj.t ref = ref ((Obj.repr (self#getLock_j1_AbFile ((Obj.magic !file))))) in ();
             if ((Obj.magic !fileLock) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic logUtil)#putF (("File Lock Obtained: " ^ java_string_of (Obj.repr (((Obj.magic !file)#getAbsolutePath ())))), (Obj.magic self), "getAll"));
-                ignore (!fileLockVector#add ((Obj.magic !fileLock)))
+                ignore ((Obj.magic logUtil)#putF (("File Lock Obtained: " ^ ((Obj.magic (!file))#getAbsolutePath ())), (Obj.magic self), "getAll"));
+                ignore ((!fileLockVector)#add ((Obj.magic !fileLock)))
             end else if isReturnOnFailure then begin
-                ignore ((Obj.magic logUtil)#putF (("Total Locks Obtained: " ^ java_string_of (Obj.repr ((!fileLockVector#size ())))), (Obj.magic self), "getAll"));
+                ignore ((Obj.magic logUtil)#putF (("Total Locks Obtained: " ^ java_string_of (Obj.repr (((!fileLockVector)#size ())))), (Obj.magic self), "getAll"));
                 raise (Java_return (Obj.repr (!fileLockVector)))
             end
         done;
-        ignore ((Obj.magic logUtil)#putF (("Total Locks Obtained: " ^ java_string_of (Obj.repr ((!fileLockVector#size ())))), (Obj.magic self), "getAll"));
+        ignore ((Obj.magic logUtil)#putF (("Total Locks Obtained: " ^ java_string_of (Obj.repr (((!fileLockVector)#size ())))), (Obj.magic self), "getAll"));
         (Obj.magic (!fileLockVector))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -69,7 +69,7 @@ class fileLockUtil () =
         try
         begin
         let fileLockVector : BasicArrayList.basicArrayList ref = ref (((self#getAll ((Obj.magic vector), true)) :> BasicArrayList.basicArrayList)) in ();
-        if (((Obj.magic vector)#size ()) <> (!fileLockVector#size ())) then begin
+        if (((Obj.magic vector)#size ()) <> ((!fileLockVector)#size ())) then begin
             raise (Java_return (Obj.repr ((new BasicArrayListD.basicArrayListD ()))))
         end else begin
             raise (Java_return (Obj.repr (!fileLockVector)))
@@ -85,7 +85,7 @@ class fileLockUtil () =
             ()
         ) (fun () -> (try
             (Obj.magic ((self#getLock ((Obj.magic (java_call_static "AbFileOutputStream.createFromAbFileAppend" (Obj.repr ((Obj.magic file), true))))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Exception returns null", (Obj.magic self), "getLock", e));
             (Obj.magic ((Obj.magic 0)))
         end))
@@ -101,7 +101,7 @@ class fileLockUtil () =
         ) (fun () -> (try
             let fileLock : Obj.t ref = ref ((Obj.repr (self#getLock (((Obj.magic fileOutputStream)#getChannel ()))))) in ();
             (Obj.magic ((Obj.magic !fileLock)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Exception returns null", (Obj.magic self), "getLock", e));
             (Obj.magic ((Obj.magic 0)))
         end))
@@ -117,7 +117,7 @@ class fileLockUtil () =
         ) (fun () -> (try
             let fileLock : Obj.t ref = ref ((Obj.repr ((Obj.magic fileChannel)#tryLock ()))) in ();
             (Obj.magic ((Obj.magic !fileLock)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Exception returns null", (Obj.magic self), "getLock", e));
             (Obj.magic ((Obj.magic 0)))
         end))
@@ -132,7 +132,7 @@ class fileLockUtil () =
         ) (fun () -> (try
             let fileLock : Obj.t ref = ref ((Obj.repr ((Obj.magic fileChannel)#tryLock ()))) in ();
             (Obj.magic ((Obj.magic !fileLock)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Exception returns null", (Obj.magic self), "getLock", e));
             (Obj.magic ((Obj.magic 0)))
         end))

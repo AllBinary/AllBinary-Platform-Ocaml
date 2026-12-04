@@ -40,14 +40,14 @@ class imageRotationUtil () =
         try
         begin
         let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH (((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ()))))) in ();
-        if ((Obj.magic !image)#isMutable ()) then begin
+        if ((Obj.magic (!image))#isMutable ()) then begin
             let bitmap : Obj.t ref = ref ((Obj.repr (((Obj.magic (Obj.magic !image)))#getBitmap ()))) in ();
-            let width : int ref = ref (((Obj.magic !bitmap)#getWidth ())) in ();
-            let height : int ref = ref (((Obj.magic !bitmap)#getHeight ())) in ();
+            let width : int ref = ref (((Obj.magic (!bitmap))#getWidth ())) in ();
+            let height : int ref = ref (((Obj.magic (!bitmap))#getHeight ())) in ();
             ignore ((Obj.magic matrix)#setRotate ((float_of_int (rotationInDegrees)), (float_of_int (((!width asr 1)))), (float_of_int (((!height asr 1))))));
             let canvas : Obj.t ref = ref ((Obj.repr (((Obj.magic (Obj.magic !image)))#getCanvas ()))) in ();
-            ignore ((Obj.magic !canvas)#concat ((Obj.magic matrix)));
-            ignore (((Obj.magic !image)#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
+            ignore ((Obj.magic (!canvas))#concat ((Obj.magic matrix)));
+            ignore (((Obj.magic (!image))#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
             raise (Failure ("Not Mutable"))

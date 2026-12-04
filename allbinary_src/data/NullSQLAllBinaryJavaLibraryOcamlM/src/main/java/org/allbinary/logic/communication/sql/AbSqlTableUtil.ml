@@ -55,10 +55,10 @@ class abSqlTableUtil () =
         begin
         let tableName : string ref = ref (((Obj.magic abSqlTable)#getTableName ())) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (tABLE_LABEL));
-        ignore (!stringBuffer#append (!tableName));
-        ignore (!stringBuffer#append (" Restoration Failed"));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (tABLE_LABEL));
+        ignore ((!stringBuffer)#append (!tableName));
+        ignore ((!stringBuffer)#append (" Restoration Failed"));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]
 
     initializer

@@ -50,9 +50,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory *)
 (* import org.allbinary.string.CommonLabels *)
 
-class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCanvas), (inputList_arg : BasicArrayList.basicArrayList), (playerInputId : int), (towerInfoPaintable_arg : RTSLayerInfoPaintable.rTSLayerInfoPaintable), (rtsPlayerLayerInterface_arg : RTSPlayerLayerInterface.rTSPlayerLayerInterface), (layerPositionFinderInterface_arg : LayerPositionFinderInterface.layerPositionFinderInterface), selectRTSLayerVisitorFactoryInterface) =
+class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCanvas), (inputList_arg : BasicArrayList.basicArrayList), (playerInputId_arg : int), (towerInfoPaintable_arg : RTSLayerInfoPaintable.rTSLayerInfoPaintable), (rtsPlayerLayerInterface_arg : RTSPlayerLayerInterface.rTSPlayerLayerInterface), (layerPositionFinderInterface_arg : LayerPositionFinderInterface.layerPositionFinderInterface), selectRTSLayerVisitorFactoryInterface) =
   object (self)
-    inherit PlayerGameInput.playerGameInput (inputList_arg, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId)
+    inherit PlayerGameInput.playerGameInput (inputList_arg, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId_arg)
     val mutable inputProcessorArray : GameInputProcessor.gameInputProcessor array = (Obj.magic 0)
     method inputProcessorArray = inputProcessorArray
     method set_inputProcessorArray value' = inputProcessorArray <- value'
@@ -107,7 +107,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         (try
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "onDisplayChangeEvent"));
             ignore ((self#getRTSLayerInfoPaintable ())#update ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "onDisplayChangeEvent", e))
         end)
         end [@@warning "-7-20"]
@@ -152,7 +152,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
             let key : int ref = ref (0) in ();
             for index = 0 to !size - 1 do
                 let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic (inputList#get (index))) :> GameKeyEvent.gameKeyEvent)) in ();
-                key := (!gameKeyEvent#getKey ());
+                key := ((!gameKeyEvent)#getKey ());
                 ignore ((self#getScrollPlayerGameInput ())#processInputKey (!key));
                 ignore ((self#getSelectedBuildingPlayerGameInput ())#processInputKey (!key));
                 ignore (inputProcessorArray.(!key)#processEvent ((Obj.magic layerManager), !gameKeyEvent));
@@ -163,7 +163,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
             end else begin
                 ignore (self#update ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#pROCESS_INPUT, e))
         end)
         end [@@warning "-7-20"]
@@ -180,24 +180,24 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         begin
         let point : GPoint.gPoint ref = ref ((((Obj.magic motionGestureEvent)#getCurrentPoint ()) :> GPoint.gPoint)) in ();
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (gameCanvas#getLayerManager ())) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let x : int ref = ref (((!point#getX ()) + (!allBinaryTiledLayer#getXP ()))) in ();
-        let y : int ref = ref (((!point#getY ()) + (!allBinaryTiledLayer#getYP ()))) in ();
-        let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapInterface#getCellPositionAtXYNoThrow (!x, !y)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+        let x : int ref = ref ((((!point)#getX ()) + ((!allBinaryTiledLayer)#getXP ()))) in ();
+        let y : int ref = ref ((((!point)#getY ()) + ((!allBinaryTiledLayer)#getYP ()))) in ();
+        let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapInterface)#getCellPositionAtXYNoThrow (!x, !y)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if ((Obj.repr !geographicMapCellPosition) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
             ignore ((SecondaryPlayerQueueFactory.getInstance ())#add ((SelectSound.getInstance ())));
             let layer : AllBinaryLayer.allBinaryLayer ref = ref (((layerPositionFinderInterface#getLayerInterface (!geographicMapCellPosition)) :> AllBinaryLayer.allBinaryLayer)) in ();
             if ((Obj.repr !layer) == (Obj.repr (AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()))) then begin
                 layer := (CollidableDestroyableDamageableLayer.getNullInstance ())
             end else begin
-                geographicMapCellPosition := (!geographicMapInterface#getCellPositionAtXY ((!layer#getXP ()), (!layer#getYP ())))
+                geographicMapCellPosition := ((!geographicMapInterface)#getCellPositionAtXY (((!layer)#getXP ()), ((!layer)#getYP ())))
             end;
             let foundRTSLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref (((Obj.magic !layer) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
             (self#setSelectedRTSLayer (!foundRTSLayer, !geographicMapCellPosition))
         end else begin
             let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ("Off Of Map -"))#append (!commonLabels#wIDTH_LABEL))#appendint ((java_to_int (Obj.repr ((!allBinaryTiledLayer#getWidth ()))))))#append (!commonLabels#hEIGHT_LABEL))#appendint ((java_to_int (Obj.repr ((!allBinaryTiledLayer#getHeight ())))))))), (Obj.magic self), "select"))
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ("Off Of Map -"))#append ((!commonLabels)#wIDTH_LABEL))#appendint ((java_to_int (Obj.repr (((!allBinaryTiledLayer)#getWidth ()))))))#append ((!commonLabels)#hEIGHT_LABEL))#appendint ((java_to_int (Obj.repr (((!allBinaryTiledLayer)#getHeight ())))))))), (Obj.magic self), "select"))
         end
         end [@@warning "-7-20"]
     
@@ -214,24 +214,24 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((self#getSelectedRtsFormInput ())#getSelectedGeographicCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (gameCanvas#getLayerManager ())) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         ignore ((Obj.magic graphics)#setColor ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#gREEN))));
         let list : BasicArrayList.basicArrayList ref = ref ((((self#getSelectedBuildingPlayerGameInput ())#getPaintSelectedRTSLayersList ()) :> BasicArrayList.basicArrayList)) in ();
         let width : int ref = ref (0) in ();
         let height : int ref = ref (0) in ();
-        if ((!list#size ()) > 0) then begin
-            for index = ((!list#size ()) - 1) downto 0 do
-                let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (!list#get (index))) :> RTSLayer.rTSLayer)) in ();
-                width := (!rtsLayer#getWidth ());
-                height := (!rtsLayer#getHeight ());
-                ignore ((Obj.magic graphics)#drawRect (((!rtsLayer#getXP ()) - (!allBinaryTiledLayer#getXP ())), ((!rtsLayer#getYP ()) - (!allBinaryTiledLayer#getYP ())), !width, !height))
+        if (((!list)#size ()) > 0) then begin
+            for index = (((!list)#size ()) - 1) downto 0 do
+                let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic ((!list)#get (index))) :> RTSLayer.rTSLayer)) in ();
+                width := ((!rtsLayer)#getWidth ());
+                height := ((!rtsLayer)#getHeight ());
+                ignore ((Obj.magic graphics)#drawRect ((((!rtsLayer)#getXP ()) - ((!allBinaryTiledLayer)#getXP ())), (((!rtsLayer)#getYP ()) - ((!allBinaryTiledLayer)#getYP ())), !width, !height))
             done
         end else if ((Obj.repr !geographicMapCellPosition) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
-            let point : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
-            width := (!allBinaryTiledLayer#getCellWidth ());
-            height := (!allBinaryTiledLayer#getCellHeight ());
-            ignore ((Obj.magic graphics)#drawRect (((!point#getX ()) - (!allBinaryTiledLayer#getXP ())), ((!point#getY ()) - (!allBinaryTiledLayer#getYP ())), !width, !height))
+            let point : GPoint.gPoint ref = ref ((((!geographicMapCellPosition)#getPoint ()) :> GPoint.gPoint)) in ();
+            width := ((!allBinaryTiledLayer)#getCellWidth ());
+            height := ((!allBinaryTiledLayer)#getCellHeight ());
+            ignore ((Obj.magic graphics)#drawRect ((((!point)#getX ()) - ((!allBinaryTiledLayer)#getXP ())), (((!point)#getY ()) - ((!allBinaryTiledLayer)#getYP ())), !width, !height))
         end
         end [@@warning "-7-20"]
     
@@ -318,13 +318,13 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         inputList <- inputList_arg;
         towerInfoPaintable <- towerInfoPaintable_arg;
         rtsPlayerLayerInterface <- rtsPlayerLayerInterface_arg;
-        selectedRTSLayerPlayerGameInput <- Obj.repr ((Obj.obj (java_new "SelectedRTSLayersPlayerGameInput" (Obj.repr ((self#getRTSLayerInfoPaintable ()), (self#getRtsPlayerLayerInterface ()), inputList, playerInputId, selectRTSLayerVisitorFactoryInterface)))));
+        selectedRTSLayerPlayerGameInput <- Obj.repr ((Obj.obj (java_new "SelectedRTSLayersPlayerGameInput" (Obj.repr ((self#getRTSLayerInfoPaintable ()), (self#getRtsPlayerLayerInterface ()), inputList, playerInputId_arg, selectRTSLayerVisitorFactoryInterface)))));
         if ((Obj.repr rtsPlayerLayerInterface) != (Obj.repr (NullRTSLayer.get_nULL_RTS_LAYER ()))) then begin
             (self#setSelectedRtsFormInput ((rtsPlayerLayerInterface#getRTSFormInput ())))
         end;
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (gameCanvas#getLayerManager ())) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        scrollPlayerGameInput <- (new ScrollMapPlayerGameInput.scrollMapPlayerGameInput (!geographicMapInterface, inputList, playerInputId));
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        scrollPlayerGameInput <- (new ScrollMapPlayerGameInput.scrollMapPlayerGameInput (!geographicMapInterface, inputList, playerInputId_arg));
         layerPositionFinderInterface <- layerPositionFinderInterface_arg
       end
   end [@@warning "-20"]

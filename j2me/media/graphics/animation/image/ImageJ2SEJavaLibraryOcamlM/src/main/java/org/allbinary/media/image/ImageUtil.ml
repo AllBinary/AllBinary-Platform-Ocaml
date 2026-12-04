@@ -52,15 +52,15 @@ class imageUtil () =
     method getDefaultConfiguration : 'return. unit -> 'return = fun () ->
         begin
         let ge : Obj.t ref = ref ((Obj.repr (GraphicsEnvironment.getLocalGraphicsEnvironment ()))) in ();
-        let gd : Obj.t ref = ref ((Obj.repr ((Obj.magic !ge)#getDefaultScreenDevice ()))) in ();
-        (Obj.magic (((Obj.magic !gd)#getDefaultConfiguration ())))
+        let gd : Obj.t ref = ref ((Obj.repr ((Obj.magic (!ge))#getDefaultScreenDevice ()))) in ();
+        (Obj.magic (((Obj.magic (!gd))#getDefaultConfiguration ())))
         end
     
 
     method create : 'return. int * int -> 'return = fun ((width : int), (height : int)) ->
         begin
         let graphicsConfiguration : Obj.t ref = ref ((Obj.repr (self#getDefaultConfiguration ()))) in ();
-        (Obj.magic (((Obj.magic !graphicsConfiguration)#createCompatibleImage (width, height, (Transparency.get_tRANSLUCENT ())))))
+        (Obj.magic (((Obj.magic (!graphicsConfiguration))#createCompatibleImage (width, height, (Transparency.get_tRANSLUCENT ())))))
         end
     
 
@@ -72,8 +72,8 @@ class imageUtil () =
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             bufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
-            let newWidth : int ref = ref ((java_to_int (Obj.repr ((((((Obj.magic !bufferedImage)#getWidth ()) * percent) / 100)))))) in ();
-            let newHeight : int ref = ref ((java_to_int (Obj.repr ((((((Obj.magic !bufferedImage)#getHeight ()) * percent) / 100)))))) in ();
+            let newWidth : int ref = ref ((((((Obj.magic (!bufferedImage))#getWidth ()) * percent) / 100))) in ();
+            let newHeight : int ref = ref ((((((Obj.magic (!bufferedImage))#getHeight ()) * percent) / 100))) in ();
             (Obj.magic !scaledBufferedImageArray).(index) <- (self#createBufferedImage ((Obj.magic !bufferedImage), !newWidth, !newHeight, scale))
         done;
         (Obj.magic ((Obj.magic !scaledBufferedImageArray)))
@@ -88,8 +88,8 @@ class imageUtil () =
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             bufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
-            let newWidth : int ref = ref ((int_of_float (((((Obj.magic !bufferedImage)#getWidth ()) *. percent))))) in ();
-            let newHeight : int ref = ref ((int_of_float (((((Obj.magic !bufferedImage)#getHeight ()) *. percent))))) in ();
+            let newWidth : int ref = ref ((int_of_float (((((Obj.magic (!bufferedImage))#getWidth ()) *. percent))))) in ();
+            let newHeight : int ref = ref ((int_of_float (((((Obj.magic (!bufferedImage))#getHeight ()) *. percent))))) in ();
             (Obj.magic !scaledBufferedImageArray).(index) <- (self#createBufferedImage ((Obj.magic !bufferedImage), !newWidth, !newHeight, scale))
         done;
         (Obj.magic ((Obj.magic !scaledBufferedImageArray)))
@@ -141,11 +141,11 @@ class imageUtil () =
         if ((not scale) && allowTranslate) then begin
             let dx : float ref = ref (((((float_of_int (newWidth)) -. !width)) /. 2.)) in ();
             let dy : float ref = ref (((((float_of_int (newHeight)) -. !height)) /. 2.)) in ();
-            ignore ((Obj.magic !affineTransform)#translate (!dx, !dy))
+            ignore ((Obj.magic (!affineTransform))#translate (!dx, !dy))
         end;
         let newBufferedImage : Obj.t ref = ref ((Obj.repr (new BufferedImage.bufferedImage (newWidth, newHeight, (BufferedImage.get_tYPE_INT_ARGB_PRE ()))))) in ();
-        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
-        ignore ((Obj.magic !graphics)#drawRenderedImage ((Obj.magic bufferedImage), (Obj.magic !affineTransform)));
+        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#createGraphics ()))) in ();
+        ignore ((Obj.magic (!graphics))#drawRenderedImage ((Obj.magic bufferedImage), (Obj.magic !affineTransform)));
         (Obj.magic ((Obj.magic !newBufferedImage)))
         end [@@warning "-20"]
     
@@ -166,8 +166,8 @@ class imageUtil () =
         let dx4 : int ref = ref ((!dx2 / 4)) in ();
         let dy4 : int ref = ref ((!dy2 / 4)) in ();
         let newBufferedImage : Obj.t ref = ref ((Obj.repr (new BufferedImage.bufferedImage (newWidth, newHeight, (BufferedImage.get_tYPE_INT_ARGB_PRE ()))))) in ();
-        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
-        ignore ((Obj.magic !graphics)#drawImage ((Obj.magic bufferedImage), !dx4, !dy4, (Obj.magic 0)));
+        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#createGraphics ()))) in ();
+        ignore ((Obj.magic (!graphics))#drawImage ((Obj.magic bufferedImage), !dx4, !dy4, (Obj.magic 0)));
         (Obj.magic ((Obj.magic !newBufferedImage)))
         end [@@warning "-20"]
     
@@ -180,9 +180,9 @@ class imageUtil () =
             raise (Java_return (Obj.repr ((Obj.magic 0))))
         end;
         let bufferedImage : Obj.t ref = ref ((Obj.repr (new BufferedImage.bufferedImage (((Obj.magic toolkitImage)#getWidth ((Obj.magic 0))), ((Obj.magic toolkitImage)#getHeight ((Obj.magic 0))), (BufferedImage.get_tYPE_INT_ARGB ()))))) in ();
-        let g2d : Obj.t ref = ref ((Obj.repr ((Obj.magic !bufferedImage)#createGraphics ()))) in ();
-        ignore ((Obj.magic !g2d)#drawImage ((Obj.magic toolkitImage), 0, 0, (Obj.magic 0)));
-        ignore ((Obj.magic !g2d)#dispose ());
+        let g2d : Obj.t ref = ref ((Obj.repr ((Obj.magic (!bufferedImage))#createGraphics ()))) in ();
+        ignore ((Obj.magic (!g2d))#drawImage ((Obj.magic toolkitImage), 0, 0, (Obj.magic 0)));
+        ignore ((Obj.magic (!g2d))#dispose ());
         (Obj.magic ((Obj.magic !bufferedImage)))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -194,10 +194,10 @@ class imageUtil () =
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if ((Obj.magic image)#isMutable ()) then begin
             let j2seImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            bufferedImage := Obj.repr ((Obj.magic ((Obj.magic !j2seImage)#getImage ())))
+            bufferedImage := Obj.repr ((Obj.magic ((Obj.magic (!j2seImage))#getImage ())))
         end else begin
             let j2seImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            bufferedImage := Obj.repr ((Obj.magic ((Obj.magic !j2seImage)#getImage ())))
+            bufferedImage := Obj.repr ((Obj.magic ((Obj.magic (!j2seImage))#getImage ())))
         end;
         (Obj.magic ((Obj.magic !bufferedImage)))
         end [@@warning "-20"]
@@ -208,14 +208,14 @@ class imageUtil () =
         begin
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (" BufferedImage -"));
-        ignore (!stringBuffer#append (!commonLabels#wIDTH_LABEL));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic bufferedImage)#getWidth ()))))));
-        ignore (!stringBuffer#append (!commonLabels#hEIGHT_LABEL));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic bufferedImage)#getHeight ()))))));
-        ignore (!stringBuffer#append (" Type: "));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic bufferedImage)#getType ()))))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (" BufferedImage -"));
+        ignore ((!stringBuffer)#append ((!commonLabels)#wIDTH_LABEL));
+        ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr (((Obj.magic bufferedImage)#getWidth ()))))));
+        ignore ((!stringBuffer)#append ((!commonLabels)#hEIGHT_LABEL));
+        ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr (((Obj.magic bufferedImage)#getHeight ()))))));
+        ignore ((!stringBuffer)#append (" Type: "));
+        ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr (((Obj.magic bufferedImage)#getType ()))))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]
 
     initializer

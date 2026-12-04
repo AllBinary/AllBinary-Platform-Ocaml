@@ -31,6 +31,7 @@ open Allbinary_java [@@warning "-33"]
 let nAME : string = "Time Interval"
 let get_nAME () = nAME
 let () = java_register_static "TimeIntervalActionScriptCondition.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let jskip_timeIntervalActionScriptCondition : bool ref = ref false
 class timeIntervalActionScriptCondition () =
   object (self)
     inherit BasicProfileActionScriptCondition.basicProfileActionScriptCondition (nAME) as super
@@ -62,8 +63,8 @@ class timeIntervalActionScriptCondition () =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((TimeIntervalActionScriptConditionData.get_tIME ()), (string_of_int (timeHelper#delay))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
+        ignore ((!hashMap)#put ((TimeIntervalActionScriptConditionData.get_tIME ()), (string_of_int (timeHelper#delay))));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -72,7 +73,7 @@ class timeIntervalActionScriptCondition () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (TimeIntervalActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
+        ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (TimeIntervalActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
@@ -100,8 +101,8 @@ class timeIntervalActionScriptCondition () =
         try
         begin
         let timeHelper_arg : TimeDelayHelper.timeDelayHelper ref = ref (((self#getTimeDelayHelper ()) :> TimeDelayHelper.timeDelayHelper)) in ();
-        if (!timeHelper_arg#isTimeTNT ()) then begin
-            ignore (!timeHelper_arg#setStartTimeTNT ());
+        if ((!timeHelper_arg)#isTimeTNT ()) then begin
+            ignore ((!timeHelper_arg)#setStartTimeTNT ());
             raise (Java_return (Obj.repr ((super#shouldProcess (frame)))))
         end;
         false
@@ -110,16 +111,44 @@ class timeIntervalActionScriptCondition () =
 
     initializer
       begin
+        let jskip = !jskip_timeIntervalActionScriptCondition in jskip_timeIntervalActionScriptCondition := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         timeIntervalActionScriptConditionJPanel <- ((Obj.magic 0) :> TimeIntervalActionScriptConditionJPanel.timeIntervalActionScriptConditionJPanel);
         timeHelper <- ((Obj.magic 0) :> TimeDelayHelper.timeDelayHelper);
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         (self#setTimeDelayHelper ((new TimeDelayHelper.timeDelayHelper (0))));
         (self#init ())
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_timeIntervalActionScriptCondition_1 (jself : Obj.t) (node) : unit =
+  let self : timeIntervalActionScriptCondition = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TimeIntervalActionScriptConditionData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionNode))#getChildNodes ()))) in ();
+            for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+                let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+                if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((TimeIntervalActionScriptConditionData.get_tIME ()))) == 0) then begin
+                    let interval : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    (self#setTimeDelayHelper ((new TimeDelayHelper.timeDelayHelper ((int_of_string (Stdlib.String.trim (!interval)))))))
+                end else begin
+                    raise (Failure ("Time Interval Action Script Condition Unknown Node"))
+                end
+            done
+        end else begin
+            raise (Failure ("Time Interval Action Script Condition Node Null"))
+        end;
+        (self#init ());
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "TimeIntervalActionScriptCondition" (fun arguments -> Obj.repr (new timeIntervalActionScriptCondition (Obj.obj arguments)))
+let new_timeIntervalActionScriptCondition_1 jarguments =
+  let self = new timeIntervalActionScriptCondition () in
+  jinit_timeIntervalActionScriptCondition_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "TimeIntervalActionScriptCondition:1" (fun arguments -> Obj.repr (new_timeIntervalActionScriptCondition_1 (Obj.obj arguments)))
 
 

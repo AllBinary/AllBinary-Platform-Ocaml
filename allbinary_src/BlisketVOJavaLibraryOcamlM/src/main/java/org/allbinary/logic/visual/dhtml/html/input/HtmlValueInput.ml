@@ -18,9 +18,9 @@
 open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 
-class htmlValueInput ((before : string), (type_ : string), (name : string), (value_arg : string), (after : string)) =
+class htmlValueInput ((before_arg : string), (type__arg : string), (name_arg : string), (value_arg : string), (after_arg : string)) =
   object (self)
-    inherit HtmlInput.htmlInput (before, type_, name, after)
+    inherit HtmlInput.htmlInput (before_arg, type__arg, name_arg, after_arg)
     val mutable value : string = ""
     method value = value
     method set_value value' = value <- value'
@@ -36,7 +36,7 @@ class htmlValueInput ((before : string), (type_ : string), (name : string), (val
         ();
         (* super(...) is the inherit clause *) ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        value <- !stringUtil#eMPTY_STRING;
+        value <- (!stringUtil)#eMPTY_STRING;
         ignore (self#addAttribute (vALUE, value_arg))
       end
   end

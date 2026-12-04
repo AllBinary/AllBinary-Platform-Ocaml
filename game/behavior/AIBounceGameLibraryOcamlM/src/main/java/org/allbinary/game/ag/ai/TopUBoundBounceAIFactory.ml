@@ -39,13 +39,13 @@ class topUBoundBounceAIFactory () =
         let gameInput = Obj.repr gameInput in
         begin
         let velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface ref = ref (((Obj.magic (Obj.magic ownerLayerInterface)) :> VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface)) in ();
-        let velocityInterface : VelocityInterface.velocityInterface ref = ref (((Obj.magic (!velocityInterfaceCompositeInterface#getVelocityProperties ())) :> VelocityInterface.velocityInterface)) in ();
-        let maxDistancePerTick : int ref = ref ((((!velocityInterface#getMaxForwardVelocity ()) asr ((!velocityInterface#getVelocityXBasicDecimalP ())#getScaledFactor ())))) in ();
+        let velocityInterface : VelocityInterface.velocityInterface ref = ref (((Obj.magic ((!velocityInterfaceCompositeInterface)#getVelocityProperties ())) :> VelocityInterface.velocityInterface)) in ();
+        let maxDistancePerTick : int ref = ref (((((!velocityInterface)#getMaxForwardVelocity ()) asr (((!velocityInterface)#getVelocityXBasicDecimalP ())#getScaledFactor ())))) in ();
         let halfWidth : int ref = ref ((((((Obj.magic ownerLayerInterface)#getWidth ()) * 2) + !maxDistancePerTick) + 1)) in ();
         let halfHeight : int ref = ref ((((((Obj.magic ownerLayerInterface)#getHeight ()) * 2) + !maxDistancePerTick) + 1)) in ();
         let point : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (!halfWidth, (!halfHeight + 60))) :> GPoint.gPoint)) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        let rectangle : Rectangle.rectangle ref = ref (((new Rectangle.rectangle (!point, ((((!displayInfo#getLastWidth ()) - !halfWidth) - (!point#getX ()))), ((((!displayInfo#getLastHeight ()) - !halfHeight) - (!point#getY ()))))) :> Rectangle.rectangle)) in ();
+        let rectangle : Rectangle.rectangle ref = ref (((new Rectangle.rectangle (!point, (((((!displayInfo)#getLastWidth ()) - !halfWidth) - ((!point)#getX ()))), (((((!displayInfo)#getLastHeight ()) - !halfHeight) - ((!point)#getY ()))))) :> Rectangle.rectangle)) in ();
         (Obj.magic ((new BoundBounceAI.boundBounceAI ((Obj.magic ownerLayerInterface), (Obj.magic gameInput), ((new TopULayerBounds.topULayerBounds (!rectangle)) : TopULayerBounds.topULayerBounds :> LayerBounds.layerBounds), ((new ReverseVelocityBoundsVisitor.reverseVelocityBoundsVisitor (((Obj.magic ownerLayerInterface) : AllBinaryLayer.allBinaryLayer :> LayerInterface.layerInterface))) : ReverseVelocityBoundsVisitor.reverseVelocityBoundsVisitor :> BoundsVisitorInterface.boundsVisitorInterface)))))
         end [@@warning "-20"]
 

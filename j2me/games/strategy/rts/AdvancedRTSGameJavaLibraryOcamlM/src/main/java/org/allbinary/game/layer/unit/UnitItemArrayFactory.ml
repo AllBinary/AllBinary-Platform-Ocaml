@@ -57,9 +57,9 @@ class unitItemArrayFactory ((resources_arg : BasicGameResources.basicGameResourc
         let layerInterfaceFactoryInterface = Obj.repr layerInterfaceFactoryInterface in
         begin
         let name : string ref = ref ((Obj.magic flagResources)#nAME) in ();
-        let index : int ref = ref ((java_string_index_of !name (Obj.repr (commonSeps#sPACE)))) in ();
+        let index : int ref = ref ((java_string_index_of (!name) (Obj.repr (commonSeps#sPACE)))) in ();
         if (!index >= 0) then begin
-            name := (String.sub !name (!index) (String.length !name - (!index)))
+            name := (String.sub (!name) (!index) (String.length (!name) - (!index)))
         end;
         (Obj.magic ((self#createNamedFlagItem ((Obj.magic flagResources), !name, (Obj.magic layerInterfaceFactoryInterface)))))
         end [@@warning "-20"]
@@ -70,7 +70,7 @@ class unitItemArrayFactory ((resources_arg : BasicGameResources.basicGameResourc
         let layerInterfaceFactoryInterface = Obj.repr layerInterfaceFactoryInterface in
         begin
         let iMAGE_CACHE : Obj.t ref = ref ((Obj.repr (GameFeatureImageCacheFactory.getInstance ()))) in ();
-        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic !iMAGE_CACHE)#getWithKey ((Obj.magic flagResources)#rESOURCE_ICON)))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (!iMAGE_CACHE))#getWithKey ((Obj.magic flagResources)#rESOURCE_ICON)))) in ();
         let item : Obj.t ref = ref ((Obj.repr (new LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem (name, (Obj.magic !image), (Obj.magic (java_call_static "ImageItem.get_lAYOUT_DEFAULT" (Obj.repr ()))), (Obj.magic flagResources)#nAME, basicColor, [| (new RTSLayerTextAnimation.rTSLayerTextAnimation ((RTSGameStrings.getInstance ())#dRAGGABLE, (Obj.magic !image))) |], (Obj.magic layerInterfaceFactoryInterface))))) in ();
         (Obj.magic ((Obj.magic !item)))
         end [@@warning "-20"]

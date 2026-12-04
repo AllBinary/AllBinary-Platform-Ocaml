@@ -32,6 +32,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_genericCssStyleValidation : bool ref = ref false
 class genericCssStyleValidation () =
   object (self)
     inherit Validation.validation ()
@@ -60,7 +61,7 @@ class genericCssStyleValidation () =
                 ignore ((Obj.magic logUtil)#putF (("End: " ^ java_string_of (Obj.repr (!isValid))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !isValid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -73,8 +74,8 @@ class genericCssStyleValidation () =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -104,12 +105,23 @@ class genericCssStyleValidation () =
 
     initializer
       begin
+        let jskip = !jskip_genericCssStyleValidation in jskip_genericCssStyleValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
+        if not jskip then begin ();
         ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_genericCssStyleValidation_1_Document (jself : Obj.t) (document) : unit =
+  let self : genericCssStyleValidation = Obj.magic jself in
+        let nodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((StylesData.getInstance ())#nAME)))) in ();
+  ignore self [@@warning "-26-27-32"]
+let jinit_genericCssStyleValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : genericCssStyleValidation = Obj.magic jself in
+        (self#getFormData (hashMap));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "GenericCssStyleValidation" (fun arguments -> Obj.repr (new genericCssStyleValidation (Obj.obj arguments)))
 let new_genericCssStyleValidation_1_Document (document) =
   let self = new genericCssStyleValidation () in

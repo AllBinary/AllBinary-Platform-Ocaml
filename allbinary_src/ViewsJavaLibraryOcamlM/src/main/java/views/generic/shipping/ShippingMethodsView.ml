@@ -42,9 +42,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class shippingMethodsView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class shippingMethodsView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -65,34 +65,34 @@ class shippingMethodsView ((transformInfoInterface : TransformInfoInterface.tran
             let order : OrderInterface.orderInterface ref = ref ((((self#getWeblisketSession ())#getOrder ()) :> OrderInterface.orderInterface)) in ();
             let basket : BasketInterface.basketInterface ref = ref (((((self#getWeblisketSession ())#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
             let shippingAddressesEntityInterface : StreetAddressesEntityInterface.streetAddressesEntityInterface ref = ref ((((ShippingAddressesEntityFactory.getInstance ())#getInstance (((self#getWeblisketSession ())#getUserName ()))) :> StreetAddressesEntityInterface.streetAddressesEntityInterface)) in ();
-            let streetAddress : StreetAddress.streetAddress ref = ref (((!shippingAddressesEntityInterface#getDefault ()) :> StreetAddress.streetAddress)) in ();
+            let streetAddress : StreetAddress.streetAddress ref = ref ((((!shippingAddressesEntityInterface)#getDefault ()) :> StreetAddress.streetAddress)) in ();
             let shippingVector : BasicArrayList.basicArrayList ref = ref (((shippingMethods#get ()) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!shippingVector#size ())) in ();
+            let size : int ref = ref (((!shippingVector)#size ())) in ();
             for index = 0 to !size - 1 do
                 let shippingMethodNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((ShippingMethodsData.get_sHIPPINGMETHODORDERSUMMARY ()))))) in ();
-                let shipping : ShippingInterface.shippingInterface ref = ref (((Obj.magic (!shippingVector#get (index))) :> ShippingInterface.shippingInterface)) in ();
+                let shipping : ShippingInterface.shippingInterface ref = ref (((Obj.magic ((!shippingVector)#get (index))) :> ShippingInterface.shippingInterface)) in ();
                 let shippingView : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic !shipping) :> DomNodeInterface.domNodeInterface)) in ();
-                ignore ((Obj.magic !shippingMethodNode)#appendChild ((!shippingView#toXmlNode ((Obj.magic document)))));
-                let shippingCost : Money.money ref = ref (((!shipping#getCost (!order)) :> Money.money)) in ();
-                let subTotal : Money.money ref = ref (((!basket#getSubTotal ()) :> Money.money)) in ();
+                ignore ((Obj.magic (!shippingMethodNode))#appendChild (((!shippingView)#toXmlNode ((Obj.magic document)))));
+                let shippingCost : Money.money ref = ref ((((!shipping)#getCost (!order)) :> Money.money)) in ();
+                let subTotal : Money.money ref = ref ((((!basket)#getSubTotal ()) :> Money.money)) in ();
                 let taxRate : float ref = ref ((((TaxFactory.getInstance ())#getInstance ((self#abeClientInformation), storeFrontInterface))#getTaxRate (!streetAddress, storeFrontInterface))) in ();
                 let tax : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
                 let total : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
-                ignore (!total#add_j1_String ((java_string_of (Obj.repr !shippingCost))));
-                ignore (!total#add_j1_String ((java_string_of (Obj.repr !subTotal))));
-                ignore (!tax#add_j1_String ((java_string_of (Obj.repr !total))));
-                ignore (!tax#multiply_j1_Float (!taxRate));
-                ignore (!total#add_j1_String ((java_string_of (Obj.repr !tax))));
-                ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_sHIPPINGCOST ()), (java_string_of (Obj.repr !shippingCost))))));
-                ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_tAXRATE ()), (java_float_string !taxRate)))));
-                ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_sUBTOTAL ()), (java_string_of (Obj.repr !subTotal))))));
-                ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_tAX ()), (java_string_of (Obj.repr !tax))))));
-                ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_tOTAL ()), (java_string_of (Obj.repr !total))))));
-                ignore ((Obj.magic !shippingMethodNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (EntryData.getInstance ())#dEFAULT, ((shippingMethods#getDefault ())#getName ())))));
-                ignore ((Obj.magic !shippingMethodsNode)#appendChild ((Obj.magic !shippingMethodNode)))
+                ignore ((!total)#add_j1_String ((java_string_of (Obj.repr (!shippingCost)))));
+                ignore ((!total)#add_j1_String ((java_string_of (Obj.repr (!subTotal)))));
+                ignore ((!tax)#add_j1_String ((java_string_of (Obj.repr (!total)))));
+                ignore ((!tax)#multiply_j1_Float (!taxRate));
+                ignore ((!total)#add_j1_String ((java_string_of (Obj.repr (!tax)))));
+                ignore ((Obj.magic (!shippingMethodNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_sHIPPINGCOST ()), (java_string_of (Obj.repr (!shippingCost)))))));
+                ignore ((Obj.magic (!shippingMethodNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_tAXRATE ()), (java_float_string (!taxRate))))));
+                ignore ((Obj.magic (!shippingMethodNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_sUBTOTAL ()), (java_string_of (Obj.repr (!subTotal)))))));
+                ignore ((Obj.magic (!shippingMethodNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_tAX ()), (java_string_of (Obj.repr (!tax)))))));
+                ignore ((Obj.magic (!shippingMethodNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ShippingMethodsData.get_tOTAL ()), (java_string_of (Obj.repr (!total)))))));
+                ignore ((Obj.magic (!shippingMethodNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (EntryData.getInstance ())#dEFAULT, ((shippingMethods#getDefault ())#getName ())))));
+                ignore ((Obj.magic (!shippingMethodsNode))#appendChild ((Obj.magic !shippingMethodNode)))
             done;
             (Obj.magic ((Obj.magic !shippingMethodsNode)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
@@ -112,7 +112,7 @@ class shippingMethodsView ((transformInfoInterface : TransformInfoInterface.tran
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to view ShippingMethods") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))

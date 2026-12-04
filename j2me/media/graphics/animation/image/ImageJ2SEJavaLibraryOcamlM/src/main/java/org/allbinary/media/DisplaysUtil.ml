@@ -32,23 +32,23 @@ class displaysUtil () =
     method getPrimaryScreenSize : 'return. unit -> 'return = fun () ->
         begin
         let dimension : Obj.t ref = ref ((Obj.repr ((Toolkit.getDefaultToolkit ())#getScreenSize ()))) in ();
-        (Obj.magic ((new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, (Obj.magic !dimension)#width, (Obj.magic !dimension)#height))))
+        (Obj.magic ((new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, (Obj.magic (!dimension))#width, (Obj.magic (!dimension))#height))))
         end
     
 
     method getScreenSizesAsRectangleArray : 'return. unit -> 'return = fun () ->
         begin
         let graphicsEnvironment : Obj.t ref = ref ((Obj.repr (GraphicsEnvironment.getLocalGraphicsEnvironment ()))) in ();
-        let graphicsDeviceArray : Obj.t ref = ref ((Obj.repr ((Obj.magic !graphicsEnvironment)#getScreenDevices ()))) in ();
+        let graphicsDeviceArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!graphicsEnvironment))#getScreenDevices ()))) in ();
         let graphicsDevice : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let displayMode : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let rectangle : Rectangle.rectangle ref = ref (((Obj.magic 0) :> Rectangle.rectangle)) in ();
-        let size : int ref = ref ((Array.length (Obj.magic !graphicsDeviceArray))) in ();
+        let size : int ref = ref ((Array.length (Obj.magic (!graphicsDeviceArray)))) in ();
         let rectangleArray : Rectangle.rectangle array ref = ref ((Array.make (!size) (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             graphicsDevice := Obj.repr ((Obj.magic !graphicsDeviceArray).(index));
-            displayMode := Obj.repr (((Obj.magic !graphicsDevice)#getDisplayMode ()));
-            rectangle := (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, ((Obj.magic !displayMode)#getWidth ()), ((Obj.magic !displayMode)#getHeight ())));
+            displayMode := Obj.repr (((Obj.magic (!graphicsDevice))#getDisplayMode ()));
+            rectangle := (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, ((Obj.magic (!displayMode))#getWidth ()), ((Obj.magic (!displayMode))#getHeight ())));
             !rectangleArray.(index) <- (!rectangle :> Rectangle.rectangle)
         done;
         (Obj.magic (!rectangleArray))

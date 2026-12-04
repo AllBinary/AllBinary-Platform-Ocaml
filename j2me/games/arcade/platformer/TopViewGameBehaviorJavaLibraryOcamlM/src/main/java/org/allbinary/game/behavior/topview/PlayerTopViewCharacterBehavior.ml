@@ -46,7 +46,7 @@ class playerTopViewCharacterBehavior () =
     method terrainMove : 'any1. 'any1 * BasicGeographicMap.basicGeographicMap array * int * int -> unit = fun (_layer, (geographicMapInterfaceArray : BasicGeographicMap.basicGeographicMap array), (x : int), (y : int)) ->
         begin
         let basicGeographicMapUtil : BasicGeographicMapUtil.basicGeographicMapUtil ref = ref (((BasicGeographicMapUtil.getInstance ()) :> BasicGeographicMapUtil.basicGeographicMapUtil)) in ();
-        ignore (!basicGeographicMapUtil#setPosition (geographicMapInterfaceArray, x, y))
+        ignore ((!basicGeographicMapUtil)#setPosition (geographicMapInterfaceArray, x, y))
         end [@@warning "-7-20"]
     
 

@@ -53,7 +53,7 @@ class pathGenerator () =
         let startPathFindingNodeList : BasicArrayList.basicArrayList ref = ref ((((Obj.magic pathFindingInfo)#getStartPathFindingNodeList ()) :> BasicArrayList.basicArrayList)) in ();
         let endPathFindingNodeList : BasicArrayList.basicArrayList ref = ref ((((Obj.magic pathFindingInfo)#getEndPathFindingNodeList ()) :> BasicArrayList.basicArrayList)) in ();
         let geographicPathFinderInterface : GeographicPathFinderBase.geographicPathFinderBase ref = ref ((((Obj.magic pathFindingInfo)#getPathFinder ()) :> GeographicPathFinderBase.geographicPathFinderBase)) in ();
-        let geographicMapCellPositionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((!geographicPathFinderInterface#searchTotalPath (!startPathFindingNodeList, !endPathFindingNodeList, totalPaths)) :> BasicArrayList.basicArrayList)) in ();
+        let geographicMapCellPositionBasicArrayList : BasicArrayList.basicArrayList ref = ref ((((!geographicPathFinderInterface)#searchTotalPath (!startPathFindingNodeList, !endPathFindingNodeList, totalPaths)) :> BasicArrayList.basicArrayList)) in ();
         (Obj.magic (!geographicMapCellPositionBasicArrayList))
         end [@@warning "-20"]
     
@@ -65,7 +65,7 @@ class pathGenerator () =
         let startPathFindingNodeList : BasicArrayList.basicArrayList ref = ref ((((Obj.magic pathFindingInfo)#getStartPathFindingNodeList ()) :> BasicArrayList.basicArrayList)) in ();
         let endPathFindingNodeList : BasicArrayList.basicArrayList ref = ref ((((Obj.magic pathFindingInfo)#getEndPathFindingNodeList ()) :> BasicArrayList.basicArrayList)) in ();
         let geographicPathFinderInterface : GeographicPathFinderBase.geographicPathFinderBase ref = ref ((((Obj.magic pathFindingInfo)#getPathFinder ()) :> GeographicPathFinderBase.geographicPathFinderBase)) in ();
-        let geographicMapCellPositionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((!geographicPathFinderInterface#searchTotalPathN (!startPathFindingNodeList, !endPathFindingNodeList, totalPaths, (Obj.magic multipassState))) :> BasicArrayList.basicArrayList)) in ();
+        let geographicMapCellPositionBasicArrayList : BasicArrayList.basicArrayList ref = ref ((((!geographicPathFinderInterface)#searchTotalPathN (!startPathFindingNodeList, !endPathFindingNodeList, totalPaths, (Obj.magic multipassState))) :> BasicArrayList.basicArrayList)) in ();
         (Obj.magic (!geographicMapCellPositionBasicArrayList))
         end [@@warning "-20"]
     

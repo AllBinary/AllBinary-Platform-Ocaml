@@ -89,26 +89,26 @@ class abeClassLoader (parent, (key_arg : string)) =
                     if (!normalClass != (Obj.magic 0)) then begin
                         raise (Java_return (Obj.repr (!normalClass)))
                     end
-                with e -> begin
-                    ignore (!logBuffer#add ((Obj.magic (java_call_static "LogFactory.getInstance" (Obj.repr (((("Failed to Load Class: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))))))
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((!logBuffer)#add ((Obj.magic (java_call_static "LogFactory.getInstance" (Obj.repr (((("Failed to Load Class: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))))))
                 end);
                 let classBytes : int array ref = ref ((self#loadClassBytesFromFile (name))) in ();
                 if (!classBytes == (Obj.magic 0)) then begin
                     raise (Failure (((("My Bytes not loaded for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes")))
                 end;
-                myClass := (self#defineClass (name, !classBytes, 0, (Array.length !classBytes)));
+                myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
                 if (!myClass == (Obj.magic 0)) then begin
                     raise (Failure (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes")))
                 end;
                 ignore ((Obj.magic !classes)#put (name, !myClass))
             end else begin
-                ignore (!logBuffer#add ((Obj.magic (java_call_static "LogFactory.getInstanceF" (Obj.repr (((("Already Loaded: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))))))
+                ignore ((!logBuffer)#add ((Obj.magic (java_call_static "LogFactory.getInstanceF" (Obj.repr (((("Already Loaded: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))))))
             end;
             ignore (self#resolveClass (!myClass));
             !myClass
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
-                ignore (!logBuffer#logAll ());
+                ignore ((!logBuffer)#logAll ());
                 ignore ((Obj.magic logUtil)#put (((("Failure loading: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))
             end;
             (Obj.magic 0)
@@ -130,26 +130,26 @@ class abeClassLoader (parent, (key_arg : string)) =
                     if (!normalClass != (Obj.magic 0)) then begin
                         raise (Java_return (Obj.repr (!normalClass)))
                     end
-                with e -> begin
-                    ignore (!logBuffer#add ((Obj.magic (java_call_static "LogFactory.getInstance" (Obj.repr (((("Failed to Load Class: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))))))
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((!logBuffer)#add ((Obj.magic (java_call_static "LogFactory.getInstance" (Obj.repr (((("Failed to Load Class: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))))))
                 end);
                 let classBytes : int array ref = ref ((self#loadClassBytesFromFile (name))) in ();
                 if (!classBytes == (Obj.magic 0)) then begin
                     raise (Failure (((("My Bytes not loaded for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes")))
                 end;
-                myClass := (self#defineClass (name, !classBytes, 0, (Array.length !classBytes)));
+                myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
                 if (!myClass == (Obj.magic 0)) then begin
                     raise (Failure (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes")))
                 end;
                 ignore ((Obj.magic !classes)#put (name, !myClass))
             end else begin
-                ignore (!logBuffer#add ((Obj.magic (java_call_static "LogFactory.getInstanceF" (Obj.repr (((("Already Loaded: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))))))
+                ignore ((!logBuffer)#add ((Obj.magic (java_call_static "LogFactory.getInstanceF" (Obj.repr (((("Already Loaded: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))))))
             end;
             ignore (self#resolveClass (!myClass));
             !myClass
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
-                ignore (!logBuffer#logAll ());
+                ignore ((!logBuffer)#logAll ());
                 ignore ((Obj.magic logUtil)#put (((("Failure loading: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))
             end;
             (Obj.magic 0)
@@ -159,6 +159,7 @@ class abeClassLoader (parent, (key_arg : string)) =
     
 
     method loadClassBytesFromFile ((name : string)) : int array =
+        try
         begin
         let in_ : java_file_input_stream ref = ref (((Obj.magic 0) :> java_file_input_stream)) in ();
         let cname : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
@@ -166,15 +167,16 @@ class abeClassLoader (parent, (key_arg : string)) =
             cname := ((java_string_of (Obj.repr (!pATH)) ^ (java_string_replace name (Obj.repr ('.')) (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATORCHAR)))) ^ eNCRYPTED_EXTENSION);
             in_ := (new java_file_input_stream (Obj.repr (!cname)));
             let decrypted : int array ref = ref ((abCryptUtil#decrypt (!in_, key))) in ();
-            !decrypted
-        with e -> begin
+            raise (Java_return (Obj.repr (!decrypted)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((("(Before LogBuffer Output) Failure loading Encrypted: " ^ name) ^ " File: ") ^ !cname), "AbeClassLoader", "loadClassBytes", e))
             end;
             ignore ((StreamUtil.getInstance ())#close (!in_))
         end);
         (Obj.magic 0)
-        end [@@warning "-7"]
+        end
+        with Java_return value -> Obj.obj value [@@warning "-7"]
     
 
     method oldLoadClass ((name : string), (resolve : bool)) : string =
@@ -190,7 +192,7 @@ class abeClassLoader (parent, (key_arg : string)) =
                     if (!normalClass != (Obj.magic 0)) then begin
                         raise (Java_return (Obj.repr (!normalClass)))
                     end
-                with e -> begin
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADER)) then begin
                         ignore ((Obj.magic logUtil)#putF (((("Failed Loaded Class: " ^ name) ^ " with: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))
                     end
@@ -200,7 +202,7 @@ class abeClassLoader (parent, (key_arg : string)) =
                 if (!classBytes == (Obj.magic 0)) then begin
                     raise (Failure (("Bytes not loaded for: " ^ name)))
                 end;
-                myClass := (self#defineClass (name, !classBytes, 0, (Array.length !classBytes)));
+                myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
                 if (!myClass == (Obj.magic 0)) then begin
                     raise (Failure (("Class Not Defineable for: " ^ name)))
                 end;
@@ -212,7 +214,7 @@ class abeClassLoader (parent, (key_arg : string)) =
             end;
             ignore (self#resolveClass (!myClass));
             !myClass
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (("Failure loading: " ^ name), "AbeClassLoader", lOAD_CLASS, e))
             end;
@@ -231,7 +233,7 @@ class abeClassLoader (parent, (key_arg : string)) =
         ();
         (* super(...) is the inherit clause *) ();
         key <- key_arg;
-        pATH := (java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ "WEB-INF/classes/")
+        pATH := ((URLGLOBALS.getWebappPath ()) ^ "WEB-INF/classes/")
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AbeClassLoader" (fun arguments -> Obj.repr (new abeClassLoader (Obj.obj arguments)))

@@ -17,7 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class customTransformInfo ((_outputTypeName : string), (_inputOutputTypeName : string), (_inputOutputTypeFile : string), (_name : string), (_objectFileName : string), (_objectConfigFileName : string), (_templateFileName : string), (_dataFileName : string)) =
+class customTransformInfo ((_outputTypeName : string), (_inputOutputTypeName : string), (_inputOutputTypeFile : string), (_name_arg : string), (_objectFileName_arg : string), (_objectConfigFileName_arg : string), (_templateFileName_arg : string), (_dataFileName_arg : string)) =
   object
     inherit TransformInfo.transformInfo ()
     

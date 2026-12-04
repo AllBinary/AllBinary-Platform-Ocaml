@@ -40,28 +40,28 @@ class compoundIndexedAnimation ((animationInterfaceArray_arg : Animation.animati
     method setFrame ((index : int)) : unit =
         begin
         let indexedAnimation : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic animationInterfaceArray.((circularIndexUtil#getIndex ()))) :> IndexedAnimation.indexedAnimation)) in ();
-        ignore (!indexedAnimation#setFrame (index))
+        ignore ((!indexedAnimation)#setFrame (index))
         end [@@warning "-7"]
     
 
     method getFrame () : int =
         begin
         let indexedAnimation : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic animationInterfaceArray.((circularIndexUtil#getIndex ()))) :> IndexedAnimation.indexedAnimation)) in ();
-        (!indexedAnimation#getFrame ())
+        ((!indexedAnimation)#getFrame ())
         end [@@warning "-7"]
     
 
     method getSize () : int =
         begin
         let indexedAnimation : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic animationInterfaceArray.((circularIndexUtil#getIndex ()))) :> IndexedAnimation.indexedAnimation)) in ();
-        (!indexedAnimation#getSize ())
+        ((!indexedAnimation)#getSize ())
         end [@@warning "-7"]
     
 
     method previousFrame () : unit =
         begin
         let indexedAnimation : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic animationInterfaceArray.((circularIndexUtil#getIndex ()))) :> IndexedAnimation.indexedAnimation)) in ();
-        ignore (!indexedAnimation#previousFrame ())
+        ignore ((!indexedAnimation)#previousFrame ())
         end [@@warning "-7"]
     
 

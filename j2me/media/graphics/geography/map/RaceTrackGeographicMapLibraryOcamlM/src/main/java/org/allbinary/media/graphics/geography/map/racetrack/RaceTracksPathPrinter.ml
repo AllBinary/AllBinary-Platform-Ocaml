@@ -32,7 +32,7 @@ class raceTracksPathPrinter () =
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
         for index = 0 to !size - 1 do
             let anyType : Obj.t ref = ref ((Obj.repr ((Obj.magic list)#get (index)))) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("pathList.add(cellPositionFactory.getInstance"))#append ((java_string_of (Obj.repr !anyType))))#append (");")))), (Obj.magic self), "printPath"))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("pathList.add(cellPositionFactory.getInstance"))#append ((java_string_of (Obj.repr (!anyType)))))#append (");")))), (Obj.magic self), "printPath"))))
         done
         end [@@warning "-20"]
     

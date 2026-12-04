@@ -31,9 +31,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 (* import views.ValidationOnlyTempUtil *)
 
-class newThemeValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class newThemeValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit CssCustomizerView.cssCustomizerView (transformInfoInterface) as super
+    inherit CssCustomizerView.cssCustomizerView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -51,7 +51,7 @@ class newThemeValidationView ((transformInfoInterface : TransformInfoInterface.t
         (try
             ignore ((CustomizerUtil.getInstance ())#insert ((self#getTransformInfoInterface ()), (Obj.magic (self#styleValidationInterface))));
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -64,9 +64,9 @@ class newThemeValidationView ((transformInfoInterface : TransformInfoInterface.t
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (((self#styleValidationInterface)#validationInfo ())));
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            ignore ((!stringBuffer)#append (((self#styleValidationInterface)#validationInfo ())));
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -103,7 +103,7 @@ class newThemeValidationView ((transformInfoInterface : TransformInfoInterface.t
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        (self#set_styleValidationInterface) ((new CssStyleValidation.cssStyleValidation ()))
+        (self#set_styleValidationInterface) (Obj.magic ((new CssStyleValidation.cssStyleValidation ())))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "NewThemeValidationView" (fun arguments -> Obj.repr (new newThemeValidationView (Obj.obj arguments)))

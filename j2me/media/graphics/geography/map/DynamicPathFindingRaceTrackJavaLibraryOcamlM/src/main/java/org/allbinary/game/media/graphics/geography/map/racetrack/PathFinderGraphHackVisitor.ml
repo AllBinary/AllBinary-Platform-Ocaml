@@ -31,9 +31,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap *)
 (* import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode *)
 
-class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.basicGeographicMap), (edgeMinimum : int), (minPathWeight : int), (maxPathWeight : int)) =
+class pathFinderGraphHackVisitor ((geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap), (edgeMinimum_arg : int), (minPathWeight_arg : int), (maxPathWeight_arg : int)) =
   object (self)
-    inherit BasePathFinderGraphVisitor.basePathFinderGraphVisitor (geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+    inherit BasePathFinderGraphVisitor.basePathFinderGraphVisitor (geographicMapInterface_arg, edgeMinimum_arg, minPathWeight_arg, maxPathWeight_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -59,12 +59,12 @@ class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.b
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((self#geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         for index = (((Obj.magic startPathFindingNodeList)#size ()) - 1) downto 0 do
             let startPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic ((Obj.magic startPathFindingNodeList)#get (index))) :> PathFindingNode.pathFindingNode)) in ();
-            let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((!startPathFindingNode#geographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-            let column : int ref = ref ((!geographicMapCellPosition#getColumn ())) in ();
-            let row : int ref = ref ((!geographicMapCellPosition#getRow ())) in ();
+            let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!startPathFindingNode)#geographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            let column : int ref = ref (((!geographicMapCellPosition)#getColumn ())) in ();
+            let row : int ref = ref (((!geographicMapCellPosition)#getRow ())) in ();
             let nextRow : int ref = ref ((!row + 1)) in ();
-            if (!tiledLayer#isOnTileLayer (!column, !nextRow)) then begin
-                let geographicMapCellPositionNeighbor : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (!column, !nextRow)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            if ((!tiledLayer)#isOnTileLayer (!column, !nextRow)) then begin
+                let geographicMapCellPositionNeighbor : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt (!column, !nextRow)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                 ignore ((Obj.magic graph)#removeEdge (!geographicMapCellPosition, !geographicMapCellPositionNeighbor))
             end
         done
@@ -79,13 +79,13 @@ class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.b
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((self#geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         for index = (((Obj.magic endPathFindingNodeList)#size ()) - 1) downto 0 do
             let endPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic ((Obj.magic endPathFindingNodeList)#get (index))) :> PathFindingNode.pathFindingNode)) in ();
-            let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((!endPathFindingNode#geographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!endPathFindingNode)#geographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             ignore ((Obj.magic graph)#addVertex (!geographicMapCellPosition));
-            let column : int ref = ref ((!geographicMapCellPosition#getColumn ())) in ();
-            let row : int ref = ref ((!geographicMapCellPosition#getRow ())) in ();
+            let column : int ref = ref (((!geographicMapCellPosition)#getColumn ())) in ();
+            let row : int ref = ref (((!geographicMapCellPosition)#getRow ())) in ();
             let nextRow : int ref = ref ((!row + 1)) in ();
-            if (!tiledLayer#isOnTileLayer (!column, !nextRow)) then begin
-                let geographicMapCellPositionNeighbor : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (!column, !nextRow)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            if ((!tiledLayer)#isOnTileLayer (!column, !nextRow)) then begin
+                let geographicMapCellPositionNeighbor : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt (!column, !nextRow)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                 ignore ((Obj.magic graph)#addEdge (!geographicMapCellPosition, !geographicMapCellPositionNeighbor))
             end
         done
@@ -97,13 +97,13 @@ class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.b
         begin
         let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((self#geographicMapInterface)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
         let raceTrackGeographicMap : RaceTrackGeographicMap.raceTrackGeographicMap ref = ref (((Obj.magic (self#geographicMapInterface)) :> RaceTrackGeographicMap.raceTrackGeographicMap)) in ();
-        let cellPositionArray : CellPosition.cellPosition array ref = ref (((!raceTrackGeographicMap#getRaceTrackData ())#getOverPassGeographicMapCellPositionArray ())) in ();
-        for index = ((Array.length !cellPositionArray) - 1) downto 0 do
+        let cellPositionArray : CellPosition.cellPosition array ref = ref ((((!raceTrackGeographicMap)#getRaceTrackData ())#getOverPassGeographicMapCellPositionArray ())) in ();
+        for index = ((Array.length (!cellPositionArray)) - 1) downto 0 do
             let overPassGeographicMapCellPosition : CellPosition.cellPosition ref = ref ((!cellPositionArray.(index) :> CellPosition.cellPosition)) in ();
-            ignore ((Obj.magic logUtil)#putF (((("Fixing Over Pass: " ^ java_string_of (Obj.repr ((!overPassGeographicMapCellPosition#getColumn ())))) ^ ", ") ^ java_string_of (Obj.repr ((!overPassGeographicMapCellPosition#getRow ())))), (Obj.magic self), "fixOverPassEdges"));
-            let underPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt ((!overPassGeographicMapCellPosition#getColumn ()), (!overPassGeographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-            let rightUnderPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (((!overPassGeographicMapCellPosition#getColumn ()) + 1), (!overPassGeographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-            let leftUnderPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (((!overPassGeographicMapCellPosition#getColumn ()) - 1), (!overPassGeographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            ignore ((Obj.magic logUtil)#putF (((("Fixing Over Pass: " ^ java_string_of (Obj.repr (((!overPassGeographicMapCellPosition)#getColumn ())))) ^ ", ") ^ java_string_of (Obj.repr (((!overPassGeographicMapCellPosition)#getRow ())))), (Obj.magic self), "fixOverPassEdges"));
+            let underPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt (((!overPassGeographicMapCellPosition)#getColumn ()), ((!overPassGeographicMapCellPosition)#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            let rightUnderPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt ((((!overPassGeographicMapCellPosition)#getColumn ()) + 1), ((!overPassGeographicMapCellPosition)#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            let leftUnderPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt ((((!overPassGeographicMapCellPosition)#getColumn ()) - 1), ((!overPassGeographicMapCellPosition)#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             ignore ((Obj.magic graph)#removeEdge (!underPassGeographicMapCellPosition, !rightUnderPassGeographicMapCellPosition));
             ignore ((Obj.magic graph)#removeEdge (!underPassGeographicMapCellPosition, !leftUnderPassGeographicMapCellPosition));
             ignore ((Obj.magic graph)#addVertex (!overPassGeographicMapCellPosition));
@@ -121,10 +121,10 @@ class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.b
         for index = (((Obj.magic startPathFindingNodeList)#size ()) - 1) downto 0 do
             let endPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic ((Obj.magic endPathFindingNodeList)#get (index))) :> PathFindingNode.pathFindingNode)) in ();
             let startPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic ((Obj.magic startPathFindingNodeList)#get (index))) :> PathFindingNode.pathFindingNode)) in ();
-            if ((BasicGeographicMapUtil.getInstance ())#isSameCellPosition (!startPathFindingNode#geographicMapCellPosition, !endPathFindingNode#geographicMapCellPosition)) then begin
-                if ((Obj.magic pathList)#remove (!endPathFindingNode#geographicMapCellPosition)) then begin
-                    ignore ((Obj.magic pathList)#remove (!startPathFindingNode#geographicMapCellPosition));
-                    ignore ((Obj.magic pathList)#addAt (0, !startPathFindingNode#geographicMapCellPosition))
+            if ((BasicGeographicMapUtil.getInstance ())#isSameCellPosition ((!startPathFindingNode)#geographicMapCellPosition, (!endPathFindingNode)#geographicMapCellPosition)) then begin
+                if ((Obj.magic pathList)#remove ((!endPathFindingNode)#geographicMapCellPosition)) then begin
+                    ignore ((Obj.magic pathList)#remove ((!startPathFindingNode)#geographicMapCellPosition));
+                    ignore ((Obj.magic pathList)#addAt (0, (!startPathFindingNode)#geographicMapCellPosition))
                 end
             end
         done;
@@ -137,10 +137,10 @@ class pathFinderGraphHackVisitor ((geographicMapInterface : BasicGeographicMap.b
         begin
         let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((self#geographicMapInterface)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
         let raceTrackGeographicMap : RaceTrackGeographicMap.raceTrackGeographicMap ref = ref (((Obj.magic (self#geographicMapInterface)) :> RaceTrackGeographicMap.raceTrackGeographicMap)) in ();
-        let cellPositionArray : CellPosition.cellPosition array ref = ref (((!raceTrackGeographicMap#getRaceTrackData ())#getOverPassGeographicMapCellPositionArray ())) in ();
-        for index = ((Array.length !cellPositionArray) - 1) downto 0 do
+        let cellPositionArray : CellPosition.cellPosition array ref = ref ((((!raceTrackGeographicMap)#getRaceTrackData ())#getOverPassGeographicMapCellPositionArray ())) in ();
+        for index = ((Array.length (!cellPositionArray)) - 1) downto 0 do
             let overPassGeographicMapCellPosition : CellPosition.cellPosition ref = ref ((!cellPositionArray.(index) :> CellPosition.cellPosition)) in ();
-            let underPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt ((!overPassGeographicMapCellPosition#getColumn ()), (!overPassGeographicMapCellPosition#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            let underPassGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt (((!overPassGeographicMapCellPosition)#getColumn ()), ((!overPassGeographicMapCellPosition)#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let indexOf : int ref = ref (((Obj.magic pathList)#indexOf (!overPassGeographicMapCellPosition))) in ();
             if (!indexOf <> (- 1)) then begin
                 ignore ((Obj.magic pathList)#set (!indexOf, !underPassGeographicMapCellPosition))

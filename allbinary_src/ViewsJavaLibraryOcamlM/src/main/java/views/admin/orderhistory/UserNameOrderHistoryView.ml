@@ -38,9 +38,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class userNameOrderHistoryView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class userNameOrderHistoryView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -82,7 +82,7 @@ class userNameOrderHistoryView ((transformInfoInterface : TransformInfoInterface
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
@@ -97,25 +97,25 @@ class userNameOrderHistoryView ((transformInfoInterface : TransformInfoInterface
         (try
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((OrderData.get_oRDERS ()))))) in ();
             let orderHistoryEntity : OrderHistoryEntity.orderHistoryEntity ref = ref (((new OrderHistoryEntity.orderHistoryEntity ()) :> OrderHistoryEntity.orderHistoryEntity)) in ();
-            let orderReviewVector : BasicArrayList.basicArrayList ref = ref (((!orderHistoryEntity#getOrders_j1 (userName)) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!orderReviewVector#size ())) in ();
+            let orderReviewVector : BasicArrayList.basicArrayList ref = ref ((((!orderHistoryEntity)#getOrders_j1 (userName)) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref (((!orderReviewVector)#size ())) in ();
             for index = 0 to !size - 1 do
-                let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic (!orderReviewVector#get (index))) :> OrderHistory.orderHistory)) in ();
-                let orderHistoryNode : Obj.t ref = ref ((Obj.repr (!orderHistory#toXmlNode ((Obj.magic document))))) in ();
-                let orderNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((!orderHistory#getPaymentMethod ()))))) in ();
-                ignore ((Obj.magic !node)#appendChild ((!orderHistory#toXmlNode ((Obj.magic document)))))
+                let orderHistory : OrderHistory.orderHistory ref = ref (((Obj.magic ((!orderReviewVector)#get (index))) :> OrderHistory.orderHistory)) in ();
+                let orderHistoryNode : Obj.t ref = ref ((Obj.repr ((!orderHistory)#toXmlNode ((Obj.magic document))))) in ();
+                let orderNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement (((!orderHistory)#getPaymentMethod ()))))) in ();
+                ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
             done;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Attempt to View a users order history", (Obj.magic self), "view"))
             end;
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pREPROCESSINGNAME ()), (OrderHistoryData.get_pREPROCESSING ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pROCESSINGNAME ()), (OrderHistoryData.get_pROCESSING ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_cANCELLEDNAME ()), (OrderHistoryData.get_cANCELLED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pARTIALLYSHIPPEDNAME ()), (OrderHistoryData.get_pARTIALLYSHIPPED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_sHIPPEDNAME ()), (OrderHistoryData.get_sHIPPED ())))));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (GLOBALS2.get_vIEWNAME ()), (GLOBALS2.get_vIEW ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pREPROCESSINGNAME ()), (OrderHistoryData.get_pREPROCESSING ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pROCESSINGNAME ()), (OrderHistoryData.get_pROCESSING ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_cANCELLEDNAME ()), (OrderHistoryData.get_cANCELLED ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_pARTIALLYSHIPPEDNAME ()), (OrderHistoryData.get_pARTIALLYSHIPPED ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (OrderHistoryData.get_sHIPPEDNAME ()), (OrderHistoryData.get_sHIPPED ())))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (GLOBALS2.get_vIEWNAME ()), (GLOBALS2.get_vIEW ())))));
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;

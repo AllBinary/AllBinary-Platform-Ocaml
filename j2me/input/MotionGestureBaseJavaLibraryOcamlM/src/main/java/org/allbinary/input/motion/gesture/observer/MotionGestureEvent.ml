@@ -33,9 +33,9 @@ let () = java_register_static "MotionGestureEvent.get_pREVIOUS" (fun _ -> Obj.re
 let hASHCODE : string = " hashcode: "
 let get_hASHCODE () = hASHCODE
 let () = java_register_static "MotionGestureEvent.get_hASHCODE" (fun _ -> Obj.repr (get_hASHCODE ()))
-class motionGestureEvent ((source : Obj.t), (id_arg : int), (motionGesture_arg : MotionGestureInput.motionGestureInput)) =
+class motionGestureEvent ((source_arg : Obj.t), (id_arg : int), (motionGesture_arg : MotionGestureInput.motionGestureInput)) =
   object (self)
-    inherit AllBinaryEventObject.allBinaryEventObject ((Obj.repr (source)))
+    inherit AllBinaryEventObject.allBinaryEventObject ((Obj.repr (source_arg)))
     val mutable motionGesture : MotionGestureInput.motionGestureInput = (Obj.magic 0)
     method motionGesture = motionGesture
     method set_motionGesture value' = motionGesture <- value'
@@ -97,14 +97,14 @@ class motionGestureEvent ((source : Obj.t), (id_arg : int), (motionGesture_arg :
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        ignore (!stringBuffer#append ((!stringUtil#toString (motionGesture))));
-        ignore (!stringBuffer#append (commonLabels#cURRENT));
-        ignore (!stringBuffer#append ((!stringUtil#toString (currentPoint))));
-        ignore (!stringBuffer#append (pREVIOUS));
-        ignore (!stringBuffer#append ((!stringUtil#toString (previousPoint))));
-        ignore (!stringBuffer#append (hASHCODE));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString (motionGesture))));
+        ignore ((!stringBuffer)#append (commonLabels#cURRENT));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString (currentPoint))));
+        ignore ((!stringBuffer)#append (pREVIOUS));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString (previousPoint))));
+        ignore ((!stringBuffer)#append (hASHCODE));
+        ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

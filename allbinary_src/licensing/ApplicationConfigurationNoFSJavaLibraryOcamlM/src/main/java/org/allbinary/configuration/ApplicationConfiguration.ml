@@ -53,7 +53,7 @@ class applicationConfiguration () =
         begin
         if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (MainFeatureFactory.getInstance ())#fULL_SCREEN)) then begin
             let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-            if (!features#isFeature ((Obj.magic gameFeature))) then begin
+            if ((!features)#isFeature ((Obj.magic gameFeature))) then begin
                 if (not (self#isFullscreen ())) then begin
                     (self#setFullscreen (true));
                     (self#write ())
@@ -107,13 +107,13 @@ class applicationConfiguration () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("isFullscreen: "));
-        ignore (!stringBuffer#appendboolean ((self#isFullscreen ())));
-        ignore (!stringBuffer#append (" isProgressBarView: "));
-        ignore (!stringBuffer#appendboolean ((self#isProgressBarView ())));
-        ignore (!stringBuffer#append (" isShowTitleBar: "));
-        ignore (!stringBuffer#appendboolean ((self#isShowTitleBar ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("isFullscreen: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isFullscreen ())));
+        ignore ((!stringBuffer)#append (" isProgressBarView: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isProgressBarView ())));
+        ignore ((!stringBuffer)#append (" isShowTitleBar: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isShowTitleBar ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer
@@ -125,9 +125,9 @@ class applicationConfiguration () =
         ();
         (try
             (self#read ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]

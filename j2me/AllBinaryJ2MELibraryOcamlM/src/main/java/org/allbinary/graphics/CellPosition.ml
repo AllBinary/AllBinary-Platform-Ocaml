@@ -26,12 +26,12 @@ let toStringColRow ((i_column : int), (i_row : int)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        ignore (!stringBuffer#append (!commonSeps#pARENTHESIS_OPEN));
-        ignore (!stringBuffer#appendint (i_column));
-        ignore (!stringBuffer#append (!commonSeps#cOMMA));
-        ignore (!stringBuffer#appendint (i_row));
-        ignore (!stringBuffer#append (!commonSeps#pARENTHESIS_CLOSE));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((!commonSeps)#pARENTHESIS_OPEN));
+        ignore ((!stringBuffer)#appendint (i_column));
+        ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA));
+        ignore ((!stringBuffer)#appendint (i_row));
+        ignore ((!stringBuffer)#append ((!commonSeps)#pARENTHESIS_CLOSE));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 let () = java_register_static "CellPosition.toStringColRow" (fun arguments -> Obj.repr (toStringColRow (Obj.obj arguments)))

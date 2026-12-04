@@ -77,7 +77,7 @@ class uploadFileServlet () =
             end
         ) (fun () -> (try
             ignore ((BlisketServletUtil.getInstance ())#init ((Obj.magic request)));
-            requestHashMap <- ((new MultipartRequestParams.multipartRequestParams ((Obj.magic request)))#toHashMap ());
+            requestHashMap <- ((MultipartRequestParams.new_multipartRequestParams_1_HttpServletRequest ((Obj.magic request)))#toHashMap ());
             let filePath : string ref = ref ((Obj.magic (requestHashMap#get ((FileUploadData.getInstance ())#uPLOAD_TO_FILE_PATH)))) in ();
             if (!filePath = (Obj.magic 0)) then begin
                 isError := true;
@@ -85,8 +85,8 @@ class uploadFileServlet () =
                 raise (Java_return (Obj.repr (())))
             end;
             let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            let authenticationHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (!hashMap, (Obj.magic request)))))) in ();
-            if ((Obj.magic !authenticationHelper)#isAuthenticated ()) then begin
+            let authenticationHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance_j2_HashMap_HttpServletRequest (!hashMap, (Obj.magic request)))))) in ();
+            if ((Obj.magic (!authenticationHelper))#isAuthenticated ()) then begin
                 if ((AuthenticationHelperUtil.getInstance ())#isAuthorized ((Obj.magic !authenticationHelper), !filePath)) then begin
                     (self#saveFile (!filePath));
                     ignore ((Obj.magic response)#setContentType ("text/plain"));
@@ -99,7 +99,7 @@ class uploadFileServlet () =
                 isError := true;
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_UNAUTHORIZED ()), "Please Login"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "processRequest()", e))
             end;
@@ -116,32 +116,32 @@ class uploadFileServlet () =
         let fileOutputStream : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         Fun.protect ~finally:(fun () -> 
             if ((Obj.magic !fileOutputStream) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !fileOutputStream)#close ())
+                ignore ((Obj.magic (!fileOutputStream))#close ())
             end
         ) (fun () -> (try
             let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic (requestHashMap#get ((FileUploadData.getInstance ())#fILE_DATA))))) in ();
-            if (((Obj.magic !fileItem) != (Obj.magic 0)) && (((Obj.magic !fileItem)#getSize ()) > 1)) then begin
-                fileName <- ((HttpRequestUtil.getInstance ())#generateFileName (((Obj.magic !fileItem)#getName ())));
-                if ((String.ends_with ~suffix:("/") !filePath) || (String.ends_with ~suffix:("\\") !filePath)) then begin
+            if (((Obj.magic !fileItem) != (Obj.magic 0)) && (((Obj.magic (!fileItem))#getSize ()) > 1)) then begin
+                fileName <- ((HttpRequestUtil.getInstance ())#generateFileName (((Obj.magic (!fileItem))#getName ())));
+                if ((String.ends_with ~suffix:("/") (!filePath)) || (String.ends_with ~suffix:("\\") (!filePath))) then begin
                     filePath := (!filePath ^ fileName)
                 end;
-                let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ !filePath))))))) in ();
+                let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (((URLGLOBALS.getWebappPath ()) ^ !filePath))))))) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append ("Uploaded File: "));
-                    ignore (!stringBuffer#append (fileName));
-                    ignore (!stringBuffer#append (" New File: "));
-                    ignore (!stringBuffer#append (((Obj.magic !file)#getPath ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "saveFile()"))
+                    ignore ((!stringBuffer)#append ("Uploaded File: "));
+                    ignore ((!stringBuffer)#append (fileName));
+                    ignore ((!stringBuffer)#append (" New File: "));
+                    ignore ((!stringBuffer)#append (((Obj.magic (!file))#getPath ())));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "saveFile()"))
                 end;
                 ignore (HttpFileUploadUtil.log_j1_FileItem ((Obj.magic !fileItem)));
-                let byteArray : int array ref = ref (((Obj.magic !fileItem)#get ())) in ();
-                if ((Obj.magic !file)#isFile ()) then begin
-                    ignore ((Obj.magic !file)#delete ());
-                    ignore ((Obj.magic !file)#createNewFile ())
+                let byteArray : int array ref = ref (((Obj.magic (!fileItem))#get ())) in ();
+                if ((Obj.magic (!file))#isFile ()) then begin
+                    ignore ((Obj.magic (!file))#delete ());
+                    ignore ((Obj.magic (!file))#createNewFile ())
                 end;
                 fileOutputStream := Obj.repr ((Obj.magic (java_call_static "AbFileOutputStream.createFromAbFile" (Obj.repr ((Obj.magic !file))))));
-                ignore ((Obj.magic !fileOutputStream)#write_j1_byteArr (!byteArray))
+                ignore ((Obj.magic (!fileOutputStream))#write_j1_byteArr (!byteArray))
             end
         with exception_value -> raise exception_value))
         end [@@warning "-7"]

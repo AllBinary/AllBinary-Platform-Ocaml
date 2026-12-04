@@ -25,9 +25,9 @@ let get_tHREAD_POOL : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !tHRE
 let set_tHREAD_POOL value' = tHREAD_POOL_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "PrimaryThreadPool.get_tHREAD_POOL" (fun _ -> Obj.repr (get_tHREAD_POOL ()))
 let () = java_register_static "PrimaryThreadPool.set_tHREAD_POOL" (fun value' -> set_tHREAD_POOL value'; Obj.repr ())
-class primaryThreadPool ((poolName : string), (numThreads : int), (priority : int)) =
+class primaryThreadPool ((poolName : string), (numThreads_arg : int), (priority : int)) =
   object (self)
-    inherit ThreadPool.threadPool (poolName, numThreads, priority) as super
+    inherit ThreadPool.threadPool (poolName, numThreads_arg, priority) as super
     
     
 

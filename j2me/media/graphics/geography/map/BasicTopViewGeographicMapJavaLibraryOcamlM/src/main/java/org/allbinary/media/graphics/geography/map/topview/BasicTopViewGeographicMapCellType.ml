@@ -75,9 +75,9 @@ class basicTopViewGeographicMapCellType ((name_arg : string), (types_arg : Basic
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let size : int ref = ref ((Array.length types)) in ();
         for index = 0 to !size - 1 do
-            ignore ((!stringMaker#appendint (types.(index)))#append ((CommonSeps.getInstance ())#cOMMA))
+            ignore (((!stringMaker)#appendint (types.(index)))#append ((CommonSeps.getInstance ())#cOMMA))
         done;
-        (java_string_of (Obj.repr !stringMaker))
+        (java_string_of (Obj.repr (!stringMaker)))
         end
 
     initializer
@@ -93,7 +93,7 @@ class basicTopViewGeographicMapCellType ((name_arg : string), (types_arg : Basic
         let type_ : int ref = ref (0) in ();
         for index = 0 to !size - 1 do
             typeAsInteger := ((Obj.magic (types_arg#get (index))));
-            type_ := !typeAsInteger;
+            type_ := (!typeAsInteger);
             if (((GeographicMapCellTypeFactory.getInstance ())#getGeographicMapCellTypeArray ()).(!type_) == (Obj.magic 0)) then begin
                 ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (name_arg, !type_, cost_arg, 0))
             end else begin
@@ -111,7 +111,7 @@ let () = java_register_constructor "BasicTopViewGeographicMapCellType" (fun argu
 let createType : 'return. string * int * int -> 'return = fun ((name_arg : string), (type_ : int), (cost_arg : int)) ->
         begin
         let types_arg : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListS.basicArrayListS (1)) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!types_arg#add (type_));
+        ignore ((!types_arg)#add (type_));
         (Obj.magic ((new basicTopViewGeographicMapCellType (name_arg, !types_arg, cost_arg))))
         end
 let () = java_register_static "BasicTopViewGeographicMapCellType.createType" (fun arguments -> Obj.repr (createType (Obj.obj arguments)))

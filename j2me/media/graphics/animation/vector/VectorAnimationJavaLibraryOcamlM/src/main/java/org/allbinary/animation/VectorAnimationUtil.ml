@@ -35,7 +35,7 @@ class vectorAnimationUtil () =
         for index = 0 to !size - 1 do
             nextBasicArrayList := (Obj.magic (Obj.magic vector)#objectArray.(index));
             framePoints := (self#toFrameArrayFromPointBasicArrayList (!nextBasicArrayList));
-            for pointIndex = 0 to (Array.length !framePoints) - 1 do
+            for pointIndex = 0 to (Array.length (!framePoints)) - 1 do
                 !points.(index).(pointIndex).(0) <- !framePoints.(pointIndex).(0);
                 !points.(index).(pointIndex).(1) <- !framePoints.(pointIndex).(1)
             done
@@ -54,8 +54,8 @@ class vectorAnimationUtil () =
         for index = 0 to !size - 1 do
             nextBasicArrayList := (Obj.magic (Obj.magic vector)#objectArray.(index));
             framePoints := (self#toFrameArrayFromPointBasicArrayList (!nextBasicArrayList));
-            !points.(index) <- (Array.make_matrix ((Array.length !framePoints)) (2) 0);
-            for pointIndex = 0 to (Array.length !framePoints) - 1 do
+            !points.(index) <- (Array.make_matrix ((Array.length (!framePoints))) (2) 0);
+            for pointIndex = 0 to (Array.length (!framePoints)) - 1 do
                 !points.(index).(pointIndex).(0) <- !framePoints.(pointIndex).(0);
                 !points.(index).(pointIndex).(1) <- !framePoints.(pointIndex).(1)
             done
@@ -71,8 +71,8 @@ class vectorAnimationUtil () =
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
         for index = 0 to !size - 1 do
             let nextPoint : GPoint.gPoint ref = ref (((Obj.magic (Obj.magic list)#objectArray.(index)) :> GPoint.gPoint)) in ();
-            !points.(index).(0) <- (!nextPoint#getX ());
-            !points.(index).(1) <- (!nextPoint#getY ())
+            !points.(index).(0) <- ((!nextPoint)#getX ());
+            !points.(index).(1) <- ((!nextPoint)#getY ())
         done;
         !points
         end [@@warning "-20"]

@@ -53,16 +53,16 @@ class gameGraphicsResourceUtil () =
     method getString () : string =
         begin
         let graphicsFeatureFactory : GraphicsFeatureFactory.graphicsFeatureFactory ref = ref (((GraphicsFeatureFactory.getInstance ()) :> GraphicsFeatureFactory.graphicsFeatureFactory)) in ();
-        let graphicsFeature : GraphicsFeature.graphicsFeature ref = ref ((!graphicsFeatureFactory#nONE :> GraphicsFeature.graphicsFeature)) in ();
+        let graphicsFeature : GraphicsFeature.graphicsFeature ref = ref (((!graphicsFeatureFactory)#nONE :> GraphicsFeature.graphicsFeature)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (!features#isFeature (!graphicsFeatureFactory#iMAGE_TO_ARRAY_GRAPHICS)) then begin
-            graphicsFeature := !graphicsFeatureFactory#iMAGE_TO_ARRAY_GRAPHICS
-        end else if (!features#isFeature (!graphicsFeatureFactory#sPRITE_FULL_GRAPHICS)) then begin
-            graphicsFeature := !graphicsFeatureFactory#sPRITE_FULL_GRAPHICS
-        end else if (!features#isFeature (!graphicsFeatureFactory#sPRITE_QUARTER_ROTATION_GRAPHICS)) then begin
-            graphicsFeature := !graphicsFeatureFactory#sPRITE_QUARTER_ROTATION_GRAPHICS
-        end else if (!features#isFeature (!graphicsFeatureFactory#iMAGE_ROTATION_ON_THE_FLY)) then begin
-            graphicsFeature := !graphicsFeatureFactory#iMAGE_ROTATION_ON_THE_FLY
+        if ((!features)#isFeature ((!graphicsFeatureFactory)#iMAGE_TO_ARRAY_GRAPHICS)) then begin
+            graphicsFeature := (!graphicsFeatureFactory)#iMAGE_TO_ARRAY_GRAPHICS
+        end else if ((!features)#isFeature ((!graphicsFeatureFactory)#sPRITE_FULL_GRAPHICS)) then begin
+            graphicsFeature := (!graphicsFeatureFactory)#sPRITE_FULL_GRAPHICS
+        end else if ((!features)#isFeature ((!graphicsFeatureFactory)#sPRITE_QUARTER_ROTATION_GRAPHICS)) then begin
+            graphicsFeature := (!graphicsFeatureFactory)#sPRITE_QUARTER_ROTATION_GRAPHICS
+        end else if ((!features)#isFeature ((!graphicsFeatureFactory)#iMAGE_ROTATION_ON_THE_FLY)) then begin
+            graphicsFeature := (!graphicsFeatureFactory)#iMAGE_ROTATION_ON_THE_FLY
         end;
         (self#getStringForFeature (!graphicsFeature))
         end
@@ -73,27 +73,27 @@ class gameGraphicsResourceUtil () =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let graphicsFeatureFactory : GraphicsFeatureFactory.graphicsFeatureFactory ref = ref (((GraphicsFeatureFactory.getInstance ()) :> GraphicsFeatureFactory.graphicsFeatureFactory)) in ();
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (!features#isFeature (!graphicsFeatureFactory#vECTOR_GRAPHICS)) then begin
+        if ((!features)#isFeature ((!graphicsFeatureFactory)#vECTOR_GRAPHICS)) then begin
             ()
-        end else if (!features#isFeature (!graphicsFeatureFactory#iMAGE_GRAPHICS)) then begin
-            if (((Obj.repr (Obj.magic graphicsFeature)) == (Obj.repr !graphicsFeatureFactory#iMAGE_TO_ARRAY_GRAPHICS)) || ((Obj.repr (Obj.magic graphicsFeature)) == (Obj.repr !graphicsFeatureFactory#iMAGE_ROTATION_ON_THE_FLY))) then begin
+        end else if ((!features)#isFeature ((!graphicsFeatureFactory)#iMAGE_GRAPHICS)) then begin
+            if (((Obj.repr (Obj.magic graphicsFeature)) == (Obj.repr (!graphicsFeatureFactory)#iMAGE_TO_ARRAY_GRAPHICS)) || ((Obj.repr (Obj.magic graphicsFeature)) == (Obj.repr (!graphicsFeatureFactory)#iMAGE_ROTATION_ON_THE_FLY))) then begin
                 ()
-            end else if ((Obj.repr (Obj.magic graphicsFeature)) == (Obj.repr !graphicsFeatureFactory#sPRITE_FULL_GRAPHICS)) then begin
-                ignore (!stringBuffer#append (sPRITE))
-            end else if ((Obj.repr (Obj.magic graphicsFeature)) == (Obj.repr !graphicsFeatureFactory#sPRITE_QUARTER_ROTATION_GRAPHICS)) then begin
-                ignore (!stringBuffer#append (qUARTER));
-                ignore (!stringBuffer#append (sPRITE))
+            end else if ((Obj.repr (Obj.magic graphicsFeature)) == (Obj.repr (!graphicsFeatureFactory)#sPRITE_FULL_GRAPHICS)) then begin
+                ignore ((!stringBuffer)#append (sPRITE))
+            end else if ((Obj.repr (Obj.magic graphicsFeature)) == (Obj.repr (!graphicsFeatureFactory)#sPRITE_QUARTER_ROTATION_GRAPHICS)) then begin
+                ignore ((!stringBuffer)#append (qUARTER));
+                ignore ((!stringBuffer)#append (sPRITE))
             end else begin
                 raise (Failure ("None/Unknown Sub Image Resource Type Specified"))
             end
         end else if ((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) then begin
-            ignore (!stringBuffer#append ((CanvasStrings.getInstance ())#oBJ_MODEL))
+            ignore ((!stringBuffer)#append ((CanvasStrings.getInstance ())#oBJ_MODEL))
         end else begin
             raise (Failure ("None/Unknown Main Image Resource Type Specified"))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]
     
 
@@ -111,9 +111,9 @@ class gameGraphicsResourceUtil () =
         ();
         (try
             name <- (self#getString ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]

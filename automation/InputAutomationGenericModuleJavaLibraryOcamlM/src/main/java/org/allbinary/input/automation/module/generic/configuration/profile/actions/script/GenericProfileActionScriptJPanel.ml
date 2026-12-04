@@ -127,11 +127,11 @@ class genericProfileActionScriptJPanel () =
         if (!button = (MouseEvent.get_bUTTON3 ())) then begin
             let treePath : Obj.t ref = ref ((Obj.repr ((self#getActionScriptJTree ())#getSelectionPath ()))) in ();
             if ((Obj.magic !treePath) != (Obj.magic 0)) then begin
-                let anyType : Obj.t ref = ref ((Obj.repr ((Obj.magic !treePath)#getLastPathComponent ()))) in ();
+                let anyType : Obj.t ref = ref ((Obj.repr ((Obj.magic (!treePath))#getLastPathComponent ()))) in ();
                 if (java_instanceof (Obj.repr !anyType) "CustomTreeNodeInterface") then begin
                     let customTreeNodeInterface : CustomTreeNodeInterface.customTreeNodeInterface ref = ref (((Obj.magic !anyType) :> CustomTreeNodeInterface.customTreeNodeInterface)) in ();
-                    let jPopupMenu : Obj.t ref = ref ((Obj.repr (!customTreeNodeInterface#getJPopupMenu ()))) in ();
-                    ignore ((Obj.magic !jPopupMenu)#show ((Obj.magic ((Obj.magic evt)#getSource ())), ((Obj.magic evt)#getX ()), ((Obj.magic evt)#getY ())))
+                    let jPopupMenu : Obj.t ref = ref ((Obj.repr ((!customTreeNodeInterface)#getJPopupMenu ()))) in ();
+                    ignore ((Obj.magic (!jPopupMenu))#show ((Obj.magic ((Obj.magic evt)#getSource ())), ((Obj.magic evt)#getX ()), ((Obj.magic evt)#getY ())))
                 end
             end
         end

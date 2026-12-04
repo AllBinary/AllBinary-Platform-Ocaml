@@ -105,7 +105,7 @@ class pathUtil () =
         try
         begin
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (!stringValidationUtil#isEmpty (path)) then begin
+        if ((!stringValidationUtil)#isEmpty (path)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         if ((String.get path (((String.length path) - 1))) == (Obj.magic abPathData)#sEPARATORCHAR) then begin
@@ -142,11 +142,11 @@ class pathUtil () =
         try
         begin
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (!stringValidationUtil#isEmpty (!path)) then begin
+        if ((!stringValidationUtil)#isEmpty (!path)) then begin
             raise (Java_return (Obj.repr ((Obj.magic abPathData)#sEPARATOR)))
         end;
-        if ((java_string_index_of !path (Obj.repr ("\\"))) >= 0) then begin
-            path := (java_string_replace !path (Obj.repr ('\\')) (Obj.repr ((Obj.magic abPathData)#sEPARATORCHAR)))
+        if ((java_string_index_of (!path) (Obj.repr ("\\"))) >= 0) then begin
+            path := (java_string_replace (!path) (Obj.repr ('\\')) (Obj.repr ((Obj.magic abPathData)#sEPARATORCHAR)))
         end;
         !path
         end

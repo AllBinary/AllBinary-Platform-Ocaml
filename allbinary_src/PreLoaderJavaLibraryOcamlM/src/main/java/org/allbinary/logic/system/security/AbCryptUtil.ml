@@ -41,8 +41,8 @@ class abCryptUtil () =
         ) (fun () -> (try
             outputStream := (Obj.magic (streamUtil#get ((Obj.magic inputStream), (new java_byte_array_output_stream ()), (Array.make (16384) 0))));
             let abCrypt : AbCrypt.abCrypt ref = ref (((new AbCrypt.abCrypt ((KeySpecFactory.getInstance ())#dESEDE)) :> AbCrypt.abCrypt)) in ();
-            ignore (!abCrypt#init (key));
-            (!abCrypt#decrypt ((!outputStream#toByteArray ())))
+            ignore ((!abCrypt)#init (key));
+            ((!abCrypt)#decrypt (((!outputStream)#toByteArray ())))
         with exception_value -> raise exception_value))
         end [@@warning "-20"]
 

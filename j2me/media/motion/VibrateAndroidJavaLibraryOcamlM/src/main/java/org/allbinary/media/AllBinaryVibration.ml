@@ -59,7 +59,7 @@ let () = java_register_constructor "AllBinaryVibration" (fun arguments -> Obj.re
 
 let init () : unit =
         begin
-        if ((java_int_value (Obj.repr ((GameConfigurationCentral.getInstance ())#vIBRATION#getValue ()))) == 0) then begin
+        if ((java_int_value (Obj.repr ((GameConfigurationCentral.getInstance ())#vIBRATION#getValue ()))) = 0) then begin
             vIBRATION := (AllBinaryNoVibration.get_nO_VIBRATION ())
         end else begin
             vIBRATION := ((new allBinaryVibration ()) :> AllBinaryVibrationME.allBinaryVibrationME)

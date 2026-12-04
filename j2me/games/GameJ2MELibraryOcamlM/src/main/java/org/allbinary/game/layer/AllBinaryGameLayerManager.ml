@@ -112,7 +112,7 @@ class allBinaryGameLayerManager ((backgroundBasicColor_arg : BasicColor.basicCol
         let list = Obj.repr list in
         begin
         let layerProcessorInterfaceArray : LayerProcessor.layerProcessor array ref = ref ((Array.make (((Obj.magic list)#size ())) (Obj.magic 0))) in ();
-        let size : int ref = ref ((Array.length !layerProcessorInterfaceArray)) in ();
+        let size : int ref = ref ((Array.length (!layerProcessorInterfaceArray))) in ();
         for index = 0 to !size - 1 do
             !layerProcessorInterfaceArray.(index) <- ((Obj.magic (Obj.magic list)#objectArray.(index)) :> LayerProcessor.layerProcessor)
         done;
@@ -142,8 +142,8 @@ class allBinaryGameLayerManager ((backgroundBasicColor_arg : BasicColor.basicCol
         backgroundBasicColor <- backgroundBasicColor_arg;
         foregroundBasicColor <- foregroundBasicColor_arg;
         let itemColorFactory : ItemColorFactory.itemColorFactory ref = ref (((ItemColorFactory.getInstance ()) :> ItemColorFactory.itemColorFactory)) in ();
-        !itemColorFactory#set_iNVERT_PAINT ((backgroundBasicColor#intValue ()));
-        !itemColorFactory#set_pAINT ((foregroundBasicColor#intValue ()));
+        (!itemColorFactory)#set_iNVERT_PAINT ((backgroundBasicColor#intValue ()));
+        (!itemColorFactory)#set_pAINT ((foregroundBasicColor#intValue ()));
         gameInfo <- gameInfo_arg
       end
   end

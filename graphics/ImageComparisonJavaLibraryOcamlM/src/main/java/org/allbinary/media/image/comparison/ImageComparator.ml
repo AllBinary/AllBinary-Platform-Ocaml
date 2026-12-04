@@ -45,11 +45,11 @@ class imageComparator (imageComparatorConstraintsInterface_arg) =
             let rgb2 : int ref = ref ((((Obj.magic imageComparisonInfo)#getBufferedImages ()).(1)#getRGB (((Obj.magic point)#getX ()), ((Obj.magic point)#getY ())))) in ();
             let automaticCacheInterface : AutomaticCacheInterface.automaticCacheInterface ref = ref (((ColorCacheFactory.getInstance ()) :> AutomaticCacheInterface.automaticCacheInterface)) in ();
             let colorInteger : int ref = ref ((!rgb1)) in ();
-            let colorCacheable : ColorCacheable.colorCacheable ref = ref (((Obj.magic (!automaticCacheInterface#get (!colorInteger))) :> ColorCacheable.colorCacheable)) in ();
-            let color : Obj.t ref = ref ((Obj.repr (!colorCacheable#getColor ()))) in ();
+            let colorCacheable : ColorCacheable.colorCacheable ref = ref (((Obj.magic ((!automaticCacheInterface)#get (!colorInteger))) :> ColorCacheable.colorCacheable)) in ();
+            let color : Obj.t ref = ref ((Obj.repr ((!colorCacheable)#getColor ()))) in ();
             let colorInteger2 : int ref = ref ((!rgb2)) in ();
-            let colorCacheable2 : ColorCacheable.colorCacheable ref = ref (((Obj.magic (!automaticCacheInterface#get (!colorInteger))) :> ColorCacheable.colorCacheable)) in ();
-            let color2 : Obj.t ref = ref ((Obj.repr (!colorCacheable#getColor ()))) in ();
+            let colorCacheable2 : ColorCacheable.colorCacheable ref = ref (((Obj.magic ((!automaticCacheInterface)#get (!colorInteger))) :> ColorCacheable.colorCacheable)) in ();
+            let color2 : Obj.t ref = ref ((Obj.repr ((!colorCacheable)#getColor ()))) in ();
             if (((Obj.magic imageComparatorConstraintsInterface)#isColorAllowed (0, (Obj.magic point), (Obj.magic !color))) || ((Obj.magic imageComparatorConstraintsInterface)#isColorAllowed (1, (Obj.magic point), (Obj.magic !color2)))) then begin
                 if ((abs ((!rgb1 - !rgb2))) <= ((Obj.magic imageComparisonInfo)#getTolerance ())) then begin
                     ignore ((Obj.magic imageComparisonInfo)#set_pixelsThatMatch ((Obj.magic imageComparisonInfo)#pixelsThatMatch + 1))
@@ -79,10 +79,10 @@ class imageComparator (imageComparatorConstraintsInterface_arg) =
             raise (Failure ("Input images must not be null."))
         end;
         let imageComparisonInfo : Obj.t ref = ref ((Obj.repr (new ImageComparisonResult.imageComparisonResult (name, (Obj.magic bufferedImage1), (Obj.magic bufferedImage2), frameOne, frameTwo, tolerance)))) in ();
-        for indexY = 0 to (Obj.magic !imageComparisonInfo)#imageHeight - 1 do
-            (try for indexX = 0 to (Obj.magic !imageComparisonInfo)#imageWidth - 1 do
+        for indexY = 0 to (Obj.magic (!imageComparisonInfo))#imageHeight - 1 do
+            (try for indexX = 0 to (Obj.magic (!imageComparisonInfo))#imageWidth - 1 do
                 (self#process ((Obj.magic !imageComparisonInfo), ((PointFactory.getInstance ())#createXY (indexX, indexY))));
-                if ((((Obj.magic !imageComparisonInfo)#getNonMatchingPixelVector ())#size ()) > ((Obj.magic imageComparatorConstraintsInterface)#getMaxNonMatchingPixelDeltas ())) then begin
+                if ((((Obj.magic (!imageComparisonInfo))#getNonMatchingPixelVector ())#size ()) > ((Obj.magic imageComparatorConstraintsInterface)#getMaxNonMatchingPixelDeltas ())) then begin
                     raise Java_break
                 end
             done with Java_break -> ())
@@ -98,10 +98,10 @@ class imageComparator (imageComparatorConstraintsInterface_arg) =
             raise (Failure ("Input images must not be null."))
         end;
         let imageComparisonInfo : Obj.t ref = ref ((Obj.repr (new ImageComparisonResult.imageComparisonResult (name, (Obj.magic bufferedImage1), (Obj.magic bufferedImage2), frameOne, frameTwo, tolerance)))) in ();
-        for indexY = 0 to (Obj.magic !imageComparisonInfo)#imageHeight - 1 do
-            (try for indexX = 0 to (Obj.magic !imageComparisonInfo)#imageWidth - 1 do
+        for indexY = 0 to (Obj.magic (!imageComparisonInfo))#imageHeight - 1 do
+            (try for indexX = 0 to (Obj.magic (!imageComparisonInfo))#imageWidth - 1 do
                 (self#process ((Obj.magic !imageComparisonInfo), ((PointFactory.getInstance ())#createXY (indexX, indexY))));
-                if ((((Obj.magic !imageComparisonInfo)#getNonMatchingPixelVector ())#size ()) > ((Obj.magic imageComparatorConstraintsInterface)#getMaxNonMatchingPixelDeltas ())) then begin
+                if ((((Obj.magic (!imageComparisonInfo))#getNonMatchingPixelVector ())#size ()) > ((Obj.magic imageComparatorConstraintsInterface)#getMaxNonMatchingPixelDeltas ())) then begin
                     raise Java_break
                 end
             done with Java_break -> ())

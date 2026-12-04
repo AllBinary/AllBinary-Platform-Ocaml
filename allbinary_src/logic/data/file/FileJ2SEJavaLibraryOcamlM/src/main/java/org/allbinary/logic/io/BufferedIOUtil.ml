@@ -33,12 +33,12 @@ let copy : 'any1 'any2. 'any1 * 'any2 -> unit = fun (backupFile, backupFileBak) 
         let line : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
         let tmpOut : java_buffered_writer ref = ref (((new java_buffered_writer (Obj.repr ((new java_file_writer (Obj.repr ((AbFileNativeUtil.get ((Obj.magic backupFileBak))))))))) :> java_buffered_writer)) in ();
         let tmpIn : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr ((new java_file_reader (Obj.repr ((AbFileNativeUtil.get ((Obj.magic backupFile))))))))) :> java_buffered_reader)) in ();
-        while (!tmpIn#ready ()) do
-            line := (!tmpIn#readLine ());
-            ignore (!tmpOut#write (!line, 0, (String.length !line)));
-            ignore (!tmpOut#newLine ())
+        while ((!tmpIn)#ready ()) do
+            line := ((!tmpIn)#readLine ());
+            ignore ((!tmpOut)#write (!line, 0, (String.length (!line))));
+            ignore ((!tmpOut)#newLine ())
         done;
-        ignore (!tmpOut#flush ())
+        ignore ((!tmpOut)#flush ())
         end [@@warning "-20"]
 
 let () = java_register_static "BufferedIOUtil.copy" (fun arguments -> Obj.repr (copy (Obj.obj arguments)))

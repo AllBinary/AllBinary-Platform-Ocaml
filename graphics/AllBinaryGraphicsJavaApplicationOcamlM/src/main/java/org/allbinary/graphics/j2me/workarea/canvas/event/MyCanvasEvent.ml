@@ -41,21 +41,21 @@ class myCanvasEvent ((source : Obj.t)) =
     method getCommand () : string =
         begin
         let myEventSource : MyCanvasEventSource.myCanvasEventSource ref = ref (((Obj.magic (self#getSource ())) :> MyCanvasEventSource.myCanvasEventSource)) in ();
-        (!myEventSource#getCommand ())
+        ((!myEventSource)#getCommand ())
         end [@@warning "-7"]
     
 
     method getTreeNode : 'return. unit -> 'return = fun () ->
         begin
         let myEventSource : MyCanvasEventSource.myCanvasEventSource ref = ref (((Obj.magic (self#getSource ())) :> MyCanvasEventSource.myCanvasEventSource)) in ();
-        (Obj.magic ((!myEventSource#getTreeNode ())))
+        (Obj.magic (((!myEventSource)#getTreeNode ())))
         end [@@warning "-7"]
     
 
     method getAngle () : float =
         begin
         let myEventSource : MyCanvasEventSource.myCanvasEventSource ref = ref (((Obj.magic (self#getSource ())) :> MyCanvasEventSource.myCanvasEventSource)) in ();
-        (!myEventSource#getAngle ())
+        ((!myEventSource)#getAngle ())
         end [@@warning "-7"]
 
     initializer

@@ -45,15 +45,15 @@ class gameFrameRunnable ((allBinaryGameCanvas_arg : AllBinaryGameCanvas.allBinar
         begin
         (try
             let allBinaryGameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCanvas ref = ref ((allBinaryGameCanvas :> AllBinaryGameCanvas.allBinaryGameCanvas)) in ();
-            ignore ((!allBinaryGameCanvas_arg#getLoopTimeHelperP ())#setStartTime ((gameTickTimeDelayHelper#setStartTime ())));
+            ignore (((!allBinaryGameCanvas_arg)#getLoopTimeHelperP ())#setStartTime ((gameTickTimeDelayHelper#setStartTime ())));
             ignore (gameTickDisplayInfoSingleton#update ());
-            ignore (!allBinaryGameCanvas_arg#processGame ());
-            if ((not (!allBinaryGameCanvas_arg#isRunning ())) || (!allBinaryGameCanvas_arg#isPaused ())) then begin
-                ignore (!allBinaryGameCanvas_arg#notifyDonePainting ())
+            ignore ((!allBinaryGameCanvas_arg)#processGame ());
+            if ((not ((!allBinaryGameCanvas_arg)#isRunning ())) || ((!allBinaryGameCanvas_arg)#isPaused ())) then begin
+                ignore ((!allBinaryGameCanvas_arg)#notifyDonePainting ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
         end)
         end [@@warning "-7"]
 

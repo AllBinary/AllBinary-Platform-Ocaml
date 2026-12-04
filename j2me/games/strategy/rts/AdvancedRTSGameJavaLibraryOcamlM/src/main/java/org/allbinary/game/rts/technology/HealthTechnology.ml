@@ -99,7 +99,7 @@ class healthTechnology ((maxLevel_arg : int)) =
         begin
         level <- level + 1;
         let unitTechnologySingletonFactory : UnitTechnologySingletonFactory.unitTechnologySingletonFactory ref = ref (((UnitTechnologySingletonFactory.getInstance ()) :> UnitTechnologySingletonFactory.unitTechnologySingletonFactory)) in ();
-        ignore (!unitTechnologySingletonFactory#setHealth (((!unitTechnologySingletonFactory#getHealth ()) + (((self#getLevel ()) * 100)))))
+        ignore ((!unitTechnologySingletonFactory)#setHealth ((((!unitTechnologySingletonFactory)#getHealth ()) + (((self#getLevel ()) * 100)))))
         end
     
 

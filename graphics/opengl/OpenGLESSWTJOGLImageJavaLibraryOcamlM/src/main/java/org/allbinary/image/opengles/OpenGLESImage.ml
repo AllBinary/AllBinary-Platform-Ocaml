@@ -135,7 +135,7 @@ class openGLESImage (image, (bitmapFactory : PlatformBitmapBaseFactory.platformB
     method toString () : string =
         begin
         let graphicsStrings : GraphicsStrings.graphicsStrings ref = ref (((GraphicsStrings.getInstance ()) :> GraphicsStrings.graphicsStrings)) in ();
-        (java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((self#getName ())))#append (("Object@" ^ string_of_int (Oo.id self))))#append (!graphicsStrings#oPACITY))#appendfloat (openGLESImageProperties#alphaf))))
+        (java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((self#getName ())))#append (("Object@" ^ string_of_int (Oo.id self))))#append ((!graphicsStrings)#oPACITY))#appendfloat (openGLESImageProperties#alphaf))))
         end [@@warning "-7"]
 
     initializer

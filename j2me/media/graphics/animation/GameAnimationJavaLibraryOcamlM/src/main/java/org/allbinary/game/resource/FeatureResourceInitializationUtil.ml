@@ -31,9 +31,9 @@ class featureResourceInitializationUtil () =
     method init ((level : int)) : unit =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#iNIT));
+        ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#iNIT));
         let featuredResourceFactory : FeaturedResourceFactory.featuredResourceFactory ref = ref (((FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance ()) :> FeaturedResourceFactory.featuredResourceFactory)) in ();
-        ignore (!featuredResourceFactory#init (level));
+        ignore ((!featuredResourceFactory)#init (level));
         ignore ((FeaturedResourceRelativeRelationshipFactory.getInstance ())#init (level))
         end
 

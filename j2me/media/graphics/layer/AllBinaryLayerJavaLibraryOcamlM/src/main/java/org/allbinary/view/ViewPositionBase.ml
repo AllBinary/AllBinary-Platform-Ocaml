@@ -18,9 +18,9 @@
 open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.GPoint *)
 
-class viewPositionBase ((x : int), (y : int), (z : int)) =
+class viewPositionBase ((x_arg : int), (y_arg : int), (z_arg : int)) =
   object (self)
-    inherit GPoint.gPoint (x, y, z)
+    inherit GPoint.gPoint (x_arg, y_arg, z_arg)
     
     
 

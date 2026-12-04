@@ -17,9 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class htmlPasswordInput ((before : string), (name : string), (value : string), (after : string)) =
+class htmlPasswordInput ((before_arg : string), (name_arg : string), (value_arg : string), (after_arg : string)) =
   object (self)
-    inherit HtmlLengthInput.htmlLengthInput (before, (HtmlInputData.getInstance ())#pASSWORD, name, value, after)
+    inherit HtmlLengthInput.htmlLengthInput (before_arg, (HtmlInputData.getInstance ())#pASSWORD, name_arg, value_arg, after_arg)
     
 
     initializer

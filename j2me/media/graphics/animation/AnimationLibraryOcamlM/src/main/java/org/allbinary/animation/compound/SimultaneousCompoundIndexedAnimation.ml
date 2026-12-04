@@ -38,7 +38,7 @@ class simultaneousCompoundIndexedAnimation ((animationInterfaceArray_arg : Anima
         let index : int ref = ref ((Array.length animationInterfaceArray)) in ();
         while ((index := !index - 1; !index) >= 0) do
             indexedAnimation := (Obj.magic animationInterfaceArray.(!index));
-            ignore (!indexedAnimation#setFrame (frameIndex))
+            ignore ((!indexedAnimation)#setFrame (frameIndex))
         done
         end [@@warning "-7"]
     
@@ -46,14 +46,14 @@ class simultaneousCompoundIndexedAnimation ((animationInterfaceArray_arg : Anima
     method getFrame () : int =
         begin
         let indexedAnimation : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic animationInterfaceArray.(0)) :> IndexedAnimation.indexedAnimation)) in ();
-        (!indexedAnimation#getFrame ())
+        ((!indexedAnimation)#getFrame ())
         end [@@warning "-7"]
     
 
     method getSize () : int =
         begin
         let indexedAnimation : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic animationInterfaceArray.(0)) :> IndexedAnimation.indexedAnimation)) in ();
-        (!indexedAnimation#getSize ())
+        ((!indexedAnimation)#getSize ())
         end [@@warning "-7"]
     
 
@@ -63,7 +63,7 @@ class simultaneousCompoundIndexedAnimation ((animationInterfaceArray_arg : Anima
         let index : int ref = ref ((Array.length animationInterfaceArray)) in ();
         while ((index := !index - 1; !index) >= 0) do
             indexedAnimation := (Obj.magic animationInterfaceArray.(!index));
-            ignore (!indexedAnimation#previousFrame ())
+            ignore ((!indexedAnimation)#previousFrame ())
         done
         end [@@warning "-7"]
     

@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.context.modules.storefront.StoreFrontData *)
 (* import org.allbinary.logic.control.workflow.StoreWorkFlowInterface *)
 
-class basicStoreWorkFlow ((propertiesHashMap : java_hash_map), pageContext) =
+class basicStoreWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
   object (self)
-    inherit BasicWorkFlow.basicWorkFlow (propertiesHashMap, pageContext)
+    inherit BasicWorkFlow.basicWorkFlow (propertiesHashMap_arg, pageContext_arg)
     
     
 

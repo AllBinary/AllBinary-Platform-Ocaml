@@ -35,11 +35,11 @@ class gLUtil () =
     method makeFloatBuffer3 : 'return. float * float * float -> 'return = fun ((p_a : float), (p_b : float), (p_c : float)) ->
         begin
         let b : Obj.t ref = ref ((Obj.repr (ByteBuffer.allocateDirect ((3 * bYTES_PER_FLOAT))))) in ();
-        ignore ((Obj.magic !b)#order ((ByteOrder.nativeOrder ())));
-        let buffer : Obj.t ref = ref ((Obj.repr ((Obj.magic !b)#asFloatBuffer ()))) in ();
-        ignore ((Obj.magic !buffer)#put (p_a));
-        ignore ((Obj.magic !buffer)#put (p_b));
-        ignore ((Obj.magic !buffer)#put (p_c));
+        ignore ((Obj.magic (!b))#order ((ByteOrder.nativeOrder ())));
+        let buffer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!b))#asFloatBuffer ()))) in ();
+        ignore ((Obj.magic (!buffer))#put (p_a));
+        ignore ((Obj.magic (!buffer))#put (p_b));
+        ignore ((Obj.magic (!buffer))#put (p_c));
         ignore (self#position ((Obj.magic !buffer), 0));
         (Obj.magic ((Obj.magic !buffer)))
         end
@@ -48,12 +48,12 @@ class gLUtil () =
     method makeFloatBuffer4 : 'return. float * float * float * float -> 'return = fun ((p_a : float), (p_b : float), (p_c : float), (p_d : float)) ->
         begin
         let b : Obj.t ref = ref ((Obj.repr (ByteBuffer.allocateDirect ((4 * bYTES_PER_FLOAT))))) in ();
-        ignore ((Obj.magic !b)#order ((ByteOrder.nativeOrder ())));
-        let buffer : Obj.t ref = ref ((Obj.repr ((Obj.magic !b)#asFloatBuffer ()))) in ();
-        ignore ((Obj.magic !buffer)#put (p_a));
-        ignore ((Obj.magic !buffer)#put (p_b));
-        ignore ((Obj.magic !buffer)#put (p_c));
-        ignore ((Obj.magic !buffer)#put (p_d));
+        ignore ((Obj.magic (!b))#order ((ByteOrder.nativeOrder ())));
+        let buffer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!b))#asFloatBuffer ()))) in ();
+        ignore ((Obj.magic (!buffer))#put (p_a));
+        ignore ((Obj.magic (!buffer))#put (p_b));
+        ignore ((Obj.magic (!buffer))#put (p_c));
+        ignore ((Obj.magic (!buffer))#put (p_d));
         ignore (self#position ((Obj.magic !buffer), 0));
         (Obj.magic ((Obj.magic !buffer)))
         end
@@ -63,14 +63,14 @@ class gLUtil () =
         let byteBuffer = Obj.repr byteBuffer in
         begin
         let b : Obj.t ref = ref ((Obj.repr (ByteBuffer.allocateDirect ((((Obj.magic byteBuffer)#limit ()) * bYTES_PER_FLOAT))))) in ();
-        ignore ((Obj.magic !b)#order ((ByteOrder.nativeOrder ())));
-        let buffer : Obj.t ref = ref ((Obj.repr ((Obj.magic !b)#asFloatBuffer ()))) in ();
+        ignore ((Obj.magic (!b))#order ((ByteOrder.nativeOrder ())));
+        let buffer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!b))#asFloatBuffer ()))) in ();
         let unsigned : int ref = ref (0) in ();
         let v : float ref = ref (0.0) in ();
         while ((Obj.magic byteBuffer)#hasRemaining ()) do
             unsigned := (((java_to_int (Obj.repr (((Obj.magic byteBuffer)#get ()))))) land 0xFF);
             v := (((float_of_int (!unsigned))) /. 255.);
-            ignore ((Obj.magic !buffer)#put (!v))
+            ignore ((Obj.magic (!buffer))#put (!v))
         done;
         ignore (self#position ((Obj.magic !buffer), 0));
         (Obj.magic ((Obj.magic !buffer)))

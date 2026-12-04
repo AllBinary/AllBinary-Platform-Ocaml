@@ -35,9 +35,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class insertHeaderValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit TopBarView.topBarView (transformInfoInterface) as super
+    inherit TopBarView.topBarView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -64,7 +64,7 @@ class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterfa
                 ignore ((CustomizerUtil.getInstance ())#insert ((self#getTransformInfoInterface ()), (Obj.magic (Obj.magic self))))
             end;
             !isValid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -77,9 +77,9 @@ class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterfa
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (((self#heading)#validationInfo ())));
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            ignore ((!stringBuffer)#append (((self#heading)#validationInfo ())));
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -111,11 +111,11 @@ class insertHeaderValidationView ((transformInfoInterface : TransformInfoInterfa
         lOGOPATH <- "logo/";
         ();
         (* super(...) is the inherit clause *) ();
-        let multipartRequestHashMap : java_hash_map ref = ref ((((new MultipartRequestParams.multipartRequestParams ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
+        let multipartRequestHashMap : java_hash_map ref = ref ((((MultipartRequestParams.new_multipartRequestParams_1_HttpServletRequest ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let fullPath : string ref = ref ((java_string_of (Obj.repr (((URLGLOBALS.getWebappPath ()) + (!storeFrontInterface#getCurrentHostNamePath ())))) ^ lOGOPATH)) in ();
-        ignore (!multipartRequestHashMap#put ((LogoData.getInstance ())#iMAGEPATH, !fullPath));
-        (self#set_heading) ((HeadingValidation.new_headingValidation_1_Document (!multipartRequestHashMap)))
+        let fullPath : string ref = ref ((((URLGLOBALS.getWebappPath ()) ^ java_string_of (Obj.repr (((!storeFrontInterface)#getCurrentHostNamePath ())))) ^ lOGOPATH)) in ();
+        ignore ((!multipartRequestHashMap)#put ((LogoData.getInstance ())#iMAGEPATH, !fullPath));
+        (self#set_heading) (Obj.magic ((HeadingValidation.new_headingValidation_1_HashMap (!multipartRequestHashMap))))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "InsertHeaderValidationView" (fun arguments -> Obj.repr (new insertHeaderValidationView (Obj.obj arguments)))

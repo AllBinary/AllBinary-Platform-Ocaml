@@ -27,6 +27,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_titleNotRequiredValidation : bool ref = ref false
 class titleNotRequiredValidation () =
   object (self)
     inherit TitleView.titleView ()
@@ -50,14 +51,14 @@ class titleNotRequiredValidation () =
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Title: "));
-                ignore (!stringBuffer#append ((self#getTitle ())));
-                ignore (!stringBuffer#append ("End: "));
-                ignore (!stringBuffer#appendboolean (!valid));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                ignore ((!stringBuffer)#append ("Title: "));
+                ignore ((!stringBuffer)#append ((self#getTitle ())));
+                ignore ((!stringBuffer)#append ("End: "));
+                ignore ((!stringBuffer)#appendboolean (!valid));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -70,9 +71,9 @@ class titleNotRequiredValidation () =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Title is not valid."));
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            ignore ((!stringBuffer)#append ("Title is not valid."));
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -94,12 +95,21 @@ class titleNotRequiredValidation () =
 
     initializer
       begin
+        let jskip = !jskip_titleNotRequiredValidation in jskip_titleNotRequiredValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_titleNotRequiredValidation_1_Node (jself : Obj.t) (node) : unit =
+  let self : titleNotRequiredValidation = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
+let jinit_titleNotRequiredValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : titleNotRequiredValidation = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "TitleNotRequiredValidation" (fun arguments -> Obj.repr (new titleNotRequiredValidation (Obj.obj arguments)))
 
 

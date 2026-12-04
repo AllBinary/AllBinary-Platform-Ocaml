@@ -28,8 +28,8 @@ class timeStampUtil () =
     method getAsString () : string =
         begin
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let date : java_date ref = ref (((!calendar#getTime ()) :> java_date)) in ();
-        (java_string_of (Obj.repr !date))
+        let date : java_date ref = ref ((((!calendar)#getTime ()) :> java_date)) in ();
+        (java_string_of (Obj.repr (!date)))
         end
 
     initializer

@@ -47,7 +47,7 @@ class transformInfoHttpComposite ((transformInfoInterface_arg : TransformInfoInt
 
     method getWeblisketSession : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((new WeblisketSession.weblisketSession ((self#getPropertiesHashMap ()), (self#getPageContext ())))))
+        (Obj.magic ((WeblisketSession.new_weblisketSession_2_HashMap_PageContext ((self#getPropertiesHashMap ()), (self#getPageContext ())))))
         end
     
 

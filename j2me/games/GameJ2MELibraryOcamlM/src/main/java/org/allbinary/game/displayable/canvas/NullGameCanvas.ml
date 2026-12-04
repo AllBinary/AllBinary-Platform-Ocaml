@@ -38,9 +38,9 @@ let () = java_register_static "NullGameCanvas.get_nO_GAME" (fun _ -> Obj.repr (g
 let tYPE : int = 1
 let get_tYPE () = tYPE
 let () = java_register_static "NullGameCanvas.get_tYPE" (fun _ -> Obj.repr (get_tYPE ()))
-class nullGameCanvas ((gameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager)) =
+class nullGameCanvas ((gameLayerManager_arg : AllBinaryGameLayerManager.allBinaryGameLayerManager)) =
   object (self)
-    inherit AllBinaryGameCanvas.allBinaryGameCanvas ((NullCommandListener.get_nULL_COMMAND_LISTENER ()), gameLayerManager, (NoHighScoresFactory.getInstance ()), (BasicBuildGameInitializerFactory.get_nULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY ()), false) as super
+    inherit AllBinaryGameCanvas.allBinaryGameCanvas ((NullCommandListener.get_nULL_COMMAND_LISTENER ()), gameLayerManager_arg, (NoHighScoresFactory.getInstance ()), (BasicBuildGameInitializerFactory.get_nULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY ()), false) as super
     val mutable runningNull : bool = false
     method runningNull = runningNull
     method set_runningNull value' = runningNull <- value'
@@ -102,7 +102,7 @@ class nullGameCanvas ((gameLayerManager : AllBinaryGameLayerManager.allBinaryGam
         (try
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART_RUNNABLE, (Obj.magic self), (self#commonStrings)#rUN));
             ignore ((self#logUtil)#putF ((self#commonStrings)#eND_RUNNABLE, (Obj.magic self), (self#commonStrings)#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#rUN, e))
         end)
         end [@@warning "-7"]
@@ -127,7 +127,7 @@ let rec createNull : 'return. unit -> 'return = fun () ->
         begin
         (try
             (Obj.magic ((new nullGameCanvas ((AllBinaryGameLayerManager.getNullInstance ())))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ())))#put ((CommonStrings.getInstance ())#eXCEPTION, "NullGameCanvas", (CommonStrings.getInstance ())#gET_INSTANCE, e));
             raise (Failure ("RuntimeException"))
         end)
@@ -145,8 +145,8 @@ and createCanvas : 'any1 'return. 'any1 -> 'return = fun (gameLayerManager) ->
         let gameLayerManager = Obj.repr gameLayerManager in
         begin
         let nullGameCanvas : Obj.t ref = ref ((Obj.repr (new nullGameCanvas ((Obj.magic gameLayerManager))))) in ();
-        ignore ((Obj.magic !nullGameCanvas)#setInitialized (true));
-        ignore ((Obj.magic !nullGameCanvas)#setTitle (nO_GAME));
+        ignore ((Obj.magic (!nullGameCanvas))#setInitialized (true));
+        ignore ((Obj.magic (!nullGameCanvas))#setTitle (nO_GAME));
         (Obj.magic ((Obj.magic !nullGameCanvas)))
         end [@@warning "-20"]
 let () = java_register_static "NullGameCanvas.createNull" (fun arguments -> Obj.repr (createNull (Obj.obj arguments)))

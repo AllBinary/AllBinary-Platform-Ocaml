@@ -36,12 +36,12 @@ class musicRunnable (baseMusicService_arg, player_arg, intent_arg) =
         let commonStateStrings : CommonStateStrings.commonStateStrings ref = ref (((CommonStateStrings.getInstance ()) :> CommonStateStrings.commonStateStrings)) in ();
         (try
             while ((Obj.magic player)#isPlaying ()) do
-                ignore ((Obj.magic !logUtil)#putF ((Obj.magic baseMusicService)#wAITING_FOR_MUSIC_TO_END, (Obj.magic self), !commonStateStrings#oN_START_COMMAND));
+                ignore ((Obj.magic (!logUtil))#putF ((Obj.magic baseMusicService)#wAITING_FOR_MUSIC_TO_END, (Obj.magic self), (!commonStateStrings)#oN_START_COMMAND));
                 ignore (Unix.sleepf (Float.of_int (1200) /. 1000.0))
             done;
             ignore ((Obj.magic baseMusicService)#onStartCommandIntent ((Obj.magic intent)))
-        with e -> begin
-            ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStateStrings#oN_START_COMMAND, e))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStateStrings)#oN_START_COMMAND, e))
         end)
         end [@@warning "-7"]
 

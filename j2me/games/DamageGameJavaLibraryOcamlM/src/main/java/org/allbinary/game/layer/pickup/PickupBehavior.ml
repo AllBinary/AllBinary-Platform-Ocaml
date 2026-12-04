@@ -51,12 +51,12 @@ class pickupBehavior ((ownerLayerInterface_arg : CollidableCompositeLayer.collid
         begin
         (try
             let healthInterfaceCompositeInterface : HealthInterfaceCompositeInterface.healthInterfaceCompositeInterface ref = ref (((Obj.magic ownerLayerInterface) :> HealthInterfaceCompositeInterface.healthInterfaceCompositeInterface)) in ();
-            if ((!healthInterfaceCompositeInterface#getHealthInterface ())#isAlive ()) then begin
+            if (((!healthInterfaceCompositeInterface)#getHealthInterface ())#isAlive ()) then begin
                 ignore ((Obj.magic pickupProcessorInterface)#process (ownerLayerInterface))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "doPickup", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "doPickup", e))
         end)
         end [@@warning "-20"]
     
@@ -66,23 +66,23 @@ class pickupBehavior ((ownerLayerInterface_arg : CollidableCompositeLayer.collid
         begin
         (try
             let pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface ref = ref ((((Obj.magic pickupLayerInterface)#getPickedUpLayerInterfaceFactoryInterface ()) :> PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface)) in ();
-            let pickedUpLayerType : PickedUpLayerType.pickedUpLayerType ref = ref (((!pickedUpLayerInterfaceFactoryInterface#getPickedUpLayerType ()) :> PickedUpLayerType.pickedUpLayerType)) in ();
+            let pickedUpLayerType : PickedUpLayerType.pickedUpLayerType ref = ref ((((!pickedUpLayerInterfaceFactoryInterface)#getPickedUpLayerType ()) :> PickedUpLayerType.pickedUpLayerType)) in ();
             let pickedUpLayerTypeFactory : PickedUpLayerTypeFactory.pickedUpLayerTypeFactory ref = ref (((PickedUpLayerTypeFactory.getInstance ()) :> PickedUpLayerTypeFactory.pickedUpLayerTypeFactory)) in ();
-            if (((((Obj.repr !pickedUpLayerType) == (Obj.repr !pickedUpLayerTypeFactory#bEAM)) || ((Obj.repr !pickedUpLayerType) == (Obj.repr !pickedUpLayerTypeFactory#mINE))) || ((Obj.repr !pickedUpLayerType) == (Obj.repr !pickedUpLayerTypeFactory#pROJECTILE))) || ((Obj.repr !pickedUpLayerType) == (Obj.repr !pickedUpLayerTypeFactory#eNHANCEMENT))) then begin
+            if (((((Obj.repr !pickedUpLayerType) == (Obj.repr (!pickedUpLayerTypeFactory)#bEAM)) || ((Obj.repr !pickedUpLayerType) == (Obj.repr (!pickedUpLayerTypeFactory)#mINE))) || ((Obj.repr !pickedUpLayerType) == (Obj.repr (!pickedUpLayerTypeFactory)#pROJECTILE))) || ((Obj.repr !pickedUpLayerType) == (Obj.repr (!pickedUpLayerTypeFactory)#eNHANCEMENT))) then begin
                 (self#add ((Obj.magic !pickedUpLayerInterfaceFactoryInterface)))
-            end else if ((Obj.repr (!pickedUpLayerInterfaceFactoryInterface#getPickedUpLayerType ())) == (Obj.repr !pickedUpLayerTypeFactory#pART)) then begin
+            end else if ((Obj.repr ((!pickedUpLayerInterfaceFactoryInterface)#getPickedUpLayerType ())) == (Obj.repr (!pickedUpLayerTypeFactory)#pART)) then begin
                 let collidableDestroyableDamageableLayer : Obj.t ref = ref ((Obj.repr (Obj.magic ownerLayerInterface))) in ();
-                ignore ((Obj.magic !collidableDestroyableDamageableLayer)#addPart (!pickedUpLayerInterfaceFactoryInterface))
-            end else if ((Obj.repr !pickedUpLayerType) == (Obj.repr !pickedUpLayerTypeFactory#nONE)) then begin
+                ignore ((Obj.magic (!collidableDestroyableDamageableLayer))#addPart (!pickedUpLayerInterfaceFactoryInterface))
+            end else if ((Obj.repr !pickedUpLayerType) == (Obj.repr (!pickedUpLayerTypeFactory)#nONE)) then begin
                 ()
             end else begin
                 let pickupProcessorInterface : PickupProcessorInterface.pickupProcessorInterface ref = ref (((Obj.magic !pickedUpLayerInterfaceFactoryInterface) :> PickupProcessorInterface.pickupProcessorInterface)) in ();
                 (self#doPickup (!pickupProcessorInterface))
             end;
             ignore ((Obj.magic pickupLayerInterface)#setPickedUp ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), "doPickup", e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "doPickup", e))))
         end)
         end [@@warning "-20"]
     
@@ -99,8 +99,8 @@ class pickupBehavior ((ownerLayerInterface_arg : CollidableCompositeLayer.collid
         let countedPickedUpLayerInterfaceFactoryInterface = Obj.repr countedPickedUpLayerInterfaceFactoryInterface in
         begin
         let collidableDestroyableDamageableLayer : Obj.t ref = ref ((Obj.repr (Obj.magic ownerLayerInterface))) in ();
-        let countedLayerInterfaceFactory : CountedLayerInterfaceFactoryPart.countedLayerInterfaceFactoryPart ref = ref (((Obj.magic ((Obj.magic !collidableDestroyableDamageableLayer)#getPartInterfaceArray ()).(partIndex)) :> CountedLayerInterfaceFactoryPart.countedLayerInterfaceFactoryPart)) in ();
-        ignore (!countedLayerInterfaceFactory#setTotal (((!countedLayerInterfaceFactory#getTotal ()) + ((Obj.magic countedPickedUpLayerInterfaceFactoryInterface)#getTotal ()))))
+        let countedLayerInterfaceFactory : CountedLayerInterfaceFactoryPart.countedLayerInterfaceFactoryPart ref = ref (((Obj.magic ((Obj.magic (!collidableDestroyableDamageableLayer))#getPartInterfaceArray ()).(partIndex)) :> CountedLayerInterfaceFactoryPart.countedLayerInterfaceFactoryPart)) in ();
+        ignore ((!countedLayerInterfaceFactory)#setTotal ((((!countedLayerInterfaceFactory)#getTotal ()) + ((Obj.magic countedPickedUpLayerInterfaceFactoryInterface)#getTotal ()))))
         end [@@warning "-20"]
     
 
@@ -108,17 +108,17 @@ class pickupBehavior ((ownerLayerInterface_arg : CollidableCompositeLayer.collid
         try
         begin
         let collidableDestroyableDamageableLayer : Obj.t ref = ref ((Obj.repr (Obj.magic ownerLayerInterface))) in ();
-        let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic !collidableDestroyableDamageableLayer)#getPartInterfaceArray ())) in ();
-        let size : int ref = ref ((Array.length !partInterfaceArray)) in ();
+        let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic (!collidableDestroyableDamageableLayer))#getPartInterfaceArray ())) in ();
+        let size : int ref = ref ((Array.length (!partInterfaceArray))) in ();
         let nextCountedLayerInterfaceFactory : CountedLayerInterfaceFactoryPart.countedLayerInterfaceFactoryPart ref = ref (((Obj.magic 0) :> CountedLayerInterfaceFactoryPart.countedLayerInterfaceFactoryPart)) in ();
         let countedPickedUpLayerInterfaceFactory : CountedPickedUpLayerInterfaceFactory.countedPickedUpLayerInterfaceFactory ref = ref (((Obj.magic 0) :> CountedPickedUpLayerInterfaceFactory.countedPickedUpLayerInterfaceFactory)) in ();
         for index = countedIndex to !size - 1 do
-            nextCountedLayerInterfaceFactory := (Obj.magic ((Obj.magic !collidableDestroyableDamageableLayer)#getPartInterfaceArray ()).(index));
-            countedPickedUpLayerInterfaceFactory := (!nextCountedLayerInterfaceFactory#getCountedPickedUpLayerInterfaceFactory ());
+            nextCountedLayerInterfaceFactory := (Obj.magic ((Obj.magic (!collidableDestroyableDamageableLayer))#getPartInterfaceArray ()).(index));
+            countedPickedUpLayerInterfaceFactory := ((!nextCountedLayerInterfaceFactory)#getCountedPickedUpLayerInterfaceFactory ());
             let index2 : int ref = ref ((Array.length pickedUpLayerTypeArray)) in ();
             while ((index2 := !index2 - 1; !index2) >= 0) do
-                if ((Obj.repr (!countedPickedUpLayerInterfaceFactory#getPickedUpLayerType ())) == (Obj.repr pickedUpLayerTypeArray.(!index2))) then begin
-                    if ((!nextCountedLayerInterfaceFactory#getTotal ()) > 0) then begin
+                if ((Obj.repr ((!countedPickedUpLayerInterfaceFactory)#getPickedUpLayerType ())) == (Obj.repr pickedUpLayerTypeArray.(!index2))) then begin
+                    if (((!nextCountedLayerInterfaceFactory)#getTotal ()) > 0) then begin
                         raise (Java_return (Obj.repr (!nextCountedLayerInterfaceFactory)))
                     end
                 end
@@ -134,12 +134,12 @@ class pickupBehavior ((ownerLayerInterface_arg : CollidableCompositeLayer.collid
         begin
         let currentSlot : int ref = ref (0) in ();
         let collidableDestroyableDamageableLayer : Obj.t ref = ref ((Obj.repr (Obj.magic ownerLayerInterface))) in ();
-        let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic !collidableDestroyableDamageableLayer)#getPartInterfaceArray ())) in ();
-        let size : int ref = ref ((Array.length !partInterfaceArray)) in ();
+        let partInterfaceArray : PartInterface.partInterface array ref = ref (((Obj.magic (!collidableDestroyableDamageableLayer))#getPartInterfaceArray ())) in ();
+        let size : int ref = ref ((Array.length (!partInterfaceArray))) in ();
         let nextCountedLayerInterfaceFactory : CountedLayerInterfaceFactoryPart.countedLayerInterfaceFactoryPart ref = ref (((Obj.magic 0) :> CountedLayerInterfaceFactoryPart.countedLayerInterfaceFactoryPart)) in ();
         for index = countedIndex to !size - 1 do
-            nextCountedLayerInterfaceFactory := (Obj.magic ((Obj.magic !collidableDestroyableDamageableLayer)#getPartInterfaceArray ()).(index));
-            if ((!nextCountedLayerInterfaceFactory#getTotal ()) > 0) then begin
+            nextCountedLayerInterfaceFactory := (Obj.magic ((Obj.magic (!collidableDestroyableDamageableLayer))#getPartInterfaceArray ()).(index));
+            if (((!nextCountedLayerInterfaceFactory)#getTotal ()) > 0) then begin
                 if (!currentSlot = slotIndex) then begin
                     raise (Java_return (Obj.repr (!nextCountedLayerInterfaceFactory)))
                 end else begin

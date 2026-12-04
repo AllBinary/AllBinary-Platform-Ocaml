@@ -43,6 +43,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_rootStoreCategoryProperties : bool ref = ref false
 class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -77,11 +78,11 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
     method initPath () : unit =
         begin
         let transformInfoHttpStoreInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
-        let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance ((!transformInfoHttpStoreInterface#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let postPath : string ref = ref ((java_string_of (Obj.repr ((!storeFrontInterface#getCurrentHostNamePath ()))) ^ java_string_of (Obj.repr ((!storeFrontInterface#getCategoryPath ()))))) in ();
-        let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic ((!transformInfoHttpStoreInterface#getPageContext ())#getRequest ())))) in ();
-        webAppAbPath <- (new AbPath.abPath ((java_string_of (Obj.repr (((Obj.magic !httpServletRequest)#getContextPath ()))) ^ !postPath), (StringUtil.getInstance ())#eMPTY_STRING));
-        (self#setRootFilePath ((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getMainPath ()))) ^ !postPath), (StringUtil.getInstance ())#eMPTY_STRING))))
+        let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((!transformInfoHttpStoreInterface)#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
+        let postPath : string ref = ref ((java_string_of (Obj.repr (((!storeFrontInterface)#getCurrentHostNamePath ()))) ^ java_string_of (Obj.repr (((!storeFrontInterface)#getCategoryPath ()))))) in ();
+        let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic (((!transformInfoHttpStoreInterface)#getPageContext ())#getRequest ())))) in ();
+        webAppAbPath <- (new AbPath.abPath ((java_string_of (Obj.repr (((Obj.magic (!httpServletRequest))#getContextPath ()))) ^ !postPath), (StringUtil.getInstance ())#eMPTY_STRING));
+        (self#setRootFilePath ((new AbPath.abPath (((URLGLOBALS.getMainPath ()) ^ !postPath), (StringUtil.getInstance ())#eMPTY_STRING))))
         end
     
 
@@ -162,7 +163,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
     method toHashMap () : java_hash_map =
         begin
         let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!categoryHashMap#put ((CategoryData.getInstance ())#nAME, (self#getValue ())));
+        ignore ((!categoryHashMap)#put ((CategoryData.getInstance ())#nAME, (self#getValue ())));
         (!categoryHashMap :> java_hash_map)
         end
     
@@ -170,7 +171,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let categoryVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!categoryVector#add ((self#getValue ())));
+        ignore ((!categoryVector)#add ((self#getValue ())));
         (Obj.magic (!categoryVector))
         end
     
@@ -202,6 +203,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
 
     initializer
       begin
+        let jskip = !jskip_rootStoreCategoryProperties in jskip_rootStoreCategoryProperties := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         pathData <- (Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))));
         fileAbPath <- ((Obj.magic 0) :> AbPath.abPath);
@@ -211,15 +213,73 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
         webAppAbPath <- ((Obj.magic 0) :> AbPath.abPath);
         ();
         ();
+        if not jskip then begin ();
         transformInfoInterface <- transformInfoInterface_arg;
         abPath <- (AbPath.createAbPath ());
         category <- (CategoryData.getInstance ())#rOOTCATEGORY;
         isRealRoot <- true;
         (self#initPath ());
         (self#log ())
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_rootStoreCategoryProperties_2_TransformInfoInterface_AbPath (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (categoryAbPath : AbPath.abPath)) : unit =
+  let self : rootStoreCategoryProperties = Obj.magic jself in
+        self#set_transformInfoInterface (transformInfoInterface_arg);
+        self#set_abPath (categoryAbPath);
+        self#set_category (((Obj.magic self#pathData)#getNameFromPath ((java_string_of (Obj.repr categoryAbPath)))));
+        if ((StringValidationUtil.getInstance ())#isEmpty (self#category)) then begin
+            self#set_isRealRoot (true);
+            self#set_category ((CategoryData.getInstance ())#rOOTCATEGORY)
+        end;
+        (self#initPath ());
+        (self#log ());
+  ignore self [@@warning "-26-27-32"]
+let jinit_rootStoreCategoryProperties_2_TransformInfoInterface_Node (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), node) : unit =
+  let self : rootStoreCategoryProperties = Obj.magic jself in
+        self#set_transformInfoInterface (transformInfoInterface_arg);
+        let categoryPath : string ref = ref ((CategoryUtil.getNameFromNode (node))) in ();
+        self#set_abPath ((new AbPath.abPath (!categoryPath, (StringUtil.getInstance ())#eMPTY_STRING)));
+        self#set_category (((Obj.magic self#pathData)#getNameFromPath (!categoryPath)));
+        if ((StringValidationUtil.getInstance ())#isEmpty (self#category)) then begin
+            self#set_isRealRoot (true);
+            self#set_category ((CategoryData.getInstance ())#rOOTCATEGORY)
+        end;
+        (self#initPath ());
+        (self#log ());
+  ignore self [@@warning "-26-27-32"]
+let jinit_rootStoreCategoryProperties_2_TransformInfoInterface_HashMap (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (categoryPropertiesHashMap : java_hash_map)) : unit =
+  let self : rootStoreCategoryProperties = Obj.magic jself in
+        self#set_transformInfoInterface (transformInfoInterface_arg);
+        let categoryPath : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME)))))))) in ();
+        self#set_abPath ((new AbPath.abPath (!categoryPath, (StringUtil.getInstance ())#eMPTY_STRING)));
+        self#set_category (((Obj.magic self#pathData)#getNameFromPath (!categoryPath)));
+        if ((StringValidationUtil.getInstance ())#isEmpty (self#category)) then begin
+            self#set_isRealRoot (true);
+            self#set_category ((CategoryData.getInstance ())#rOOTCATEGORY)
+        end;
+        (self#initPath ());
+        (self#log ());
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "RootStoreCategoryProperties" (fun arguments -> Obj.repr (new rootStoreCategoryProperties (Obj.obj arguments)))
+let new_rootStoreCategoryProperties_2_TransformInfoInterface_AbPath jarguments =
+  jskip_rootStoreCategoryProperties := true;
+  let self = new rootStoreCategoryProperties ((Obj.magic 0)) in
+  jinit_rootStoreCategoryProperties_2_TransformInfoInterface_AbPath (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreCategoryProperties:2_TransformInfoInterface_AbPath" (fun arguments -> Obj.repr (new_rootStoreCategoryProperties_2_TransformInfoInterface_AbPath (Obj.obj arguments)))
+let new_rootStoreCategoryProperties_2_TransformInfoInterface_Node jarguments =
+  jskip_rootStoreCategoryProperties := true;
+  let self = new rootStoreCategoryProperties ((Obj.magic 0)) in
+  jinit_rootStoreCategoryProperties_2_TransformInfoInterface_Node (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreCategoryProperties:2_TransformInfoInterface_Node" (fun arguments -> Obj.repr (new_rootStoreCategoryProperties_2_TransformInfoInterface_Node (Obj.obj arguments)))
+let new_rootStoreCategoryProperties_2_TransformInfoInterface_HashMap jarguments =
+  jskip_rootStoreCategoryProperties := true;
+  let self = new rootStoreCategoryProperties ((Obj.magic 0)) in
+  jinit_rootStoreCategoryProperties_2_TransformInfoInterface_HashMap (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreCategoryProperties:2_TransformInfoInterface_HashMap" (fun arguments -> Obj.repr (new_rootStoreCategoryProperties_2_TransformInfoInterface_HashMap (Obj.obj arguments)))
 
 

@@ -49,17 +49,17 @@ class abCrypt ((algorithm_arg : string)) =
         (try
             (try
                 ignore (java_security_add_provider ((new BouncyCastleProvider.bouncyCastleProvider ())))
-            with e -> begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#iNIT, e))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#iNIT, e))))
             end);
             let key : int array ref = ref (((Obj.magic tsUtil)#getByteArray (keyAsString))) in ();
             let keySpec : Obj.t ref = ref ((Obj.repr ((KeySpecFactory.getInstance ())#getInstance (algorithm, !key)))) in ();
             let keyFactory : java_secret_key_factory ref = ref (((java_secret_key_factory_get_instance (algorithm)) :> java_secret_key_factory)) in ();
-            let secretKey : java_secret_key ref = ref (((!keyFactory#generateSecret ((Obj.magic !keySpec))) :> java_secret_key)) in ();
+            let secretKey : java_secret_key ref = ref ((((!keyFactory)#generateSecret ((Obj.magic !keySpec))) :> java_secret_key)) in ();
             let cipher : java_cipher ref = ref (((java_cipher_get_instance (algorithm)) :> java_cipher)) in ();
             secretComposite <- ((new SecretComposite.secretComposite (!secretKey, !cipher, !key)) :> BaseSecretComposite.baseSecretComposite)
-        with e -> begin
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("init Failed", (Obj.magic self), !commonStrings#iNIT, e))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("init Failed", (Obj.magic self), (!commonStrings)#iNIT, e))))
         end)
         end
     
@@ -68,7 +68,7 @@ class abCrypt ((algorithm_arg : string)) =
         begin
         (try
             (secretComposite#encrypt (array))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("Encrypt Failed", (Obj.magic self), "encrypt", e))));
             (NullUtil.getInstance ())#nULL_BYTE_ARRAY
         end)
@@ -79,7 +79,7 @@ class abCrypt ((algorithm_arg : string)) =
         begin
         (try
             (secretComposite#decrypt (array))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("decrypt Failed", (Obj.magic self), "decrypt", e))));
             (NullUtil.getInstance ())#nULL_BYTE_ARRAY
         end)

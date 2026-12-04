@@ -43,7 +43,7 @@ class scaleProcessor () =
         begin
         (try
             ignore ((Obj.magic imageScaleUtil)#scale2 ((Obj.magic originalImage), (Obj.magic originalImageArray), (Obj.magic ximageToShowArray), unused, scaleX, scaleY, maxScaleX, maxScaleY))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#uPDATE, e))
         end)
         end [@@warning "-7-20"]

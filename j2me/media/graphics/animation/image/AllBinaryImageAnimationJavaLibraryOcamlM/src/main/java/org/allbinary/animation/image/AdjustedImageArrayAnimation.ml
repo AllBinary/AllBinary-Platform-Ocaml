@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Image *)
 (* import org.allbinary.animation.AnimationBehavior *)
 
-class adjustedImageArrayAnimation (imageArray, (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class adjustedImageArrayAnimation (imageArray_arg, (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageArrayAnimation.imageArrayAnimation (imageArray, animationBehavior) as super
+    inherit ImageArrayAnimation.imageArrayAnimation (imageArray_arg, animationBehavior) as super
     val mutable dx : int = 0
     method dx = dx
     method set_dx value' = dx <- value'

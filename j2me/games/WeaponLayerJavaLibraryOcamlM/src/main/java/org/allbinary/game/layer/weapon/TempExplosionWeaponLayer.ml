@@ -13,9 +13,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.TimeDelayHelper *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-class tempExplosionWeaponLayer ((name : string), (movement : Movement.movement), (animationInterface : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase), (timeDelay : int)) =
+class tempExplosionWeaponLayer ((name_arg : string), (movement_arg : Movement.movement), (animationInterface_arg : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase), (timeDelay : int)) =
   object (self)
-    inherit SimpleWeaponLayer.simpleWeaponLayer (name, (Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (- 1), movement, animationInterface, (SimpleWeaponLayer.createDestroyed ()), rectangle, viewPosition) as super
+    inherit SimpleWeaponLayer.simpleWeaponLayer (name_arg, (Obj.magic (java_call_static "RemoteInfo.get_rEMOTE_INFO" (Obj.repr ()))), (- 1), movement_arg, animationInterface_arg, (SimpleWeaponLayer.createDestroyed ()), rectangle, viewPosition_arg) as super
     val mutable weaponProperties : WeaponProperties.weaponProperties = (Obj.magic 0)
     method weaponProperties = weaponProperties
     method set_weaponProperties value' = weaponProperties <- value'

@@ -41,14 +41,14 @@ class emulatorCustomRenderer () =
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), renderStrings#oN_SURFACE_CREATED));
         let initEmulatorFactory : InitEmulatorFactory.initEmulatorFactory ref = ref (((InitEmulatorFactory.getInstance ()) :> InitEmulatorFactory.initEmulatorFactory)) in ();
-        if (not (!initEmulatorFactory#isInitEmulator ())) then begin
+        if (not ((!initEmulatorFactory)#isInitEmulator ())) then begin
             (try
                 let wAIT_FOR_EMULATOR : string ref = ref ("Waiting on Emulator Initialization") in ();
-                while (not (!initEmulatorFactory#isInitEmulator ())) do
+                while (not ((!initEmulatorFactory)#isInitEmulator ())) do
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (!wAIT_FOR_EMULATOR, (Obj.magic self), renderStrings#oN_SURFACE_CREATED))));
                     ignore (Unix.sleepf (Float.of_int (180) /. 1000.0))
                 done
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
             end)
         end

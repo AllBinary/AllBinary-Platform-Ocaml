@@ -32,9 +32,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonSeps *)
 
-class customTextBox (cmdListener, (label : string), (text : string), (maxSize : int), (_constraints : int), font, (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class customTextBox (cmdListener, (label : string), (text : string), (maxSize : int), (_constraints : int), font, (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (cmdListener, label, backgroundBasicColor, foregroundBasicColor) as super
+    inherit GameCommandCanvas.gameCommandCanvas (cmdListener, label, backgroundBasicColor_arg, foregroundBasicColor_arg) as super
     val mutable textFieldItem : Obj.t = Obj.repr 0
     method textFieldItem : 'r. 'r = Obj.magic textFieldItem
     method set_textFieldItem : 'v. 'v -> unit = fun value' -> textFieldItem <- Obj.repr value'
@@ -81,12 +81,12 @@ class customTextBox (cmdListener, (label : string), (text : string), (maxSize : 
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonSeps.getInstance ())#sPACE))#appendint (keyCode)))), (Obj.magic self), (self#gameInputStrings)#kEY_PRESSED));
             let platformKeyFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PlatformKeyFactory.getInstance" (Obj.repr ()))))) in ();
             let input : Input.input ref = ref (((inputFactory#getInstanceById (keyCode)) :> Input.input)) in ();
-            if ((Obj.magic !platformKeyFactory)#isSubmission (!input)) then begin
+            if ((Obj.magic (!platformKeyFactory))#isSubmission (!input)) then begin
                 (self#submit ())
             end else begin
                 ignore ((Obj.magic textFieldItem)#keyPressed (keyCode))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#kEY_PRESSED, e))
         end)
         end [@@warning "-7"]
@@ -131,8 +131,8 @@ class customTextBox (cmdListener, (label : string), (text : string), (maxSize : 
         ();
         (* super(...) is the inherit clause *) ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let textFieldItem_arg : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "ABTextFieldItem" (Obj.repr ((Obj.magic self), ((new TextItemVisitor.textItemVisitor ()) : TextItemVisitor.textItemVisitor :> Visitor.visitor), !stringUtil#eMPTY_STRING, !stringUtil#eMPTY_STRING, maxSize, 0, !stringUtil#eMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor)))))) in ();
-        ignore ((Obj.magic !textFieldItem_arg)#setString (text));
+        let textFieldItem_arg : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "ABTextFieldItem" (Obj.repr ((Obj.magic self), ((new TextItemVisitor.textItemVisitor ()) : TextItemVisitor.textItemVisitor :> Visitor.visitor), (!stringUtil)#eMPTY_STRING, (!stringUtil)#eMPTY_STRING, maxSize, 0, (!stringUtil)#eMPTY_STRING, font, backgroundBasicColor_arg, foregroundBasicColor_arg)))))) in ();
+        ignore ((Obj.magic (!textFieldItem_arg))#setString (text));
         textFieldItem <- Obj.repr ((Obj.magic !textFieldItem_arg));
         ignore (self#setTitle (label))
       end

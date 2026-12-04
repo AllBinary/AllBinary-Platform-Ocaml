@@ -62,23 +62,23 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
         (try
             let storeFront : StoreFrontInterface.storeFrontInterface ref = ref (((searchRequest#getStoreFront ()) :> StoreFrontInterface.storeFrontInterface)) in ();
             let searchParams : SearchParams.searchParams ref = ref (((searchRequest#getParams ()) :> SearchParams.searchParams)) in ();
-            let columnValueHashMap : java_hash_map ref = ref (((!searchParams#get ()) :> java_hash_map)) in ();
-            let file : string ref = ref (((new StaticPagesEntity.staticPagesEntity ())#getFile ((!storeFront#getName ()), ((new Replace.replace ("-", (CommonSeps.getInstance ())#sPACE))#all ((Obj.magic (!columnValueHashMap#get (basicItemData#kEYWORDS)))))))) in ();
+            let columnValueHashMap : java_hash_map ref = ref ((((!searchParams)#get ()) :> java_hash_map)) in ();
+            let file : string ref = ref (((new StaticPagesEntity.staticPagesEntity ())#getFile (((!storeFront)#getName ()), ((Replace.new_replace_2_String_String (Obj.magic ("-", (CommonSeps.getInstance ())#sPACE)))#all ((Obj.magic ((!columnValueHashMap)#get (basicItemData#kEYWORDS)))))))) in ();
             if ((StringValidationUtil.getInstance ())#isEmpty (!file)) then begin
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end else begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ((!storeFront#getCurrentHostName ())));
-                ignore (!stringBuffer#append ((!storeFront#getCurrentHostNamePath ())));
-                ignore (!stringBuffer#append ((!storeFront#getStaticPath ())));
-                ignore (!stringBuffer#append (!file));
-                ignore (!stringBuffer#append (((searchRequest#getParams ())#getEndPage ())));
-                ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
-                ignore (!stringBuffer#append ((InputOutputTypeData.getInstance ())#dEFAULT));
-                let filePath : string ref = ref (((new Replace.replace ((CommonSeps.getInstance ())#sPACE, "%20"))#all ((java_string_of (Obj.repr !stringBuffer))))) in ();
+                ignore ((!stringBuffer)#append (((!storeFront)#getCurrentHostName ())));
+                ignore ((!stringBuffer)#append (((!storeFront)#getCurrentHostNamePath ())));
+                ignore ((!stringBuffer)#append (((!storeFront)#getStaticPath ())));
+                ignore ((!stringBuffer)#append (!file));
+                ignore ((!stringBuffer)#append (((searchRequest#getParams ())#getEndPage ())));
+                ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
+                ignore ((!stringBuffer)#append ((InputOutputTypeData.getInstance ())#dEFAULT));
+                let filePath : string ref = ref (((Replace.new_replace_2_String_String (Obj.magic ((CommonSeps.getInstance ())#sPACE, "%20")))#all ((java_string_of (Obj.repr (!stringBuffer)))))) in ();
                 raise (Java_return (Obj.repr (!filePath)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleStaticPage", e))
             end;
@@ -93,7 +93,7 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
         (try
             let str : string array ref = ref ((self#search ())) in ();
             !str.((java_int_value (Obj.repr ((searchRequest#getParams ())#getStartPageInt ()))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleDynamicPage", e))
             end;
@@ -106,8 +106,8 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
         begin
         let abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface ref = ref (((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface)) in ();
         let inventorySearchUtil : InventorySearchUtil.inventorySearchUtil ref = ref (((InventorySearchUtil.getInstance ()) :> InventorySearchUtil.inventorySearchUtil)) in ();
-        let vector : BasicArrayList.basicArrayList ref = ref (((!inventorySearchUtil#getBasicItemIdColumn (searchRequest)) :> BasicArrayList.basicArrayList)) in ();
-        (!inventorySearchUtil#search (!abeClientInformation, searchRequest, !vector))
+        let vector : BasicArrayList.basicArrayList ref = ref ((((!inventorySearchUtil)#getBasicItemIdColumn (searchRequest)) :> BasicArrayList.basicArrayList)) in ();
+        ((!inventorySearchUtil)#search (!abeClientInformation, searchRequest, !vector))
         end
     
 

@@ -118,7 +118,7 @@ class basicEventHandler () =
             (try
                 eventListenerInterface := (Obj.magic (eventListenerInterfaceList#get (!index)));
                 (self#process ((Obj.magic eventObject), !eventListenerInterface))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), eventStrings#fIRE_EVENT, e))
             end);
             index := !index + 1
@@ -143,21 +143,21 @@ class basicEventHandler () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (eventStrings#tOTAL_LISTENERS));
-        ignore (!stringBuffer#appendint ((eventListenerInterfaceList#size ())));
+        ignore ((!stringBuffer)#append (eventStrings#tOTAL_LISTENERS));
+        ignore ((!stringBuffer)#appendint ((eventListenerInterfaceList#size ())));
         let eventListenerInterface : EventListenerInterface.eventListenerInterface ref = ref (((Obj.magic 0) :> EventListenerInterface.eventListenerInterface)) in ();
         let index : int ref = ref (0) in ();
         while (!index < (eventListenerInterfaceList#size ())) do
             (try
                 eventListenerInterface := (Obj.magic (eventListenerInterfaceList#get (!index)));
-                ignore (!stringBuffer#append (eventStrings#lISTENER_LABEL));
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr !eventListenerInterface))))
-            with e -> begin
+                ignore ((!stringBuffer)#append (eventStrings#lISTENER_LABEL));
+                ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!eventListenerInterface)))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#tOSTRING, e))
             end);
             index := !index + 1
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

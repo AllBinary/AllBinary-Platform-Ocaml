@@ -18,9 +18,9 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
-class compositeSound ((resource : string)) =
+class compositeSound ((resource_arg : string)) =
   object (self)
-    inherit Sound.sound (resource)
+    inherit Sound.sound (resource_arg)
     
     
 

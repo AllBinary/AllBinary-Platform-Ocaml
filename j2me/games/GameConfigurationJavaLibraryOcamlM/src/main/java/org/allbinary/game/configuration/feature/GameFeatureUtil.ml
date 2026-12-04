@@ -61,25 +61,25 @@ class gameFeatureUtil () =
         let sELECTED_SEP : string ref = ref ("] = ") in ();
         let selectedArray_return : bool array ref = ref ((Array.make (((Obj.magic choiceGroup)#size ())) false)) in ();
         let total : int ref = ref (((Obj.magic choiceGroup)#getSelectedFlags (!selectedArray_return))) in ();
-        ignore (!stringBuffer#append ("Multiple Total Choices: "));
-        ignore (!stringBuffer#appendint (!total));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME));
+        ignore ((!stringBuffer)#append ("Multiple Total Choices: "));
+        ignore ((!stringBuffer)#appendint (!total));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
         let features : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Features.getInstance" (Obj.repr ()))))) in ();
-        for index = 0 to (Array.length !selectedArray_return) - 1 do
+        for index = 0 to (Array.length (!selectedArray_return)) - 1 do
             let isSelected : bool ref = ref (!selectedArray_return.(index)) in ();
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append (!sELECTED_ARRAY_RETURN));
-            ignore (!stringBuffer#appendint (index));
-            ignore (!stringBuffer#append (!sELECTED_SEP));
-            ignore (!stringBuffer#appendboolean (!isSelected));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME));
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append (!sELECTED_ARRAY_RETURN));
+            ignore ((!stringBuffer)#appendint (index));
+            ignore ((!stringBuffer)#append (!sELECTED_SEP));
+            ignore ((!stringBuffer)#appendboolean (!isSelected));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
             let selectedChoiceLabel : string ref = ref (((Obj.magic choiceGroup)#getString (index))) in ();
             let gameFeature : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Feature.getInstance" (Obj.repr (!selectedChoiceLabel)))))) in ();
-            if ((Obj.magic !features)#isDefault ((Obj.magic !gameFeature))) then begin
-                ignore ((Obj.magic !features)#add ((Obj.magic !gameFeature)));
+            if ((Obj.magic (!features))#isDefault ((Obj.magic !gameFeature))) then begin
+                ignore ((Obj.magic (!features))#add ((Obj.magic !gameFeature)));
                 ignore ((Obj.magic choiceGroup)#setSelectedIndex (index, true))
             end else begin
-                ignore ((Obj.magic !features)#remove ((Obj.magic !gameFeature)));
+                ignore ((Obj.magic (!features))#remove ((Obj.magic !gameFeature)));
                 ignore ((Obj.magic choiceGroup)#setSelectedIndex (index, false))
             end
         done
@@ -95,24 +95,24 @@ class gameFeatureUtil () =
         let sELECTED_SEP : string ref = ref ("] = ") in ();
         let selectedArray_return : bool array ref = ref ((Array.make (((Obj.magic choiceGroup)#size ())) false)) in ();
         let total : int ref = ref (((Obj.magic choiceGroup)#getSelectedFlags (!selectedArray_return))) in ();
-        ignore (!stringBuffer#append ("Multiple Total Choices: "));
-        ignore (!stringBuffer#appendint (!total));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME));
+        ignore ((!stringBuffer)#append ("Multiple Total Choices: "));
+        ignore ((!stringBuffer)#appendint (!total));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
         let features : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Features.getInstance" (Obj.repr ()))))) in ();
-        for index = 0 to (Array.length !selectedArray_return) - 1 do
+        for index = 0 to (Array.length (!selectedArray_return)) - 1 do
             let isSelected : bool ref = ref (!selectedArray_return.(index)) in ();
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append (!sELECTED_ARRAY_RETURN));
-            ignore (!stringBuffer#appendint (index));
-            ignore (!stringBuffer#append (!sELECTED_SEP));
-            ignore (!stringBuffer#appendboolean (!isSelected));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME));
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append (!sELECTED_ARRAY_RETURN));
+            ignore ((!stringBuffer)#appendint (index));
+            ignore ((!stringBuffer)#append (!sELECTED_SEP));
+            ignore ((!stringBuffer)#appendboolean (!isSelected));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
             let selectedChoiceLabel : string ref = ref (((Obj.magic choiceGroup)#getString (index))) in ();
             let gameFeature : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Feature.getInstance" (Obj.repr (!selectedChoiceLabel)))))) in ();
-            if ((not !isSelected) && ((Obj.magic !features)#isFeature ((Obj.magic !gameFeature)))) then begin
-                ignore ((Obj.magic !features)#remove ((Obj.magic !gameFeature)))
-            end else if (!isSelected && (not ((Obj.magic !features)#isFeature ((Obj.magic !gameFeature))))) then begin
-                ignore ((Obj.magic !features)#add ((Obj.magic !gameFeature)))
+            if ((not !isSelected) && ((Obj.magic (!features))#isFeature ((Obj.magic !gameFeature)))) then begin
+                ignore ((Obj.magic (!features))#remove ((Obj.magic !gameFeature)))
+            end else if (!isSelected && (not ((Obj.magic (!features))#isFeature ((Obj.magic !gameFeature))))) then begin
+                ignore ((Obj.magic (!features))#add ((Obj.magic !gameFeature)))
             end
         done
         end [@@warning "-20"]
@@ -127,17 +127,17 @@ class gameFeatureUtil () =
         let sELECTED_SEP : string ref = ref ("] = ") in ();
         let selectedArray_return : bool array ref = ref ((Array.make (((Obj.magic choiceGroup)#size ())) false)) in ();
         let total : int ref = ref (((Obj.magic choiceGroup)#getSelectedFlags (!selectedArray_return))) in ();
-        ignore (!stringBuffer#append ("Exclusive Total Choices: 1=="));
-        ignore (!stringBuffer#appendint (!total));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME));
-        for index = 0 to (Array.length !selectedArray_return) - 1 do
+        ignore ((!stringBuffer)#append ("Exclusive Total Choices: 1=="));
+        ignore ((!stringBuffer)#appendint (!total));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
+        for index = 0 to (Array.length (!selectedArray_return)) - 1 do
             let isSelected : bool ref = ref (!selectedArray_return.(index)) in ();
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append (!sELECTED_ARRAY_RETURN));
-            ignore (!stringBuffer#appendint (index));
-            ignore (!stringBuffer#append (!sELECTED_SEP));
-            ignore (!stringBuffer#appendboolean (!isSelected));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME));
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append (!sELECTED_ARRAY_RETURN));
+            ignore ((!stringBuffer)#appendint (index));
+            ignore ((!stringBuffer)#append (!sELECTED_SEP));
+            ignore ((!stringBuffer)#appendboolean (!isSelected));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
             if !isSelected then begin
                 let selectedChoiceLabel : string ref = ref (((Obj.magic choiceGroup)#getString (index))) in ();
                 (self#updateExclusive (!selectedChoiceLabel))
@@ -170,10 +170,10 @@ class gameFeatureUtil () =
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray ((Obj.magic !hashtable)))) in ();
         let basicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         let anyType : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-        let size : int ref = ref ((Array.length !objectArray)) in ();
+        let size : int ref = ref ((Array.length (!objectArray))) in ();
         for index = 0 to !size - 1 do
             anyType := (Obj.repr ((Obj.magic !objectArray.(index))));
-            basicArrayList := (Obj.magic ((Obj.magic !hashtable)#get (!anyType)));
+            basicArrayList := (Obj.magic ((Obj.magic (!hashtable))#get (!anyType)));
             (self#updateExclusiveList ((Obj.magic !gameFeature), !basicArrayList))
         done
         end
@@ -189,9 +189,9 @@ class gameFeatureUtil () =
             let size : int ref = ref (((Obj.magic list)#size ())) in ();
             for index = 0 to !size - 1 do
                 if (!addIndex <> index) then begin
-                    ignore ((Obj.magic !features)#remove ((Obj.magic (Obj.magic list)#objectArray.(index))))
+                    ignore ((Obj.magic (!features))#remove ((Obj.magic (Obj.magic list)#objectArray.(index))))
                 end else begin
-                    ignore ((Obj.magic !features)#add ((Obj.magic (Obj.magic list)#objectArray.(index))))
+                    ignore ((Obj.magic (!features))#add ((Obj.magic (Obj.magic list)#objectArray.(index))))
                 end
             done
         end

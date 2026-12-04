@@ -61,7 +61,7 @@ and init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF (!commonString#sTART, tHIS, !commonString#iNIT));
+        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, (!commonString)#iNIT));
         ignore ((ProgressCanvasFactory.getInstance ())#addNormalPortion (50, "Media Manager"));
         ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#init ())
         end [@@warning "-20"]
@@ -107,10 +107,10 @@ let rec createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
                 let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (resource)))) in ();
                 let bufferedInputStream : Allbinary_java_util.java_buffered_input_stream ref = ref (((new Allbinary_java_util.java_buffered_input_stream (Obj.repr ((Obj.magic !inputStream)))) :> Allbinary_java_util.java_buffered_input_stream)) in ();
                 raise (Java_return (Obj.repr ((new PCClipWavPlayer.pCClipWavPlayer (!bufferedInputStream)))))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic !logUtil)#put (!commonString#eXCEPTION, tHIS, cREATE_PLAYER, e));
+                ignore ((Obj.magic (!logUtil))#put ((!commonString)#eXCEPTION, tHIS, cREATE_PLAYER, e));
                 raise (Java_return (Obj.repr ((NoPlayer.get_nO_PLAYER ()))))
             end)
         end else begin
@@ -121,12 +121,12 @@ let rec createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
 
 and createPlayerFromInputStream : 'any1 'return. 'any1 * string -> 'return = fun (_stream, (_type_ : string)) ->
         begin
-        raise (Obj.obj (java_new "MediaException" (Obj.repr ("No Impl"))))
+        raise (Obj.magic ((Obj.obj (java_new "MediaException" (Obj.repr ("No Impl"))))) : exn)
         end [@@warning "-20"]
 
 and playTone ((_frequency : int), (_time : int), (_volume : int)) : unit =
         begin
-        raise (Obj.obj (java_new "MediaException" (Obj.repr ("No Impl"))))
+        raise (Obj.magic ((Obj.obj (java_new "MediaException" (Obj.repr ("No Impl"))))) : exn)
         end
 let () = java_register_static "AllBinaryMediaManager.createPlayer" (fun arguments -> Obj.repr (createPlayer (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.createPlayerFromInputStream" (fun arguments -> Obj.repr (createPlayerFromInputStream (Obj.obj arguments)))

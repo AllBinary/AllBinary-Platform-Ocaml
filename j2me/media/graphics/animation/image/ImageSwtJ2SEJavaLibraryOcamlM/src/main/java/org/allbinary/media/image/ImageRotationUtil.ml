@@ -46,19 +46,19 @@ class imageRotationUtil () =
         if (features#isFeature ((OpenGLFeatureFactory.getInstance ())#oPENGL)) then begin
             if (((Obj.magic image)#getType ()) >= (Obj.magic (java_call_static "OpenGLESImage.get_tYPE" (Obj.repr ())))) then begin
                 let openGLESImage : Obj.t ref = ref ((Obj.repr (SwtOpenGLESImageBridge.getOpenGLESImage ((Obj.magic image))))) in ();
-                ignore ((Obj.magic (Obj.magic !openGLESImage))#openGLESImageProperties#set_angle (totalAngle));
+                ignore ((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties#set_angle (totalAngle));
                 raise (Java_return (Obj.repr (())))
             end else begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (((("OpenGL but image is: " ^ java_string_of (Obj.repr ((Obj.magic image)))) ^ " type: ") ^ java_string_of (Obj.repr (((Obj.magic image)#getType ())))), (Obj.magic self), "rotateImage"))))
             end
         end;
-        let originalSwtImage : Obj.t ref = ref ((Obj.repr ((Obj.magic ((Obj.magic !originalImage2)#getImage ()))))) in ();
+        let originalSwtImage : Obj.t ref = ref ((Obj.repr ((Obj.magic ((Obj.magic (!originalImage2))#getImage ()))))) in ();
         let gc : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let copySwtImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if ((Obj.magic image)#isMutable ()) then begin
             let swtImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            copySwtImage := Obj.repr ((Obj.magic ((Obj.magic !swtImage)#getImage ())));
-            gc := Obj.repr (((Obj.magic !swtImage)#getGc ()));
+            copySwtImage := Obj.repr ((Obj.magic ((Obj.magic (!swtImage))#getImage ())));
+            gc := Obj.repr (((Obj.magic (!swtImage))#getGc ()));
             ignore (imageSwtRotationUtil#rotateImage ((Obj.magic !originalSwtImage), (Obj.magic !copySwtImage), (Obj.magic !gc), totalAngle))
         end else begin
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("No rotation for: " ^ (java_string_of (Obj.repr (Obj.magic image)))), (Obj.magic self), "rotateImage"))))

@@ -33,9 +33,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.TimeDelayHelper *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class popupMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList), (playerInputId : int), (gameCanvas : MyCanvas.myCanvas), (rectangle_arg : Rectangle.rectangle)) =
+class popupMenuInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (playerInputId_arg : int), (gameCanvas : MyCanvas.myCanvas), (rectangle_arg : Rectangle.rectangle)) =
   object (self)
-    inherit BasicMenuInputProcessor.basicMenuInputProcessor (gameKeyEventList, playerInputId, gameCanvas)
+    inherit BasicMenuInputProcessor.basicMenuInputProcessor (gameKeyEventList_arg, playerInputId_arg, gameCanvas)
     val mutable rectangleCollisionUtil : RectangleCollisionUtil.rectangleCollisionUtil = (Obj.magic 0)
     method rectangleCollisionUtil = rectangleCollisionUtil
     method set_rectangleCollisionUtil value' = rectangleCollisionUtil <- value'
@@ -63,7 +63,7 @@ class popupMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList
         begin
         if (key = (Obj.magic (java_call_static "Canvas.get_kEY_STAR" (Obj.repr ())))) then begin
             let gameCanvas : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCanvas ())))) in ();
-            ignore ((Obj.magic !gameCanvas)#toggleMenu ());
+            ignore ((Obj.magic (!gameCanvas))#toggleMenu ());
             raise (Java_return (Obj.repr (1)))
         end;
         0
@@ -77,13 +77,13 @@ class popupMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList
         (try
             let motionInputsIndex : int ref = ref ((self#processMotionInputs ())) in ();
             let list : BasicArrayList.basicArrayList ref = ref (((self#getGameKeyEventList ()) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!list#size ())) in ();
+            let size : int ref = ref (((!list)#size ())) in ();
             let key : int ref = ref (0) in ();
             let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
             (try for index = 0 to !size - 1 do
-                gameKeyEvent := (Obj.magic !list#objectArray.(index));
+                gameKeyEvent := (Obj.magic (!list)#objectArray.(index));
                 if (!gameKeyEvent != (Obj.magic 0)) then begin
-                    key := (!gameKeyEvent#getKey ());
+                    key := ((!gameKeyEvent)#getKey ());
                     if ((self#processInput (!key)) = 1) then begin
                         raise Java_break
                     end
@@ -95,7 +95,7 @@ class popupMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList
             end else begin
                 raise (Java_return (Obj.repr ((- 1))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (GameInputStrings.getInstance ())#pROCESS_INPUT, e));
             (- 1)
         end)
@@ -125,13 +125,13 @@ class popupMenuInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList
         end;
         let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
         let motionGestureInput : MotionGestureInput.motionGestureInput ref = ref ((((Obj.magic motionGestureEvent)#getMotionGesture ()) :> MotionGestureInput.motionGestureInput)) in ();
-        if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic !touchMotionGestureFactory))#rELEASED)) then begin
+        if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic (!touchMotionGestureFactory)))#rELEASED)) then begin
             let point : GPoint.gPoint ref = ref ((((Obj.magic motionGestureEvent)#getCurrentPoint ()) :> GPoint.gPoint)) in ();
             let rectPoint : GPoint.gPoint ref = ref (((rectangle#getPoint ()) :> GPoint.gPoint)) in ();
-            if (rectangleCollisionUtil#isInside ((!rectPoint#getX ()), (!rectPoint#getY ()), ((rectangle#getMaxX ()) + 20), (rectangle#getMaxY ()), (!point#getX ()), (!point#getY ()))) then begin
+            if (rectangleCollisionUtil#isInside (((!rectPoint)#getX ()), ((!rectPoint)#getY ()), ((rectangle#getMaxX ()) + 20), (rectangle#getMaxY ()), ((!point)#getX ()), ((!point)#getY ()))) then begin
                 if (clickTimeHelper#isTimeTNT ()) then begin
                     let gameCanvas : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getCanvas ())))) in ();
-                    ignore ((Obj.magic !gameCanvas)#toggleMenu ())
+                    ignore ((Obj.magic (!gameCanvas))#toggleMenu ())
                 end
             end
         end

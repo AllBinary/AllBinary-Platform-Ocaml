@@ -43,12 +43,12 @@ class activityFractureUtilAPI5 () =
         begin
         let touchScreenFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ()))))) in ();
         let touchScreenTypeFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchScreenTypeFactory.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !touchScreenFactory)#setTouch ((self#isTouch ((Obj.magic activity)))));
-        ignore ((Obj.magic !touchScreenFactory)#setMultiTouch ((self#isMultiTouch ((Obj.magic activity)))));
-        ignore ((Obj.magic !touchScreenFactory)#setMultiTouchDistinct ((self#isMultiTouchDistinct ((Obj.magic activity)))));
-        ignore ((Obj.magic !touchScreenTypeFactory)#update ((Obj.magic activity)));
+        ignore ((Obj.magic (!touchScreenFactory))#setTouch ((self#isTouch ((Obj.magic activity)))));
+        ignore ((Obj.magic (!touchScreenFactory))#setMultiTouch ((self#isMultiTouch ((Obj.magic activity)))));
+        ignore ((Obj.magic (!touchScreenFactory))#setMultiTouchDistinct ((self#isMultiTouchDistinct ((Obj.magic activity)))));
+        ignore ((Obj.magic (!touchScreenTypeFactory))#update ((Obj.magic activity)));
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (Obj.magic !touchScreenFactory))), (Obj.magic self), !commonStrings#pROCESS))))
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (Obj.magic (!touchScreenFactory)))), (Obj.magic self), (!commonStrings)#pROCESS))))
         end [@@warning "-7-20"]
     
 

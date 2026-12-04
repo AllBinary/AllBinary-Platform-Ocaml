@@ -231,7 +231,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         begin
         (self#pauseAppBackground (true));
         let gameAdState : Obj.t ref = ref ((Obj.repr (gameAdStateFactory#getCurrentInstance ()))) in ();
-        ignore (((Obj.magic !gameAdState)#getAdvertisements ())#stopAll ())
+        ignore (((Obj.magic (!gameAdState))#getAdvertisements ())#stopAll ())
         end [@@warning "-7"]
     
 
@@ -251,7 +251,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         begin
         (self#unPauseAppBackground (true));
         let gameAdState : Obj.t ref = ref ((Obj.repr (gameAdStateFactory#getCurrentInstance ()))) in ();
-        ignore (((Obj.magic !gameAdState)#getAdvertisements ())#startAll ())
+        ignore (((Obj.magic (!gameAdState))#getAdvertisements ())#startAll ())
         end [@@warning "-7"]
     
 
@@ -261,7 +261,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         ignore ((Obj.magic (java_call_static "AllBinarySensorManager.getInstance" (Obj.repr ())))#init ());
         let gameCanvasRunnableInterface : GameCanvasRunnableInterface.gameCanvasRunnableInterface ref = ref ((allbinaryGameCanvasRunnableInterface :> GameCanvasRunnableInterface.gameCanvasRunnableInterface)) in ();
         if ((Obj.repr !gameCanvasRunnableInterface) != (Obj.repr (NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ()))) then begin
-            ignore (!gameCanvasRunnableInterface#unPause ())
+            ignore ((!gameCanvasRunnableInterface)#unPause ())
         end else begin
             ignore ((self#logUtil)#putF ("<<<<<< Null", (Obj.magic self), uN_PAUSE_APP_BACKGROUND))
         end
@@ -272,12 +272,12 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         begin
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
         if isProgress then begin
-            ignore (!progressCanvas#start ());
+            ignore ((!progressCanvas)#start ());
             (self#commandAction (myCommandsFactory#sET_DISPLAYABLE, !progressCanvas))
         end;
         (self#destroyApp (unconditional));
         if isProgress then begin
-            ignore (!progressCanvas#end_ ())
+            ignore ((!progressCanvas)#end_ ())
         end
         end [@@warning "-7"]
     
@@ -288,7 +288,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         (try
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (Obj.magic (java_call_static "GameStatisticsFactory.getInstance" (Obj.repr ()))))), (Obj.magic self), !mETHOD_NAME))));
             let gameAdState : Obj.t ref = ref ((Obj.repr (gameAdStateFactory#getCurrentInstance ()))) in ();
-            ignore (((Obj.magic !gameAdState)#getAdvertisements ())#stopAll ());
+            ignore (((Obj.magic (!gameAdState))#getAdvertisements ())#stopAll ());
             if (not (self#isDestroyed ())) then begin
                 (self#stopGameCanvasRunnableInterface ());
                 (self#setGameCanvasRunnableInterface ((NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ())));
@@ -298,7 +298,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
             end;
             ignore (super#destroyApp (true));
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((self#commonStrings)#eND, (Obj.magic self), !mETHOD_NAME))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))
         end);
         ignore ((self#logUtil)#putF ((self#commonStrings)#eND, (Obj.magic self), !mETHOD_NAME))
@@ -309,7 +309,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         begin
         (try
             let gameAdState : Obj.t ref = ref ((Obj.repr (gameAdStateFactory#getCurrentInstance ()))) in ();
-            ignore (((Obj.magic !gameAdState)#getAdvertisements ())#startAll ());
+            ignore (((Obj.magic (!gameAdState))#getAdvertisements ())#startAll ());
             let sTART_APP : string ref = ref ("startApp") in ();
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), !sTART_APP));
             let gameCanvasRunnableInterface : Obj.t ref = ref ((Obj.repr allbinaryGameCanvasRunnableInterface)) in ();
@@ -324,7 +324,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
                     ignore ((self#logUtil)#putF ("GameCanvasRunnableInterface is not current displayable", (Obj.magic self), !sTART_APP))
                 end
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "startApp", e));
             (self#destroyApp (false));
             ignore (self#notifyDestroyed ())
@@ -349,27 +349,27 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
             let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
             let allbinaryGameCanvasRunnableInterface_arg : GameCanvasRunnableInterface.gameCanvasRunnableInterface ref = ref ((allbinaryGameCanvasRunnableInterface :> GameCanvasRunnableInterface.gameCanvasRunnableInterface)) in ();
             let gameCanvasRunnableInterface : Obj.t ref = ref ((Obj.repr !allbinaryGameCanvasRunnableInterface_arg)) in ();
-            if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#sHOW_GAME_CANVAS)) then begin
-                if (((Obj.repr ((self#getDisplay ())#getCurrent ())) != (Obj.repr !gameCanvasRunnableInterface)) && ((!allbinaryGameCanvasRunnableInterface_arg#getType ()) <> ((NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ())#getType ()))) then begin
+            if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#sHOW_GAME_CANVAS)) then begin
+                if (((Obj.repr ((self#getDisplay ())#getCurrent ())) != (Obj.repr !gameCanvasRunnableInterface)) && (((!allbinaryGameCanvasRunnableInterface_arg)#getType ()) <> ((NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ())#getType ()))) then begin
                     ignore (self#setDisplay ((Obj.magic !gameCanvasRunnableInterface)))
                 end;
                 (self#unPauseAppBackground (false))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#cLOSE_AND_SHOW_GAME_CANVAS)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#cLOSE_AND_SHOW_GAME_CANVAS)) then begin
                 let menuListener : MenuListener.menuListener ref = ref (((Obj.magic (Obj.magic displayable)) :> MenuListener.menuListener)) in ();
-                ignore (!menuListener#close ());
+                ignore ((!menuListener)#close ());
                 ignore (self#setDisplay ((Obj.magic !gameCanvasRunnableInterface)));
                 (self#unPauseAppBackground (false))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#eXIT_COMMAND)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#eXIT_COMMAND)) then begin
                 if ((((GameMidletEventHandler.getInstance ())#getEventListenerInterfaceListP ())#size ()) = 0) then begin
                     ignore (self#exitProgress (true))
                 end;
                 ignore ((GameMidletEventHandler.getInstance ())#fireEvent ((new DemoGameMidletEvent.demoGameMidletEvent ((Obj.magic self), (DemoGameMidletStateFactory.getInstance ())#nONE))))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#eXIT_WITHOUT_PROGRESS_COMMAND)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#eXIT_WITHOUT_PROGRESS_COMMAND)) then begin
                 ignore (self#exitProgress (false))
-            end else if ((((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#sTART_COMMAND)) || ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#rESTART_COMMAND))) || ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#cONTINUE_COMMAND))) then begin
-                if (((Obj.repr (gameMidletStateFactory#getCurrentGameState ())) != (Obj.repr gameStateFactory#pLAYING_GAME_STATE)) || ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#rESTART_COMMAND))) then begin
+            end else if ((((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#sTART_COMMAND)) || ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#rESTART_COMMAND))) || ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#cONTINUE_COMMAND))) then begin
+                if (((Obj.repr (gameMidletStateFactory#getCurrentGameState ())) != (Obj.repr gameStateFactory#pLAYING_GAME_STATE)) || ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#rESTART_COMMAND))) then begin
                     if (gameStartTimeHelper#isTimeTNT ()) then begin
-                        if (((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#sTART_COMMAND)) && (self#isDemoLoading ())) then begin
+                        if (((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#sTART_COMMAND)) && (self#isDemoLoading ())) then begin
                             ignore ((self#logUtil)#putF ("Trying to Start Game Before Loading Complete", (Obj.magic self), midletStrings#cOMMAND_ACTION))
                         end else begin
                             startedBefore <- true;
@@ -382,20 +382,20 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
                 end else begin
                     ignore ((self#logUtil)#putF ("Already in playing state", (Obj.magic self), cOMMAND_ACTION))
                 end
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#bUY_COMMAND)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#bUY_COMMAND)) then begin
                 let inApplicationPurchaseFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "InApplicationPurchaseFactory.getInstance" (Obj.repr ()))))) in ();
                 let list : BasicArrayList.basicArrayList ref = ref ((((LockableFeatureFactory.getInstance ())#getList ()) :> BasicArrayList.basicArrayList)) in ();
-                let lockableFeature : LockableFeature.lockableFeature ref = ref (((Obj.magic (!list#get (0))) :> LockableFeature.lockableFeature)) in ();
-                if (((!list#size ()) > 0) && (not ((Obj.magic !inApplicationPurchaseFactory)#isPurchased (!lockableFeature)))) then begin
-                    ignore ((Obj.magic !inApplicationPurchaseFactory)#purchase (!lockableFeature))
+                let lockableFeature : LockableFeature.lockableFeature ref = ref (((Obj.magic ((!list)#get (0))) :> LockableFeature.lockableFeature)) in ();
+                if ((((!list)#size ()) > 0) && (not ((Obj.magic (!inApplicationPurchaseFactory))#isPurchased (!lockableFeature)))) then begin
+                    ignore ((Obj.magic (!inApplicationPurchaseFactory))#purchase (!lockableFeature))
                 end else begin
                     ignore ((TextNotificationUtil.getInstance ())#fireSuccess ("Already Purchased"))
                 end
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#qUIT_COMMAND)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#qUIT_COMMAND)) then begin
                 if (gameStartTimeHelper#isTimeTNT ()) then begin
                     if (java_instanceof (Obj.repr (Obj.magic displayable)) "HighScoreTextBox") then begin
                         let menuListener : MenuListener.menuListener ref = ref (((Obj.magic (Obj.magic displayable)) :> MenuListener.menuListener)) in ();
-                        ignore (!menuListener#close ())
+                        ignore ((!menuListener)#close ())
                     end;
                     (self#stopGameCanvasRunnableInterface ());
                     ignore (gameMidletStateFactory#setCurrentGameState (gameStateFactory#nO_GAME_STATE));
@@ -408,24 +408,24 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr myCommandsFactory#sET_DISPLAYABLE)) then begin
                 (self#pauseAppBackground (false));
                 ignore (self#setDisplay ((Obj.magic displayable)))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#sET_MENU_DISPLAYABLE)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#sET_MENU_DISPLAYABLE)) then begin
                 (self#pauseAppBackground (false));
                 let menuListener : MenuListener.menuListener ref = ref (((Obj.magic (Obj.magic displayable)) :> MenuListener.menuListener)) in ();
-                ignore (!menuListener#open_ ());
+                ignore ((!menuListener)#open_ ());
                 ignore (self#setDisplay ((Obj.magic displayable)))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#sTART_TRACE)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#sTART_TRACE)) then begin
                 ignore (debugInterface#start ());
                 let gameCanvas : Obj.t ref = ref ((Obj.repr (Obj.magic !allbinaryGameCanvasRunnableInterface_arg))) in ();
-                ignore ((Obj.magic !gameCanvas)#addCommand (!gameCommandsFactory#sTOP_TRACE));
-                ignore ((Obj.magic !gameCanvas)#removeCommand (!gameCommandsFactory#sTART_TRACE))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#sTOP_TRACE)) then begin
+                ignore ((Obj.magic (!gameCanvas))#addCommand ((!gameCommandsFactory)#sTOP_TRACE));
+                ignore ((Obj.magic (!gameCanvas))#removeCommand ((!gameCommandsFactory)#sTART_TRACE))
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#sTOP_TRACE)) then begin
                 (self#pauseAppBackground (false));
                 ignore (debugInterface#stop ());
                 (self#unPauseAppBackground (false));
                 let gameCanvas : Obj.t ref = ref ((Obj.repr (Obj.magic !allbinaryGameCanvasRunnableInterface_arg))) in ();
-                ignore ((Obj.magic !gameCanvas)#addCommand (!gameCommandsFactory#sTART_TRACE));
-                ignore ((Obj.magic !gameCanvas)#removeCommand (!gameCommandsFactory#sTOP_TRACE))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#dEFAULT_OPTIONS)) then begin
+                ignore ((Obj.magic (!gameCanvas))#addCommand ((!gameCommandsFactory)#sTART_TRACE));
+                ignore ((Obj.magic (!gameCanvas))#removeCommand ((!gameCommandsFactory)#sTOP_TRACE))
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#dEFAULT_OPTIONS)) then begin
                 let tempDisplayable : Obj.t ref = ref ((Obj.repr (Obj.magic displayable))) in ();
                 if (java_instanceof (Obj.repr (Obj.magic !tempDisplayable)) "GameOptionsForm") then begin
                     ignore ((GameFeatureFormUtil.getInstance ())#setDefault ((Obj.magic (Obj.magic !tempDisplayable))))
@@ -434,132 +434,132 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
                 let tempDisplayable : Obj.t ref = ref ((Obj.repr (Obj.magic displayable))) in ();
                 if (java_instanceof (Obj.repr (Obj.magic !tempDisplayable)) "GameInputMappingCanvas") then begin
                     let gameInputMappingCanvas : GameInputMappingCanvas.gameInputMappingCanvas ref = ref (((Obj.magic (Obj.magic !tempDisplayable)) :> GameInputMappingCanvas.gameInputMappingCanvas)) in ();
-                    ignore (!gameInputMappingCanvas#update ())
+                    ignore ((!gameInputMappingCanvas)#update ())
                 end;
-                (self#commandAction (!gameCommandsFactory#sET_MENU_DISPLAYABLE, (self#getInputMappingInstructionsCanvas ())))
+                (self#commandAction ((!gameCommandsFactory)#sET_MENU_DISPLAYABLE, (self#getInputMappingInstructionsCanvas ())))
             end else if ((HighScoreCommandsFactory.getInstance ())#isHighScoreCommand ((Obj.magic command))) then begin
                 let tempDisplayable : Obj.t ref = ref ((Obj.repr (Obj.magic displayable))) in ();
                 if (java_instanceof (Obj.repr (Obj.magic !tempDisplayable)) "HighScoresCanvas") then begin
                     let highScoresCanvas : HighScoresCanvas.highScoresCanvas ref = ref (((Obj.magic (Obj.magic !tempDisplayable)) :> HighScoresCanvas.highScoresCanvas)) in ();
-                    ignore (!highScoresCanvas#updateCommand ((Obj.magic command)))
+                    ignore ((!highScoresCanvas)#updateCommand ((Obj.magic command)))
                 end
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (HighScoreCommands.getInstance ())#dISPLAY)) then begin
-                (self#commandAction (!gameCommandsFactory#sET_MENU_DISPLAYABLE, (self#createHighScoresCanvas ())))
+                (self#commandAction ((!gameCommandsFactory)#sET_MENU_DISPLAYABLE, (self#createHighScoresCanvas ())))
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (GameInputMappingInstructionsCanvas.get_cLOSE ()))) then begin
                 let menuListener : MenuListener.menuListener ref = ref (((Obj.magic (Obj.magic displayable)) :> MenuListener.menuListener)) in ();
-                ignore (!menuListener#close ());
+                ignore ((!menuListener)#close ());
                 (self#commandAction ((GameInputMappingCanvas.get_dISPLAY ()), (Obj.magic (java_call_static "NullCanvas.get_nULL_CANVAS" (Obj.repr ())))))
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (GameInputMappingCanvas.get_dISPLAY ()))) then begin
                 if (J2MEUtil.isHTML ()) then begin
                     (self#pauseAppBackground (false))
                 end;
-                (self#commandAction (!gameCommandsFactory#sET_MENU_DISPLAYABLE, (self#getInputMappingCanvas ())))
+                (self#commandAction ((!gameCommandsFactory)#sET_MENU_DISPLAYABLE, (self#getInputMappingCanvas ())))
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (GameInputMappingCanvas.get_dEFAULT ()))) then begin
                 let tempDisplayable : Obj.t ref = ref ((Obj.repr (Obj.magic displayable))) in ();
                 if (java_instanceof (Obj.repr (Obj.magic !tempDisplayable)) "GameInputMappingCanvas") then begin
                     let gameInputMappingCanvas : GameInputMappingCanvas.gameInputMappingCanvas ref = ref (((Obj.magic (Obj.magic !tempDisplayable)) :> GameInputMappingCanvas.gameInputMappingCanvas)) in ();
-                    ignore (!gameInputMappingCanvas#setDefault ())
+                    ignore ((!gameInputMappingCanvas)#setDefault ())
                 end
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (InGameOptionsForm.get_dISPLAY ()))) then begin
                 (self#pauseAppBackground (false));
                 let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-                ignore (!progressCanvas#addNormalPortion (50, "In Game Options"));
+                ignore ((!progressCanvas)#addNormalPortion (50, "In Game Options"));
                 let layerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager ref = ref (((self#createGameLayerManager ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager)) in ();
                 let inGameOptionsFormFactory : InGameOptionsFormFactory.inGameOptionsFormFactory ref = ref (((InGameOptionsFormFactory.getInstance ()) :> InGameOptionsFormFactory.inGameOptionsFormFactory)) in ();
-                ignore (!inGameOptionsFormFactory#init ((Obj.magic self), (new InGameFeatures.inGameFeatures ()), "Options In Game", (!layerManager#getBackgroundBasicColor ()), (!layerManager#getForegroundBasicColor ())));
-                let inGameOptionsForm : Obj.t ref = ref ((Obj.repr (!inGameOptionsFormFactory#get ()))) in ();
-                ignore ((Obj.magic !inGameOptionsForm)#setItemStateListener (!allbinaryGameCanvasRunnableInterface_arg));
-                (self#commandAction (!gameCommandsFactory#sET_MENU_DISPLAYABLE, (Obj.magic !inGameOptionsForm)))
+                ignore ((!inGameOptionsFormFactory)#init ((Obj.magic self), (new InGameFeatures.inGameFeatures ()), "Options In Game", ((!layerManager)#getBackgroundBasicColor ()), ((!layerManager)#getForegroundBasicColor ())));
+                let inGameOptionsForm : Obj.t ref = ref ((Obj.repr ((!inGameOptionsFormFactory)#get ()))) in ();
+                ignore ((Obj.magic (!inGameOptionsForm))#setItemStateListener (!allbinaryGameCanvasRunnableInterface_arg));
+                (self#commandAction ((!gameCommandsFactory)#sET_MENU_DISPLAYABLE, (Obj.magic !inGameOptionsForm)))
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (InGameOptionsForm.get_dEFAULT ()))) then begin
                 let inGameOptionsForm : InGameOptionsForm.inGameOptionsForm ref = ref (((Obj.magic ((InGameOptionsFormFactory.getInstance ())#get ())) :> InGameOptionsForm.inGameOptionsForm)) in ();
                 ignore ((GameFeatureFormUtil.getInstance ())#setDefault (!inGameOptionsForm))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#dISPLAY_OPTIONS)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#dISPLAY_OPTIONS)) then begin
                 ignore (Obj.magic (java_call_static "AllBinaryMediaManager.setMuted" (Obj.repr (true))));
                 (self#stopAll ());
                 let mainFeatureFactory : MainFeatureFactory.mainFeatureFactory ref = ref (((MainFeatureFactory.getInstance ()) :> MainFeatureFactory.mainFeatureFactory)) in ();
-                isFullScreen <- (features#isFeature (!mainFeatureFactory#fULL_SCREEN));
+                isFullScreen <- (features#isFeature ((!mainFeatureFactory)#fULL_SCREEN));
                 ignore ((ResizableListenerHandler.getInstance ())#fireEvent (true));
                 (self#setResized (false));
-                (self#commandAction (!gameCommandsFactory#sET_MENU_DISPLAYABLE, (self#getGameOptionsForm ())))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#cLOSE_OPTIONS)) then begin
+                (self#commandAction ((!gameCommandsFactory)#sET_MENU_DISPLAYABLE, (self#getGameOptionsForm ())))
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#cLOSE_OPTIONS)) then begin
                 ignore ((ResizableListenerHandler.getInstance ())#fireEvent (false));
-                (self#commandAction (!gameCommandsFactory#cLOSE_AND_SHOW_GAME_CANVAS, (Obj.magic displayable)));
+                (self#commandAction ((!gameCommandsFactory)#cLOSE_AND_SHOW_GAME_CANVAS, (Obj.magic displayable)));
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Close isFullScreen/change: "));
-                ignore (!stringBuffer#appendboolean (isFullScreen));
-                ignore (!stringBuffer#appendboolean (((Obj.magic fullScreenUtil)#isScreenChange (isFullScreen))));
-                ignore (!stringBuffer#append (" isResized: "));
-                ignore (!stringBuffer#appendboolean ((self#isResized ())));
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), cOMMAND_ACTION))));
+                ignore ((!stringBuffer)#append ("Close isFullScreen/change: "));
+                ignore ((!stringBuffer)#appendboolean (isFullScreen));
+                ignore ((!stringBuffer)#appendboolean (((Obj.magic fullScreenUtil)#isScreenChange (isFullScreen))));
+                ignore ((!stringBuffer)#append (" isResized: "));
+                ignore ((!stringBuffer)#appendboolean ((self#isResized ())));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), cOMMAND_ACTION))));
                 if ((self#isResized ()) || ((Obj.magic fullScreenUtil)#isScreenChange (isFullScreen))) then begin
                     (self#updateFullScreen ())
                 end;
                 ignore (Obj.magic (java_call_static "AllBinaryMediaManager.setMuted" (Obj.repr (false))))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#dISPLAY_LOAD_FORM)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#dISPLAY_LOAD_FORM)) then begin
                 (self#pauseAppBackground (false));
                 let keyValuePersistance : Obj.t ref = ref ((Obj.repr (GamePersistanceSingleton.getInstance ()))) in ();
-                ignore ((Obj.magic !keyValuePersistance)#clear ());
-                ignore ((Obj.magic !keyValuePersistance)#loadAll ((self#abeClientInformation)));
+                ignore ((Obj.magic (!keyValuePersistance))#clear ());
+                ignore ((Obj.magic (!keyValuePersistance))#loadAll ((self#abeClientInformation)));
                 if ((Obj.repr (self#getLoadGameForm ())) == (Obj.repr (Obj.magic (java_call_static "CommandForm.getNullCommandForm" (Obj.repr ()))))) then begin
                     let layerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager ref = ref (((self#createGameLayerManager ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager)) in ();
-                    (self#setLoadGameForm ((new LoadGameForm.loadGameForm ((Obj.magic self), "Load Game", (!layerManager#getBackgroundBasicColor ()), (!layerManager#getForegroundBasicColor ())))))
+                    (self#setLoadGameForm ((new LoadGameForm.loadGameForm ((Obj.magic self), "Load Game", ((!layerManager)#getBackgroundBasicColor ()), ((!layerManager)#getForegroundBasicColor ())))))
                 end else begin
                     ignore ((self#getLoadGameForm ())#update ())
                 end;
-                (self#commandAction (!gameCommandsFactory#sET_MENU_DISPLAYABLE, (self#getLoadGameForm ())))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#lOAD_FILE)) then begin
+                (self#commandAction ((!gameCommandsFactory)#sET_MENU_DISPLAYABLE, (self#getLoadGameForm ())))
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#lOAD_FILE)) then begin
                 let loadGameForm_arg : LoadGameForm.loadGameForm ref = ref (((Obj.magic (self#getLoadGameForm ())) :> LoadGameForm.loadGameForm)) in ();
-                let index : int ref = ref ((!loadGameForm_arg#getSelectedId ())) in ();
+                let index : int ref = ref (((!loadGameForm_arg)#getSelectedId ())) in ();
                 if (!index <> (- 1)) then begin
                     let keyValuePersistance : Obj.t ref = ref ((Obj.repr (GamePersistanceSingleton.getInstance ()))) in ();
-                    ignore (self#setStartStateHashtable (((Obj.magic !keyValuePersistance)#get (!index))));
+                    ignore (self#setStartStateHashtable (((Obj.magic (!keyValuePersistance))#get (!index))));
                     let menuListener : MenuListener.menuListener ref = ref (((self#getLoadGameForm ()) :> MenuListener.menuListener)) in ();
-                    ignore (!menuListener#close ());
+                    ignore ((!menuListener)#close ());
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))), (Obj.magic self), cOMMAND_ACTION))));
-                    (self#commandAction (!gameCommandsFactory#sTART_COMMAND, (Obj.magic (java_call_static "NullCanvas.get_nULL_CANVAS" (Obj.repr ())))));
+                    (self#commandAction ((!gameCommandsFactory)#sTART_COMMAND, (Obj.magic (java_call_static "NullCanvas.get_nULL_CANVAS" (Obj.repr ())))));
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))), (Obj.magic self), cOMMAND_ACTION))))
                 end
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#dELETE_FILE)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#dELETE_FILE)) then begin
                 let loadGameForm_arg : LoadGameForm.loadGameForm ref = ref (((Obj.magic (self#getLoadGameForm ())) :> LoadGameForm.loadGameForm)) in ();
-                let index : int ref = ref ((!loadGameForm_arg#getSelectedText ())) in ();
+                let index : int ref = ref (((!loadGameForm_arg)#getSelectedText ())) in ();
                 if (!index <> (- 1)) then begin
                     let keyValuePersistance : Obj.t ref = ref ((Obj.repr (GamePersistanceSingleton.getInstance ()))) in ();
-                    ignore ((Obj.magic !keyValuePersistance)#delete ((self#abeClientInformation), !index));
-                    ignore ((Obj.magic !keyValuePersistance)#clear ());
-                    ignore ((Obj.magic !keyValuePersistance)#loadAllSize ((self#abeClientInformation), 1));
+                    ignore ((Obj.magic (!keyValuePersistance))#delete ((self#abeClientInformation), !index));
+                    ignore ((Obj.magic (!keyValuePersistance))#clear ());
+                    ignore ((Obj.magic (!keyValuePersistance))#loadAllSize ((self#abeClientInformation), 1));
                     ignore ((self#getLoadGameForm ())#update ())
                 end
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#sAVE)) then begin
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#sAVE)) then begin
                 let keyValuePersistance : Obj.t ref = ref ((Obj.repr (GamePersistanceSingleton.getInstance ()))) in ();
                 (self#pauseAppBackground (false));
-                ignore ((Obj.magic !keyValuePersistance)#save ((self#abeClientInformation), (self#getCurrentStateHashtable ())));
+                ignore ((Obj.magic (!keyValuePersistance))#save ((self#abeClientInformation), (self#getCurrentStateHashtable ())));
                 (self#unPauseAppBackground (false))
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (HighScoreUtil.get_sUBMIT_TEXTBOX_COMMAND ()))) then begin
                 ignore ((self#logUtil)#putF ("Submitted Score", (Obj.magic self), cOMMAND_ACTION));
                 if (java_instanceof (Obj.repr (Obj.magic displayable)) "HighScoreTextBox") then begin
                     let highScoreTextBox : HighScoreTextBox.highScoreTextBox ref = ref (((Obj.magic (Obj.magic displayable)) :> HighScoreTextBox.highScoreTextBox)) in ();
-                    !highScoreTextBox#set_submitted (true)
+                    (!highScoreTextBox)#set_submitted (true)
                 end;
-                ignore (!allbinaryGameCanvasRunnableInterface_arg#setHighScoreSubmitted (true));
-                (self#commandAction (!gameCommandsFactory#cLOSE_AND_SHOW_GAME_CANVAS, (Obj.magic displayable)))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#dISPLAY_ABOUT)) then begin
-                ignore (aboutCommandProcessor#process ((Obj.magic self), !gameCommandsFactory#sET_MENU_DISPLAYABLE, (self#getAboutCanvas ())))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#oPEN_WEB_URL)) then begin
-                ignore ((Obj.magic webCommandProcessor)#process ((Obj.magic self), !gameCommandsFactory#oPEN_WEB_URL, (Obj.magic (java_call_static "NullCanvas.get_nULL_CANVAS" (Obj.repr ())))))
-            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr !gameCommandsFactory#tOGGLE_KEYBOARD)) then begin
+                ignore ((!allbinaryGameCanvasRunnableInterface_arg)#setHighScoreSubmitted (true));
+                (self#commandAction ((!gameCommandsFactory)#cLOSE_AND_SHOW_GAME_CANVAS, (Obj.magic displayable)))
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#dISPLAY_ABOUT)) then begin
+                ignore (aboutCommandProcessor#process ((Obj.magic self), (!gameCommandsFactory)#sET_MENU_DISPLAYABLE, (self#getAboutCanvas ())))
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#oPEN_WEB_URL)) then begin
+                ignore ((Obj.magic webCommandProcessor)#process ((Obj.magic self), (!gameCommandsFactory)#oPEN_WEB_URL, (Obj.magic (java_call_static "NullCanvas.get_nULL_CANVAS" (Obj.repr ())))))
+            end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (!gameCommandsFactory)#tOGGLE_KEYBOARD)) then begin
                 let virtualKeyboardEventHandler : VirtualKeyboardEventHandler.virtualKeyboardEventHandler ref = ref (((VirtualKeyboardEventHandler.getInstance ()) :> VirtualKeyboardEventHandler.virtualKeyboardEventHandler)) in ();
-                ignore (!virtualKeyboardEventHandler#fireEvent (!virtualKeyboardEventHandler#sHOW_EVENT))
-            end else if (((Obj.magic tsUtil)#compareTo (((Obj.magic command)#getLabel ()), (!gameCommandsFactory#tOGGLE_FULLSCREEN#getLabel ()))) = 0) then begin
+                ignore ((!virtualKeyboardEventHandler)#fireEvent ((!virtualKeyboardEventHandler)#sHOW_EVENT))
+            end else if (((Obj.magic tsUtil)#compareTo (((Obj.magic command)#getLabel ()), ((!gameCommandsFactory)#tOGGLE_FULLSCREEN#getLabel ()))) = 0) then begin
                 let mainFeatureFactory : MainFeatureFactory.mainFeatureFactory ref = ref (((MainFeatureFactory.getInstance ()) :> MainFeatureFactory.mainFeatureFactory)) in ();
-                let isFullScreen_arg : bool ref = ref ((features#isFeature (!mainFeatureFactory#fULL_SCREEN))) in ();
+                let isFullScreen_arg : bool ref = ref ((features#isFeature ((!mainFeatureFactory)#fULL_SCREEN))) in ();
                 if !isFullScreen_arg then begin
-                    ignore (features#removeDefault (!mainFeatureFactory#fULL_SCREEN))
+                    ignore (features#removeDefault ((!mainFeatureFactory)#fULL_SCREEN))
                 end else begin
-                    ignore (features#addDefault (!mainFeatureFactory#fULL_SCREEN))
+                    ignore (features#addDefault ((!mainFeatureFactory)#fULL_SCREEN))
                 end;
                 (self#updateFullScreen ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((self#commonStrings)#eXCEPTION_LABEL))#append (((Obj.magic command)#getLabel ()))))), (Obj.magic self), midletStrings#cOMMAND_ACTION, e));
             if ((Obj.repr (Obj.magic command)) != (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_COMMAND)) then begin
                 ignore (self#exitProgress (false))
@@ -571,11 +571,11 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
     method updateFullScreen () : unit =
         begin
         let mainFeatureFactory : MainFeatureFactory.mainFeatureFactory ref = ref (((MainFeatureFactory.getInstance ()) :> MainFeatureFactory.mainFeatureFactory)) in ();
-        let isFullScreen_arg : bool ref = ref ((features#isFeature (!mainFeatureFactory#fULL_SCREEN))) in ();
+        let isFullScreen_arg : bool ref = ref ((features#isFeature ((!mainFeatureFactory)#fULL_SCREEN))) in ();
         let displayable : Obj.t ref = ref ((Obj.repr ((self#getDisplay ())#getCurrent ()))) in ();
         if (java_instanceof (Obj.repr (Obj.magic !displayable)) "Canvas") then begin
             let canvas : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !displayable)))) in ();
-            ignore ((Obj.magic !canvas)#setFullScreenMode (!isFullScreen_arg))
+            ignore ((Obj.magic (!canvas))#setFullScreenMode (!isFullScreen_arg))
         end
         end [@@warning "-7"]
     
@@ -619,10 +619,10 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
     method startGameCanvasRunnableInterface () : unit =
         begin
         let threadFactoryUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ThreadFactoryUtil.getInstance" (Obj.repr ()))))) in ();
-        thread <- ((Obj.magic !threadFactoryUtil)#getInstanceGameCanvasRunnable (allbinaryGameCanvasRunnableInterface));
+        thread <- ((Obj.magic (!threadFactoryUtil))#getInstanceGameCanvasRunnable (allbinaryGameCanvasRunnableInterface));
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Thread Priority: "))#appendint ((java_to_int (Obj.repr ((thread#getPriority ())))))))), (Obj.magic self), "startGameCanvasRunnableInterface"));
         ignore (allbinaryGameCanvasRunnableInterface#setThread (thread));
-        ignore ((Obj.magic !threadFactoryUtil)#start (thread))
+        ignore ((Obj.magic (!threadFactoryUtil))#start (thread))
         end [@@warning "-7"]
     
 
@@ -634,17 +634,17 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         ignore (GameEventHandlerUtil.removeAllListeners ());
         let gameCanvasRunnableInterface : GameCanvasRunnableInterface.gameCanvasRunnableInterface ref = ref ((allbinaryGameCanvasRunnableInterface :> GameCanvasRunnableInterface.gameCanvasRunnableInterface)) in ();
         if ((Obj.repr !gameCanvasRunnableInterface) != (Obj.repr (NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ()))) then begin
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Set Running False: "))#append ((java_string_of (Obj.repr !gameCanvasRunnableInterface)))))), (Obj.magic self), gameStrings#sTOP_GAME_CANVAS_RUNNABLE_INTERFACE));
-            ignore (!gameCanvasRunnableInterface#setRunning (false))
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Set Running False: "))#append ((java_string_of (Obj.repr (!gameCanvasRunnableInterface))))))), (Obj.magic self), gameStrings#sTOP_GAME_CANVAS_RUNNABLE_INTERFACE));
+            ignore ((!gameCanvasRunnableInterface)#setRunning (false))
         end else begin
             ignore ((self#logUtil)#putF ("StopGame - Could Not Stop", (Obj.magic self), gameStrings#sTOP_GAME_CANVAS_RUNNABLE_INTERFACE))
         end;
         ignore ((ThreadUtil.getInstance ())#join (thread));
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
         if (features#isFeature ((MainFeatureFactory.getInstance ())#lOAD_ALL)) then begin
-            ignore (!progressCanvas#addNormalPortion (50, "Stopped Game Runnable"))
+            ignore ((!progressCanvas)#addNormalPortion (50, "Stopped Game Runnable"))
         end else begin
-            ignore (!progressCanvas#addNormalPortion (50, "Stopped Main Runnable"))
+            ignore ((!progressCanvas)#addNormalPortion (50, "Stopped Main Runnable"))
         end;
         ignore ((self#logUtil)#putF ((self#commonStrings)#eND, (Obj.magic self), gameStrings#sTOP_GAME_CANVAS_RUNNABLE_INTERFACE))
         end [@@warning "-7"]
@@ -673,7 +673,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
     method getGameOptionsForm : 'return. unit -> 'return = fun () ->
         begin
         let layerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager ref = ref (((self#createGameLayerManager ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager)) in ();
-        (Obj.magic (((GameOptionsFormFactory.getInstance ())#init ((Obj.magic self), "Game Options", (!layerManager#getBackgroundBasicColor ()), (!layerManager#getForegroundBasicColor ())))))
+        (Obj.magic (((GameOptionsFormFactory.getInstance ())#init ((Obj.magic self), "Game Options", ((!layerManager)#getBackgroundBasicColor ()), ((!layerManager)#getForegroundBasicColor ())))))
         end [@@warning "-7"]
     
 
@@ -691,11 +691,11 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
         if ((Obj.repr allbinaryGameCanvasRunnableInterface) != (Obj.repr (NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ()))) then begin
             let currentHashtable : Obj.t ref = ref ((Obj.repr (allbinaryGameCanvasRunnableInterface#getCurrentStateHashtable ()))) in ();
-            let enumeration : java_enumeration ref = ref ((((Obj.magic !currentHashtable)#keys ()) :> java_enumeration)) in ();
+            let enumeration : java_enumeration ref = ref ((((Obj.magic (!currentHashtable))#keys ()) :> java_enumeration)) in ();
             let key : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             while (enumerationUtil#hasMoreElements (!enumeration)) do
                 key := (Obj.repr ((enumerationUtil#nextElement (!enumeration))));
-                ignore ((Obj.magic !hashtable)#put (!key, ((Obj.magic !currentHashtable)#get (!key))))
+                ignore ((Obj.magic (!hashtable))#put (!key, ((Obj.magic (!currentHashtable))#get (!key))))
             done
         end;
         (Obj.magic ((Obj.magic !hashtable)))
@@ -736,7 +736,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         let displayable : Obj.t ref = ref ((Obj.repr ((self#getDisplay ())#getCurrent ()))) in ();
         if (java_instanceof (Obj.repr (Obj.magic !displayable)) "DemoCanvas") then begin
             let demoCanvas : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !displayable)))) in ();
-            if ((Obj.magic !demoCanvas)#isDemoLoading ()) then begin
+            if ((Obj.magic (!demoCanvas))#isDemoLoading ()) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         end;
@@ -779,7 +779,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         ignore ((SmallIntegerSingletonFactory.getInstance ())#initWithRange (0x291, 6));
         loadGameForm <- Obj.repr ((Obj.magic (java_call_static "CommandForm.getNullCommandForm" (Obj.repr ()))));
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-        ignore (!progressCanvas#init ((Obj.magic self)));
+        ignore ((!progressCanvas)#init ((Obj.magic self)));
         ignore ((GameFeatureEventHandler.getInstance ())#addListenerInterface ((ChangedGameFeatureListener.getInstance ())));
         ignore ((GamePersistanceSingleton.getInstance ())#clear ());
         debugInterface <- (DebugFactory.getInstance ());

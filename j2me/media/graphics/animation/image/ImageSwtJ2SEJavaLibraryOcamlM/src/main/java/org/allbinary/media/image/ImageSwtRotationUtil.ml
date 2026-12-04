@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.eclipse.swt.SWT *)
 (* import org.eclipse.swt.graphics.GC *)
 (* import org.eclipse.swt.graphics.ImageData *)
-(* import org.eclipse.swt.graphics.Image *)
+(* import org.eclipse.swt.graphics.EclipseImage *)
 
 class imageSwtRotationUtil () =
   object (self)
@@ -98,7 +98,7 @@ class imageSwtRotationUtil () =
         begin
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (numberOfFrames) (Obj.magic 0)))) in ();
         let angle : int ref = ref (0) in ();
-        let size : int ref = ref ((Array.length (Obj.magic !bufferedImageArray))) in ();
+        let size : int ref = ref ((Array.length (Obj.magic (!bufferedImageArray)))) in ();
         for index = 0 to !size - 1 do
             angle := (((totalAngle / !size)) * index);
             (Obj.magic !bufferedImageArray).(index) <- (self#getRotatedImage ((Obj.magic bufferedImage), !angle))
@@ -121,11 +121,11 @@ class imageSwtRotationUtil () =
             rows := !rows + 1
         end;
         let firstBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic bufferedImageArray).(0))) in ();
-        let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic !firstBufferedImage)#getImageData ()))) in ();
-        let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic !imageData)#width * !columns), ((Obj.magic !imageData)#height * !rows))))) in ();
-        let gc : Obj.t ref = ref ((Obj.repr (new GC.gC ((Obj.magic !bufferedImage))))) in ();
-        ignore ((Obj.magic !gc)#setAntialias ((SWT.get_oN ())));
-        ignore ((Obj.magic !gc)#setInterpolation ((SWT.get_hIGH ())));
+        let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!firstBufferedImage))#getImageData ()))) in ();
+        let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic (!imageData))#width * !columns), ((Obj.magic (!imageData))#height * !rows))))) in ();
+        let gc : Obj.t ref = ref ((Obj.repr (GC.new_gC_1 ((Obj.magic !bufferedImage))))) in ();
+        ignore ((Obj.magic (!gc))#setAntialias ((SWT.get_oN ())));
+        ignore ((Obj.magic (!gc))#setInterpolation ((SWT.get_hIGH ())));
         let columnIndex : int ref = ref (0) in ();
         let rowIndex : int ref = ref (0) in ();
         let nextBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
@@ -135,11 +135,11 @@ class imageSwtRotationUtil () =
                 columnIndex := 0
             end;
             nextBufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
-            imageData := Obj.repr (((Obj.magic !nextBufferedImage)#getImageData ()));
-            ignore ((Obj.magic !gc)#drawImage_j9 ((Obj.magic !bufferedImage), 0, 0, ((Obj.magic !bufferedImage)#getBounds ())#width, ((Obj.magic !bufferedImage)#getBounds ())#height, ((Obj.magic !imageData)#width * !columnIndex), ((Obj.magic !imageData)#height * !rowIndex), (Obj.magic !imageData)#width, (Obj.magic !imageData)#height));
+            imageData := Obj.repr (((Obj.magic (!nextBufferedImage))#getImageData ()));
+            ignore ((Obj.magic (!gc))#drawImage_j9 ((Obj.magic !bufferedImage), 0, 0, ((Obj.magic (!bufferedImage))#getBounds ())#width, ((Obj.magic (!bufferedImage))#getBounds ())#height, ((Obj.magic (!imageData))#width * !columnIndex), ((Obj.magic (!imageData))#height * !rowIndex), (Obj.magic (!imageData))#width, (Obj.magic (!imageData))#height));
             columnIndex := !columnIndex + 1
         done;
-        ignore ((Obj.magic !gc)#dispose ());
+        ignore ((Obj.magic (!gc))#dispose ());
         (Obj.magic ((Obj.magic !bufferedImage)))
         end [@@warning "-20"]
 

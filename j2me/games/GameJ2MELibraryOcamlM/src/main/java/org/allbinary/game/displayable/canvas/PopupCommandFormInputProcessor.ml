@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.motion.gesture.observer.MotionGestureEvent *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class popupCommandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList), (playerInputId : int), (gameCanvas : MyCanvas.myCanvas), (form : ScrollSelectionForm.scrollSelectionForm), _popupMenuInputProcessor) =
+class popupCommandFormInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (playerInputId_arg : int), (gameCanvas : MyCanvas.myCanvas), (form_arg : ScrollSelectionForm.scrollSelectionForm), _popupMenuInputProcessor) =
   object
-    inherit CommandFormInputProcessor.commandFormInputProcessor (gameKeyEventList, playerInputId, gameCanvas, form) as super
+    inherit CommandFormInputProcessor.commandFormInputProcessor (gameKeyEventList_arg, playerInputId_arg, gameCanvas, form_arg) as super
     
     
 

@@ -32,9 +32,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class insertThemeValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class insertThemeValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit ThemeCustomizerView.themeCustomizerView (transformInfoInterface) as super
+    inherit ThemeCustomizerView.themeCustomizerView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -57,17 +57,17 @@ class insertThemeValidationView ((transformInfoInterface : TransformInfoInterfac
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Started Validation", (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
-            let themeValidation : ThemeValidation.themeValidation ref = ref (((new ThemeValidation.themeValidation ((self#getTransformInfoInterface ()), requestHashMap)) :> ThemeValidation.themeValidation)) in ();
-            if ((Obj.repr (!themeValidation#isValid ())) == (Obj.repr false)) then begin
+            let themeValidation : ThemeValidation.themeValidation ref = ref (((ThemeValidation.new_themeValidation_2_TransformInfoInterface_HashMap ((self#getTransformInfoInterface ()), requestHashMap)) :> ThemeValidation.themeValidation)) in ();
+            if ((Obj.repr ((!themeValidation)#isValid ())) == (Obj.repr false)) then begin
                 isValid := false
             end;
-            (self#set_validationInterface) ((!themeValidation#getCssStyleValidation ()));
+            (self#set_validationInterface) (Obj.magic (((!themeValidation)#getCssStyleValidation ())));
             isValid := ((self#validationInterface)#isValid ());
             if ((Obj.repr !isValid) == (Obj.repr true)) then begin
                 ignore ((CustomizerUtil.getInstance ())#insert ((self#getTransformInfoInterface ()), (Obj.magic (self#validationInterface))))
             end;
             !isValid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -80,8 +80,8 @@ class insertThemeValidationView ((transformInfoInterface : TransformInfoInterfac
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -106,7 +106,7 @@ class insertThemeValidationView ((transformInfoInterface : TransformInfoInterfac
         begin
         (try
             ((StoreCustomizerComponentUtil.getInstance ())#generate ((self#abeClientInformation), (self#getTransformInfoInterface ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;

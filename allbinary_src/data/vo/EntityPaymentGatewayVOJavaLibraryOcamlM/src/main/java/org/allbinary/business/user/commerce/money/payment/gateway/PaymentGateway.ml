@@ -138,15 +138,15 @@ class paymentGateway ((hashMap : java_hash_map)) =
     method getFormData ((hashMap : java_hash_map)) : unit =
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let empty : string ref = ref (!stringUtil#eMPTY_STRING) in ();
+        let empty : string ref = ref ((!stringUtil)#eMPTY_STRING) in ();
         storeName <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)))));
         name <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))))));
-        enable <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (EntryData.getInstance ())#eNABLE)))))));
-        paymentMethod <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentData.get_mETHOD ()))))))));
-        mode <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))))))));
-        testProtocol <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPROTOCOL ()))))))));
-        testServer <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTSERVER ()))))))));
-        testPort <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPORT ()))))))));
+        enable <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (EntryData.getInstance ())#eNABLE)))))));
+        paymentMethod <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((PaymentData.get_mETHOD ()))))));
+        mode <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))))))));
+        testProtocol <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPROTOCOL ()))))))));
+        testServer <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTSERVER ()))))))));
+        testPort <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPORT ()))))))));
         testPath <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPATH ()))))));
         if (testPath = (Obj.magic 0)) then begin
             testPath <- !empty
@@ -167,11 +167,11 @@ class paymentGateway ((hashMap : java_hash_map)) =
         if (serverPath = (Obj.magic 0)) then begin
             serverPath <- !empty
         end;
-        userName <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (UserData.get_uSERNAME ()))))));
+        userName <- (Obj.magic (hashMap#get ((UserData.get_uSERNAME ()))));
         if (userName = (Obj.magic 0)) then begin
             userName <- !empty
         end;
-        password <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (UserData.get_pASSWORD ()))))));
+        password <- (Obj.magic (hashMap#get ((UserData.get_pASSWORD ()))));
         if (password = (Obj.magic 0)) then begin
             password <- !empty
         end;
@@ -671,114 +671,114 @@ class paymentGateway ((hashMap : java_hash_map)) =
     method toHashMap ((isEncrypted : bool)) : java_hash_map =
         begin
         let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!paymentGatewayHashMap#put ((EntryData.getInstance ())#eNABLE, enable));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (self#getName ())));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentData.get_mETHOD ()))), paymentMethod));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))), mode));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPROTOCOL ()))), testProtocol));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTSERVER ()))), testServer));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPORT ()))), testPort));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPATH ()))), testPath));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPROTOCOL ()))), serverProtocol));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVER ()))), server));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPORT ()))), serverPort));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPATH ()))), serverPath));
+        ignore ((!paymentGatewayHashMap)#put ((EntryData.getInstance ())#eNABLE, enable));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (self#getName ())));
+        ignore ((!paymentGatewayHashMap)#put ((PaymentData.get_mETHOD ()), paymentMethod));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))), mode));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPROTOCOL ()))), testProtocol));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTSERVER ()))), testServer));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPORT ()))), testPort));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPATH ()))), testPath));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPROTOCOL ()))), serverProtocol));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVER ()))), server));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPORT ()))), serverPort));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPATH ()))), serverPath));
         if isEncrypted then begin
             let superCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "SuperCrypt" (Obj.repr ((PaymentGatewayData.get_cRYPTNUM ()))))))) in ();
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (UserData.get_uSERNAME ()))), ((Obj.magic !superCrypt)#encrypt (userName))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (UserData.get_pASSWORD ()))), ((Obj.magic !superCrypt)#encrypt (password))))
+            ignore ((!paymentGatewayHashMap)#put ((UserData.get_uSERNAME ()), ((Obj.magic (!superCrypt))#encrypt (userName))));
+            ignore ((!paymentGatewayHashMap)#put ((UserData.get_pASSWORD ()), ((Obj.magic (!superCrypt))#encrypt (password))))
         end else begin
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (UserData.get_uSERNAME ()))), userName));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (UserData.get_pASSWORD ()))), password))
+            ignore ((!paymentGatewayHashMap)#put ((UserData.get_uSERNAME ()), userName));
+            ignore ((!paymentGatewayHashMap)#put ((UserData.get_pASSWORD ()), password))
         end;
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tIMEOUT ()))), timeout));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPROTOCOL ()))), proxyProtocol));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYSERVER ()))), proxyServer));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPORT ()))), proxyPort));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPATH ()))), proxyPath));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYUSERNAME ()))), proxyUserName));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPASSWORD ()))), proxyPassword));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYTIMEOUT ()))), proxyTimeout));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tIMEOUT ()))), timeout));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPROTOCOL ()))), proxyProtocol));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYSERVER ()))), proxyServer));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPORT ()))), proxyPort));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPATH ()))), proxyPath));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYUSERNAME ()))), proxyUserName));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPASSWORD ()))), proxyPassword));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYTIMEOUT ()))), proxyTimeout));
         if isEncrypted then begin
             let superCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "SuperCrypt" (Obj.repr ((PaymentGatewayData.get_cRYPTNUM ()))))))) in ();
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))), ((Obj.magic !superCrypt)#encrypt (special1))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))), ((Obj.magic !superCrypt)#encrypt (special2))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))), ((Obj.magic !superCrypt)#encrypt (special3))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))), ((Obj.magic !superCrypt)#encrypt (special4))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))), ((Obj.magic !superCrypt)#encrypt (special5))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))), ((Obj.magic !superCrypt)#encrypt (special6))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))), ((Obj.magic !superCrypt)#encrypt (special7))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), ((Obj.magic !superCrypt)#encrypt (special8))))
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))), ((Obj.magic (!superCrypt))#encrypt (special1))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))), ((Obj.magic (!superCrypt))#encrypt (special2))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))), ((Obj.magic (!superCrypt))#encrypt (special3))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))), ((Obj.magic (!superCrypt))#encrypt (special4))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))), ((Obj.magic (!superCrypt))#encrypt (special5))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))), ((Obj.magic (!superCrypt))#encrypt (special6))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))), ((Obj.magic (!superCrypt))#encrypt (special7))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), ((Obj.magic (!superCrypt))#encrypt (special8))))
         end else begin
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))), special1));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))), special2));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))), special3));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))), special4));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))), special5));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))), special6));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))), special7));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), special8));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL9 ()))), special9))
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))), special1));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))), special2));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))), special3));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))), special4));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))), special5));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))), special6));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))), special7));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), special8));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL9 ()))), special9))
         end;
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (EntryData.getInstance ())#lASTMODIFIED)), lastModified));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (EntryData.getInstance ())#lASTMODIFIED)), lastModified));
         (!paymentGatewayHashMap :> java_hash_map)
         end
 
     method toHashMap_j1 ((isEncrypted : bool)) : java_hash_map =
         begin
         let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!paymentGatewayHashMap#put ((EntryData.getInstance ())#eNABLE, enable));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (self#getName ())));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentData.get_mETHOD ()))), paymentMethod));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))), mode));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPROTOCOL ()))), testProtocol));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTSERVER ()))), testServer));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPORT ()))), testPort));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPATH ()))), testPath));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPROTOCOL ()))), serverProtocol));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVER ()))), server));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPORT ()))), serverPort));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPATH ()))), serverPath));
+        ignore ((!paymentGatewayHashMap)#put ((EntryData.getInstance ())#eNABLE, enable));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (self#getName ())));
+        ignore ((!paymentGatewayHashMap)#put ((PaymentData.get_mETHOD ()), paymentMethod));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))), mode));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPROTOCOL ()))), testProtocol));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTSERVER ()))), testServer));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPORT ()))), testPort));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPATH ()))), testPath));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPROTOCOL ()))), serverProtocol));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVER ()))), server));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPORT ()))), serverPort));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPATH ()))), serverPath));
         if isEncrypted then begin
             let superCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "SuperCrypt" (Obj.repr ((PaymentGatewayData.get_cRYPTNUM ()))))))) in ();
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (UserData.get_uSERNAME ()))), ((Obj.magic !superCrypt)#encrypt (userName))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (UserData.get_pASSWORD ()))), ((Obj.magic !superCrypt)#encrypt (password))))
+            ignore ((!paymentGatewayHashMap)#put ((UserData.get_uSERNAME ()), ((Obj.magic (!superCrypt))#encrypt (userName))));
+            ignore ((!paymentGatewayHashMap)#put ((UserData.get_pASSWORD ()), ((Obj.magic (!superCrypt))#encrypt (password))))
         end else begin
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (UserData.get_uSERNAME ()))), userName));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (UserData.get_pASSWORD ()))), password))
+            ignore ((!paymentGatewayHashMap)#put ((UserData.get_uSERNAME ()), userName));
+            ignore ((!paymentGatewayHashMap)#put ((UserData.get_pASSWORD ()), password))
         end;
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tIMEOUT ()))), timeout));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPROTOCOL ()))), proxyProtocol));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYSERVER ()))), proxyServer));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPORT ()))), proxyPort));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPATH ()))), proxyPath));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYUSERNAME ()))), proxyUserName));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPASSWORD ()))), proxyPassword));
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYTIMEOUT ()))), proxyTimeout));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_tIMEOUT ()))), timeout));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPROTOCOL ()))), proxyProtocol));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYSERVER ()))), proxyServer));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPORT ()))), proxyPort));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPATH ()))), proxyPath));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYUSERNAME ()))), proxyUserName));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPASSWORD ()))), proxyPassword));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYTIMEOUT ()))), proxyTimeout));
         if isEncrypted then begin
             let superCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "SuperCrypt" (Obj.repr ((PaymentGatewayData.get_cRYPTNUM ()))))))) in ();
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))), ((Obj.magic !superCrypt)#encrypt (special1))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))), ((Obj.magic !superCrypt)#encrypt (special2))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))), ((Obj.magic !superCrypt)#encrypt (special3))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))), ((Obj.magic !superCrypt)#encrypt (special4))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))), ((Obj.magic !superCrypt)#encrypt (special5))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))), ((Obj.magic !superCrypt)#encrypt (special6))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))), ((Obj.magic !superCrypt)#encrypt (special7))));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), ((Obj.magic !superCrypt)#encrypt (special8))))
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))), ((Obj.magic (!superCrypt))#encrypt (special1))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))), ((Obj.magic (!superCrypt))#encrypt (special2))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))), ((Obj.magic (!superCrypt))#encrypt (special3))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))), ((Obj.magic (!superCrypt))#encrypt (special4))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))), ((Obj.magic (!superCrypt))#encrypt (special5))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))), ((Obj.magic (!superCrypt))#encrypt (special6))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))), ((Obj.magic (!superCrypt))#encrypt (special7))));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), ((Obj.magic (!superCrypt))#encrypt (special8))))
         end else begin
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))), special1));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))), special2));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))), special3));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))), special4));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))), special5));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))), special6));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))), special7));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), special8));
-            ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL9 ()))), special9))
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))), special1));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))), special2));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))), special3));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))), special4));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))), special5));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))), special6));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))), special7));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), special8));
+            ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL9 ()))), special9))
         end;
-        ignore (!paymentGatewayHashMap#put ((java_string_of (Obj.repr (EntryData.getInstance ())#lASTMODIFIED)), lastModified));
+        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (EntryData.getInstance ())#lASTMODIFIED)), lastModified));
         (!paymentGatewayHashMap :> java_hash_map)
         end
     
@@ -792,56 +792,56 @@ class paymentGateway ((hashMap : java_hash_map)) =
     method toVector : 'return. bool -> 'return = fun ((isEncrypted : bool)) ->
         begin
         let updateVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!updateVector#add (enable));
-        ignore (!updateVector#add (storeName));
-        ignore (!updateVector#add ((self#getName ())));
-        ignore (!updateVector#add (paymentMethod));
-        ignore (!updateVector#add (mode));
-        ignore (!updateVector#add (testProtocol));
-        ignore (!updateVector#add (testServer));
-        ignore (!updateVector#add (testPort));
-        ignore (!updateVector#add (testPath));
-        ignore (!updateVector#add (serverProtocol));
-        ignore (!updateVector#add (server));
-        ignore (!updateVector#add (serverPort));
-        ignore (!updateVector#add (serverPath));
+        ignore ((!updateVector)#add (enable));
+        ignore ((!updateVector)#add (storeName));
+        ignore ((!updateVector)#add ((self#getName ())));
+        ignore ((!updateVector)#add (paymentMethod));
+        ignore ((!updateVector)#add (mode));
+        ignore ((!updateVector)#add (testProtocol));
+        ignore ((!updateVector)#add (testServer));
+        ignore ((!updateVector)#add (testPort));
+        ignore ((!updateVector)#add (testPath));
+        ignore ((!updateVector)#add (serverProtocol));
+        ignore ((!updateVector)#add (server));
+        ignore ((!updateVector)#add (serverPort));
+        ignore ((!updateVector)#add (serverPath));
         if isEncrypted then begin
             let superCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "SuperCrypt" (Obj.repr ((PaymentGatewayData.get_cRYPTNUM ()))))))) in ();
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (userName))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (password))))
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (userName))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (password))))
         end else begin
-            ignore (!updateVector#add (userName));
-            ignore (!updateVector#add (password))
+            ignore ((!updateVector)#add (userName));
+            ignore ((!updateVector)#add (password))
         end;
-        ignore (!updateVector#add (timeout));
-        ignore (!updateVector#add (proxyProtocol));
-        ignore (!updateVector#add (proxyServer));
-        ignore (!updateVector#add (proxyPort));
-        ignore (!updateVector#add (proxyPath));
-        ignore (!updateVector#add (proxyUserName));
-        ignore (!updateVector#add (proxyPassword));
-        ignore (!updateVector#add (proxyTimeout));
+        ignore ((!updateVector)#add (timeout));
+        ignore ((!updateVector)#add (proxyProtocol));
+        ignore ((!updateVector)#add (proxyServer));
+        ignore ((!updateVector)#add (proxyPort));
+        ignore ((!updateVector)#add (proxyPath));
+        ignore ((!updateVector)#add (proxyUserName));
+        ignore ((!updateVector)#add (proxyPassword));
+        ignore ((!updateVector)#add (proxyTimeout));
         if isEncrypted then begin
             let superCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "SuperCrypt" (Obj.repr ((PaymentGatewayData.get_cRYPTNUM ()))))))) in ();
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special1))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special2))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special3))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special4))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special5))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special6))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special7))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special8))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special9))))
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special1))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special2))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special3))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special4))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special5))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special6))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special7))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special8))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special9))))
         end else begin
-            ignore (!updateVector#add (special1));
-            ignore (!updateVector#add (special2));
-            ignore (!updateVector#add (special3));
-            ignore (!updateVector#add (special4));
-            ignore (!updateVector#add (special5));
-            ignore (!updateVector#add (special6));
-            ignore (!updateVector#add (special7));
-            ignore (!updateVector#add (special8));
-            ignore (!updateVector#add (special9))
+            ignore ((!updateVector)#add (special1));
+            ignore ((!updateVector)#add (special2));
+            ignore ((!updateVector)#add (special3));
+            ignore ((!updateVector)#add (special4));
+            ignore ((!updateVector)#add (special5));
+            ignore ((!updateVector)#add (special6));
+            ignore ((!updateVector)#add (special7));
+            ignore ((!updateVector)#add (special8));
+            ignore ((!updateVector)#add (special9))
         end;
         (Obj.magic (!updateVector))
         end
@@ -849,56 +849,56 @@ class paymentGateway ((hashMap : java_hash_map)) =
     method toVector_j1 : 'return. bool -> 'return = fun ((isEncrypted : bool)) ->
         begin
         let updateVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!updateVector#add (enable));
-        ignore (!updateVector#add (storeName));
-        ignore (!updateVector#add ((self#getName ())));
-        ignore (!updateVector#add (paymentMethod));
-        ignore (!updateVector#add (mode));
-        ignore (!updateVector#add (testProtocol));
-        ignore (!updateVector#add (testServer));
-        ignore (!updateVector#add (testPort));
-        ignore (!updateVector#add (testPath));
-        ignore (!updateVector#add (serverProtocol));
-        ignore (!updateVector#add (server));
-        ignore (!updateVector#add (serverPort));
-        ignore (!updateVector#add (serverPath));
+        ignore ((!updateVector)#add (enable));
+        ignore ((!updateVector)#add (storeName));
+        ignore ((!updateVector)#add ((self#getName ())));
+        ignore ((!updateVector)#add (paymentMethod));
+        ignore ((!updateVector)#add (mode));
+        ignore ((!updateVector)#add (testProtocol));
+        ignore ((!updateVector)#add (testServer));
+        ignore ((!updateVector)#add (testPort));
+        ignore ((!updateVector)#add (testPath));
+        ignore ((!updateVector)#add (serverProtocol));
+        ignore ((!updateVector)#add (server));
+        ignore ((!updateVector)#add (serverPort));
+        ignore ((!updateVector)#add (serverPath));
         if isEncrypted then begin
             let superCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "SuperCrypt" (Obj.repr ((PaymentGatewayData.get_cRYPTNUM ()))))))) in ();
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (userName))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (password))))
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (userName))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (password))))
         end else begin
-            ignore (!updateVector#add (userName));
-            ignore (!updateVector#add (password))
+            ignore ((!updateVector)#add (userName));
+            ignore ((!updateVector)#add (password))
         end;
-        ignore (!updateVector#add (timeout));
-        ignore (!updateVector#add (proxyProtocol));
-        ignore (!updateVector#add (proxyServer));
-        ignore (!updateVector#add (proxyPort));
-        ignore (!updateVector#add (proxyPath));
-        ignore (!updateVector#add (proxyUserName));
-        ignore (!updateVector#add (proxyPassword));
-        ignore (!updateVector#add (proxyTimeout));
+        ignore ((!updateVector)#add (timeout));
+        ignore ((!updateVector)#add (proxyProtocol));
+        ignore ((!updateVector)#add (proxyServer));
+        ignore ((!updateVector)#add (proxyPort));
+        ignore ((!updateVector)#add (proxyPath));
+        ignore ((!updateVector)#add (proxyUserName));
+        ignore ((!updateVector)#add (proxyPassword));
+        ignore ((!updateVector)#add (proxyTimeout));
         if isEncrypted then begin
             let superCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "SuperCrypt" (Obj.repr ((PaymentGatewayData.get_cRYPTNUM ()))))))) in ();
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special1))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special2))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special3))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special4))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special5))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special6))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special7))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special8))));
-            ignore (!updateVector#add (((Obj.magic !superCrypt)#encrypt (special9))))
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special1))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special2))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special3))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special4))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special5))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special6))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special7))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special8))));
+            ignore ((!updateVector)#add (((Obj.magic (!superCrypt))#encrypt (special9))))
         end else begin
-            ignore (!updateVector#add (special1));
-            ignore (!updateVector#add (special2));
-            ignore (!updateVector#add (special3));
-            ignore (!updateVector#add (special4));
-            ignore (!updateVector#add (special5));
-            ignore (!updateVector#add (special6));
-            ignore (!updateVector#add (special7));
-            ignore (!updateVector#add (special8));
-            ignore (!updateVector#add (special9))
+            ignore ((!updateVector)#add (special1));
+            ignore ((!updateVector)#add (special2));
+            ignore ((!updateVector)#add (special3));
+            ignore ((!updateVector)#add (special4));
+            ignore ((!updateVector)#add (special5));
+            ignore ((!updateVector)#add (special6));
+            ignore ((!updateVector)#add (special7));
+            ignore ((!updateVector)#add (special8));
+            ignore ((!updateVector)#add (special9))
         end;
         (Obj.magic (!updateVector))
         end

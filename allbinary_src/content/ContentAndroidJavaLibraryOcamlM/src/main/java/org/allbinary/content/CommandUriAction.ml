@@ -49,9 +49,9 @@ class commandUriAction () =
         (try
             let intent : Obj.t ref = ref ((Obj.repr (self#getIntent ((Obj.magic command))))) in ();
             ignore (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#startActivity ((Obj.magic !intent)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#pROCESS, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#pROCESS, e))
         end)
         end [@@warning "-20"]
     

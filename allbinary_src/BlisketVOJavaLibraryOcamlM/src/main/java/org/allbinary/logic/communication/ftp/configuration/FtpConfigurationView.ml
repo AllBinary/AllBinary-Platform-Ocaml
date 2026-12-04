@@ -25,7 +25,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
 
-class ftpConfigurationView (node) =
+let jskip_ftpConfigurationView : bool ref = ref false
+class ftpConfigurationView () =
   object (self)
     val mutable ftpConfigurationInterface : FtpConfigurationInterface.ftpConfigurationInterface = (Obj.magic 0)
     method ftpConfigurationInterface = ftpConfigurationInterface
@@ -38,7 +39,7 @@ class ftpConfigurationView (node) =
         let document = Obj.repr document in
         begin
         let ftpConfigurationMapping : FtpConfigurationMapping.ftpConfigurationMapping ref = ref (((new FtpConfigurationMapping.ftpConfigurationMapping ((self#getFtpConfigurationInterface ()))) :> FtpConfigurationMapping.ftpConfigurationMapping)) in ();
-        let hashMap : java_hash_map ref = ref (((!ftpConfigurationMapping#toHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((!ftpConfigurationMapping)#toHashMap ()) :> java_hash_map)) in ();
         let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (FtpConfigurationData.get_nAME ()), !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
@@ -58,8 +59,16 @@ class ftpConfigurationView (node) =
 
     initializer
       begin
+        let jskip = !jskip_ftpConfigurationView in jskip_ftpConfigurationView := false;
         ftpConfigurationInterface <- ((Obj.magic 0) :> FtpConfigurationInterface.ftpConfigurationInterface);
         ();
+        if not jskip then begin ()
+        end
+      end
+  end
+(* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_ftpConfigurationView_1_Node (jself : Obj.t) (node) : unit =
+  let self : ftpConfigurationView = Obj.magic jself in
         (self#setFtpConfigurationInterface ((Obj.magic (new FtpConfiguration.ftpConfiguration ()))));
         let chileNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
         let server : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_sERVER ()), (Obj.magic !chileNodeList)))) in ();
@@ -69,10 +78,29 @@ class ftpConfigurationView (node) =
         let password : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_pASSWORD ()), (Obj.magic !chileNodeList)))) in ();
         ignore ((self#getFtpConfigurationInterface ())#setPassword (!password));
         let path : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_pATH ()), (Obj.magic !chileNodeList)))) in ();
-        ignore ((self#getFtpConfigurationInterface ())#setPath (!path))
-      end
-  end
-(* Java overloaded constructors: an OCaml class has one constructor *)
+        ignore ((self#getFtpConfigurationInterface ())#setPath (!path));
+  ignore self [@@warning "-26-27-32"]
+let jinit_ftpConfigurationView_1_FtpConfigurationInterface (jself : Obj.t) ((ftpConfigurationInterface_arg : FtpConfigurationInterface.ftpConfigurationInterface)) : unit =
+  let self : ftpConfigurationView = Obj.magic jself in
+        (self#setFtpConfigurationInterface (ftpConfigurationInterface_arg));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "FtpConfigurationView" (fun arguments -> Obj.repr (new ftpConfigurationView (Obj.obj arguments)))
+let new_ftpConfigurationView_1_Node (node) =
+  let self = new ftpConfigurationView () in
+        (self#setFtpConfigurationInterface ((Obj.magic (new FtpConfiguration.ftpConfiguration ()))));
+        let chileNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let server : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_sERVER ()), (Obj.magic !chileNodeList)))) in ();
+        ignore ((self#getFtpConfigurationInterface ())#setServer (!server));
+        let userName : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_uSERNAME ()), (Obj.magic !chileNodeList)))) in ();
+        ignore ((self#getFtpConfigurationInterface ())#setUserName (!userName));
+        let password : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_pASSWORD ()), (Obj.magic !chileNodeList)))) in ();
+        ignore ((self#getFtpConfigurationInterface ())#setPassword (!password));
+        let path : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_pATH ()), (Obj.magic !chileNodeList)))) in ();
+        ignore ((self#getFtpConfigurationInterface ())#setPath (!path));
+  self [@@warning "-26-27"]
+let new_ftpConfigurationView_1_FtpConfigurationInterface ((ftpConfigurationInterface_arg : FtpConfigurationInterface.ftpConfigurationInterface)) =
+  let self = new ftpConfigurationView () in
+        (self#setFtpConfigurationInterface (ftpConfigurationInterface_arg));
+  self [@@warning "-26-27"]
 
 

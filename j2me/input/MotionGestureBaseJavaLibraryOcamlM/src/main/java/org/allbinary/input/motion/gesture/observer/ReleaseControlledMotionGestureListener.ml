@@ -139,7 +139,7 @@ class releaseControlledMotionGestureListener ((signed_arg : CompleteMotionGestur
             isMouseGestureOccurring <- false;
             ignore (signed#onMotionGestureCompleted (motionGestureCollection));
             ignore (motionGestureCollection#clear ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append (((StringUtil.getInstance ())#toString (((Obj.magic ev)#getMotionGesture ()))))))), (Obj.magic self), "release", e))
         end)
         end

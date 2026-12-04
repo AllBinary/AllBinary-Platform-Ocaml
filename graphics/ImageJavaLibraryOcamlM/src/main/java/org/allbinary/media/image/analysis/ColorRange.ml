@@ -132,24 +132,24 @@ class colorRange () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("getMinRed(): "));
-        ignore (!stringBuffer#appendint ((self#getMinRed ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ("getMaxRed(): "));
-        ignore (!stringBuffer#appendint ((self#getMaxRed ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ("getMinGreen(): "));
-        ignore (!stringBuffer#appendint ((self#getMinGreen ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ("getMaxGreen(): "));
-        ignore (!stringBuffer#appendint ((self#getMaxGreen ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ("getMinBlue(): "));
-        ignore (!stringBuffer#appendint ((self#getMinGreen ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ("getMaxBlue(): "));
-        ignore (!stringBuffer#appendint ((self#getMaxBlue ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("getMinRed(): "));
+        ignore ((!stringBuffer)#appendint ((self#getMinRed ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ("getMaxRed(): "));
+        ignore ((!stringBuffer)#appendint ((self#getMaxRed ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ("getMinGreen(): "));
+        ignore ((!stringBuffer)#appendint ((self#getMinGreen ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ("getMaxGreen(): "));
+        ignore ((!stringBuffer)#appendint ((self#getMaxGreen ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ("getMinBlue(): "));
+        ignore ((!stringBuffer)#appendint ((self#getMinGreen ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ("getMaxBlue(): "));
+        ignore ((!stringBuffer)#appendint ((self#getMaxBlue ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

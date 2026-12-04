@@ -29,12 +29,12 @@ let processProfileActionConditions : 'any1. 'any1 * int -> unit = fun (vector, (
         begin
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil_arg)#putF (!commonStrings#sTART, "CaptureWorkerUtil", "processProfileActionConditions"));
+        ignore ((Obj.magic (!logUtil_arg))#putF ((!commonStrings)#sTART, "CaptureWorkerUtil", "processProfileActionConditions"));
         let size : int ref = ref (((Obj.magic vector)#size ())) in ();
         for index = 0 to !size - 1 do
             let profileActionConditionInterface : ProfileActionScriptConditionInterface.profileActionScriptConditionInterface ref = ref (((Obj.magic ((Obj.magic vector)#get (index))) :> ProfileActionScriptConditionInterface.profileActionScriptConditionInterface)) in ();
-            if (!profileActionConditionInterface#shouldProcess (frame)) then begin
-                ignore (!profileActionConditionInterface#process (frame))
+            if ((!profileActionConditionInterface)#shouldProcess (frame)) then begin
+                ignore ((!profileActionConditionInterface)#process (frame))
             end else begin
                 ()
             end

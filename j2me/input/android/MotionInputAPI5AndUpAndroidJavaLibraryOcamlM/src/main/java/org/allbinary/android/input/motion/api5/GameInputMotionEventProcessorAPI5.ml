@@ -82,8 +82,8 @@ class gameInputMotionEventProcessorAPI5 () =
                     let pointerId : int ref = ref (((Obj.magic motionEvent)#getPointerId (pointerIndex))) in ();
                     if (self#isValid (!pointerId)) then begin
                         let scalableListener : ScalableListener.scalableListener ref = ref (((displayInfo#getScalableListener ()) :> ScalableListener.scalableListener)) in ();
-                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
-                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. ((!scalableListener)#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. ((!scalableListener)#getRatio ((displayInfo#getRatio ())))))))) in ();
                         ignore (motionRecognizerArray.(!pointerId)#processStartMotionEvent (!x, !y, ((Obj.magic motionEvent)#getDeviceId ()), 0))
                     end
                 done
@@ -92,8 +92,8 @@ class gameInputMotionEventProcessorAPI5 () =
                     let pointerId : int ref = ref (((Obj.magic motionEvent)#getPointerId (pointerIndex))) in ();
                     if (self#isValid (!pointerId)) then begin
                         let scalableListener : ScalableListener.scalableListener ref = ref (((displayInfo#getScalableListener ()) :> ScalableListener.scalableListener)) in ();
-                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
-                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. ((!scalableListener)#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. ((!scalableListener)#getRatio ((displayInfo#getRatio ())))))))) in ();
                         ignore (motionRecognizerArray.(!pointerId)#processEndMotionEvent (!x, !y, ((Obj.magic motionEvent)#getDeviceId ()), 0))
                     end
                 done
@@ -102,13 +102,13 @@ class gameInputMotionEventProcessorAPI5 () =
                     let pointerId : int ref = ref (((Obj.magic motionEvent)#getPointerId (pointerIndex))) in ();
                     if (self#isValid (!pointerId)) then begin
                         let scalableListener : ScalableListener.scalableListener ref = ref (((displayInfo#getScalableListener ()) :> ScalableListener.scalableListener)) in ();
-                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
-                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. (!scalableListener#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let x : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getX (pointerIndex)) - (displayInfo#getLeft ()))) /. ((!scalableListener)#getRatio ((displayInfo#getRatio ())))))))) in ();
+                        let y : int ref = ref ((int_of_float (((((((Obj.magic motionEvent)#getY (pointerIndex)) - (displayInfo#getTop ()))) /. ((!scalableListener)#getRatio ((displayInfo#getRatio ())))))))) in ();
                         ignore (motionRecognizerArray.(!pointerId)#processDraggedMotionEvent (!x, !y, ((Obj.magic motionEvent)#getDeviceId ()), 0))
                     end
                 done
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]

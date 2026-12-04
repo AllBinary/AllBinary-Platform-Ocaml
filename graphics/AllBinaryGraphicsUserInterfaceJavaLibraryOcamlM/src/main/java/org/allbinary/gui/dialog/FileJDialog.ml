@@ -29,6 +29,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.swing.JFrame *)
 (* import javax.swing.WindowConstants *)
 
+let jskip_fileJDialog : bool ref = ref false
 class fileJDialog () =
   object (self)
     inherit JDialog.jDialog ()
@@ -68,8 +69,8 @@ class fileJDialog () =
         end)));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((self#getContentPane ()))))) in ();
         ignore ((self#getContentPane ())#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((Org.get_jdesktop ())#layout#groupLayout#tRAILING, (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ((Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))#add ((Obj.magic jFileChooser1), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, (Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addContainerGap ())))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((Org.get_jdesktop ())#layout#groupLayout#lEADING))#add ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#add ((Obj.magic jFileChooser1), (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE, 357, (Org.get_jdesktop ())#layout#groupLayout#pREFERRED_SIZE))#addContainerGap ((Org.get_jdesktop ())#layout#groupLayout#dEFAULT_SIZE, 32767))))));
+        ignore ((Obj.magic (!layout))#setHorizontalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((GroupLayout.get_tRAILING ()), (((((Obj.magic (!layout))#createSequentialGroup ())#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))#add ((Obj.magic jFileChooser1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ())))));
+        ignore ((Obj.magic (!layout))#setVerticalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((((((Obj.magic (!layout))#createSequentialGroup ())#addContainerGap ())#add ((Obj.magic jFileChooser1), (GroupLayout.get_pREFERRED_SIZE ()), 357, (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))));
         ignore (self#pack ())
         end [@@warning "-7"]
     
@@ -83,7 +84,7 @@ class fileJDialog () =
             ignore (self#setVisible (false))
         end;
         if ((Obj.repr ((Obj.magic evt)#getActionCommand ())) == (Obj.repr (self#getJFileChooser1 ())#aPPROVE_SELECTION)) then begin
-            if ((!files != (Obj.magic 0)) && ((Array.length !files) > 0)) then begin
+            if ((!files != (Obj.magic 0)) && ((Array.length (!files)) > 0)) then begin
                 ignore (finishedListenerInterface#onFiles (!files))
             end
         end
@@ -104,17 +105,31 @@ class fileJDialog () =
 
     initializer
       begin
+        let jskip = !jskip_fileJDialog in jskip_fileJDialog := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         finishedListenerInterface <- ((Obj.magic 0) :> FileJDialogListenerInterface.fileJDialogListenerInterface);
         jFileChooser1 <- (Obj.repr (Obj.magic 0));
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         (self#initComponents ());
         ignore ((self#getJFileChooser1 ())#setMultiSelectionEnabled (true))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_fileJDialog_2 (jself : Obj.t) (parent, (modal : bool)) : unit =
+  let self : fileJDialog = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        (self#initComponents ());
+        ignore ((self#getJFileChooser1 ())#setMultiSelectionEnabled (true));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "FileJDialog" (fun arguments -> Obj.repr (new fileJDialog (Obj.obj arguments)))
+let new_fileJDialog_2 jarguments =
+  let self = new fileJDialog () in
+  jinit_fileJDialog_2 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "FileJDialog:2" (fun arguments -> Obj.repr (new_fileJDialog_2 (Obj.obj arguments)))
 
 let main ((_args : string array)) : unit =
         begin
@@ -124,7 +139,7 @@ let main ((_args : string array)) : unit =
 
             method run () : unit =
                 begin
-                ignore ((new fileJDialog ((new JFrame.jFrame ()), true))#setVisible (true))
+                ignore ((new_fileJDialog_2 ((new JFrame.jFrame ()), true))#setVisible (true))
                 end
         end)))
         end

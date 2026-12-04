@@ -11,7 +11,7 @@ let getString ((keyCode : int)) : string =
         begin
         let input : Input.input ref = ref ((((InputFactory.getInstance ())#getInstanceById (keyCode)) :> Input.input)) in ();
         if (!input != (Obj.magic 0)) then begin
-            raise (Java_return (Obj.repr ((!input#getName ()))))
+            raise (Java_return (Obj.repr (((!input)#getName ()))))
         end else begin
             raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
         end
@@ -19,9 +19,9 @@ let getString ((keyCode : int)) : string =
         with Java_return value -> Obj.obj value
 
 let () = java_register_static "AndroidGameKey.getString" (fun arguments -> Obj.repr (getString (Obj.obj arguments)))
-class androidGameKey ((keyCode : int), (name : string)) =
+class androidGameKey ((keyCode : int), (name_arg : string)) =
   object (self)
-    inherit Input.input (keyCode, name) as super
+    inherit Input.input (keyCode, name_arg) as super
     
     
 
@@ -35,7 +35,7 @@ class androidGameKey ((keyCode : int), (name : string)) =
         ();
         (* super(...) is the inherit clause *) ();
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
-        !inputFactory#inputIntegerArray.((self#getId ())) <- (Obj.magic self)
+        (!inputFactory)#inputIntegerArray.((self#getId ())) <- (Obj.magic self)
       end
   end
 let () = java_register_constructor "AndroidGameKey" (fun arguments -> Obj.repr (new androidGameKey (Obj.obj arguments)))

@@ -27,23 +27,23 @@ open Allbinary_java [@@warning "-33"]
 let toString ((position_arg : int)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((string_of_int (position_arg))));
+        ignore ((!stringBuffer)#append ((string_of_int (position_arg))));
         if (position_arg = 1) then begin
-            ignore (!stringBuffer#append ("st"))
+            ignore ((!stringBuffer)#append ("st"))
         end else if (position_arg = 2) then begin
-            ignore (!stringBuffer#append ("nd"))
+            ignore ((!stringBuffer)#append ("nd"))
         end else if (position_arg = 3) then begin
-            ignore (!stringBuffer#append ("rd"))
+            ignore ((!stringBuffer)#append ("rd"))
         end else begin
-            ignore (!stringBuffer#append ("th"))
+            ignore ((!stringBuffer)#append ("th"))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 let () = java_register_static "PositionWidget.toString" (fun arguments -> Obj.repr (toString (Obj.obj arguments)))
-class positionWidget ((_position_arg : int), (location : int), (direction : int), (basicColor : BasicColor.basicColor)) =
+class positionWidget ((_position_arg : int), (location_arg : int), (direction_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, 2, basicColor) as super
+    inherit BasicHud.basicHud (location_arg, direction_arg, 2, basicColor_arg) as super
     val mutable position : int = 0
     method position = position
     method set_position value' = position <- value'

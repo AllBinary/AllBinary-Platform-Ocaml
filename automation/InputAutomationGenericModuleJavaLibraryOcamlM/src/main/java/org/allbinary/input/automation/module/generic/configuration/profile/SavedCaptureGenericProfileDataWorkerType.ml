@@ -24,9 +24,9 @@ let get_sAVED_CAPTURE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sA
 let set_sAVED_CAPTURE value' = sAVED_CAPTURE_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "SavedCaptureGenericProfileDataWorkerType.get_sAVED_CAPTURE" (fun _ -> Obj.repr (get_sAVED_CAPTURE ()))
 let () = java_register_static "SavedCaptureGenericProfileDataWorkerType.set_sAVED_CAPTURE" (fun value' -> set_sAVED_CAPTURE value'; Obj.repr ())
-class savedCaptureGenericProfileDataWorkerType ((name : string), (path_arg : string), (lastFrame_arg : int)) =
+class savedCaptureGenericProfileDataWorkerType ((name_arg : string), (path_arg : string), (lastFrame_arg : int)) =
   object (self)
-    inherit GenericProfileDataWorkerType.genericProfileDataWorkerType (name)
+    inherit GenericProfileDataWorkerType.genericProfileDataWorkerType (name_arg)
     val mutable path : string = ""
     method path = path
     method set_path value' = path <- value'

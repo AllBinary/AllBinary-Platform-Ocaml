@@ -50,16 +50,16 @@ class imageJ2MEScaleUtil () =
         let originalPlayNImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if ((Obj.magic image)#isMutable ()) then begin
             let originalHTMLImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic !originalHTMLImage)#getImage ())))
+            originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic (!originalHTMLImage))#getImage ())))
         end else begin
             let originalHTMLImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic !originalHTMLImage)#getImage ())))
+            originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic (!originalHTMLImage))#getImage ())))
         end;
         let scaledImage : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImage" (Obj.repr (width, height)))))) in ();
         let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !scaledImage)))) in ();
-        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
-        let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic !htmlImage)#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
-        ignore ((Obj.magic !canvasSurface)#drawImage ((Obj.magic !originalPlayNImage), 0, 0, ((Obj.magic !scaledImage)#getWidth ()), ((Obj.magic !scaledImage)#getHeight ()), 0, 0, ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ())));
+        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!htmlImage))#getImage ())))) in ();
+        let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic (!htmlImage))#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
+        ignore ((Obj.magic (!canvasSurface))#drawImage ((Obj.magic !originalPlayNImage), 0, 0, ((Obj.magic (!scaledImage))#getWidth ()), ((Obj.magic (!scaledImage))#getHeight ()), 0, 0, ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ())));
         (Obj.magic ((Obj.magic !scaledImage)))
         end [@@warning "-20"]
 

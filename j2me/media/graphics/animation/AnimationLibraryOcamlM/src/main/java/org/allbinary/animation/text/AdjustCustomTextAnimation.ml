@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.animation.AnimationBehavior *)
 
-class adjustCustomTextAnimation ((text : string), (fontSize : int), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class adjustCustomTextAnimation ((text : string), (fontSize_arg : int), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object
-    inherit CustomTextAnimation.customTextAnimation (text, fontSize, animationBehavior) as super
+    inherit CustomTextAnimation.customTextAnimation (text, fontSize_arg, animationBehavior) as super
     val mutable dx : int = 0
     method dx = dx
     method set_dx value' = dx <- value'

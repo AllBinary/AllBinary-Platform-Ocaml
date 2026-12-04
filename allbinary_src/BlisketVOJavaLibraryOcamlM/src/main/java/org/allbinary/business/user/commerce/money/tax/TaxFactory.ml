@@ -62,22 +62,22 @@ class taxFactory () =
         try
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
-        ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
-        ignore (!stringBuffer#append (((Obj.magic storeFrontInterface)#getName ())));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        ignore (!stringBuffer#append ("generic"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        ignore (!stringBuffer#append ("taxes"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        let abPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), tAXATIONFILENAME)) :> AbPath.abPath)) in ();
+        ignore ((!stringBuffer)#append ((URLGLOBALS.getMainPath ())));
+        ignore ((!stringBuffer)#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
+        ignore ((!stringBuffer)#append (((Obj.magic storeFrontInterface)#getName ())));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        ignore ((!stringBuffer)#append ("generic"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        ignore ((!stringBuffer)#append ("taxes"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        let abPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), tAXATIONFILENAME)) :> AbPath.abPath)) in ();
         let transformInfoObjectConfigData : TransformInfoObjectConfigData.transformInfoObjectConfigData ref = ref (((TransformInfoObjectConfigData.getInstance ()) :> TransformInfoObjectConfigData.transformInfoObjectConfigData)) in ();
-        let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr (!transformInfoObjectConfigData#uNCRYPTED_EXTENSION, !transformInfoObjectConfigData#eNCRYPTED_EXTENSION))))#get (!abPath))) in ();
+        let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((!transformInfoObjectConfigData)#uNCRYPTED_EXTENSION, (!transformInfoObjectConfigData)#eNCRYPTED_EXTENSION))))#get (!abPath))) in ();
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!data)))) in ();
-        let taxNameNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((TaxData.get_nAME ()))))) in ();
-        for index = 0 to ((Obj.magic !taxNameNodeList)#getLength ()) - 1 do
-            let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !taxNameNodeList)#item (index)))) in ();
-            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !node)#getChildNodes ()))) in ();
+        let taxNameNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!document))#getElementsByTagName ((TaxData.get_nAME ()))))) in ();
+        for index = 0 to ((Obj.magic (!taxNameNodeList))#getLength ()) - 1 do
+            let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!taxNameNodeList))#item (index)))) in ();
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!node))#getChildNodes ()))) in ();
             if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
                 let classNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DynamicObjectData.get_nAME ()), (Obj.magic !nodeList))))) in ();
                 if ((Obj.magic !classNameNode) != (Obj.magic 0)) then begin

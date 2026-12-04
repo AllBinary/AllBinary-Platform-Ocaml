@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.hud.LapInfo *)
 (* import org.allbinary.graphics.color.BasicColor *)
 
-class lapWidget ((location : int), (direction : int), (basicColor : BasicColor.basicColor)) =
+class lapWidget ((location_arg : int), (direction_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, 2, basicColor) as super
+    inherit BasicHud.basicHud (location_arg, direction_arg, 2, basicColor_arg) as super
     val mutable lAP_STR : string = ""
     method lAP_STR = lAP_STR
     method set_lAP_STR value' = lAP_STR <- value'
@@ -43,12 +43,12 @@ class lapWidget ((location : int), (direction : int), (basicColor : BasicColor.b
         let lapInfo = Obj.repr lapInfo in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        ignore (!stringBuffer#append (lAP_STR));
-        ignore (!stringBuffer#appendint (((Obj.magic lapInfo)#getCurrentLap ())));
-        ignore (!stringBuffer#append (oF_STR));
-        ignore (!stringBuffer#appendint (((Obj.magic lapInfo)#getTotalLaps ())));
-        string <- (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        ignore ((!stringBuffer)#append (lAP_STR));
+        ignore ((!stringBuffer)#appendint (((Obj.magic lapInfo)#getCurrentLap ())));
+        ignore ((!stringBuffer)#append (oF_STR));
+        ignore ((!stringBuffer)#appendint (((Obj.magic lapInfo)#getTotalLaps ())));
+        string <- (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7-20"]
     
 

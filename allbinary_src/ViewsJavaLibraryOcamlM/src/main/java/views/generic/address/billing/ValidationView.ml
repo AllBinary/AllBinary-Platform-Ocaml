@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class validationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class validationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit BillingAddressesView.billingAddressesView (transformInfoInterface) as super
+    inherit BillingAddressesView.billingAddressesView (transformInfoInterface_arg) as super
     
     
 
@@ -33,7 +33,7 @@ class validationView ((transformInfoInterface : TransformInfoInterface.transform
         try
         begin
         let billingAddressesEntity : BillingAddressesEntity.billingAddressesEntity ref = ref (((new BillingAddressesEntity.billingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> BillingAddressesEntity.billingAddressesEntity)) in ();
-        (self#set_streetAddresses) ((!billingAddressesEntity#get_j0 ()));
+        (self#set_streetAddresses) (Obj.magic (((!billingAddressesEntity)#get_j0 ())));
         if ((self#streetAddresses) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;

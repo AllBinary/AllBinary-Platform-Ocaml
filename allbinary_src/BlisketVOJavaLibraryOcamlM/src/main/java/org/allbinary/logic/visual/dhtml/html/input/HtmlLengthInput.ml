@@ -17,9 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class htmlLengthInput ((before : string), (type_ : string), (name : string), (value : string), (after : string)) =
+class htmlLengthInput ((before_arg : string), (type__arg : string), (name_arg : string), (value_arg : string), (after_arg : string)) =
   object (self)
-    inherit HtmlValueInput.htmlValueInput (before, type_, name, value, after)
+    inherit HtmlValueInput.htmlValueInput (before_arg, type__arg, name_arg, value_arg, after_arg)
     val mutable mAXLENGTH : string = ""
     method mAXLENGTH = mAXLENGTH
     method set_mAXLENGTH value' = mAXLENGTH <- value'

@@ -31,7 +31,7 @@ class blisketServletUtil () =
         let request = Obj.repr request in
         begin
         let urlGlobals : AppUrlGlobals.appUrlGlobals ref = ref (((new AppUrlGlobals.appUrlGlobals ()) :> AppUrlGlobals.appUrlGlobals)) in ();
-        ignore (!urlGlobals#setWebappPath ((((Obj.magic request)#getServletContext ())#getRealPath ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR))));
+        ignore ((!urlGlobals)#setWebappPath ((((Obj.magic request)#getServletContext ())#getRealPath ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR))));
         ignore (URLGLOBALS.init (!urlGlobals));
         ignore (WebappClassLoaderInfo.setLoader ((Obj.magic java_null)))
         end [@@warning "-20"]

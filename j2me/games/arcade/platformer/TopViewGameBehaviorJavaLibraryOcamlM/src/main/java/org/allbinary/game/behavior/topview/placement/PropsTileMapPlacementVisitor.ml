@@ -39,7 +39,7 @@ class propsTileMapPlacementVisitor () =
         begin
         let layerIndex : int ref = ref (0) in ();
         let tileLayer : Obj.t ref = ref ((Obj.repr ((Obj.magic ((Obj.magic lastMap)#getLayer (!layerIndex)))))) in ();
-        let mapArray : int array array ref = ref (((Obj.magic !tileLayer)#getMapArray ())) in ();
+        let mapArray : int array array ref = ref (((Obj.magic (!tileLayer))#getMapArray ())) in ();
         let size : int ref = ref ((Array.length mapData)) in ();
         let size2 : int ref = ref ((Array.length mapData.(0))) in ();
         for index = 0 to !size - 1 do

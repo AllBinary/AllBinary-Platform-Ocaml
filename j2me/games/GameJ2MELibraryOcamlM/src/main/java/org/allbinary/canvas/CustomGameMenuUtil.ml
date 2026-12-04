@@ -32,7 +32,7 @@ let add : 'any1. 'any1 -> unit = fun (canvas) ->
         end else if (J2MEUtil.isHTML ()) then begin
             ()
         end else begin
-            ignore ((Obj.magic canvas)#addCommand (!gameCommandsFactory#eXIT_COMMAND))
+            ignore ((Obj.magic canvas)#addCommand ((!gameCommandsFactory)#eXIT_COMMAND))
         end
         end [@@warning "-20"]
 

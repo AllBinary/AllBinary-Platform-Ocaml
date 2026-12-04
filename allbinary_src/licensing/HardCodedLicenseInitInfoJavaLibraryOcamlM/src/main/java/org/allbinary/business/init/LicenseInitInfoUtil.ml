@@ -56,8 +56,8 @@ class licenseInitInfoUtil () =
     method readAgain : 'return. int -> 'return = fun ((_initializeCounter : int)) ->
         begin
         let licenseInitInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !licenseInitInfo)#clearServers ());
-        ignore ((Obj.magic !licenseInitInfo)#addServer (oFFICIAL_ALLBINARY_SERVICES_SERVER));
+        ignore ((Obj.magic (!licenseInitInfo))#clearServers ());
+        ignore ((Obj.magic (!licenseInitInfo))#addServer (oFFICIAL_ALLBINARY_SERVICES_SERVER));
         (Obj.magic ((Obj.magic !licenseInitInfo)))
         end
 

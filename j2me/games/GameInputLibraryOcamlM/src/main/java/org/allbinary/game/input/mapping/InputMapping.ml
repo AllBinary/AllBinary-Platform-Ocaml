@@ -76,28 +76,28 @@ class inputMapping () =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#sTART_LABEL));
-        ignore (!stringBuffer#append ((!stringUtil#toString ((Obj.magic input)))));
-        ignore (!stringBuffer#append (" == "));
-        ignore (!stringBuffer#append ((!stringUtil#toString ((Obj.magic mappedToInput)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "InputMapping::remove"));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#sTART_LABEL));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString ((Obj.magic input)))));
+        ignore ((!stringBuffer)#append (" == "));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString ((Obj.magic mappedToInput)))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "InputMapping::remove"));
         let list : BasicArrayList.basicArrayList ref = ref (((self#getMappedInput ((Obj.magic input))) :> BasicArrayList.basicArrayList)) in ();
-        if (!list#contains ((Obj.magic mappedToInput))) then begin
-            ignore (!list#remove ((Obj.magic mappedToInput)));
+        if ((!list)#contains ((Obj.magic mappedToInput))) then begin
+            ignore ((!list)#remove ((Obj.magic mappedToInput)));
             ignore (mappedList#remove ((Obj.magic mappedToInput)));
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append ("Removed: "));
-            ignore (!stringBuffer#append ((!stringUtil#toString ((Obj.magic input)))));
-            ignore (!stringBuffer#append (" == "));
-            ignore (!stringBuffer#append ((!stringUtil#toString ((Obj.magic mappedToInput)))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "InputMapping::remove"))
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append ("Removed: "));
+            ignore ((!stringBuffer)#append (((!stringUtil)#toString ((Obj.magic input)))));
+            ignore ((!stringBuffer)#append (" == "));
+            ignore ((!stringBuffer)#append (((!stringUtil)#toString ((Obj.magic mappedToInput)))));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "InputMapping::remove"))
         end else begin
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append ("Not Deleted: "));
-            ignore (!stringBuffer#append ((!stringUtil#toString ((Obj.magic input)))));
-            ignore (!stringBuffer#append (" == "));
-            ignore (!stringBuffer#append ((!stringUtil#toString ((Obj.magic mappedToInput)))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "InputMapping::remove"))
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append ("Not Deleted: "));
+            ignore ((!stringBuffer)#append (((!stringUtil)#toString ((Obj.magic input)))));
+            ignore ((!stringBuffer)#append (" == "));
+            ignore ((!stringBuffer)#append (((!stringUtil)#toString ((Obj.magic mappedToInput)))));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "InputMapping::remove"))
         end
         end [@@warning "-20"]
     
@@ -113,8 +113,8 @@ class inputMapping () =
         let mappedToInput = Obj.repr mappedToInput in
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#getMappedInput ((Obj.magic input))) :> BasicArrayList.basicArrayList)) in ();
-        if (not (!list#contains ((Obj.magic mappedToInput)))) then begin
-            ignore (!list#add ((Obj.magic mappedToInput)));
+        if (not ((!list)#contains ((Obj.magic mappedToInput)))) then begin
+            ignore ((!list)#add ((Obj.magic mappedToInput)));
             ignore (mappedList#add ((Obj.magic mappedToInput)))
         end
         end [@@warning "-20"]

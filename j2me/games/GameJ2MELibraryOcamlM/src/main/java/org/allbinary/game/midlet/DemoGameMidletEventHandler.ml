@@ -32,7 +32,7 @@ class demoGameMidletEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let demoGameMidletEventListener : DemoGameMidletEventListener.demoGameMidletEventListener ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> DemoGameMidletEventListener.demoGameMidletEventListener)) in ();
-        ignore (!demoGameMidletEventListener#onDemoGameMidletEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!demoGameMidletEventListener)#onDemoGameMidletEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

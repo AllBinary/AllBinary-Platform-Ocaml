@@ -97,7 +97,7 @@ class uploadMediaSingleton () =
         begin
         if (hashMap#containsKey (mediaFileType)) then begin
             let mediaType : string ref = ref ((Obj.magic (hashMap#get (mediaFileType)))) in ();
-            if ((String.compare !mediaType (aMediaType)) == 0) then begin
+            if ((String.compare (!mediaType) (aMediaType)) == 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 raise (Java_return (Obj.repr (false)))
@@ -118,31 +118,31 @@ class uploadMediaSingleton () =
         readerFileTypesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         writerFileTypesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         let hashMap : java_hash_map ref = ref (((MediaData.toHashMap ()) :> java_hash_map)) in ();
-        let set : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
-        let mediaDataNameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !mediaDataNameArray)) in ();
+        let set : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
+        let mediaDataNameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!mediaDataNameArray))) in ();
         for index = 0 to !size - 1 do
             let mediaDataName : string ref = ref ((Obj.magic !mediaDataNameArray.(index))) in ();
-            let mediaData : MediaData.mediaData ref = ref (((Obj.magic (!hashMap#get (!mediaDataName))) :> MediaData.mediaData)) in ();
-            ignore (readerFileTypesHashMap#put ((!mediaData#getName ()), (!mediaData#getType ())))
+            let mediaData : MediaData.mediaData ref = ref (((Obj.magic ((!hashMap)#get (!mediaDataName))) :> MediaData.mediaData)) in ();
+            ignore (readerFileTypesHashMap#put (((!mediaData)#getName ()), ((!mediaData)#getType ())))
         done;
         let mediaIOUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "MediaIOUtil.getInstance" (Obj.repr ()))))) in ();
         let rESIZABLE_MEDIA : string ref = ref ((MediaTypeData.getInstance ())#rESIZABLE_MEDIA) in ();
-        let readerFileTypes : string array ref = ref (((Obj.magic !mediaIOUtil)#getReaderFormatNames ())) in ();
-        for index = 0 to (Array.length !readerFileTypes) - 1 do
+        let readerFileTypes : string array ref = ref (((Obj.magic (!mediaIOUtil))#getReaderFormatNames ())) in ();
+        for index = 0 to (Array.length (!readerFileTypes)) - 1 do
             ignore (readerFileTypesHashMap#put (!readerFileTypes.(index), !rESIZABLE_MEDIA))
         done;
-        let writerFileTypes : string array ref = ref (((Obj.magic !mediaIOUtil)#getWriterFormatNames ())) in ();
-        for index = 0 to (Array.length !writerFileTypes) - 1 do
+        let writerFileTypes : string array ref = ref (((Obj.magic (!mediaIOUtil))#getWriterFormatNames ())) in ();
+        for index = 0 to (Array.length (!writerFileTypes)) - 1 do
             ignore (writerFileTypesHashMap#put (!writerFileTypes.(index), !rESIZABLE_MEDIA))
         done;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Supported Media Readers: "));
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr readerFileTypesHashMap))));
-            ignore (!stringBuffer#append (" Writers: "));
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr writerFileTypesHashMap))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), commonStrings#cONSTRUCTOR))
+            ignore ((!stringBuffer)#append ("Supported Media Readers: "));
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr readerFileTypesHashMap))));
+            ignore ((!stringBuffer)#append (" Writers: "));
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr writerFileTypesHashMap))));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
   end [@@warning "-20"]

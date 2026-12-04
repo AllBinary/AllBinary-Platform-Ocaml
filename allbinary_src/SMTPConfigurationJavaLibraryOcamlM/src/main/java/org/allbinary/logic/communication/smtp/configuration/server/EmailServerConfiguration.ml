@@ -101,18 +101,40 @@ class emailServerConfiguration () =
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end;
         (self#setSmtpServer ((StringUtil.getInstance ())#eMPTY_STRING))
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_emailServerConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : emailServerConfiguration = Obj.magic jself in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
+        end;
+        (self#setAccountName ((Obj.magic (hashMap#get ((EmailServerConfigurationData.get_aCCOUNT ()))))));
+        (self#setPassword ((Obj.magic (hashMap#get ((EmailServerConfigurationData.get_pASSWORD ()))))));
+        (self#setSmtpServer ((Obj.magic (hashMap#get ((EmailServerConfigurationData.get_sERVER ()))))));
+        (self#log ());
+  ignore self [@@warning "-26-27"]
+let jinit_emailServerConfiguration_3 (jself : Obj.t) ((account : string), (password_arg : string), (server : string)) : unit =
+  let self : emailServerConfiguration = Obj.magic jself in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+            ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
+        end;
+        (self#setAccountName (account));
+        (self#setPassword (password_arg));
+        (self#setSmtpServer (server));
+        (self#log ());
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "EmailServerConfiguration" (fun arguments -> Obj.repr (new emailServerConfiguration (Obj.obj arguments)))
 let rec new_emailServerConfiguration_1 ((hashMap : java_hash_map)) =
   let self = new emailServerConfiguration () in
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
+            ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
         end;
         (self#setAccountName ((Obj.magic (hashMap#get ((EmailServerConfigurationData.get_aCCOUNT ()))))));
         (self#setPassword ((Obj.magic (hashMap#get ((EmailServerConfigurationData.get_pASSWORD ()))))));
@@ -123,7 +145,7 @@ and new_emailServerConfiguration_3 ((account : string), (password_arg : string),
   let self = new emailServerConfiguration () in
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
+            ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
         end;
         (self#setAccountName (account));
         (self#setPassword (password_arg));

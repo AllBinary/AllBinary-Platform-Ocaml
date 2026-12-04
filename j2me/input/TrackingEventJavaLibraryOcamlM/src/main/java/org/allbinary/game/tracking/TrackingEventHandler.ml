@@ -37,7 +37,7 @@ class trackingEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let trackingEventListenerInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic eventListenerInterface)))) in ();
-        ignore ((Obj.magic !trackingEventListenerInterface)#onMovement ((Obj.magic (Obj.magic eventObject))))
+        ignore ((Obj.magic (!trackingEventListenerInterface))#onMovement ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

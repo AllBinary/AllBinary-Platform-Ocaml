@@ -26,9 +26,9 @@ let getInstance : 'return. unit -> 'return = fun () ->
         begin
         let defaultComboBoxModel : Obj.t ref = ref ((Obj.repr (new DefaultComboBoxModel.defaultComboBoxModel ()))) in ();
         let keyArray : int array ref = ref ((KeySingletonFactory.getArray ())) in ();
-        for index = 0 to (Array.length !keyArray) - 1 do
+        for index = 0 to (Array.length (!keyArray)) - 1 do
             let keyAsString : string ref = ref ((KeyEvent.getKeyText (!keyArray.(index)))) in ();
-            ignore ((Obj.magic !defaultComboBoxModel)#addElement (!keyAsString))
+            ignore ((Obj.magic (!defaultComboBoxModel))#addElement (!keyAsString))
         done;
         (Obj.magic ((Obj.magic !defaultComboBoxModel)))
         end

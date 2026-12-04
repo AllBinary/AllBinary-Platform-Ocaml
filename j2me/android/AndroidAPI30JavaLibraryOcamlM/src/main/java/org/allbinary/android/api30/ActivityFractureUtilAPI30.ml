@@ -33,9 +33,9 @@ class activityFractureUtilAPI30 () =
         let activity = Obj.repr activity in
         begin
         let window : Obj.t ref = ref ((Obj.repr ((Obj.magic activity)#getWindow ()))) in ();
-        let windowInsetsController : Obj.t ref = ref ((Obj.repr (WindowCompat.getInsetsController ((Obj.magic !window), ((Obj.magic !window)#getDecorView ()))))) in ();
-        ignore ((Obj.magic !windowInsetsController)#hide (((WindowInsetsCompat.get_type_ ())#systemBars ())));
-        ignore ((Obj.magic !windowInsetsController)#setSystemBarsBehavior ((WindowInsetsControllerCompat.get_bEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE ())))
+        let windowInsetsController : Obj.t ref = ref ((Obj.repr (WindowCompat.getInsetsController ((Obj.magic !window), ((Obj.magic (!window))#getDecorView ()))))) in ();
+        ignore ((Obj.magic (!windowInsetsController))#hide (((WindowInsetsCompat.get_type_ ())#systemBars ())));
+        ignore ((Obj.magic (!windowInsetsController))#setSystemBarsBehavior ((WindowInsetsControllerCompat.get_bEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE ())))
         end [@@warning "-7-20"]
 
     initializer

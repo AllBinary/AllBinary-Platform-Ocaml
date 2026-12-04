@@ -50,9 +50,9 @@ let createPaintable : 'return. unit -> 'return = fun () ->
         with Java_return value -> Obj.obj value
 
 let () = java_register_static "AllBinaryGameLayer.createPaintable" (fun arguments -> Obj.repr (createPaintable (Obj.obj arguments)))
-class allBinaryGameLayer ((name : string), (layerInfo : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class allBinaryGameLayer ((name_arg : string), (layerInfo : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit AllBinaryLayer.allBinaryLayer (name, layerInfo, viewPosition) as super
+    inherit AllBinaryLayer.allBinaryLayer (name_arg, layerInfo, viewPosition_arg) as super
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
     method commonStrings = commonStrings
     method set_commonStrings value' = commonStrings <- value'
@@ -134,8 +134,8 @@ class allBinaryGameLayer ((name : string), (layerInfo : Rectangle.rectangle), (v
         let graphics = Obj.repr graphics in
         begin
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((self#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        let viewX : int ref = ref ((!viewPosition#getX ())) in ();
-        let viewY : int ref = ref ((!viewPosition#getY ())) in ();
+        let viewX : int ref = ref (((!viewPosition)#getX ())) in ();
+        let viewY : int ref = ref (((!viewPosition)#getY ())) in ();
         ignore (basicSetColorUtil#setBasicColorP ((Obj.magic graphics), rED));
         ignore ((Obj.magic graphics)#drawRect (!viewX, !viewY, (self#getWidth ()), (self#getHeight ())))
         end [@@warning "-7-20"]

@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 (* import org.allbinary.math.NoDecimalTrigTable *)
 
-class straightMultiProjectileWeaponPart ((animationInterface : Animation.animation), (sourceLayerInterface : AllBinaryLayer.allBinaryLayer), (weaponLayerCircularStaticPool_arg : WeaponLayerCircularPool.weaponLayerCircularPool), (total_arg : int), (weaponProperties : WeaponProperties.weaponProperties), (scoreableInterface : ScoreableInterface.scoreableInterface), (relativeRelationship : RelativeRelationship.relativeRelationship)) =
+class straightMultiProjectileWeaponPart ((animationInterface_arg : Animation.animation), (sourceLayerInterface : AllBinaryLayer.allBinaryLayer), (weaponLayerCircularStaticPool_arg : WeaponLayerCircularPool.weaponLayerCircularPool), (total_arg : int), (weaponProperties_arg : WeaponProperties.weaponProperties), (scoreableInterface_arg : ScoreableInterface.scoreableInterface), (relativeRelationship_arg : RelativeRelationship.relativeRelationship)) =
   object (self)
-    inherit BasicWeaponPart.basicWeaponPart (animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+    inherit BasicWeaponPart.basicWeaponPart (animationInterface_arg, sourceLayerInterface, weaponProperties_arg, scoreableInterface_arg, relativeRelationship_arg)
     val mutable weaponLayerCircularStaticPool : WeaponLayerCircularPool.weaponLayerCircularPool = (Obj.magic 0)
     method weaponLayerCircularStaticPool = weaponLayerCircularStaticPool
     method set_weaponLayerCircularStaticPool value' = weaponLayerCircularStaticPool <- value'
@@ -49,7 +49,7 @@ class straightMultiProjectileWeaponPart ((animationInterface : Animation.animati
         let scoreableInterface = Obj.repr scoreableInterface in
         begin
         let sourceLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let reducedWidth : int ref = ref (((((!sourceLayerInterface#getWidth ()) * 8) / 10))) in ();
+        let reducedWidth : int ref = ref ((((((!sourceLayerInterface)#getWidth ()) * 8) / 10))) in ();
         let halfWidth : int ref = ref (((!reducedWidth asr 1))) in ();
         let x : int ref = ref (((self#relativeRelationship)#getX ())) in ();
         let y : int ref = ref (((self#relativeRelationship)#getY ())) in ();

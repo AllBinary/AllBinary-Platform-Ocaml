@@ -39,7 +39,7 @@ class virtualKeyboardEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let virtualKeyboardEventListenerInterface : VirtualKeyboardEventListenerInterface.virtualKeyboardEventListenerInterface ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> VirtualKeyboardEventListenerInterface.virtualKeyboardEventListenerInterface)) in ();
-        ignore (!virtualKeyboardEventListenerInterface#onVirtualKeyboardEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!virtualKeyboardEventListenerInterface)#onVirtualKeyboardEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
     
 
@@ -48,7 +48,7 @@ class virtualKeyboardEventHandler () =
         (try
             ignore (Unix.sleepf (Float.of_int (120) /. 1000.0));
             ignore (self#fireEvent (sHOW_EVENT))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "open", e))
         end)
         end [@@warning "-7"]
@@ -59,7 +59,7 @@ class virtualKeyboardEventHandler () =
         (try
             ignore (Unix.sleepf (Float.of_int (120) /. 1000.0));
             ignore (self#fireEvent (hIDE_EVENT))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cLOSE, e))
         end)
         end [@@warning "-7"]

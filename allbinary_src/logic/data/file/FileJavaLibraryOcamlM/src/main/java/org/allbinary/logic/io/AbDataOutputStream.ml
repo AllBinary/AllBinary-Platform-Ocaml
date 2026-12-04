@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import java.io.DataOutputStream *)
 (* import java.io.OutputStream *)
 
-class abDataOutputStream (out) =
+class abDataOutputStream (out_arg) =
   object
-    inherit java_data_output_stream (Obj.magic (out))
+    inherit java_data_output_stream (Obj.magic (out_arg))
     
 
     initializer

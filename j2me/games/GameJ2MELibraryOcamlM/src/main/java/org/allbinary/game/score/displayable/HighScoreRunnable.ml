@@ -41,26 +41,26 @@ class highScoreRunnable (highScoresCanvas_arg) =
         (try
             let isHTML : bool ref = ref ((J2MEUtil.isHTML ())) in ();
             if (not !isHTML) then begin
-                while (not (Obj.magic (Obj.magic !highScoresCanvas_arg))#hasPainted) do
+                while (not (Obj.magic (Obj.magic (!highScoresCanvas_arg)))#hasPainted) do
                     ()
                 done;
-                ignore ((Obj.magic (Obj.magic !highScoresCanvas_arg))#set_hasPainted (false))
+                ignore ((Obj.magic (Obj.magic (!highScoresCanvas_arg)))#set_hasPainted (false))
             end;
             let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let systemWrapper : ABSystemWrapper.aBSystemWrapper ref = ref (((ABSystemWrapper.getInstance ()) :> ABSystemWrapper.aBSystemWrapper)) in ();
-            let currentTimeMillis : int ref = ref ((!systemWrapper#currentTimeMillis ())) in ();
-            ignore ((Obj.magic !logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append ("HighScoresCanvas - Request repaint to be sure: "))#appendlong (!currentTimeMillis)))), (Obj.magic self), !commonStrings#rUN));
-            ignore ((Obj.magic (Obj.magic !highScoresCanvas_arg))#repaintBehavior#onChangeRepaint ((Obj.magic !highScoresCanvas_arg)));
+            let currentTimeMillis : int ref = ref (((!systemWrapper)#currentTimeMillis ())) in ();
+            ignore ((Obj.magic (!logUtil))#putF ((java_string_of (Obj.repr (((!stringMaker)#append ("HighScoresCanvas - Request repaint to be sure: "))#appendlong (!currentTimeMillis)))), (Obj.magic self), (!commonStrings)#rUN));
+            ignore ((Obj.magic (Obj.magic (!highScoresCanvas_arg)))#repaintBehavior#onChangeRepaint ((Obj.magic !highScoresCanvas_arg)));
             if (not !isHTML) then begin
-                while (not (Obj.magic (Obj.magic !highScoresCanvas_arg))#hasPainted) do
+                while (not (Obj.magic (Obj.magic (!highScoresCanvas_arg)))#hasPainted) do
                     ()
                 done
             end;
-            ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-            ignore ((Obj.magic !logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append ("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: "))#appendlong (!currentTimeMillis)))), (Obj.magic self), !commonStrings#rUN));
-            ignore ((Obj.magic !highScoresCanvas_arg)#executeUpdate ())
-        with e -> begin
-            ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
+            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+            ignore ((Obj.magic (!logUtil))#putF ((java_string_of (Obj.repr (((!stringMaker)#append ("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: "))#appendlong (!currentTimeMillis)))), (Obj.magic self), (!commonStrings)#rUN));
+            ignore ((Obj.magic (!highScoresCanvas_arg))#executeUpdate ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
         end)
         end [@@warning "-7"]
 

@@ -22,7 +22,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class cssPropertyView ((name : string)) =
+let jskip_cssPropertyView : bool ref = ref false
+class cssPropertyView () =
   object
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
     method commonStrings = commonStrings
@@ -49,13 +50,39 @@ class cssPropertyView ((name : string)) =
 
     initializer
       begin
+        let jskip = !jskip_cssPropertyView in jskip_cssPropertyView := false;
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         ();
-        cssProperty <- (new CssProperty.cssProperty (name))
+        if not jskip then begin ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_cssPropertyView_1_String (jself : Obj.t) ((name : string)) : unit =
+  let self : cssPropertyView = Obj.magic jself in
+        self#set_cssProperty ((CssProperty.new_cssProperty_1_String (name)));
+  ignore self [@@warning "-26-27-32"]
+let jinit_cssPropertyView_1_Node (jself : Obj.t) (node) : unit =
+  let self : cssPropertyView = Obj.magic jself in
+        self#set_cssProperty ((CssProperty.new_cssProperty_1_Node (node)));
+  ignore self [@@warning "-26-27-32"]
+let jinit_cssPropertyView_1_CssProperty (jself : Obj.t) ((cssProperty_arg : CssProperty.cssProperty)) : unit =
+  let self : cssPropertyView = Obj.magic jself in
+        self#set_cssProperty (cssProperty_arg);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CssPropertyView" (fun arguments -> Obj.repr (new cssPropertyView (Obj.obj arguments)))
+let new_cssPropertyView_1_String ((name : string)) =
+  let self = new cssPropertyView () in
+        self#set_cssProperty ((CssProperty.new_cssProperty_1_String (name)));
+  self [@@warning "-26-27"]
+let new_cssPropertyView_1_Node (node) =
+  let self = new cssPropertyView () in
+        self#set_cssProperty ((CssProperty.new_cssProperty_1_Node (node)));
+  self [@@warning "-26-27"]
+let new_cssPropertyView_1_CssProperty ((cssProperty_arg : CssProperty.cssProperty)) =
+  let self = new cssPropertyView () in
+        self#set_cssProperty (cssProperty_arg);
+  self [@@warning "-26-27"]
 
 

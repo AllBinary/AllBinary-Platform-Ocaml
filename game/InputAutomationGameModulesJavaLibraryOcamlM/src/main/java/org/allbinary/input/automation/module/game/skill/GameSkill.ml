@@ -117,15 +117,15 @@ class gameSkill ((gameSkillType_arg : GameSkillType.gameSkillType), (extra_arg :
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (gAME_SKILL_LABEL));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getGameSkillType ())))));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append (eXTRA_LABEL));
-        ignore (!stringBuffer#append ((self#getExtra ())));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append (tIME_LABEL));
-        ignore (!stringBuffer#appendlong ((self#getTime ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (gAME_SKILL_LABEL));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#getGameSkillType ())))));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append (eXTRA_LABEL));
+        ignore ((!stringBuffer)#append ((self#getExtra ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append (tIME_LABEL));
+        ignore ((!stringBuffer)#appendlong ((self#getTime ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

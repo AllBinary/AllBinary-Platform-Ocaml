@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil *)
 (* import org.allbinary.logic.math.PrimitiveIntUtil *)
 
-class colorCompositeSpriteIndexedAnimationFactory (image, (basicColorArray_arg : BasicColor.basicColor array), (width : int), (height : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class colorCompositeSpriteIndexedAnimationFactory (image_arg, (basicColorArray_arg : BasicColor.basicColor array), (width : int), (height : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory_arg)
     val mutable animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil.animationFactorySpriteScaleUtil = (Obj.magic 0)
     method animationFactorySpriteScaleUtil = animationFactorySpriteScaleUtil
     method set_animationFactorySpriteScaleUtil value' = animationFactorySpriteScaleUtil <- value'

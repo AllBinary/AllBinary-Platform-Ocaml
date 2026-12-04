@@ -39,7 +39,7 @@ let getImage : 'any1 'return. 'any1 * int * int -> 'return = fun (paintableInter
         let paintableInterface = Obj.repr paintableInterface in
         begin
         let image : Obj.t ref = ref ((Obj.repr ((GameFeatureImageCacheFactory.getInstance ())#get ((java_get_class (Obj.repr instance)), width, height)))) in ();
-        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !image)#getGraphics ()))) in ();
+        let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!image))#getGraphics ()))) in ();
         ignore ((Obj.magic paintableInterface)#paint ((Obj.magic !graphics)));
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-20"]

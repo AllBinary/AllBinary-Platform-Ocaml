@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 let tIME : int = ((SmallIntegerSingletonFactory.getInstance ())#getAt (1))
 let get_tIME () = tIME
 let () = java_register_static "TimedFireAI.get_tIME" (fun _ -> Obj.repr (get_tIME ()))
-class timedFireAI ((delay_arg : int), (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class timedFireAI ((delay_arg : int), (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput) as super
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg) as super
     val mutable maxFireDelayTimeHelper : TimeDelayHelper.timeDelayHelper = (Obj.magic 0)
     method maxFireDelayTimeHelper = maxFireDelayTimeHelper
     method set_maxFireDelayTimeHelper value' = maxFireDelayTimeHelper <- value'
@@ -44,7 +44,7 @@ class timedFireAI ((delay_arg : int), (ownerLayerInterface : AllBinaryLayer.allB
     method processAI : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
         let timeFiredInterface : TimeFiredInterface.timeFiredInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> TimeFiredInterface.timeFiredInterface)) in ();
-        if ((maxFireDelayTimeHelper#isTime ((GameTickTimeDelayHelperFactory.getInstance ())#startTime)) && (((!timeFiredInterface#getLastFireTime ()) + maxFireDelayTimeHelper#delay) < (maxFireDelayTimeHelper#getStartTime ()))) then begin
+        if ((maxFireDelayTimeHelper#isTime ((GameTickTimeDelayHelperFactory.getInstance ())#startTime)) && ((((!timeFiredInterface)#getLastFireTime ()) + maxFireDelayTimeHelper#delay) < (maxFireDelayTimeHelper#getStartTime ()))) then begin
             ignore (super#processKeyAI ((Obj.magic (java_call_static "Canvas.get_kEY_NUM1" (Obj.repr ())))));
             maxFireDelayTimeHelper#set_delay (delay)
         end

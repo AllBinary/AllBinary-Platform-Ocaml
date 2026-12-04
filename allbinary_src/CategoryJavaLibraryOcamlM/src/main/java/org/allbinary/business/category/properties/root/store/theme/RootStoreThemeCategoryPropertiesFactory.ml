@@ -28,6 +28,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_rootStoreThemeCategoryPropertiesFactory : bool ref = ref false
 class rootStoreThemeCategoryPropertiesFactory ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -46,10 +47,10 @@ class rootStoreThemeCategoryPropertiesFactory ((transformInfoInterface : Transfo
         begin
         (try
             (Obj.magic ((Obj.magic categoryPropertiesInterface)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -57,13 +58,46 @@ class rootStoreThemeCategoryPropertiesFactory ((transformInfoInterface : Transfo
 
     initializer
       begin
+        let jskip = !jskip_rootStoreThemeCategoryPropertiesFactory in jskip_rootStoreThemeCategoryPropertiesFactory := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
+        if not jskip then begin ();
         categoryPropertiesInterface <- (Obj.magic (new RootStoreThemeCategoryProperties.rootStoreThemeCategoryProperties (transformInfoInterface)))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), (abPath : AbPath.abPath)) : unit =
+  let self : rootStoreThemeCategoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (RootStoreThemeCategoryProperties.new_rootStoreThemeCategoryProperties_2_TransformInfoInterface_AbPath (Obj.magic (transformInfoInterface, abPath)))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_Node (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), node) : unit =
+  let self : rootStoreThemeCategoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (RootStoreThemeCategoryProperties.new_rootStoreThemeCategoryProperties_2_TransformInfoInterface_Node (Obj.magic (transformInfoInterface, node)))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_HashMap (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), (categoryPropertiesHashMap : java_hash_map)) : unit =
+  let self : rootStoreThemeCategoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (RootStoreThemeCategoryProperties.new_rootStoreThemeCategoryProperties_2_TransformInfoInterface_HashMap (Obj.magic (transformInfoInterface, categoryPropertiesHashMap)))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "RootStoreThemeCategoryPropertiesFactory" (fun arguments -> Obj.repr (new rootStoreThemeCategoryPropertiesFactory (Obj.obj arguments)))
+let new_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_AbPath jarguments =
+  jskip_rootStoreThemeCategoryPropertiesFactory := true;
+  let self = new rootStoreThemeCategoryPropertiesFactory ((Obj.magic 0)) in
+  jinit_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreThemeCategoryPropertiesFactory:2_TransformInfoInterface_AbPath" (fun arguments -> Obj.repr (new_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (Obj.obj arguments)))
+let new_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_Node jarguments =
+  jskip_rootStoreThemeCategoryPropertiesFactory := true;
+  let self = new rootStoreThemeCategoryPropertiesFactory ((Obj.magic 0)) in
+  jinit_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_Node (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreThemeCategoryPropertiesFactory:2_TransformInfoInterface_Node" (fun arguments -> Obj.repr (new_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_Node (Obj.obj arguments)))
+let new_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_HashMap jarguments =
+  jskip_rootStoreThemeCategoryPropertiesFactory := true;
+  let self = new rootStoreThemeCategoryPropertiesFactory ((Obj.magic 0)) in
+  jinit_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_HashMap (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreThemeCategoryPropertiesFactory:2_TransformInfoInterface_HashMap" (fun arguments -> Obj.repr (new_rootStoreThemeCategoryPropertiesFactory_2_TransformInfoInterface_HashMap (Obj.obj arguments)))
 
 

@@ -29,7 +29,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
 
-class userConfigurationView (node) =
+let jskip_userConfigurationView : bool ref = ref false
+class userConfigurationView () =
   object
     val mutable userConfigurationInterface : UserConfigurationInterface.userConfigurationInterface = (Obj.magic 0)
     method userConfigurationInterface = userConfigurationInterface
@@ -48,34 +49,63 @@ class userConfigurationView (node) =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((UserConfigurationData.get_nAME ()))))) in ();
-        let userEmailConfigurationView : UserEmailConfigurationView.userEmailConfigurationView ref = ref (((new UserEmailConfigurationView.userEmailConfigurationView ((userConfigurationInterface#getUserEmailConfigurationInterface ()))) :> UserEmailConfigurationView.userEmailConfigurationView)) in ();
-        ignore ((Obj.magic !node)#appendChild ((!userEmailConfigurationView#toXmlNode ((Obj.magic document)))));
-        let timeCreatedView : TimeCreatedView.timeCreatedView ref = ref (((new TimeCreatedView.timeCreatedView ((userConfigurationInterface#getTimeCreated ()))) :> TimeCreatedView.timeCreatedView)) in ();
-        ignore ((Obj.magic !node)#appendChild ((!timeCreatedView#toXmlNode ((Obj.magic document)))));
-        let timeLastModifiedView : TimeLastModifiedView.timeLastModifiedView ref = ref (((new TimeLastModifiedView.timeLastModifiedView ((userConfigurationInterface#getTimeLastModified ()))) :> TimeLastModifiedView.timeLastModifiedView)) in ();
-        ignore ((Obj.magic !node)#appendChild ((!timeLastModifiedView#toXmlNode ((Obj.magic document)))));
+        let userEmailConfigurationView : UserEmailConfigurationView.userEmailConfigurationView ref = ref (((UserEmailConfigurationView.new_userEmailConfigurationView_1_Node ((userConfigurationInterface#getUserEmailConfigurationInterface ()))) :> UserEmailConfigurationView.userEmailConfigurationView)) in ();
+        ignore ((Obj.magic (!node))#appendChild (((!userEmailConfigurationView)#toXmlNode ((Obj.magic document)))));
+        let timeCreatedView : TimeCreatedView.timeCreatedView ref = ref (((TimeCreatedView.new_timeCreatedView_1_TimeCreated ((userConfigurationInterface#getTimeCreated ()))) :> TimeCreatedView.timeCreatedView)) in ();
+        ignore ((Obj.magic (!node))#appendChild (((!timeCreatedView)#toXmlNode ((Obj.magic document)))));
+        let timeLastModifiedView : TimeLastModifiedView.timeLastModifiedView ref = ref (((TimeLastModifiedView.new_timeLastModifiedView_1_TimeLastModified ((userConfigurationInterface#getTimeLastModified ()))) :> TimeLastModifiedView.timeLastModifiedView)) in ();
+        ignore ((Obj.magic (!node))#appendChild (((!timeLastModifiedView)#toXmlNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 
     initializer
       begin
+        let jskip = !jskip_userConfigurationView in jskip_userConfigurationView := false;
         ();
         ();
-        userConfigurationInterface <- (Obj.magic (new UserConfiguration.userConfiguration ()));
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
-        let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((UserEmailConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
-        let userEmailConfigurationView : UserEmailConfigurationView.userEmailConfigurationView ref = ref (((new UserEmailConfigurationView.userEmailConfigurationView ((Obj.magic !emailConfigurationNode))) :> UserEmailConfigurationView.userEmailConfigurationView)) in ();
-        let userEmailConfigurationInterface : UserEmailConfigurationInterface.userEmailConfigurationInterface ref = ref (((Obj.magic (!userEmailConfigurationView#getEmailConfigurationInterface ())) :> UserEmailConfigurationInterface.userEmailConfigurationInterface)) in ();
-        ignore (userConfigurationInterface#setUserEmailConfigurationInterface (!userEmailConfigurationInterface));
-        let timeCreatedNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#tIMECREATED, (Obj.magic !childNodeList))))) in ();
-        let timeCreatedView : TimeCreatedView.timeCreatedView ref = ref (((new TimeCreatedView.timeCreatedView ((Obj.magic !timeCreatedNode))) :> TimeCreatedView.timeCreatedView)) in ();
-        ignore (userConfigurationInterface#setTimeCreated ((!timeCreatedView#getTimeCreated ())));
-        let timeLastModifiedNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#lASTMODIFIED, (Obj.magic !childNodeList))))) in ();
-        let timeLastModifiedView : TimeLastModifiedView.timeLastModifiedView ref = ref (((new TimeLastModifiedView.timeLastModifiedView ((Obj.magic !timeLastModifiedNode))) :> TimeLastModifiedView.timeLastModifiedView)) in ();
-        ignore (userConfigurationInterface#setTimeLastModified ((!timeLastModifiedView#getTimeLastModified ())))
+        if not jskip then begin ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_userConfigurationView_1_Node (jself : Obj.t) (node) : unit =
+  let self : userConfigurationView = Obj.magic jself in
+        self#set_userConfigurationInterface ((Obj.magic (new UserConfiguration.userConfiguration ())));
+        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((UserEmailConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
+        let userEmailConfigurationView : UserEmailConfigurationView.userEmailConfigurationView ref = ref (((UserEmailConfigurationView.new_userEmailConfigurationView_1_Node ((Obj.magic !emailConfigurationNode))) :> UserEmailConfigurationView.userEmailConfigurationView)) in ();
+        let userEmailConfigurationInterface : UserEmailConfigurationInterface.userEmailConfigurationInterface ref = ref (((Obj.magic ((!userEmailConfigurationView)#getEmailConfigurationInterface ())) :> UserEmailConfigurationInterface.userEmailConfigurationInterface)) in ();
+        ignore (self#userConfigurationInterface#setUserEmailConfigurationInterface (!userEmailConfigurationInterface));
+        let timeCreatedNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#tIMECREATED, (Obj.magic !childNodeList))))) in ();
+        let timeCreatedView : TimeCreatedView.timeCreatedView ref = ref (((TimeCreatedView.new_timeCreatedView_1_Node ((Obj.magic !timeCreatedNode))) :> TimeCreatedView.timeCreatedView)) in ();
+        ignore (self#userConfigurationInterface#setTimeCreated (((!timeCreatedView)#getTimeCreated ())));
+        let timeLastModifiedNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#lASTMODIFIED, (Obj.magic !childNodeList))))) in ();
+        let timeLastModifiedView : TimeLastModifiedView.timeLastModifiedView ref = ref (((TimeLastModifiedView.new_timeLastModifiedView_1_Node ((Obj.magic !timeLastModifiedNode))) :> TimeLastModifiedView.timeLastModifiedView)) in ();
+        ignore (self#userConfigurationInterface#setTimeLastModified (((!timeLastModifiedView)#getTimeLastModified ())));
+  ignore self [@@warning "-26-27-32"]
+let jinit_userConfigurationView_1_UserConfigurationInterface (jself : Obj.t) ((userConfigurationInterface_arg : UserConfigurationInterface.userConfigurationInterface)) : unit =
+  let self : userConfigurationView = Obj.magic jself in
+        self#set_userConfigurationInterface (userConfigurationInterface_arg);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "UserConfigurationView" (fun arguments -> Obj.repr (new userConfigurationView (Obj.obj arguments)))
+let new_userConfigurationView_1_Node (node) =
+  let self = new userConfigurationView () in
+        self#set_userConfigurationInterface ((Obj.magic (new UserConfiguration.userConfiguration ())));
+        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((UserEmailConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
+        let userEmailConfigurationView : UserEmailConfigurationView.userEmailConfigurationView ref = ref (((UserEmailConfigurationView.new_userEmailConfigurationView_1_Node ((Obj.magic !emailConfigurationNode))) :> UserEmailConfigurationView.userEmailConfigurationView)) in ();
+        let userEmailConfigurationInterface : UserEmailConfigurationInterface.userEmailConfigurationInterface ref = ref (((Obj.magic ((!userEmailConfigurationView)#getEmailConfigurationInterface ())) :> UserEmailConfigurationInterface.userEmailConfigurationInterface)) in ();
+        ignore (self#userConfigurationInterface#setUserEmailConfigurationInterface (!userEmailConfigurationInterface));
+        let timeCreatedNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#tIMECREATED, (Obj.magic !childNodeList))))) in ();
+        let timeCreatedView : TimeCreatedView.timeCreatedView ref = ref (((TimeCreatedView.new_timeCreatedView_1_Node ((Obj.magic !timeCreatedNode))) :> TimeCreatedView.timeCreatedView)) in ();
+        ignore (self#userConfigurationInterface#setTimeCreated (((!timeCreatedView)#getTimeCreated ())));
+        let timeLastModifiedNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#lASTMODIFIED, (Obj.magic !childNodeList))))) in ();
+        let timeLastModifiedView : TimeLastModifiedView.timeLastModifiedView ref = ref (((TimeLastModifiedView.new_timeLastModifiedView_1_Node ((Obj.magic !timeLastModifiedNode))) :> TimeLastModifiedView.timeLastModifiedView)) in ();
+        ignore (self#userConfigurationInterface#setTimeLastModified (((!timeLastModifiedView)#getTimeLastModified ())));
+  self [@@warning "-26-27"]
+let new_userConfigurationView_1_UserConfigurationInterface ((userConfigurationInterface_arg : UserConfigurationInterface.userConfigurationInterface)) =
+  let self = new userConfigurationView () in
+        self#set_userConfigurationInterface (userConfigurationInterface_arg);
+  self [@@warning "-26-27"]
 
 

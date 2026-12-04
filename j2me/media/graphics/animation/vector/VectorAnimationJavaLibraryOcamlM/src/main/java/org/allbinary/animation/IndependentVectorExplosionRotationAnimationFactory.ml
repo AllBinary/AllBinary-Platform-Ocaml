@@ -53,7 +53,7 @@ class independentVectorExplosionRotationAnimationFactory ((vectorInfo_arg : Vect
         let frame : int ref = ref (0) in ();
         if ((Obj.magic animationInterface) != (Obj.magic 0)) then begin
             let rotationAnimationInterface : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic (Obj.magic animationInterface)) :> IndexedAnimation.indexedAnimation)) in ();
-            frame := (!rotationAnimationInterface#getFrame ())
+            frame := ((!rotationAnimationInterface)#getFrame ())
         end;
         let points : int array array array ref = ref ((vectorExplosionGenerator#getInstance (framePoints.(!frame), 6, vectorExplosionGenerator#rOTATION))) in ();
         (Obj.magic ((vectorAnimationFactoryInterface#getInstance (!points, basicColor))))

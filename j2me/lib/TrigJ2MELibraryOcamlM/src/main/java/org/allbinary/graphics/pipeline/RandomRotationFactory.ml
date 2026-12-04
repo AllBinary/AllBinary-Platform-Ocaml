@@ -35,9 +35,9 @@ class randomRotationFactory () =
         let vector = Obj.repr vector in
         begin
         let graphicsPipe : BasicGraphicsPipeline.basicGraphicsPipeline ref = ref (((new BasicGraphicsPipeline.basicGraphicsPipeline ((Obj.magic vector))) :> BasicGraphicsPipeline.basicGraphicsPipeline)) in ();
-        ignore (!graphicsPipe#createMatrix ());
-        ignore (!graphicsPipe#rotateToAngle ((angleFactory#getAt ((self#getNextRandomAngle (howMuch))))));
-        (Obj.magic ((!graphicsPipe#getMatrix ())))
+        ignore ((!graphicsPipe)#createMatrix ());
+        ignore ((!graphicsPipe)#rotateToAngle ((angleFactory#getAt ((self#getNextRandomAngle (howMuch))))));
+        (Obj.magic (((!graphicsPipe)#getMatrix ())))
         end [@@warning "-20"]
     
 

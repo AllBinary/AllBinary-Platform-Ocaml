@@ -64,21 +64,21 @@ class licenseInitInfoUtil () =
         let initData = Obj.repr initData in
         begin
         if (filePath = stringUtil#eMPTY_STRING) then begin
-            filePath <- (java_string_of (Obj.repr ((URLGLOBALS.getMainPath ()))) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))
+            filePath <- ((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))
         end;
         (try
             let tsUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))))) in ();
             let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstance (filePath, iNITFILENAME)) :> AbDataOutputStream.abDataOutputStream)) in ();
-            let licenseIdCrypted : int array ref = ref (((Obj.magic !tsUtil)#getByteArray (((new WeakCrypt.weakCrypt (1))#encrypt (((Obj.magic initData)#getLicenseId ())))))) in ();
-            ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!licenseIdCrypted))));
+            let licenseIdCrypted : int array ref = ref (((Obj.magic (!tsUtil))#getByteArray (((new WeakCrypt.weakCrypt (1))#encrypt (((Obj.magic initData)#getLicenseId ())))))) in ();
+            ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!licenseIdCrypted))));
             let numberOfLicenseServers : int ref = ref (((Obj.magic initData)#getNumberOfServers ())) in ();
-            ignore (!dataOutputStream#writeInt (!numberOfLicenseServers));
+            ignore ((!dataOutputStream)#writeInt (!numberOfLicenseServers));
             let licenseServerCrypted : int array ref = ref ((Obj.magic 0)) in ();
             for index = 0 to !numberOfLicenseServers - 1 do
-                licenseServerCrypted := ((Obj.magic !tsUtil)#getByteArray (((new WeakCrypt.weakCrypt (3))#encrypt (((Obj.magic initData)#getServer (index))))));
-                ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!licenseServerCrypted))))
+                licenseServerCrypted := ((Obj.magic (!tsUtil))#getByteArray (((new WeakCrypt.weakCrypt (3))#encrypt (((Obj.magic initData)#getServer (index))))));
+                ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!licenseServerCrypted))))
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (("Command Failed: " ^ iNITFILENAME), (Obj.magic self), "write", e));
             ignore ((Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ())))#delete (filePath, iNITFILENAME));
             raise e
@@ -97,35 +97,35 @@ class licenseInitInfoUtil () =
         begin
         let mETHOD_NAME : string ref = ref ("readAgain") in ();
         if (filePath = stringUtil#eMPTY_STRING) then begin
-            filePath <- (java_string_of (Obj.repr ((URLGLOBALS.getMainPath ()))) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))
+            filePath <- ((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))
         end;
         (try
             ignore ((Obj.magic logUtil)#putF (("LicenseInitInfo File: " ^ iNITFILENAME), (Obj.magic self), !mETHOD_NAME));
             let fileStreamFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))) in ();
-            let iFile : Obj.t ref = ref ((Obj.repr ((Obj.magic !fileStreamFactory)#getFileInputStreamInstance (filePath, iNITFILENAME)))) in ();
+            let iFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (!fileStreamFactory))#getFileInputStreamInstance (filePath, iNITFILENAME)))) in ();
             if ((Obj.magic !iFile) != (Obj.magic 0)) then begin
                 let iData : AbDataInputStream.abDataInputStream ref = ref (((new AbDataInputStream.abDataInputStream ((Obj.magic !iFile))) :> AbDataInputStream.abDataInputStream)) in ();
                 let initInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))) in ();
-                let decodedByteArray : int array ref = ref ((DatabaseEncoder.decode ((!iData#readUTF ())))) in ();
+                let decodedByteArray : int array ref = ref ((DatabaseEncoder.decode (((!iData)#readUTF ())))) in ();
                 let licenseIdDecoded : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (!decodedByteArray))))) in ();
-                ignore ((Obj.magic !initInfo)#setLicenseId (((new WeakCrypt.weakCrypt (1))#decrypt (!licenseIdDecoded))));
-                let numberOfLicenseServers : int ref = ref ((!iData#readInt ())) in ();
+                ignore ((Obj.magic (!initInfo))#setLicenseId (((new WeakCrypt.weakCrypt (1))#decrypt (!licenseIdDecoded))));
+                let numberOfLicenseServers : int ref = ref (((!iData)#readInt ())) in ();
                 let nEXT_FILE : string ref = ref ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#nEXT))#append (" License Server From File: "))))) in ();
                 let licenseServerDecoded : string ref = ref ("") in ();
                 for index = 0 to !numberOfLicenseServers - 1 do
-                    decodedByteArray := (DatabaseEncoder.decode ((!iData#readUTF ())));
+                    decodedByteArray := (DatabaseEncoder.decode (((!iData)#readUTF ())));
                     licenseServerDecoded := (Obj.obj (java_new "String" (Obj.repr (!decodedByteArray))));
-                    ignore ((Obj.magic !initInfo)#setServer (((new WeakCrypt.weakCrypt (3))#decrypt (!licenseServerDecoded)), index));
-                    ignore ((Obj.magic logUtil)#putF ((!nEXT_FILE ^ java_string_of (Obj.repr (((Obj.magic !initInfo)#getServer (index))))), (Obj.magic self), !mETHOD_NAME))
+                    ignore ((Obj.magic (!initInfo))#setServer (((new WeakCrypt.weakCrypt (3))#decrypt (!licenseServerDecoded)), index));
+                    ignore ((Obj.magic logUtil)#putF ((!nEXT_FILE ^ java_string_of (Obj.repr (((Obj.magic (!initInfo))#getServer (index))))), (Obj.magic self), !mETHOD_NAME))
                 done;
                 raise (Java_return (Obj.repr ((Obj.magic !initInfo))))
             end else begin
                 raise (Failure (("Could Not Load License InitInfo: " ^ iNITFILENAME)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (try
                 ignore ((Obj.magic logUtil)#put (("Command Failed: " ^ iNITFILENAME), (Obj.magic self), !mETHOD_NAME, e))
-            with e2 -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e2 -> begin
                 ignore ((Obj.magic logUtil)#put (("LicenseInitInfo Read Retry: " ^ iNITFILENAME), (Obj.magic self), "readAgain()", e2))
             end);
             raise (Failure (("LicenseInitInfo Read Error: " ^ iNITFILENAME)))

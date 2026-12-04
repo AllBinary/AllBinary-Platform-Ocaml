@@ -94,7 +94,7 @@ class startIntermissionPaintable ((gameCanvas_arg : AllBinaryGameCanvas.allBinar
         let graphics = Obj.repr graphics in
         begin
         let font_arg : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeightP <- ((Obj.magic !font_arg)#getHeight ());
+        fontHeightP <- ((Obj.magic (!font_arg))#getHeight ());
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     
@@ -113,7 +113,7 @@ class startIntermissionPaintable ((gameCanvas_arg : AllBinaryGameCanvas.allBinar
                 lastWidth.(index) <- (((((Obj.magic graphics)#getFont ())#stringWidth (stringArray.(index))) asr 1))
             end;
             beginWidth := lastWidth.(index);
-            ignore ((Obj.magic graphics)#drawString (stringArray.(index), ((!displayInfo#getLastHalfWidth ()) - !beginWidth), ((!displayInfo#getLastHalfHeight ()) - lineYOffsetArray.(index)), anchor))
+            ignore ((Obj.magic graphics)#drawString (stringArray.(index), (((!displayInfo)#getLastHalfWidth ()) - !beginWidth), (((!displayInfo)#getLastHalfHeight ()) - lineYOffsetArray.(index)), anchor))
         done;
         hasChanged <- false;
         ignore ((Obj.magic fontDebugFactory)#setFont ((Obj.magic !existingFont), (Obj.magic graphics)))

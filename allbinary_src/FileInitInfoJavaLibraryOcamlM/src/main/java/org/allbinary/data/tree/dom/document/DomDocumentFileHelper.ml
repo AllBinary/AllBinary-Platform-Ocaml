@@ -34,7 +34,7 @@ let createDocument : 'any1 'return. 'any1 -> 'return = fun (xmlFile) ->
         begin
         (try
             (Obj.magic ((DomDocumentHelper.create_j1 ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic xmlFile)))))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -48,7 +48,7 @@ and save : 'any1 'any2. 'any1 * 'any2 -> unit = fun (file, document) ->
             ignore ((StreamUtil.getInstance ())#close (!dataOutputStream))
         ) (fun () -> (try
             let copyTransformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-            let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !copyTransformerFactory)#newTransformer ()))) in ();
+            let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!copyTransformerFactory))#newTransformer ()))) in ();
             let domSource : Obj.t ref = ref ((Obj.repr (new DOMSource.dOMSource ((Obj.magic document))))) in ();
             if ((Obj.magic file)#isFile ()) then begin
                 ignore ((Obj.magic file)#delete ())
@@ -56,9 +56,9 @@ and save : 'any1 'any2. 'any1 * 'any2 -> unit = fun (file, document) ->
             ignore ((Obj.magic file)#createNewFile ());
             dataOutputStream := ((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic file)));
             let streamResult : Obj.t ref = ref ((Obj.repr (new StreamResult.streamResult (!dataOutputStream)))) in ();
-            ignore ((Obj.magic !copyTransformer)#transform ((Obj.magic !domSource), (Obj.magic !streamResult)));
-            ignore (!dataOutputStream#flush ())
-        with e -> begin
+            ignore ((Obj.magic (!copyTransformer))#transform ((Obj.magic !domSource), (Obj.magic !streamResult)));
+            ignore ((!dataOutputStream)#flush ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end))
         end [@@warning "-20"]

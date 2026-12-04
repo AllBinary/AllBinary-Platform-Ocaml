@@ -46,16 +46,16 @@ class damageUtil () =
         let collidableInterfaceCompositeInterface = Obj.repr collidableInterfaceCompositeInterface in
         begin
         let collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref (((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
-        let damage : int ref = ref ((!collidableDestroyableDamageableLayer#getDamage (0))) in ();
+        let damage : int ref = ref (((!collidableDestroyableDamageableLayer)#getDamage (0))) in ();
         if (!damage > 20000) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Collision "));
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic collidableInterfaceCompositeInterface1)))));
-            ignore (!stringBuffer#append (" with: "));
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic collidableInterfaceCompositeInterface)))));
-            ignore (!stringBuffer#append (" damage: "));
-            ignore (!stringBuffer#appendint (!damage));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic collidableInterfaceCompositeInterface1), cOLLIDE))
+            ignore ((!stringBuffer)#append ("Collision "));
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic collidableInterfaceCompositeInterface1)))));
+            ignore ((!stringBuffer)#append (" with: "));
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic collidableInterfaceCompositeInterface)))));
+            ignore ((!stringBuffer)#append (" damage: "));
+            ignore ((!stringBuffer)#appendint (!damage));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic collidableInterfaceCompositeInterface1), cOLLIDE))
         end
         end [@@warning "-20"]
 

@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.ForcedLogUtil *)
 (* import org.allbinary.logic.math.PrimitiveIntUtil *)
 
-class allBinarySpriteRotationAnimationFactory (image, (sequenceArray : int array), (width : int), (height : int), (dx : int), (dy : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class allBinarySpriteRotationAnimationFactory (image_arg, (sequenceArray_arg : int array), (width : int), (height : int), (dx : int), (dy : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, sequenceArray_arg, width, height, dx, dy, animationBehaviorFactory_arg)
     val mutable animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil.animationFactorySpriteScaleUtil = (Obj.magic 0)
     method animationFactorySpriteScaleUtil = animationFactorySpriteScaleUtil
     method set_animationFactorySpriteScaleUtil value' = animationFactorySpriteScaleUtil <- value'
@@ -55,7 +55,7 @@ class allBinarySpriteRotationAnimationFactory (image, (sequenceArray : int array
         try
         begin
         let sprite : Obj.t ref = ref ((Obj.repr (animationFactorySpriteScaleUtil#createImage ((self#getImage ()), (self#animationFactoryInitializationVisitor)#width, (self#animationFactoryInitializationVisitor)#height, (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight)))) in ();
-        if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
+        if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             raise (Java_return (Obj.repr ((new AllBinaryAdjustedSpriteRotationAnimation.allBinaryAdjustedSpriteRotationAnimation ((Obj.magic !sprite), (self#getImage ()), (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
             raise (Java_return (Obj.repr ((new AllBinarySpriteRotationAnimation.allBinarySpriteRotationAnimation ((Obj.magic !sprite), (self#getImage ()), ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
@@ -74,7 +74,7 @@ class allBinarySpriteRotationAnimationFactory (image, (sequenceArray : int array
         animationFactorySpriteScaleUtil <- ((AnimationFactorySpriteScaleUtil.getInstance ()) :> AnimationFactorySpriteScaleUtil.animationFactorySpriteScaleUtil);
         ();
         (* super(...) is the inherit clause *) ();
-        if ((Obj.repr animationBehaviorFactory) == (Obj.repr (AnimationBehaviorFactory.getInstance ()))) then begin
+        if ((Obj.repr animationBehaviorFactory_arg) == (Obj.repr (AnimationBehaviorFactory.getInstance ()))) then begin
             ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", (Obj.magic self)))
         end
       end
@@ -86,7 +86,7 @@ let rec createWHDY : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return =
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let spriteRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinarySpriteRotationAnimationFactory ((Obj.magic image), (PrimitiveIntUtil.getArrayInstance ()), ((((Obj.magic image)#getHeight ()) asr 2)), ((((Obj.magic image)#getHeight ()) asr 2)), 0, 0, (Obj.magic animationBehaviorFactory))))) in ();
-        ignore ((Obj.magic !spriteRotationAnimationFactory)#initWH (dx, dy));
+        ignore ((Obj.magic (!spriteRotationAnimationFactory))#initWH (dx, dy));
         (Obj.magic ((Obj.magic !spriteRotationAnimationFactory)))
         end [@@warning "-20"]
 
@@ -102,7 +102,7 @@ and createDXY : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return = fun 
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let spriteRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinarySpriteRotationAnimationFactory ((Obj.magic image), (PrimitiveIntUtil.getArrayInstance ()), ((Obj.magic image)#getHeight ()), ((Obj.magic image)#getHeight ()), 0, 0, (Obj.magic animationBehaviorFactory))))) in ();
-        ignore ((Obj.magic !spriteRotationAnimationFactory)#init (dx, dy));
+        ignore ((Obj.magic (!spriteRotationAnimationFactory))#init (dx, dy));
         (Obj.magic ((Obj.magic !spriteRotationAnimationFactory)))
         end [@@warning "-20"]
 
@@ -111,7 +111,7 @@ and createDXYQ : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return = fun
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let spriteRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinarySpriteRotationAnimationFactory ((Obj.magic image), (PrimitiveIntUtil.getArrayInstance ()), ((((Obj.magic image)#getHeight ()) asr 2)), ((((Obj.magic image)#getHeight ()) asr 2)), 0, 0, (Obj.magic animationBehaviorFactory))))) in ();
-        ignore ((Obj.magic !spriteRotationAnimationFactory)#init (dx, dy));
+        ignore ((Obj.magic (!spriteRotationAnimationFactory))#init (dx, dy));
         (Obj.magic ((Obj.magic !spriteRotationAnimationFactory)))
         end [@@warning "-20"]
 

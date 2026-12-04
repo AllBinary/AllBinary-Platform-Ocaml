@@ -58,7 +58,7 @@ class testingInputSingleton () =
 
             method processEvent : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_allbinaryLayerManager, _gameKeyEvent) ->
                 begin
-                ignore (!testInputInterface#up ())
+                ignore ((!testInputInterface)#up ())
                 end [@@warning "-20"]
         end) :> GameInputProcessor.gameInputProcessor);
         inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ())))) <- ((object (self)
@@ -67,7 +67,7 @@ class testingInputSingleton () =
 
             method processEvent : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_allbinaryLayerManager, _gameKeyEvent) ->
                 begin
-                ignore (!testInputInterface#down ())
+                ignore ((!testInputInterface)#down ())
                 end [@@warning "-20"]
         end) :> GameInputProcessor.gameInputProcessor);
         inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) <- ((object (self)
@@ -76,7 +76,7 @@ class testingInputSingleton () =
 
             method processEvent : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_allbinaryLayerManager, _gameKeyEvent) ->
                 begin
-                ignore (!testInputInterface#left ())
+                ignore ((!testInputInterface)#left ())
                 end [@@warning "-20"]
         end) :> GameInputProcessor.gameInputProcessor);
         inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))) <- ((object (self)
@@ -85,7 +85,7 @@ class testingInputSingleton () =
 
             method processEvent : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_allbinaryLayerManager, _gameKeyEvent) ->
                 begin
-                ignore (!testInputInterface#right ())
+                ignore ((!testInputInterface)#right ())
                 end [@@warning "-20"]
         end) :> GameInputProcessor.gameInputProcessor);
         inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM7" (Obj.repr ())))) <- ((object (self)
@@ -94,7 +94,7 @@ class testingInputSingleton () =
 
             method processEvent : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_allbinaryLayerManager, _gameKeyEvent) ->
                 begin
-                ignore (!testInputInterface#strafeLeft ())
+                ignore ((!testInputInterface)#strafeLeft ())
                 end [@@warning "-20"]
         end) :> GameInputProcessor.gameInputProcessor);
         inputProcessorArray.((Obj.magic (java_call_static "Canvas.get_kEY_NUM9" (Obj.repr ())))) <- ((object (self)
@@ -103,7 +103,7 @@ class testingInputSingleton () =
 
             method processEvent : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_allbinaryLayerManager, _gameKeyEvent) ->
                 begin
-                ignore (!testInputInterface#strafeRight ())
+                ignore ((!testInputInterface)#strafeRight ())
                 end [@@warning "-20"]
         end) :> GameInputProcessor.gameInputProcessor);
         ignore (GameInputProcessorUtil.init (inputProcessorArray))
@@ -119,7 +119,7 @@ class testingInputSingleton () =
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
         for index = 0 to !size - 1 do
             gameKeyEvent := ((Obj.magic (Obj.magic list)#objectArray.(index)));
-            key := (!gameKeyEvent#getKey ());
+            key := ((!gameKeyEvent)#getKey ());
             ignore (inputProcessorArray.(!key)#processEvent ((Obj.magic allbinaryLayerManager), (GameKeyEvent.get_nONE ())))
         done
         end [@@warning "-7-20"]

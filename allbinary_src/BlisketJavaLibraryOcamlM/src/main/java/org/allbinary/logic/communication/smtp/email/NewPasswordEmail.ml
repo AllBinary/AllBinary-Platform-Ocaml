@@ -69,8 +69,8 @@ class newPasswordEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             let basicEmailInfo : BasicEmailInfo.basicEmailInfo ref = ref (((Obj.magic (new AdminEmailInfo.adminEmailInfo (!emailSubject, !emailBody))) :> BasicEmailInfo.basicEmailInfo)) in ();
             let emailInfo : EmailInfo.emailInfo ref = ref (((new EmailInfo.emailInfo (!basicEmailInfo)) :> EmailInfo.emailInfo)) in ();
             let adminUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((AdminUserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, (UserEmailEventNameData.get_nEWPASSWORD ()))) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-            ignore (!adminUserEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_nEWPASSWORD ()), !emailInfo))
-        with e -> begin
+            ignore ((!adminUserEmailEventHandler)#receiveEmailInfo ((UserEmailEventNameData.get_nEWPASSWORD ()), !emailInfo))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "emailAdmin", e))
             end
@@ -89,8 +89,8 @@ class newPasswordEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             let basicEmailInfo : BasicEmailInfo.basicEmailInfo ref = ref (((Obj.magic (new AdminEmailInfo.adminEmailInfo (!subject, !body))) :> BasicEmailInfo.basicEmailInfo)) in ();
             let emailInfo : EmailInfo.emailInfo ref = ref (((new EmailInfo.emailInfo (!basicEmailInfo)) :> EmailInfo.emailInfo)) in ();
             let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((UserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, (UserEmailEventNameData.get_nEWPASSWORD ()), userInterface)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-            ignore (!userEmailEventHandler#receiveEmailInfo ((UserEmailEventNameData.get_nEWPASSWORD ()), !emailInfo))
-        with e -> begin
+            ignore ((!userEmailEventHandler)#receiveEmailInfo ((UserEmailEventNameData.get_nEWPASSWORD ()), !emailInfo))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "notifyUser", e))
             end;

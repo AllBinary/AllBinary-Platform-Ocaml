@@ -43,7 +43,7 @@ class fileUtil2 () =
         let inputStream : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         (try
             inputStream := Obj.repr ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic file))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#aDD, e))
         end);
         (Obj.magic (((SimpleFileUtil.getInstance ())#loadFileAsList ((Obj.magic !inputStream), max, byteArray1))))

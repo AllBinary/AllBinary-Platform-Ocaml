@@ -35,7 +35,7 @@ class geologicalGeographicMapCellPositionFactory ((resourcePerMapCellType_arg : 
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let resources : int ref = ref ((resourcePerMapCellType.((!tiledLayer#getCell (i_column, i_row))) + ((MyRandomFactory.getInstance ())#getAbsoluteNextInt (1000)))) in ();
+        let resources : int ref = ref ((resourcePerMapCellType.(((!tiledLayer)#getCell (i_column, i_row))) + ((MyRandomFactory.getInstance ())#getAbsoluteNextInt (1000)))) in ();
         (Obj.magic ((new GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition (i_column, i_row, columns, rows, width, height, (new GeologicalResource.geologicalResource (!resources))))))
         end [@@warning "-20"]
 

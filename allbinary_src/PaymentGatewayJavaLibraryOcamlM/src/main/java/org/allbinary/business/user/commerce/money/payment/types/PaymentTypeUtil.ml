@@ -82,7 +82,7 @@ class paymentTypeUtil () =
         let size : int ref = ref ((paymentTypeVector#size ())) in ();
         for i = 0 to !size - 1 do
             let paymentType : Obj.t ref = ref ((Obj.repr (Obj.magic (paymentTypeVector#get (i))))) in ();
-            if (((((Obj.magic !paymentType)#getBasicPaymentType ())#getName ())#compareTo (paymentTypeString)) == 0) then begin
+            if (((((Obj.magic (!paymentType))#getBasicPaymentType ())#getName ())#compareTo (paymentTypeString)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !paymentType))))
             end
         done;
@@ -98,18 +98,18 @@ class paymentTypeUtil () =
         end;
         if ((StringValidationUtil.getInstance ())#isEmpty (defaultName)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((URLGLOBALS.getMainPath ())));
-            ignore (!stringBuffer#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
-            ignore (!stringBuffer#append (storeName));
-            ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-            ignore (!stringBuffer#append (pAYMENTGATEWAYFILEPATHSTRING));
-            let abPath : AbPath.abPath ref = ref (((Obj.magic (new AbPath.abPath ((java_string_of (Obj.repr !stringBuffer)), sHIPPINGMETHODSFILENAME))) :> AbPath.abPath)) in ();
+            ignore ((!stringBuffer)#append ((URLGLOBALS.getMainPath ())));
+            ignore ((!stringBuffer)#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
+            ignore ((!stringBuffer)#append (storeName));
+            ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+            ignore ((!stringBuffer)#append (pAYMENTGATEWAYFILEPATHSTRING));
+            let abPath : AbPath.abPath ref = ref (((Obj.magic (new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), sHIPPINGMETHODSFILENAME))) :> AbPath.abPath)) in ();
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get (!abPath))) in ();
             let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!data)))) in ();
-            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((PaymentGatewaysData.get_nAME ()))))) in ();
-            for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
-                let node : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
-                let defaultPaymentGatewayNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#dEFAULT, ((Obj.magic !node)#getChildNodes ()))))) in ();
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!document))#getElementsByTagName ((PaymentGatewaysData.get_nAME ()))))) in ();
+            for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+                let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+                let defaultPaymentGatewayNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#dEFAULT, ((Obj.magic (!node))#getChildNodes ()))))) in ();
                 let defaultPaymentGatewayNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !defaultPaymentGatewayNode)))) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
                     ignore ((Obj.magic logUtil)#putF (("DefaultPaymentGatewayNodeValue: " ^ !defaultPaymentGatewayNodeValue), (Obj.magic self), "initDefault"))
@@ -152,7 +152,7 @@ class paymentTypeUtil () =
         for i = 0 to !size - 1 do
             let paymentType : Obj.t ref = ref ((Obj.repr (Obj.magic (paymentTypeVector#get (i))))) in ();
             if (not ((Obj.magic a_PaymentTypeVector)#contains ((Obj.magic !paymentType)))) then begin
-                ignore (!diff#add ((Obj.magic !paymentType)))
+                ignore ((!diff)#add ((Obj.magic !paymentType)))
             end
         done;
         (Obj.magic (!diff))
@@ -169,20 +169,20 @@ class paymentTypeUtil () =
         ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let sep : string ref = ref ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) in ();
-        ignore (!stringBuffer#append (!sep));
-        ignore (!stringBuffer#append ("generic"));
-        ignore (!stringBuffer#append (!sep));
-        ignore (!stringBuffer#append ("user"));
-        ignore (!stringBuffer#append (!sep));
-        ignore (!stringBuffer#append ("commerce"));
-        ignore (!stringBuffer#append (!sep));
-        ignore (!stringBuffer#append ("money"));
-        ignore (!stringBuffer#append (!sep));
-        ignore (!stringBuffer#append ("payment"));
-        ignore (!stringBuffer#append (!sep));
-        ignore (!stringBuffer#append ("gateway"));
-        ignore (!stringBuffer#append (!sep));
-        pAYMENTGATEWAYFILEPATHSTRING <- (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (!sep));
+        ignore ((!stringBuffer)#append ("generic"));
+        ignore ((!stringBuffer)#append (!sep));
+        ignore ((!stringBuffer)#append ("user"));
+        ignore ((!stringBuffer)#append (!sep));
+        ignore ((!stringBuffer)#append ("commerce"));
+        ignore ((!stringBuffer)#append (!sep));
+        ignore ((!stringBuffer)#append ("money"));
+        ignore ((!stringBuffer)#append (!sep));
+        ignore ((!stringBuffer)#append ("payment"));
+        ignore ((!stringBuffer)#append (!sep));
+        ignore ((!stringBuffer)#append ("gateway"));
+        ignore ((!stringBuffer)#append (!sep));
+        pAYMENTGATEWAYFILEPATHSTRING <- (java_string_of (Obj.repr (!stringBuffer)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentTypeUtil" (fun arguments -> Obj.repr (new paymentTypeUtil (Obj.obj arguments)))

@@ -36,19 +36,19 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
         let configurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((UserConfigurationData.get_nAME ()), ((Obj.magic document)#getChildNodes ()))))) in ();
-        (Obj.magic ((Obj.magic ((new UserConfigurationView.userConfigurationView ((Obj.magic !configurationNode)))#getUserConfigurationInterface ()))))
+        (Obj.magic ((Obj.magic ((UserConfigurationView.new_userConfigurationView_1_Node ((Obj.magic !configurationNode)))#getUserConfigurationInterface ()))))
         end [@@warning "-20"]
 and getInstance_j1 : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
         let configurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((UserConfigurationData.get_nAME ()), ((Obj.magic document)#getChildNodes ()))))) in ();
-        (Obj.magic ((Obj.magic ((new UserConfigurationView.userConfigurationView ((Obj.magic !configurationNode)))#getUserConfigurationInterface ()))))
+        (Obj.magic ((Obj.magic ((UserConfigurationView.new_userConfigurationView_1_Node ((Obj.magic !configurationNode)))#getUserConfigurationInterface ()))))
         end [@@warning "-20"]
 and getInstance_j1_Document : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
         let configurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((UserConfigurationData.get_nAME ()), ((Obj.magic document)#getChildNodes ()))))) in ();
-        (Obj.magic ((Obj.magic ((new UserConfigurationView.userConfigurationView ((Obj.magic !configurationNode)))#getUserConfigurationInterface ()))))
+        (Obj.magic ((Obj.magic ((UserConfigurationView.new_userConfigurationView_1_Node ((Obj.magic !configurationNode)))#getUserConfigurationInterface ()))))
         end [@@warning "-20"]
 
 and getInstance_j0 : 'return. unit -> 'return = fun () ->
@@ -75,7 +75,7 @@ let () = java_register_constructor "UserConfigurationInterfaceFactory" (fun argu
 let rec getInstance_j1_UserRole : 'any1 'return. 'any1 -> 'return = fun (userRole) ->
         let userRole = Obj.repr userRole in
         begin
-        let abPath : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#uSERCONFIGURATIONPATH), (((java_string_of (Obj.repr (configurationName)) ^ (java_string_of (Obj.repr (Obj.magic userRole)))) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ (UserConfigurationData.get_uNCRYPTED_EXTENSION ())))) :> AbPath.abPath)) in ();
+        let abPath : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#uSERCONFIGURATIONPATH))), (((java_string_of (Obj.repr (configurationName)) ^ (java_string_of (Obj.repr (Obj.magic userRole)))) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ (UserConfigurationData.get_uNCRYPTED_EXTENSION ())))) :> AbPath.abPath)) in ();
         let documentString : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((UserConfigurationData.get_uNCRYPTED_EXTENSION ()), (UserConfigurationData.get_eNCRYPTED_EXTENSION ())))))#get (!abPath))) in ();
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!documentString)))) in ();
         (Obj.magic ((getInstance_j1_Document ((Obj.magic !document)))))

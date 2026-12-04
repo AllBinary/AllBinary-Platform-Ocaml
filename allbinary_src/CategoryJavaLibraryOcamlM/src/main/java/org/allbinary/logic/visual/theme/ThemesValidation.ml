@@ -26,6 +26,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
+let jskip_themesValidation : bool ref = ref false
 class themesValidation () =
   object
     inherit Validation.validation ()
@@ -68,19 +69,28 @@ class themesValidation () =
         let size : int ref = ref ((themeVector#size ())) in ();
         for i = 0 to !size - 1 do
             let themeDomNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic (themeVector#get (i))) :> DomNodeInterface.domNodeInterface)) in ();
-            ignore ((Obj.magic !node)#appendChild ((!themeDomNodeInterface#toXmlNode ((Obj.magic document)))))
+            ignore ((Obj.magic (!node))#appendChild (((!themeDomNodeInterface)#toXmlNode ((Obj.magic document)))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
 
     initializer
       begin
+        let jskip = !jskip_themesValidation in jskip_themesValidation := false;
         ();
         ();
+        if not jskip then begin ();
         themeVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_themesValidation_1_Node (jself : Obj.t) (_node) : unit =
+  let self : themesValidation = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
+let jinit_themesValidation_1_HashMap (jself : Obj.t) ((_hashMap : java_hash_map)) : unit =
+  let self : themesValidation = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "ThemesValidation" (fun arguments -> Obj.repr (new themesValidation (Obj.obj arguments)))
 let new_themesValidation_1_Node (_node) =
   let self = new themesValidation () in

@@ -45,11 +45,11 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
             let description : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode)))) in ()
         end;
         let availableLogConfigTypes : BasicArrayList.basicArrayList ref = ref (((Obj.magic (java_call_static "LogConfigType.get_availableLogConfigTypes" (Obj.repr ()))) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!availableLogConfigTypes#size ())) in ();
+        let size : int ref = ref (((!availableLogConfigTypes)#size ())) in ();
         let logConfigType : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
-            logConfigType := Obj.repr ((Obj.magic (!availableLogConfigTypes#get (index))));
-            if ((String.compare ((Obj.magic !logConfigType)#getName ()) (!name)) == 0) then begin
+            logConfigType := Obj.repr ((Obj.magic ((!availableLogConfigTypes)#get (index))));
+            if ((String.compare ((Obj.magic (!logConfigType))#getName ()) (!name)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !logConfigType))))
             end
         done;
@@ -76,12 +76,12 @@ let init () : unit =
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Initialize LogconfigTypes", "LogConfigTypes", "init()"))));
             ignore (Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())));
             let loggingInitInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "LoggingInitInfo" (Obj.repr ()))))) in ();
-            let logConfigTypeVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic !loggingInitInfo)#getTypeList ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Number Of Log Configs: " ^ java_string_of (Obj.repr (((Obj.magic !loggingInitInfo)#getNumberOfLogConfigs ())))), "LogConfigTypes", "init()"))));
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Number Of Log Config Type Names: " ^ java_string_of (Obj.repr ((!logConfigTypeVector#size ())))), "LogConfigTypes", "init()"))));
+            let logConfigTypeVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!loggingInitInfo))#getTypeList ()) :> BasicArrayList.basicArrayList)) in ();
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Number Of Log Configs: " ^ java_string_of (Obj.repr (((Obj.magic (!loggingInitInfo))#getNumberOfLogConfigs ())))), "LogConfigTypes", "init()"))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Number Of Log Config Type Names: " ^ java_string_of (Obj.repr (((!logConfigTypeVector)#size ())))), "LogConfigTypes", "init()"))));
             ignore (!lOGGING#addAllList (!logConfigTypeVector));
             ignore (!lOGGING#add ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#nETBEANS_MODULE))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putSE" (Obj.repr ("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e))))
         end)
         end

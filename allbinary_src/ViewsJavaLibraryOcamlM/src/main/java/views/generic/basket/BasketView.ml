@@ -40,9 +40,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class basketView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class basketView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -59,43 +59,43 @@ class basketView ((transformInfoInterface : TransformInfoInterface.transformInfo
             let inventoryEntity : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
             let basketInterface : BasketInterface.basketInterface ref = ref (((((self#getWeblisketSession ())#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
             let basketNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_bASKET ()))))) in ();
-            let itemsAndNumberInBasket : java_hash_map ref = ref (((!basketInterface#getItems ()) :> java_hash_map)) in ();
+            let itemsAndNumberInBasket : java_hash_map ref = ref ((((!basketInterface)#getItems ()) :> java_hash_map)) in ();
             let numberOfResults : int ref = ref (1) in ();
-            let items : Obj.t ref = ref ((Obj.repr (!itemsAndNumberInBasket#keySet ()))) in ();
-            let productArray : Obj.t array ref = ref (((Obj.magic !items)#toArray ())) in ();
-            let size : int ref = ref ((Array.length !productArray)) in ();
+            let items : Obj.t ref = ref ((Obj.repr ((!itemsAndNumberInBasket)#keySet ()))) in ();
+            let productArray : Obj.t array ref = ref (((Obj.magic (!items))#toArray ())) in ();
+            let size : int ref = ref ((Array.length (!productArray))) in ();
             for index = 0 to !size - 1 do
                 let product : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic !productArray.(index))))))) in ();
-                let itemInterface : ItemInterface.itemInterface ref = ref (((!inventoryEntity#getItem (!product)) :> ItemInterface.itemInterface)) in ();
+                let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntity)#getItem (!product)) :> ItemInterface.itemInterface)) in ();
                 if (!itemInterface != (Obj.magic 0)) then begin
                     let basicItemView : BasicItemView.basicItemView ref = ref (((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList))) :> BasicItemView.basicItemView)) in ();
-                    let node : Obj.t ref = ref ((Obj.repr (!basicItemView#toXmlNode ((Obj.magic document))))) in ();
-                    let numberInBasket : string ref = ref ((java_string_of (Obj.repr (!basketInterface#getNumberOf (!product))))) in ();
-                    ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (BasketData.get_iTEMTOTALINBASKET ()), !numberInBasket))));
-                    let itemPrice : Money.money ref = ref (((!itemInterface#getPrice ()) :> Money.money)) in ();
+                    let node : Obj.t ref = ref ((Obj.repr ((!basicItemView)#toXmlNode ((Obj.magic document))))) in ();
+                    let numberInBasket : string ref = ref ((java_string_of (Obj.repr ((!basketInterface)#getNumberOf (!product))))) in ();
+                    ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (BasketData.get_iTEMTOTALINBASKET ()), !numberInBasket))));
+                    let itemPrice : Money.money ref = ref ((((!itemInterface)#getPrice ()) :> Money.money)) in ();
                     let itemTotal : Money.money ref = ref (((Money.new_money_1_Money (!itemPrice)) :> Money.money)) in ();
-                    ignore (!itemTotal#multiply ((java_int_value (Obj.repr (!basketInterface#getNumberOf (!product))))));
-                    ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (BasketData.get_iTEMTOTAL ()), (java_string_of (Obj.repr !itemTotal))))));
-                    ignore ((Obj.magic !basketNode)#appendChild ((Obj.magic !node)))
+                    ignore ((!itemTotal)#multiply_j1_int ((java_int_value (Obj.repr ((!basketInterface)#getNumberOf (!product))))));
+                    ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (BasketData.get_iTEMTOTAL ()), (java_string_of (Obj.repr (!itemTotal)))))));
+                    ignore ((Obj.magic (!basketNode))#appendChild ((Obj.magic !node)))
                 end else begin
                     ignore ((Obj.magic logUtil)#putF (("Product Failed: " ^ !product), (Obj.magic self), "toXmlNode"))
                 end;
                 numberOfResults := !numberOfResults + 1
             done;
             let totalNumberNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((SearchData.get_tOTAL_NUMBER_ITEMS ()))))) in ();
-            let totalNumberTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr (!basketInterface#getNumberOfItems ()))))))) in ();
-            ignore ((Obj.magic !totalNumberNode)#appendChild ((Obj.magic !totalNumberTextNode)));
+            let totalNumberTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr ((!basketInterface)#getNumberOfItems ()))))))) in ();
+            ignore ((Obj.magic (!totalNumberNode))#appendChild ((Obj.magic !totalNumberTextNode)));
             let totalWeightNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_tOTALWEIGHT ()))))) in ();
-            let totalWeightTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((!basketInterface#getTotalWeight ()))))) in ();
-            ignore ((Obj.magic !totalWeightNode)#appendChild ((Obj.magic !totalWeightTextNode)));
+            let totalWeightTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode (((!basketInterface)#getTotalWeight ()))))) in ();
+            ignore ((Obj.magic (!totalWeightNode))#appendChild ((Obj.magic !totalWeightTextNode)));
             let subTotalNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_sUBTOTAL ()))))) in ();
-            let subTotalTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr (!basketInterface#getSubTotal ()))))))) in ();
-            ignore ((Obj.magic !subTotalNode)#appendChild ((Obj.magic !subTotalTextNode)));
-            ignore ((Obj.magic !basketNode)#appendChild ((Obj.magic !totalNumberNode)));
-            ignore ((Obj.magic !basketNode)#appendChild ((Obj.magic !totalWeightNode)));
-            ignore ((Obj.magic !basketNode)#appendChild ((Obj.magic !subTotalNode)));
+            let subTotalTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr ((!basketInterface)#getSubTotal ()))))))) in ();
+            ignore ((Obj.magic (!subTotalNode))#appendChild ((Obj.magic !subTotalTextNode)));
+            ignore ((Obj.magic (!basketNode))#appendChild ((Obj.magic !totalNumberNode)));
+            ignore ((Obj.magic (!basketNode))#appendChild ((Obj.magic !totalWeightNode)));
+            ignore ((Obj.magic (!basketNode))#appendChild ((Obj.magic !subTotalNode)));
             (Obj.magic ((Obj.magic !basketNode)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
@@ -115,7 +115,7 @@ class basketView ((transformInfoInterface : TransformInfoInterface.transformInfo
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;

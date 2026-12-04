@@ -196,22 +196,22 @@ class advancedPlayerOwnedRTSLayers () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((super#toString ())));
-        ignore (!stringBuffer#append (" Bases: "));
-        ignore (!stringBuffer#appendint (((self#getBaseList ())#size ())));
-        ignore (!stringBuffer#append (" Factory: "));
-        ignore (!stringBuffer#appendint (((self#getFactoryList ())#size ())));
-        ignore (!stringBuffer#append (" Garrison: "));
-        ignore (!stringBuffer#appendint (((self#getGarrisonList ())#size ())));
-        ignore (!stringBuffer#append (" Labs: "));
-        ignore (!stringBuffer#appendint (((self#getLabList ())#size ())));
-        ignore (!stringBuffer#append (" Houses: "));
-        ignore (!stringBuffer#appendint (((self#getHouseList ())#size ())));
-        ignore (!stringBuffer#append (" Waypoints: "));
-        ignore (!stringBuffer#appendint (((self#getWaypointsList ())#size ())));
-        ignore (!stringBuffer#append (" Units: "));
-        ignore (!stringBuffer#appendint (((self#getUnitsList ())#size ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((super#toString ())));
+        ignore ((!stringBuffer)#append (" Bases: "));
+        ignore ((!stringBuffer)#appendint (((self#getBaseList ())#size ())));
+        ignore ((!stringBuffer)#append (" Factory: "));
+        ignore ((!stringBuffer)#appendint (((self#getFactoryList ())#size ())));
+        ignore ((!stringBuffer)#append (" Garrison: "));
+        ignore ((!stringBuffer)#appendint (((self#getGarrisonList ())#size ())));
+        ignore ((!stringBuffer)#append (" Labs: "));
+        ignore ((!stringBuffer)#appendint (((self#getLabList ())#size ())));
+        ignore ((!stringBuffer)#append (" Houses: "));
+        ignore ((!stringBuffer)#appendint (((self#getHouseList ())#size ())));
+        ignore ((!stringBuffer)#append (" Waypoints: "));
+        ignore ((!stringBuffer)#appendint (((self#getWaypointsList ())#size ())));
+        ignore ((!stringBuffer)#append (" Units: "));
+        ignore ((!stringBuffer)#appendint (((self#getUnitsList ())#size ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

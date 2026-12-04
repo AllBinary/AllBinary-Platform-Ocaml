@@ -45,7 +45,7 @@ class abContext ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
 
     method getWeblisketSession : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((new WeblisketSession.weblisketSession (propertiesHashMap, (Obj.magic pageContext)))))
+        (Obj.magic ((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (propertiesHashMap, (Obj.magic pageContext)))))
         end
     
 

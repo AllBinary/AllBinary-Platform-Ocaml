@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class miniBasketView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class miniBasketView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -45,19 +45,19 @@ class miniBasketView ((transformInfoInterface : TransformInfoInterface.transform
             let basketInterface : BasketInterface.basketInterface ref = ref (((((self#getWeblisketSession ())#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
             let basketNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_bASKET ()))))) in ();
             let totalNumberNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((SearchData.get_tOTAL_NUMBER_ITEMS ()))))) in ();
-            let totalNumberTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr (!basketInterface#getNumberOfItems ()))))))) in ();
-            ignore ((Obj.magic !totalNumberNode)#appendChild ((Obj.magic !totalNumberTextNode)));
+            let totalNumberTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr ((!basketInterface)#getNumberOfItems ()))))))) in ();
+            ignore ((Obj.magic (!totalNumberNode))#appendChild ((Obj.magic !totalNumberTextNode)));
             let totalWeightNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_tOTALWEIGHT ()))))) in ();
-            let totalWeightTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((!basketInterface#getTotalWeight ()))))) in ();
-            ignore ((Obj.magic !totalWeightNode)#appendChild ((Obj.magic !totalWeightTextNode)));
+            let totalWeightTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode (((!basketInterface)#getTotalWeight ()))))) in ();
+            ignore ((Obj.magic (!totalWeightNode))#appendChild ((Obj.magic !totalWeightTextNode)));
             let subTotalNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_sUBTOTAL ()))))) in ();
-            let subTotalTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr (!basketInterface#getSubTotal ()))))))) in ();
-            ignore ((Obj.magic !subTotalNode)#appendChild ((Obj.magic !subTotalTextNode)));
-            ignore ((Obj.magic !basketNode)#appendChild ((Obj.magic !totalNumberNode)));
-            ignore ((Obj.magic !basketNode)#appendChild ((Obj.magic !totalWeightNode)));
-            ignore ((Obj.magic !basketNode)#appendChild ((Obj.magic !subTotalNode)));
+            let subTotalTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr ((!basketInterface)#getSubTotal ()))))))) in ();
+            ignore ((Obj.magic (!subTotalNode))#appendChild ((Obj.magic !subTotalTextNode)));
+            ignore ((Obj.magic (!basketNode))#appendChild ((Obj.magic !totalNumberNode)));
+            ignore ((Obj.magic (!basketNode))#appendChild ((Obj.magic !totalWeightNode)));
+            ignore ((Obj.magic (!basketNode))#appendChild ((Obj.magic !subTotalNode)));
             (Obj.magic ((Obj.magic !basketNode)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
@@ -77,7 +77,7 @@ class miniBasketView ((transformInfoInterface : TransformInfoInterface.transform
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;

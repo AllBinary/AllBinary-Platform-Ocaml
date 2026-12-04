@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class storeEmailInfo ((storeFrontInterface_arg : StoreFrontInterface.storeFrontInterface), (subject : string), (textBody : string)) =
+class storeEmailInfo ((storeFrontInterface_arg : StoreFrontInterface.storeFrontInterface), (subject_arg : string), (textBody_arg : string)) =
   object (self)
-    inherit BasicEmailInfo.basicEmailInfo (subject, textBody)
+    inherit BasicEmailInfo.basicEmailInfo (subject_arg, textBody_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -40,7 +40,7 @@ class storeEmailInfo ((storeFrontInterface_arg : StoreFrontInterface.storeFrontI
     method init () : unit =
         begin
         let contextConfigurationInterface : ContextConfigurationInterface.contextConfigurationInterface ref = ref (((storeFrontInterface#getContextConfigurationInterface ()) :> ContextConfigurationInterface.contextConfigurationInterface)) in ();
-        let emailServerConfigurationInterface : EmailServerConfigurationInterface.emailServerConfigurationInterface ref = ref (((!contextConfigurationInterface#getEmailServerConfigurationInterface ()) :> EmailServerConfigurationInterface.emailServerConfigurationInterface)) in ();
+        let emailServerConfigurationInterface : EmailServerConfigurationInterface.emailServerConfigurationInterface ref = ref ((((!contextConfigurationInterface)#getEmailServerConfigurationInterface ()) :> EmailServerConfigurationInterface.emailServerConfigurationInterface)) in ();
         ignore (self#setEmailServerConfigurationInterface (!emailServerConfigurationInterface))
         end [@@warning "-7"]
 
@@ -52,7 +52,7 @@ class storeEmailInfo ((storeFrontInterface_arg : StoreFrontInterface.storeFrontI
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end;
         storeFrontInterface <- storeFrontInterface_arg;
         (self#init ())

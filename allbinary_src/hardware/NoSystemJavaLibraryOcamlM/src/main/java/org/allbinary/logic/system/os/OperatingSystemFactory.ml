@@ -38,9 +38,9 @@ class operatingSystemFactory () =
         (try
             let osString : string ref = ref ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OperatingSystem Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem))))))) in ();
             (print_endline (java_string_of (Obj.repr (!osString))));
-            ignore ((Obj.magic logUtil)#putF (!osString, (Obj.magic self), !commonStrings#gET_INSTANCE))
-        with e -> begin
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            ignore ((Obj.magic logUtil)#putF (!osString, (Obj.magic self), (!commonStrings)#gET_INSTANCE))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
         end);
         (Obj.magic (genericOperatingSystem))
         end

@@ -55,11 +55,11 @@ class paymentTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new PaymentHelperFactory.paymentHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("select", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -85,7 +85,7 @@ class paymentTag () =
                 end
             end;
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

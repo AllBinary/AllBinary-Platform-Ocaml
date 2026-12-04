@@ -32,7 +32,7 @@ class inputMappingEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let inputMappingEventListenerInterface : InputMappingEventListenerInterface.inputMappingEventListenerInterface ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> InputMappingEventListenerInterface.inputMappingEventListenerInterface)) in ();
-        ignore (!inputMappingEventListenerInterface#onInputMappingEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!inputMappingEventListenerInterface)#onInputMappingEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

@@ -88,19 +88,19 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
         begin
         ignore (super#init ((Obj.magic rectangle), (Obj.magic formType)));
         let formTypeFactory : FormTypeFactory.formTypeFactory ref = ref (((FormTypeFactory.getInstance ()) :> FormTypeFactory.formTypeFactory)) in ();
-        if ((Obj.repr (Obj.magic formType)) == (Obj.repr !formTypeFactory#hORIZONTAL_FORM)) then begin
+        if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#hORIZONTAL_FORM)) then begin
             scrollSelectionFormFormTypeItemIndexPaintable <- ((Obj.obj (java_new "ScrollSelectionFormHorizontalPaintable" (Obj.repr ((Obj.magic self))))) :> ItemIndexPaintable.itemIndexPaintable);
             formTypeItemIndexDx <- ((Obj.obj (java_new "ScrollSelectionFormHorizontalDx" (Obj.repr ((Obj.magic self))))) :> ItemIndexDx.itemIndexDx)
-        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr !formTypeFactory#vERTICAL_CENTER_FORM)) then begin
+        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#vERTICAL_CENTER_FORM)) then begin
             scrollSelectionFormFormTypeItemIndexPaintable <- ((Obj.obj (java_new "ScrollSelectionFormVerticalPaintable" (Obj.repr ((Obj.magic self))))) :> ItemIndexPaintable.itemIndexPaintable);
             formTypeItemIndexDx <- ((Obj.obj (java_new "ScrollSelectionFormVericalDx" (Obj.repr ((Obj.magic self))))) :> ItemIndexDx.itemIndexDx)
-        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr !formTypeFactory#tEMP_HORIZONTAL_FORM)) then begin
+        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#tEMP_HORIZONTAL_FORM)) then begin
             scrollSelectionFormFormTypeItemIndexPaintable <- ((Obj.obj (java_new "ScrollSelectionFormTempHorizontalPaintable" (Obj.repr ((Obj.magic self))))) :> ItemIndexPaintable.itemIndexPaintable);
             formTypeItemIndexDx <- ((Obj.obj (java_new "ScrollSelectionFormTempHorizontalDx" (Obj.repr ((Obj.magic self))))) :> ItemIndexDx.itemIndexDx)
-        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr !formTypeFactory#nULL_FORM_TYPE)) then begin
+        end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#nULL_FORM_TYPE)) then begin
             ()
         end else begin
-            raise (Failure (!formTypeFactory#uNK))
+            raise (Failure ((!formTypeFactory)#uNK))
         end
         end [@@warning "-7-20"]
     
@@ -202,45 +202,45 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
         let formTypeFactory : FormTypeFactory.formTypeFactory ref = ref (((FormTypeFactory.getInstance ()) :> FormTypeFactory.formTypeFactory)) in ();
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (!commonLabels#sTART_LABEL));
-        ignore (!stringBuffer#appendint (!start));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append (!commonLabels#tOTAL_LABEL));
-        ignore (!stringBuffer#appendint (!size));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), gET_SELECTED_INDEX));
+        ignore ((!stringBuffer)#append ((!commonLabels)#sTART_LABEL));
+        ignore ((!stringBuffer)#appendint (!start));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append ((!commonLabels)#tOTAL_LABEL));
+        ignore ((!stringBuffer)#appendint (!size));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), gET_SELECTED_INDEX));
         let item : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let width : int ref = ref (0) in ();
         let height : int ref = ref (0) in ();
         let diffX : int ref = ref (0) in ();
         (try for index = !start to !size - 1 do
             item := Obj.repr ((self#get (index)));
-            width := ((Obj.magic !item)#getMinimumWidth ());
-            height := ((Obj.magic !item)#getMinimumHeight ());
+            width := ((Obj.magic (!item))#getMinimumWidth ());
+            height := ((Obj.magic (!item))#getMinimumHeight ());
             diffX := (formTypeItemIndexDx#getDx (index, (Obj.magic !item), !dx, !dy));
             if (rectangleCollisionUtil#isInside (!diffX, (!dy - halfBorder), ((!diffX + !width) + border), (((!dy + !height) + halfBorder) + 1), ((Obj.magic point)#getX ()), ((Obj.magic point)#getY ()))) then begin
-                ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                ignore (!stringBuffer#append (!commonLabels#iTEM_LABEL));
-                ignore (!stringBuffer#append (((Obj.magic !item)#getLabel ())));
-                ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-                ignore (!stringBuffer#append (!commonLabels#iNDEX_LABEL));
-                ignore (!stringBuffer#appendint (index));
-                ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), gET_SELECTED_INDEX));
+                ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                ignore ((!stringBuffer)#append ((!commonLabels)#iTEM_LABEL));
+                ignore ((!stringBuffer)#append (((Obj.magic (!item))#getLabel ())));
+                ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+                ignore ((!stringBuffer)#append ((!commonLabels)#iNDEX_LABEL));
+                ignore ((!stringBuffer)#appendint (index));
+                ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), gET_SELECTED_INDEX));
                 raise (Java_return (Obj.repr (index)))
             end;
-            if ((Obj.repr (self#formType)) == (Obj.repr !formTypeFactory#hORIZONTAL_FORM)) then begin
+            if ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#hORIZONTAL_FORM)) then begin
                 dx := ((!dx + !width) + border);
                 if (!dx > ((self#rectangle)#getMaxX ())) then begin
                     raise Java_break
                 end
-            end else if ((Obj.repr (self#formType)) == (Obj.repr !formTypeFactory#vERTICAL_CENTER_FORM)) then begin
+            end else if ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#vERTICAL_CENTER_FORM)) then begin
                 dy := ((!dy + !height) + border);
                 if (!dy > ((self#rectangle)#getMaxY ())) then begin
                     raise Java_break
                 end
-            end else if ((Obj.repr (self#formType)) == (Obj.repr !formTypeFactory#nULL_FORM_TYPE)) then begin
+            end else if ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#nULL_FORM_TYPE)) then begin
                 ()
             end else begin
-                raise (Failure (!formTypeFactory#uNK))
+                raise (Failure ((!formTypeFactory)#uNK))
             end
         done with Java_break -> ());
         (- 1)
@@ -256,22 +256,22 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
             raise (Java_return (Obj.repr ((- 1))))
         end;
         let index : int ref = ref ((self#getSelectedIndex ())) in ();
-        if (((Obj.repr (self#formType)) == (Obj.repr !formTypeFactory#hORIZONTAL_FORM)) || ((Obj.repr (self#formType)) == (Obj.repr !formTypeFactory#tEMP_HORIZONTAL_FORM))) then begin
+        if (((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#hORIZONTAL_FORM)) || ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#tEMP_HORIZONTAL_FORM))) then begin
             if (gameKeyCode = (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))) then begin
                 index := !index + 1
             end else if (gameKeyCode = (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))) then begin
                 index := !index - 1
             end
-        end else if ((Obj.repr (self#formType)) == (Obj.repr !formTypeFactory#vERTICAL_CENTER_FORM)) then begin
+        end else if ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#vERTICAL_CENTER_FORM)) then begin
             if (gameKeyCode = (Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ())))) then begin
                 index := !index + 1
             end else if (gameKeyCode = (Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))) then begin
                 index := !index - 1
             end
-        end else if ((Obj.repr (self#formType)) == (Obj.repr !formTypeFactory#nULL_FORM_TYPE)) then begin
+        end else if ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#nULL_FORM_TYPE)) then begin
             ()
         end else begin
-            raise (Failure (!formTypeFactory#uNK))
+            raise (Failure ((!formTypeFactory)#uNK))
         end;
         let max : int ref = ref (((self#size ()) - 1)) in ();
         if (!index < 0) then begin
@@ -387,13 +387,13 @@ let rec createForm : 'any2 'any3 'any5 'any6 'return. string * 'any2 * 'any3 * i
             end else begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                ignore ((Obj.magic !logUtil)#putF (!commonStrings#eXCEPTION, (Obj.magic !logUtil), !commonStrings#eXCEPTION));
+                ignore ((Obj.magic (!logUtil))#putF ((!commonStrings)#eXCEPTION, (Obj.magic !logUtil), (!commonStrings)#eXCEPTION));
                 raise (Java_return (Obj.repr ((PaintableForm.getNullPaintableForm ()))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic !logUtil), !commonStrings#eXCEPTION, e));
+            ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, (Obj.magic !logUtil), (!commonStrings)#eXCEPTION, e));
             (Obj.magic ((PaintableForm.getNullPaintableForm ())))
         end)
         end

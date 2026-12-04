@@ -36,10 +36,10 @@ class highScoresHelperBase () =
         begin
         if ((Obj.magic highScoresArrayP_arg) != (Obj.magic 0)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!commonStrings#sTART))#appendint ((Array.length (Obj.magic highScoresArrayP_arg)))))), (Obj.magic self), "setHighScoresArray"))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((!commonStrings)#sTART))#appendint ((Array.length (Obj.magic highScoresArrayP_arg)))))), (Obj.magic self), "setHighScoresArray"))
         end else begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), "setHighScoresArray"))
+            ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "setHighScoresArray"))
         end;
         highScoresArrayP <- Obj.repr ((Obj.magic highScoresArrayP_arg))
         end [@@warning "-20"]

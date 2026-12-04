@@ -32,12 +32,12 @@ class parentInventoryTagHelper () =
             raise (Failure ("Must have parent tag."))
         end else if (not ((java_instanceof (Obj.repr (Obj.magic parentTag)) "HelperTag"))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Must have at least a "));
-            ignore (!stringBuffer#append ("tags.HelperTag"));
-            ignore (!stringBuffer#append (" as parent"));
-            ignore (!stringBuffer#append ("and not: "));
-            ignore (!stringBuffer#append ((java_get_class (Obj.repr (Obj.magic parentTag)))));
-            raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+            ignore ((!stringBuffer)#append ("Must have at least a "));
+            ignore ((!stringBuffer)#append ("tags.HelperTag"));
+            ignore ((!stringBuffer)#append (" as parent"));
+            ignore ((!stringBuffer)#append ("and not: "));
+            ignore ((!stringBuffer)#append ((java_get_class (Obj.repr (Obj.magic parentTag)))));
+            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end
         end [@@warning "-20"]
 

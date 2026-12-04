@@ -29,10 +29,10 @@ class openGLBitmap ((bitmap : Obj.t)) =
         begin
         if ((Obj.magic image)#isMutable ()) then begin
             let mutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            raise (Java_return (Obj.repr (((Obj.magic !mutableImage)#getDepth ()))))
+            raise (Java_return (Obj.repr (((Obj.magic (!mutableImage))#getDepth ()))))
         end else begin
             let immutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            raise (Java_return (Obj.repr (((Obj.magic !immutableImage)#getDepth ()))))
+            raise (Java_return (Obj.repr (((Obj.magic (!immutableImage))#getDepth ()))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
@@ -42,10 +42,10 @@ class openGLBitmap ((bitmap : Obj.t)) =
         begin
         if ((Obj.magic image)#isMutable ()) then begin
             let mutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            ignore ((Obj.magic !mutableImage)#getRGB (pixels, offset, stride, x, y, width, height))
+            ignore ((Obj.magic (!mutableImage))#getRGB (pixels, offset, stride, x, y, width, height))
         end else begin
             let immutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            ignore ((Obj.magic !immutableImage)#getRGB (pixels, offset, stride, x, y, width, height))
+            ignore ((Obj.magic (!immutableImage))#getRGB (pixels, offset, stride, x, y, width, height))
         end
         end [@@warning "-7"]
     

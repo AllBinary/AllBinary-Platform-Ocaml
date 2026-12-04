@@ -50,7 +50,7 @@ class compositeRTSFormInput ((groupInterface : Group.group array), (isPrimaryWay
         begin
         ignore (super#setAllBinaryGameLayerManager ((Obj.magic allBinaryGameLayerManager)));
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic allBinaryGameLayerManager)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
         let size : int ref = ref ((Array.length rtsFormInputArray)) in ();
         for index = 0 to !size - 1 do
             ignore (rtsFormInputArray.(index)#setAllBinaryGameLayerManager ((Obj.magic allBinaryGameLayerManager)))
@@ -65,7 +65,7 @@ class compositeRTSFormInput ((groupInterface : Group.group array), (isPrimaryWay
         let point = Obj.repr point in
         begin
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-        let index : int ref = ref ((!scrollSelectionForm#getSelectedIndexForPoint ((Obj.magic point)))) in ();
+        let index : int ref = ref (((!scrollSelectionForm)#getSelectedIndexForPoint ((Obj.magic point)))) in ();
         if ((self#isStickyItemSelected ()) && ((Obj.repr (Obj.magic associatedRtsLayer)) == (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ())))) then begin
             if ((self#getSelectedStickyItemIndex ()) <= itemIndex.(0)) then begin
                 ignore (rtsFormInputArray.(0)#processAtPoint ((Obj.magic associatedRtsLayer), (Obj.magic rtsPlayerLayerInterface), (Obj.magic layerManager), (Obj.magic point)))
@@ -83,7 +83,7 @@ class compositeRTSFormInput ((groupInterface : Group.group array), (isPrimaryWay
         let item = Obj.repr item in
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((self#logUtil)#putF (((((CommonLabels.getInstance ())#iNDEX_LABEL ^ java_string_of (Obj.repr (index))) ^ " > ") ^ java_string_of (Obj.repr (itemIndex.(0)))), (Obj.magic self), !commonStrings#pROCESS));
+        ignore ((self#logUtil)#putF (((((CommonLabels.getInstance ())#iNDEX_LABEL ^ java_string_of (Obj.repr (index))) ^ " > ") ^ java_string_of (Obj.repr (itemIndex.(0)))), (Obj.magic self), (!commonStrings)#pROCESS));
         if ((self#isStickyItemSelected ()) && ((Obj.repr (Obj.magic associatedRtsLayer)) == (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ())))) then begin
             if ((self#getSelectedStickyItemIndex ()) <= itemIndex.(0)) then begin
                 ignore (rtsFormInputArray.(0)#processGameSpecific ((Obj.magic associatedRtsLayer), (Obj.magic rtsPlayerLayerInterface), (Obj.magic layerManager), (Obj.magic item), index))

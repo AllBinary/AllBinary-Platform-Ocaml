@@ -51,7 +51,7 @@ class storeFrontsEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
@@ -66,7 +66,7 @@ class storeFrontsEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
@@ -78,10 +78,10 @@ class storeFrontsEntity () =
         try
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, name));
+        ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, name));
         let storeHashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
         if (!storeHashMap != (Obj.magic 0)) then begin
-            raise (Java_return (Obj.repr ((StoreFront.new_storeFront_1_HttpServletRequest (!storeHashMap)))))
+            raise (Java_return (Obj.repr ((StoreFront.new_storeFront_1_HashMap (!storeHashMap)))))
         end else begin
             raise (Java_return (Obj.repr ((new StoreFront.storeFront ()))))
         end
@@ -106,67 +106,67 @@ class storeFrontsEntity () =
         begin
         let storeFrontData : StoreFrontData.storeFrontData ref = ref (((StoreFrontData.getInstance ()) :> StoreFrontData.storeFrontData)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE));
-        ignore (!stringBuffer#append (tableName));
-        ignore (!stringBuffer#append ((self#sqlStrings)#sTART));
-        ignore (!stringBuffer#append (!storeFrontData#nAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#sIXTY_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#hOMEHOSTNAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#hOMEHOSTNAMEPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#hOSTNAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#hOSTNAMEPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tESTHOMEHOSTNAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tESTHOMEHOSTNAMEPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tESTHOSTNAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tESTHOSTNAMEPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#iMAGEPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#sTATICPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#cATEGORYPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#iNVENTORYCONTROL));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#cONFIGURATION));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#sUBSTORES));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tAGLOCATION));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#pACKAGELOCATION));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#fTP));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#fTPPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#fTPUSERNAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#fTPPASSWORD));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tESTFTP));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tESTFTPPATH));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tESTFTPUSERNAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!storeFrontData#tESTFTPPASSWORD));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((EntryData.getInstance ())#tIMECREATED));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append (((EntryData.getInstance ())#getInstance ())#lASTMODIFIED));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((self#sqlStrings)#pRIMARY_KEY));
-        ignore (!stringBuffer#append (!storeFrontData#nAME));
-        ignore (!stringBuffer#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE));
+        ignore ((!stringBuffer)#append (tableName));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#sTART));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#nAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#sIXTY_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#hOMEHOSTNAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#hOMEHOSTNAMEPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#hOSTNAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#hOSTNAMEPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tESTHOMEHOSTNAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tESTHOMEHOSTNAMEPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tESTHOSTNAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tESTHOSTNAMEPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#iMAGEPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#sTATICPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#cATEGORYPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#iNVENTORYCONTROL));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#cONFIGURATION));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#sUBSTORES));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tAGLOCATION));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#pACKAGELOCATION));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#fTP));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#fTPPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#fTPUSERNAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#fTPPASSWORD));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tESTFTP));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tESTFTPPATH));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tESTFTPUSERNAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#tESTFTPPASSWORD));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((EntryData.getInstance ())#tIMECREATED));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append (((EntryData.getInstance ())#getInstance ())#lASTMODIFIED));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#pRIMARY_KEY));
+        ignore ((!stringBuffer)#append ((!storeFrontData)#nAME));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

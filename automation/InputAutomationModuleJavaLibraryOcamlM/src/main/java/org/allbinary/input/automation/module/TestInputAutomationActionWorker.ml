@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface *)
 (* import org.allbinary.util.ABHashtable *)
 
-class testInputAutomationActionWorker ((sleep_arg : int), (inputAutomationActionInterface : InputAutomationActionInterface.inputAutomationActionInterface), (_imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface.imageComparatorConstraintsInterface), (_motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface)) =
+class testInputAutomationActionWorker ((sleep_arg : int), (inputAutomationActionInterface_arg : InputAutomationActionInterface.inputAutomationActionInterface), (_imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface.imageComparatorConstraintsInterface), (_motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface)) =
   object (self)
-    inherit AbstractInputAutomationWorker.abstractInputAutomationWorker (inputAutomationActionInterface)
+    inherit AbstractInputAutomationWorker.abstractInputAutomationWorker (inputAutomationActionInterface_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -47,12 +47,12 @@ class testInputAutomationActionWorker ((sleep_arg : int), (inputAutomationAction
         begin
         ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#pROCESS));
         let hashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get ()))) in ();
-        let set : Obj.t ref = ref ((Obj.repr ((Obj.magic !hashtable)#keySet ()))) in ();
-        let inputTypeNameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !inputTypeNameArray)) in ();
+        let set : Obj.t ref = ref ((Obj.repr ((Obj.magic (!hashtable))#keySet ()))) in ();
+        let inputTypeNameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!inputTypeNameArray))) in ();
         for index = 0 to !size - 1 do
             let inputTypeNameString : string ref = ref ((Obj.magic !inputTypeNameArray.(index))) in ();
-            let robot : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic ((Obj.magic !hashtable)#get (!inputTypeNameString))) :> InputRobotInterface.inputRobotInterface)) in ();
+            let robot : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic ((Obj.magic (!hashtable))#get (!inputTypeNameString))) :> InputRobotInterface.inputRobotInterface)) in ();
             if (sleep > 0) then begin
                 ignore (Unix.sleepf (Float.of_int (sleep) /. 1000.0))
             end

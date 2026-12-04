@@ -18,9 +18,9 @@
 open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.form.item.ABTextFieldItem *)
 
-class passwordValidator (textFieldItem, (min : int), (max : int), (allowOnEmpty : bool)) =
+class passwordValidator (textFieldItem_arg, (min_arg : int), (max_arg : int), (allowOnEmpty_arg : bool)) =
   object
-    inherit TextFieldItemValidator.textFieldItemValidator (textFieldItem, min, max, allowOnEmpty)
+    inherit TextFieldItemValidator.textFieldItemValidator (textFieldItem_arg, min_arg, max_arg, allowOnEmpty_arg)
     
 
     initializer

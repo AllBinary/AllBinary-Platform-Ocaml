@@ -36,9 +36,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory *)
 (* import org.allbinary.string.CommonStrings *)
 
-class collidableUnitBehavior ((collidable : bool)) =
+class collidableUnitBehavior ((collidable_arg : bool)) =
   object (self)
-    inherit CollidableRTSBehavior.collidableRTSBehavior (collidable)
+    inherit CollidableRTSBehavior.collidableRTSBehavior (collidable_arg)
     val mutable layerPartialCellPositionsUtil : LayerPartialCellPositionsUtil.layerPartialCellPositionsUtil = (Obj.magic 0)
     method layerPartialCellPositionsUtil = layerPartialCellPositionsUtil
     method set_layerPartialCellPositionsUtil value' = layerPartialCellPositionsUtil <- value'
@@ -54,7 +54,7 @@ class collidableUnitBehavior ((collidable : bool)) =
         begin
         (self#chase ((Obj.magic ownerLayer), (Obj.magic collidableInterfaceCompositeInterface)));
         let rtsLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
-        if ((!rtsLayer#getType ()) == (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ())))) then begin
+        if (((!rtsLayer)#getType ()) == (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ())))) then begin
             (self#collideUnit ((Obj.magic ownerLayer), (Obj.magic !rtsLayer)))
         end
         end [@@warning "-7-20"]
@@ -67,13 +67,13 @@ class collidableUnitBehavior ((collidable : bool)) =
         begin
         let ownerUnitLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic ownerLayer)))) in ();
         let unitLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic collidableInterfaceCompositeInterface)))) in ();
-        let angleInfo2 : AngleInfo.angleInfo ref = ref (((((Obj.magic !unitLayer)#getRotationAnimationInterface ())#getAngleInfoP ()) :> AngleInfo.angleInfo)) in ();
-        let angleInfo : AngleInfo.angleInfo ref = ref (((((Obj.magic !ownerUnitLayer)#getRotationAnimationInterface ())#getAngleInfoP ()) :> AngleInfo.angleInfo)) in ();
-        let angle : int ref = ref (((!angleInfo#getAngle ()) - (!angleInfo2#getAngle ()))) in ();
+        let angleInfo2 : AngleInfo.angleInfo ref = ref (((((Obj.magic (!unitLayer))#getRotationAnimationInterface ())#getAngleInfoP ()) :> AngleInfo.angleInfo)) in ();
+        let angleInfo : AngleInfo.angleInfo ref = ref (((((Obj.magic (!ownerUnitLayer))#getRotationAnimationInterface ())#getAngleInfoP ()) :> AngleInfo.angleInfo)) in ();
+        let angle : int ref = ref ((((!angleInfo)#getAngle ()) - ((!angleInfo2)#getAngle ()))) in ();
         if ((!angle < 90) || (!angle > 270)) then begin
             raise (Java_return (Obj.repr (true)))
         end else if ((!angle >= 90) || (!angle <= 270)) then begin
-            ignore (((Obj.magic !ownerUnitLayer)#getGameKeyEventList ())#add (((GameKeyEventFactory.getInstance ())#getInstanceForKey ((Obj.magic !ownerUnitLayer), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
+            ignore (((Obj.magic (!ownerUnitLayer))#getGameKeyEventList ())#add (((GameKeyEventFactory.getInstance ())#getInstanceForKey ((Obj.magic !ownerUnitLayer), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
             raise (Java_return (Obj.repr (false)))
         end;
         raise (Failure ("Error"))
@@ -86,14 +86,14 @@ class collidableUnitBehavior ((collidable : bool)) =
         let collidableInterfaceCompositeInterface = Obj.repr collidableInterfaceCompositeInterface in
         begin
         let rtsLayer : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
-        if ((!rtsLayer#getType ()) == (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ())))) then begin
+        if (((!rtsLayer)#getType ()) == (Obj.magic (java_call_static "UnitLayer.getStaticType" (Obj.repr ())))) then begin
             if (not ((simpleSteeringVisitor#getList ())#contains ((Obj.magic collidableInterfaceCompositeInterface)))) then begin
                 ignore ((simpleSteeringVisitor#getList ())#add ((Obj.magic collidableInterfaceCompositeInterface)))
             end;
             let ownerUnitLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic ownerLayer)))) in ();
-            let list : BasicArrayList.basicArrayList ref = ref (((((Obj.magic !ownerUnitLayer)#getUnitWaypointBehavior ())#getSteeringVisitorList ()) :> BasicArrayList.basicArrayList)) in ();
-            if (not (!list#contains (simpleSteeringVisitor))) then begin
-                ignore (!list#add (simpleSteeringVisitor))
+            let list : BasicArrayList.basicArrayList ref = ref (((((Obj.magic (!ownerUnitLayer))#getUnitWaypointBehavior ())#getSteeringVisitorList ()) :> BasicArrayList.basicArrayList)) in ();
+            if (not ((!list)#contains (simpleSteeringVisitor))) then begin
+                ignore ((!list)#add (simpleSteeringVisitor))
             end
         end
         end [@@warning "-7-20"]
@@ -105,47 +105,47 @@ class collidableUnitBehavior ((collidable : bool)) =
         begin
         let ownerUnitLayer : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic ownerLayer)))) in ();
         let partialPositionList : BasicArrayList.basicArrayList ref = ref (((Obj.magic (java_call_static "UnitLayer.getPartialpositionlist" (Obj.repr ()))) :> BasicArrayList.basicArrayList)) in ();
-        let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic (Obj.magic !ownerUnitLayer))#allBinaryGameLayerManagerP) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic (Obj.magic (!ownerUnitLayer)))#allBinaryGameLayerManagerP) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
         let basicGeographicMap : BasicGeographicMap.basicGeographicMap ref = ref ((!geographicMapInterface :> BasicGeographicMap.basicGeographicMap)) in ();
         let dropCellPositionHistory : DropCellPositionHistory.dropCellPositionHistory ref = ref (((DropCellPositionHistory.getInstance ()) :> DropCellPositionHistory.dropCellPositionHistory)) in ();
         let tiledLayerUtil : TiledLayerUtil.tiledLayerUtil ref = ref (((TiledLayerUtil.getInstance ()) :> TiledLayerUtil.tiledLayerUtil)) in ();
-        let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!basicGeographicMap#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+        let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!basicGeographicMap)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         if ((((Obj.magic ownerLayer)#getXP ()) < ((Obj.magic unitLayer)#getXP ())) && (((Obj.magic ownerLayer)#getX2 ()) > ((Obj.magic unitLayer)#getXP ()))) then begin
             let diff : int ref = ref ((((Obj.magic ownerLayer)#getWidth ()) + 1)) in ();
             ignore (layerPartialCellPositionsUtil#getAllDXY (!basicGeographicMap, (Obj.magic ownerLayer), (- !diff), 0, !partialPositionList));
-            if (not (!dropCellPositionHistory#anyCellPositionWithDrop (!partialPositionList))) then begin
+            if (not ((!dropCellPositionHistory)#anyCellPositionWithDrop (!partialPositionList))) then begin
                 let x : int ref = ref ((((Obj.magic unitLayer)#getXP ()) - !diff)) in ();
                 let y : int ref = ref (((Obj.magic ownerLayer)#getYP ())) in ();
-                x := (!tiledLayerUtil#keepOnMapX (!tiledLayer, !x, ((Obj.magic ownerLayer)#getWidth ())));
-                y := (!tiledLayerUtil#keepOnMapY (!tiledLayer, !y, ((Obj.magic ownerLayer)#getHeight ())));
+                x := ((!tiledLayerUtil)#keepOnMapX (!tiledLayer, !x, ((Obj.magic ownerLayer)#getWidth ())));
+                y := ((!tiledLayerUtil)#keepOnMapY (!tiledLayer, !y, ((Obj.magic ownerLayer)#getHeight ())));
                 ignore ((Obj.magic ownerLayer)#setPosition (!x, !y, ((Obj.magic ownerLayer)#getZP ())))
             end;
             ignore (layerPartialCellPositionsUtil#getAllDXY (!basicGeographicMap, (Obj.magic unitLayer), !diff, 0, !partialPositionList));
-            if (not (!dropCellPositionHistory#anyCellPositionWithDrop (!partialPositionList))) then begin
+            if (not ((!dropCellPositionHistory)#anyCellPositionWithDrop (!partialPositionList))) then begin
                 let x : int ref = ref ((((Obj.magic unitLayer)#getXP ()) + !diff)) in ();
                 let y : int ref = ref (((Obj.magic unitLayer)#getYP ())) in ();
-                x := (!tiledLayerUtil#keepOnMapX (!tiledLayer, !x, ((Obj.magic unitLayer)#getWidth ())));
-                y := (!tiledLayerUtil#keepOnMapY (!tiledLayer, !y, ((Obj.magic unitLayer)#getHeight ())));
+                x := ((!tiledLayerUtil)#keepOnMapX (!tiledLayer, !x, ((Obj.magic unitLayer)#getWidth ())));
+                y := ((!tiledLayerUtil)#keepOnMapY (!tiledLayer, !y, ((Obj.magic unitLayer)#getHeight ())));
                 ignore ((Obj.magic unitLayer)#setPosition (!x, !y, ((Obj.magic unitLayer)#getZP ())))
             end
         end;
         if ((((Obj.magic ownerLayer)#getYP ()) < ((Obj.magic unitLayer)#getYP ())) && (((Obj.magic ownerLayer)#getY2 ()) > ((Obj.magic unitLayer)#getYP ()))) then begin
             let diff : int ref = ref ((((Obj.magic ownerLayer)#getHeight ()) + 1)) in ();
             ignore (layerPartialCellPositionsUtil#getAllDXY (!basicGeographicMap, (Obj.magic ownerLayer), 0, (- !diff), !partialPositionList));
-            if (not (!dropCellPositionHistory#anyCellPositionWithDrop (!partialPositionList))) then begin
+            if (not ((!dropCellPositionHistory)#anyCellPositionWithDrop (!partialPositionList))) then begin
                 let x : int ref = ref (((Obj.magic ownerLayer)#getXP ())) in ();
                 let y : int ref = ref ((((Obj.magic unitLayer)#getYP ()) - !diff)) in ();
-                x := (!tiledLayerUtil#keepOnMapX (!tiledLayer, !x, ((Obj.magic ownerLayer)#getWidth ())));
-                y := (!tiledLayerUtil#keepOnMapY (!tiledLayer, !y, ((Obj.magic ownerLayer)#getHeight ())));
+                x := ((!tiledLayerUtil)#keepOnMapX (!tiledLayer, !x, ((Obj.magic ownerLayer)#getWidth ())));
+                y := ((!tiledLayerUtil)#keepOnMapY (!tiledLayer, !y, ((Obj.magic ownerLayer)#getHeight ())));
                 ignore ((Obj.magic ownerLayer)#setPosition (!x, !y, ((Obj.magic ownerLayer)#getZP ())))
             end;
             ignore (layerPartialCellPositionsUtil#getAllDXY (!basicGeographicMap, (Obj.magic unitLayer), 0, !diff, !partialPositionList));
-            if (not (!dropCellPositionHistory#anyCellPositionWithDrop (!partialPositionList))) then begin
+            if (not ((!dropCellPositionHistory)#anyCellPositionWithDrop (!partialPositionList))) then begin
                 let x : int ref = ref (((Obj.magic unitLayer)#getXP ())) in ();
                 let y : int ref = ref ((((Obj.magic unitLayer)#getYP ()) + !diff)) in ();
-                x := (!tiledLayerUtil#keepOnMapX (!tiledLayer, !x, ((Obj.magic unitLayer)#getWidth ())));
-                y := (!tiledLayerUtil#keepOnMapY (!tiledLayer, !y, ((Obj.magic unitLayer)#getHeight ())));
+                x := ((!tiledLayerUtil)#keepOnMapX (!tiledLayer, !x, ((Obj.magic unitLayer)#getWidth ())));
+                y := ((!tiledLayerUtil)#keepOnMapY (!tiledLayer, !y, ((Obj.magic unitLayer)#getHeight ())));
                 ignore ((Obj.magic unitLayer)#setPosition (!x, !y, ((Obj.magic unitLayer)#getZP ())))
             end
         end

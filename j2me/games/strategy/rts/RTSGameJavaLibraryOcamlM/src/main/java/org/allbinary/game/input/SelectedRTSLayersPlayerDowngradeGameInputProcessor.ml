@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.input.event.GameKeyEvent *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class selectedRTSLayersPlayerDowngradeGameInputProcessor (selectedRTSLayersPlayerGameInput) =
+class selectedRTSLayersPlayerDowngradeGameInputProcessor (selectedRTSLayersPlayerGameInput_arg) =
   object (self)
-    inherit SelectedRTSLayersPlayerGameInputProcessor.selectedRTSLayersPlayerGameInputProcessor (selectedRTSLayersPlayerGameInput)
+    inherit SelectedRTSLayersPlayerGameInputProcessor.selectedRTSLayersPlayerGameInputProcessor (selectedRTSLayersPlayerGameInput_arg)
     
     
 

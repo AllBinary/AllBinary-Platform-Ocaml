@@ -67,11 +67,11 @@ class orderTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new OrderHelperFactory.orderHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ((Obj.magic commonStrings)#pROCESS, (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -81,11 +81,11 @@ class orderTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new OrderHelperFactory.orderHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("setPaymentGateway", (Obj.magic 0))))) in ();
-            let result : bool ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -107,7 +107,7 @@ class orderTag () =
                 end
             end;
             (TagSupport.get_sKIP_BODY ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

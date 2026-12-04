@@ -33,9 +33,9 @@ let get_nULL_COLLIDABLE_WEAPON_BEHAVIOR () = !nULL_COLLIDABLE_WEAPON_BEHAVIOR
 let set_nULL_COLLIDABLE_WEAPON_BEHAVIOR value' = nULL_COLLIDABLE_WEAPON_BEHAVIOR := value'
 let () = java_register_static "CollidableWeaponBehavior.get_nULL_COLLIDABLE_WEAPON_BEHAVIOR" (fun _ -> Obj.repr (get_nULL_COLLIDABLE_WEAPON_BEHAVIOR ()))
 let () = java_register_static "CollidableWeaponBehavior.set_nULL_COLLIDABLE_WEAPON_BEHAVIOR" (fun value' -> set_nULL_COLLIDABLE_WEAPON_BEHAVIOR (Obj.obj value'); Obj.repr ())
-class collidableWeaponBehavior ((collidable : bool)) =
+class collidableWeaponBehavior ((collidable_arg : bool)) =
   object (self)
-    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable) as super
+    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable_arg) as super
     val mutable collided : bool = false
     method collided = collided
     method set_collided value' = collided <- value'
@@ -84,7 +84,7 @@ class collidableWeaponBehavior ((collidable : bool)) =
         begin
         if (collisionHelper#isCollidable ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)))) then begin
             let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)) :> AllBinaryLayer.allBinaryLayer)) in ();
-            if ((Obj.repr ((Obj.magic ownerLayer)#getGroupInterface ()).(0)) != (Obj.repr (!layerInterface#getGroupInterface ()).(0))) then begin
+            if ((Obj.repr ((Obj.magic ownerLayer)#getGroupInterface ()).(0)) != (Obj.repr ((!layerInterface)#getGroupInterface ()).(0))) then begin
                 if ((self#layerCollisionUtil)#isCollision ((Obj.magic ownerLayer), !layerInterface)) then begin
                     raise (Java_return (Obj.repr (true)))
                 end

@@ -28,34 +28,34 @@ class timeUtil () =
 
     method setCalendar ((calendar_arg : java_calendar), (yearString : string), (monthString : string), (dayString : string), (hourString : string)) : unit =
         begin
-        let year : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (yearString))))))) in ();
-        let month : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (monthString))))))) in ();
-        let day : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (dayString))))))) in ();
-        let hour : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (hourString))))))) in ();
+        let year : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (yearString))))) in ();
+        let month : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (monthString))))) in ();
+        let day : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (dayString))))) in ();
+        let hour : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (hourString))))) in ();
         ignore (calendar_arg#set (!year, !month, !day, !hour, 0))
         end
     
 
     method setCalendarWithTime ((calendar_arg : java_calendar), (yearString : string), (monthString : string), (dayString : string), (hourString : string), (minuteString : string), (secondString : string)) : unit =
         begin
-        let year : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (yearString))))))) in ();
-        let month : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (monthString))))))) in ();
-        let day : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (dayString))))))) in ();
-        let hour : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (hourString))))))) in ();
-        let minute : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (minuteString))))))) in ();
-        let second : int ref = ref ((java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (secondString))))))) in ();
+        let year : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (yearString))))) in ();
+        let month : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (monthString))))) in ();
+        let day : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (dayString))))) in ();
+        let hour : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (hourString))))) in ();
+        let minute : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (minuteString))))) in ();
+        let second : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (secondString))))) in ();
         ignore (calendar_arg#set (!year, !month, !day, !hour, !minute, !second))
         end
     
 
     method setExpirationCalendar ((calendar_arg : java_calendar), (yearsString : string), (monthsString : string), (daysString : string), (hoursString : string), (minutesString : string), (secondsString : string)) : unit =
         begin
-        let year : int ref = ref (((calendar_arg#get (java_calendar_YEAR)) + (java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (yearsString)))))))) in ();
-        let month : int ref = ref (((calendar_arg#get (java_calendar_MONTH)) + (java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (monthsString)))))))) in ();
-        let day : int ref = ref (((calendar_arg#get (java_calendar_DAY_OF_MONTH)) + (java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (daysString)))))))) in ();
-        let hour : int ref = ref (((calendar_arg#get (java_calendar_HOUR)) + (java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (hoursString)))))))) in ();
-        let minute : int ref = ref (((calendar_arg#get (java_calendar_MINUTE)) + (java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (minutesString)))))))) in ();
-        let second : int ref = ref (((calendar_arg#get (java_calendar_SECOND)) + (java_int_value (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (secondsString)))))))) in ();
+        let year : int ref = ref (((calendar_arg#get (java_calendar_YEAR)) + (Obj.obj (java_new "Integer" (Obj.repr (yearsString)))))) in ();
+        let month : int ref = ref (((calendar_arg#get (java_calendar_MONTH)) + (Obj.obj (java_new "Integer" (Obj.repr (monthsString)))))) in ();
+        let day : int ref = ref (((calendar_arg#get (java_calendar_DAY_OF_MONTH)) + (Obj.obj (java_new "Integer" (Obj.repr (daysString)))))) in ();
+        let hour : int ref = ref (((calendar_arg#get (java_calendar_HOUR)) + (Obj.obj (java_new "Integer" (Obj.repr (hoursString)))))) in ();
+        let minute : int ref = ref (((calendar_arg#get (java_calendar_MINUTE)) + (Obj.obj (java_new "Integer" (Obj.repr (minutesString)))))) in ();
+        let second : int ref = ref (((calendar_arg#get (java_calendar_SECOND)) + (Obj.obj (java_new "Integer" (Obj.repr (secondsString)))))) in ();
         ignore (calendar_arg#set (!year, !month, !day, !hour, !minute, !second))
         end
     

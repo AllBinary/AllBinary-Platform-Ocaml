@@ -35,6 +35,6 @@ class longData () =
   end
 let () = java_register_constructor "LongData" (fun arguments -> Obj.repr (new longData (Obj.obj arguments)))
 
-let () = mAX_LONG_LENGTH_cell := lazy (Obj.repr ((String.length (java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (max_int)))))))))
+let () = mAX_LONG_LENGTH_cell := lazy (Obj.repr ((String.length (string_of_int (Obj.obj (java_new "Long" (Obj.repr (max_int))))))))
 
 

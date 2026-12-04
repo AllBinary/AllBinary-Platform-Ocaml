@@ -41,11 +41,11 @@ class inventoryTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new InventoryHelperFactory.inventoryHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), (self#pageContext))))) in ();
-            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!addressHelperClass#getMethod ("search", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             ignore (((Obj.magic pageContext)#getOut ())#print (!result))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -55,11 +55,11 @@ class inventoryTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new InventoryHelperFactory.inventoryHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), (self#pageContext))))) in ();
-            let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("viewSummary", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             ignore (((Obj.magic pageContext)#getOut ())#print (!result))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -89,7 +89,7 @@ class inventoryTag () =
                 end
             end;
             raise (Failure ("Command Null"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

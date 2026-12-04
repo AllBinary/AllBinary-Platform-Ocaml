@@ -48,7 +48,7 @@ class imageCompleteUtil () =
         try
         begin
         let playnImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        if ((not (((Obj.magic !playnImage)#getImage ())#isReady ())) && (((((Obj.magic !playnImage)#getImage ())#width ()) + (((Obj.magic !playnImage)#getImage ())#height ())) == 0)) then begin
+        if ((not (((Obj.magic (!playnImage))#getImage ())#isReady ())) && (((((Obj.magic (!playnImage))#getImage ())#width ()) + (((Obj.magic (!playnImage))#getImage ())#height ())) == 0)) then begin
             if ((Obj.magic timeDelayHelper_arg)#isTime ()) then begin
                 raise (Failure (("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name)))
             end;
@@ -64,7 +64,7 @@ class imageCompleteUtil () =
         let timeDelayHelper_arg = Obj.repr timeDelayHelper_arg in
         begin
         let playnImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        while ((not (((Obj.magic !playnImage)#getImage ())#isReady ())) && (((((Obj.magic !playnImage)#getImage ())#width ()) + (((Obj.magic !playnImage)#getImage ())#height ())) == 0)) do
+        while ((not (((Obj.magic (!playnImage))#getImage ())#isReady ())) && (((((Obj.magic (!playnImage))#getImage ())#width ()) + (((Obj.magic (!playnImage))#getImage ())#height ())) == 0)) do
             if ((Obj.magic timeDelayHelper_arg)#isTime ()) then begin
                 raise (Failure (("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name)))
             end
@@ -77,10 +77,10 @@ class imageCompleteUtil () =
         ignore (allTimeDelayHelper#setStartTime ());
         let hashtable : java_hashtable ref = ref ((((GameFeatureImageCacheFactory.getInstance ())#getHashtable ()) :> java_hashtable)) in ();
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray (!hashtable))) in ();
-        let size : int ref = ref ((Array.length !objectArray)) in ();
+        let size : int ref = ref ((Array.length (!objectArray))) in ();
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Total: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "waitForAll"))));
         for index = 0 to !size - 1 do
-            (self#waitForATime ((Obj.magic (!hashtable#get (!objectArray.(index)))), (Obj.magic !objectArray.(index)), allTimeDelayHelper))
+            (self#waitForATime ((Obj.magic ((!hashtable)#get (!objectArray.(index)))), (Obj.magic !objectArray.(index)), allTimeDelayHelper))
         done
         end
 

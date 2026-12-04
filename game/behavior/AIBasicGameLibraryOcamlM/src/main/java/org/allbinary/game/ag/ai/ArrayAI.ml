@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 (* import org.allbinary.game.ai.BasicAI *)
 
-class arrayAI ((artificialIntelligenceInterface : ArtificialIntelligenceInterface.artificialIntelligenceInterface array), (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class arrayAI ((artificialIntelligenceInterface : ArtificialIntelligenceInterface.artificialIntelligenceInterface array), (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput)
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg)
     val mutable artificialIntelligenceInterfaceArray : ArtificialIntelligenceInterface.artificialIntelligenceInterface array = (Obj.magic 0)
     method artificialIntelligenceInterfaceArray = artificialIntelligenceInterfaceArray
     method set_artificialIntelligenceInterfaceArray value' = artificialIntelligenceInterfaceArray <- value'

@@ -16,7 +16,7 @@ class multiPlayerGameFeatureFactory () =
         begin
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
         let canvas : Obj.t ref = ref ((Obj.repr (Obj.magic anyType))) in ();
-        ignore ((Obj.magic !canvas)#addCommand (!gameCommandsFactory#qUIT_COMMAND))
+        ignore ((Obj.magic (!canvas))#addCommand ((!gameCommandsFactory)#qUIT_COMMAND))
         end
 
     initializer

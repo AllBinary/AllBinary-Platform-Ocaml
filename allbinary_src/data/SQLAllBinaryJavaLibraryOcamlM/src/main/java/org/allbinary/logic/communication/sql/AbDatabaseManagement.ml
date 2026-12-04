@@ -16,9 +16,10 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonStrings *)
 
-class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectionInfoInterface.databaseConnectionInfoInterface)) =
+let jskip_abDatabaseManagement : bool ref = ref false
+class abDatabaseManagement ((databaseConnectionInfoInterface_arg : DatabaseConnectionInfoInterface.databaseConnectionInfoInterface)) =
   object (self)
-    inherit AbSqlBean.abSqlBean ((Obj.magic databaseConnectionInfoInterface)) as super
+    inherit AbSqlBean.abSqlBean ((Obj.magic databaseConnectionInfoInterface_arg)) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -87,8 +88,8 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
         begin
         (try
             let addr : Obj.t ref = ref ((Obj.repr (InetAddress.getLocalHost ()))) in ();
-            ((Obj.magic !addr)#getHostName ())
-        with e -> begin
+            ((Obj.magic (!addr))#getHostName ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (fAILED, (Obj.magic self), gET_HOST_NAME, e));
             (Obj.magic 0)
         end)
@@ -98,16 +99,16 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
     method addDbUser ((hostName : string), (db : string), (userName : string), (password : string)) : bool =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (gRANT_ALL));
-        ignore (!stringBuffer#append (db));
-        ignore (!stringBuffer#append (dOT_STAR));
-        ignore (!stringBuffer#append (tO));
-        ignore (!stringBuffer#append (userName));
-        ignore (!stringBuffer#append (hostName));
-        ignore (!stringBuffer#append (iDENTIFIED_BY));
-        ignore (!stringBuffer#append (password));
-        ignore (!stringBuffer#append (wITH_GRANT_OPTION));
-        let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+        ignore ((!stringBuffer)#append (gRANT_ALL));
+        ignore ((!stringBuffer)#append (db));
+        ignore ((!stringBuffer)#append (dOT_STAR));
+        ignore ((!stringBuffer)#append (tO));
+        ignore ((!stringBuffer)#append (userName));
+        ignore ((!stringBuffer)#append (hostName));
+        ignore ((!stringBuffer)#append (iDENTIFIED_BY));
+        ignore ((!stringBuffer)#append (password));
+        ignore ((!stringBuffer)#append (wITH_GRANT_OPTION));
+        let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
         ignore (sqlCommandLog#append (!sqlStatement));
         ignore (sqlCommandLog#append ((self#commonSeps)#nEW_LINE));
         ignore (super#executeSQLStatement (!sqlStatement));
@@ -117,16 +118,16 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
     method addDbUser_j4 ((hostName : string), (db : string), (userName : string), (password : string)) : bool =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (gRANT_ALL));
-        ignore (!stringBuffer#append (db));
-        ignore (!stringBuffer#append (dOT_STAR));
-        ignore (!stringBuffer#append (tO));
-        ignore (!stringBuffer#append (userName));
-        ignore (!stringBuffer#append (hostName));
-        ignore (!stringBuffer#append (iDENTIFIED_BY));
-        ignore (!stringBuffer#append (password));
-        ignore (!stringBuffer#append (wITH_GRANT_OPTION));
-        let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+        ignore ((!stringBuffer)#append (gRANT_ALL));
+        ignore ((!stringBuffer)#append (db));
+        ignore ((!stringBuffer)#append (dOT_STAR));
+        ignore ((!stringBuffer)#append (tO));
+        ignore ((!stringBuffer)#append (userName));
+        ignore ((!stringBuffer)#append (hostName));
+        ignore ((!stringBuffer)#append (iDENTIFIED_BY));
+        ignore ((!stringBuffer)#append (password));
+        ignore ((!stringBuffer)#append (wITH_GRANT_OPTION));
+        let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
         ignore (sqlCommandLog#append (!sqlStatement));
         ignore (sqlCommandLog#append ((self#commonSeps)#nEW_LINE));
         ignore (super#executeSQLStatement (!sqlStatement));
@@ -143,7 +144,7 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
                 ignore (self#addDbUser_j4 (!hostName, db, userName, password))
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((uNABLE_TO_CREATE_USER ^ userName), (Obj.magic self), mETHOD_ADD_USER, e));
             false
         end)
@@ -158,7 +159,7 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
             ignore (sqlCommandLog#append ((self#commonSeps)#nEW_LINE));
             ignore (super#executeSQLStatement (!sqlStatement));
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((uNABLE_TO_CREATE_DATABASE ^ db), (Obj.magic self), mETHOD_ADD_DB, e));
             false
         end)
@@ -166,6 +167,7 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
 
     initializer
       begin
+        let jskip = !jskip_abDatabaseManagement in jskip_abDatabaseManagement := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         sqlCommandLog <- ((new StringMaker.stringMaker ()) :> StringMaker.stringMaker);
@@ -187,10 +189,19 @@ class abDatabaseManagement ((databaseConnectionInfoInterface : DatabaseConnectio
         uNABLE_TO_CREATE_TABLES <- "Unable to Create Tables";
         aDD_TABLES_RESULTS_LABEL <- "Add Table Results: ";
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_abDatabaseManagement_1_DbConnectionInfo (jself : Obj.t) ((connectionInfo : DbConnectionInfo.dbConnectionInfo)) : unit =
+  let self : abDatabaseManagement = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "AbDatabaseManagement" (fun arguments -> Obj.repr (new abDatabaseManagement (Obj.obj arguments)))
+let new_abDatabaseManagement_1_DbConnectionInfo ((connectionInfo : DbConnectionInfo.dbConnectionInfo)) =
+  let self = new abDatabaseManagement (Obj.magic (connectionInfo)) in
+  self [@@warning "-26-27"]
+let () = java_register_constructor "AbDatabaseManagement:1_DbConnectionInfo" (fun arguments -> Obj.repr (new_abDatabaseManagement_1_DbConnectionInfo (Obj.obj arguments)))
 
 

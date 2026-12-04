@@ -42,9 +42,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
-class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), (sound : Sound.sound)) =
+class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), (sound_arg : Sound.sound)) =
   object (self)
-    inherit WaypointBase.waypointBase (sound) as super
+    inherit WaypointBase.waypointBase (sound_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -84,14 +84,14 @@ class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.path
             end
         end;
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
         let raceTrackGeographicMap : RaceTrackGeographicMap.raceTrackGeographicMap ref = ref (((Obj.magic !geographicMapInterface) :> RaceTrackGeographicMap.raceTrackGeographicMap)) in ();
-        let raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref (((!raceTrackGeographicMap#getGeographicMapCellTypeFactory ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
-        let customMapGenerator : Obj.t ref = ref ((Obj.repr (Obj.magic (!raceTrackGeographicMap#getCustomMapGenerator ())))) in ();
-        ignore ((Obj.magic !customMapGenerator)#copyMapIntoCustomMap ());
-        let customMapArray : int array array ref = ref (((Obj.magic !customMapGenerator)#getCustomMapArray ())) in ();
-        !customMapArray.((!startGeographicMapCellPosition#getRow ())).((!startGeographicMapCellPosition#getColumn ())) <- (!raceTrackGeographicMapCellTypeFactory#getStartType ());
-        !customMapArray.((!endGeographicMapCellPosition#getRow ())).((!endGeographicMapCellPosition#getColumn ())) <- (!raceTrackGeographicMapCellTypeFactory#getEndType ());
+        let raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref ((((!raceTrackGeographicMap)#getGeographicMapCellTypeFactory ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
+        let customMapGenerator : Obj.t ref = ref ((Obj.repr (Obj.magic ((!raceTrackGeographicMap)#getCustomMapGenerator ())))) in ();
+        ignore ((Obj.magic (!customMapGenerator))#copyMapIntoCustomMap ());
+        let customMapArray : int array array ref = ref (((Obj.magic (!customMapGenerator))#getCustomMapArray ())) in ();
+        !customMapArray.(((!startGeographicMapCellPosition)#getRow ())).(((!startGeographicMapCellPosition)#getColumn ())) <- ((!raceTrackGeographicMapCellTypeFactory)#getStartType ());
+        !customMapArray.(((!endGeographicMapCellPosition)#getRow ())).(((!endGeographicMapCellPosition)#getColumn ())) <- ((!raceTrackGeographicMapCellTypeFactory)#getEndType ());
         let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref ((((Obj.magic (java_call_static "PathFindingInfoFactory.getInstance" (Obj.repr ())))#getInstancePathFindingInfo (!raceTrackGeographicMap, !customMapArray)) :> PathFindingInfo.pathFindingInfo)) in ();
         (Obj.magic (!pathFindingInfo))
         end
@@ -109,18 +109,18 @@ class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.path
                 raise (Java_return (Obj.repr (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()))))
             end;
             let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-            let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+            let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
             let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (java_call_static "PathGenerator.getInstance" (Obj.repr ())))#createN (!geographicMapInterface, (Obj.magic pathFindingInfo), 2, (Obj.magic multipassState))) :> BasicArrayList.basicArrayList)) in ();
             if ((!list != (Obj.magic 0)) && ((Obj.repr !list) != (Obj.repr ((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))) then begin
-                if ((!list#size ()) < 1) then begin
+                if (((!list)#size ()) < 1) then begin
                     raise (Failure ("Path may have been cleared by clearing caching"))
                 end;
                 raise (Java_return (Obj.repr (!list)))
             end;
             (Obj.magic (((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getPathsList", e));
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "getPathsList", e));
             (Obj.magic (((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))
         end)
         end
@@ -133,8 +133,8 @@ class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.path
         let endList : BasicArrayList.basicArrayList ref = ref (((ownerLayer#getEndGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)) in ();
         let endGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((BasicArrayListUtil.getInstance ())#getRandom (!endList))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if ((Obj.repr (Obj.magic startGeographicMapCellPosition)) == (Obj.repr !endGeographicMapCellPosition)) then begin
-            (try for index = ((!endList#size ()) - 1) downto 0 do
-                endGeographicMapCellPosition := (Obj.magic (!endList#get (index)));
+            (try for index = (((!endList)#size ()) - 1) downto 0 do
+                endGeographicMapCellPosition := (Obj.magic ((!endList)#get (index)));
                 if ((Obj.repr (Obj.magic startGeographicMapCellPosition)) != (Obj.repr !endGeographicMapCellPosition)) then begin
                     raise Java_break
                 end
@@ -174,11 +174,11 @@ class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.path
             let unitWaypointBehavior : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic unitLayer)#getWaypointBehavior ())))) in ();
             (try while (((self#getConnectedWaypointList ())#size ()) > 0) do
                 let rtsLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref (((Obj.magic ((self#getConnectedWaypointList ())#get (0))) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
-                if (!rtsLayer#isDestroyed ()) then begin
+                if ((!rtsLayer)#isDestroyed ()) then begin
                     ignore ((self#getConnectedWaypointList ())#remove (!rtsLayer))
                 end else begin
                     ignore ((Obj.magic unitLayer)#handleCost (ownerLayer));
-                    ignore ((Obj.magic !unitWaypointBehavior)#insertWaypoint (0, !rtsLayer));
+                    ignore ((Obj.magic (!unitWaypointBehavior))#insertWaypoint (0, !rtsLayer));
                     raise Java_break
                 end
             done with Java_break -> ())

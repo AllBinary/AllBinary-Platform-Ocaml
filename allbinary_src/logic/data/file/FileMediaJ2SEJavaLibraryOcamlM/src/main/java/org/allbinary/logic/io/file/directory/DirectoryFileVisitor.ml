@@ -38,11 +38,11 @@ class directoryFileVisitor () =
         begin
         let file : java_file ref = ref (((Obj.magic anyType) :> java_file)) in ();
         let index : int ref = ref (1) in ();
-        let aFile : java_file ref = ref ((((Obj.magic ((!file)#getParentFile ())) : java_file) :> java_file)) in ();
-        while (((aFile := ((Obj.magic ((!aFile)#getParentFile ())) : java_file); !aFile)) != (Obj.magic 0)) do
+        let aFile : java_file ref = ref ((((Obj.magic (((!file))#getParentFile ())) : java_file) :> java_file)) in ();
+        while (((aFile := ((Obj.magic (((!aFile))#getParentFile ())) : java_file); !aFile)) != (Obj.magic 0)) do
             index := !index + 1
         done;
-        if ((!file#isDirectory ()) && (!index < 5)) then begin
+        if (((!file)#isDirectory ()) && (!index < 5)) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         (Obj.repr (false))

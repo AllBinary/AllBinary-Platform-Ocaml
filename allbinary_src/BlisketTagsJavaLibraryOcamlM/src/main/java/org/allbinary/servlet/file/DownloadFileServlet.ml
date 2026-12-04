@@ -76,36 +76,36 @@ class downloadFileServlet () =
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_NOT_FOUND ())));
                 raise (Java_return (Obj.repr (())))
             end;
-            let beginIndex : int ref = ref ((java_string_index_of !requestPath (Obj.repr (dOWNLOAD)))) in ();
+            let beginIndex : int ref = ref ((java_string_index_of (!requestPath) (Obj.repr (dOWNLOAD)))) in ();
             let filePath : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if (!beginIndex >= 0) then begin
-                filePath := (String.sub !requestPath ((!beginIndex + (String.length dOWNLOAD))) (String.length !requestPath - ((!beginIndex + (String.length dOWNLOAD)))))
+                filePath := (String.sub (!requestPath) ((!beginIndex + (String.length dOWNLOAD))) (String.length (!requestPath) - ((!beginIndex + (String.length dOWNLOAD)))))
             end else begin
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_NOT_FOUND ())))
             end;
-            let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ !filePath))))))) in ();
-            if (not ((Obj.magic !file)#exists ())) then begin
+            let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (((URLGLOBALS.getWebappPath ()) ^ !filePath))))))) in ();
+            if (not ((Obj.magic (!file))#exists ())) then begin
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_NOT_FOUND ())));
                 raise (Java_return (Obj.repr (())))
             end;
             let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            let authenticationHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (!hashMap, (Obj.magic request)))))) in ();
-            if ((Obj.magic !authenticationHelper)#isAuthenticated ()) then begin
+            let authenticationHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance_j2_HashMap_HttpServletRequest (!hashMap, (Obj.magic request)))))) in ();
+            if ((Obj.magic (!authenticationHelper))#isAuthenticated ()) then begin
                 if ((AuthenticationHelperUtil.getInstance ())#isAuthorized ((Obj.magic !authenticationHelper), !filePath)) then begin
                     inputStream := Obj.repr (((CloudStreamUtil.getInstance ())#getFile ((Obj.magic !file))));
-                    let contentType : string ref = ref (((self#getServletContext ())#getMimeType (((Obj.magic !file)#getName ())))) in ();
+                    let contentType : string ref = ref (((self#getServletContext ())#getMimeType (((Obj.magic (!file))#getName ())))) in ();
                     if (!contentType = (Obj.magic 0)) then begin
                         contentType := "application/octet-stream"
                     end;
                     ignore ((Obj.magic response)#reset ());
                     ignore ((Obj.magic response)#setBufferSize (dEFAULT_BUFFER_SIZE));
                     ignore ((Obj.magic response)#setContentType (!contentType));
-                    ignore ((Obj.magic response)#setHeader ("Content-Length", (java_string_of (Obj.repr (((Obj.magic !file)#length ()))))));
+                    ignore ((Obj.magic response)#setHeader ("Content-Length", (java_string_of (Obj.repr (((Obj.magic (!file))#length ()))))));
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append ("attachment; filename=\""));
-                    ignore (!stringBuffer#append (((Obj.magic !file)#getName ())));
-                    ignore (!stringBuffer#append ((CommonSeps.getInstance ())#qUOTE));
-                    ignore ((Obj.magic response)#setHeader ("Content-Disposition", (java_string_of (Obj.repr !stringBuffer))));
+                    ignore ((!stringBuffer)#append ("attachment; filename=\""));
+                    ignore ((!stringBuffer)#append (((Obj.magic (!file))#getName ())));
+                    ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#qUOTE));
+                    ignore ((Obj.magic response)#setHeader ("Content-Disposition", (java_string_of (Obj.repr (!stringBuffer)))));
                     ignore ((StreamUtil.getInstance ())#get ((Obj.magic !inputStream), ((Obj.magic response)#getOutputStream ()), (Array.make (16348) 0)))
                 end else begin
                     ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_UNAUTHORIZED ()), "You are not Authorized"))
@@ -113,7 +113,7 @@ class downloadFileServlet () =
             end else begin
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_UNAUTHORIZED ()), "Please Login"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "processRequest()", e))
             end;

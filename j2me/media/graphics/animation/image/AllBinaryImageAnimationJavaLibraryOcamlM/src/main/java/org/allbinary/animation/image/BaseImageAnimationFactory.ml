@@ -100,12 +100,12 @@ class baseImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (wi
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (("Object@" ^ string_of_int (Oo.id self))));
-        ignore (!stringBuffer#append (!commonLabels#hEIGHT_LABEL));
-        ignore (!stringBuffer#appendint (((Obj.magic image)#getHeight ())));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr animationFactoryInitializationVisitor))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (("Object@" ^ string_of_int (Oo.id self))));
+        ignore ((!stringBuffer)#append ((!commonLabels)#hEIGHT_LABEL));
+        ignore ((!stringBuffer)#appendint (((Obj.magic image)#getHeight ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr animationFactoryInitializationVisitor))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

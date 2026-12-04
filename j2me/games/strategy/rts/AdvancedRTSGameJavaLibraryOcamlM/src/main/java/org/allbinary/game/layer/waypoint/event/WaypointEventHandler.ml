@@ -32,7 +32,7 @@ class waypointEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let waypointEventListenerInterface : WaypointEventListenerInterface.waypointEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> WaypointEventListenerInterface.waypointEventListenerInterface)) in ();
-        ignore (!waypointEventListenerInterface#onWaypointEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!waypointEventListenerInterface)#onWaypointEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

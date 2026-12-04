@@ -53,9 +53,9 @@ class javaHelpUtil () =
         begin
         (try
             let helpSetURI : java_uri ref = ref ((((new java_file (Obj.repr (filePath)))#toURI ()) :> java_uri)) in ();
-            let helpSetURL : java_uri ref = ref (((!helpSetURI#toURL ()) :> java_uri)) in ();
+            let helpSetURL : java_uri ref = ref ((((!helpSetURI)#toURL ()) :> java_uri)) in ();
             (Obj.magic ((self#getHelpSet_j1_URL (!helpSetURL))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "set", e));
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -66,7 +66,7 @@ class javaHelpUtil () =
         begin
         (try
             (Obj.magic ((new HelpSet.helpSet ((Obj.magic 0), url))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "set", e));
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -76,7 +76,7 @@ class javaHelpUtil () =
         begin
         (try
             (Obj.magic ((new HelpSet.helpSet ((Obj.magic 0), url))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "set", e));
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -88,11 +88,11 @@ class javaHelpUtil () =
         begin
         (try
             let helpBroker : Obj.t ref = ref ((Obj.repr ((Obj.magic helpSet)#createHelpBroker ()))) in ();
-            ignore ((Obj.magic !helpBroker)#setLocation ((Obj.magic point)));
-            ignore ((Obj.magic !helpBroker)#setSize ((Obj.magic dimension)));
+            ignore ((Obj.magic (!helpBroker))#setLocation ((Obj.magic point)));
+            ignore ((Obj.magic (!helpBroker))#setSize ((Obj.magic dimension)));
             ignore ((new DisplayHelpFromSource.displayHelpFromSource ((Obj.magic !helpBroker)))#actionPerformed ((Obj.magic contextSensitiveHelpActionEvent)));
             ignore ((Obj.magic logUtil)#putF ("CSH Action", (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "show"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic (java_call_static "JavaHelpUtil.getInstance" (Obj.repr ()))), "show", e))
         end)
         end [@@warning "-20"]
@@ -123,8 +123,8 @@ and main ((_args : string array)) : unit =
         begin
         (try
             let javaHelpUtil : Obj.t ref = ref ((Obj.repr (getInstance ()))) in ();
-            ignore ((Obj.magic !javaHelpUtil)#show (((Obj.magic !javaHelpUtil)#getHelpSet_j1_String ("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))))
-        with e -> begin
+            ignore ((Obj.magic (!javaHelpUtil))#show (((Obj.magic (!javaHelpUtil))#getHelpSet_j1_String ("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ()
         end)
         end

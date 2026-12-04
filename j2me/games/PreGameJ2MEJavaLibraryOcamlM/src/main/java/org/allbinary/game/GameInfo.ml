@@ -138,11 +138,11 @@ class gameInfo ((gameType_arg : GameType.gameType), (gameMode_arg : GameMode.gam
     method toHashtable : 'return. unit -> 'return = fun () ->
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
-        ignore ((Obj.magic !hashtable)#put (gameInfoData#gAME_TYPE, (java_string_of (Obj.repr (self#getGameType ())))));
-        ignore ((Obj.magic !hashtable)#put (gameInfoData#gAME_MODE, (java_string_of (Obj.repr gameMode))));
-        ignore ((Obj.magic !hashtable)#put (gameInfoData#pLAYER_TYPE, (java_string_of (Obj.repr playerType))));
-        ignore ((Obj.magic !hashtable)#put (gameInfoData#hIGHEST_LEVEL, (string_of_int ((self#getHighestLevel ())))));
-        ignore ((Obj.magic !hashtable)#put (gameInfoData#cURRENT_LEVEL, (string_of_int (currentLevel))));
+        ignore ((Obj.magic (!hashtable))#put (gameInfoData#gAME_TYPE, (java_string_of (Obj.repr (self#getGameType ())))));
+        ignore ((Obj.magic (!hashtable))#put (gameInfoData#gAME_MODE, (java_string_of (Obj.repr gameMode))));
+        ignore ((Obj.magic (!hashtable))#put (gameInfoData#pLAYER_TYPE, (java_string_of (Obj.repr playerType))));
+        ignore ((Obj.magic (!hashtable))#put (gameInfoData#hIGHEST_LEVEL, (string_of_int ((self#getHighestLevel ())))));
+        ignore ((Obj.magic (!hashtable))#put (gameInfoData#cURRENT_LEVEL, (string_of_int (currentLevel))));
         (Obj.magic ((Obj.magic !hashtable)))
         end
     
@@ -151,26 +151,26 @@ class gameInfo ((gameType_arg : GameType.gameType), (gameMode_arg : GameMode.gam
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        ignore (!stringBuffer#append (gameInfoData#gAME_TYPE));
-        ignore (!stringBuffer#append (!commonSeps#eQUALS));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getGameType ())))));
-        ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP));
-        ignore (!stringBuffer#append (gameInfoData#gAME_MODE));
-        ignore (!stringBuffer#append (!commonSeps#eQUALS));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr gameMode))));
-        ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP));
-        ignore (!stringBuffer#append (gameInfoData#pLAYER_TYPE));
-        ignore (!stringBuffer#append (!commonSeps#eQUALS));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (playerType))));
-        ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP));
-        ignore (!stringBuffer#append (gameInfoData#hIGHEST_LEVEL));
-        ignore (!stringBuffer#append (!commonSeps#eQUALS));
-        ignore (!stringBuffer#appendint ((self#getHighestLevel ())));
-        ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP));
-        ignore (!stringBuffer#append (gameInfoData#cURRENT_LEVEL));
-        ignore (!stringBuffer#append (!commonSeps#eQUALS));
-        ignore (!stringBuffer#appendint (currentLevel));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (gameInfoData#gAME_TYPE));
+        ignore ((!stringBuffer)#append ((!commonSeps)#eQUALS));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#getGameType ())))));
+        ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append (gameInfoData#gAME_MODE));
+        ignore ((!stringBuffer)#append ((!commonSeps)#eQUALS));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr gameMode))));
+        ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append (gameInfoData#pLAYER_TYPE));
+        ignore ((!stringBuffer)#append ((!commonSeps)#eQUALS));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (playerType))));
+        ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append (gameInfoData#hIGHEST_LEVEL));
+        ignore ((!stringBuffer)#append ((!commonSeps)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((self#getHighestLevel ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append (gameInfoData#cURRENT_LEVEL));
+        ignore ((!stringBuffer)#append ((!commonSeps)#eQUALS));
+        ignore ((!stringBuffer)#appendint (currentLevel));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

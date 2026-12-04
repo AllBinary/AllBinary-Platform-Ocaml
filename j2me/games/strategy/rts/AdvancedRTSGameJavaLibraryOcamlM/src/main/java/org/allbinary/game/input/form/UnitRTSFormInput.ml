@@ -65,9 +65,9 @@ class unitRTSFormInput ((groupInterface : Group.group array)) =
         begin
         ignore (super#setAllBinaryGameLayerManager ((Obj.magic allBinaryGameLayerManager)));
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic allBinaryGameLayerManager)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        ignore (noMoneyGameNotificationEvent#setBasicColorP ((!geographicMapInterface#getForegroundBasicColor ())));
-        ignore (newUnitGameNotificationEvent#setBasicColorP ((!geographicMapInterface#getForegroundBasicColor ())))
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        ignore (noMoneyGameNotificationEvent#setBasicColorP (((!geographicMapInterface)#getForegroundBasicColor ())));
+        ignore (newUnitGameNotificationEvent#setBasicColorP (((!geographicMapInterface)#getForegroundBasicColor ())))
         end [@@warning "-7-20"]
     
 
@@ -79,23 +79,23 @@ class unitRTSFormInput ((groupInterface : Group.group array)) =
         begin
         ignore (super#process ((Obj.magic layerManager)));
         let associatedRtsLayer2 : RTSLayer.rTSLayer ref = ref (((Obj.magic (Obj.magic associatedRtsLayer)) :> RTSLayer.rTSLayer)) in ();
-        let geographicMapCellPositionArea : GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase ref = ref ((!associatedRtsLayer2#geographicMapCellPositionAreaBase :> GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase)) in ();
-        let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionArea#getNextSurroundingGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let geographicMapCellPositionArea : GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase ref = ref (((!associatedRtsLayer2)#geographicMapCellPositionAreaBase :> GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase)) in ();
+        let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionArea)#getNextSurroundingGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         ignore ((self#getHashtable ())#put ((Layer.get_iD ()), (Obj.magic associatedRtsLayer)));
         ignore ((self#getHashtable ())#put (dECAL_ID, (((Obj.magic (Obj.magic rtsPlayerLayerInterface)))#getDecalBasicColor ())));
         if ((Obj.repr (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex)) == (Obj.repr (CollidableDestroyableDamageableLayer.getNullInstance ()))) then begin
             (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex) <- (Obj.magic ((self#getInstance ((Obj.magic layerManager), (Obj.magic item), !geographicMapCellPosition))))
         end else begin
-            let selectedCellPoint : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
+            let selectedCellPoint : GPoint.gPoint ref = ref ((((!geographicMapCellPosition)#getPoint ()) :> GPoint.gPoint)) in ();
             let positionedLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex)) :> RTSLayer.rTSLayer)) in ();
-            ignore (!positionedLayer#setPosition ((!selectedCellPoint#getX ()), (!selectedCellPoint#getY ()), (!positionedLayer#getZP ())));
-            let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic !positionedLayer#allBinaryGameLayerManagerP) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-            let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-            ignore (!positionedLayer#geographicMapCellPositionAreaBase#update (!geographicMapInterface))
+            ignore ((!positionedLayer)#setPosition (((!selectedCellPoint)#getX ()), ((!selectedCellPoint)#getY ()), ((!positionedLayer)#getZP ())));
+            let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (!positionedLayer)#allBinaryGameLayerManagerP) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
+            let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+            ignore ((!positionedLayer)#geographicMapCellPositionAreaBase#update (!geographicMapInterface))
         end;
-        let cellPoint : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getMidPoint ()) :> GPoint.gPoint)) in ();
+        let cellPoint : GPoint.gPoint ref = ref ((((!geographicMapCellPosition)#getMidPoint ()) :> GPoint.gPoint)) in ();
         let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex)) :> RTSLayer.rTSLayer)) in ();
-        ignore (!rtsLayer#setPosition (((!cellPoint#getX ()) - (!rtsLayer#getHalfWidth ())), ((!cellPoint#getY ()) - (!rtsLayer#getHalfHeight ())), (!rtsLayer#getZP ())));
+        ignore ((!rtsLayer)#setPosition ((((!cellPoint)#getX ()) - ((!rtsLayer)#getHalfWidth ())), (((!cellPoint)#getY ()) - ((!rtsLayer)#getHalfHeight ())), ((!rtsLayer)#getZP ())));
         (self#attemptBuild (!associatedRtsLayer2, (Obj.magic rtsPlayerLayerInterface), (Obj.magic layerManager), (Obj.magic !rtsLayer), itemIndex))
         end [@@warning "-7-20"]
     
@@ -109,23 +109,23 @@ class unitRTSFormInput ((groupInterface : Group.group array)) =
         let cost : int ref = ref (((Obj.magic layerInterface)#getCost ())) in ();
         let capital : Capital.capital ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCapital ()) :> Capital.capital)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Trying to Build: "));
-        ignore (!stringBuffer#append (((Obj.magic layerInterface)#getName ())));
-        ignore (!stringBuffer#append (" for: $"));
-        ignore (!stringBuffer#appendint (!cost));
-        ignore (!stringBuffer#append (" with "));
-        ignore (!stringBuffer#appendint ((!capital#getTotalMoney ())));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "attemptBuild"));
-        if (!cost <= (!capital#getTotalMoney ())) then begin
+        ignore ((!stringBuffer)#append ("Trying to Build: "));
+        ignore ((!stringBuffer)#append (((Obj.magic layerInterface)#getName ())));
+        ignore ((!stringBuffer)#append (" for: $"));
+        ignore ((!stringBuffer)#appendint (!cost));
+        ignore ((!stringBuffer)#append (" with "));
+        ignore ((!stringBuffer)#appendint (((!capital)#getTotalMoney ())));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "attemptBuild"));
+        if (!cost <= ((!capital)#getTotalMoney ())) then begin
             ignore ((Obj.magic layerInterface)#construct ((Obj.magic rtsPlayerLayerInterface)));
             (self#newUnconstructedRTSLayerInterfaceArray).(itemIndex) <- (Obj.magic ((CollidableDestroyableDamageableLayer.getNullInstance ())));
             ignore ((Obj.magic rtsPlayerLayerInterface)#add ((BuildingSound.getInstance ())));
-            ignore (!capital#removeMoney (!cost));
+            ignore ((!capital)#removeMoney (!cost));
             ignore ((AssignWaypointsUtil.getInstance ())#set ((Obj.magic (Obj.magic layerInterface)), (Obj.magic (Obj.magic associatedRtsLayer))));
             ignore ((Obj.magic layerManager)#appendAt ((Obj.magic layerInterface), (PlayersSingletonFactory.get_total ())));
             let advancedRTSPlayerLayerInterface : AdvancedRTSPlayerLayerInterface.advancedRTSPlayerLayerInterface ref = ref (((Obj.magic (Obj.magic rtsPlayerLayerInterface)) :> AdvancedRTSPlayerLayerInterface.advancedRTSPlayerLayerInterface)) in ();
-            let advancedPlayerOwnedRTSLayers : AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers ref = ref (((!advancedRTSPlayerLayerInterface#getAdvancedPlayerOwnedRTSLayers ()) :> AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers)) in ();
-            ignore (!advancedPlayerOwnedRTSLayers#addUnit ((Obj.magic layerInterface)));
+            let advancedPlayerOwnedRTSLayers : AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers ref = ref ((((!advancedRTSPlayerLayerInterface)#getAdvancedPlayerOwnedRTSLayers ()) :> AdvancedPlayerOwnedRTSLayers.advancedPlayerOwnedRTSLayers)) in ();
+            ignore ((!advancedPlayerOwnedRTSLayers)#addUnit ((Obj.magic layerInterface)));
             if (not ((Obj.magic rtsPlayerLayerInterface)#implmentsArtificialIntelligenceCompositeInterface ())) then begin
                 ignore ((GameNotificationEventHandler.getInstance ())#fireEvent (newUnitGameNotificationEvent))
             end
@@ -145,9 +145,9 @@ class unitRTSFormInput ((groupInterface : Group.group array)) =
         (* super(...) is the inherit clause *) ();
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
-        newUnitGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nEW_UNIT, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#wHITE, (BooleanFactory.getInstance ())#fALSE));
-        ignore ((self#getHashtable ())#put ((WorkWaypoint.get_iD ()), (!smallIntegerSingletonFactory#getAt (50))))
+        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#wHITE, (BooleanFactory.getInstance ())#fALSE));
+        newUnitGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nEW_UNIT, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#wHITE, (BooleanFactory.getInstance ())#fALSE));
+        ignore ((self#getHashtable ())#put ((WorkWaypoint.get_iD ()), ((!smallIntegerSingletonFactory)#getAt (50))))
       end
   end
 let () = java_register_constructor "UnitRTSFormInput" (fun arguments -> Obj.repr (new unitRTSFormInput (Obj.obj arguments)))

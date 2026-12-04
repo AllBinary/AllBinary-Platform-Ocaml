@@ -32,7 +32,7 @@ class scrollMapEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let scrollMapEventListenerInterface : ScrollMapEventListenerInterface.scrollMapEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> ScrollMapEventListenerInterface.scrollMapEventListenerInterface)) in ();
-        ignore (!scrollMapEventListenerInterface#onMoveEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!scrollMapEventListenerInterface)#onMoveEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

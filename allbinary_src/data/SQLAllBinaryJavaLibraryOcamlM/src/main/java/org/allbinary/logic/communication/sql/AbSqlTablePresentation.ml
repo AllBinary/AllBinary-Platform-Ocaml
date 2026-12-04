@@ -18,9 +18,9 @@
 open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.init.db.DbConnectionInfo *)
 
-class abSqlTablePresentation ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnectionInfo)) =
+class abSqlTablePresentation ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnectionInfo)) =
   object
-    inherit AbSqlBasic.abSqlBasic (databaseConnectionInfoInterface)
+    inherit AbSqlBasic.abSqlBasic (databaseConnectionInfoInterface_arg)
     
 
     initializer

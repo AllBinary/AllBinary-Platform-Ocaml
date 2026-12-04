@@ -59,19 +59,19 @@ class imageScaleUtil () =
         try
         begin
         let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH ((int_of_float ((((float_of_int (((Obj.magic originalImage)#getWidth ()))) *. scaleX)))), (int_of_float ((((float_of_int (((Obj.magic originalImage)#getHeight ()))) *. scaleY)))))))) in ();
-        if ((Obj.magic !image)#isMutable ()) then begin
+        if ((Obj.magic (!image))#isMutable ()) then begin
             let originalPlayNImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             if ((Obj.magic originalImage)#isMutable ()) then begin
                 let originalHTMLImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-                originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic !originalHTMLImage)#getImage ())))
+                originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic (!originalHTMLImage))#getImage ())))
             end else begin
                 let originalHTMLImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-                originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic !originalHTMLImage)#getImage ())))
+                originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic (!originalHTMLImage))#getImage ())))
             end;
             let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !image)))) in ();
-            let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
-            let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic !htmlImage)#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
-            ignore ((Obj.magic !canvasSurface)#drawImage ((Obj.magic !originalPlayNImage), 0, 0, ((Obj.magic !image)#getWidth ()), ((Obj.magic !image)#getHeight ()), 0, 0, ((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ())));
+            let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!htmlImage))#getImage ())))) in ();
+            let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic (!htmlImage))#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
+            ignore ((Obj.magic (!canvasSurface))#drawImage ((Obj.magic !originalPlayNImage), 0, 0, ((Obj.magic (!image))#getWidth ()), ((Obj.magic (!image))#getHeight ()), 0, 0, ((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ())));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
             raise (Failure ("Not Mutable"))

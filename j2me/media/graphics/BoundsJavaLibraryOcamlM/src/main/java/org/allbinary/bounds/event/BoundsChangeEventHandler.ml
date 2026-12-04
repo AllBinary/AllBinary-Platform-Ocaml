@@ -32,7 +32,7 @@ class boundsChangeEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let boundsChangeEventListener : BoundsChangeEventListener.boundsChangeEventListener ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> BoundsChangeEventListener.boundsChangeEventListener)) in ();
-        ignore (!boundsChangeEventListener#onBoundsChangeEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!boundsChangeEventListener)#onBoundsChangeEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringUtil *)
 
-class upgradableWideRTSLayerPaintable (upgradableRTSLayerHudPaintable) =
+class upgradableWideRTSLayerPaintable (upgradableRTSLayerHudPaintable_arg) =
   object (self)
-    inherit RTSLayerCompositePaintable.rTSLayerCompositePaintable (upgradableRTSLayerHudPaintable) as super
+    inherit RTSLayerCompositePaintable.rTSLayerCompositePaintable (upgradableRTSLayerHudPaintable_arg) as super
     val mutable cost : string = ""
     method cost = cost
     method set_cost value' = cost <- value'

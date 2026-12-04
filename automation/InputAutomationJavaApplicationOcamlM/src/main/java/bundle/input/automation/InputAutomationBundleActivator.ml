@@ -66,7 +66,7 @@ class inputAutomationBundleActivator () =
             moduleManagementThread := (Obj.obj (java_new "Thread" (Obj.repr ((Obj.obj (java_new "InputAutomationNewBundleRunnable" (Obj.repr ((Obj.magic self)))))))));
             ignore (!moduleManagementThread#start ());
             ignore (Obj.magic (java_call_static "InputAutomationJFrame.create" (Obj.repr ((Obj.magic self)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#sTART, e));
             raise e
         end)

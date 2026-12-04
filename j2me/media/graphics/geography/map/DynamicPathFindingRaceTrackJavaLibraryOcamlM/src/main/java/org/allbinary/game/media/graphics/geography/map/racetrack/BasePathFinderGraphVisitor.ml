@@ -55,8 +55,8 @@ class basePathFinderGraphVisitor ((geographicMapInterface_arg : BasicGeographicM
         begin
         for index = (((Obj.magic startPathFindingNodeList)#size ()) - 1) downto 0 do
             let startPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic ((Obj.magic startPathFindingNodeList)#get (index))) :> PathFindingNode.pathFindingNode)) in ();
-            ignore ((Obj.magic pathList)#remove (!startPathFindingNode#geographicMapCellPosition));
-            ignore ((Obj.magic pathList)#addAt (0, !startPathFindingNode#geographicMapCellPosition))
+            ignore ((Obj.magic pathList)#remove ((!startPathFindingNode)#geographicMapCellPosition));
+            ignore ((Obj.magic pathList)#addAt (0, (!startPathFindingNode)#geographicMapCellPosition))
         done
         end [@@warning "-7-20"]
     
@@ -79,15 +79,15 @@ class basePathFinderGraphVisitor ((geographicMapInterface_arg : BasicGeographicM
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if ((((Obj.magic graphPath)#getEdgeList ())#size ()) < edgeMinimum) then begin
-            ignore (!stringBuffer#append (("Ignoring Small: " ^ java_string_of (Obj.repr ((((Obj.magic graphPath)#getEdgeList ())#size ()))))))
+            ignore ((!stringBuffer)#append (("Ignoring Small: " ^ java_string_of (Obj.repr ((((Obj.magic graphPath)#getEdgeList ())#size ()))))))
         end;
         if (((Obj.magic graphPath)#getWeight ()) <= minPathWeight) then begin
-            ignore (!stringBuffer#append ((" Low Weighted Path: " ^ java_string_of (Obj.repr (((Obj.magic graphPath)#getWeight ()))))))
+            ignore ((!stringBuffer)#append ((" Low Weighted Path: " ^ java_string_of (Obj.repr (((Obj.magic graphPath)#getWeight ()))))))
         end;
         if (((Obj.magic graphPath)#getWeight ()) >= maxPathWeight) then begin
-            ignore (!stringBuffer#append ((" To High Weighted Path: " ^ java_string_of (Obj.repr (((Obj.magic graphPath)#getWeight ()))))))
+            ignore ((!stringBuffer)#append ((" To High Weighted Path: " ^ java_string_of (Obj.repr (((Obj.magic graphPath)#getWeight ()))))))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7-20"]
 
     initializer

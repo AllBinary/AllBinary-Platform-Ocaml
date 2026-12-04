@@ -29,16 +29,16 @@ let view : 'any1. 'any1 * string -> string = fun (constructor, (lineBreak : stri
         if ((Obj.magic constructor) != (Obj.magic 0)) then begin
             let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (((Obj.magic constructor)#getName ())));
+            ignore ((!stringBuffer)#append (((Obj.magic constructor)#getName ())));
             let classes : string array ref = ref (((Obj.magic constructor)#getParameterTypes ())) in ();
-            for index = 0 to (Array.length !classes) - 1 do
-                ignore (!stringBuffer#append (!commonSeps#sPACE));
-                ignore (!stringBuffer#append ((!classes.(index)#getName ())));
-                ignore (!stringBuffer#append (!commonSeps#cOLON));
-                ignore (!stringBuffer#appendint (index))
+            for index = 0 to (Array.length (!classes)) - 1 do
+                ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+                ignore ((!stringBuffer)#append ((!classes.(index)#getName ())));
+                ignore ((!stringBuffer)#append ((!commonSeps)#cOLON));
+                ignore ((!stringBuffer)#appendint (index))
             done;
-            ignore (!stringBuffer#append (lineBreak));
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+            ignore ((!stringBuffer)#append (lineBreak));
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end else begin
             raise (Java_return (Obj.repr ("Constructor Null")))
         end
@@ -62,12 +62,12 @@ let viewAll ((myClass : string), (lineBreak : string)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let constructor : Obj.t ref = ref ((Obj.repr (myClass#getConstructors ()))) in ();
-        ignore (!stringBuffer#append ("Constructors: "));
-        ignore (!stringBuffer#append (lineBreak));
-        for index = 0 to (Array.length (Obj.magic !constructor)) - 1 do
-            ignore (!stringBuffer#append ((view ((Obj.magic !constructor).(index), lineBreak))))
+        ignore ((!stringBuffer)#append ("Constructors: "));
+        ignore ((!stringBuffer)#append (lineBreak));
+        for index = 0 to (Array.length (Obj.magic (!constructor))) - 1 do
+            ignore ((!stringBuffer)#append ((view ((Obj.magic !constructor).(index), lineBreak))))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 let () = java_register_static "ConstructorUtil.viewAll" (fun arguments -> Obj.repr (viewAll (Obj.obj arguments)))
 

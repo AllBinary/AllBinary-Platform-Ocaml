@@ -57,7 +57,7 @@ class inventoryTag () =
                 raise (Java_return (Obj.repr ((super#doStartTag ()))))
             end;
             raise (Failure ("Command Null"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

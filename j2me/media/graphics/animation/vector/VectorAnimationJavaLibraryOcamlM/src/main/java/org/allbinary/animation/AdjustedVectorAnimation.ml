@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.graphics.color.BasicColor *)
 
-class adjustedVectorAnimation ((currentPoints : int array array array), (basicColor : BasicColor.basicColor), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class adjustedVectorAnimation ((currentPoints_arg : int array array array), (basicColor_arg : BasicColor.basicColor), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object
-    inherit VectorAnimation.vectorAnimation (currentPoints, basicColor, animationBehavior) as super
+    inherit VectorAnimation.vectorAnimation (currentPoints_arg, basicColor_arg, animationBehavior) as super
     val mutable dx : int = 0
     method dx = dx
     method set_dx value' = dx <- value'

@@ -55,10 +55,10 @@ class imageCache () =
         try
         begin
         let gdResources : GDResources.gDResources ref = ref (((GDResources.getInstance ()) :> GDResources.gDResources)) in ();
-        let resourceStringArray : string array ref = ref (!gdResources#resourceStringArray) in ();
-        let size : int ref = ref ((Array.length !resourceStringArray)) in ();
+        let resourceStringArray : string array ref = ref ((!gdResources)#resourceStringArray) in ();
+        let size : int ref = ref ((Array.length (!resourceStringArray))) in ();
         for index = 0 to !size - 1 do
-            if ((Obj.repr !resourceStringArray.(index)) == (Obj.repr key)) then begin
+            if ((Obj.repr !resourceStringArray.(index)) = (Obj.repr key)) then begin
                 raise (Java_return (Obj.repr (index)))
             end
         done;
@@ -95,14 +95,14 @@ class imageCache () =
         let key = Obj.repr key in
         begin
         let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
-        let resourceId : int ref = ref (((Obj.magic !resourceUtil)#getResourceId ((Obj.magic key)))) in ();
+        let resourceId : int ref = ref (((Obj.magic (!resourceUtil))#getResourceId ((Obj.magic key)))) in ();
         let image : Obj.t ref = ref ((Obj.repr (self#getImage (!resourceId)))) in ();
         if ((Obj.repr (Obj.magic !image)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
-            let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !resourceUtil)#getResourceAsStream ((Obj.magic key))))) in ();
+            let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!resourceUtil))#getResourceAsStream ((Obj.magic key))))) in ();
             (try
                 ignore ((self#logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !inputStream))))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ("Exception: Trying Again After GC", (Obj.magic self), commonStrings#gET, e));
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic !inputStream))))))), (Obj.magic self), commonStrings#gET));
                 ignore ((Obj.magic tsUtil)#gc ());
@@ -111,7 +111,7 @@ class imageCache () =
                 ignore (Unix.sleepf (Float.of_int (100) /. 1000.0));
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !inputStream))))
             end);
-            ignore ((Obj.magic !inputStream)#close ());
+            ignore ((Obj.magic (!inputStream))#close ());
             ignore ((self#hashtable)#put (!resourceId, (Obj.magic !image)))
         end;
         (Obj.magic ((Obj.magic !image)))

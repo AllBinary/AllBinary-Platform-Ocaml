@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.math.PrimitiveLongSingleton *)
 (* import org.allbinary.logic.math.PrimitiveLongUtil *)
 
-class numberStringHud ((prependString_arg : string), (max_arg : int), (location : int), (direction : int), (bufferZone : int), (basicColor : BasicColor.basicColor)) =
+class numberStringHud ((prependString_arg : string), (max_arg : int), (location_arg : int), (direction_arg : int), (bufferZone_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, bufferZone, basicColor) as super
+    inherit BasicHud.basicHud (location_arg, direction_arg, bufferZone_arg, basicColor_arg) as super
     val mutable primitiveLongUtil : PrimitiveLongUtil.primitiveLongUtil = (Obj.magic 0)
     method primitiveLongUtil = primitiveLongUtil
     method set_primitiveLongUtil value' = primitiveLongUtil <- value'
@@ -61,7 +61,7 @@ class numberStringHud ((prependString_arg : string), (max_arg : int), (location 
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        offset <- (((Obj.magic !font)#stringWidth (prependString)) + (MyFontProcessor.defaultCharWidth ((Obj.magic !font))));
+        offset <- (((Obj.magic (!font))#stringWidth (prependString)) + (MyFontProcessor.defaultCharWidth ((Obj.magic !font))));
         ignore (super#updateMeasurement ((Obj.magic graphics)))
         end [@@warning "-7-20"]
     
@@ -139,7 +139,7 @@ class numberStringHud ((prependString_arg : string), (max_arg : int), (location 
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen ((max_arg + 1)));
         max <- max_arg;
         value <- 0;
-        if (direction = 0) then begin
+        if (direction_arg = 0) then begin
             raise (Failure ((BasicHudFactory.getInstance ())#dIRECTION_EXCEPTION))
         end
       end

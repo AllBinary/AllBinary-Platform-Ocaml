@@ -25,7 +25,7 @@ let repaint : 'any1. 'any1 -> unit = fun (displayable) ->
         let displayable = Obj.repr displayable in
         begin
         let canvas : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic displayable)))) in ();
-        ignore ((Obj.magic !canvas)#repaint ())
+        ignore ((Obj.magic (!canvas))#repaint ())
         end [@@warning "-20"]
 
 let () = java_register_static "ScreenRepaintUtil.repaint" (fun arguments -> Obj.repr (repaint (Obj.obj arguments)))

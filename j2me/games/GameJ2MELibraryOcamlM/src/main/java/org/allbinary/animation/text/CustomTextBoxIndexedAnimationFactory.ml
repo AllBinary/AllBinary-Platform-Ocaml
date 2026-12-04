@@ -46,9 +46,9 @@ class customTextBoxIndexedAnimationFactory ((fontSize : int), (maxLength_arg : i
     method getInstance : 'return. int -> 'return = fun ((_instanceId : int)) ->
         begin
         let abToGBUtil : ABToGBUtil.aBToGBUtil ref = ref (((ABToGBUtil.getInstance ()) :> ABToGBUtil.aBToGBUtil)) in ();
-        let abCanvas : AllBinaryGameCanvas.allBinaryGameCanvas ref = ref (((Obj.magic !abToGBUtil#abCanvas) :> AllBinaryGameCanvas.allBinaryGameCanvas)) in ();
+        let abCanvas : AllBinaryGameCanvas.allBinaryGameCanvas ref = ref (((Obj.magic (!abToGBUtil)#abCanvas) :> AllBinaryGameCanvas.allBinaryGameCanvas)) in ();
         let font : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Font.getFont" (Obj.repr ((Obj.magic (java_call_static "Font.get_fACE_SYSTEM" (Obj.repr ()))), (Obj.magic (java_call_static "Font.get_sTYLE_PLAIN" (Obj.repr ()))), scaleProperties#scaleHeight)))))) in ();
-        let customTextBox : CustomTextBox.customTextBox ref = ref (((new CustomTextBox2.customTextBox2 ((!abCanvas#getCustomCommandListener ()), (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, maxLength, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ()))), (Obj.magic !font), ((!abCanvas#getLayerManager ())#getBackgroundBasicColor ()), ((!abCanvas#getLayerManager ())#getForegroundBasicColor ()))) :> CustomTextBox.customTextBox)) in ();
+        let customTextBox : CustomTextBox.customTextBox ref = ref (((new CustomTextBox2.customTextBox2 (((!abCanvas)#getCustomCommandListener ()), (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, maxLength, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ()))), (Obj.magic !font), (((!abCanvas)#getLayerManager ())#getBackgroundBasicColor ()), (((!abCanvas)#getLayerManager ())#getForegroundBasicColor ()))) :> CustomTextBox.customTextBox)) in ();
         (Obj.magic ((new CustomTextBoxIndexedAnimation.customTextBoxIndexedAnimation (!customTextBox))))
         end
     

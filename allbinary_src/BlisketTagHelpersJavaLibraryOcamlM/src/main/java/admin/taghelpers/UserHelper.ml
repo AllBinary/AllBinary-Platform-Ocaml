@@ -67,20 +67,20 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         begin
         (try
             let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic request)))#toHashMap ()) :> java_hash_map)) in ();
-            let userName : UserName.userName ref = ref (((new UserName.userName (!requestHashMap)) :> UserName.userName)) in ();
-            ignore ((UserEntityFactory.getInstance ())#deleteWhere ((UserData.get_uSERNAME ()), (!userName#get ())));
+            let userName : UserName.userName ref = ref (((UserName.new_userName_1 (!requestHashMap)) :> UserName.userName)) in ();
+            ignore ((UserEntityFactory.getInstance ())#deleteWhere ((UserData.get_uSERNAME ()), ((!userName)#get ())));
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Successfully Removed the user with "));
-            ignore (!stringBuffer#append ((UserData.get_uSERNAME ())));
-            ignore (!stringBuffer#append ("="));
-            ignore (!stringBuffer#append ((!userName#get ())));
-            ignore (!stringBuffer#append (" from to the user table"));
-            let success : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore ((!stringBuffer)#append ("Successfully Removed the user with "));
+            ignore ((!stringBuffer)#append ((UserData.get_uSERNAME ())));
+            ignore ((!stringBuffer)#append ("="));
+            ignore ((!stringBuffer)#append (((!userName)#get ())));
+            ignore ((!stringBuffer)#append (" from to the user table"));
+            let success : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "delete()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ((("Failed to remove user with " ^ (UserData.get_uSERNAME ())) ^ " from User table")) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
@@ -96,16 +96,16 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
             let userInterface : UserInterface.userInterface ref = ref (((NewUserFactory.getInstance_j2 ((Obj.magic request), hashMap)) :> UserInterface.userInterface)) in ();
             let enable : string ref = ref ((Obj.magic (hashMap#get ((EntryData.getInstance ())#eNABLE)))) in ();
             if (not ((StringValidationUtil.getInstance ())#isEmpty (!enable))) then begin
-                ignore (!userInterface#setEnable (!enable))
+                ignore ((!userInterface)#setEnable (!enable))
             end;
-            let values : BasicArrayList.basicArrayList ref = ref (((!userInterface#toVector ()) :> BasicArrayList.basicArrayList)) in ();
+            let values : BasicArrayList.basicArrayList ref = ref ((((!userInterface)#toVector ()) :> BasicArrayList.basicArrayList)) in ();
             ignore ((UserEntityFactory.getInstance ())#insert (!values));
             let success : string ref = ref ("New User Successfully added to the Users Table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "add()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to add User") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "add()", e))
@@ -119,14 +119,14 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         begin
         (try
             let user : UserInterface.userInterface ref = ref (((NewUserFactory.getInstance_j2 ((Obj.magic request), hashMap)) :> UserInterface.userInterface)) in ();
-            let values : java_hash_map ref = ref (((!user#toHashMap ()) :> java_hash_map)) in ();
-            ignore ((UserEntityFactory.getInstance ())#update ((!user#getUserName ()), !values));
+            let values : java_hash_map ref = ref ((((!user)#toHashMap ()) :> java_hash_map)) in ();
+            ignore ((UserEntityFactory.getInstance ())#update (((!user)#getUserName ()), !values));
             let success : string ref = ref ("New User Successfully added to the Users Table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "update()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to add User") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
@@ -144,7 +144,7 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), (self#commonStrings)#dROP))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to drop user table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#dROP, e))
@@ -162,7 +162,7 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "create()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to create user table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "create()", e))
@@ -181,7 +181,7 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "restore()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to restore backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "restore()", e))
@@ -200,7 +200,7 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "backup()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to make backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "backup()", e))
@@ -221,7 +221,7 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         hashMap <- hashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);
         request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
-        path <- (java_string_of (Obj.repr ((URLGLOBALS.getMainPath ()))) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH)));
+        path <- ((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH)));
         portion <- (new Portion.portion (hashMap_arg))
       end
   end [@@warning "-20"]

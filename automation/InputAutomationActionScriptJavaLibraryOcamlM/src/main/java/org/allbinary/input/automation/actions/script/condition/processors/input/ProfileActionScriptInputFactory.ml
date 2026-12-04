@@ -26,9 +26,9 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         begin
         let profileActionScriptInputInterface : ProfileActionScriptInputInterface.profileActionScriptInputInterface ref = ref (((Obj.magic 0) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)) in ();
         if ((DomSearchHelper.getNodeNoThrow ((KeyboardActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptInputInterface := ((new KeyboardActionScriptInput.keyboardActionScriptInput ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
+            profileActionScriptInputInterface := ((KeyboardActionScriptInput.new_keyboardActionScriptInput_1 ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
         end else if ((DomSearchHelper.getNodeNoThrow ((MouseActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
-            profileActionScriptInputInterface := ((new MouseActionScriptInput.mouseActionScriptInput ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
+            profileActionScriptInputInterface := ((MouseActionScriptInput.new_mouseActionScriptInput_1 ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
         end else begin
             raise (Failure ("No Such ActionScript Input"))
         end;

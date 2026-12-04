@@ -70,15 +70,15 @@ class aboutPaintable ((info_arg : string array), (developers_arg : string array)
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        charHeight <- ((Obj.magic !font)#getHeight ());
-        aboutBeginWidth <- ((((Obj.magic !font)#stringWidth (aBOUT)) asr 1));
+        charHeight <- ((Obj.magic (!font))#getHeight ());
+        aboutBeginWidth <- ((((Obj.magic (!font))#stringWidth (aBOUT)) asr 1));
         let infoSize : int ref = ref ((Array.length info)) in ();
         for index = 0 to !infoSize - 1 do
-            infoBeginWidth.(index) <- ((((Obj.magic !font)#stringWidth (info.(index))) asr 1))
+            infoBeginWidth.(index) <- ((((Obj.magic (!font))#stringWidth (info.(index))) asr 1))
         done;
         let size : int ref = ref ((Array.length developers)) in ();
         for index = 0 to !size - 1 do
-            developersBeginWidth.(index) <- ((((Obj.magic !font)#stringWidth (developers.(index))) asr 1))
+            developersBeginWidth.(index) <- ((((Obj.magic (!font))#stringWidth (developers.(index))) asr 1))
         done;
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]

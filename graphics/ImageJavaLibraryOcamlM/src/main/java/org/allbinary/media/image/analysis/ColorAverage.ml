@@ -36,16 +36,16 @@ class colorAverage () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("getAvgRed(): "));
-        ignore (!stringBuffer#appendfloat ((self#getAvgRed ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ("getAvgRed(): "));
-        ignore (!stringBuffer#appendfloat ((self#getAvgRed ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        ignore (!stringBuffer#append ("getAvgGreen(): "));
-        ignore (!stringBuffer#appendfloat ((self#getAvgGreen ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("getAvgRed(): "));
+        ignore ((!stringBuffer)#appendfloat ((self#getAvgRed ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ("getAvgRed(): "));
+        ignore ((!stringBuffer)#appendfloat ((self#getAvgRed ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        ignore ((!stringBuffer)#append ("getAvgGreen(): "));
+        ignore ((!stringBuffer)#appendfloat ((self#getAvgGreen ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 

@@ -39,7 +39,7 @@ let shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF (!commonStrings#sTART, instance, "shutdown"));
+        ignore ((Obj.magic (!logUtil))#putF ((!commonStrings)#sTART, instance, "shutdown"));
         ignore (Obj.magic (java_call_static "AllBinaryMediaManager.shutdown" (Obj.repr ((Obj.magic soundsFactoryInterface)))))
         end [@@warning "-20"]
 let () = java_register_static "AllBinaryMediaManagerShutdown.shutdown" (fun arguments -> Obj.repr (shutdown (Obj.obj arguments)))

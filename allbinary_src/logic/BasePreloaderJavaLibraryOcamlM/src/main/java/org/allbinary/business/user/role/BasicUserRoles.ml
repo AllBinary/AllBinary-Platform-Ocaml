@@ -36,10 +36,10 @@ class basicUserRoles () =
         try
         begin
         let roleVector_arg : BasicArrayList.basicArrayList ref = ref (((self#getAll ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!roleVector_arg#size ())) in ();
+        let size : int ref = ref (((!roleVector_arg)#size ())) in ();
         for index = 0 to !size - 1 do
-            let userRole : Obj.t ref = ref ((Obj.repr (Obj.magic (!roleVector_arg#get (index))))) in ();
-            if ((String.compare role ((java_string_of (Obj.repr (Obj.magic !userRole))))) == 0) then begin
+            let userRole : Obj.t ref = ref ((Obj.repr (Obj.magic ((!roleVector_arg)#get (index))))) in ();
+            if ((String.compare role ((java_string_of (Obj.repr (Obj.magic (!userRole)))))) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !userRole))))
             end
         done;

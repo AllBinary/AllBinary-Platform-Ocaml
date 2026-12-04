@@ -59,32 +59,32 @@ class pointsDomUtil () =
         begin
         let tempPointVector : BasicArrayList.basicArrayList ref = ref ((((PointsUtil.getInstance ())#doTransforms ((Obj.magic pointVector), ((Obj.magic canvasDom)#getAngle ()), ((PointFactory.getInstance ())#createXY ((((Obj.magic canvasDom)#getDimension ())#getWidth ()), (((Obj.magic canvasDom)#getDimension ())#getHeight ()))))) :> BasicArrayList.basicArrayList)) in ();
         let document : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "WorkAreaJPanel.getDocument" (Obj.repr ()))))) in ();
-        let linesNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !document)#createElement (lINES))))) in ();
-        let size2 : int ref = ref ((!tempPointVector#size ())) in ();
+        let linesNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement (lINES))))) in ();
+        let size2 : int ref = ref (((!tempPointVector)#size ())) in ();
         let size : int ref = ref (((Obj.magic pointVector)#size ())) in ();
         let firstPoint : GPoint.gPoint ref = ref (((Obj.magic 0) :> GPoint.gPoint)) in ();
         let rotatedFirstPoint : GPoint.gPoint ref = ref (((Obj.magic 0) :> GPoint.gPoint)) in ();
         let index : int ref = ref (0) in ();
         if ((!index < !size) && (!index < !size2)) then begin
-            rotatedFirstPoint := (Obj.magic (!tempPointVector#get (!index)));
+            rotatedFirstPoint := (Obj.magic ((!tempPointVector)#get (!index)));
             firstPoint := (Obj.magic ((Obj.magic pointVector)#get (!index)));
             index := !index + 1
         end;
         while ((!index < !size) && (!index < !size2)) do
-            let lineNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !document)#createElement (lINE))))) in ();
-            let rotatedSecondPoint : GPoint.gPoint ref = ref (((Obj.magic (!tempPointVector#get (!index))) :> GPoint.gPoint)) in ();
+            let lineNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement (lINE))))) in ();
+            let rotatedSecondPoint : GPoint.gPoint ref = ref (((Obj.magic ((!tempPointVector)#get (!index))) :> GPoint.gPoint)) in ();
             let secondPoint : GPoint.gPoint ref = ref (((Obj.magic ((Obj.magic pointVector)#get (!index))) :> GPoint.gPoint)) in ();
             let pointOneNode : Obj.t ref = ref ((Obj.repr (self#getPointNode (!firstPoint, pOINTONE)))) in ();
             let pointTwoNode : Obj.t ref = ref ((Obj.repr (self#getPointNode (!secondPoint, pOINTTWO)))) in ();
             let rotatedPointOneNode : Obj.t ref = ref ((Obj.repr (self#getPointNode (!rotatedFirstPoint, rOTATEDPOINTONE)))) in ();
             let rotatedPointTwoNode : Obj.t ref = ref ((Obj.repr (self#getPointNode (!rotatedSecondPoint, rOTATEDPOINTTWO)))) in ();
-            ignore ((Obj.magic !lineNode)#appendChild ((Obj.magic !pointOneNode)));
-            ignore ((Obj.magic !lineNode)#appendChild ((Obj.magic !pointTwoNode)));
-            ignore ((Obj.magic !lineNode)#appendChild ((Obj.magic !rotatedPointOneNode)));
-            ignore ((Obj.magic !lineNode)#appendChild ((Obj.magic !rotatedPointTwoNode)));
+            ignore ((Obj.magic (!lineNode))#appendChild ((Obj.magic !pointOneNode)));
+            ignore ((Obj.magic (!lineNode))#appendChild ((Obj.magic !pointTwoNode)));
+            ignore ((Obj.magic (!lineNode))#appendChild ((Obj.magic !rotatedPointOneNode)));
+            ignore ((Obj.magic (!lineNode))#appendChild ((Obj.magic !rotatedPointTwoNode)));
             firstPoint := !secondPoint;
             rotatedFirstPoint := !rotatedSecondPoint;
-            ignore ((Obj.magic !linesNode)#appendChild ((Obj.magic !lineNode)));
+            ignore ((Obj.magic (!linesNode))#appendChild ((Obj.magic !lineNode)));
             index := !index + 1
         done;
         (Obj.magic ((Obj.magic !linesNode)))
@@ -95,15 +95,15 @@ class pointsDomUtil () =
         let point = Obj.repr point in
         begin
         let document : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "WorkAreaJPanel.getDocument" (Obj.repr ()))))) in ();
-        let pointNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !document)#createElement (pointName))))) in ();
-        let xNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !document)#createElement ((PositionStrings.getInstance ())#x))))) in ();
-        let xTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !document)#createTextNode ((string_of_int (((Obj.magic point)#getX ())))))))) in ();
-        ignore ((Obj.magic !xNode)#appendChild ((Obj.magic !xTextNode)));
-        let yNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !document)#createElement ((PositionStrings.getInstance ())#y))))) in ();
-        let yTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !document)#createTextNode ((string_of_int (((Obj.magic point)#getY ())))))))) in ();
-        ignore ((Obj.magic !yNode)#appendChild ((Obj.magic !yTextNode)));
-        ignore ((Obj.magic !pointNode)#appendChild ((Obj.magic !xNode)));
-        ignore ((Obj.magic !pointNode)#appendChild ((Obj.magic !yNode)));
+        let pointNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement (pointName))))) in ();
+        let xNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement ((PositionStrings.getInstance ())#x))))) in ();
+        let xTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createTextNode ((string_of_int (((Obj.magic point)#getX ())))))))) in ();
+        ignore ((Obj.magic (!xNode))#appendChild ((Obj.magic !xTextNode)));
+        let yNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement ((PositionStrings.getInstance ())#y))))) in ();
+        let yTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createTextNode ((string_of_int (((Obj.magic point)#getY ())))))))) in ();
+        ignore ((Obj.magic (!yNode))#appendChild ((Obj.magic !yTextNode)));
+        ignore ((Obj.magic (!pointNode))#appendChild ((Obj.magic !xNode)));
+        ignore ((Obj.magic (!pointNode))#appendChild ((Obj.magic !yNode)));
         (Obj.magic ((Obj.magic !pointNode)))
         end [@@warning "-20"]
 

@@ -85,8 +85,8 @@ class gamePerformanceInitUpdatePaintable () =
         while (!index >= 0) do
             charArray := baseRefreshHelperCharArray.(!index);
             charArray2 := baseRefreshHelperCharArray.((!index + 1));
-            size2 := (Array.length !charArray);
-            size3 := (Array.length !charArray2);
+            size2 := (Array.length (!charArray));
+            size3 := (Array.length (!charArray2));
             ignore ((Obj.magic graphics)#drawChars (!charArray, 0, !size2, 0, yArray.(!index), 0));
             ignore ((Obj.magic graphics)#drawChars (!charArray2, 0, !size3, (!size2 * defaultStringWidth), yArray.((!index + 1)), 0));
             index := (!index - 2)

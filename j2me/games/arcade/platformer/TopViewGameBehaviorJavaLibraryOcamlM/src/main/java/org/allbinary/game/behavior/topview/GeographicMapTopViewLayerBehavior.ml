@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class geographicMapTopViewLayerBehavior ((maxGravityActionIndex : int)) =
+class geographicMapTopViewLayerBehavior ((maxGravityActionIndex_arg : int)) =
   object
-    inherit TopViewGameLayerBehavior.topViewGameLayerBehavior (maxGravityActionIndex)
+    inherit TopViewGameLayerBehavior.topViewGameLayerBehavior (maxGravityActionIndex_arg)
     
     
 
@@ -87,7 +87,7 @@ class geographicMapTopViewLayerBehavior ((maxGravityActionIndex : int)) =
         let basicTopViewGeographicMapCellTypeFactory : BasicTopViewGeographicMapCellTypeFactory.basicTopViewGeographicMapCellTypeFactory ref = ref (((Obj.magic 0) :> BasicTopViewGeographicMapCellTypeFactory.basicTopViewGeographicMapCellTypeFactory)) in ();
         for index = 0 to !size - 1 do
             basicTopViewGeographicMapCellTypeFactory := (Obj.magic (geographicMapInterfaceArray.(index)#getGeographicMapCellTypeFactory ()));
-            if (!basicTopViewGeographicMapCellTypeFactory#bLOCK_CELL_TYPE#isType (geographicMapCellTypeArray.(index))) then begin
+            if ((!basicTopViewGeographicMapCellTypeFactory)#bLOCK_CELL_TYPE#isType (geographicMapCellTypeArray.(index))) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         done;
@@ -103,7 +103,7 @@ class geographicMapTopViewLayerBehavior ((maxGravityActionIndex : int)) =
         let basicTopViewGeographicMapCellTypeFactory : BasicTopViewGeographicMapCellTypeFactory.basicTopViewGeographicMapCellTypeFactory ref = ref (((Obj.magic 0) :> BasicTopViewGeographicMapCellTypeFactory.basicTopViewGeographicMapCellTypeFactory)) in ();
         for index = 0 to !size - 1 do
             basicTopViewGeographicMapCellTypeFactory := (Obj.magic (geographicMapInterfaceArray.(index)#getGeographicMapCellTypeFactory ()));
-            if (!basicTopViewGeographicMapCellTypeFactory#oFF_MAP_CELL_TYPE#isType (geographicMapCellTypeArray.(index))) then begin
+            if ((!basicTopViewGeographicMapCellTypeFactory)#oFF_MAP_CELL_TYPE#isType (geographicMapCellTypeArray.(index))) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         done;

@@ -54,14 +54,14 @@ class animationFactoryInitializationVisitor () =
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore ((!stringBuffer#append ((PositionStrings.getInstance ())#dX_LABEL))#appendfloat ((float_of_int (dx))));
-        ignore ((!stringBuffer#append ((PositionStrings.getInstance ())#dY_LABEL))#appendfloat ((float_of_int (dy))));
-        ignore (!stringBuffer#append (!commonLabels#wIDTH_LABEL));
-        ignore (!stringBuffer#appendint (width));
-        ignore (!stringBuffer#append (!commonSeps#sPACE));
-        ignore (!stringBuffer#append (!commonLabels#hEIGHT_LABEL));
-        ignore (!stringBuffer#appendint (height));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore (((!stringBuffer)#append ((PositionStrings.getInstance ())#dX_LABEL))#appendfloat ((float_of_int (dx))));
+        ignore (((!stringBuffer)#append ((PositionStrings.getInstance ())#dY_LABEL))#appendfloat ((float_of_int (dy))));
+        ignore ((!stringBuffer)#append ((!commonLabels)#wIDTH_LABEL));
+        ignore ((!stringBuffer)#appendint (width));
+        ignore ((!stringBuffer)#append ((!commonSeps)#sPACE));
+        ignore ((!stringBuffer)#append ((!commonLabels)#hEIGHT_LABEL));
+        ignore ((!stringBuffer)#appendint (height));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

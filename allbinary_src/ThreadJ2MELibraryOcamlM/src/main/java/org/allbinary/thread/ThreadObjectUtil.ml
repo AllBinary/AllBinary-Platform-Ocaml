@@ -36,7 +36,7 @@ class threadObjectUtil () =
     method processThread ((runnable : java_runnable)) : unit =
         begin
         let thread : java_thread ref = ref (((Obj.obj (java_new "Thread" (Obj.repr (runnable)))) :> java_thread)) in ();
-        ignore (!thread#start ())
+        ignore ((!thread)#start ())
         end
 
     initializer

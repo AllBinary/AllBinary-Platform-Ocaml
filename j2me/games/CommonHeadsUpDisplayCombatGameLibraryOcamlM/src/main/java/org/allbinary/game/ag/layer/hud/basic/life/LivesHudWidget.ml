@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.displayable.event.DisplayChangeEvent *)
 (* import org.allbinary.graphics.paint.PaintableInterface *)
 
-class livesHudWidget ((animationInterface_arg : Animation.animation), (lifeInterface_arg : Life.life), (location : int), (direction : int)) =
+class livesHudWidget ((animationInterface_arg : Animation.animation), (lifeInterface_arg : Life.life), (location_arg : int), (direction_arg : int)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, 2, (BasicColorFactory.getInstance ())#wHITE) as super
+    inherit BasicHud.basicHud (location_arg, direction_arg, 2, (BasicColorFactory.getInstance ())#wHITE) as super
     val mutable lifeInterface : Life.life = (Obj.magic 0)
     method lifeInterface = lifeInterface
     method set_lifeInterface value' = lifeInterface <- value'
@@ -55,14 +55,14 @@ class livesHudWidget ((animationInterface_arg : Animation.animation), (lifeInter
         let displayChangeEvent = Obj.repr displayChangeEvent in
         begin
         ignore (super#onDisplayChangeEvent ((Obj.magic displayChangeEvent)));
-        (self#set_myFontProcessor) ((self#updateMyFontProcessor))
+        (self#set_myFontProcessor) (Obj.magic ((self#updateMyFontProcessor)))
         end [@@warning "-7-20"]
     
 
     method setX ((x : int)) : unit =
         begin
         ignore (super#setX (x));
-        (self#set_myFontProcessor) ((self#updateMyFontProcessor))
+        (self#set_myFontProcessor) (Obj.magic ((self#updateMyFontProcessor)))
         end [@@warning "-7"]
     
 

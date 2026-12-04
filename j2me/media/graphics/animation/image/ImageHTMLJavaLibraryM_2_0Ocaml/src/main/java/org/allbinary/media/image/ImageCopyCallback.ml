@@ -56,7 +56,7 @@ class imageCopyCallback (jouter : Obj.t) (imageModifierUtil_arg, imageArray_arg,
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let resourceCallbackStrings : Obj.t ref = ref ((Obj.repr (Obj.magic imageModifierUtil)#resourceCallbackStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF ((java_string_of (Obj.repr ((Obj.magic !resourceCallbackStrings)#dONE)) ^ ((Obj.magic image)#getName ())), (Obj.magic self), (Obj.magic !resourceCallbackStrings)#hANDLE_IMAGE));
+        ignore ((Obj.magic (!logUtil))#putF ((java_string_of (Obj.repr ((Obj.magic (!resourceCallbackStrings))#dONE)) ^ ((Obj.magic image)#getName ())), (Obj.magic self), (Obj.magic (!resourceCallbackStrings))#hANDLE_IMAGE));
         ignore ((Obj.magic imageModifierUtil)#copy ((Obj.magic imageArray), index, (Obj.magic image), (Obj.magic image3)))
         end
     
@@ -65,7 +65,7 @@ class imageCopyCallback (jouter : Obj.t) (imageModifierUtil_arg, imageArray_arg,
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let resourceCallbackStrings : Obj.t ref = ref ((Obj.repr (Obj.magic imageModifierUtil)#resourceCallbackStrings)) in ();
-        ignore ((Obj.magic !logUtil)#put ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((Obj.magic imageModifierUtil)#commonStrings#eXCEPTION_LABEL))#append ((Obj.magic !resourceCallbackStrings)#eRROR))#append (((Obj.magic image)#getName ()))))), (Obj.magic self), (Obj.magic !resourceCallbackStrings)#hANDLE_IMAGE, e))
+        ignore ((Obj.magic (!logUtil))#put ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((Obj.magic imageModifierUtil)#commonStrings#eXCEPTION_LABEL))#append ((Obj.magic (!resourceCallbackStrings))#eRROR))#append (((Obj.magic image)#getName ()))))), (Obj.magic self), (Obj.magic (!resourceCallbackStrings))#hANDLE_IMAGE, e))
         end
 
     initializer

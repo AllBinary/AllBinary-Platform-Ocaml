@@ -67,9 +67,9 @@ class categoryAbstractFactory () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(String)"))
             end;
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
@@ -83,9 +83,9 @@ class categoryAbstractFactory () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(String)"))
             end;
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
@@ -99,9 +99,9 @@ class categoryAbstractFactory () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(String)"))
             end;
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
@@ -118,9 +118,9 @@ class categoryAbstractFactory () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, String)"))
             end;
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
-            (Obj.magic ((Obj.magic (new Category.category ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
-        with e -> begin
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (Category.new_category_3 ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface , String, int)", e))
             end;
@@ -136,9 +136,9 @@ class categoryAbstractFactory () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, String)"))
             end;
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
-            (Obj.magic ((Obj.magic (new Category.category ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
-        with e -> begin
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_String (categoryName))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (Category.new_category_3 ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface , String, int)", e))
             end;
@@ -154,9 +154,9 @@ class categoryAbstractFactory () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(Node)"))
             end;
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_Node ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(Node, int)", e))
             end;
@@ -174,9 +174,9 @@ class categoryAbstractFactory () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, Node)"))
             end;
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
-            (Obj.magic ((Obj.magic (new Category.category ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
-        with e -> begin
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_Node ((Obj.magic node)))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (Category.new_category_3 ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, Node, int)", e))
             end;
@@ -193,9 +193,9 @@ class categoryAbstractFactory () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, HashMap)"))
             end;
-            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new CategoryPropertiesFactory.categoryPropertiesFactory (categoryPropertiesHashMap))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
-            (Obj.magic ((Obj.magic (new Category.category ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
-        with e -> begin
+            let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (CategoryPropertiesFactory.new_categoryPropertiesFactory_1_HashMap (categoryPropertiesHashMap))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
+            (Obj.magic ((Obj.magic (Category.new_category_3 ((Obj.magic rootCategoryInterface), (Obj.magic parentCategoryInterface), !categoryPropertiesFactoryInterface)))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstance(CategoryInterface, CategoryInterface, HashMap)", e))
             end;

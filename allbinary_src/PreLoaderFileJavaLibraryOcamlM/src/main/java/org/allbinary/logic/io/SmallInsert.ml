@@ -47,9 +47,9 @@ class smallInsert ((fileName_arg : string)) =
         (try
             let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (fileName))) :> java_file_output_stream)) in ();
             let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
-            ignore (!idOutData#writeBytes ((text ^ string)));
+            ignore ((!idOutData)#writeBytes ((text ^ string)));
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "insertAtBeginning", e))
             end;
@@ -72,11 +72,11 @@ class smallInsert ((fileName_arg : string)) =
             let end_ : string ref = ref ((String.sub string ((!index + 1)) (((String.length string)) - ((!index + 1))))) in ();
             let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (fileName))) :> java_file_output_stream)) in ();
             let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
-            ignore (!idOutData#writeBytes (((!start ^ text) ^ !end_)));
-            ignore (!idOutData#close ());
-            ignore (!idFile#close ());
+            ignore ((!idOutData)#writeBytes (((!start ^ text) ^ !end_)));
+            ignore ((!idOutData)#close ());
+            ignore ((!idFile)#close ());
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "after", e))
             end;
@@ -91,9 +91,9 @@ class smallInsert ((fileName_arg : string)) =
         (try
             let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (fileName))) :> java_file_output_stream)) in ();
             let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
-            ignore (!idOutData#writeBytes ((string ^ text)));
+            ignore ((!idOutData)#writeBytes ((string ^ text)));
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "insertAtEnd", e))
             end;

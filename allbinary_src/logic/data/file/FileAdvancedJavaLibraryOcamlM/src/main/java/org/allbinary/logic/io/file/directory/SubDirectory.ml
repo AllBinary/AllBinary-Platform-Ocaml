@@ -32,10 +32,10 @@ let toString : 'any1. 'any1 -> string = fun (files) ->
         let size : int ref = ref (((Obj.magic files)#size ())) in ();
         for index = 0 to !size - 1 do
             let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic files)#get (index))))) in ();
-            ignore (!stringBuffer#append (((Obj.magic !file)#getPath ())));
-            ignore (!stringBuffer#append (!nEW_LINE))
+            ignore ((!stringBuffer)#append (((Obj.magic (!file))#getPath ())));
+            ignore ((!stringBuffer)#append (!nEW_LINE))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]
 
 let () = java_register_static "SubDirectory.toString" (fun arguments -> Obj.repr (toString (Obj.obj arguments)))

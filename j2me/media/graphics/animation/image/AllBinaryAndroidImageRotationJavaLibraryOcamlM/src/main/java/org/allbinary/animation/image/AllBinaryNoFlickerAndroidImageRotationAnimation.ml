@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.ImageCopyUtil *)
 (* import org.allbinary.media.image.ImageModifierUtil *)
 
-class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image, (angleInfo : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image_arg, (angleInfo_arg : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageBaseRotationAnimation.imageBaseRotationAnimation (image, angleInfo, totalAngle, animationBehavior) as super
+    inherit ImageBaseRotationAnimation.imageBaseRotationAnimation (image_arg, angleInfo_arg, totalAngle, animationBehavior) as super
     val mutable imageModifierUtil : Obj.t = Obj.repr 0
     method imageModifierUtil : 'r. 'r = Obj.magic imageModifierUtil
     method set_imageModifierUtil : 'v. 'v -> unit = fun value' -> imageModifierUtil <- Obj.repr value'
@@ -67,7 +67,7 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image,
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) != ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             ignore ((Obj.magic imageModifierUtil)#setColor ((Obj.magic originalImage), (Obj.magic imageToShow), 0, (Obj.magic basicColor)));
             changed := true
         end;
@@ -89,7 +89,7 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image,
     method setAlpha ((alpha : int)) : unit =
         begin
         let changed : bool ref = ref (false) in ();
-        if ((self#alphaP) != alpha) then begin
+        if ((self#alphaP) <> alpha) then begin
             changed := true
         end;
         ignore (super#setAlpha (alpha));
@@ -167,12 +167,12 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image,
         ();
         (* super(...) is the inherit clause *) ();
         originalImage <- Obj.repr (originalImage_arg);
-        halfWidth <- (((image#getWidth ()) asr 1));
-        halfHeight <- (((image#getHeight ()) asr 1));
+        halfWidth <- (((image_arg#getWidth ()) asr 1));
+        halfHeight <- (((image_arg#getHeight ()) asr 1));
         increment <- (java_to_int (Obj.repr (((((self#angleInfo)#getAngleIncrementInfo ())#getAngleIncrement ())))));
-        imageToShow <- Obj.repr (image);
-        (Obj.magic twoImages).(0) <- image;
-        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage (image))
+        imageToShow <- Obj.repr (image_arg);
+        (Obj.magic twoImages).(0) <- image_arg;
+        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage (image_arg))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryNoFlickerAndroidImageRotationAnimation" (fun arguments -> Obj.repr (new allBinaryNoFlickerAndroidImageRotationAnimation (Obj.obj arguments)))

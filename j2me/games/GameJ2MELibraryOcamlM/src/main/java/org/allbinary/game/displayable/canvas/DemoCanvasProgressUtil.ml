@@ -27,7 +27,7 @@ let showProgressOptionallyInTheBackground : 'any1. 'any1 * bool -> unit = fun (d
         let demoCanvas = Obj.repr demoCanvas in
         begin
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-        ignore (!progressCanvas#startBackground (background));
+        ignore ((!progressCanvas)#startBackground (background));
         let paintableArray : PaintableInterface.paintableInterface array ref = ref ((Array.make (2) (Obj.magic 0))) in ();
         !paintableArray.(0) <- (!progressCanvas :> PaintableInterface.paintableInterface);
         !paintableArray.(1) <- (((Obj.magic demoCanvas)#getDefaultPaintableInterface ()) :> PaintableInterface.paintableInterface);

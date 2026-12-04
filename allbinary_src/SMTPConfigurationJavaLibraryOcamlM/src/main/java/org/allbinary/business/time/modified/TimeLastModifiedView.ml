@@ -24,7 +24,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class timeLastModifiedView ((timeLastModified_arg : TimeLastModified.timeLastModified)) =
+let jskip_timeLastModifiedView : bool ref = ref false
+class timeLastModifiedView () =
   object (self)
     val mutable timeLastModified : TimeLastModified.timeLastModified = (Obj.magic 0)
     method timeLastModified = timeLastModified
@@ -54,12 +55,30 @@ class timeLastModifiedView ((timeLastModified_arg : TimeLastModified.timeLastMod
 
     initializer
       begin
+        let jskip = !jskip_timeLastModifiedView in jskip_timeLastModifiedView := false;
         timeLastModified <- ((Obj.magic 0) :> TimeLastModified.timeLastModified);
         ();
-        (self#setTimeLastModified (timeLastModified_arg))
+        if not jskip then begin ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_timeLastModifiedView_1_TimeLastModified (jself : Obj.t) ((timeLastModified_arg : TimeLastModified.timeLastModified)) : unit =
+  let self : timeLastModifiedView = Obj.magic jself in
+        (self#setTimeLastModified (timeLastModified_arg));
+  ignore self [@@warning "-26-27-32"]
+let jinit_timeLastModifiedView_1_Node (jself : Obj.t) (node) : unit =
+  let self : timeLastModifiedView = Obj.magic jself in
+        (self#setTimeLastModified ((new TimeLastModified.timeLastModified ((DomNodeHelper.getTextNodeValue_j1 (node))))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "TimeLastModifiedView" (fun arguments -> Obj.repr (new timeLastModifiedView (Obj.obj arguments)))
+let new_timeLastModifiedView_1_TimeLastModified ((timeLastModified_arg : TimeLastModified.timeLastModified)) =
+  let self = new timeLastModifiedView () in
+        (self#setTimeLastModified (timeLastModified_arg));
+  self [@@warning "-26-27"]
+let new_timeLastModifiedView_1_Node (node) =
+  let self = new timeLastModifiedView () in
+        (self#setTimeLastModified ((new TimeLastModified.timeLastModified ((DomNodeHelper.getTextNodeValue_j1 (node))))));
+  self [@@warning "-26-27"]
 
 

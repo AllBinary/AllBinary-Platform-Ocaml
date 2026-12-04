@@ -66,10 +66,10 @@ class bufferedImageFrameCacheable (bufferedImage_arg, (frame_arg : int)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((java_get_class (Obj.repr self))));
-        ignore (!stringBuffer#append (" Frame: "));
-        ignore (!stringBuffer#appendlong ((self#getFrame ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((java_get_class (Obj.repr self))));
+        ignore ((!stringBuffer)#append (" Frame: "));
+        ignore ((!stringBuffer)#appendlong ((self#getFrame ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

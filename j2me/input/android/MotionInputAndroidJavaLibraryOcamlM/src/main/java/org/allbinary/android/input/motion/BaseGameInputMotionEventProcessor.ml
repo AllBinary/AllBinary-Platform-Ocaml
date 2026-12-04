@@ -44,7 +44,7 @@ class baseGameInputMotionEventProcessor () =
     method addListener () : unit =
         begin
         let motionGesturesHandler : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !motionGesturesHandler)#addListenerInterface (gameMotionGestureListener))
+        ignore ((Obj.magic (!motionGesturesHandler))#addListenerInterface (gameMotionGestureListener))
         end [@@warning "-7"]
 
     initializer

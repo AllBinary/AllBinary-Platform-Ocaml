@@ -60,7 +60,7 @@ class highScoresPaintable () =
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        charHeight <- ((Obj.magic !font)#getHeight ());
+        charHeight <- ((Obj.magic (!font))#getHeight ());
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     
@@ -69,7 +69,7 @@ class highScoresPaintable () =
         let eventObject = Obj.repr eventObject in
         begin
         let colorChangeEvent : ColorChangeEvent.colorChangeEvent ref = ref (((Obj.magic (Obj.magic eventObject)) :> ColorChangeEvent.colorChangeEvent)) in ();
-        basicColor <- (!colorChangeEvent#getBasicColorP ())
+        basicColor <- ((!colorChangeEvent)#getBasicColorP ())
         end [@@warning "-7-20"]
     
 
@@ -91,12 +91,12 @@ class highScoresPaintable () =
         let index : int ref = ref (4) in ();
         let largestSecondColumnWidth : int ref = ref (!columnTwoHeadingWidth) in ();
         let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic highScores)#getList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         let vectorIndex : int ref = ref (0) in ();
         let highScore : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         while ((!vectorIndex < !size) && ((!charHeight_arg * !index) < (!height - ((!charHeight_arg * 2))))) do
-            highScore := Obj.repr ((Obj.magic !list#objectArray.(!vectorIndex)));
-            let nextScoreWidth : int ref = ref ((((Obj.magic graphics)#getFont ())#stringWidth (((Obj.magic !highScore)#getScoreString ())))) in ();
+            highScore := Obj.repr ((Obj.magic (!list)#objectArray.(!vectorIndex)));
+            let nextScoreWidth : int ref = ref ((((Obj.magic graphics)#getFont ())#stringWidth (((Obj.magic (!highScore))#getScoreString ())))) in ();
             if (!nextScoreWidth > !largestSecondColumnWidth) then begin
                 largestSecondColumnWidth := !nextScoreWidth
             end;
@@ -104,9 +104,9 @@ class highScoresPaintable () =
         done;
         vectorIndex := 0;
         while ((!vectorIndex < !size) && ((!charHeight_arg * !index) < (!height - ((!charHeight_arg * 2))))) do
-            highScore := Obj.repr ((Obj.magic !list#objectArray.(!vectorIndex)));
-            ignore ((Obj.magic graphics)#drawString (((Obj.magic !highScore)#getName ()), 10, (!charHeight_arg * !index), anchor));
-            ignore ((Obj.magic graphics)#drawString (((Obj.magic !highScore)#getScoreString ()), ((!width - 10) - !largestSecondColumnWidth), (!charHeight_arg * !index), anchor));
+            highScore := Obj.repr ((Obj.magic (!list)#objectArray.(!vectorIndex)));
+            ignore ((Obj.magic graphics)#drawString (((Obj.magic (!highScore))#getName ()), 10, (!charHeight_arg * !index), anchor));
+            ignore ((Obj.magic graphics)#drawString (((Obj.magic (!highScore))#getScoreString ()), ((!width - 10) - !largestSecondColumnWidth), (!charHeight_arg * !index), anchor));
             index := !index + 1;
             vectorIndex := !vectorIndex + 1
         done

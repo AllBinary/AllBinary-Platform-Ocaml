@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.util.BasicArrayList *)
 
-class basicArrayListPool ((cacheableInterfaceFactoryInterface : CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface)) =
+class basicArrayListPool ((cacheableInterfaceFactoryInterface_arg : CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface)) =
   object (self)
-    inherit AbstractArrayListPool.abstractArrayListPool (cacheableInterfaceFactoryInterface)
+    inherit AbstractArrayListPool.abstractArrayListPool (cacheableInterfaceFactoryInterface_arg)
     
     
 
@@ -63,7 +63,7 @@ class basicArrayListPool ((cacheableInterfaceFactoryInterface : CacheableInterfa
         let index : int ref = ref (((Obj.magic usedList)#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             let list : BasicArrayListCacheable.basicArrayListCacheable ref = ref (((Obj.magic (Obj.magic usedList)#objectArray.(!index)) :> BasicArrayListCacheable.basicArrayListCacheable)) in ();
-            if ((!list#size ()) = 0) then begin
+            if (((!list)#size ()) = 0) then begin
                 ignore ((Obj.magic usedList)#removeAt (!index));
                 ignore (self#add (!list))
             end

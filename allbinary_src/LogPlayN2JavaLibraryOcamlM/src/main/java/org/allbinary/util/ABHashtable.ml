@@ -81,7 +81,7 @@ class aBHashtable () =
 
     method clone () : Obj.t =
         begin
-        (Obj.repr ((super#clone ())))
+        (Obj.repr ((Oo.copy self)))
         end [@@warning "-7"]
     
 

@@ -79,8 +79,8 @@ class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg
             let pooledThread : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             for _i = 0 to numThreads - 1 do
                 pooledThread := Obj.repr ((Obj.obj (java_new "PooledThread" (Obj.repr ((Obj.magic self))))));
-                ignore ((Obj.magic !pooledThread)#setPriority (priority));
-                ignore ((Obj.magic !pooledThread)#start ())
+                ignore ((Obj.magic (!pooledThread))#setPriority (priority));
+                ignore ((Obj.magic (!pooledThread))#start ())
             done
         end
         end
@@ -105,7 +105,7 @@ class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg
                 let lowerPriorityRunnable : PriorityRunnable.priorityRunnable ref = ref ((threadObjectUtil#nULL_PRIORITY_RUNNABLE :> PriorityRunnable.priorityRunnable)) in ();
                 (try for index = 0 to !size - 1 do
                     runnable := (Obj.magic (taskQueue#get (index)));
-                    if ((!runnable#getPriority ()) > ((Obj.magic task)#getPriority ())) then begin
+                    if (((!runnable)#getPriority ()) > ((Obj.magic task)#getPriority ())) then begin
                         lowerPriorityRunnable := !runnable;
                         raise Java_break
                     end

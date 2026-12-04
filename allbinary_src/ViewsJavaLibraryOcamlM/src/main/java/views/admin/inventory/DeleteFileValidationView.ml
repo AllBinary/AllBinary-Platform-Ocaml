@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class deleteFileValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit InventoryItemView.inventoryItemView (transformInfoInterface, (StringUtil.getInstance ())#eMPTY_STRING) as super
+    inherit InventoryItemView.inventoryItemView (InventoryItemView.jskip_inventoryItemView := true; Obj.magic (0)) as super
     val mutable id : string = ""
     method id = id
     method set_id value' = id <- value'
@@ -44,7 +44,7 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
         if (!hashMap == (Obj.magic 0)) then begin
             raise (Failure ("No Request Params Found"))
         end;
-        id <- (Obj.magic (!hashMap#get ((Obj.magic basicItemData)#iD)))
+        id <- (Obj.magic ((!hashMap)#get ((Obj.magic basicItemData)#iD)))
         end [@@warning "-7"]
     
 
@@ -55,12 +55,12 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
             if ((id = (Obj.magic 0)) || (not ((StringValidationUtil.getInstance ())#isNumber (id)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            (self#set_itemInterface) ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id)));
+            (self#set_itemInterface) (Obj.magic ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id))));
             if ((self#itemInterface) == (Obj.magic 0)) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end
@@ -84,13 +84,13 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if ((id = (Obj.magic 0)) || (not ((StringValidationUtil.getInstance ())#isNumber (id)))) then begin
-                ignore (!stringBuffer#append ("Id is not valid.<br />"))
+                ignore ((!stringBuffer)#append ("Id is not valid.<br />"))
             end;
             if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id)) == (Obj.magic 0)) then begin
-                ignore (!stringBuffer#append ("Item does not exist.<br />"))
+                ignore ((!stringBuffer)#append ("Item does not exist.<br />"))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             "Unkown Validation Error.<br />"
         end)
         end [@@warning "-7"]
@@ -103,6 +103,7 @@ class deleteFileValidationView ((transformInfoInterface : TransformInfoInterface
 
     initializer
       begin
+        ignore (InventoryItemView.jinit_inventoryItemView_2 (Obj.repr self) (Obj.magic (transformInfoInterface_arg, (StringUtil.getInstance ())#eMPTY_STRING)));
         id <- "";
         ();
         (* super(...) is the inherit clause *) ();

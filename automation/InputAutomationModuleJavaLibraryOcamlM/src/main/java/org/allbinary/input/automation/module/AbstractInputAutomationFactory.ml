@@ -22,6 +22,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.swing *)
 (* import org.allbinary.logic.java.help.JavaHelpUtil *)
 
+let jskip_abstractInputAutomationFactory : bool ref = ref false
 class abstractInputAutomationFactory ((name_arg : string), jPanel_arg) =
   object (self)
     inherit InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface ()
@@ -57,17 +58,34 @@ class abstractInputAutomationFactory ((name_arg : string), jPanel_arg) =
 
     initializer
       begin
+        let jskip = !jskip_abstractInputAutomationFactory in jskip_abstractInputAutomationFactory := false;
         ();
         ();
         ();
         ();
+        if not jskip then begin ();
         name <- name_arg;
         jPanel <- Obj.repr (jPanel_arg);
         let url : java_uri ref = ref ((((java_get_class (Obj.repr self))#getResource ("/help/Help.hs")) :> java_uri)) in ();
         helpSet <- Obj.repr (((JavaHelpUtil.getInstance ())#getHelpSet (!url)))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_abstractInputAutomationFactory_3 (jself : Obj.t) ((name_arg : string), jPanel_arg, helpSet_arg) : unit =
+  let self : abstractInputAutomationFactory = Obj.magic jself in
+        self#set_name (name_arg);
+        self#set_jPanel (jPanel_arg);
+        self#set_helpSet (helpSet_arg);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "AbstractInputAutomationFactory" (fun arguments -> Obj.repr (new abstractInputAutomationFactory (Obj.obj arguments)))
+let new_abstractInputAutomationFactory_3 ((name_arg : string), jPanel_arg, helpSet_arg) =
+  jskip_abstractInputAutomationFactory := true;
+  let self = new abstractInputAutomationFactory ((Obj.magic name_arg), (Obj.magic jPanel_arg)) in
+        self#set_name (name_arg);
+        self#set_jPanel (jPanel_arg);
+        self#set_helpSet (helpSet_arg);
+  self [@@warning "-26-27"]
+let () = java_register_constructor "AbstractInputAutomationFactory:3" (fun arguments -> Obj.repr (new_abstractInputAutomationFactory_3 (Obj.obj arguments)))
 
 

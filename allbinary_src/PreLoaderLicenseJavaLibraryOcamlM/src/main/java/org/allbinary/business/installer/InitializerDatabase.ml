@@ -44,7 +44,8 @@ let () = java_register_static "InitializerDatabase.get_mIN" (fun _ -> Obj.repr (
 let mINPASSWORD : int = 0
 let get_mINPASSWORD () = mINPASSWORD
 let () = java_register_static "InitializerDatabase.get_mINPASSWORD" (fun _ -> Obj.repr (get_mINPASSWORD ()))
-class initializerDatabase ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), map) =
+let jskip_initializerDatabase : bool ref = ref false
+class initializerDatabase () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
@@ -79,23 +80,23 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
         begin
         (try
             let initializerData : InitializerData.initializerData ref = ref (((InitializerData.getInstance ()) :> InitializerData.initializerData)) in ();
-            (self#setAdminDbUserName ((Obj.magic (hashMap#get (!initializerData#dBUSER)))));
-            (self#setAdminDbPassword ((Obj.magic (hashMap#get (!initializerData#dBPASSWORD)))));
-            (self#setAdminJdbcDriver ((Obj.magic (hashMap#get (!initializerData#aDMINJDBCDRIVER)))));
-            (self#setAdminSchema ((Obj.magic (hashMap#get (!initializerData#aDMINSCHEMA)))));
-            (self#setAdminServer ((Obj.magic (hashMap#get (!initializerData#aDMINSERVER)))));
-            (self#setAdminPort ((Obj.magic (hashMap#get (!initializerData#aDMINPORT)))));
+            (self#setAdminDbUserName ((Obj.magic (hashMap#get ((!initializerData)#dBUSER)))));
+            (self#setAdminDbPassword ((Obj.magic (hashMap#get ((!initializerData)#dBPASSWORD)))));
+            (self#setAdminJdbcDriver ((Obj.magic (hashMap#get ((!initializerData)#aDMINJDBCDRIVER)))));
+            (self#setAdminSchema ((Obj.magic (hashMap#get ((!initializerData)#aDMINSCHEMA)))));
+            (self#setAdminServer ((Obj.magic (hashMap#get ((!initializerData)#aDMINSERVER)))));
+            (self#setAdminPort ((Obj.magic (hashMap#get ((!initializerData)#aDMINPORT)))));
             let dbConnectionInfo : DbConnectionInfo.dbConnectionInfo ref = ref (((new DbConnectionInfo.dbConnectionInfo ()) :> DbConnectionInfo.dbConnectionInfo)) in ();
             let adminDbName : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-            ignore (!dbConnectionInfo#setJdbcDriver ((self#getAdminJdbcDriver ())));
-            ignore (!dbConnectionInfo#setName (!adminDbName));
-            ignore (!dbConnectionInfo#setUserName ((self#getAdminDbUserName ())));
-            ignore (!dbConnectionInfo#setPassword ((self#getAdminDbPassword ())));
-            ignore (!dbConnectionInfo#setSchema ((self#getAdminSchema ())));
-            ignore (!dbConnectionInfo#setServer ((self#getAdminServer ())));
-            ignore (!dbConnectionInfo#setPort ((self#getAdminPort ())));
-            initDb <- (new DynamicInitDb.dynamicInitDb ((Obj.magic abeClientInformation), (Obj.magic !dbConnectionInfo)))
-        with e -> begin
+            ignore ((!dbConnectionInfo)#setJdbcDriver ((self#getAdminJdbcDriver ())));
+            ignore ((!dbConnectionInfo)#setName (!adminDbName));
+            ignore ((!dbConnectionInfo)#setUserName ((self#getAdminDbUserName ())));
+            ignore ((!dbConnectionInfo)#setPassword ((self#getAdminDbPassword ())));
+            ignore ((!dbConnectionInfo)#setSchema ((self#getAdminSchema ())));
+            ignore ((!dbConnectionInfo)#setServer ((self#getAdminServer ())));
+            ignore ((!dbConnectionInfo)#setPort ((self#getAdminPort ())));
+            initDb <- (DynamicInitDb.new_dynamicInitDb_2 ((Obj.magic abeClientInformation), (Obj.magic !dbConnectionInfo)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Unable to get form data", (Obj.magic self), "getFormData()", e))
         end)
         end [@@warning "-20"]
@@ -106,10 +107,10 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
         (try
             ignore ((Obj.magic (java_call_static "Class.forName" (Obj.repr (jdbcDriverClassPathString))))#newInstance ());
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -123,10 +124,10 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
             isValid := false
         end;
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (not (!stringValidationUtil#isValidRequired (adminDbUserName, mIN, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidRequired (adminDbUserName, mIN, mAX))) then begin
             isValid := false
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (adminDbPassword, mINPASSWORD, mAX))) then begin
+        if (not ((!stringValidationUtil)#isValidNotRequired (adminDbPassword, mINPASSWORD, mAX))) then begin
             isValid := false
         end;
         !isValid
@@ -136,10 +137,10 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
     method getJdbcDriverValidationInfo ((jdbcDriver : string)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("The JDBC driver ("));
-        ignore (!stringBuffer#append (jdbcDriver));
-        ignore (!stringBuffer#append (") you have provided is not valid.<br/>"));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("The JDBC driver ("));
+        ignore ((!stringBuffer)#append (jdbcDriver));
+        ignore ((!stringBuffer)#append (") you have provided is not valid.<br/>"));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -150,19 +151,19 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if (not (self#isJdbcDriverValid (adminJdbcDriver))) then begin
             isJdbcDriversValid := false;
-            ignore (!stringBuffer#append ((self#getJdbcDriverValidationInfo ((self#getAdminJdbcDriver ())))))
+            ignore ((!stringBuffer)#append ((self#getJdbcDriverValidationInfo ((self#getAdminJdbcDriver ())))))
         end;
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (not (!stringValidationUtil#isValidRequired (adminDbUserName, mIN, mAX))) then begin
-            ignore (!stringBuffer#append ((((("Admin username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidRequired (adminDbUserName, mIN, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("Admin username should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mIN))) ^ " characters in length.<br />")))
         end;
-        if (not (!stringValidationUtil#isValidNotRequired (adminDbPassword, mINPASSWORD, mAX))) then begin
-            ignore (!stringBuffer#append ((((("Admin password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
+        if (not ((!stringValidationUtil)#isValidNotRequired (adminDbPassword, mINPASSWORD, mAX))) then begin
+            ignore ((!stringBuffer)#append ((((("Admin password should be < " ^ java_string_of (Obj.repr (mAX))) ^ " and > ") ^ java_string_of (Obj.repr (mINPASSWORD))) ^ " characters in length.<br />")))
         end;
         if (not !isJdbcDriversValid) then begin
-            ignore (!stringBuffer#append (((InitializerData.getInstance ())#getJdbcDriverSolutionInfo ())))
+            ignore ((!stringBuffer)#append (((InitializerData.getInstance ())#getJdbcDriverSolutionInfo ())))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -171,7 +172,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
         (try
             ignore (initDb#addUsers ());
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Unable to Create Users", (Obj.magic self), "createUsers()", e));
             false
         end)
@@ -183,7 +184,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
         (try
             ignore (initDb#addDatabases ());
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Unable to Create Databases", (Obj.magic self), "createDatabases()", e));
             false
         end)
@@ -195,7 +196,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
         (try
             ignore (initDb#addTables ());
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Unable to Create Tables", (Obj.magic self), "createTables()", e));
             false
         end)
@@ -275,6 +276,7 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
 
     initializer
       begin
+        let jskip = !jskip_initializerDatabase in jskip_initializerDatabase := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         adminDbUserName <- "";
         adminDbPassword <- "";
@@ -284,26 +286,59 @@ class initializerDatabase ((abeClientInformation : AbeClientInformationInterface
         adminPort <- "";
         initDb <- ((Obj.magic 0) :> DynamicInitDb.dynamicInitDb);
         ();
-        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        let keys : Obj.t ref = ref ((Obj.repr (map#keySet ()))) in ();
-        let keyArray : Obj.t array ref = ref (((Obj.magic !keys)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !keyArray)) in ();
-        for index = 0 to !size - 1 do
-            let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
-            let values : string array ref = ref ((Obj.magic (map#get (!key)))) in ();
-            ignore (!hashMap#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append ("key: "));
-            ignore (!stringBuffer#append (!key));
-            ignore (!stringBuffer#append (" Value: "));
-            ignore (!stringBuffer#append (!values.(0)));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getFormData()"))
-        done;
-        (self#getFormData (abeClientInformation, !hashMap))
+        if not jskip then begin ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_initializerDatabase_2_AbeClientInformationInterface_Map (jself : Obj.t) ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), map) : unit =
+  let self : initializerDatabase = Obj.magic jself in
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let keys : Obj.t ref = ref ((Obj.repr (map#keySet ()))) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
+        for index = 0 to !size - 1 do
+            let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
+            let values : string array ref = ref ((Obj.magic (map#get (!key)))) in ();
+            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append ("key: "));
+            ignore ((!stringBuffer)#append (!key));
+            ignore ((!stringBuffer)#append (" Value: "));
+            ignore ((!stringBuffer)#append (!values.(0)));
+            ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "getFormData()"))
+        done;
+        (self#getFormData (abeClientInformation, !hashMap));
+  ignore self [@@warning "-26-27-32"]
+let jinit_initializerDatabase_2_AbeClientInformationInterface_HashMap (jself : Obj.t) ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (initHashMap : java_hash_map)) : unit =
+  let self : initializerDatabase = Obj.magic jself in
+        (self#getFormData (abeClientInformation, initHashMap));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "InitializerDatabase" (fun arguments -> Obj.repr (new initializerDatabase (Obj.obj arguments)))
+let new_initializerDatabase_2_AbeClientInformationInterface_Map ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), map) =
+  let self = new initializerDatabase () in
+        let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let keys : Obj.t ref = ref ((Obj.repr (map#keySet ()))) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
+        for index = 0 to !size - 1 do
+            let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
+            let values : string array ref = ref ((Obj.magic (map#get (!key)))) in ();
+            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append ("key: "));
+            ignore ((!stringBuffer)#append (!key));
+            ignore ((!stringBuffer)#append (" Value: "));
+            ignore ((!stringBuffer)#append (!values.(0)));
+            ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "getFormData()"))
+        done;
+        (self#getFormData (abeClientInformation, !hashMap));
+  self [@@warning "-26-27"]
+let new_initializerDatabase_2_AbeClientInformationInterface_HashMap ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (initHashMap : java_hash_map)) =
+  let self = new initializerDatabase () in
+        (self#getFormData (abeClientInformation, initHashMap));
+  self [@@warning "-26-27"]
 
 

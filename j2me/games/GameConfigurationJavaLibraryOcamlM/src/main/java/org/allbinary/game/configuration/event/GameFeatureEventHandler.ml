@@ -32,7 +32,7 @@ class gameFeatureEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let gameFeatureListenerInterface : GameFeatureListenerInterface.gameFeatureListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> GameFeatureListenerInterface.gameFeatureListenerInterface)) in ();
-        ignore (!gameFeatureListenerInterface#onGameFeatureChange ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!gameFeatureListenerInterface)#onGameFeatureChange ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

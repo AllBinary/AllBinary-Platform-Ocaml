@@ -46,9 +46,9 @@ class touchButtonsMappingPaintable ((basicColor : BasicColor.basicColor)) =
         begin
         (try
             paintableTable <- (self#createPaintableTable ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "updateRectangle", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "updateRectangle", e))
         end)
         end [@@warning "-7"]
     
@@ -62,7 +62,7 @@ class touchButtonsMappingPaintable ((basicColor : BasicColor.basicColor)) =
         let commonButtons : CommonButtons.commonButtons ref = ref (((CommonButtons.getInstance ()) :> CommonButtons.commonButtons)) in ();
         for index = (!totalColumns - 1) downto 0 do
             for rowIndex = (!totalRows - 1) downto 0 do
-                paintableTable.(index).(rowIndex) <- (Obj.magic (java_call_static "TouchButton.createButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#nONE, (TouchButtonBlankResource.getInstance ()), !commonButtons#nORMAL_BUTTON, (!cellPositionFactory#getInstanceColRow (index, rowIndex)), (touchButtonLocationHelper#getColumnsRemainderHalf ()), (touchButtonLocationHelper#getRowsRemainderHalf ())))))
+                paintableTable.(index).(rowIndex) <- (Obj.magic (java_call_static "TouchButton.createButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#nONE, (TouchButtonBlankResource.getInstance ()), (!commonButtons)#nORMAL_BUTTON, ((!cellPositionFactory)#getInstanceColRow (index, rowIndex)), (touchButtonLocationHelper#getColumnsRemainderHalf ()), (touchButtonLocationHelper#getRowsRemainderHalf ())))))
             done
         done;
         (Obj.magic (!paintableTable_arg))

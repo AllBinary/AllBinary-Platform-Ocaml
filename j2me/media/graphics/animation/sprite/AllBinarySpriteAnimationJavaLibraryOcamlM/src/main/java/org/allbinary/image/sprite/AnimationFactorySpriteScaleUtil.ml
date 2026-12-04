@@ -61,7 +61,7 @@ class animationFactorySpriteScaleUtil () =
             let scaleY : float ref = ref ((((float_of_int (scaleHeight))) /. ((float_of_int (height))))) in ();
             if ((((!scaleX = 1.0) && (!scaleY = 1.0))) || (((!scaleX = 0.0) || (!scaleY = 0.0)))) then begin
                 scaledImage := Obj.repr (((Obj.magic openGLUtil)#addImage ((Obj.magic image))));
-                sprite := Obj.repr ((!spriteFactory#createSprite ((Obj.magic !scaledImage), width, height)))
+                sprite := Obj.repr (((!spriteFactory)#createSprite ((Obj.magic !scaledImage), width, height)))
             end else begin
                 if ((Obj.magic openGLESImageExclusionUtil)#isCustomScaling ((Obj.magic image))) then begin
                     let width2 : int ref = ref ((j2seMath#round (((float_of_int ((scaleWidth))) -. 0.5)))) in ();
@@ -80,11 +80,11 @@ class animationFactorySpriteScaleUtil () =
                     end
                 end;
                 scaledImage := Obj.repr (((Obj.magic imageScaleUtil)#createImage2 ((Obj.magic imageCache), (Obj.magic image), !scaleX, 1.0, !scaleY, 1.0, true)));
-                sprite := Obj.repr ((!spriteFactory#createSprite ((Obj.magic !scaledImage), (int_of_float ((((float_of_int (width)) *. !scaleX)))), (int_of_float ((((float_of_int (height)) *. !scaleY)))))))
+                sprite := Obj.repr (((!spriteFactory)#createSprite ((Obj.magic !scaledImage), (int_of_float ((((float_of_int (width)) *. !scaleX)))), (int_of_float ((((float_of_int (height)) *. !scaleY)))))))
             end
         end else begin
             scaledImage := Obj.repr (((Obj.magic openGLUtil)#addImage ((Obj.magic image))));
-            sprite := Obj.repr ((!spriteFactory#createSprite ((Obj.magic !scaledImage), width, height)))
+            sprite := Obj.repr (((!spriteFactory)#createSprite ((Obj.magic !scaledImage), width, height)))
         end;
         (Obj.magic ((Obj.magic !sprite)))
         end [@@warning "-20"]

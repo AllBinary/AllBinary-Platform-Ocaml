@@ -34,8 +34,8 @@ class healLayerCircularStaticPool ((allbinaryLayerFactoryInterface : AllBinaryLa
         begin
         let healLayer : HealLayer.healLayer ref = ref (((Obj.magic (self#getNextInstance ())) :> HealLayer.healLayer)) in ();
         let healthInterfaceCompositeInterface : HealthInterfaceCompositeInterface.healthInterfaceCompositeInterface ref = ref (((Obj.magic (Obj.magic sourceLayerInterface)) :> HealthInterfaceCompositeInterface.healthInterfaceCompositeInterface)) in ();
-        let healthInterface : HealthInterface.healthInterface ref = ref (((!healthInterfaceCompositeInterface#getHealthInterface ()) :> HealthInterface.healthInterface)) in ();
-        ignore (!healLayer#visit (!healthInterface))
+        let healthInterface : HealthInterface.healthInterface ref = ref ((((!healthInterfaceCompositeInterface)#getHealthInterface ()) :> HealthInterface.healthInterface)) in ();
+        ignore ((!healLayer)#visit (!healthInterface))
         end [@@warning "-7-20"]
 
     initializer

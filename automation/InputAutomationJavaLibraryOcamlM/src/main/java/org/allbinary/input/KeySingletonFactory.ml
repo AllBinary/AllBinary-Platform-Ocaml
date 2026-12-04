@@ -78,8 +78,8 @@ let () =
                 let keyAsString : string ref = ref ((KeyEvent.getKeyText (!keyArray.(index)))) in ();
                 ignore ((Obj.magic !keyStringHashtable)#put (!keyAsString, !keyArray.(index)))
             done
-        with e -> begin
-            ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, "KeySingleFactory", !sTATIC_BLOCK, e))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, "KeySingleFactory", !sTATIC_BLOCK, e))
         end)
         end
 

@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class spinnerAI ((direction_arg : int array), (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class spinnerAI ((direction_arg : int array), (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput) as super
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg) as super
     val mutable isEven : bool = false
     method isEven = isEven
     method set_isEven value' = isEven <- value'

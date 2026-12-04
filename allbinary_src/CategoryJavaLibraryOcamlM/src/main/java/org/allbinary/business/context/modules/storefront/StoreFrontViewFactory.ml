@@ -31,11 +31,11 @@ let getInstance : 'return. string -> 'return = fun ((storeName : string)) ->
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
             let storeFronts : StoreFrontsEntity.storeFrontsEntity ref = ref ((((StoreFrontsEntityFactory.getInstance ())#getStoreFrontsEntityInstance ()) :> StoreFrontsEntity.storeFrontsEntity)) in ();
-            (Obj.magic ((Obj.magic (new StoreFrontView.storeFrontView ((!storeFronts#getStoreFrontInterface (storeName)))))))
-        with e -> begin
+            (Obj.magic ((Obj.magic (new StoreFrontView.storeFrontView (((!storeFronts)#getStoreFrontInterface (storeName)))))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
-                ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, "StoreFrontFactory", !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, "StoreFrontFactory", (!commonStrings)#gET_INSTANCE, e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)

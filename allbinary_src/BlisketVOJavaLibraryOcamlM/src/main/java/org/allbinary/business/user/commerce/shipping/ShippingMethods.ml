@@ -57,7 +57,7 @@ class shippingMethods ((abeClientInformation : AbeClientInformationInterface.abe
         let size : int ref = ref ((shippingVector#size ())) in ();
         for index = 0 to !size - 1 do
             shipping := (Obj.magic (shippingVector#get (index)));
-            if ((String.compare name ((!shipping#getName ()))) == 0) then begin
+            if ((String.compare name (((!shipping)#getName ()))) == 0) then begin
                 raise (Java_return (Obj.repr (!shipping)))
             end
         done;

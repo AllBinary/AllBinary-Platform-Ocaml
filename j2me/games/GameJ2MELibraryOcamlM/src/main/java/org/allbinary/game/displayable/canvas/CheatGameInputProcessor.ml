@@ -53,9 +53,9 @@ class cheatGameInputProcessor (gameCanvas_arg) =
         (try
             let gameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager ref = ref ((((Obj.magic gameCanvas)#getLayerManager ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager)) in ();
             let list : BasicArrayList.basicArrayList ref = ref (((self#getGameKeyEventList ()) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!list#size ())) in ();
+            let size : int ref = ref (((!list)#size ())) in ();
             (try for index = 0 to !size - 1 do
-                let anyType : Obj.t ref = ref ((Obj.repr !list#objectArray.(index))) in ();
+                let anyType : Obj.t ref = ref ((Obj.repr (!list)#objectArray.(index))) in ();
                 let key : int ref = ref ((GameKeyEventUtil.getKey (!anyType))) in ();
                 if (!key = (gameKeyFactory#lEVEL_DOWN#getId ())) then begin
                     ignore (!inputProcessor#strafeLeft ());
@@ -84,8 +84,8 @@ class cheatGameInputProcessor (gameCanvas_arg) =
                     raise Java_break
                 end
             done with Java_break -> ());
-            ignore (!list#clear ())
-        with e -> begin
+            ignore ((!list)#clear ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#uPDATE, e))
         end)
         end [@@warning "-7"]

@@ -29,13 +29,13 @@ class dragVelocityBehavior () =
         begin
         if ((((Obj.magic velocityProperties)#getVelocityXBasicDecimalP ())#getUnscaled ()) != 0) then begin
             let basicDecimal : BasicDecimal.basicDecimal ref = ref ((((Obj.magic velocityProperties)#getVelocityXBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
-            ignore (!basicDecimal#multiplyint (nominator));
-            ignore (!basicDecimal#divideint (denominator))
+            ignore ((!basicDecimal)#multiplyint (nominator));
+            ignore ((!basicDecimal)#divideint (denominator))
         end;
         if ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ()) != 0) then begin
             let basicDecimal : BasicDecimal.basicDecimal ref = ref ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
-            ignore (!basicDecimal#multiplyint (nominator));
-            ignore (!basicDecimal#divideint (denominator))
+            ignore ((!basicDecimal)#multiplyint (nominator));
+            ignore ((!basicDecimal)#divideint (denominator))
         end
         end [@@warning "-7-20"]
     
@@ -44,9 +44,9 @@ class dragVelocityBehavior () =
         let velocityProperties = Obj.repr velocityProperties in
         begin
         let basicDecimal : BasicDecimal.basicDecimal ref = ref ((((Obj.magic velocityProperties)#getVelocityXBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
-        if ((!basicDecimal#getUnscaled ()) <> 0) then begin
-            ignore (!basicDecimal#multiplyint (nominator));
-            ignore (!basicDecimal#divideint (denominator))
+        if (((!basicDecimal)#getUnscaled ()) <> 0) then begin
+            ignore ((!basicDecimal)#multiplyint (nominator));
+            ignore ((!basicDecimal)#divideint (denominator))
         end
         end [@@warning "-7-20"]
     
@@ -56,8 +56,8 @@ class dragVelocityBehavior () =
         begin
         if ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ()) != 0) then begin
             let basicDecimal : BasicDecimal.basicDecimal ref = ref ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
-            ignore (!basicDecimal#multiplyint (nominator));
-            ignore (!basicDecimal#divideint (denominator))
+            ignore ((!basicDecimal)#multiplyint (nominator));
+            ignore ((!basicDecimal)#divideint (denominator))
         end
         end [@@warning "-7-20"]
 

@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.graphics.color.BasicColor *)
 
-class overScanColorFillPaintable ((basicColor : BasicColor.basicColor)) =
+class overScanColorFillPaintable ((basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit ColorFillPaintable.colorFillPaintable (basicColor)
+    inherit ColorFillPaintable.colorFillPaintable (basicColor_arg)
     
     
 

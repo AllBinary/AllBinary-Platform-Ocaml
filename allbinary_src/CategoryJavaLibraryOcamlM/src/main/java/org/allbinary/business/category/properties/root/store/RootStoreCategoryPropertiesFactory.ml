@@ -28,6 +28,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_rootStoreCategoryPropertiesFactory : bool ref = ref false
 class rootStoreCategoryPropertiesFactory ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -46,10 +47,10 @@ class rootStoreCategoryPropertiesFactory ((transformInfoInterface : TransformInf
         begin
         (try
             (Obj.magic ((Obj.magic categoryPropertiesInterface)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -57,13 +58,46 @@ class rootStoreCategoryPropertiesFactory ((transformInfoInterface : TransformInf
 
     initializer
       begin
+        let jskip = !jskip_rootStoreCategoryPropertiesFactory in jskip_rootStoreCategoryPropertiesFactory := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
+        if not jskip then begin ();
         categoryPropertiesInterface <- (Obj.magic (new RootStoreCategoryProperties.rootStoreCategoryProperties (transformInfoInterface)))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), (abPath : AbPath.abPath)) : unit =
+  let self : rootStoreCategoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (RootStoreCategoryProperties.new_rootStoreCategoryProperties_2_TransformInfoInterface_AbPath (Obj.magic (transformInfoInterface, abPath)))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_Node (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), node) : unit =
+  let self : rootStoreCategoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (RootStoreCategoryProperties.new_rootStoreCategoryProperties_2_TransformInfoInterface_Node (Obj.magic (transformInfoInterface, node)))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_HashMap (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), (categoryPropertiesHashMap : java_hash_map)) : unit =
+  let self : rootStoreCategoryPropertiesFactory = Obj.magic jself in
+        self#set_categoryPropertiesInterface ((Obj.magic (RootStoreCategoryProperties.new_rootStoreCategoryProperties_2_TransformInfoInterface_HashMap (Obj.magic (transformInfoInterface, categoryPropertiesHashMap)))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "RootStoreCategoryPropertiesFactory" (fun arguments -> Obj.repr (new rootStoreCategoryPropertiesFactory (Obj.obj arguments)))
+let new_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_AbPath jarguments =
+  jskip_rootStoreCategoryPropertiesFactory := true;
+  let self = new rootStoreCategoryPropertiesFactory ((Obj.magic 0)) in
+  jinit_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreCategoryPropertiesFactory:2_TransformInfoInterface_AbPath" (fun arguments -> Obj.repr (new_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (Obj.obj arguments)))
+let new_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_Node jarguments =
+  jskip_rootStoreCategoryPropertiesFactory := true;
+  let self = new rootStoreCategoryPropertiesFactory ((Obj.magic 0)) in
+  jinit_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_Node (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreCategoryPropertiesFactory:2_TransformInfoInterface_Node" (fun arguments -> Obj.repr (new_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_Node (Obj.obj arguments)))
+let new_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_HashMap jarguments =
+  jskip_rootStoreCategoryPropertiesFactory := true;
+  let self = new rootStoreCategoryPropertiesFactory ((Obj.magic 0)) in
+  jinit_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_HashMap (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "RootStoreCategoryPropertiesFactory:2_TransformInfoInterface_HashMap" (fun arguments -> Obj.repr (new_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_HashMap (Obj.obj arguments)))
 
 

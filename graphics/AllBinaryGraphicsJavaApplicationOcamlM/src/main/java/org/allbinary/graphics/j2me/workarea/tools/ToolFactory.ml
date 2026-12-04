@@ -50,7 +50,7 @@ class toolFactory () =
         (try
             ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ((sELECTED_LABEL ^ tool_arg)));
             tool <- tool_arg
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "setSelectionTool", e))
         end)
         end

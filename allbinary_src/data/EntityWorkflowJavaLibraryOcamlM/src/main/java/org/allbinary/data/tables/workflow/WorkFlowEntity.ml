@@ -66,7 +66,7 @@ class workFlowEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
@@ -78,13 +78,13 @@ class workFlowEntity () =
         begin
         (try
             let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!keysAndValues#put ((WorkFlowData.getInstance ())#nAME, name));
-            ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
+            ignore ((!keysAndValues)#put ((WorkFlowData.getInstance ())#nAME, name));
+            ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, storeName));
             ignore (super#deleteWhere_j1 (!keysAndValues));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
@@ -96,11 +96,11 @@ class workFlowEntity () =
         begin
         (try
             let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!keysAndValues#put ((WorkFlowData.getInstance ())#nAME, name));
-            ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
+            ignore ((!keysAndValues)#put ((WorkFlowData.getInstance ())#nAME, name));
+            ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, storeName));
             let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
             (Obj.magic ((Obj.magic ((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !hashMap)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), mETHOD_GET, e))
             end;
@@ -112,11 +112,11 @@ class workFlowEntity () =
         begin
         (try
             let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!keysAndValues#put ((WorkFlowData.getInstance ())#nAME, name));
-            ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
+            ignore ((!keysAndValues)#put ((WorkFlowData.getInstance ())#nAME, name));
+            ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, storeName));
             let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
             (Obj.magic ((Obj.magic ((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !hashMap)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), mETHOD_GET, e))
             end;
@@ -130,17 +130,17 @@ class workFlowEntity () =
         (try
             let workFlowsVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
+            ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, storeName));
             let hashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!hashMapVector#size ())) in ();
+            let size : int ref = ref (((!hashMapVector)#size ())) in ();
             for i = 0 to !size - 1 do
-                let workFlowHashMap : java_hash_map ref = ref (((Obj.magic (!hashMapVector#get (i))) :> java_hash_map)) in ();
+                let workFlowHashMap : java_hash_map ref = ref (((Obj.magic ((!hashMapVector)#get (i))) :> java_hash_map)) in ();
                 if (!workFlowHashMap != (Obj.magic 0)) then begin
-                    ignore (!workFlowsVector#add (((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !workFlowHashMap))))
+                    ignore ((!workFlowsVector)#add (((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !workFlowHashMap))))
                 end
             done;
             (Obj.magic (!workFlowsVector))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), mETHOD_GET, e))
             end;
@@ -153,10 +153,10 @@ class workFlowEntity () =
         begin
         (try
             let wherekeysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!wherekeysAndValues#put ((WorkFlowData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((WorkFlowData.getInstance ())#nAME)))));
-            ignore (!wherekeysAndValues#put ((StoreFrontData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((StoreFrontData.getInstance ())#nAME)))));
+            ignore ((!wherekeysAndValues)#put ((WorkFlowData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((WorkFlowData.getInstance ())#nAME)))));
+            ignore ((!wherekeysAndValues)#put ((StoreFrontData.getInstance ())#nAME, (Obj.magic (updatedValues#get ((StoreFrontData.getInstance ())#nAME)))));
             ignore (super#updateWhere_j2 (!wherekeysAndValues, updatedValues))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), mETHOD_UPDATE, e))
             end
@@ -168,8 +168,8 @@ class workFlowEntity () =
         begin
         let workFlowData : WorkFlowData.workFlowData ref = ref (((WorkFlowData.getInstance ()) :> WorkFlowData.workFlowData)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore ((((((((((((((((((!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append (!workFlowData#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((StoreFrontData.getInstance ())#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DynamicObjectData.get_nAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append (!workFlowData#dATA))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((EntryData.getInstance ())#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append (!workFlowData#nAME))#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore (((((((((((((((((((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append ((!workFlowData)#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((StoreFrontData.getInstance ())#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DynamicObjectData.get_nAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((!workFlowData)#dATA))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((EntryData.getInstance ())#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append ((!workFlowData)#nAME))#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

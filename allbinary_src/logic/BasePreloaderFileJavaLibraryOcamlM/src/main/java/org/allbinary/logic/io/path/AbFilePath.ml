@@ -31,8 +31,8 @@ class abFilePath ((aPath : string)) =
         let pathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
         let abPathUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PathUtil.getInstance" (Obj.repr ()))))) in ();
         (self#set_schema) ((self#getSchema (aPath)));
-        ignore (self#setName (((Obj.magic !pathData)#getNameFromPath (aPath))));
-        ignore (self#setPath (((Obj.magic !abPathUtil)#adjust ((self#getPathFromPath ((java_string_of (Obj.repr ((Obj.magic !abPathUtil)#removeNameFromPath (aPath))))))))))
+        ignore (self#setName (((Obj.magic (!pathData))#getNameFromPath (aPath))));
+        ignore (self#setPath (((Obj.magic (!abPathUtil))#adjust ((self#getPathFromPath ((java_string_of (Obj.repr ((Obj.magic (!abPathUtil))#removeNameFromPath (aPath))))))))))
       end
   end
 let () = java_register_constructor "AbFilePath" (fun arguments -> Obj.repr (new abFilePath (Obj.obj arguments)))

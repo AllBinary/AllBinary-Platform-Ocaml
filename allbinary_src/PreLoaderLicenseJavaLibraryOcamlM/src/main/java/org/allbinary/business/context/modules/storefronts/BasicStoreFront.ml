@@ -119,7 +119,7 @@ class basicStoreFront () =
 
     method getTestHtmlPath () : string =
         begin
-        (java_string_of (Obj.repr ((URLGLOBALS.getTestHtmlPath ()))) ^ java_string_of (Obj.repr ((self#getCurrentHostNamePath ()))))
+        ((URLGLOBALS.getTestHtmlPath ()) ^ java_string_of (Obj.repr ((self#getCurrentHostNamePath ()))))
         end
     
 
@@ -259,9 +259,9 @@ class basicStoreFront () =
         begin
         (try
             let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((CommonSeps.getInstance ())#sEMICOLON)) :> Tokenizer.tokenizer)) in ();
-            let subStoreVector : BasicArrayList.basicArrayList ref = ref (((!tokenizer#getTokensFromString (subStores, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
+            let subStoreVector : BasicArrayList.basicArrayList ref = ref ((((!tokenizer)#getTokensFromString (subStores, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
             (Obj.magic (!subStoreVector))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end
@@ -373,36 +373,68 @@ class basicStoreFront () =
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_basicStoreFront_1 (jself : Obj.t) ((storeHashMap : java_hash_map)) : unit =
+  let self : basicStoreFront = Obj.magic jself in
+        let storeFrontData : StoreFrontData.storeFrontData ref = ref (((StoreFrontData.getInstance ()) :> StoreFrontData.storeFrontData)) in ();
+        self#set_name ((Obj.magic (storeHashMap#get ((!storeFrontData)#nAME))));
+        self#set_userName ((Obj.magic (storeHashMap#get ((UserData.get_uSERNAME ())))));
+        self#set_basketName ((Obj.magic (storeHashMap#get ((!storeFrontData)#nAME))));
+        self#set_homeHostName ((Obj.magic (storeHashMap#get ((!storeFrontData)#hOMEHOSTNAME))));
+        self#set_homeHostNamePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#hOMEHOSTNAMEPATH))));
+        self#set_hostName ((Obj.magic (storeHashMap#get ((!storeFrontData)#hOSTNAME))));
+        self#set_hostNamePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#hOSTNAMEPATH))));
+        self#set_testHomeHostName ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOMEHOSTNAME))));
+        self#set_testHomeHostNamePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOMEHOSTNAMEPATH))));
+        self#set_testHostName ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOSTNAME))));
+        self#set_testHostNamePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOSTNAMEPATH))));
+        self#set_imagePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#iMAGEPATH))));
+        self#set_staticPath ((Obj.magic (storeHashMap#get ((!storeFrontData)#sTATICPATH))));
+        self#set_categoryPath ((Obj.magic (storeHashMap#get ((!storeFrontData)#cATEGORYPATH))));
+        self#set_inventoryControl ((Obj.magic (storeHashMap#get ((!storeFrontData)#iNVENTORYCONTROL))));
+        self#set_subStores ((Obj.magic (storeHashMap#get ((!storeFrontData)#sUBSTORES))));
+        self#set_tagLocation ((Obj.magic (storeHashMap#get ((!storeFrontData)#tAGLOCATION))));
+        self#set_packageLocation ((Obj.magic (storeHashMap#get ((!storeFrontData)#pACKAGELOCATION))));
+        self#set_ftp ((Obj.magic (storeHashMap#get ((!storeFrontData)#fTP))));
+        self#set_ftpPath ((Obj.magic (storeHashMap#get ((!storeFrontData)#fTPPATH))));
+        self#set_ftpUserName ((Obj.magic (storeHashMap#get ((!storeFrontData)#fTPUSERNAME))));
+        self#set_ftpPassword ((Obj.magic (storeHashMap#get ((!storeFrontData)#fTPPASSWORD))));
+        self#set_testFtp ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTP))));
+        self#set_testFtpPath ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTPPATH))));
+        self#set_testFtpUserName ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTPUSERNAME))));
+        self#set_testFtpPassword ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTPPASSWORD))));
+        self#set_timeCreated ((Obj.magic (storeHashMap#get ((EntryData.getInstance ())#tIMECREATED))));
+        self#set_lastModified ((Obj.magic (storeHashMap#get ((EntryData.getInstance ())#lASTMODIFIED))));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "BasicStoreFront" (fun arguments -> Obj.repr (new basicStoreFront (Obj.obj arguments)))
 let rec new_basicStoreFront_1 ((storeHashMap : java_hash_map)) =
   let self = new basicStoreFront () in
         let storeFrontData : StoreFrontData.storeFrontData ref = ref (((StoreFrontData.getInstance ()) :> StoreFrontData.storeFrontData)) in ();
-        self#set_name ((Obj.magic (storeHashMap#get (!storeFrontData#nAME))));
+        self#set_name ((Obj.magic (storeHashMap#get ((!storeFrontData)#nAME))));
         self#set_userName ((Obj.magic (storeHashMap#get ((UserData.get_uSERNAME ())))));
-        self#set_basketName ((Obj.magic (storeHashMap#get (!storeFrontData#nAME))));
-        self#set_homeHostName ((Obj.magic (storeHashMap#get (!storeFrontData#hOMEHOSTNAME))));
-        self#set_homeHostNamePath ((Obj.magic (storeHashMap#get (!storeFrontData#hOMEHOSTNAMEPATH))));
-        self#set_hostName ((Obj.magic (storeHashMap#get (!storeFrontData#hOSTNAME))));
-        self#set_hostNamePath ((Obj.magic (storeHashMap#get (!storeFrontData#hOSTNAMEPATH))));
-        self#set_testHomeHostName ((Obj.magic (storeHashMap#get (!storeFrontData#tESTHOMEHOSTNAME))));
-        self#set_testHomeHostNamePath ((Obj.magic (storeHashMap#get (!storeFrontData#tESTHOMEHOSTNAMEPATH))));
-        self#set_testHostName ((Obj.magic (storeHashMap#get (!storeFrontData#tESTHOSTNAME))));
-        self#set_testHostNamePath ((Obj.magic (storeHashMap#get (!storeFrontData#tESTHOSTNAMEPATH))));
-        self#set_imagePath ((Obj.magic (storeHashMap#get (!storeFrontData#iMAGEPATH))));
-        self#set_staticPath ((Obj.magic (storeHashMap#get (!storeFrontData#sTATICPATH))));
-        self#set_categoryPath ((Obj.magic (storeHashMap#get (!storeFrontData#cATEGORYPATH))));
-        self#set_inventoryControl ((Obj.magic (storeHashMap#get (!storeFrontData#iNVENTORYCONTROL))));
-        self#set_subStores ((Obj.magic (storeHashMap#get (!storeFrontData#sUBSTORES))));
-        self#set_tagLocation ((Obj.magic (storeHashMap#get (!storeFrontData#tAGLOCATION))));
-        self#set_packageLocation ((Obj.magic (storeHashMap#get (!storeFrontData#pACKAGELOCATION))));
-        self#set_ftp ((Obj.magic (storeHashMap#get (!storeFrontData#fTP))));
-        self#set_ftpPath ((Obj.magic (storeHashMap#get (!storeFrontData#fTPPATH))));
-        self#set_ftpUserName ((Obj.magic (storeHashMap#get (!storeFrontData#fTPUSERNAME))));
-        self#set_ftpPassword ((Obj.magic (storeHashMap#get (!storeFrontData#fTPPASSWORD))));
-        self#set_testFtp ((Obj.magic (storeHashMap#get (!storeFrontData#tESTFTP))));
-        self#set_testFtpPath ((Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPPATH))));
-        self#set_testFtpUserName ((Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPUSERNAME))));
-        self#set_testFtpPassword ((Obj.magic (storeHashMap#get (!storeFrontData#tESTFTPPASSWORD))));
+        self#set_basketName ((Obj.magic (storeHashMap#get ((!storeFrontData)#nAME))));
+        self#set_homeHostName ((Obj.magic (storeHashMap#get ((!storeFrontData)#hOMEHOSTNAME))));
+        self#set_homeHostNamePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#hOMEHOSTNAMEPATH))));
+        self#set_hostName ((Obj.magic (storeHashMap#get ((!storeFrontData)#hOSTNAME))));
+        self#set_hostNamePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#hOSTNAMEPATH))));
+        self#set_testHomeHostName ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOMEHOSTNAME))));
+        self#set_testHomeHostNamePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOMEHOSTNAMEPATH))));
+        self#set_testHostName ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOSTNAME))));
+        self#set_testHostNamePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOSTNAMEPATH))));
+        self#set_imagePath ((Obj.magic (storeHashMap#get ((!storeFrontData)#iMAGEPATH))));
+        self#set_staticPath ((Obj.magic (storeHashMap#get ((!storeFrontData)#sTATICPATH))));
+        self#set_categoryPath ((Obj.magic (storeHashMap#get ((!storeFrontData)#cATEGORYPATH))));
+        self#set_inventoryControl ((Obj.magic (storeHashMap#get ((!storeFrontData)#iNVENTORYCONTROL))));
+        self#set_subStores ((Obj.magic (storeHashMap#get ((!storeFrontData)#sUBSTORES))));
+        self#set_tagLocation ((Obj.magic (storeHashMap#get ((!storeFrontData)#tAGLOCATION))));
+        self#set_packageLocation ((Obj.magic (storeHashMap#get ((!storeFrontData)#pACKAGELOCATION))));
+        self#set_ftp ((Obj.magic (storeHashMap#get ((!storeFrontData)#fTP))));
+        self#set_ftpPath ((Obj.magic (storeHashMap#get ((!storeFrontData)#fTPPATH))));
+        self#set_ftpUserName ((Obj.magic (storeHashMap#get ((!storeFrontData)#fTPUSERNAME))));
+        self#set_ftpPassword ((Obj.magic (storeHashMap#get ((!storeFrontData)#fTPPASSWORD))));
+        self#set_testFtp ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTP))));
+        self#set_testFtpPath ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTPPATH))));
+        self#set_testFtpUserName ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTPUSERNAME))));
+        self#set_testFtpPassword ((Obj.magic (storeHashMap#get ((!storeFrontData)#tESTFTPPASSWORD))));
         self#set_timeCreated ((Obj.magic (storeHashMap#get ((EntryData.getInstance ())#tIMECREATED))));
         self#set_lastModified ((Obj.magic (storeHashMap#get ((EntryData.getInstance ())#lASTMODIFIED))));
   self

@@ -109,7 +109,7 @@ class imageCacheBase () =
         if (foundIndex <> (- 1)) then begin
             if ((availableListOfList.(foundIndex)#size ()) > 0) then begin
                 let list : BasicArrayList.basicArrayList ref = ref ((availableListOfList.(foundIndex) :> BasicArrayList.basicArrayList)) in ();
-                raise (Java_return (Obj.repr ((Obj.magic (!list#removeAt (((!list#size ()) - 1)))))))
+                raise (Java_return (Obj.repr ((Obj.magic ((!list)#removeAt ((((!list)#size ()) - 1)))))))
             end
         end;
         (Obj.magic ((NullImage.get_nULL_IMAGE ())))
@@ -151,17 +151,17 @@ class imageCacheBase () =
             let height : int ref = ref (heights.(index)) in ();
             let total : int ref = ref ((listOfList.(index)#size ())) in ();
             let totalAvailable : int ref = ref ((availableListOfList.(index)#size ())) in ();
-            ignore (!stringBuffer#append (" w: "));
-            ignore (!stringBuffer#appendint (!width));
-            ignore (!stringBuffer#append (" h: "));
-            ignore (!stringBuffer#appendint (!height));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-            ignore (!stringBuffer#append ((CommonLabels.getInstance ())#tOTAL_LABEL));
-            ignore (!stringBuffer#appendint (!total));
-            ignore (!stringBuffer#append (" available: "));
-            ignore (!stringBuffer#appendint (!totalAvailable))
+            ignore ((!stringBuffer)#append (" w: "));
+            ignore ((!stringBuffer)#appendint (!width));
+            ignore ((!stringBuffer)#append (" h: "));
+            ignore ((!stringBuffer)#appendint (!height));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+            ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#tOTAL_LABEL));
+            ignore ((!stringBuffer)#appendint (!total));
+            ignore ((!stringBuffer)#append (" available: "));
+            ignore ((!stringBuffer)#appendint (!totalAvailable))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 

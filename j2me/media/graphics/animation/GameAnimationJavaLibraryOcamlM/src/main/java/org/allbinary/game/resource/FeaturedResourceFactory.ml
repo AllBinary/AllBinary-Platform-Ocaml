@@ -75,32 +75,32 @@ class featuredResourceFactory () =
         let size : int ref = ref ((list#size ())) in ();
         for index = 0 to !size - 1 do
             let featureInterface : GameFeatureControlledInterface.gameFeatureControlledInterface ref = ref (((Obj.magic list#objectArray.(index)) :> GameFeatureControlledInterface.gameFeatureControlledInterface)) in ();
-            let isLoadingLevel : bool ref = ref ((!featureInterface#isLoadingLevel (level))) in ();
-            let isFeature : bool ref = ref ((!featureInterface#isFeature ())) in ();
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((((((new StringMaker.stringMaker ())#append (gAME_FEATURE_CONTROLLED))#append ((java_string_of (Obj.repr !featureInterface))))#append (iS_LOADING_LEVEL_LABEL))#append (((ResourceLoadingLevelFactory.getInstance ())#getLevelString (level))))#append ((CommonSeps.getInstance ())#cOLON_SEP))#appendboolean (!isLoadingLevel))#append (iS_FEATURE))#appendboolean (!isFeature)))), (Obj.magic self), commonStrings#iNIT));
+            let isLoadingLevel : bool ref = ref (((!featureInterface)#isLoadingLevel (level))) in ();
+            let isFeature : bool ref = ref (((!featureInterface)#isFeature ())) in ();
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((((((new StringMaker.stringMaker ())#append (gAME_FEATURE_CONTROLLED))#append ((java_string_of (Obj.repr (!featureInterface)))))#append (iS_LOADING_LEVEL_LABEL))#append (((ResourceLoadingLevelFactory.getInstance ())#getLevelString (level))))#append ((CommonSeps.getInstance ())#cOLON_SEP))#appendboolean (!isLoadingLevel))#append (iS_FEATURE))#appendboolean (!isFeature)))), (Obj.magic self), commonStrings#iNIT));
             if (!isLoadingLevel && !isFeature) then begin
-                ignore (!featureInterface#init (level))
+                ignore ((!featureInterface)#init (level))
             end
         done;
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let graphicsFeatureFactory : GraphicsFeatureFactory.graphicsFeatureFactory ref = ref (((GraphicsFeatureFactory.getInstance ()) :> GraphicsFeatureFactory.graphicsFeatureFactory)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (aNIMATION_FEATURES));
-        ignore (!stringBuffer#appendboolean ((!features#isFeature (!graphicsFeatureFactory#vECTOR_GRAPHICS))));
-        ignore (!stringBuffer#append (iMAGE_LABEL));
-        ignore (!stringBuffer#appendboolean ((!features#isFeature (!graphicsFeatureFactory#iMAGE_GRAPHICS))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), commonStrings#iNIT));
-        if (!features#isFeature (!graphicsFeatureFactory#iMAGE_GRAPHICS)) then begin
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            ignore (!stringBuffer#append (iMAGE_GRAPHICS_ARRAY));
-            ignore (!stringBuffer#appendboolean ((!features#isFeature (!graphicsFeatureFactory#iMAGE_TO_ARRAY_GRAPHICS))));
-            ignore (!stringBuffer#append (iMAGE_GRAPHICS_ROTATION));
-            ignore (!stringBuffer#appendboolean ((!features#isFeature (!graphicsFeatureFactory#iMAGE_TO_ARRAY_GRAPHICS))));
-            ignore (!stringBuffer#append (sPRITE_QUARTER));
-            ignore (!stringBuffer#appendboolean ((!features#isFeature (!graphicsFeatureFactory#sPRITE_QUARTER_ROTATION_GRAPHICS))));
-            ignore (!stringBuffer#append (sPRITE_FULL));
-            ignore (!stringBuffer#appendboolean ((!features#isFeature (!graphicsFeatureFactory#sPRITE_FULL_GRAPHICS))));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), commonStrings#iNIT))
+        ignore ((!stringBuffer)#append (aNIMATION_FEATURES));
+        ignore ((!stringBuffer)#appendboolean (((!features)#isFeature ((!graphicsFeatureFactory)#vECTOR_GRAPHICS))));
+        ignore ((!stringBuffer)#append (iMAGE_LABEL));
+        ignore ((!stringBuffer)#appendboolean (((!features)#isFeature ((!graphicsFeatureFactory)#iMAGE_GRAPHICS))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#iNIT));
+        if ((!features)#isFeature ((!graphicsFeatureFactory)#iMAGE_GRAPHICS)) then begin
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            ignore ((!stringBuffer)#append (iMAGE_GRAPHICS_ARRAY));
+            ignore ((!stringBuffer)#appendboolean (((!features)#isFeature ((!graphicsFeatureFactory)#iMAGE_TO_ARRAY_GRAPHICS))));
+            ignore ((!stringBuffer)#append (iMAGE_GRAPHICS_ROTATION));
+            ignore ((!stringBuffer)#appendboolean (((!features)#isFeature ((!graphicsFeatureFactory)#iMAGE_TO_ARRAY_GRAPHICS))));
+            ignore ((!stringBuffer)#append (sPRITE_QUARTER));
+            ignore ((!stringBuffer)#appendboolean (((!features)#isFeature ((!graphicsFeatureFactory)#sPRITE_QUARTER_ROTATION_GRAPHICS))));
+            ignore ((!stringBuffer)#append (sPRITE_FULL));
+            ignore ((!stringBuffer)#appendboolean (((!features)#isFeature ((!graphicsFeatureFactory)#sPRITE_FULL_GRAPHICS))));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#iNIT))
         end
         end
     

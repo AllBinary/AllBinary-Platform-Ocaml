@@ -50,7 +50,7 @@ class imageTypes () =
         let size : int ref = ref ((vector#size ())) in ();
         for index = 0 to !size - 1 do
             let imageType : InputImageType.inputImageType ref = ref (((Obj.magic (vector#get (index))) :> InputImageType.inputImageType)) in ();
-            ignore ((Obj.magic !newNode)#appendChild ((ModDomHelper.createTextNode ((Obj.magic document), (ImageActionScriptOutputData.get_tYPE ()), (!imageType#getName ())))))
+            ignore ((Obj.magic (!newNode))#appendChild ((ModDomHelper.createTextNode ((Obj.magic document), (ImageActionScriptOutputData.get_tYPE ()), ((!imageType)#getName ())))))
         done;
         (Obj.magic ((Obj.magic !newNode)))
         end [@@warning "-20"]
@@ -59,16 +59,16 @@ class imageTypes () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("ImageTypes: "));
+        ignore ((!stringBuffer)#append ("ImageTypes: "));
         let size : int ref = ref ((vector#size ())) in ();
         for index = 0 to !size - 1 do
             let imageType : InputImageType.inputImageType ref = ref (((Obj.magic (vector#get (index))) :> InputImageType.inputImageType)) in ();
-            ignore (!stringBuffer#append ((!imageType#getName ())));
+            ignore ((!stringBuffer)#append (((!imageType)#getName ())));
             if (index < (!size - 1)) then begin
-                ignore (!stringBuffer#append (", "))
+                ignore ((!stringBuffer)#append (", "))
             end
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer
@@ -79,13 +79,26 @@ class imageTypes () =
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_imageTypes_1 (jself : Obj.t) (node) : unit =
+  let self : imageTypes = Obj.magic jself in
+        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+            let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+            if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPE ()))) == 0) then begin
+                let nextImageTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                ignore ((self#getVector ())#add ((InputImageType.getInstance (!nextImageTypeString))))
+            end else begin
+                raise (Failure ("ImageTypes Unknown Node"))
+            end
+        done;
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "ImageTypes" (fun arguments -> Obj.repr (new imageTypes (Obj.obj arguments)))
 let rec new_imageTypes_1 (node) =
   let self = new imageTypes () in
         let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
-        for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
-            let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
-            if ((((Obj.magic !childNode)#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPE ()))) == 0) then begin
+        for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+            let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+            if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPE ()))) == 0) then begin
                 let nextImageTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
                 ignore ((self#getVector ())#add ((InputImageType.getInstance (!nextImageTypeString))))
             end else begin
@@ -100,7 +113,7 @@ let valueOf : 'return. Obj.t array -> 'return = fun ((anyType : Obj.t array)) ->
         let imageTypes : Obj.t ref = ref ((Obj.repr (new imageTypes ()))) in ();
         for index = 0 to (Array.length anyType) - 1 do
             let imageType : InputImageType.inputImageType ref = ref (((InputImageType.getInstance ((Obj.magic anyType.(index)))) :> InputImageType.inputImageType)) in ();
-            ignore (((Obj.magic !imageTypes)#getVector ())#add (!imageType))
+            ignore (((Obj.magic (!imageTypes))#getVector ())#add (!imageType))
         done;
         (Obj.magic ((Obj.magic !imageTypes)))
         end

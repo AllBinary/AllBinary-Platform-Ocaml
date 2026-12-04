@@ -18,9 +18,9 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
-class basicArrayListResetablePool ((cacheableInterfaceFactoryInterface : CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface)) =
+class basicArrayListResetablePool ((cacheableInterfaceFactoryInterface_arg : CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface)) =
   object (self)
-    inherit AbstractArrayListPool.abstractArrayListPool (cacheableInterfaceFactoryInterface)
+    inherit AbstractArrayListPool.abstractArrayListPool (cacheableInterfaceFactoryInterface_arg)
     
     
 

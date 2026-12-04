@@ -36,7 +36,7 @@ class allBinaryRendererBase3 () =
         while ((list#size ()) > 0) do
             let openGLESImage : Obj.t ref = ref ((Obj.repr (Obj.magic (list#removeAt (0))))) in ();
             if ((Obj.magic !openGLESImage) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !openGLESImage)#set ((Obj.magic gl)))
+                ignore ((Obj.magic (!openGLESImage))#set ((Obj.magic gl)))
             end
         done
         end [@@warning "-20"]

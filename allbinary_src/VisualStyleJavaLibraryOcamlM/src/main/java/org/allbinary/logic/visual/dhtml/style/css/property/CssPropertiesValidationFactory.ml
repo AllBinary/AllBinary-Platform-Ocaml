@@ -32,9 +32,9 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (nodeList) ->
         let propertiesVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         for index = 0 to ((Obj.magic nodeList)#getLength ()) - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            if ((((Obj.magic !node)#getNodeName ())#compareTo ((CssPropertyData.getInstance ())#nAME)) == 0) then begin
+            if ((((Obj.magic (!node))#getNodeName ())#compareTo ((CssPropertyData.getInstance ())#nAME)) == 0) then begin
                 let cssPropertyValidationInterface : ValidationInterface.validationInterface ref = ref (((Obj.magic (CssPropertyValidationFactory.getInstance ((Obj.magic !node)))) :> ValidationInterface.validationInterface)) in ();
-                ignore (!propertiesVector#add (!cssPropertyValidationInterface))
+                ignore ((!propertiesVector)#add (!cssPropertyValidationInterface))
             end
         done;
         (Obj.magic (!propertiesVector))
@@ -45,9 +45,9 @@ and getInstance_j1_NodeList : 'any1 'return. 'any1 -> 'return = fun (nodeList) -
         let propertiesVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         for index = 0 to ((Obj.magic nodeList)#getLength ()) - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            if ((((Obj.magic !node)#getNodeName ())#compareTo ((CssPropertyData.getInstance ())#nAME)) == 0) then begin
+            if ((((Obj.magic (!node))#getNodeName ())#compareTo ((CssPropertyData.getInstance ())#nAME)) == 0) then begin
                 let cssPropertyValidationInterface : ValidationInterface.validationInterface ref = ref (((Obj.magic (CssPropertyValidationFactory.getInstance ((Obj.magic !node)))) :> ValidationInterface.validationInterface)) in ();
-                ignore (!propertiesVector#add (!cssPropertyValidationInterface))
+                ignore ((!propertiesVector)#add (!cssPropertyValidationInterface))
             end
         done;
         (Obj.magic (!propertiesVector))

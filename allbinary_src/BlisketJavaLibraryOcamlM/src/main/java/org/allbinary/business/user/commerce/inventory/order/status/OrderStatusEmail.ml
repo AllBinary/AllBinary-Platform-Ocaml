@@ -82,9 +82,9 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             let userEmailEventNameData : UserEmailEventNameData.userEmailEventNameData ref = ref (((UserEmailEventNameData.getInstance ((orderHistory#getStatus ()))) :> UserEmailEventNameData.userEmailEventNameData)) in ();
             let adminUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((AdminUserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, !userEmailEventNameData)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
             let storeAdminUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((StoreAdminUserEmailEventHandlerSingletons.getInstance ())#getInstance (!userEmailEventNameData, abeClientInformation, storeFrontInterface)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-            ignore (!storeAdminUserEmailEventHandler#receiveEmailInfo (!userEmailEventNameData, !storeAdminEmailInfo));
-            ignore (!adminUserEmailEventHandler#receiveEmailInfo (!userEmailEventNameData, !adminEmailInfo))
-        with e -> begin
+            ignore ((!storeAdminUserEmailEventHandler)#receiveEmailInfo (!userEmailEventNameData, !storeAdminEmailInfo));
+            ignore ((!adminUserEmailEventHandler)#receiveEmailInfo (!userEmailEventNameData, !adminEmailInfo))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "emailAdmin", e))
             end
@@ -104,8 +104,8 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             let emailInfo : EmailInfo.emailInfo ref = ref (((new EmailInfo.emailInfo (!basicEmailInfo)) :> EmailInfo.emailInfo)) in ();
             let userEmailEventNameData : UserEmailEventNameData.userEmailEventNameData ref = ref (((UserEmailEventNameData.getInstance ((orderHistory#getStatus ()))) :> UserEmailEventNameData.userEmailEventNameData)) in ();
             let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((UserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, !userEmailEventNameData, user)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-            ignore (!userEmailEventHandler#receiveEmailInfo (!userEmailEventNameData, !emailInfo))
-        with e -> begin
+            ignore ((!userEmailEventHandler)#receiveEmailInfo (!userEmailEventNameData, !emailInfo))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "notifyUser", e))
             end;

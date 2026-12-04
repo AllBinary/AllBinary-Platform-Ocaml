@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.graphics.Rectangle *)
 
-class rectangleLayerBounds ((rectangle : Rectangle.rectangle)) =
+class rectangleLayerBounds ((rectangle_arg : Rectangle.rectangle)) =
   object (self)
-    inherit LayerBounds.layerBounds (rectangle)
+    inherit LayerBounds.layerBounds (rectangle_arg)
     
     
 

@@ -65,9 +65,9 @@ class highScore ((id_arg : int), (name_arg : string), (gameInfo_arg : GameInfo.g
         begin
         let byteArrayOutputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
         let outputStream : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!byteArrayOutputStream)))) :> java_data_output_stream)) in ();
-        ignore (!outputStream#writeUTF ((self#getName ())));
-        ignore (!outputStream#writeLong ((self#getScore ())));
-        (!byteArrayOutputStream#toByteArray ())
+        ignore ((!outputStream)#writeUTF ((self#getName ())));
+        ignore ((!outputStream)#writeLong ((self#getScore ())));
+        ((!byteArrayOutputStream)#toByteArray ())
         end
     
 
@@ -92,7 +92,7 @@ class highScore ((id_arg : int), (name_arg : string), (gameInfo_arg : GameInfo.g
     method toString () : string =
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        (java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append (name))#append (!commonSeps#cOLON))#appendlong (score))#append (!commonSeps#fORWARD_SLASH))#append (scoreString))))
+        (java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append (name))#append ((!commonSeps)#cOLON))#appendlong (score))#append ((!commonSeps)#fORWARD_SLASH))#append (scoreString))))
         end
 
     initializer

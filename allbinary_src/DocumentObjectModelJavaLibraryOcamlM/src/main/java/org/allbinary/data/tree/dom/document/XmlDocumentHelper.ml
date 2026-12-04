@@ -43,10 +43,10 @@ let toString : 'any1. 'any1 -> string = fun (document) ->
             let byteArrayOutputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             let streamResult : Obj.t ref = ref ((Obj.repr (new StreamResult.streamResult (!byteArrayOutputStream)))) in ();
             let copyTransformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-            let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !copyTransformerFactory)#newTransformer ()))) in ();
-            ignore ((Obj.magic !copyTransformer)#transform ((Obj.magic !domSource), (Obj.magic !streamResult)));
-            (java_string_of (Obj.repr !byteArrayOutputStream))
-        with e -> begin
+            let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!copyTransformerFactory))#newTransformer ()))) in ();
+            ignore ((Obj.magic (!copyTransformer))#transform ((Obj.magic !domSource), (Obj.magic !streamResult)));
+            (java_string_of (Obj.repr (!byteArrayOutputStream)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -80,11 +80,11 @@ class xmlDocumentHelper () =
         begin
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
         let transformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-        ignore ((Obj.magic !transformerFactory)#setAttribute (iNDENT_NUMBER, indent_arg));
-        let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformerFactory)#newTransformer ()))) in ();
-        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_eNCODING ()), (CharacterSetData.getInstance ())#uTF_8));
-        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_oMIT_XML_DECLARATION ()), (if ignoreDeclaration_arg then !booleanFactory#yES else !booleanFactory#nO)));
-        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_iNDENT ()), !booleanFactory#yES));
+        ignore ((Obj.magic (!transformerFactory))#setAttribute (iNDENT_NUMBER, indent_arg));
+        let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!transformerFactory))#newTransformer ()))) in ();
+        ignore ((Obj.magic (!transformer))#setOutputProperty ((OutputKeys.get_eNCODING ()), (CharacterSetData.getInstance ())#uTF_8));
+        ignore ((Obj.magic (!transformer))#setOutputProperty ((OutputKeys.get_oMIT_XML_DECLARATION ()), (if ignoreDeclaration_arg then (!booleanFactory)#yES else (!booleanFactory)#nO)));
+        ignore ((Obj.magic (!transformer))#setOutputProperty ((OutputKeys.get_iNDENT ()), (!booleanFactory)#yES));
         (Obj.magic ((Obj.magic !transformer)))
         end
 
@@ -92,11 +92,11 @@ class xmlDocumentHelper () =
         begin
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
         let transformerFactory : Obj.t ref = ref ((Obj.repr (TransformerFactory.newInstance ()))) in ();
-        ignore ((Obj.magic !transformerFactory)#setAttribute (iNDENT_NUMBER, indent_arg));
-        let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformerFactory)#newTransformer ()))) in ();
-        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_eNCODING ()), (CharacterSetData.getInstance ())#uTF_8));
-        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_oMIT_XML_DECLARATION ()), (if ignoreDeclaration_arg then !booleanFactory#yES else !booleanFactory#nO)));
-        ignore ((Obj.magic !transformer)#setOutputProperty ((OutputKeys.get_iNDENT ()), !booleanFactory#yES));
+        ignore ((Obj.magic (!transformerFactory))#setAttribute (iNDENT_NUMBER, indent_arg));
+        let transformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!transformerFactory))#newTransformer ()))) in ();
+        ignore ((Obj.magic (!transformer))#setOutputProperty ((OutputKeys.get_eNCODING ()), (CharacterSetData.getInstance ())#uTF_8));
+        ignore ((Obj.magic (!transformer))#setOutputProperty ((OutputKeys.get_oMIT_XML_DECLARATION ()), (if ignoreDeclaration_arg then (!booleanFactory)#yES else (!booleanFactory)#nO)));
+        ignore ((Obj.magic (!transformer))#setOutputProperty ((OutputKeys.get_iNDENT ()), (!booleanFactory)#yES));
         (Obj.magic ((Obj.magic !transformer)))
         end
     
@@ -126,7 +126,7 @@ class xmlDocumentHelper () =
         let document : Obj.t ref = ref ((Obj.repr (((DocumentBuilderFactory.newInstance ())#newDocumentBuilder ())#parse ((Obj.magic !src))))) in ();
         let out : Obj.t ref = ref ((Obj.repr (new Allbinary_java_text.java_string_writer (Obj.repr (()))))) in ();
         ignore ((Obj.magic transformer)#transform ((new DOMSource.dOMSource ((Obj.magic !document))), (new StreamResult.streamResult ((Obj.magic !out)))));
-        (java_string_of (Obj.repr (Obj.magic !out)))
+        (java_string_of (Obj.repr (Obj.magic (!out))))
         end [@@warning "-20"]
 
     initializer

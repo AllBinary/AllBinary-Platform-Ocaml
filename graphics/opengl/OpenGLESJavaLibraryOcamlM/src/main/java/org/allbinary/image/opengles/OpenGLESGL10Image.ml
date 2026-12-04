@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.platform.graphics.PlatformBitmapBaseFactory *)
 (* import org.allbinary.platform.opengles.PlatformTextureBaseFactory *)
 
-class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platformBitmapBaseFactory), (textureFactory : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
+class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platformBitmapBaseFactory), (textureFactory_arg : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
   object (self)
-    inherit OpenGLESImage.openGLESImage (image, bitmapFactory, textureFactory) as super
+    inherit OpenGLESImage.openGLESImage (image, bitmapFactory, textureFactory_arg) as super
     val mutable textureVertexFloatBuffer : Obj.t = Obj.repr 0
     method textureVertexFloatBuffer : 'r. 'r = Obj.magic textureVertexFloatBuffer
     method set_textureVertexFloatBuffer : 'v. 'v -> unit = fun value' -> textureVertexFloatBuffer <- Obj.repr value'
@@ -64,7 +64,7 @@ class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platf
         let gl10 : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic gl)))) in ();
         if (super#initTexture ((Obj.magic !gl10))) then begin
             ignore ((self#textureFactory)#load ((Obj.magic !gl10), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, (Obj.magic self), 0, true));
-            ignore ((Obj.magic !gl10)#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
+            ignore ((Obj.magic (!gl10))#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
             openGLESImageDraw <- realOpenGLESImageDraw;
             ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl10), (Obj.magic self)))
         end
@@ -140,8 +140,8 @@ class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platf
             ignore ((Obj.magic gl)#glPushMatrix ());
             let imageProcessor : OpenGLESImageProcessor.openGLESImageProcessor ref = ref (((outer_self#imageProcessor) :> OpenGLESImageProcessor.openGLESImageProcessor)) in ();
             ignore ((outer_self#openGLESImageTranslate)#translate ((Obj.magic gl), (Obj.magic outer_self), (java_to_float (Obj.repr (x))), (java_to_float (Obj.repr ((- y))))));
-            ignore (!imageProcessor#scale ((Obj.magic gl), (self#openGLESImageProperties)#scaleX, (self#openGLESImageProperties)#scaleY));
-            ignore (!imageProcessor#colorMask ((Obj.magic gl), (self#openGLESImageProperties)#redf, (self#openGLESImageProperties)#greenf, (self#openGLESImageProperties)#bluef, (self#openGLESImageProperties)#alphaf));
+            ignore ((!imageProcessor)#scale ((Obj.magic gl), (self#openGLESImageProperties)#scaleX, (self#openGLESImageProperties)#scaleY));
+            ignore ((!imageProcessor)#colorMask ((Obj.magic gl), (self#openGLESImageProperties)#redf, (self#openGLESImageProperties)#greenf, (self#openGLESImageProperties)#bluef, (self#openGLESImageProperties)#alphaf));
             ignore ((outer_self#openGLESImageTranslate)#translate2 ((Obj.magic gl), (Obj.magic outer_self)));
             ignore ((self#regionRectangleVertexFloatBuffer)#put ((self#regionRectangleFloatArray)));
             ignore ((self#glUtil)#position ((self#regionRectangleVertexFloatBuffer), 0));
@@ -183,8 +183,8 @@ class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platf
             ignore ((Obj.magic gl)#glPushMatrix ());
             ignore ((outer_self#openGLESImageTranslate)#translate ((Obj.magic gl), (Obj.magic outer_self), (java_to_float (Obj.repr (x))), (java_to_float (Obj.repr ((- y))))));
             let imageProcessor : OpenGLESImageProcessor.openGLESImageProcessor ref = ref (((outer_self#imageProcessor) :> OpenGLESImageProcessor.openGLESImageProcessor)) in ();
-            ignore (!imageProcessor#scale ((Obj.magic gl), (self#openGLESImageProperties)#scaleX, (self#openGLESImageProperties)#scaleY));
-            ignore (!imageProcessor#colorMask ((Obj.magic gl), (self#openGLESImageProperties)#redf, (self#openGLESImageProperties)#greenf, (self#openGLESImageProperties)#bluef, (self#openGLESImageProperties)#alphaf));
+            ignore ((!imageProcessor)#scale ((Obj.magic gl), (self#openGLESImageProperties)#scaleX, (self#openGLESImageProperties)#scaleY));
+            ignore ((!imageProcessor)#colorMask ((Obj.magic gl), (self#openGLESImageProperties)#redf, (self#openGLESImageProperties)#greenf, (self#openGLESImageProperties)#bluef, (self#openGLESImageProperties)#alphaf));
             ignore ((outer_self#openGLESImageTranslate)#translate2 ((Obj.magic gl), (Obj.magic outer_self)));
             ignore ((self#regionRectangleVertexFloatBuffer)#put ((self#regionRectangleFloatArray)));
             ignore ((self#glUtil)#position ((self#regionRectangleVertexFloatBuffer), 0));

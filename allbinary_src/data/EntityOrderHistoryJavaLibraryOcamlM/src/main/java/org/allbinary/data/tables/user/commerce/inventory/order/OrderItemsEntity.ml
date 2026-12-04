@@ -69,67 +69,67 @@ class orderItemsEntity () =
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         (try
             let basket : BasketInterface.basketInterface ref = ref ((((Obj.magic order)#getBasket ()) :> BasketInterface.basketInterface)) in ();
-            let items : Obj.t ref = ref ((Obj.repr (!basket#getIds ()))) in ();
+            let items : Obj.t ref = ref ((Obj.repr ((!basket)#getIds ()))) in ();
             let zERO_STRING : string ref = ref ((TableDataFactory.getInstance ())#zERO_STRING) in ();
             let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             let inventoryEntity : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
-            let itemsArray : Obj.t array ref = ref (((Obj.magic !items)#toArray ())) in ();
-            let itemsSize : int ref = ref ((Array.length !itemsArray)) in ();
+            let itemsArray : Obj.t array ref = ref (((Obj.magic (!items))#toArray ())) in ();
+            let itemsSize : int ref = ref ((Array.length (!itemsArray))) in ();
             for i = 0 to !itemsSize - 1 do
                 let item : string ref = ref ((Obj.magic !itemsArray.(i))) in ();
-                let itemInterface : ItemInterface.itemInterface ref = ref (((!inventoryEntity#getItem (!item)) :> ItemInterface.itemInterface)) in ();
+                let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntity)#getItem (!item)) :> ItemInterface.itemInterface)) in ();
                 vector := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-                ignore (!vector#add (((new OrderItemIdGenerator.orderItemIdGenerator ())#getNext ())));
-                ignore (!vector#add (((Obj.magic order)#getId ())));
-                ignore (!vector#add ((TableDataFactory.getInstance ())#iNTEGER_MAX_VALUE_STRING));
-                ignore (!vector#add (userName));
-                ignore (!vector#add (((Obj.magic order)#getStoreName ())));
-                ignore (!vector#add ((!itemInterface#getId ())));
-                ignore (!vector#add ((java_string_of (Obj.repr (!basket#getNumberOf (!item))))));
-                ignore (!vector#add ((!itemInterface#getNewOrUsed ())));
-                ignore (!vector#add ((!itemInterface#getSummary ())));
-                ignore (!vector#add ((!itemInterface#getDistributor ())));
-                ignore (!vector#add ((!itemInterface#getIdUsedByDistributor ())));
-                ignore (!vector#add ((!itemInterface#getProducedBy ())));
-                ignore (!vector#add ((!itemInterface#getProductionDate ())));
-                ignore (!vector#add ((!itemInterface#getStartProductionDate ())));
-                ignore (!vector#add ((!itemInterface#getDescription ())));
-                ignore (!vector#add ((!itemInterface#getKeywords ())));
-                ignore (!vector#add ((!itemInterface#getCategory ())));
-                ignore (!vector#add ((!itemInterface#getType ())));
-                ignore (!vector#add ((!itemInterface#getSmallImage ())));
-                ignore (!vector#add ((!itemInterface#getMediumImage ())));
-                ignore (!vector#add ((!itemInterface#getLargeImage ())));
-                ignore (!vector#add ((!itemInterface#getWeight ())));
-                ignore (!vector#add ((java_string_of (Obj.repr (!itemInterface#getPrice ())))));
-                ignore (!vector#add ((!itemInterface#getComment ())));
-                ignore (!vector#add ((!itemInterface#getCustoms ())));
-                ignore (!vector#add ((!itemInterface#getDownloads ())));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!eMPTY_STRING));
-                ignore (!vector#add (!zERO_STRING));
-                ignore (!vector#add (!zERO_STRING));
-                ignore (!vector#add (!zERO_STRING));
-                ignore (!vector#add (!zERO_STRING));
+                ignore ((!vector)#add (((new OrderItemIdGenerator.orderItemIdGenerator ())#getNext ())));
+                ignore ((!vector)#add (((Obj.magic order)#getId ())));
+                ignore ((!vector)#add ((TableDataFactory.getInstance ())#iNTEGER_MAX_VALUE_STRING));
+                ignore ((!vector)#add (userName));
+                ignore ((!vector)#add (((Obj.magic order)#getStoreName ())));
+                ignore ((!vector)#add (((!itemInterface)#getId ())));
+                ignore ((!vector)#add ((java_string_of (Obj.repr ((!basket)#getNumberOf (!item))))));
+                ignore ((!vector)#add (((!itemInterface)#getNewOrUsed ())));
+                ignore ((!vector)#add (((!itemInterface)#getSummary ())));
+                ignore ((!vector)#add (((!itemInterface)#getDistributor ())));
+                ignore ((!vector)#add (((!itemInterface)#getIdUsedByDistributor ())));
+                ignore ((!vector)#add (((!itemInterface)#getProducedBy ())));
+                ignore ((!vector)#add (((!itemInterface)#getProductionDate ())));
+                ignore ((!vector)#add (((!itemInterface)#getStartProductionDate ())));
+                ignore ((!vector)#add (((!itemInterface)#getDescription ())));
+                ignore ((!vector)#add (((!itemInterface)#getKeywords ())));
+                ignore ((!vector)#add (((!itemInterface)#getCategory ())));
+                ignore ((!vector)#add (((!itemInterface)#getType ())));
+                ignore ((!vector)#add (((!itemInterface)#getSmallImage ())));
+                ignore ((!vector)#add (((!itemInterface)#getMediumImage ())));
+                ignore ((!vector)#add (((!itemInterface)#getLargeImage ())));
+                ignore ((!vector)#add (((!itemInterface)#getWeight ())));
+                ignore ((!vector)#add ((java_string_of (Obj.repr ((!itemInterface)#getPrice ())))));
+                ignore ((!vector)#add (((!itemInterface)#getComment ())));
+                ignore ((!vector)#add (((!itemInterface)#getCustoms ())));
+                ignore ((!vector)#add (((!itemInterface)#getDownloads ())));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!eMPTY_STRING));
+                ignore ((!vector)#add (!zERO_STRING));
+                ignore ((!vector)#add (!zERO_STRING));
+                ignore ((!vector)#add (!zERO_STRING));
+                ignore ((!vector)#add (!zERO_STRING));
                 (self#insert_j1 (!vector))
             done;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Command Success Added: " ^ java_string_of (Obj.repr (((Obj.magic !items)#size ())))), (Obj.magic self), iNSERT))
+                ignore ((Obj.magic logUtil)#putF (("Command Success Added: " ^ java_string_of (Obj.repr (((Obj.magic (!items))#size ())))), (Obj.magic self), iNSERT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (("Command Failed: " ^ (java_string_of (Obj.repr !vector))), (Obj.magic self), iNSERT, e))
+                ignore ((Obj.magic logUtil)#put (("Command Failed: " ^ (java_string_of (Obj.repr (!vector)))), (Obj.magic self), iNSERT, e))
             end
         end)
         end [@@warning "-7-20"]
@@ -140,11 +140,11 @@ class orderItemsEntity () =
         (try
             let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             let updateHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!whereHashMap#put ((OrderData.get_iD ()), orderId));
-            ignore (!whereHashMap#put ((ShippingMethodData.get_gROUP ()), groupId));
-            ignore (!updateHashMap#put ((OrderHistoryData.get_sTATUS ()), status));
+            ignore ((!whereHashMap)#put ((OrderData.get_iD ()), orderId));
+            ignore ((!whereHashMap)#put ((ShippingMethodData.get_gROUP ()), groupId));
+            ignore ((!updateHashMap)#put ((OrderHistoryData.get_sTATUS ()), status));
             ignore (super#updateWhere_j2 (!whereHashMap, !updateHashMap))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "setStatus", e))
             end
@@ -157,15 +157,15 @@ class orderItemsEntity () =
         begin
         (try
             let itemStatusVector : BasicArrayList.basicArrayList ref = ref (((super#getColumnWhere ((OrderHistoryData.get_sTATUS ()), (OrderData.get_iD ()), orderId)) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!itemStatusVector#size ())) in ();
+            let size : int ref = ref (((!itemStatusVector)#size ())) in ();
             for index = 0 to !size - 1 do
-                let status : string ref = ref ((Obj.magic (!itemStatusVector#get (index)))) in ();
-                if ((String.compare !status ((OrderHistoryData.get_sHIPPED ()))) != 0) then begin
+                let status : string ref = ref ((Obj.magic ((!itemStatusVector)#get (index)))) in ();
+                if ((String.compare (!status) ((OrderHistoryData.get_sHIPPED ()))) != 0) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             done;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "isEverythingShipped", e))
             end;
@@ -181,31 +181,31 @@ class orderItemsEntity () =
         (try
             let basketReview : BasketReview.basketReview ref = ref (((new BasketReview.basketReview ()) :> BasketReview.basketReview)) in ();
             let keyValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-            ignore (!keyValues#put ((OrderData.get_iD ()), orderId));
+            ignore ((!keyValues)#put ((OrderData.get_iD ()), orderId));
             let items : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keyValues)) :> BasicArrayList.basicArrayList)) in ();
             let entryData : EntryData.entryData ref = ref (((EntryData.getInstance ()) :> EntryData.entryData)) in ();
-            if ((!items != (Obj.magic 0)) && ((!items#size ()) > 0)) then begin
+            if ((!items != (Obj.magic 0)) && (((!items)#size ()) > 0)) then begin
                 let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-                let itemsArray : Obj.t array ref = ref ((!items#toArray ())) in ();
-                let itemsSize : int ref = ref ((Array.length !itemsArray)) in ();
+                let itemsArray : Obj.t array ref = ref (((!items)#toArray ())) in ();
+                let itemsSize : int ref = ref ((Array.length (!itemsArray))) in ();
                 for i = 0 to !itemsSize - 1 do
                     let itemHashMap : java_hash_map ref = ref (((Obj.magic !itemsArray.(i)) :> java_hash_map)) in ();
-                    ignore (!itemHashMap#put (basicItemData#iNBASKETS, !eMPTY_STRING));
-                    ignore (!itemHashMap#put (!entryData#eNABLE, !eMPTY_STRING));
-                    ignore (!itemHashMap#put (!entryData#tIMECREATED, !eMPTY_STRING));
-                    ignore (!itemHashMap#put (!entryData#lASTMODIFIED, !eMPTY_STRING));
-                    ignore (!itemHashMap#put (basicItemData#gROUPS, !eMPTY_STRING));
-                    ignore (!itemHashMap#put (basicItemData#oPTIONS, !eMPTY_STRING));
-                    ignore (!itemHashMap#put (basicItemData#pERMISSIONS, !eMPTY_STRING));
-                    ignore (!itemHashMap#put (basicItemData#sPECIALS, !eMPTY_STRING));
-                    let item : Item.item ref = ref (((new Item.item (!itemHashMap)) :> Item.item)) in ();
-                    ignore (!basketReview#addItem (!item))
+                    ignore ((!itemHashMap)#put (basicItemData#iNBASKETS, !eMPTY_STRING));
+                    ignore ((!itemHashMap)#put ((!entryData)#eNABLE, !eMPTY_STRING));
+                    ignore ((!itemHashMap)#put ((!entryData)#tIMECREATED, !eMPTY_STRING));
+                    ignore ((!itemHashMap)#put ((!entryData)#lASTMODIFIED, !eMPTY_STRING));
+                    ignore ((!itemHashMap)#put (basicItemData#gROUPS, !eMPTY_STRING));
+                    ignore ((!itemHashMap)#put (basicItemData#oPTIONS, !eMPTY_STRING));
+                    ignore ((!itemHashMap)#put (basicItemData#pERMISSIONS, !eMPTY_STRING));
+                    ignore ((!itemHashMap)#put (basicItemData#sPECIALS, !eMPTY_STRING));
+                    let item : Item.item ref = ref (((Item.new_item_1 (!itemHashMap)) :> Item.item)) in ();
+                    ignore ((!basketReview)#addItem (!item))
                 done;
                 raise (Java_return (Obj.repr (!basketReview)))
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "getBasketReview", e))
             end;
@@ -219,99 +219,99 @@ class orderItemsEntity () =
         begin
         let entryData : EntryData.entryData ref = ref (((EntryData.getInstance ()) :> EntryData.entryData)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("CREATE TABLE "));
-        ignore (!stringBuffer#append (tableName));
-        ignore (!stringBuffer#append (" ("));
-        ignore (!stringBuffer#append (!entryData#iD));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((OrderData.get_iD ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingMethodData.get_gROUP ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((UserData.get_uSERNAME ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((StoreFrontData.getInstance ())#nAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#iD));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#nUMBER));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#nEWORUSED));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#sUMMARY));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#dISTRIBUTOR));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#iDUSEDBYDISTRIBUTOR));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#pRODUCEDBY));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#pRODUCTIONDATE));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#sTARTPRODUCTIONDATE));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#dESCRIPTION));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#kEYWORDS));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#cATEGORY));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#tYPE));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#sMALLIMAGE));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#mEDIUMIMAGE));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#lARGEIMAGE));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#wEIGHT));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#pRICE));
-        ignore (!stringBuffer#append (" VARCHAR(20) NOT NULL,"));
-        ignore (!stringBuffer#append (basicItemData#cOMMENT));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#cUSTOMS));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append (basicItemData#dOWNLOADS));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingMethodData.get_cOST ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((OrderHistoryData.get_tAX ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingAddressData.get_nAME ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingAddressData.get_sTREET ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingAddressData.get_cITY ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingAddressData.get_sTATE ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingAddressData.get_cODE ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingAddressData.get_cOUNTRY ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((ShippingMethodData.get_nAME ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!entryData#sPECIAL));
-        ignore (!stringBuffer#append (" VARCHAR(255) ,"));
-        ignore (!stringBuffer#append ((OrderHistoryData.get_sTATUS ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((OrderHistoryData.get_cANCELINFO ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((OrderHistoryData.get_cANCELTYPE ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((OrderHistoryData.get_sHIPPEDDATE ())));
-        ignore (!stringBuffer#append (" BIGINT(19) UNSIGNED ,"));
-        ignore (!stringBuffer#append ((OrderHistoryData.get_oRDERDATE ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((OrderHistoryData.get_tRANSDATE ())));
-        ignore (!stringBuffer#append (" BIGINT(19) UNSIGNED ,"));
-        ignore (!stringBuffer#append ((OrderHistoryData.get_cANCELDATE ())));
-        ignore (!stringBuffer#append (" BIGINT(19) UNSIGNED ,"));
-        ignore (!stringBuffer#append ("PRIMARY KEY("));
-        ignore (!stringBuffer#append (!entryData#iD));
-        ignore (!stringBuffer#append (") )"));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("CREATE TABLE "));
+        ignore ((!stringBuffer)#append (tableName));
+        ignore ((!stringBuffer)#append (" ("));
+        ignore ((!stringBuffer)#append ((!entryData)#iD));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((OrderData.get_iD ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingMethodData.get_gROUP ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((UserData.get_uSERNAME ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((StoreFrontData.getInstance ())#nAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#iD));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#nUMBER));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#nEWORUSED));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#sUMMARY));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#dISTRIBUTOR));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#iDUSEDBYDISTRIBUTOR));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#pRODUCEDBY));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#pRODUCTIONDATE));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#sTARTPRODUCTIONDATE));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#dESCRIPTION));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#kEYWORDS));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#cATEGORY));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#tYPE));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#sMALLIMAGE));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#mEDIUMIMAGE));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#lARGEIMAGE));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#wEIGHT));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#pRICE));
+        ignore ((!stringBuffer)#append (" VARCHAR(20) NOT NULL,"));
+        ignore ((!stringBuffer)#append (basicItemData#cOMMENT));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#cUSTOMS));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append (basicItemData#dOWNLOADS));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingMethodData.get_cOST ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((OrderHistoryData.get_tAX ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingAddressData.get_nAME ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingAddressData.get_sTREET ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingAddressData.get_cITY ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingAddressData.get_sTATE ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingAddressData.get_cODE ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingAddressData.get_cOUNTRY ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((ShippingMethodData.get_nAME ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!entryData)#sPECIAL));
+        ignore ((!stringBuffer)#append (" VARCHAR(255) ,"));
+        ignore ((!stringBuffer)#append ((OrderHistoryData.get_sTATUS ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((OrderHistoryData.get_cANCELINFO ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((OrderHistoryData.get_cANCELTYPE ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((OrderHistoryData.get_sHIPPEDDATE ())));
+        ignore ((!stringBuffer)#append (" BIGINT(19) UNSIGNED ,"));
+        ignore ((!stringBuffer)#append ((OrderHistoryData.get_oRDERDATE ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((OrderHistoryData.get_tRANSDATE ())));
+        ignore ((!stringBuffer)#append (" BIGINT(19) UNSIGNED ,"));
+        ignore ((!stringBuffer)#append ((OrderHistoryData.get_cANCELDATE ())));
+        ignore ((!stringBuffer)#append (" BIGINT(19) UNSIGNED ,"));
+        ignore ((!stringBuffer)#append ("PRIMARY KEY("));
+        ignore ((!stringBuffer)#append ((!entryData)#iD));
+        ignore ((!stringBuffer)#append (") )"));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

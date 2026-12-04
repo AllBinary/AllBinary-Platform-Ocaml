@@ -73,18 +73,18 @@ class screenCaptureImagesWorker () =
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             while (self#isRunning ()) do
-                ignore (!timeHelper#setStartTimeTNT ());
+                ignore ((!timeHelper)#setStartTimeTNT ());
                 let bufferedImage : Obj.t ref = ref ((Obj.repr (screenScavangerRobot#getScreenAsBufferedImages ()).(0))) in ();
                 let frame : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (!index))))) in ();
                 index := !index + 1;
                 ignore ((CapturedBufferedImagesCacheSingleton.getInstance ())#add ((new BufferedImageFrameCacheable.bufferedImageFrameCacheable ((Obj.magic !bufferedImage), !frame))));
                 let capturedImageEvent : CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ref = ref (((new CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ((Obj.magic self), !frame, (Obj.magic !bufferedImage))) :> CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent)) in ();
                 ignore (self#fireEvent (!capturedImageEvent));
-                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
+                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr (((!timeHelper)#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
                 (self#setRunning (false))
             done;
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end [@@warning "-7"]

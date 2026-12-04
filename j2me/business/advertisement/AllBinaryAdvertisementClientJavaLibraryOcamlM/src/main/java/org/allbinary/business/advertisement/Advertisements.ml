@@ -50,7 +50,7 @@ class advertisements () =
         if (!size > 0) then begin
             let random : int ref = ref ((myRandomFactory#getAbsoluteNextInt (!size))) in ();
             let advertisementProcessorInterface : AdvertisementProcessorInterface.advertisementProcessorInterface ref = ref (((Obj.magic pageList#objectArray.(!random)) :> AdvertisementProcessorInterface.advertisementProcessorInterface)) in ();
-            ignore (!advertisementProcessorInterface#start ())
+            ignore ((!advertisementProcessorInterface)#start ())
         end
         end
     
@@ -62,7 +62,7 @@ class advertisements () =
             if (!size > 0) then begin
                 let random : int ref = ref ((myRandomFactory#getAbsoluteNextInt (!size))) in ();
                 let advertisementProcessorInterface : AdvertisementProcessorInterface.advertisementProcessorInterface ref = ref (((Obj.magic pageList#objectArray.(!random)) :> AdvertisementProcessorInterface.advertisementProcessorInterface)) in ();
-                ignore (!advertisementProcessorInterface#process ())
+                ignore ((!advertisementProcessorInterface)#process ())
             end
         end
         end
@@ -73,7 +73,7 @@ class advertisements () =
         let index : int ref = ref ((pageList#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             let advertisementProcessorInterface : AdvertisementProcessorInterface.advertisementProcessorInterface ref = ref (((Obj.magic pageList#objectArray.(!index)) :> AdvertisementProcessorInterface.advertisementProcessorInterface)) in ();
-            ignore (!advertisementProcessorInterface#stop ())
+            ignore ((!advertisementProcessorInterface)#stop ())
         done
         end
     
@@ -92,7 +92,7 @@ class advertisements () =
         let index : int ref = ref ((bannerList#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             let advertisementProcessorInterface : AdvertisementProcessorInterface.advertisementProcessorInterface ref = ref (((Obj.magic bannerList#objectArray.(!index)) :> AdvertisementProcessorInterface.advertisementProcessorInterface)) in ();
-            ignore (!advertisementProcessorInterface#start ())
+            ignore ((!advertisementProcessorInterface)#start ())
         done
         end
     
@@ -102,7 +102,7 @@ class advertisements () =
         let index : int ref = ref ((bannerList#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             let advertisementProcessorInterface : AdvertisementProcessorInterface.advertisementProcessorInterface ref = ref (((Obj.magic bannerList#objectArray.(!index)) :> AdvertisementProcessorInterface.advertisementProcessorInterface)) in ();
-            ignore (!advertisementProcessorInterface#stop ())
+            ignore ((!advertisementProcessorInterface)#stop ())
         done
         end
     

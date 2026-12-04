@@ -25,9 +25,9 @@ class screenRelationalUtil () =
     method getScaleWHA ((aWidth : int), (_aHeight : int), (_add : int)) : float =
         begin
         let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        let last : int array ref = ref ((!displayInfoSingleton#getLast ())) in ();
-        let width : float ref = ref ((float_of_int (!last.(!displayInfoSingleton#wIDTH)))) in ();
-        let height : float ref = ref ((float_of_int (!last.(!displayInfoSingleton#hEIGHT)))) in ();
+        let last : int array ref = ref (((!displayInfoSingleton)#getLast ())) in ();
+        let width : float ref = ref ((float_of_int (!last.((!displayInfoSingleton)#wIDTH)))) in ();
+        let height : float ref = ref ((float_of_int (!last.((!displayInfoSingleton)#hEIGHT)))) in ();
         let largestSize : float ref = ref (!width) in ();
         if (!largestSize < !height) then begin
             largestSize := !height

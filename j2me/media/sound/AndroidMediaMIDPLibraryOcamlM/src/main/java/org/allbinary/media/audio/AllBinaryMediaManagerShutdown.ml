@@ -36,7 +36,7 @@ let () = java_register_static "AllBinaryMediaManagerShutdown.get_instance" (fun 
 let shutdown : 'any1. 'any1 -> unit = fun (_soundsFactoryInterface) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !logUtil)#putF ("No Media Shutdown for Android Process", instance, "shutdown"))
+        ignore ((Obj.magic (!logUtil))#putF ("No Media Shutdown for Android Process", instance, "shutdown"))
         end [@@warning "-20"]
 let () = java_register_static "AllBinaryMediaManagerShutdown.shutdown" (fun arguments -> Obj.repr (shutdown (Obj.obj arguments)))
 

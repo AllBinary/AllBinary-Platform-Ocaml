@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonLabels *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class playerGameInput ((gameKeyEventList : BasicArrayList.basicArrayList), (removalGameKeyEventList : BasicArrayList.basicArrayList), (playerInputId_arg : int)) =
+class playerGameInput ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (removalGameKeyEventList_arg : BasicArrayList.basicArrayList), (playerInputId_arg : int)) =
   object (self)
-    inherit GameInput.gameInput (gameKeyEventList, removalGameKeyEventList)
+    inherit GameInput.gameInput (gameKeyEventList_arg, removalGameKeyEventList_arg)
     val mutable gameInputStrings : GameInputStrings.gameInputStrings = (Obj.magic 0)
     method gameInputStrings = gameInputStrings
     method set_gameInputStrings value' = gameInputStrings <- value'

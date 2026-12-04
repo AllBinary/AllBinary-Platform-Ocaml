@@ -84,13 +84,13 @@ class basicWorkFlow () =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!values#add (workFlowName));
-        ignore (!values#add (storeName));
-        ignore (!values#add ((XmlDocumentHelper.toString ((Obj.magic workFlowDoc)))));
+        ignore ((!values)#add (workFlowName));
+        ignore ((!values)#add (storeName));
+        ignore ((!values)#add ((XmlDocumentHelper.toString ((Obj.magic workFlowDoc)))));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
-        ignore (!values#add (!time));
-        ignore (!values#add (!time));
+        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        ignore ((!values)#add (!time));
+        ignore ((!values)#add (!time));
         (Obj.magic (!values))
         end
     
@@ -98,12 +98,12 @@ class basicWorkFlow () =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((WorkFlowData.getInstance ())#nAME, workFlowName));
-        ignore (!hashMap#put ((StoreFrontData.getInstance ())#nAME, storeName));
-        ignore (!hashMap#put ((WorkFlowData.getInstance ())#dATA, (XmlDocumentHelper.toString ((Obj.magic workFlowDoc)))));
+        ignore ((!hashMap)#put ((WorkFlowData.getInstance ())#nAME, workFlowName));
+        ignore ((!hashMap)#put ((StoreFrontData.getInstance ())#nAME, storeName));
+        ignore ((!hashMap)#put ((WorkFlowData.getInstance ())#dATA, (XmlDocumentHelper.toString ((Obj.magic workFlowDoc)))));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
-        ignore (!hashMap#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
+        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        ignore ((!hashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!hashMap :> java_hash_map)
         end
     
@@ -113,17 +113,17 @@ class basicWorkFlow () =
         begin
         (try
             let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-            let keySet : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
+            let keySet : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((WorkFlowData.getInstance ())#wORKFLOW)))) in ();
-            let nameArray : Obj.t array ref = ref (((Obj.magic !keySet)#toArray ())) in ();
-            let size : int ref = ref ((Array.length !nameArray)) in ();
+            let nameArray : Obj.t array ref = ref (((Obj.magic (!keySet))#toArray ())) in ();
+            let size : int ref = ref ((Array.length (!nameArray))) in ();
             for index = 0 to !size - 1 do
                 let name : string ref = ref ((Obj.magic !nameArray.(index))) in ();
-                let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
-                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
+                let value : string ref = ref ((Obj.magic ((!hashMap)#get (!name)))) in ();
+                ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
             done;
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlNode()", e))
             end;
@@ -136,7 +136,7 @@ class basicWorkFlow () =
         begin
         (try
             (Obj.magic ((Obj.magic workFlowDoc)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlDoc()", e))
             end;
@@ -153,7 +153,7 @@ class basicWorkFlow () =
                 returnBoolean := false
             end;
             !returnBoolean
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), commonStrings#iS_VALID, e))
             end;
@@ -167,10 +167,10 @@ class basicWorkFlow () =
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if (workFlowName = (Obj.magic 0)) then begin
-                ignore (!stringBuffer#append ("No WorkFlow name specified."))
+                ignore ((!stringBuffer)#append ("No WorkFlow name specified."))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -205,20 +205,34 @@ class basicWorkFlow () =
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_basicWorkFlow_2 (jself : Obj.t) ((hashMap : java_hash_map), pageContext) : unit =
+  let self : basicWorkFlow = Obj.magic jself in
+        let weblisketSession : WeblisketSession.weblisketSession ref = ref (((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext)) :> WeblisketSession.weblisketSession)) in ();
+        self#set_storeName (((!weblisketSession)#getStoreName ()));
+        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_PageContext (pageContext))#toHashMap ()) :> java_hash_map)) in ();
+        self#set_workFlowName ((Obj.magic ((!requestHashMap)#get ((WorkFlowData.getInstance ())#nAME))));
+        self#set_workFlowDoc ((DomDocumentHelper.create_j1_String ((Obj.magic ((!requestHashMap)#get ((WorkFlowData.getInstance ())#dATA))))));
+  ignore self [@@warning "-26-27"]
+let jinit_basicWorkFlow_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : basicWorkFlow = Obj.magic jself in
+        self#set_workFlowName ((Obj.magic (hashMap#get ((WorkFlowData.getInstance ())#nAME))));
+        self#set_storeName ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME))));
+        self#set_workFlowDoc ((DomDocumentHelper.create_j1_String ((Obj.magic (hashMap#get ((WorkFlowData.getInstance ())#dATA))))));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "BasicWorkFlow" (fun arguments -> Obj.repr (new basicWorkFlow (Obj.obj arguments)))
 let rec new_basicWorkFlow_2 ((hashMap : java_hash_map), pageContext) =
   let self = new basicWorkFlow () in
-        let weblisketSession : WeblisketSession.weblisketSession ref = ref (((new WeblisketSession.weblisketSession (hashMap, pageContext)) :> WeblisketSession.weblisketSession)) in ();
-        self#set_storeName ((!weblisketSession#getStoreName ()));
-        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (pageContext))#toHashMap ()) :> java_hash_map)) in ();
-        self#set_workFlowName ((Obj.magic (!requestHashMap#get ((WorkFlowData.getInstance ())#nAME))));
-        self#set_workFlowDoc ((DomDocumentHelper.create_j1 ((Obj.magic (!requestHashMap#get ((WorkFlowData.getInstance ())#dATA))))));
+        let weblisketSession : WeblisketSession.weblisketSession ref = ref (((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext)) :> WeblisketSession.weblisketSession)) in ();
+        self#set_storeName (((!weblisketSession)#getStoreName ()));
+        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_PageContext (pageContext))#toHashMap ()) :> java_hash_map)) in ();
+        self#set_workFlowName ((Obj.magic ((!requestHashMap)#get ((WorkFlowData.getInstance ())#nAME))));
+        self#set_workFlowDoc ((DomDocumentHelper.create_j1_String ((Obj.magic ((!requestHashMap)#get ((WorkFlowData.getInstance ())#dATA))))));
   self
 and new_basicWorkFlow_1 ((hashMap : java_hash_map)) =
   let self = new basicWorkFlow () in
         self#set_workFlowName ((Obj.magic (hashMap#get ((WorkFlowData.getInstance ())#nAME))));
         self#set_storeName ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME))));
-        self#set_workFlowDoc ((DomDocumentHelper.create_j1 ((Obj.magic (hashMap#get ((WorkFlowData.getInstance ())#dATA))))));
+        self#set_workFlowDoc ((DomDocumentHelper.create_j1_String ((Obj.magic (hashMap#get ((WorkFlowData.getInstance ())#dATA))))));
   self
 let () = java_register_constructor "BasicWorkFlow:2" (fun arguments -> Obj.repr (new_basicWorkFlow_2 (Obj.obj arguments)))
 let () = java_register_constructor "BasicWorkFlow:1" (fun arguments -> Obj.repr (new_basicWorkFlow_1 (Obj.obj arguments)))

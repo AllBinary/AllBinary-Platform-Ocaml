@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 let nAME : string = "allMotionRectangles_"
 let get_nAME () = nAME
 let () = java_register_static "AllMotionRectangles.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
-class allMotionRectangles ((imageComparisonResult : ImageComparisonResult.imageComparisonResult)) =
+class allMotionRectangles ((imageComparisonResult_arg : ImageComparisonResult.imageComparisonResult)) =
   object (self)
-    inherit MotionRectangles.motionRectangles (nAME, imageComparisonResult)
+    inherit MotionRectangles.motionRectangles (nAME, imageComparisonResult_arg)
     
     
 
@@ -36,9 +36,9 @@ class allMotionRectangles ((imageComparisonResult : ImageComparisonResult.imageC
         let imageComparisonInfo = Obj.repr imageComparisonInfo in
         begin
         let vector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic imageComparisonInfo)#getNonMatchingPixelVector ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let pixelDelta : PixelDelta.pixelDelta ref = ref (((Obj.magic (!vector#get (index))) :> PixelDelta.pixelDelta)) in ();
+            let pixelDelta : PixelDelta.pixelDelta ref = ref (((Obj.magic ((!vector)#get (index))) :> PixelDelta.pixelDelta)) in ();
             (self#addPixelDeltaToAMotionRectangle (!pixelDelta))
         done
         end [@@warning "-7-20"]
@@ -49,19 +49,19 @@ class allMotionRectangles ((imageComparisonResult : ImageComparisonResult.imageC
         try
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((self#getVector ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic (!vector#get (index))))) in ();
+            let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic ((!vector)#get (index))))) in ();
             if (self#shouldPixelDeltaPartOfMotionRectangle ((Obj.magic !motionRectangle), (Obj.magic pixelDelta))) then begin
-                let newWidth : int ref = ref (((((Obj.magic pixelDelta)#getPoint ())#getX ()) - ((Obj.magic !motionRectangle)#getRectangle ())#x)) in ();
-                let newHeight : int ref = ref (((((Obj.magic pixelDelta)#getPoint ())#getY ()) - ((Obj.magic !motionRectangle)#getRectangle ())#y)) in ();
-                if (!newWidth < ((Obj.magic !motionRectangle)#getRectangle ())#width) then begin
-                    newWidth := ((Obj.magic !motionRectangle)#getRectangle ())#width
+                let newWidth : int ref = ref (((((Obj.magic pixelDelta)#getPoint ())#getX ()) - ((Obj.magic (!motionRectangle))#getRectangle ())#x)) in ();
+                let newHeight : int ref = ref (((((Obj.magic pixelDelta)#getPoint ())#getY ()) - ((Obj.magic (!motionRectangle))#getRectangle ())#y)) in ();
+                if (!newWidth < ((Obj.magic (!motionRectangle))#getRectangle ())#width) then begin
+                    newWidth := ((Obj.magic (!motionRectangle))#getRectangle ())#width
                 end;
-                if (!newHeight < ((Obj.magic !motionRectangle)#getRectangle ())#height) then begin
-                    newHeight := ((Obj.magic !motionRectangle)#getRectangle ())#height
+                if (!newHeight < ((Obj.magic (!motionRectangle))#getRectangle ())#height) then begin
+                    newHeight := ((Obj.magic (!motionRectangle))#getRectangle ())#height
                 end;
-                ignore (((Obj.magic !motionRectangle)#getRectangle ())#setSize (!newWidth, !newHeight));
+                ignore (((Obj.magic (!motionRectangle))#getRectangle ())#setSize (!newWidth, !newHeight));
                 raise (Java_return (Obj.repr (true)))
             end
         done;
@@ -76,7 +76,7 @@ class allMotionRectangles ((imageComparisonResult : ImageComparisonResult.imageC
         if (not (self#addPixelDeltaToExistingMotionRectangle ((Obj.magic pixelDelta)))) then begin
             let newRectangle : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "Rectangle" (Obj.repr ((((Obj.magic pixelDelta)#getPoint ())#getX ()), (((Obj.magic pixelDelta)#getPoint ())#getY ()), 1, 1)))))) in ();
             let motionRectangle : Obj.t ref = ref ((Obj.repr (new MotionRectangle.motionRectangle ((Obj.magic !newRectangle))))) in ();
-            ignore (((Obj.magic !motionRectangle)#getPixelDeltaVector ())#add ((Obj.magic pixelDelta)));
+            ignore (((Obj.magic (!motionRectangle))#getPixelDeltaVector ())#add ((Obj.magic pixelDelta)));
             ignore ((self#getVector ())#add ((Obj.magic !motionRectangle)))
         end
         end [@@warning "-7-20"]
@@ -122,7 +122,7 @@ class allMotionRectangles ((imageComparisonResult : ImageComparisonResult.imageC
       begin
         ();
         (* super(...) is the inherit clause *) ();
-        (self#createMotionRectangles (imageComparisonResult))
+        (self#createMotionRectangles (imageComparisonResult_arg))
       end
   end
 let () = java_register_constructor "AllMotionRectangles" (fun arguments -> Obj.repr (new allMotionRectangles (Obj.obj arguments)))

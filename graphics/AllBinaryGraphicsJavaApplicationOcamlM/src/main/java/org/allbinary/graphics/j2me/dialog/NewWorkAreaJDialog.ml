@@ -60,11 +60,11 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
             if (!newName = (Obj.magic 0)) then begin
                 raise (Failure ("No Name"))
             end;
-            let workAreaJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "WorkAreaJPanel" (Obj.repr (!newName, (Obj.magic dimension), !canvasWidth, !canvasHeight)))))) in ();
-            ignore ((Obj.magic !workAreaJPanel)#setLayout ((new GridLayout.gridLayout (1, 1))));
+            let workAreaJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "WorkAreaJPanel:4" (Obj.repr (!newName, (Obj.magic dimension), (!canvasWidth), (!canvasHeight))))))) in ();
+            ignore ((Obj.magic (!workAreaJPanel))#setLayout ((new GridLayout.gridLayout (1, 1))));
             ignore ((Obj.magic parent)#add ((Obj.magic (Obj.magic !workAreaJPanel))));
             ignore (self#dispose ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -109,7 +109,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
             nameJTextField <- Obj.repr ((new JTextField.jTextField (newName)));
             dimension <- Obj.repr (dimension_arg);
             let submitButton : Obj.t ref = ref ((Obj.repr (new JButton.jButton ("Ok")))) in ();
-            ignore ((Obj.magic !submitButton)#addActionListener ((let outer_self = self in object (self)
+            ignore ((Obj.magic (!submitButton))#addActionListener ((let outer_self = self in object (self)
                 inherit ActionListener.actionListener () as super
                 
 
@@ -117,7 +117,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
                     begin
                     (try
                         (outer_self#disposeNewDialog ())
-                    with e -> begin
+                    with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                         ()
                     end)
                     end [@@warning "-20"]
@@ -134,7 +134,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
             ignore ((self#getContentPane ())#add ((Obj.magic ySizeJTextField)));
             ignore ((self#getContentPane ())#add ((Obj.magic !submitButton)));
             ignore (self#show ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
       end
@@ -145,7 +145,7 @@ let main ((_args : string array)) : unit =
         begin
         (try
             ignore ((new newWorkAreaJDialog ((Obj.obj (java_new "MyFrame" (Obj.repr ()))), true, (new Dimension.dimension (100, 100)), "testing"))#show ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ()
         end)
         end

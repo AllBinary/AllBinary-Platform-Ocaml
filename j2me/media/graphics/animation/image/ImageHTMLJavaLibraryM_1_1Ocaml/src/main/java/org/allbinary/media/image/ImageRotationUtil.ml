@@ -35,9 +35,9 @@ class imageRotationUtil () =
         begin
         if ((Obj.magic image)#isMutable ()) then begin
             let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
-            let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic !htmlImage)#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
-            ignore ((Obj.magic !canvasSurface)#translate ((((Obj.magic originalImage)#getWidth ()) / 2), (((Obj.magic originalImage)#getHeight ()) / 2)));
+            let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!htmlImage))#getImage ())))) in ();
+            let canvasSurface : Obj.t ref = ref ((Obj.repr ((Obj.magic (!htmlImage))#getCanvasSurface ((Obj.magic !canvasImage))))) in ();
+            ignore ((Obj.magic (!canvasSurface))#translate ((((Obj.magic originalImage)#getWidth ()) / 2), (((Obj.magic originalImage)#getHeight ()) / 2)));
             let image2 : Obj.t ref = ref ((Obj.repr (self#rotateImageCanvasSurface ((Obj.magic originalImage), (Obj.magic image), (Obj.magic !canvasSurface), totalAngle)))) in ();
             (self#drawImage ((Obj.magic originalImage), (Obj.magic image), (Obj.magic !canvasSurface)));
             raise (Java_return (Obj.repr ((Obj.magic !image2))))
@@ -72,7 +72,7 @@ class imageRotationUtil () =
         try
         begin
         if ((Obj.magic image)#isMutable ()) then begin
-            ignore ((Obj.magic canvasSurface)#rotate ((java_to_float (Obj.repr (((totalAngle) *. Float.pi /. 180.0))))));
+            ignore ((Obj.magic canvasSurface)#rotate (((totalAngle) *. Float.pi /. 180.0)));
             raise (Java_return (Obj.repr ((Obj.magic image))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))
@@ -88,10 +88,10 @@ class imageRotationUtil () =
         let originalPlayNImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if ((Obj.magic originalImage)#isMutable ()) then begin
             let originalHTMLImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-            originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic !originalHTMLImage)#getImage ())))
+            originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic (!originalHTMLImage))#getImage ())))
         end else begin
             let originalHTMLImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-            originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic !originalHTMLImage)#getImage ())))
+            originalPlayNImage := Obj.repr ((Obj.magic ((Obj.magic (!originalHTMLImage))#getImage ())))
         end;
         ignore ((Obj.magic canvasSurface)#drawImage ((Obj.magic !originalPlayNImage), ((- ((Obj.magic originalImage)#getWidth ())) / 2), ((- ((Obj.magic originalImage)#getHeight ())) / 2)))
         end [@@warning "-20"]

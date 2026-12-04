@@ -49,11 +49,11 @@ class androidMediaPlayerWrapperListener ((androidMediaPlayerWrapper_arg : Androi
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
             androidMediaPlayerWrapper <- androidMediaPlayerWrapper_arg;
             let mediaPlayer : Obj.t ref = ref ((Obj.repr (androidMediaPlayerWrapper_arg#getMediaPlayer ()))) in ();
-            ignore ((Obj.magic !mediaPlayer)#setOnCompletionListener ((Obj.magic mOnCompletionListener)));
-            ignore ((Obj.magic !mediaPlayer)#setOnBufferingUpdateListener ((Obj.magic mOnBufferingUpdateListener)));
-            ignore ((Obj.magic !mediaPlayer)#setOnPreparedListener ((Obj.magic mOnPreparedListener)));
-            ignore ((Obj.magic !mediaPlayer)#setOnErrorListener ((Obj.magic mOnErrorListener)))
-        with e -> begin
+            ignore ((Obj.magic (!mediaPlayer))#setOnCompletionListener ((Obj.magic mOnCompletionListener)));
+            ignore ((Obj.magic (!mediaPlayer))#setOnBufferingUpdateListener ((Obj.magic mOnBufferingUpdateListener)));
+            ignore ((Obj.magic (!mediaPlayer))#setOnPreparedListener ((Obj.magic mOnPreparedListener)));
+            ignore ((Obj.magic (!mediaPlayer))#setOnErrorListener ((Obj.magic mOnErrorListener)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end

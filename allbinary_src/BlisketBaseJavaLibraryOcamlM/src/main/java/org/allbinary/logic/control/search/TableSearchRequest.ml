@@ -88,7 +88,7 @@ class tableSearchRequest ((keywords_arg : string), (searchParams_arg : SearchPar
 
     method getXslFile () : string =
         begin
-        let path : string ref = ref ((java_string_of (Obj.repr (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH))) ^ xslFile)) in ();
+        let path : string ref = ref ((((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH))) ^ xslFile)) in ();
         !path
         end
     

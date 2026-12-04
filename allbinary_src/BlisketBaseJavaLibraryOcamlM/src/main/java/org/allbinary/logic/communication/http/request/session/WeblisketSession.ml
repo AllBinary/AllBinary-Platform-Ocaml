@@ -83,7 +83,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
     method setRole : 'any1. 'any1 -> unit = fun (aRole) ->
         let aRole = Obj.repr aRole in
         begin
-        ignore ((Obj.magic session)#setAttribute ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))), (Obj.magic aRole)))
+        ignore ((Obj.magic session)#setAttribute ((UserRoleData.get_nAME ()), (Obj.magic aRole)))
         end [@@warning "-20"]
     
 
@@ -156,9 +156,9 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
     method getRole : 'return. unit -> 'return = fun () ->
         try
         begin
-        let userRole : UserRole.userRole ref = ref (((Obj.magic ((Obj.magic session)#getAttribute ((java_string_of (Obj.repr (UserRoleData.get_nAME ())))))) :> UserRole.userRole)) in ();
+        let userRole : UserRole.userRole ref = ref (((Obj.magic ((Obj.magic session)#getAttribute ((UserRoleData.get_nAME ())))) :> UserRole.userRole)) in ();
         if (!userRole != (Obj.magic 0)) then begin
-            raise (Java_return (Obj.repr ((UserRoleB.getRole (((!userRole#getBasicUserRole ())#getRole ()))))))
+            raise (Java_return (Obj.repr ((UserRoleB.getRole ((((!userRole)#getBasicUserRole ())#getRole ()))))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))
         end
@@ -170,7 +170,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         try
         begin
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance ((self#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let basketName : string ref = ref ((!storeFrontInterface#getBasketName ())) in ();
+        let basketName : string ref = ref (((!storeFrontInterface)#getBasketName ())) in ();
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!basketName))) then begin
             let orderInterface : OrderInterface.orderInterface ref = ref (((Obj.magic ((Obj.magic session)#getAttribute (!basketName))) :> OrderInterface.orderInterface)) in ();
             if (!orderInterface == (Obj.magic 0)) then begin
@@ -195,7 +195,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         begin
         ignore ((Obj.magic session)#removeAttribute ((WeblisketSessionData.get_aUTHENTICATED ())));
         ignore ((Obj.magic session)#removeAttribute ((WeblisketSessionData.get_tIMEOUT ())));
-        ignore ((Obj.magic session)#removeAttribute ((java_string_of (Obj.repr (UserRoleData.get_nAME ())))));
+        ignore ((Obj.magic session)#removeAttribute ((UserRoleData.get_nAME ())));
         ignore ((Obj.magic session)#removeAttribute ((UserData.get_uSERNAME ())))
         end
     
@@ -215,7 +215,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
     method removeBasket () : unit =
         begin
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance ((self#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let basketName : string ref = ref ((!storeFrontInterface#getBasketName ())) in ();
+        let basketName : string ref = ref (((!storeFrontInterface)#getBasketName ())) in ();
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!basketName))) then begin
             ignore ((Obj.magic session)#removeAttribute (!basketName))
         end
@@ -227,13 +227,21 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         ();
         let propertiesHashMap : java_hash_map ref = ref ((hashMap :> java_hash_map)) in ();
         let request : Obj.t ref = ref ((Obj.repr httpServletRequest)) in ();
-        session <- Obj.repr (((Obj.magic !request)#getSession (true)));
+        session <- Obj.repr (((Obj.magic (!request))#getSession (true)));
         if ((self#getStoreName ()) == (Obj.magic 0)) then begin
-            (self#setStoreName ((Obj.magic (!propertiesHashMap#get ((StoreFrontData.getInstance ())#nAME)))))
+            (self#setStoreName ((Obj.magic ((!propertiesHashMap)#get ((StoreFrontData.getInstance ())#nAME)))))
         end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "WeblisketSession" (fun arguments -> Obj.repr (new weblisketSession (Obj.obj arguments)))
+let new_weblisketSession_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) =
+  let self = new weblisketSession (Obj.magic (hashMap, (Obj.magic (pageContext#getRequest ())))) in
+  self [@@warning "-26-27"]
+let () = java_register_constructor "WeblisketSession:2_HashMap_PageContext" (fun arguments -> Obj.repr (new_weblisketSession_2_HashMap_PageContext (Obj.obj arguments)))
+let jsuper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) = (hashMap, (Obj.magic (pageContext#getRequest ()))) [@@warning "-27-32"]
+let jinit_weblisketSession_2_HashMap_PageContext (jself : Obj.t) ((hashMap : java_hash_map), pageContext) : unit =
+  let self : weblisketSession = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 
 

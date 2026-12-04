@@ -28,6 +28,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
+let jskip_genericProfileAction : bool ref = ref false
 class genericProfileAction ((name_arg : string)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -61,8 +62,8 @@ class genericProfileAction ((name_arg : string)) =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((GenericProfileActionData.get_nAME ()), name));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
+        ignore ((!hashMap)#put ((GenericProfileActionData.get_nAME ()), name));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end
     
@@ -71,7 +72,7 @@ class genericProfileAction ((name_arg : string)) =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (GenericProfileActionData.get_nAME ()), (self#toHashMap ()))))) in ();
-        ignore ((Obj.magic !node)#appendChild (((self#getGenericProfileActionScript ())#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild (((self#getGenericProfileActionScript ())#toXmlNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
     
@@ -90,16 +91,41 @@ class genericProfileAction ((name_arg : string)) =
 
     initializer
       begin
+        let jskip = !jskip_genericProfileAction in jskip_genericProfileAction := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         genericProfileActionScript <- (Obj.repr (Obj.magic 0));
         genericProfileActionJPanel <- (Obj.repr (Obj.magic 0));
         ();
+        if not jskip then begin ();
         name <- name_arg;
         (self#setGenericProfileActionScript ((Obj.obj (java_new "GenericProfileActionScript" (Obj.repr ((Obj.magic genericProfileActionJPanel)))))))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_genericProfileAction_2 (jself : Obj.t) (_genericProfileActionJPanel_arg, node) : unit =
+  let self : genericProfileAction = Obj.magic jself in
+        let actionNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        if ((Obj.magic !actionNameNode) != (Obj.magic 0)) then begin
+            self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNameNode))))
+        end else begin
+            raise (Failure ("Profile Action Name Node Null"))
+        end;
+        (self#setGenericProfileActionScript ((Obj.obj (java_new "GenericProfileActionScript:2" (Obj.repr ((Obj.magic self#genericProfileActionJPanel), node))))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "GenericProfileAction" (fun arguments -> Obj.repr (new genericProfileAction (Obj.obj arguments)))
+let new_genericProfileAction_2 (_genericProfileActionJPanel_arg, node) =
+  jskip_genericProfileAction := true;
+  let self = new genericProfileAction ((Obj.magic 0)) in
+        let actionNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        if ((Obj.magic !actionNameNode) != (Obj.magic 0)) then begin
+            self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNameNode))))
+        end else begin
+            raise (Failure ("Profile Action Name Node Null"))
+        end;
+        (self#setGenericProfileActionScript ((Obj.obj (java_new "GenericProfileActionScript:2" (Obj.repr ((Obj.magic self#genericProfileActionJPanel), node))))));
+  self [@@warning "-26-27"]
+let () = java_register_constructor "GenericProfileAction:2" (fun arguments -> Obj.repr (new_genericProfileAction_2 (Obj.obj arguments)))
 
 

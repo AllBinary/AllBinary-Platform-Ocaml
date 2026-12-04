@@ -81,7 +81,7 @@ class resourceUtil () =
         begin
         let value : int ref = ref ((Obj.magic ((Obj.magic hashMap)#get (resource)))) in ();
         if ((Obj.repr (DebugFactory.getInstance ())) != (Obj.repr (NoDebug.getInstance ()))) then begin
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (resource))#append ((CommonSeps.getInstance ())#cOLON))#append ((string_of_int !value))))), (Obj.magic self), "getResourceId"))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (resource))#append ((CommonSeps.getInstance ())#cOLON))#append ((string_of_int (!value)))))), (Obj.magic self), "getResourceId"))))
         end;
         !value
         end
@@ -103,12 +103,12 @@ class resourceUtil () =
         try
         begin
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray ((Obj.magic hashMap)))) in ();
-        let index : int ref = ref ((Array.length !objectArray)) in ();
+        let index : int ref = ref ((Array.length (!objectArray))) in ();
         while ((index := !index - 1; !index) >= 0) do
             let integer : int ref = ref ((Obj.magic ((Obj.magic hashMap)#get ((Obj.magic !objectArray.(!index)))))) in ();
             if (resource <> !objectArray.(!index)) then begin
                 if ((Obj.repr value) != (Obj.repr !integer)) then begin
-                    if ((Obj.repr value) == (Obj.repr !integer)) then begin
+                    if (value = (!integer)) then begin
                         raise (Java_return (Obj.repr (true)))
                     end
                 end
@@ -131,9 +131,9 @@ class resourceUtil () =
         try
         begin
         let integer : int ref = ref ((Obj.magic ((Obj.magic hashMap)#get (resource)))) in ();
-        let id : int ref = ref (!integer) in ();
+        let id : int ref = ref ((!integer)) in ();
         let resources_arg : Obj.t ref = ref ((Obj.repr ((Obj.magic resources)))) in ();
-        let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !resources_arg)#openRawResource (!id)))) in ();
+        let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!resources_arg))#openRawResource (!id)))) in ();
         if ((Obj.magic !inputStream) != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;

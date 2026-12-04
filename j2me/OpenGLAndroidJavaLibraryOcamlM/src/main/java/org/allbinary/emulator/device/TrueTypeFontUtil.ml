@@ -60,14 +60,14 @@ class trueTypeFontUtil () =
         (try
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             let file : java_file ref = ref (((((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#getFilesDir ()) :> java_file)) in ();
-            let path : string ref = ref ((java_string_of (Obj.repr ((!file#getAbsolutePath ()))) ^ (CanvasStrings.getInstance ())#fONT_ATLAS)) in ();
-            ignore ((Obj.magic logUtil)#putF (!path, (Obj.magic self), !commonStrings#cONSTRUCTOR));
+            let path : string ref = ref ((((!file)#getAbsolutePath ()) ^ (CanvasStrings.getInstance ())#fONT_ATLAS)) in ();
+            ignore ((Obj.magic logUtil)#putF (!path, (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
             let fos : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (!path))) :> java_file_output_stream)) in ();
             let bitmap : Obj.t ref = ref ((Obj.repr (((Obj.magic ((Obj.magic fontImage)#openGLBitmap#getImage ())))#getBitmap ()))) in ();
-            ignore ((Obj.magic !bitmap)#compress ((Bitmap.get_compressFormat ())#pNG, 100, !fos))
-        with e -> begin
+            ignore ((Obj.magic (!bitmap))#compress ((Bitmap.get_compressFormat ())#pNG, 100, !fos))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#eXCEPTION, e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#eXCEPTION, e))))
         end)
         end [@@warning "-7"]
     
@@ -88,20 +88,20 @@ class trueTypeFontUtil () =
             let bitmap : Obj.t ref = ref ((Obj.repr (Bitmap.createBitmap (!textureSize, !textureSize, (Bitmap.get_config ())#aRGB_8888)))) in ();
             let canvas : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "Canvas" (Obj.repr ((Obj.magic !bitmap))))))) in ();
             let paint : Obj.t ref = ref ((Obj.repr (new Paint.paint ()))) in ();
-            ignore ((Obj.magic !paint)#setTypeface ((Obj.magic !typeface)));
-            ignore ((Obj.magic !paint)#setTextSize ((float_of_int (realFontSize))));
-            ignore ((Obj.magic !paint)#setAlpha ((Obj.magic basicColor)#alpha));
-            ignore ((Obj.magic !paint)#setColor (((Obj.magic basicColor)#intValue ())));
+            ignore ((Obj.magic (!paint))#setTypeface ((Obj.magic !typeface)));
+            ignore ((Obj.magic (!paint))#setTextSize ((float_of_int (realFontSize))));
+            ignore ((Obj.magic (!paint))#setAlpha ((Obj.magic basicColor)#alpha));
+            ignore ((Obj.magic (!paint))#setColor (((Obj.magic basicColor)#intValue ())));
             let biggestHeight : int ref = ref (0) in ();
             let bounds : Obj.t ref = ref ((Obj.repr (new Rect.rect ()))) in ();
             let x : int ref = ref (0) in ();
             let y : int ref = ref (0) in ();
             for index = 0 to (self#size) - 1 do
-                (self#characterArray).(0) <- (Obj.magic (((self#pattern)#charAt (index))));
-                ignore ((Obj.magic !paint)#getTextBounds ((self#characterArray), 0, 1, (Obj.magic !bounds)));
-                (self#_characterWidth).(index) <- (Obj.magic ((Obj.magic !bounds)#right));
-                if (((Obj.magic !bounds)#bottom - (Obj.magic !bounds)#top) > !biggestHeight) then begin
-                    biggestHeight := ((Obj.magic !bounds)#bottom - (Obj.magic !bounds)#top)
+                (self#characterArray).(0) <- (Obj.magic ((String.get (self#pattern) (index))));
+                ignore ((Obj.magic (!paint))#getTextBounds ((self#characterArray), 0, 1, (Obj.magic !bounds)));
+                (self#_characterWidth).(index) <- (Obj.magic ((Obj.magic (!bounds))#right));
+                if (((Obj.magic (!bounds))#bottom - (Obj.magic (!bounds))#top) > !biggestHeight) then begin
+                    biggestHeight := ((Obj.magic (!bounds))#bottom - (Obj.magic (!bounds))#top)
                 end;
                 x := (((index mod (self#cELLS_PER_ROW))) * cellSize);
                 x := (!x + ((cellSize asr 1)));
@@ -130,9 +130,9 @@ class trueTypeFontUtil () =
                 end;
                 y := (!y + cellSize);
                 y := (!y - ((cellSize asr 2)));
-                ignore ((Obj.magic !canvas)#drawText ((self#characterArray), 0, 1, ((float_of_int (!x)) -. 3.), ((float_of_int (!y)) -. 6.), (Obj.magic !paint)))
+                ignore ((Obj.magic (!canvas))#drawText ((self#characterArray), 0, 1, ((float_of_int (!x)) -. 3.), ((float_of_int (!y)) -. 6.), (Obj.magic !paint)))
             done;
-            ignore ((Obj.magic !canvas)#save ());
+            ignore ((Obj.magic (!canvas))#save ());
             let image : Obj.t ref = ref ((Obj.repr (AndroidImmutableImage.create ((Obj.magic !bitmap))))) in ();
             fontImage <- Obj.repr ((Obj.magic ((Obj.magic preResourceImageUtil)#encapsulate ((Obj.magic !image)))));
             raise (Java_return (Obj.repr ((Obj.magic fontImage))))
@@ -147,48 +147,48 @@ class trueTypeFontUtil () =
         begin
         let typeface : Obj.t ref = ref ((Obj.repr (Typeface.get_dEFAULT ()))) in ();
         let paint : Obj.t ref = ref ((Obj.repr (new Paint.paint ()))) in ();
-        ignore ((Obj.magic !paint)#setTypeface ((Obj.magic !typeface)));
-        ignore ((Obj.magic !paint)#setTextSize ((float_of_int (fontSize))));
-        ignore ((Obj.magic !paint)#setARGB (255, 255, 255, 255));
+        ignore ((Obj.magic (!paint))#setTypeface ((Obj.magic !typeface)));
+        ignore ((Obj.magic (!paint))#setTextSize ((float_of_int (fontSize))));
+        ignore ((Obj.magic (!paint))#setARGB (255, 255, 255, 255));
         let bounds : Obj.t ref = ref ((Obj.repr (new Rect.rect ()))) in ();
         for index = 0 to (self#size) - 1 do
-            (self#characterArray).(0) <- (Obj.magic (((self#pattern)#charAt (index))));
-            ignore ((Obj.magic !paint)#getTextBounds ((self#characterArray), 0, 1, (Obj.magic !bounds)));
+            (self#characterArray).(0) <- (Obj.magic ((String.get (self#pattern) (index))));
+            ignore ((Obj.magic (!paint))#getTextBounds ((self#characterArray), 0, 1, (Obj.magic !bounds)));
             if (index < (self#lastCapIndex)) then begin
                 if ((self#characterArray).(0) == '1') then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right + 3)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right + 3)))
                 end else if ((((((((self#characterArray).(0) == 'J') || ((self#characterArray).(0) == 'V')) || ((self#characterArray).(0) == '2')) || ((self#characterArray).(0) == '9')) || ((self#characterArray).(0) == 'I')) || ((self#characterArray).(0) == 'N')) || ((self#characterArray).(0) == 'U')) then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right + 1)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right + 1)))
                 end else if (((((self#characterArray).(0) == '4') || ((self#characterArray).(0) == 'C')) || ((self#characterArray).(0) == 'E')) || ((self#characterArray).(0) == 'O')) then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right - 2)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right - 2)))
                 end else if (((((((self#characterArray).(0) == 'B') || ((self#characterArray).(0) == 'D')) || ((self#characterArray).(0) == 'G')) || ((self#characterArray).(0) == 'H')) || ((self#characterArray).(0) == 'T')) || ((self#characterArray).(0) == 'W')) then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right - 3)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right - 3)))
                 end else if ((((self#characterArray).(0) == 'A') || ((self#characterArray).(0) == 'Q')) || ((self#characterArray).(0) == 'R')) then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right - 5)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right - 5)))
                 end else if ((self#characterArray).(0) == 'M') then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right - 6)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right - 6)))
                 end else if ((self#characterArray).(0) == 'm') then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right - 8)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right - 8)))
                 end else begin
-                    (self#_characterWidth).(index) <- (Obj.magic ((Obj.magic !bounds)#right))
+                    (self#_characterWidth).(index) <- (Obj.magic ((Obj.magic (!bounds))#right))
                 end
             end else begin
                 if ((self#characterArray).(0) == ' ') then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right + 10)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right + 10)))
                 end else if (((((((self#characterArray).(0) == 'l') || ((self#characterArray).(0) == 'i')) || ((self#characterArray).(0) == 'j')) || ((self#characterArray).(0) == '.')) || ((self#characterArray).(0) == '!')) || ((self#characterArray).(0) == '|')) then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right + 6)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right + 6)))
                 end else if (((((self#characterArray).(0) == 'f') || ((self#characterArray).(0) == 't')) || ((self#characterArray).(0) == 'u')) || ((self#characterArray).(0) == 'v')) then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right + 1)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right + 1)))
                 end else if ((self#characterArray).(0) == 'r') then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right + 2)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right + 2)))
                 end else if (((((self#characterArray).(0) == 'a') || ((self#characterArray).(0) == 'b')) || ((self#characterArray).(0) == 'g')) || ((self#characterArray).(0) == 'u')) then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right - 1)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right - 1)))
                 end else if (((self#characterArray).(0) == 'o') || ((self#characterArray).(0) == 'e')) then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right - 2)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right - 2)))
                 end else if ((self#characterArray).(0) == 'm') then begin
-                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic !bounds)#right - 7)))
+                    (self#_characterWidth).(index) <- (Obj.magic (((Obj.magic (!bounds))#right - 7)))
                 end else begin
-                    (self#_characterWidth).(index) <- (Obj.magic ((Obj.magic !bounds)#right))
+                    (self#_characterWidth).(index) <- (Obj.magic ((Obj.magic (!bounds))#right))
                 end
             end
         done;

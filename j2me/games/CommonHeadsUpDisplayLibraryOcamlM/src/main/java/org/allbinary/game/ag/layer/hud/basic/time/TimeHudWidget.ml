@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.font.MyFontProcessor *)
 (* import org.allbinary.logic.math.PrimitiveLongSingleton *)
 
-class timeHudWidget ((location : int), (direction : int), (bufferZone : int), (basicColor : BasicColor.basicColor), (timer_arg : HudTimer.hudTimer)) =
+class timeHudWidget ((location_arg : int), (direction_arg : int), (bufferZone_arg : int), (basicColor_arg : BasicColor.basicColor), (timer_arg : HudTimer.hudTimer)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, bufferZone, basicColor) as super
+    inherit BasicHud.basicHud (location_arg, direction_arg, bufferZone_arg, basicColor_arg) as super
     val mutable tIME_STRING : string = ""
     method tIME_STRING = tIME_STRING
     method set_tIME_STRING value' = tIME_STRING <- value'
@@ -52,8 +52,8 @@ class timeHudWidget ((location : int), (direction : int), (bufferZone : int), (b
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        (self#set_updateMaxWidth) ((((Obj.magic !font)#getSize ()) * 5));
-        offset <- (((Obj.magic !font)#stringWidth (tIME_STRING)) + (MyFontProcessor.defaultStringWidth ((Obj.magic !font), 3)));
+        (self#set_updateMaxWidth) ((((Obj.magic (!font))#getSize ()) * 5));
+        offset <- (((Obj.magic (!font))#stringWidth (tIME_STRING)) + (MyFontProcessor.defaultStringWidth ((Obj.magic !font), 3)));
         ignore (super#updateMeasurement ((Obj.magic graphics)))
         end [@@warning "-7-20"]
     

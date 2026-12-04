@@ -59,8 +59,8 @@ class multiSelectPaintable () =
         begin
         ignore (super#updateMeasurement ((Obj.magic graphics)));
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        totalWidth <- ((Obj.magic !font)#stringWidth (tOTAL));
-        textLine2Y <- (((self#y) + ((Obj.magic !font)#getHeight ())))
+        totalWidth <- ((Obj.magic (!font))#stringWidth (tOTAL));
+        textLine2Y <- (((self#y) + ((Obj.magic (!font))#getHeight ())))
         end [@@warning "-7-20"]
     
 
@@ -72,20 +72,20 @@ class multiSelectPaintable () =
         totalCharArray <- ((self#getPrimitiveLongUtil ())#getCharArray (!size));
         for index = (((Obj.magic list)#size ()) - 1) downto 0 do
             let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic ((Obj.magic list)#get (index))) :> RTSLayer.rTSLayer)) in ();
-            if (not (rootNameList#contains ((!rtsLayer#getRootName ())))) then begin
-                ignore (rootNameList#add ((!rtsLayer#getRootName ())))
+            if (not (rootNameList#contains (((!rtsLayer)#getRootName ())))) then begin
+                ignore (rootNameList#add (((!rtsLayer)#getRootName ())))
             end
         done;
         let cOMMA_SEP : string ref = ref ((CommonSeps.getInstance ())#cOMMA_SEP) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         for index = ((rootNameList#size ()) - 1) downto 0 do
             let rootName : string ref = ref ((Obj.magic (rootNameList#get (index)))) in ();
-            ignore (!stringBuffer#append (!rootName));
+            ignore ((!stringBuffer)#append (!rootName));
             if (index <> 0) then begin
-                ignore (!stringBuffer#append (!cOMMA_SEP))
+                ignore ((!stringBuffer)#append (!cOMMA_SEP))
             end
         done;
-        rootNamesString <- (java_string_of (Obj.repr !stringBuffer))
+        rootNamesString <- (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7-20"]
     
 

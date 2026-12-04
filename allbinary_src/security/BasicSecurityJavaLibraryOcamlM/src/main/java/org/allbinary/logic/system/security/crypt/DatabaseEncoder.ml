@@ -33,16 +33,16 @@ let encode ((value : int array)) : string =
         (try
             let array : int array ref = ref (value) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            for index = 0 to (Array.length !array) - 1 do
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr !array.(index)))));
-                if (index < ((Array.length !array) - 1)) then begin
-                    ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE))
+            for index = 0 to (Array.length (!array)) - 1 do
+                ignore ((!stringBuffer)#append ((string_of_int !array.(index))));
+                if (index < ((Array.length (!array)) - 1)) then begin
+                    ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE))
                 end
             done;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, "DatabaseEncoder", "decode", e))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, "DatabaseEncoder", "decode", e))));
             (StringUtil.getInstance ())#eMPTY_STRING
         end)
         end
@@ -51,18 +51,18 @@ and decode ((value : string)) : int array =
         begin
         (try
             let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((CommonSeps.getInstance ())#sPACE)) :> Tokenizer.tokenizer)) in ();
-            let vector : BasicArrayList.basicArrayList ref = ref (((!tokenizer#getTokensFromString (value, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!vector#size ())) in ();
-            let decode : int array ref = ref ((Array.make (!size) 0)) in ();
+            let vector : BasicArrayList.basicArrayList ref = ref ((((!tokenizer)#getTokensFromString (value, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
+            let size : int ref = ref (((!vector)#size ())) in ();
+            let decode_arg : int array ref = ref ((Array.make (!size) 0)) in ();
             let byteOfData : string ref = ref ("") in ();
             for index = 0 to !size - 1 do
-                byteOfData := (Obj.magic !vector#objectArray.(index));
-                !decode.(index) <- (int_of_string (!byteOfData))
+                byteOfData := (Obj.magic (!vector)#objectArray.(index));
+                !decode_arg.(index) <- (int_of_string (!byteOfData))
             done;
-            !decode
-        with e -> begin
+            !decode_arg
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putSE" (Obj.repr (!commonStrings#eXCEPTION, "DatabaseEncoder", "decode", e))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.putSE" (Obj.repr ((!commonStrings)#eXCEPTION, "DatabaseEncoder", "decode", e))));
             (NullUtil.getInstance ())#nULL_BYTE_ARRAY
         end)
         end

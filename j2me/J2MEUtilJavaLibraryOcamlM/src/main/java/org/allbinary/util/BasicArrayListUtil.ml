@@ -75,14 +75,14 @@ class basicArrayListUtil () =
         let s_LABEL : string ref = ref (" s: ") in ();
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#tOTAL_LABEL));
-        ignore (!stringBuffer#appendint (!size));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#tOTAL_LABEL));
+        ignore ((!stringBuffer)#appendint (!size));
         for index = (!size - 1) downto 0 do
             let usedList : BasicArrayList.basicArrayList ref = ref (((Obj.magic (Obj.magic list)#objectArray.(index)) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!stringBuffer#append (!s_LABEL));
-            ignore (!stringBuffer#appendint ((!usedList#size ())))
+            ignore ((!stringBuffer)#append (!s_LABEL));
+            ignore ((!stringBuffer)#appendint (((!usedList)#size ())))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]
     
 
@@ -114,17 +114,17 @@ and main ((_args : string array)) : unit =
         begin
         let commonPhoneStrings : CommonPhoneStrings.commonPhoneStrings ref = ref (((CommonPhoneStrings.getInstance ()) :> CommonPhoneStrings.commonPhoneStrings)) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!list#add (!commonPhoneStrings#oNE));
-        ignore (!list#add (!commonPhoneStrings#tWO));
-        ignore (!list#add (!commonPhoneStrings#tHREE));
-        ignore (!list#add (!commonPhoneStrings#fOUR));
-        ignore (!list#add (!commonPhoneStrings#fIVE));
-        ignore (!list#add (!commonPhoneStrings#sIX));
-        ignore (!list#add (!commonPhoneStrings#sEVEN));
-        ignore (!list#add (!commonPhoneStrings#eIGHT));
-        ignore (!list#add (!commonPhoneStrings#nINE));
+        ignore ((!list)#add ((!commonPhoneStrings)#oNE));
+        ignore ((!list)#add ((!commonPhoneStrings)#tWO));
+        ignore ((!list)#add ((!commonPhoneStrings)#tHREE));
+        ignore ((!list)#add ((!commonPhoneStrings)#fOUR));
+        ignore ((!list)#add ((!commonPhoneStrings)#fIVE));
+        ignore ((!list)#add ((!commonPhoneStrings)#sIX));
+        ignore ((!list)#add ((!commonPhoneStrings)#sEVEN));
+        ignore ((!list)#add ((!commonPhoneStrings)#eIGHT));
+        ignore ((!list)#add ((!commonPhoneStrings)#nINE));
         ignore ((getInstance ())#reverse (!list));
-        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr !list))))))
+        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (!list)))))))
         end
 let () = java_register_static "BasicArrayListUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "BasicArrayListUtil.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

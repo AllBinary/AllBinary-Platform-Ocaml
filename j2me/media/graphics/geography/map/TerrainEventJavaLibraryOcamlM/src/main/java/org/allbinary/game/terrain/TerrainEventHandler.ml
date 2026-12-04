@@ -78,8 +78,8 @@ class terrainEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let terrainEventListener : TerrainEventListener.terrainEventListener ref = ref (((Obj.magic (list#get (!index))) :> TerrainEventListener.terrainEventListener)) in ();
-                ignore (!terrainEventListener#onTerrainEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((!terrainEventListener)#onTerrainEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -92,7 +92,7 @@ class terrainEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let terrainEventListenerInterface : TerrainEventListenerInterface.terrainEventListenerInterface ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> TerrainEventListenerInterface.terrainEventListenerInterface)) in ();
-        ignore (!terrainEventListenerInterface#onTerrainEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!terrainEventListenerInterface)#onTerrainEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

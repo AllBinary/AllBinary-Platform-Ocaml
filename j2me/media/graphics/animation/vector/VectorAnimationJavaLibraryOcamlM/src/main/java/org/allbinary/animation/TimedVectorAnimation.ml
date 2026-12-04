@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.GameTickTimeDelayHelperFactory *)
 (* import org.allbinary.time.TimeDelayHelper *)
 
-class timedVectorAnimation ((currentPoints : int array array array), (basicColor : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class timedVectorAnimation ((currentPoints_arg : int array array array), (basicColor_arg : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object
-    inherit VectorAnimation.vectorAnimation (currentPoints, basicColor, animationBehavior) as super
+    inherit VectorAnimation.vectorAnimation (currentPoints_arg, basicColor_arg, animationBehavior) as super
     val mutable timeElapsedHelper : TimeDelayHelper.timeDelayHelper = (Obj.magic 0)
     method timeElapsedHelper = timeElapsedHelper
     method set_timeElapsedHelper value' = timeElapsedHelper <- value'

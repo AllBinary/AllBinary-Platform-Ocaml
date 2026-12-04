@@ -40,7 +40,7 @@ class destroyEventCircularStaticPool () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let destroyedEvent : DestroyedEvent.destroyedEvent ref = ref (((Obj.magic (eVENT_POOL#getNextInstance ())) :> DestroyedEvent.destroyedEvent)) in ();
-        ignore (!destroyedEvent#setLayerInterfaceForCircularStaticPool ((Obj.magic layerInterface)));
+        ignore ((!destroyedEvent)#setLayerInterfaceForCircularStaticPool ((Obj.magic layerInterface)));
         (Obj.magic (!destroyedEvent))
         end [@@warning "-20"]
 

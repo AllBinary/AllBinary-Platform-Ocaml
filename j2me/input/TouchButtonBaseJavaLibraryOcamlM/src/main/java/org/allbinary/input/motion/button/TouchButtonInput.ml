@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
 
-class touchButtonInput ((id : int), (name : string)) =
+class touchButtonInput ((id_arg : int), (name_arg : string)) =
   object (self)
-    inherit Input.input (id, name)
+    inherit Input.input (id_arg, name_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -51,9 +51,9 @@ class touchButtonInput ((id : int), (name : string)) =
         (try
             let gameKey : GameKey.gameKey ref = ref ((((Obj.magic inputToGameKeyMapping)#getInstance ((self#getId ()))) :> GameKey.gameKey)) in ();
             gameKeyEvent <- (gameKeyEventFactory#getInstanceForInput ((Obj.magic self), !gameKey))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#uPDATE, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#uPDATE, e))
         end)
         end [@@warning "-7-20"]
     
@@ -78,7 +78,7 @@ class touchButtonInput ((id : int), (name : string)) =
         ();
         (* super(...) is the inherit clause *) ();
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
-        ignore (!inputFactory#add ((self#getId ()), (Obj.magic self)))
+        ignore ((!inputFactory)#add ((self#getId ()), (Obj.magic self)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "TouchButtonInput" (fun arguments -> Obj.repr (new touchButtonInput (Obj.obj arguments)))

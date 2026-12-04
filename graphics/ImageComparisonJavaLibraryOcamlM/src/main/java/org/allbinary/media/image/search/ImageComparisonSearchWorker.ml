@@ -88,16 +88,16 @@ class imageComparisonSearchWorker ((imageSearchConstraintsInterface_arg : ImageC
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
-            ignore (!timeHelper#setStartTimeTNT ());
+            ignore ((!timeHelper)#setStartTimeTNT ());
             let imageComparisonInfo : ImageComparisonResult.imageComparisonResult ref = ref (((Obj.magic (imageComparisonInfoVector#get (0))) :> ImageComparisonResult.imageComparisonResult)) in ();
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !imageComparisonInfo)), (Obj.magic self), commonStrings#rUN));
-            let latestBufferedImage : Obj.t ref = ref ((Obj.repr (!imageComparisonInfo#getBufferedImages ()).(1))) in ();
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!imageComparisonInfo))), (Obj.magic self), commonStrings#rUN));
+            let latestBufferedImage : Obj.t ref = ref ((Obj.repr ((!imageComparisonInfo)#getBufferedImages ()).(1))) in ();
             ignore (imageComparisonInfoVector#remove (!imageComparisonInfo));
             index <- index + 1;
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr (((!timeHelper)#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
             (self#setRunning (false));
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end [@@warning "-7"]

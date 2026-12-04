@@ -42,10 +42,10 @@ class storeFrontsTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getTagHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("generateSelect", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -55,10 +55,10 @@ class storeFrontsTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getTagRequestHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("install", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -68,10 +68,10 @@ class storeFrontsTag () =
         begin
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getTagRequestHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr !anyType))#getMethod ("sendStoreCreatedEmails", (Obj.magic 0))))) in ();
-            let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -84,16 +84,16 @@ class storeFrontsTag () =
             if (self#isEnabled ()) then begin
                 if ((self#getCommand ()) != (Obj.magic 0)) then begin
                     let storeFrontData : StoreFrontData.storeFrontData ref = ref (((StoreFrontData.getInstance ()) :> StoreFrontData.storeFrontData)) in ();
-                    if (((self#getCommand ())#compareTo (!storeFrontData#sELECT)) == 0) then begin
+                    if (((self#getCommand ())#compareTo ((!storeFrontData)#sELECT)) == 0) then begin
                         ignore (((self#pageContext)#getOut ())#print ((self#generateSelect ())))
-                    end else if (((self#getCommand ())#compareTo (!storeFrontData#iNSTALL)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((!storeFrontData)#iNSTALL)) == 0) then begin
                         ignore ((self#getPropertiesHashMap ())#put ("current", (self#getCurrent ())));
                         ignore ((self#getPropertiesHashMap ())#put ("total", (self#getTotal ())));
-                        if ((Obj.repr (java_int_value (Obj.repr (self#getCurrent ())))) == (Obj.repr (java_int_value (Obj.repr (self#getTotal ()))))) then begin
+                        if ((java_int_value (Obj.repr (self#getCurrent ()))) = (java_int_value (Obj.repr (self#getTotal ())))) then begin
                             raise (Java_return (Obj.repr ((TagSupport.get_eVAL_BODY_INCLUDE ()))))
                         end;
                         ignore (self#install ())
-                    end else if (((self#getCommand ())#compareTo (!storeFrontData#iNSTALL_COMPLETE)) == 0) then begin
+                    end else if (((self#getCommand ())#compareTo ((!storeFrontData)#iNSTALL_COMPLETE)) == 0) then begin
                         ignore (self#sendStoreCreatedEmails ())
                     end else begin
                         raise (Java_return (Obj.repr ((super#doStartTag ()))))
@@ -101,7 +101,7 @@ class storeFrontsTag () =
                 end
             end;
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

@@ -79,15 +79,15 @@ class saveCapturedImageWorker () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#rUN));
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
-            ignore (!timeHelper#setStartTimeTNT ());
+            ignore ((!timeHelper)#setStartTimeTNT ());
             let capturedImageWorkerResultsEvent : CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ref = ref ((((Obj.magic (capturedImageWorkerResultsEventVector#get (0)))) :> CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent)) in ();
-            let screenBufferedImage : Obj.t ref = ref ((Obj.repr (!capturedImageWorkerResultsEvent#getBufferedImage ()))) in ();
-            ignore ((new CapturedImageInputOutput.capturedImageInputOutput ())#save ((Obj.magic !screenBufferedImage), (!capturedImageWorkerResultsEvent#getFrame ())));
+            let screenBufferedImage : Obj.t ref = ref ((Obj.repr ((!capturedImageWorkerResultsEvent)#getBufferedImage ()))) in ();
+            ignore ((new CapturedImageInputOutput.capturedImageInputOutput ())#save_j2 ((Obj.magic !screenBufferedImage), ((!capturedImageWorkerResultsEvent)#getFrame ())));
             ignore (capturedImageWorkerResultsEventVector#remove (!capturedImageWorkerResultsEvent));
-            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
+            ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr (((!timeHelper)#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
             (self#setRunning (false));
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end [@@warning "-7"]

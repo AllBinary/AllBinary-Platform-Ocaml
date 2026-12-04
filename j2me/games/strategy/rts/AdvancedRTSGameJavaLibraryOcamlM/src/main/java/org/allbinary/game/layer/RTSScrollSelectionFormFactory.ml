@@ -35,10 +35,10 @@ let getInstance : 'any2 'return. string * 'any2 -> 'return = fun ((formLabel : s
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
         let touchButtonLocationHelper : TouchButtonLocationHelper.touchButtonLocationHelper ref = ref (((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper)) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        let menuX : int ref = ref (((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE + (!touchButtonLocationHelper#getColumnsRemainderHalf ()))) in ();
-        let width : int ref = ref (((!displayInfo#getLastWidth ()) - ((!menuX * 2)))) in ();
+        let menuX : int ref = ref (((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE + ((!touchButtonLocationHelper)#getColumnsRemainderHalf ()))) in ();
+        let width : int ref = ref ((((!displayInfo)#getLastWidth ()) - ((!menuX * 2)))) in ();
         let menuRectangle : Rectangle.rectangle ref = ref (((new Rectangle.rectangle (((PointFactory.getInstance ())#createXY (!menuX, 16)), !width, (CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE)) :> Rectangle.rectangle)) in ();
-        (Obj.magic ((MultipleScrollSelectionHorizontalForm.createForm (formLabel, (Obj.magic items), !menuRectangle, (FormTypeFactory.getInstance ())#hORIZONTAL_FORM, 0, !basicColorFactory#bLACK, !basicColorFactory#wHITE))))
+        (Obj.magic ((MultipleScrollSelectionHorizontalForm.createForm (formLabel, (Obj.magic items), !menuRectangle, (FormTypeFactory.getInstance ())#hORIZONTAL_FORM, 0, (!basicColorFactory)#bLACK, (!basicColorFactory)#wHITE))))
         end [@@warning "-20"]
 
 let () = java_register_static "RTSScrollSelectionFormFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

@@ -67,9 +67,9 @@ class htmlRow ((before_arg : string), (after_arg : string)) =
     method toString () : string =
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let result : string ref = ref (!stringUtil#eMPTY_STRING) in ();
+        let result : string ref = ref ((!stringUtil)#eMPTY_STRING) in ();
         let attributeKeys : Obj.t array ref = ref ((((self#otherAttributes)#keySet ())#toArray ())) in ();
-        let attributeSize : int ref = ref ((Array.length !attributeKeys)) in ();
+        let attributeSize : int ref = ref ((Array.length (!attributeKeys))) in ();
         let cellSize : int ref = ref ((htmlCellsVector#size ())) in ();
         result := before;
         result := (!result ^ java_string_of (Obj.repr (sTART)));
@@ -77,7 +77,7 @@ class htmlRow ((before_arg : string), (after_arg : string)) =
         for i = 0 to !attributeSize - 1 do
             let key : string ref = ref ((Obj.magic !attributeKeys.(i))) in ();
             let value : string ref = ref ((Obj.magic ((Obj.magic otherAttributes)#get (!key)))) in ();
-            if ((!value <> (Obj.magic 0)) && ((String.compare !value (!stringUtil#eMPTY_STRING)) != 0)) then begin
+            if ((!value <> (Obj.magic 0)) && ((String.compare (!value) ((!stringUtil)#eMPTY_STRING)) != 0)) then begin
                 result := (!result ^ java_string_of (Obj.repr (!key)));
                 result := (!result ^ java_string_of (Obj.repr ("=\"")));
                 result := (!result ^ java_string_of (Obj.repr (!value)));

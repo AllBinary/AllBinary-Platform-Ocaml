@@ -41,9 +41,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class customizersView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class customizersView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -65,19 +65,19 @@ class customizersView ((transformInfoInterface : TransformInfoInterface.transfor
             let size : int ref = ref ((customizersVector#size ())) in ();
             for index = 0 to !size - 1 do
                 let viewName : string ref = ref ((Obj.magic (customizersVector#get (index)))) in ();
-                if (((((java_string_index_of !viewName (Obj.repr ((CustomizerTransformInfoData.get_nAME ())))) > 0) && ((java_string_index_of !viewName (Obj.repr ((GLOBALS2.get_eDIT ())))) > 0)) && ((java_string_index_of !viewName (Obj.repr ((BodyData.getInstance ())#vIEWNAMEKEY))) > 0)) && ((java_string_index_of !viewName (Obj.repr ((TitleData.getInstance ())#vIEWNAMEKEY))) > 0)) then begin
-                    ignore (!unsortedCustomizerViewVector#add (!viewName))
+                if (((((java_string_index_of (!viewName) (Obj.repr ((CustomizerTransformInfoData.get_nAME ())))) > 0) && ((java_string_index_of (!viewName) (Obj.repr ((GLOBALS2.get_eDIT ())))) > 0)) && ((java_string_index_of (!viewName) (Obj.repr ((BodyData.getInstance ())#vIEWNAMEKEY))) > 0)) && ((java_string_index_of (!viewName) (Obj.repr ((TitleData.getInstance ())#vIEWNAMEKEY))) > 0)) then begin
+                    ignore ((!unsortedCustomizerViewVector)#add (!viewName))
                 end
             done;
-            let objectArray : Obj.t array ref = ref ((Obj.magic (!unsortedCustomizerViewVector#toArray ()))) in ();
+            let objectArray : Obj.t array ref = ref ((Obj.magic ((!unsortedCustomizerViewVector)#toArray ()))) in ();
             ignore (Arrays.sort (!objectArray, (new StringComparator.stringComparator ())));
-            for index = 0 to (Array.length !objectArray) - 1 do
+            for index = 0 to (Array.length (!objectArray)) - 1 do
                 let viewName : string ref = ref ((Obj.magic !objectArray.(index))) in ();
                 let viewNameNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j4 ((Obj.magic document), (TransformTemplateCustomizerData.get_nAME ()), !viewName, ((TransformTemplateCustomizerUtil.getInstance ())#getPageNameHack (!viewName, ((self#getWeblisketSession ())#getStoreName ()))))))) in ();
-                ignore ((Obj.magic !node)#appendChild ((Obj.magic !viewNameNode)))
+                ignore ((Obj.magic (!node))#appendChild ((Obj.magic !viewNameNode)))
             done;
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
@@ -97,7 +97,7 @@ class customizersView ((transformInfoInterface : TransformInfoInterface.transfor
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "view()", e))
             end;

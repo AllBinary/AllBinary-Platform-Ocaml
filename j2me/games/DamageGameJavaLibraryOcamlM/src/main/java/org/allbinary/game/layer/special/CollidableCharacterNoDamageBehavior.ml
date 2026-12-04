@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.pickup.PickedUpLayerInterface *)
 (* import org.allbinary.logic.communication.log.ForcedLogUtil *)
 
-class collidableCharacterNoDamageBehavior ((collidable : bool)) =
+class collidableCharacterNoDamageBehavior ((collidable_arg : bool)) =
   object (self)
-    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable)
+    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable_arg)
     
     
 
@@ -36,9 +36,9 @@ class collidableCharacterNoDamageBehavior ((collidable : bool)) =
         begin
         let collisionTypeFactory : CollisionTypeFactory.collisionTypeFactory ref = ref (((CollisionTypeFactory.getInstance ()) :> CollisionTypeFactory.collisionTypeFactory)) in ();
         let collisionType : CollisionType.collisionType ref = ref (((((Obj.magic collidableInterfaceCompositeInterface)#getCollidableInferface ())#getCollisionTypeWith ((Obj.magic ownerLayer))) :> CollisionType.collisionType)) in ();
-        if ((Obj.repr !collisionType) == (Obj.repr !collisionTypeFactory#pICKUP)) then begin
+        if ((Obj.repr !collisionType) == (Obj.repr (!collisionTypeFactory)#pICKUP)) then begin
             let collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref (((Obj.magic (Obj.magic ownerLayer)) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
-            ignore ((!collidableDestroyableDamageableLayer#getPickupBehavior ())#doPickupLayer ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface))))
+            ignore (((!collidableDestroyableDamageableLayer)#getPickupBehavior ())#doPickupLayer ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface))))
         end else begin
             ()
         end

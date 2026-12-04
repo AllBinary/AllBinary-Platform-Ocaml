@@ -77,8 +77,8 @@ class ptsDamageFloaters ((layerInterface_arg : AllBinaryLayer.allBinaryLayer)) =
         let graphics = Obj.repr graphics in
         begin
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((layerInterface#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        let x : int ref = ref ((!viewPosition#getX ())) in ();
-        let y : int ref = ref ((!viewPosition#getY ())) in ();
+        let x : int ref = ref (((!viewPosition)#getX ())) in ();
+        let y : int ref = ref (((!viewPosition)#getY ())) in ();
         for index = ((Array.length lastDamage) - 1) downto 0 do
             if (lastDamage.(index) <> 0) then begin
                 let delta : int ref = ref ((10 * ((index + 2)))) in ();

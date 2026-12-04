@@ -37,7 +37,7 @@ class openGLESImageExclusionUtil () =
         try
         begin
         let imageName : string ref = ref (((Obj.magic image)#getName ())) in ();
-        let isNormalScaling : bool ref = ref ((((list#size ()) = 0) || (String.starts_with ~prefix:(eXCLUSION) !imageName))) in ();
+        let isNormalScaling : bool ref = ref ((((list#size ()) = 0) || (String.starts_with ~prefix:(eXCLUSION) (!imageName)))) in ();
         if !isNormalScaling then begin
             raise (Java_return (Obj.repr (false)))
         end else begin
@@ -45,7 +45,7 @@ class openGLESImageExclusionUtil () =
             let name : string ref = ref ("") in ();
             for index = 0 to !size - 1 do
                 name := (Obj.magic (list#get (index)));
-                if (String.starts_with ~prefix:(!name) !imageName) then begin
+                if (String.starts_with ~prefix:(!name) (!imageName)) then begin
                     isNormalScaling := true
                 end
             done

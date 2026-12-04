@@ -78,8 +78,8 @@ class downKeyEventHandlerBase () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let playerGameInput : PlayerGameInput.playerGameInput ref = ref (((Obj.magic list#objectArray.(!index)) :> PlayerGameInput.playerGameInput)) in ();
-                ignore (!playerGameInput#onDownKey (eventObject))
-            with e -> begin
+                ignore ((!playerGameInput)#onDownKey (eventObject))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -89,7 +89,7 @@ class downKeyEventHandlerBase () =
             (try
                 eventListenerInterface := (Obj.magic ((self#eventListenerInterfaceList)#get (!index)));
                 (self#processI (eventObject, !eventListenerInterface))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end);
             index := !index + 1
@@ -105,8 +105,8 @@ class downKeyEventHandlerBase () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let playerGameInput : PlayerGameInput.playerGameInput ref = ref (((Obj.magic list#objectArray.(!index)) :> PlayerGameInput.playerGameInput)) in ();
-                ignore (!playerGameInput#onDownKeyEvent ((Obj.magic eventObject)))
-            with e -> begin
+                ignore ((!playerGameInput)#onDownKeyEvent ((Obj.magic eventObject)))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -116,7 +116,7 @@ class downKeyEventHandlerBase () =
             (try
                 eventListenerInterface := (Obj.magic ((self#eventListenerInterfaceList)#get (!index)));
                 (self#processEvent ((Obj.magic eventObject), !eventListenerInterface))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end);
             index := !index + 1
@@ -128,7 +128,7 @@ class downKeyEventHandlerBase () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let downKeyEventListenerInterface : DownKeyEventListenerInterface.downKeyEventListenerInterface ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> DownKeyEventListenerInterface.downKeyEventListenerInterface)) in ();
-        ignore (!downKeyEventListenerInterface#onDownKey (eventObject))
+        ignore ((!downKeyEventListenerInterface)#onDownKey (eventObject))
         end [@@warning "-7-20"]
     
 
@@ -137,27 +137,27 @@ class downKeyEventHandlerBase () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let downKeyEventListenerInterface : DownKeyEventListenerInterface.downKeyEventListenerInterface ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> DownKeyEventListenerInterface.downKeyEventListenerInterface)) in ();
-        ignore (!downKeyEventListenerInterface#onDownKeyEvent ((Obj.magic eventObject)))
+        ignore ((!downKeyEventListenerInterface)#onDownKeyEvent ((Obj.magic eventObject)))
         end [@@warning "-7-20"]
     
 
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((super#toString ())));
-        ignore (!stringBuffer#append (tOTAL_LISTENERS));
-        ignore (!stringBuffer#appendint ((list#size ())));
+        ignore ((!stringBuffer)#append ((super#toString ())));
+        ignore ((!stringBuffer)#append (tOTAL_LISTENERS));
+        ignore ((!stringBuffer)#appendint ((list#size ())));
         let eventListenerInterface : EventListenerInterface.eventListenerInterface ref = ref (((Obj.magic 0) :> EventListenerInterface.eventListenerInterface)) in ();
         for index = 0 to (list#size ()) - 1 do
             (try
                 eventListenerInterface := (Obj.magic (list#get (index)));
-                ignore (!stringBuffer#append (lISTENER_LABEL));
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr !eventListenerInterface))))
-            with e -> begin
+                ignore ((!stringBuffer)#append (lISTENER_LABEL));
+                ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!eventListenerInterface)))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#tOSTRING, e))
             end)
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

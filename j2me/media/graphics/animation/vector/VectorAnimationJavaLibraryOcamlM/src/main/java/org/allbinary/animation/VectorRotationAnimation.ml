@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleFactory *)
 (* import org.allbinary.math.AngleInfo *)
 
-class vectorRotationAnimation ((currentPoints : int array array array), (basicColor : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class vectorRotationAnimation ((currentPoints_arg : int array array array), (basicColor_arg : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit VectorBaseRotationAnimation.vectorBaseRotationAnimation ((AngleInfo.getInstance ((java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / (Array.length currentPoints)))))))), currentPoints, basicColor, animationBehavior) as super
+    inherit VectorBaseRotationAnimation.vectorBaseRotationAnimation ((AngleInfo.getInstance ((java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / (Array.length currentPoints_arg)))))))), currentPoints_arg, basicColor_arg, animationBehavior) as super
     
     
 

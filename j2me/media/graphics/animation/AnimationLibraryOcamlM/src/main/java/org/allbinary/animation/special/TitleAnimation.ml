@@ -80,12 +80,12 @@ class titleAnimation ((animationInterfaceArray_arg : IndexedAnimation.indexedAni
         let currentTime : int ref = ref ((systemWrapper#currentTimeMillis ())) in ();
         let totalTimeElapsed : int ref = ref ((!currentTime - lastFrameStartTime)) in ();
         let indexedAnimationBehavior : IndexedAnimationBehavior.indexedAnimationBehavior ref = ref (((Obj.magic (self#getAnimationBehavior ())) :> IndexedAnimationBehavior.indexedAnimationBehavior)) in ();
-        if (!totalTimeElapsed > !indexedAnimationBehavior#frameDelayTime) then begin
+        if (!totalTimeElapsed > (!indexedAnimationBehavior)#frameDelayTime) then begin
             (self#previousFrame ());
             lastFrameStartTime <- !currentTime
         end;
         if ((animationInterfaceArray.(0)#getFrame ()) == 0) then begin
-            !indexedAnimationBehavior#set_loopIndex (!indexedAnimationBehavior#loopIndex + 1)
+            (!indexedAnimationBehavior)#set_loopIndex ((!indexedAnimationBehavior)#loopIndex + 1)
         end
         end [@@warning "-7"]
     
@@ -94,7 +94,7 @@ class titleAnimation ((animationInterfaceArray_arg : IndexedAnimation.indexedAni
         try
         begin
         let indexedAnimationBehavior : IndexedAnimationBehavior.indexedAnimationBehavior ref = ref (((Obj.magic (self#getAnimationBehavior ())) :> IndexedAnimationBehavior.indexedAnimationBehavior)) in ();
-        if (((!indexedAnimationBehavior#loopTotal = (- 1)) || (!indexedAnimationBehavior#loopIndex < !indexedAnimationBehavior#loopTotal)) || ((self#getFrame ()) <> 0)) then begin
+        if ((((!indexedAnimationBehavior)#loopTotal = (- 1)) || ((!indexedAnimationBehavior)#loopIndex < (!indexedAnimationBehavior)#loopTotal)) || ((self#getFrame ()) <> 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end else begin
             raise (Java_return (Obj.repr (true)))
@@ -145,7 +145,7 @@ class titleAnimation ((animationInterfaceArray_arg : IndexedAnimation.indexedAni
         begin
         (self#setLastFrame ());
         let indexedAnimationBehavior : IndexedAnimationBehavior.indexedAnimationBehavior ref = ref ((((Obj.magic (self#getAnimationBehavior ()))) :> IndexedAnimationBehavior.indexedAnimationBehavior)) in ();
-        ignore (!indexedAnimationBehavior#reset ())
+        ignore ((!indexedAnimationBehavior)#reset ())
         end [@@warning "-7"]
     
 

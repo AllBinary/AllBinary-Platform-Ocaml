@@ -96,7 +96,7 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
     method getDoc : 'return. unit -> 'return = fun () ->
         begin
         let document : Obj.t ref = ref ((Obj.repr ((self#getTransformInfoInterface ())#getDataDocument ()))) in ();
-        let dataNode : Obj.t ref = ref ((Obj.repr (((self#getTransformDocumentInterface ())#getDoc ())#importNode (((Obj.magic !document)#getFirstChild ()), true)))) in ();
+        let dataNode : Obj.t ref = ref ((Obj.repr (((self#getTransformDocumentInterface ())#getDoc ())#importNode (((Obj.magic (!document))#getFirstChild ()), true)))) in ();
         if ((Obj.magic !dataNode) != (Obj.magic 0)) then begin
             ignore (((self#getTransformDocumentInterface ())#getBaseNode ())#appendChild ((Obj.magic !dataNode)))
         end;
@@ -110,7 +110,7 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
             let success : string ref = ref ((XmlDocumentHelper.toString ((self#getDoc ())))) in ();
             let result : string ref = ref (((new BasicTransformer.basicTransformer (abeClientInformation, (self#getTransformInfoInterface ())))#translate (!success))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "view()", e))
             end;

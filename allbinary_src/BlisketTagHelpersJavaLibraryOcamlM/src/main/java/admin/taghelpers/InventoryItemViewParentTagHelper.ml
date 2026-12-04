@@ -36,13 +36,13 @@ class inventoryItemViewParentTagHelper () =
         if ((Obj.magic inventoryTag) != (Obj.magic 0)) then begin
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
-            let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic !validationViewHelper)#getViewObject ()) :> TransformInterface.transformInterface)) in ();
-            if ((!viewObject#getTypeId ()) <> (InventoryItemView.get_tYPE_ID ())) then begin
+            let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic (!validationViewHelper))#getViewObject ()) :> TransformInterface.transformInterface)) in ();
+            if (((!viewObject)#getTypeId ()) <> (InventoryItemView.get_tYPE_ID ())) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Must have "));
-                ignore (!stringBuffer#append ("InventoryItemView and not: "));
-                ignore (!stringBuffer#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
-                raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+                ignore ((!stringBuffer)#append ("Must have "));
+                ignore ((!stringBuffer)#append ("InventoryItemView and not: "));
+                ignore ((!stringBuffer)#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
+                raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !viewObject))))
         end else begin
@@ -59,13 +59,13 @@ class inventoryItemViewParentTagHelper () =
         if ((Obj.magic inventoryTag) != (Obj.magic 0)) then begin
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
-            let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic !validationViewHelper)#getViewObject ()) :> TransformInterface.transformInterface)) in ();
-            if ((!viewObject#getTypeId ()) <> (DownloadableInventoryItemView.get_tYPE_ID ())) then begin
+            let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic (!validationViewHelper))#getViewObject ()) :> TransformInterface.transformInterface)) in ();
+            if (((!viewObject)#getTypeId ()) <> (DownloadableInventoryItemView.get_tYPE_ID ())) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Must have "));
-                ignore (!stringBuffer#append ("DownloadableInventoryItemView and not: "));
-                ignore (!stringBuffer#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
-                raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+                ignore ((!stringBuffer)#append ("Must have "));
+                ignore ((!stringBuffer)#append ("DownloadableInventoryItemView and not: "));
+                ignore ((!stringBuffer)#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
+                raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !viewObject))))
         end else begin
@@ -82,13 +82,13 @@ class inventoryItemViewParentTagHelper () =
         if ((Obj.magic inventoryTag) != (Obj.magic 0)) then begin
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
-            let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic !validationViewHelper)#getViewObject ()) :> TransformInterface.transformInterface)) in ();
-            if (((!viewObject#getTypeId ()) <> (InventoryItemView.get_tYPE_ID ())) && ((!viewObject#getTypeId ()) <> (DownloadableInventoryItemView.get_tYPE_ID ()))) then begin
+            let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic (!validationViewHelper))#getViewObject ()) :> TransformInterface.transformInterface)) in ();
+            if ((((!viewObject)#getTypeId ()) <> (InventoryItemView.get_tYPE_ID ())) && (((!viewObject)#getTypeId ()) <> (DownloadableInventoryItemView.get_tYPE_ID ()))) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Must have "));
-                ignore (!stringBuffer#append ("specific TYPE_ID and not: "));
-                ignore (!stringBuffer#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
-                raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+                ignore ((!stringBuffer)#append ("Must have "));
+                ignore ((!stringBuffer)#append ("specific TYPE_ID and not: "));
+                ignore ((!stringBuffer)#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
+                raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !viewObject))))
         end else begin
@@ -103,11 +103,11 @@ class inventoryItemViewParentTagHelper () =
         begin
         if (not ((java_instanceof (Obj.repr helperObject) "ValidationViewHelper"))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Must have "));
-            ignore (!stringBuffer#append ("ValidationViewHelper"));
-            ignore (!stringBuffer#append ("and not: "));
-            ignore (!stringBuffer#append ((java_get_class (Obj.repr helperObject))));
-            raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+            ignore ((!stringBuffer)#append ("Must have "));
+            ignore ((!stringBuffer)#append ("ValidationViewHelper"));
+            ignore ((!stringBuffer)#append ("and not: "));
+            ignore ((!stringBuffer)#append ((java_get_class (Obj.repr helperObject))));
+            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end
         end
 

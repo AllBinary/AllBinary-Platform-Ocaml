@@ -33,9 +33,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class insertCssValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit CssCustomizerView.cssCustomizerView (transformInfoInterface) as super
+    inherit CssCustomizerView.cssCustomizerView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -59,7 +59,7 @@ class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.
                 ignore ((CustomizerUtil.getInstance ())#insert ((self#getTransformInfoInterface ()), (Obj.magic (self#styleValidationInterface))))
             end;
             !isValid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -72,8 +72,8 @@ class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -98,7 +98,7 @@ class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.
         begin
         (try
             ((StoreCustomizerComponentUtil.getInstance ())#generate ((self#abeClientInformation), (self#getTransformInfoInterface ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
@@ -118,7 +118,7 @@ class insertCssValidationView ((transformInfoInterface : TransformInfoInterface.
         ();
         (* super(...) is the inherit clause *) ();
         let requestHashMap : java_hash_map ref = ref ((((NameSpaceRequestParams.new_nameSpaceRequestParams_1_HttpServletRequest ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
-        (self#set_styleValidationInterface) ((CssStyleValidation.new_cssStyleValidation_1_Document (!requestHashMap)))
+        (self#set_styleValidationInterface) (Obj.magic ((CssStyleValidation.new_cssStyleValidation_1_HashMap (!requestHashMap))))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "InsertCssValidationView" (fun arguments -> Obj.repr (new insertCssValidationView (Obj.obj arguments)))

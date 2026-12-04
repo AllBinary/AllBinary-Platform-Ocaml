@@ -30,9 +30,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class addValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class addValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit WorkFlowView.workFlowView (transformInfoInterface) as super
+    inherit WorkFlowView.workFlowView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -46,7 +46,7 @@ class addValidationView ((transformInfoInterface : TransformInfoInterface.transf
         begin
         (try
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -63,10 +63,10 @@ class addValidationView ((transformInfoInterface : TransformInfoInterface.transf
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Workflow already exist", (Obj.magic self), "validationInfo()"))
                 end;
-                ignore (!stringBuffer#append ("The WorkFlow name you selected is already in use.<br/>  Please select another Name.<br />"))
+                ignore ((!stringBuffer)#append ("The WorkFlow name you selected is already in use.<br/>  Please select another Name.<br />"))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -98,7 +98,7 @@ class addValidationView ((transformInfoInterface : TransformInfoInterface.transf
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
         (* super(...) is the inherit clause *) ();
-        (self#set_workFlowInterface) (((NewWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, (self#getPropertiesHashMap ()), (self#getPageContext ()))))
+        (self#set_workFlowInterface) (Obj.magic (((NewWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, (self#getPropertiesHashMap ()), (self#getPageContext ())))))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AddValidationView" (fun arguments -> Obj.repr (new addValidationView (Obj.obj arguments)))

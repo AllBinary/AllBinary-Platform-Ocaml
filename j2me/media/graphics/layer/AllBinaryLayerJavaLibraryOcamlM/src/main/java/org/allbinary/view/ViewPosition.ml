@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 
-class viewPosition ((x : int), (y : int), (z : int)) =
+class viewPosition ((x_arg : int), (y_arg : int), (z_arg : int)) =
   object (self)
-    inherit ViewPositionBase.viewPositionBase (x, y, z)
+    inherit ViewPositionBase.viewPositionBase (x_arg, y_arg, z_arg)
     val mutable allbinaryLayer : AllBinaryLayer.allBinaryLayer = (Obj.magic 0)
     method allbinaryLayer = allbinaryLayer
     method set_allbinaryLayer value' = allbinaryLayer <- value'
@@ -60,7 +60,7 @@ class viewPosition ((x : int), (y : int), (z : int)) =
 
     method getZ2 () : int =
         begin
-        (java_to_int (Obj.repr ((((self#getZ ()) + (allbinaryLayer#getDepth ()))))))
+        (((self#getZ ()) + (allbinaryLayer#getDepth ())))
         end [@@warning "-7"]
     
 

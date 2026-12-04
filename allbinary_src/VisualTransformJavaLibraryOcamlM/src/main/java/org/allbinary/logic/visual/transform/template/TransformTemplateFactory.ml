@@ -47,9 +47,9 @@ class transformTemplateFactory () =
         begin
         (try
             let transformInfoEntity : TransformInfoEntity.transformInfoEntity ref = ref (((Obj.magic (java_call_static "TransformInfoEntityBuilder.getInstance" (Obj.repr ()))) :> TransformInfoEntity.transformInfoEntity)) in ();
-            let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!transformInfoEntity#get (templateName, propertiesHashMap, (Obj.magic pageContext))) :> TransformInfoInterface.transformInfoInterface)) in ();
+            let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntity)#get (templateName, propertiesHashMap, (Obj.magic pageContext))) :> TransformInfoInterface.transformInfoInterface)) in ();
             (Obj.magic ((Obj.magic ((TransformInfoObjectFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !transformInfoInterface)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed To Get Instance") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((!error ^ templateName) ^ "->TemplateFactory"), (Obj.magic self), "getInstance(viewName, HashMap, PageContext)", e))

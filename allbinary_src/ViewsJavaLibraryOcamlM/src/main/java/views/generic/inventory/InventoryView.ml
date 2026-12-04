@@ -36,9 +36,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class inventoryView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class inventoryView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -54,20 +54,20 @@ class inventoryView ((transformInfoInterface : TransformInfoInterface.transformI
             end;
             let inventoryEntityInterface : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
             let inventoryNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((InventoryData.get_iNVENTORY ()))))) in ();
-            let itemVector : BasicArrayList.basicArrayList ref = ref (((!inventoryEntityInterface#getItems ((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))))) :> BasicArrayList.basicArrayList)) in ();
-            ignore ((Obj.magic !inventoryNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_tOTAL_NUMBER_ITEMS_ON_THIS_PAGE ()), (java_string_of (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr ((!itemVector#size ())))))))))));
-            let size : int ref = ref ((!itemVector#size ())) in ();
+            let itemVector : BasicArrayList.basicArrayList ref = ref ((((!inventoryEntityInterface)#getItems ((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))))) :> BasicArrayList.basicArrayList)) in ();
+            ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_tOTAL_NUMBER_ITEMS_ON_THIS_PAGE ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (((!itemVector)#size ()))))))))));
+            let size : int ref = ref (((!itemVector)#size ())) in ();
             for index = 0 to !size - 1 do
-                let itemInterface : ItemInterface.itemInterface ref = ref (((Obj.magic (!itemVector#get (index))) :> ItemInterface.itemInterface)) in ();
+                let itemInterface : ItemInterface.itemInterface ref = ref (((Obj.magic ((!itemVector)#get (index))) :> ItemInterface.itemInterface)) in ();
                 if (!itemInterface != (Obj.magic 0)) then begin
                     let node : Obj.t ref = ref ((Obj.repr ((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList)))#toXmlNode ((Obj.magic document))))) in ();
-                    ignore ((Obj.magic !inventoryNode)#appendChild ((Obj.magic !node)))
+                    ignore ((Obj.magic (!inventoryNode))#appendChild ((Obj.magic !node)))
                 end else begin
                     ignore ((Obj.magic logUtil)#putF ("Inventory", (Obj.magic self), "toXmlNode"))
                 end
             done;
             (Obj.magic ((Obj.magic !inventoryNode)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;
@@ -87,7 +87,7 @@ class inventoryView ((transformInfoInterface : TransformInfoInterface.transformI
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to view Inventory") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))

@@ -96,25 +96,25 @@ class sVGAsJSONSimpleLoader () =
             raise (Java_return (Obj.repr (eMPTY_POINTS)))
         end;
         (try
-            let root : Obj.t ref = ref ((Obj.repr (new JSONObject.jSONObject (svgAsJson)))) in ();
-            let svgValue : Obj.t ref = ref ((Obj.repr ((Obj.magic !root)#opt (kEY_SVG)))) in ();
+            let root : Obj.t ref = ref ((Obj.repr (JSONObject.new_jSONObject_1_String (svgAsJson)))) in ();
+            let svgValue : Obj.t ref = ref ((Obj.repr ((Obj.magic (!root))#opt (kEY_SVG)))) in ();
             let svg : Obj.t ref = ref ((Obj.repr (if (!svgValue == (Obj.magic 0)) then (Obj.magic !root) else (self#asObject (!svgValue, kEY_SVG))))) in ();
             let pointVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            let objectArray : Obj.t array ref = ref (((Obj.magic !svg)#keysAsArray ())) in ();
-            let size : int ref = ref ((Array.length !objectArray)) in ();
+            let objectArray : Obj.t array ref = ref (((Obj.magic (!svg))#keysAsArray ())) in ();
+            let size : int ref = ref ((Array.length (!objectArray))) in ();
             for index = 0 to !size - 1 do
                 let key : string ref = ref ((Obj.magic !objectArray.(index))) in ();
-                let value : Obj.t ref = ref ((Obj.repr ((Obj.magic !svg)#opt (!key)))) in ();
+                let value : Obj.t ref = ref ((Obj.repr ((Obj.magic (!svg))#opt (!key)))) in ();
                 if (shapeTypeFactory#kEY_LINE = !key) then begin
                     (self#addShapes (!pointVector, !value, shapeTypeFactory#lINE))
-                end else if (shapeTypeFactory#equals (!key)) then begin
+                end else if (java_equals (Obj.repr (shapeTypeFactory)) (Obj.repr (!key))) then begin
                     (self#addShapes (!pointVector, !value, shapeTypeFactory#cIRCLE))
                 end else if ((shapeTypeFactory#kEY_RECT = !key) || (shapeTypeFactory#kEY_RECTANGLE = !key)) then begin
                     (self#addShapes (!pointVector, !value, shapeTypeFactory#rECTANGLE))
                 end
             done;
             (self#toPoints (!pointVector))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise (Failure (eRROR_PARSE_SVG_JSON))
         end)
         end
@@ -128,9 +128,9 @@ class sVGAsJSONSimpleLoader () =
         begin
         if (java_instanceof (Obj.repr value) "JSONArray") then begin
             let array : Obj.t ref = ref ((Obj.repr (Obj.magic value))) in ();
-            let size : int ref = ref (((Obj.magic !array)#length ())) in ();
+            let size : int ref = ref (((Obj.magic (!array))#length ())) in ();
             for index = 0 to !size - 1 do
-                (self#addShape ((Obj.magic pointVector), ((Obj.magic !array)#opt (index)), (Obj.magic shapeType)))
+                (self#addShape ((Obj.magic pointVector), ((Obj.magic (!array))#opt (index)), (Obj.magic shapeType)))
             done
         end else begin
             (self#addShape ((Obj.magic pointVector), value, (Obj.magic shapeType)))
@@ -173,8 +173,8 @@ class sVGAsJSONSimpleLoader () =
         let radius : int ref = ref ((self#readInt_j2 ((Obj.magic circle), kEY_R))) in ();
         for index = 0 to cIRCLE_SEGMENTS do
             let angle : float ref = ref ((((((Obj.magic (java_call_static "Math.get_pI" (Obj.repr ()))) *. 2.0) *. (float_of_int (index)))) /. (float_of_int (cIRCLE_SEGMENTS)))) in ();
-            let x : int ref = ref ((java_to_int (Obj.repr ((Float.to_int (Float.round ((!cx + (((Float.cos (!angle)) * !radius)))))))))) in ();
-            let y : int ref = ref ((java_to_int (Obj.repr ((Float.to_int (Float.round ((!cy + (((Float.sin (!angle)) * !radius)))))))))) in ();
+            let x : int ref = ref ((Float.to_int (Float.round (((float_of_int (!cx)) +. (((Float.cos (!angle)) *. (float_of_int (!radius))))))))) in ();
+            let y : int ref = ref ((Float.to_int (Float.round (((float_of_int (!cy)) +. (((Float.sin (!angle)) *. (float_of_int (!radius))))))))) in ();
             (self#addPoint ((Obj.magic pointVector), !x, !y))
         done;
         (self#addSeparator ((Obj.magic pointVector)))
@@ -242,7 +242,7 @@ class sVGAsJSONSimpleLoader () =
                 let value : Obj.t ref = ref ((Obj.repr ((Obj.magic anyType)#get (key)))) in ();
                 raise (Java_return (Obj.repr ((self#toInt (!value, key)))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (prerr_endline (Printexc.to_string e))
         end);
         defaultValue
@@ -255,10 +255,10 @@ class sVGAsJSONSimpleLoader () =
         try
         begin
         if (java_instanceof (Obj.repr value) "Number") then begin
-            raise (Java_return (Obj.repr ((java_to_int (Obj.repr ((Float.to_int (Float.round ((java_double_value (Obj.repr ((Obj.magic value)))))))))))))
+            raise (Java_return (Obj.repr ((Float.to_int (Float.round ((java_double_value (Obj.repr ((Obj.magic value))))))))))
         end;
         if (java_instanceof (Obj.repr value) "String") then begin
-            raise (Java_return (Obj.repr ((java_to_int (Obj.repr ((Float.to_int (Float.round ((float_of_string ((Obj.magic value))))))))))))
+            raise (Java_return (Obj.repr ((Float.to_int (Float.round ((float_of_string ((Obj.magic value)))))))))
         end;
         raise (Failure ((eRROR_INVALID_NUMBER_PREFIX ^ key)))
         end
@@ -333,15 +333,15 @@ and main ((_args : string array)) : unit =
         let svgAsJson : string ref = ref (((((((((("{\"svg\": {\n" ^ "    \"rect\": {\n") ^ "        \"width\": 20,\n") ^ "        \"fill\": \"#008c00\",\n") ^ "        \"height\": 20\n") ^ "    },\n") ^ "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n") ^ "    \"width\": 20,\n") ^ "    \"height\": 20\n") ^ "}}\n")) in ();
         let points : int array array ref = ref (((getInstance ())#load (!svgAsJson))) in ();
         let stringBuilder : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let size : int ref = ref ((Array.length !points)) in ();
+        let size : int ref = ref ((Array.length (!points))) in ();
         for index = 0 to !size - 1 do
             let size2 : int ref = ref ((Array.length !points.(index))) in ();
             for index2 = 0 to !size2 - 1 do
-                ignore (!stringBuilder#appendint ((java_to_int (Obj.repr (!points.(index).(index2))))));
-                ignore (!stringBuilder#append ((CommonSeps.getInstance ())#cOMMA))
+                ignore ((!stringBuilder)#appendint ((java_to_int (Obj.repr (!points.(index).(index2))))));
+                ignore ((!stringBuilder)#append ((CommonSeps.getInstance ())#cOMMA))
             done
         done;
-        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr !stringBuilder))))))
+        (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (!stringBuilder)))))))
         end
 let () = java_register_static "SVGAsJSONSimpleLoader.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "SVGAsJSONSimpleLoader.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

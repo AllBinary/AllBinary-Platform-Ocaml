@@ -49,13 +49,13 @@ class uniqueIdGenerator () =
         begin
         (try
             let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!vector#add (name));
-            ignore (!vector#add ((java_string_of (Obj.repr (value)))));
+            ignore ((!vector)#add (name));
+            ignore ((!vector)#add ((java_string_of (Obj.repr (value)))));
             ignore (idGeneratorEntity#insert (!vector))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "initialize", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "initialize", e))
             end
         end)
         end
@@ -71,13 +71,13 @@ class uniqueIdGenerator () =
         begin
         (try
             let idLong : int ref = ref ((idGeneratorEntity#get (name))) in ();
-            let newValue : int ref = ref (((!idLong + 1))) in ();
+            let newValue : int ref = ref ((((!idLong) + 1))) in ();
             ignore (idGeneratorEntity#update_j2 (name, !newValue));
-            (string_of_int !idLong)
-        with e -> begin
+            (string_of_int (!idLong))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getNext", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "getNext", e))
             end;
             "Error"
         end)

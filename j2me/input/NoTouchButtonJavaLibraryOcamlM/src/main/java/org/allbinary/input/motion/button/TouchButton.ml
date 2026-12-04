@@ -83,11 +83,11 @@ class touchButton ((touchButtonInput_arg : TouchButtonInput.touchButtonInput), (
             let x : int ref = ref (((rawRectangle#getWidth ()) * (cellPosition#getColumn ()))) in ();
             let y : int ref = ref (((rawRectangle#getHeight ()) * (cellPosition#getRow ()))) in ();
             let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
-            rectangle <- (new Rectangle.rectangle ((!pointFactory#createXY ((!x + xBorder), (!y + yBorder))), (rawRectangle#getWidth ()), (rawRectangle#getHeight ())));
+            rectangle <- (new Rectangle.rectangle (((!pointFactory)#createXY ((!x + xBorder), (!y + yBorder))), (rawRectangle#getWidth ()), (rawRectangle#getHeight ())));
             let point : GPoint.gPoint ref = ref (((rectangle#getPoint ()) :> GPoint.gPoint)) in ();
-            animationX <- (!point#getX ());
-            animationY <- (!point#getY ())
-        with e -> begin
+            animationX <- ((!point)#getX ());
+            animationY <- ((!point)#getY ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "updateRectangle", e))
         end)
         end [@@warning "-7"]
@@ -115,15 +115,15 @@ class touchButton ((touchButtonInput_arg : TouchButtonInput.touchButtonInput), (
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        ignore (!stringBuffer#append ("TouchButton: "));
-        ignore (!stringBuffer#append ((!stringUtil#toString (rectangle))));
-        ignore (!stringBuffer#append (" CellPosition: "));
-        ignore (!stringBuffer#append ((!stringUtil#toString (cellPosition))));
-        ignore (!stringBuffer#append (" xBorder: "));
-        ignore (!stringBuffer#appendint (xBorder));
-        ignore (!stringBuffer#append (" yBorder: "));
-        ignore (!stringBuffer#appendint (yBorder));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("TouchButton: "));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString (rectangle))));
+        ignore ((!stringBuffer)#append (" CellPosition: "));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString (cellPosition))));
+        ignore ((!stringBuffer)#append (" xBorder: "));
+        ignore ((!stringBuffer)#appendint (xBorder));
+        ignore ((!stringBuffer)#append (" yBorder: "));
+        ignore ((!stringBuffer)#appendint (yBorder));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

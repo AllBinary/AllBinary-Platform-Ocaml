@@ -53,7 +53,7 @@ class advertisementAreasEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
@@ -64,14 +64,14 @@ class advertisementAreasEntity () =
     method get : 'return. string -> 'return = fun ((storeName : string)) ->
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
+        ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, storeName));
         let hashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!hashMapVector#size ())) in ();
+        let size : int ref = ref (((!hashMapVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let hashMap : java_hash_map ref = ref (((Obj.magic (!hashMapVector#get (index))) :> java_hash_map)) in ();
+            let hashMap : java_hash_map ref = ref (((Obj.magic ((!hashMapVector)#get (index))) :> java_hash_map)) in ();
             if (!hashMap != (Obj.magic 0)) then begin
-                ignore (!vector#add ((Obj.magic (new AdvertisementArea.advertisementArea (!hashMap)))))
+                ignore ((!vector)#add ((Obj.magic (new AdvertisementArea.advertisementArea (!hashMap)))))
             end
         done;
         (Obj.magic (!vector))
@@ -80,14 +80,14 @@ class advertisementAreasEntity () =
     method get_j1 : 'return. string -> 'return = fun ((storeName : string)) ->
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
+        ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, storeName));
         let hashMapVector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!hashMapVector#size ())) in ();
+        let size : int ref = ref (((!hashMapVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let hashMap : java_hash_map ref = ref (((Obj.magic (!hashMapVector#get (index))) :> java_hash_map)) in ();
+            let hashMap : java_hash_map ref = ref (((Obj.magic ((!hashMapVector)#get (index))) :> java_hash_map)) in ();
             if (!hashMap != (Obj.magic 0)) then begin
-                ignore (!vector#add ((Obj.magic (new AdvertisementArea.advertisementArea (!hashMap)))))
+                ignore ((!vector)#add ((Obj.magic (new AdvertisementArea.advertisementArea (!hashMap)))))
             end
         done;
         (Obj.magic (!vector))
@@ -98,8 +98,8 @@ class advertisementAreasEntity () =
         try
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put ((StoreFrontData.getInstance ())#nAME, storeName));
-        ignore (!keysAndValues#put ((AdvertisementAreaData.getInstance ())#nAME, advertisementAreaName));
+        ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, storeName));
+        ignore ((!keysAndValues)#put ((AdvertisementAreaData.getInstance ())#nAME, advertisementAreaName));
         let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
         if (!hashMap != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr ((Obj.magic (new AdvertisementArea.advertisementArea (!hashMap))))))
@@ -114,11 +114,11 @@ class advertisementAreasEntity () =
         begin
         let advertisementAreaData : AdvertisementAreaData.advertisementAreaData ref = ref (((AdvertisementAreaData.getInstance ()) :> AdvertisementAreaData.advertisementAreaData)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE));
-        ignore (!stringBuffer#append ((self#getTableName ())));
-        ignore (!stringBuffer#append ((self#sqlStrings)#sTART));
-        ignore (((((((((((((((((!stringBuffer#append (!advertisementAreaData#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((StoreFrontData.getInstance ())#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append (!advertisementAreaData#dESCRIPTION))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append (!advertisementAreaData#cONSTRAINTS))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((AdvertisementCampaignData.getInstance ())#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((EntryData.getInstance ())#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append (!advertisementAreaData#nAME))#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE));
+        ignore ((!stringBuffer)#append ((self#getTableName ())));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#sTART));
+        ignore ((((((((((((((((((!stringBuffer)#append ((!advertisementAreaData)#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((StoreFrontData.getInstance ())#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((!advertisementAreaData)#dESCRIPTION))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((!advertisementAreaData)#cONSTRAINTS))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((AdvertisementCampaignData.getInstance ())#nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((EntryData.getInstance ())#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append ((!advertisementAreaData)#nAME))#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

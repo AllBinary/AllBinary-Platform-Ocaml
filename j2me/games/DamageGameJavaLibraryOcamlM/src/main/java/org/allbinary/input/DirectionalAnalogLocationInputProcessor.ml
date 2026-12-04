@@ -69,8 +69,8 @@ class directionalAnalogLocationInputProcessor ((inputProcessorArray_arg : GameIn
         (try
             let customGPoint : CustomGPoint.customGPoint ref = ref (((Obj.magic 0) :> CustomGPoint.customGPoint)) in ();
             customGPoint := ((Obj.magic analogLocationInput)#getCustomGPoint ());
-            let x : int ref = ref ((!customGPoint#getX ())) in ();
-            let y : int ref = ref ((!customGPoint#getY ())) in ();
+            let x : int ref = ref (((!customGPoint)#getX ())) in ();
+            let y : int ref = ref (((!customGPoint)#getY ())) in ();
             let leftTrigger : int ref = ref (((Obj.magic analogLocationInput)#getLeftTrigger ())) in ();
             let rightTrigger : int ref = ref (((Obj.magic analogLocationInput)#getRightTrigger ())) in ();
             if (!x < 0) then begin
@@ -89,9 +89,9 @@ class directionalAnalogLocationInputProcessor ((inputProcessorArray_arg : GameIn
             if (!rightTrigger > 0) then begin
                 ignore (inputProcessorArray.((rightTriggerGameKeyEvent#getKey ()))#processAnalog ((Obj.magic allbinaryLayerManager), rightTriggerGameKeyEvent, !rightTrigger))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put ("Unable to process analog input", (Obj.magic self), !commonStrings#pROCESS, e))
+            ignore ((Obj.magic logUtil)#put ("Unable to process analog input", (Obj.magic self), (!commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
     
@@ -121,9 +121,9 @@ class directionalAnalogLocationInputProcessor ((inputProcessorArray_arg : GameIn
             downGameKeyEvent <- ((GameKeyEventFactory.getInstance ())#getInstanceForInput ((Obj.magic self), gameKeyFactory#dOWN));
             leftTriggerGameKeyEvent <- ((GameKeyEventFactory.getInstance ())#getInstanceForInput ((Obj.magic self), gameKeyFactory#kEY_NUM0));
             rightTriggerGameKeyEvent <- ((GameKeyEventFactory.getInstance ())#getInstanceForInput ((Obj.magic self), gameKeyFactory#kEY_NUM5))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
   end [@@warning "-20"]

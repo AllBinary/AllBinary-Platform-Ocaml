@@ -65,12 +65,12 @@ class destroyedEvent ((combatGameCanvas : AllBinaryGameCanvas.allBinaryGameCanva
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("DestroyedEvent: \n"));
-        ignore (!stringBuffer#append ("AllBinaryLayerInterface: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr allBinaryLayerInterface))));
-        ignore (!stringBuffer#append ("\nAllBinaryGameCanvas: "));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((self#getAllBinaryGameCanvas ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("DestroyedEvent: \n"));
+        ignore ((!stringBuffer)#append ("AllBinaryLayerInterface: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr allBinaryLayerInterface))));
+        ignore ((!stringBuffer)#append ("\nAllBinaryGameCanvas: "));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((self#getAllBinaryGameCanvas ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

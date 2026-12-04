@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.logic.string.StringMaker *)
 
-class allBinaryJ2METiledLayer ((dataId : int), tiledLayer, (mapTwoDArray : int array array), (debugColor_arg : int)) =
+class allBinaryJ2METiledLayer ((dataId_arg : int), tiledLayer, (mapTwoDArray : int array array), (debugColor_arg : int)) =
   object (self)
-    inherit AllBinaryTiledLayer.allBinaryTiledLayer (dataId, (tiledLayer#getWidth ()), (tiledLayer#getHeight ()), (tiledLayer#getCellWidth ()), (tiledLayer#getCellHeight ())) as super
+    inherit AllBinaryTiledLayer.allBinaryTiledLayer (dataId_arg, (tiledLayer#getWidth ()), (tiledLayer#getHeight ()), (tiledLayer#getCellWidth ()), (tiledLayer#getCellHeight ())) as super
     val mutable tiledLayerP : Obj.t = Obj.repr 0
     method tiledLayerP : 'r. 'r = Obj.magic tiledLayerP
     method set_tiledLayerP : 'v. 'v -> unit = fun value' -> tiledLayerP <- Obj.repr value'
@@ -77,8 +77,8 @@ class allBinaryJ2METiledLayer ((dataId : int), tiledLayer, (mapTwoDArray : int a
                     raise Java_continue
                 end;
                 tile := !tile - 1;
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                ignore ((Obj.magic graphics)#drawString ((java_string_of (Obj.repr (((((!stringMaker#appendint (!columnIndex))#append (!commonSeps#cOMMA))#appendint (!rowIndex))#append (!commonSeps#cOLON))#appendint (!tile)))), (!x + 5), (!y + 10), 0))
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                ignore ((Obj.magic graphics)#drawString ((java_string_of (Obj.repr ((((((!stringMaker)#appendint (!columnIndex))#append ((!commonSeps)#cOMMA))#appendint (!rowIndex))#append ((!commonSeps)#cOLON))#appendint (!tile)))), (!x + 5), (!y + 10), 0))
                 with Java_continue -> ());
                 columnIndex := !columnIndex + 1;
                 x := (!x + !tileWidth)

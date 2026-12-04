@@ -45,19 +45,19 @@ class assignWaypointsUtil () =
         (try
             let list : BasicArrayList.basicArrayList ref = ref (((((Obj.magic ownerAdvancedRTSGameLayer)#getWaypointBehavior ())#getOwnedWaypointList ()) :> BasicArrayList.basicArrayList)) in ();
             let unitWaypointBehavior : UnitWaypointBehavior.unitWaypointBehavior ref = ref (((Obj.magic ((Obj.magic unitLayer)#getWaypointBehavior ())) :> UnitWaypointBehavior.unitWaypointBehavior)) in ();
-            for index = ((!list#size ()) - 1) downto 0 do
-                let ownedWaypointLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (!list#get (index))) :> RTSLayer.rTSLayer)) in ();
+            for index = (((!list)#size ()) - 1) downto 0 do
+                let ownedWaypointLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic ((!list)#get (index))) :> RTSLayer.rTSLayer)) in ();
                 ignore (wAYPOINT_EVENT#setRtsLayer (!ownedWaypointLayer));
-                ignore (!unitWaypointBehavior#onWaypointEvent (wAYPOINT_EVENT))
+                ignore ((!unitWaypointBehavior)#onWaypointEvent (wAYPOINT_EVENT))
             done;
             let waypointLayer : PathFindingLayerInterface.pathFindingLayerInterface ref = ref ((((PrimaryWaypointHelper.getInstance ())#getWaypointLayer ()) :> PathFindingLayerInterface.pathFindingLayerInterface)) in ();
             if ((Obj.repr !waypointLayer) != (Obj.repr (NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()))) then begin
                 ignore (wAYPOINT_EVENT#setRtsLayer (!waypointLayer));
-                ignore (!unitWaypointBehavior#onWaypointEvent (wAYPOINT_EVENT))
+                ignore ((!unitWaypointBehavior)#onWaypointEvent (wAYPOINT_EVENT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "set", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "set", e))
         end)
         end [@@warning "-20"]
 

@@ -81,7 +81,7 @@ class allBinaryMidlet () =
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (sETTING_))#append (!title))#append (_DISPLAY_))#append (((StringUtil.getInstance ())#toString ((Obj.magic newDisplay))))))), (Obj.magic self), sET_DISPLAY))
         end;
         let display : Obj.t ref = ref ((Obj.repr (self#getDisplay ()))) in ();
-        ignore ((Obj.magic !display)#setCurrent ((Obj.magic newDisplay)))
+        ignore ((Obj.magic (!display))#setCurrent ((Obj.magic newDisplay)))
         end [@@warning "-7-20"]
     
 
@@ -134,7 +134,7 @@ class allBinaryMidlet () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), !mETHOD_NAME));
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((Memory.getInfo ()), (Obj.magic self), !mETHOD_NAME))));
             (self#setDestroyed (true))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))
         end)
         end [@@warning "-7"]

@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.graphics.form.item.CustomTextBox *)
 
-class customTextBox2 (cmdListener, (label : string), (text : string), (maxSize : int), (constraints : int), font, (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class customTextBox2 (cmdListener, (label : string), (text : string), (maxSize : int), (constraints : int), font, (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit CustomTextBox.customTextBox (cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
+    inherit CustomTextBox.customTextBox (cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor_arg, foregroundBasicColor_arg)
     
 
     initializer

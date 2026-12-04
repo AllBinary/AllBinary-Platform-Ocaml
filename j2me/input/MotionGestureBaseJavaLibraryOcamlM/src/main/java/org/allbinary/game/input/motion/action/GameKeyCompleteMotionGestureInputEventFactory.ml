@@ -50,7 +50,7 @@ class gameKeyCompleteMotionGestureInputEventFactory () =
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#sTART_LABEL))#appendint ((eventList#size ()))))), (Obj.magic self), "updateAll"));
         for index = ((eventList#size ()) - 1) downto 0 do
             let gameKeyCompleteMotionGestureInputEvent : Obj.t ref = ref ((Obj.repr (Obj.magic eventList#objectArray.(index)))) in ();
-            ignore ((Obj.magic !gameKeyCompleteMotionGestureInputEvent)#update ())
+            ignore ((Obj.magic (!gameKeyCompleteMotionGestureInputEvent))#update ())
         done
         end
 

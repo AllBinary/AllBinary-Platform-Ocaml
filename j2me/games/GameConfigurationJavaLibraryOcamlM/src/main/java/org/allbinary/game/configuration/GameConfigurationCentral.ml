@@ -97,19 +97,19 @@ class gameConfigurationCentral () =
         (try
             let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
             let keyValuePersistance : Obj.t ref = ref ((Obj.repr (GameConfigurationPersistanceSingleton.getInstance ()))) in ();
-            ignore ((Obj.magic !keyValuePersistance)#clear ());
-            ignore ((Obj.magic !keyValuePersistance)#loadAll ((Obj.magic abeClientInformation)));
-            let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic !keyValuePersistance)#getIds ()) :> BasicArrayList.basicArrayList)) in ();
-            if ((!list#size ()) > 0) then begin
-                let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic !keyValuePersistance)#get (0)))) in ();
+            ignore ((Obj.magic (!keyValuePersistance))#clear ());
+            ignore ((Obj.magic (!keyValuePersistance))#loadAll ((Obj.magic abeClientInformation)));
+            let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!keyValuePersistance))#getIds ()) :> BasicArrayList.basicArrayList)) in ();
+            if (((!list)#size ()) > 0) then begin
+                let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (!keyValuePersistance))#get (0)))) in ();
                 let anyType : Obj.t ref = ref ((Obj.repr (Obj.magic (sCALE#getName ())))) in ();
-                let value : string ref = ref ((Obj.magic ((Obj.magic !hashtable)#get (!anyType)))) in ();
-                ignore (sCALE#setValue ((!smallIntegerSingletonFactory#getAt ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!value)))))))))
+                let value : string ref = ref ((Obj.magic ((Obj.magic (!hashtable))#get (!anyType)))) in ();
+                ignore (sCALE#setValue (((!smallIntegerSingletonFactory)#getAt ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!value)))))))))
             end else begin
-                ignore ((Obj.magic logUtil)#putF ("No Game Configuration To Load", (Obj.magic self), !commonStrings#lOAD))
+                ignore ((Obj.magic logUtil)#putF ("No Game Configuration To Load", (Obj.magic self), (!commonStrings)#lOAD))
             end
-        with e -> begin
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#lOAD, e))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#lOAD, e))
         end)
         end [@@warning "-20"]
     
@@ -130,59 +130,59 @@ class gameConfigurationCentral () =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonStrings : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((sCALE#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (sCALE#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((oRIENTATION#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (oRIENTATION#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((sENSOR_UPDATE_RATE#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (sENSOR_UPDATE_RATE#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((vIBRATION#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (vIBRATION#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((cHALLENGE_LEVEL#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (cHALLENGE_LEVEL#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((cOLLIDE_DAMAGE#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (cOLLIDE_DAMAGE#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((dURABILITY_CHALLENGE_LEVEL#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (dURABILITY_CHALLENGE_LEVEL#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((sPEED_CHALLENGE_LEVEL#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (sPEED_CHALLENGE_LEVEL#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((aTTACK_CHALLENGE_LEVEL#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (aTTACK_CHALLENGE_LEVEL#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((cONTROL_LEVEL#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (cONTROL_LEVEL#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((sPEED#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (sPEED#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((mAX_GAME_OBJECTS#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (mAX_GAME_OBJECTS#getValue ()))))))));
-        ignore (!stringBuffer#append (!commonStrings#cOMMA_SEP));
-        ignore (!stringBuffer#append ((mAX_LAYERS#getName ())));
-        ignore (!stringBuffer#append (!commonStrings#eQUALS));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (mAX_LAYERS#getValue ()))))))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((sCALE#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (sCALE#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((oRIENTATION#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (oRIENTATION#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((sENSOR_UPDATE_RATE#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (sENSOR_UPDATE_RATE#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((vIBRATION#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (vIBRATION#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((cHALLENGE_LEVEL#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (cHALLENGE_LEVEL#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((cOLLIDE_DAMAGE#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (cOLLIDE_DAMAGE#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((dURABILITY_CHALLENGE_LEVEL#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (dURABILITY_CHALLENGE_LEVEL#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((sPEED_CHALLENGE_LEVEL#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (sPEED_CHALLENGE_LEVEL#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((aTTACK_CHALLENGE_LEVEL#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (aTTACK_CHALLENGE_LEVEL#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((cONTROL_LEVEL#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (cONTROL_LEVEL#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((sPEED#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (sPEED#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((mAX_GAME_OBJECTS#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (mAX_GAME_OBJECTS#getValue ())))));
+        ignore ((!stringBuffer)#append ((!commonStrings)#cOMMA_SEP));
+        ignore ((!stringBuffer)#append ((mAX_LAYERS#getName ())));
+        ignore ((!stringBuffer)#append ((!commonStrings)#eQUALS));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (mAX_LAYERS#getValue ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer
@@ -206,21 +206,21 @@ class gameConfigurationCentral () =
         gameControlFidelity <- 36;
         ();
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
-        sCALE <- (new GameConfiguration.gameConfiguration ("Scale", (!smallIntegerSingletonFactory#getAt (2)), (!smallIntegerSingletonFactory#getAt (2)), (!smallIntegerSingletonFactory#getAt (3))));
-        oRIENTATION <- (new GameConfiguration.gameConfiguration ("Orientation", (!smallIntegerSingletonFactory#getAt (0)), (!smallIntegerSingletonFactory#getAt (0)), (!smallIntegerSingletonFactory#getAt (8))));
-        sENSOR_UPDATE_RATE <- (new GameConfiguration.gameConfiguration ("Sensor Update Rate", (!smallIntegerSingletonFactory#getAt (0)), (!smallIntegerSingletonFactory#getAt (0)), (!smallIntegerSingletonFactory#getAt (3))));
-        vIBRATION <- (new GameConfiguration.gameConfiguration ("Vibration", (!smallIntegerSingletonFactory#getAt (0)), (!smallIntegerSingletonFactory#getAt (0)), (!smallIntegerSingletonFactory#getAt (3))));
-        cHALLENGE_LEVEL <- (new GameConfiguration.gameConfiguration ("Global Challenge Level", (!smallIntegerSingletonFactory#getAt (3)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (10))));
-        cOLLIDE_DAMAGE <- (new GameConfiguration.gameConfiguration ("Collide Damage Challenge Level", (!smallIntegerSingletonFactory#getAt (3)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (10))));
-        dURABILITY_CHALLENGE_LEVEL <- (new GameConfiguration.gameConfiguration ("Enemy Durability Challenge Level", (!smallIntegerSingletonFactory#getAt (3)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (10))));
-        sPEED_CHALLENGE_LEVEL <- (new GameConfiguration.gameConfiguration ("Enemy Speed Challenge Level", (!smallIntegerSingletonFactory#getAt (3)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (10))));
-        aTTACK_CHALLENGE_LEVEL <- (new GameConfiguration.gameConfiguration ("Enemy Attack Challenge Level", (!smallIntegerSingletonFactory#getAt (3)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (10))));
-        cONTROL_LEVEL <- (new GameConfiguration.gameConfiguration ("Control Fidelity", (!smallIntegerSingletonFactory#getAt (5)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (10))));
-        pLAYER_INPUT_WAIT <- (new GameConfiguration.gameConfiguration ("Input Wait", (!smallIntegerSingletonFactory#getAt (5)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (10))));
-        sPEED <- (new GameConfiguration.gameConfiguration ("Game Speed (Device Specific)", (!smallIntegerSingletonFactory#getAt (5)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (10))));
-        sOUND_VOLUME <- (new GameConfiguration.gameConfiguration ("Sound Volume", (!smallIntegerSingletonFactory#getAt (6)), (!smallIntegerSingletonFactory#getAt (0)), (!smallIntegerSingletonFactory#getAt (10))));
-        mAX_GAME_OBJECTS <- (new GameConfiguration.gameConfiguration ("Max Game Objects", (!smallIntegerSingletonFactory#getAt (20)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (50))));
-        mAX_LAYERS <- (new GameConfiguration.gameConfiguration ("Max Layers", (!smallIntegerSingletonFactory#getAt (20)), (!smallIntegerSingletonFactory#getAt (1)), (!smallIntegerSingletonFactory#getAt (50))))
+        sCALE <- (new GameConfiguration.gameConfiguration ("Scale", ((!smallIntegerSingletonFactory)#getAt (2)), ((!smallIntegerSingletonFactory)#getAt (2)), ((!smallIntegerSingletonFactory)#getAt (3))));
+        oRIENTATION <- (new GameConfiguration.gameConfiguration ("Orientation", ((!smallIntegerSingletonFactory)#getAt (0)), ((!smallIntegerSingletonFactory)#getAt (0)), ((!smallIntegerSingletonFactory)#getAt (8))));
+        sENSOR_UPDATE_RATE <- (new GameConfiguration.gameConfiguration ("Sensor Update Rate", ((!smallIntegerSingletonFactory)#getAt (0)), ((!smallIntegerSingletonFactory)#getAt (0)), ((!smallIntegerSingletonFactory)#getAt (3))));
+        vIBRATION <- (new GameConfiguration.gameConfiguration ("Vibration", ((!smallIntegerSingletonFactory)#getAt (0)), ((!smallIntegerSingletonFactory)#getAt (0)), ((!smallIntegerSingletonFactory)#getAt (3))));
+        cHALLENGE_LEVEL <- (new GameConfiguration.gameConfiguration ("Global Challenge Level", ((!smallIntegerSingletonFactory)#getAt (3)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        cOLLIDE_DAMAGE <- (new GameConfiguration.gameConfiguration ("Collide Damage Challenge Level", ((!smallIntegerSingletonFactory)#getAt (3)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        dURABILITY_CHALLENGE_LEVEL <- (new GameConfiguration.gameConfiguration ("Enemy Durability Challenge Level", ((!smallIntegerSingletonFactory)#getAt (3)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        sPEED_CHALLENGE_LEVEL <- (new GameConfiguration.gameConfiguration ("Enemy Speed Challenge Level", ((!smallIntegerSingletonFactory)#getAt (3)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        aTTACK_CHALLENGE_LEVEL <- (new GameConfiguration.gameConfiguration ("Enemy Attack Challenge Level", ((!smallIntegerSingletonFactory)#getAt (3)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        cONTROL_LEVEL <- (new GameConfiguration.gameConfiguration ("Control Fidelity", ((!smallIntegerSingletonFactory)#getAt (5)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        pLAYER_INPUT_WAIT <- (new GameConfiguration.gameConfiguration ("Input Wait", ((!smallIntegerSingletonFactory)#getAt (5)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        sPEED <- (new GameConfiguration.gameConfiguration ("Game Speed (Device Specific)", ((!smallIntegerSingletonFactory)#getAt (5)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        sOUND_VOLUME <- (new GameConfiguration.gameConfiguration ("Sound Volume", ((!smallIntegerSingletonFactory)#getAt (6)), ((!smallIntegerSingletonFactory)#getAt (0)), ((!smallIntegerSingletonFactory)#getAt (10))));
+        mAX_GAME_OBJECTS <- (new GameConfiguration.gameConfiguration ("Max Game Objects", ((!smallIntegerSingletonFactory)#getAt (20)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (50))));
+        mAX_LAYERS <- (new GameConfiguration.gameConfiguration ("Max Layers", ((!smallIntegerSingletonFactory)#getAt (20)), ((!smallIntegerSingletonFactory)#getAt (1)), ((!smallIntegerSingletonFactory)#getAt (50))))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "GameConfigurationCentral" (fun arguments -> Obj.repr (new gameConfigurationCentral (Obj.obj arguments)))

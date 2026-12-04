@@ -53,8 +53,8 @@ class storeFrontInventoryStatistics ((storeFrontInterface : StoreFrontInterface.
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((StoreFrontInventoryStatisticsData.getInstance ())#nUMBEROFITEMS, (string_of_int (self#getNumber ()))));
-        ignore (!hashMap#put ((StoreFrontInventoryStatisticsData.getInstance ())#tOTALVALUE, (java_string_of (Obj.repr (self#getTotal ())))));
+        ignore ((!hashMap)#put ((StoreFrontInventoryStatisticsData.getInstance ())#nUMBEROFITEMS, (string_of_int (self#getNumber ()))));
+        ignore ((!hashMap)#put ((StoreFrontInventoryStatisticsData.getInstance ())#tOTALVALUE, (java_string_of (Obj.repr (self#getTotal ())))));
         (!hashMap :> java_hash_map)
         end
     
@@ -77,15 +77,15 @@ class storeFrontInventoryStatistics ((storeFrontInterface : StoreFrontInterface.
         ();
         totalInventorySaleValueMoney <- (new Money.money ());
         let inventoryEntityInterface : InventoryEntityInterface.inventoryEntityInterface ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntityInterface.inventoryEntityInterface)) in ();
-        let itemVector : BasicArrayList.basicArrayList ref = ref (((!inventoryEntityInterface#getItems (storeFrontInterface)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!itemVector#size ())) in ();
+        let itemVector : BasicArrayList.basicArrayList ref = ref ((((!inventoryEntityInterface)#getItems (storeFrontInterface)) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref (((!itemVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let itemInterface : ItemInterface.itemInterface ref = ref (((Obj.magic (!itemVector#get (index))) :> ItemInterface.itemInterface)) in ();
-            let numberInStock : int ref = ref ((java_int_value (Obj.repr ((!itemInterface#getNumber ()))))) in ();
+            let itemInterface : ItemInterface.itemInterface ref = ref (((Obj.magic ((!itemVector)#get (index))) :> ItemInterface.itemInterface)) in ();
+            let numberInStock : int ref = ref ((java_int_value (Obj.repr (((!itemInterface)#getNumber ()))))) in ();
             totalNumberOfItems <- (totalNumberOfItems + !numberInStock);
-            let itemPriceMoney : Money.money ref = ref (((!itemInterface#getPrice ()) :> Money.money)) in ();
-            ignore (!itemPriceMoney#multiply_j1_int (!numberInStock));
-            ignore (totalInventorySaleValueMoney#add_j1_String ((java_string_of (Obj.repr !itemPriceMoney))))
+            let itemPriceMoney : Money.money ref = ref ((((!itemInterface)#getPrice ()) :> Money.money)) in ();
+            ignore ((!itemPriceMoney)#multiply_j1_int (!numberInStock));
+            ignore (totalInventorySaleValueMoney#add_j1_String ((java_string_of (Obj.repr (!itemPriceMoney)))))
         done
       end
   end

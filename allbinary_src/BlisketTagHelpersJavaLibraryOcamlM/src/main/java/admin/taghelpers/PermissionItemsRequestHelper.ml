@@ -105,19 +105,19 @@ class permissionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
     method getHashMap () : java_hash_map =
         begin
         let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!values#put (basicItemData#iD, id));
-        ignore (!values#put (basicItemData#nUMBER, number));
-        ignore (!values#put ((EntryData.getInstance ())#eNABLE, enabled));
-        ignore (!values#put ((PermissionItemData.get_wHO ()), who));
-        ignore (!values#put ((PermissionItemData.get_wHAT ()), what));
-        ignore (!values#put ((PermissionItemData.get_tYPE ()), type_));
-        ignore (!values#put ((PermissionItemData.get_rEMOTE_ADDR ()), remoteAddr));
-        ignore (!values#put ((PermissionItemData.get_sTART_TIME ()), startTime));
-        ignore (!values#put ((PermissionItemData.get_eND_TIME ()), endTime));
-        ignore (!values#put (basicItemData#pRICE, price));
+        ignore ((!values)#put (basicItemData#iD, id));
+        ignore ((!values)#put (basicItemData#nUMBER, number));
+        ignore ((!values)#put ((EntryData.getInstance ())#eNABLE, enabled));
+        ignore ((!values)#put ((PermissionItemData.get_wHO ()), who));
+        ignore ((!values)#put ((PermissionItemData.get_wHAT ()), what));
+        ignore ((!values)#put ((PermissionItemData.get_tYPE ()), type_));
+        ignore ((!values)#put ((PermissionItemData.get_rEMOTE_ADDR ()), remoteAddr));
+        ignore ((!values)#put ((PermissionItemData.get_sTART_TIME ()), startTime));
+        ignore ((!values)#put ((PermissionItemData.get_eND_TIME ()), endTime));
+        ignore ((!values)#put (basicItemData#pRICE, price));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
-        ignore (!values#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
+        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        ignore ((!values)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!values :> java_hash_map)
         end [@@warning "-7"]
     
@@ -126,27 +126,27 @@ class permissionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
+            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!values#add (id));
-            ignore (!values#add (number));
-            ignore (!values#add (enabled));
-            ignore (!values#add (who));
-            ignore (!values#add (what));
-            ignore (!values#add (type_));
-            ignore (!values#add (remoteAddr));
-            ignore (!values#add (startTime));
-            ignore (!values#add (endTime));
-            ignore (!values#add (price));
-            ignore (!values#add (!time));
-            ignore (!values#add (!time));
+            ignore ((!values)#add (id));
+            ignore ((!values)#add (number));
+            ignore ((!values)#add (enabled));
+            ignore ((!values)#add (who));
+            ignore ((!values)#add (what));
+            ignore ((!values)#add (type_));
+            ignore ((!values)#add (remoteAddr));
+            ignore ((!values)#add (startTime));
+            ignore ((!values)#add (endTime));
+            ignore ((!values)#add (price));
+            ignore ((!values)#add (!time));
+            ignore ((!values)#add (!time));
             ignore (((PermissionItemsEntityFactory.getInstance ())#getPermissionItemsEntityInstance ())#insert (!values));
             let success : string ref = ref ((("Successfully inserted " ^ id) ^ " into items table")) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "insert()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ((("Failed to insert " ^ id) ^ " into items table")) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "inserts()", e))
@@ -165,7 +165,7 @@ class permissionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "delete()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to delete") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
@@ -185,7 +185,7 @@ class permissionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (id))#append ((CommonSeps.getInstance ())#sPACE))#append (!success)))), (Obj.magic self), "update()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref (("Failed to update: " ^ id)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))

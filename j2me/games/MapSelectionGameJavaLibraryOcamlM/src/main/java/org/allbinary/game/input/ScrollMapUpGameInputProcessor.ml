@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.input.event.GameKeyEvent *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class scrollMapUpGameInputProcessor (scrollMapPlayerGameInput) =
+class scrollMapUpGameInputProcessor (scrollMapPlayerGameInput_arg) =
   object (self)
-    inherit ScrollMapGameInputProcessor.scrollMapGameInputProcessor (scrollMapPlayerGameInput)
+    inherit ScrollMapGameInputProcessor.scrollMapGameInputProcessor (scrollMapPlayerGameInput_arg)
     
     
 

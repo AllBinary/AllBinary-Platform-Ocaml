@@ -27,9 +27,9 @@ let get : 'any1 'return. 'any1 * string -> 'return = fun (document, (errorText :
         begin
         (try
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((ErrorData.getInstance ())#nAME)))) in ();
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ErrorData.getInstance ())#tEXT, errorText))));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ErrorData.getInstance ())#tEXT, errorText))));
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise (Failure ("Error Node Creation Failure"))
         end)
         end [@@warning "-20"]

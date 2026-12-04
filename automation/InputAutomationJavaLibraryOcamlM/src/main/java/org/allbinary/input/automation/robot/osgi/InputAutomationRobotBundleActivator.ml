@@ -86,10 +86,10 @@ class inputAutomationRobotBundleActivator () =
             if ((Obj.magic !inputAutomationRobotChangeListener) != (Obj.magic 0)) then begin
                 for index = 0 to (Array.length (self#getInputRobotInterface ())) - 1 do
                     let inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent ref = ref (((InputAutomationRobotUtil.getChangeEvent ((self#getInputRobotInterface ()).(index))) :> InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent)) in ();
-                    ignore ((Obj.magic !inputAutomationRobotChangeListener)#onAdd (!inputAutomationRobotChangeEvent))
+                    ignore ((Obj.magic (!inputAutomationRobotChangeListener))#onAdd (!inputAutomationRobotChangeEvent))
                 done
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "addModules"))
         end)
         end [@@warning "-20"]
@@ -104,10 +104,10 @@ class inputAutomationRobotBundleActivator () =
             if ((Obj.magic !inputAutomationRobotChangeListener) != (Obj.magic 0)) then begin
                 for index = 0 to (Array.length (self#getInputRobotInterface ())) - 1 do
                     let inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent ref = ref (((InputAutomationRobotUtil.getChangeEvent ((self#getInputRobotInterface ()).(index))) :> InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent)) in ();
-                    ignore ((Obj.magic !inputAutomationRobotChangeListener)#onRemove (!inputAutomationRobotChangeEvent))
+                    ignore ((Obj.magic (!inputAutomationRobotChangeListener))#onRemove (!inputAutomationRobotChangeEvent))
                 done
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "removeRobots"))
         end)
         end [@@warning "-20"]

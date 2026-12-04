@@ -61,18 +61,18 @@ class password ((password_arg : string)) =
         (try
             let valid : bool ref = ref (true) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Password: " ^ password), (Obj.magic self), !commonStrings#iS_VALID))
+                ignore ((Obj.magic logUtil)#putF (("Password: " ^ password), (Obj.magic self), (!commonStrings)#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (password, 6, (UserData.get_mAXLEN ())))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("Password is invalid", (Obj.magic self), !commonStrings#iS_VALID))
+                    ignore ((Obj.magic logUtil)#putF ("Password is invalid", (Obj.magic self), (!commonStrings)#iS_VALID))
                 end;
                 valid := false
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATIONERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", "Password", !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", "Password", (!commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -86,7 +86,7 @@ class password ((password_arg : string)) =
             raise (Java_return (Obj.repr ("Please enter a Password with more than 6 characters.<br />")))
         end;
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        !stringUtil#eMPTY_STRING
+        (!stringUtil)#eMPTY_STRING
         end
         with Java_return value -> Obj.obj value
     
@@ -94,11 +94,11 @@ class password ((password_arg : string)) =
     method toVector : 'return. string -> 'return = fun ((secret : string)) ->
         begin
         password <- ((StringUtil.getInstance ())#getNonNull (password));
-        let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextInt ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
+        let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextIntBound ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!vector#add ((java_string_of (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (!random))))))));
-        ignore (!vector#add (secret));
-        ignore (!vector#add (((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (password))));
+        ignore ((!vector)#add ((string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!random)))))));
+        ignore ((!vector)#add (secret));
+        ignore ((!vector)#add (((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (password))));
         (Obj.magic (!vector))
         end
     
@@ -107,10 +107,10 @@ class password ((password_arg : string)) =
         begin
         password <- ((StringUtil.getInstance ())#getNonNull (password));
         let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextInt ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
-        ignore (!values#put ((EntryData.getInstance ())#eNCRYPTION, (java_string_of (Obj.repr (Obj.obj (java_new "Integer" (Obj.repr (!random))))))));
-        ignore (!values#put ((UserData.get_sECRET ()), secret));
-        ignore (!values#put ((UserData.get_pASSWORD ()), ((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (password))));
+        let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextIntBound ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
+        ignore ((!values)#put ((EntryData.getInstance ())#eNCRYPTION, (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!random)))))));
+        ignore ((!values)#put ((UserData.get_sECRET ()), secret));
+        ignore ((!values)#put ((UserData.get_pASSWORD ()), ((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (password))));
         (!values :> java_hash_map)
         end
 

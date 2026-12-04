@@ -29,7 +29,7 @@ class geologicalGeographicMapCellPositionFactoryInitVisitor () =
         let cellPosition = Obj.repr cellPosition in
         begin
         let geologicalGeographicMapCellPosition : GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition ref = ref ((((Obj.magic (Obj.magic cellPosition))) :> GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition)) in ();
-        ignore ((!geologicalGeographicMapCellPosition#getGeologicalResource ())#init ())
+        ignore (((!geologicalGeographicMapCellPosition)#getGeologicalResource ())#init ())
         end [@@warning "-20"]
 
     initializer

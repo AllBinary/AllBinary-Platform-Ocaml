@@ -41,30 +41,30 @@ class numberOnOwnGroupSequenceAIFactory () =
         begin
         let integerArray : int array ref = ref ((NumberInSameGroupSequence.getInstance ())#nUMBER_ON_SAME_TEAM_SEQUENCE) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        (try for index = 0 to (Array.length !integerArray) - 1 do
+        (try for index = 0 to (Array.length (!integerArray)) - 1 do
             let integerCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get ((Obj.magic !integerArray.(index)))))) in ();
             if (!integerCanBeNull == (Obj.magic 0)) then begin
                 raise Java_break
             end;
-            ignore (!list#add (!integerCanBeNull))
+            ignore ((!list)#add (!integerCanBeNull))
         done with Java_break -> ());
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Total AI Properties: "));
-        ignore (!stringBuffer#appendint ((!list#size ())));
-        ignore (!stringBuffer#append (" == Total AI: "));
-        ignore (!stringBuffer#appendint ((Array.length artificialIntelligenceInterface)));
-        ignore (!stringBuffer#append (" + 1"));
+        ignore ((!stringBuffer)#append ("Total AI Properties: "));
+        ignore ((!stringBuffer)#appendint (((!list)#size ())));
+        ignore ((!stringBuffer)#append (" == Total AI: "));
+        ignore ((!stringBuffer)#appendint ((Array.length artificialIntelligenceInterface)));
+        ignore ((!stringBuffer)#append (" + 1"));
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#gET_INSTANCE));
-        if (((Array.length artificialIntelligenceInterface) - 1) > (!list#size ())) then begin
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
+        if (((Array.length artificialIntelligenceInterface) - 1) > ((!list)#size ())) then begin
             raise (Failure ("Not enough AI properties."))
         end;
-        if (((Array.length artificialIntelligenceInterface) - 1) < (!list#size ())) then begin
+        if (((Array.length artificialIntelligenceInterface) - 1) < ((!list)#size ())) then begin
             raise (Failure ("Too Many AI properties."))
         end;
-        let numberOnSameTeam : int array ref = ref ((Array.make ((!list#size ())) (Obj.magic 0))) in ();
-        for index = 0 to (Array.length !numberOnSameTeam) - 1 do
-            !numberOnSameTeam.(index) <- (Obj.magic !list#objectArray.(index))
+        let numberOnSameTeam : int array ref = ref ((Array.make (((!list)#size ())) (Obj.magic 0))) in ();
+        for index = 0 to (Array.length (!numberOnSameTeam)) - 1 do
+            !numberOnSameTeam.(index) <- (Obj.magic (!list)#objectArray.(index))
         done;
         (Obj.magic ((new NumberOnOwnGroupSequenceAI.numberOnOwnGroupSequenceAI (!numberOnSameTeam, artificialIntelligenceInterface, (Obj.magic ownerLayerInterface), (Obj.magic gameInput)))))
         end [@@warning "-20"]

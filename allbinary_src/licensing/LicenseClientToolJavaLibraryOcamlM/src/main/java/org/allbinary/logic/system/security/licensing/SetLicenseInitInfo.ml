@@ -45,8 +45,8 @@ class setLicenseInitInfo ((options : string array)) =
         try
         begin
         let licenseInitInfoUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))) in ();
-        if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile ((Obj.magic (Obj.magic !licenseInitInfoUtil))#iNITFILENAME)) then begin
-            raise (Java_return (Obj.repr (((Obj.magic !licenseInitInfoUtil)#read ()))))
+        if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile ((Obj.magic (Obj.magic (!licenseInitInfoUtil)))#iNITFILENAME)) then begin
+            raise (Java_return (Obj.repr (((Obj.magic (!licenseInitInfoUtil))#read ()))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))))
         end
@@ -63,16 +63,16 @@ class setLicenseInitInfo ((options : string array)) =
             end;
             let licenseInitInfo : Obj.t ref = ref ((Obj.repr (self#getLicenseInitInfo ()))) in ();
             (print_endline (java_string_of (Obj.repr ("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php"))));
-            ignore ((Obj.magic !licenseInitInfo)#clearServers ());
+            ignore ((Obj.magic (!licenseInitInfo))#clearServers ());
             let file : java_file ref = ref (((new java_file (Obj.repr (((PrintLicenseInitInfo.get_pATH ()) ^ "licenseservers.txt")))) :> java_file)) in ();
             let reader : java_file_reader ref = ref (((new java_file_reader (Obj.repr (!file))) :> java_file_reader)) in ();
             let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader (!reader)))) in ();
-            while ((Obj.magic !lineNumberReader)#ready ()) do
-                ignore ((Obj.magic !licenseInitInfo)#addServer (((Obj.magic !lineNumberReader)#readLine ())))
+            while ((Obj.magic (!lineNumberReader))#ready ()) do
+                ignore ((Obj.magic (!licenseInitInfo))#addServer (((Obj.magic (!lineNumberReader))#readLine ())))
             done;
             ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#write ((Obj.magic !licenseInitInfo)));
             ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#read ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_string (java_string_of (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))));
             ignore (prerr_endline (Printexc.to_string e))
         end)
@@ -93,7 +93,7 @@ let () = java_register_constructor "SetLicenseInitInfo" (fun arguments -> Obj.re
 let main ((args : string array)) : unit =
         begin
         let initInfo : Obj.t ref = ref ((Obj.repr (new setLicenseInitInfo (args)))) in ();
-        ignore ((Obj.magic !initInfo)#createNewLicenseInitInfo ((new BasicArrayListD.basicArrayListD ())))
+        ignore ((Obj.magic (!initInfo))#createNewLicenseInitInfo ((new BasicArrayListD.basicArrayListD ())))
         end
 let () = java_register_static "SetLicenseInitInfo.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
 

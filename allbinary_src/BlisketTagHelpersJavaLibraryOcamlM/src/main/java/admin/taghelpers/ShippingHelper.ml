@@ -68,12 +68,12 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
         (try
             let success : string ref = ref ("Successfully Set Shipping Type") in ();
             let order : OrderInterface.orderInterface ref = ref (((weblisketSession#getOrder ()) :> OrderInterface.orderInterface)) in ();
-            ignore (!order#setShippingMethod (shippingType));
+            ignore ((!order)#setShippingMethod (shippingType));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "setShippingType()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to view Shipping Type") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setShippingType()", e))
@@ -98,7 +98,7 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
         if (!storeName <> (Obj.magic 0)) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end;
-        weblisketSession <- (new WeblisketSession.weblisketSession (hashMap, pageContext_arg));
+        weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext_arg));
         (self#getFormData ())
       end
   end [@@warning "-20"]

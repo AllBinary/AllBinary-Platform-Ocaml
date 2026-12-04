@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.motion.gesture.MotionGestureInput *)
 (* import org.allbinary.string.CommonStrings *)
 
-class gameKeyCompleteMotionGestureInputEvent ((name : string), (motionGestureInput : MotionGestureInput.motionGestureInput), (inputToGameKeyMapping_arg : InputToGameKeyMapping.inputToGameKeyMapping)) =
+class gameKeyCompleteMotionGestureInputEvent ((name_arg : string), (motionGestureInput_arg : MotionGestureInput.motionGestureInput), (inputToGameKeyMapping_arg : InputToGameKeyMapping.inputToGameKeyMapping)) =
   object (self)
-    inherit CompleteMotionGestureInputEvent.completeMotionGestureInputEvent (name, motionGestureInput)
+    inherit CompleteMotionGestureInputEvent.completeMotionGestureInputEvent (name_arg, motionGestureInput_arg)
     val mutable gameKeyEventFactory : GameKeyEventFactory.gameKeyEventFactory = (Obj.magic 0)
     method gameKeyEventFactory = gameKeyEventFactory
     method set_gameKeyEventFactory value' = gameKeyEventFactory <- value'
@@ -58,9 +58,9 @@ class gameKeyCompleteMotionGestureInputEvent ((name : string), (motionGestureInp
         (try
             (self#setGameKey ((inputToGameKeyMapping#getInstance (((self#getMotionGestureInput ())#getId ())))));
             (self#setGameKeyEvent ((gameKeyEventFactory#getInstanceForInput ((Obj.magic self), (self#getGameKey ())))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((self#logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#uPDATE, e))
+            ignore ((self#logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#uPDATE, e))
         end)
         end [@@warning "-7"]
     

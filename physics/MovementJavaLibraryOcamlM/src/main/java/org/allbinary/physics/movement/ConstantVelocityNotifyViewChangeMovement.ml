@@ -44,7 +44,7 @@ class constantVelocityNotifyViewChangeMovement () =
         begin
         speedBasicDecimal <- (Obj.magic speedBasicDecimal_arg);
         let angleFactory : AngleFactory.angleFactory ref = ref (((AngleFactory.getInstance ()) :> AngleFactory.angleFactory)) in ();
-        ignore (basicVelocityProperties#setVelocityWithBigDecimal ((Obj.magic speedBasicDecimal_arg), (!angleFactory#getAt (angle)), (!angleFactory#getAt (otherAngle))))
+        ignore (basicVelocityProperties#setVelocityWithBigDecimal ((Obj.magic speedBasicDecimal_arg), ((!angleFactory)#getAt (angle)), ((!angleFactory)#getAt (otherAngle))))
         end [@@warning "-7-20"]
     
 

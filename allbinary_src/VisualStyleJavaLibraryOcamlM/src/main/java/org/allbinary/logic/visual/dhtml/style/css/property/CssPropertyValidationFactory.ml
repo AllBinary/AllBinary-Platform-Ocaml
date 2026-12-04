@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
-        (Obj.magic ((Obj.magic (new FontFamilyValidation.fontFamilyValidation ((Obj.magic node))))))
+        (Obj.magic ((Obj.magic (FontFamilyValidation.new_fontFamilyValidation_1 ((Obj.magic node))))))
         end [@@warning "-20"]
 
 let () = java_register_static "CssPropertyValidationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

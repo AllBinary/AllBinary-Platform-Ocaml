@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.Animation *)
 (* import org.allbinary.animation.AnimationBehaviorFactory *)
 
-class topToBottomImageAnimationFactory (image, (sequenceArray : int array), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class topToBottomImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, sequenceArray, (image#getWidth ()), (image#getHeight ()), 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, sequenceArray_arg, (image_arg#getWidth ()), (image_arg#getHeight ()), 0, 0, animationBehaviorFactory_arg)
     
     
 

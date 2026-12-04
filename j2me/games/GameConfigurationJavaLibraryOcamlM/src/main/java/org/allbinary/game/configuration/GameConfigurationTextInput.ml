@@ -33,7 +33,7 @@ let update : 'any1. 'any1 -> unit = fun (textField) ->
         begin
         let anyType : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic textField)#getLabel ())))) in ();
         let gameConfigurationTextInput : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !hashtable)#get (!anyType))))) in ();
-        ignore ((Obj.magic !gameConfigurationTextInput)#setText (((Obj.magic textField)#getString ())))
+        ignore ((Obj.magic (!gameConfigurationTextInput))#setText (((Obj.magic textField)#getString ())))
         end [@@warning "-20"]
 
 and getHashtable : 'return. unit -> 'return = fun () ->

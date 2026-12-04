@@ -47,7 +47,7 @@ class commandUriAction () =
         begin
         (try
             ()
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#pROCESS, e))
         end)
         end [@@warning "-20"]

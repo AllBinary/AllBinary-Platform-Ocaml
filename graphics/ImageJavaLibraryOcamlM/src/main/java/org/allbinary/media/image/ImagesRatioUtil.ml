@@ -76,34 +76,34 @@ class imagesRatioUtil () =
         let newWidth : int ref = ref (((Obj.magic bufferedImage)#getWidth ())) in ();
         if (ratio > !imageRatio) then begin
             newWidth := (int_of_float ((((java_to_float (Obj.repr (((Obj.magic bufferedImage)#getHeight ())))) *. ratio))));
-            ignore ((Obj.magic !point)#set_x ((((!newWidth - ((Obj.magic bufferedImage)#getWidth ()))) / 2)))
+            ignore ((Obj.magic (!point))#set_x ((((!newWidth - ((Obj.magic bufferedImage)#getWidth ()))) / 2)))
         end else begin
             newHeight := (int_of_float ((((java_to_float (Obj.repr (((Obj.magic bufferedImage)#getWidth ())))) /. ratio))));
-            ignore ((Obj.magic !point)#set_y ((((!newHeight - ((Obj.magic bufferedImage)#getHeight ()))) / 2)))
+            ignore ((Obj.magic (!point))#set_y ((((!newHeight - ((Obj.magic bufferedImage)#getHeight ()))) / 2)))
         end;
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
-        ignore ((Obj.magic logUtil)#putF ((((((((((!commonLabels#wIDTH_LABEL ^ java_string_of (Obj.repr (((Obj.magic bufferedImage)#getWidth ())))) ^ " newWidth: ") ^ java_string_of (Obj.repr (!newWidth))) ^ !commonLabels#hEIGHT_LABEL) ^ java_string_of (Obj.repr (((Obj.magic bufferedImage)#getHeight ())))) ^ " newHeight: ") ^ java_string_of (Obj.repr (!newHeight))) ^ " needed ratio: ") ^ java_string_of (Obj.repr ((((float_of_int (!newWidth)) /. (float_of_int (!newHeight))))))), (Obj.magic self), "fudge"));
+        ignore ((Obj.magic logUtil)#putF (((((((((((!commonLabels)#wIDTH_LABEL ^ java_string_of (Obj.repr (((Obj.magic bufferedImage)#getWidth ())))) ^ " newWidth: ") ^ java_string_of (Obj.repr (!newWidth))) ^ (!commonLabels)#hEIGHT_LABEL) ^ java_string_of (Obj.repr (((Obj.magic bufferedImage)#getHeight ())))) ^ " newHeight: ") ^ java_string_of (Obj.repr (!newHeight))) ^ " needed ratio: ") ^ java_string_of (Obj.repr ((((float_of_int (!newWidth)) /. (float_of_int (!newHeight))))))), (Obj.magic self), "fudge"));
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (!newWidth, !newHeight)))) in ();
-        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
-        if ((Obj.magic !point)#x > 0) then begin
+        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#createGraphics ()))) in ();
+        if ((Obj.magic (!point))#x > 0) then begin
             let firstColumnBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getSubimage (0, 0, 1, ((Obj.magic bufferedImage)#getHeight ()))))) in ();
             let lastColumnBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getSubimage ((((Obj.magic bufferedImage)#getWidth ()) - 1), 0, 1, ((Obj.magic bufferedImage)#getHeight ()))))) in ();
             ignore ((Obj.magic logUtil)#putF ("Draw some columns to fill in gap", (Obj.magic self), "fudge"));
-            for index = 0 to (Obj.magic !point)#x - 1 do
-                ignore ((Obj.magic !g)#drawImage ((Obj.magic !firstColumnBufferedImage), index, 0, (Obj.magic 0)));
-                ignore ((Obj.magic !g)#drawImage ((Obj.magic !lastColumnBufferedImage), (!newWidth - index), 0, (Obj.magic 0)))
+            for index = 0 to (Obj.magic (!point))#x - 1 do
+                ignore ((Obj.magic (!g))#drawImage ((Obj.magic !firstColumnBufferedImage), index, 0, (Obj.magic 0)));
+                ignore ((Obj.magic (!g))#drawImage ((Obj.magic !lastColumnBufferedImage), (!newWidth - index), 0, (Obj.magic 0)))
             done
         end;
-        if ((Obj.magic !point)#y > 0) then begin
+        if ((Obj.magic (!point))#y > 0) then begin
             let firstRowBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getSubimage (0, 0, ((Obj.magic bufferedImage)#getWidth ()), 1)))) in ();
             let lastRowBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getSubimage (0, (((Obj.magic bufferedImage)#getHeight ()) - 1), ((Obj.magic bufferedImage)#getWidth ()), 1)))) in ();
             ignore ((Obj.magic logUtil)#putF ("Draw some rows to fill in gap", (Obj.magic self), "fudge"));
-            for index = 0 to (Obj.magic !point)#y - 1 do
-                ignore ((Obj.magic !g)#drawImage ((Obj.magic !firstRowBufferedImage), 0, index, (Obj.magic 0)));
-                ignore ((Obj.magic !g)#drawImage ((Obj.magic !lastRowBufferedImage), 0, (!newHeight - index), (Obj.magic 0)))
+            for index = 0 to (Obj.magic (!point))#y - 1 do
+                ignore ((Obj.magic (!g))#drawImage ((Obj.magic !firstRowBufferedImage), 0, index, (Obj.magic 0)));
+                ignore ((Obj.magic (!g))#drawImage ((Obj.magic !lastRowBufferedImage), 0, (!newHeight - index), (Obj.magic 0)))
             done
         end;
-        ignore ((Obj.magic !g)#drawImage ((Obj.magic bufferedImage), (Obj.magic !point)#x, (Obj.magic !point)#y, ((Obj.magic bufferedImage)#getWidth ()), ((Obj.magic bufferedImage)#getHeight ()), (Obj.magic 0)));
+        ignore ((Obj.magic (!g))#drawImage ((Obj.magic bufferedImage), (Obj.magic (!point))#x, (Obj.magic (!point))#y, ((Obj.magic bufferedImage)#getWidth ()), ((Obj.magic bufferedImage)#getHeight ()), (Obj.magic 0)));
         (Obj.magic ((Obj.magic !newBufferedImage)))
         end [@@warning "-20"]
 
@@ -116,34 +116,34 @@ class imagesRatioUtil () =
         let newWidth : int ref = ref (((Obj.magic bufferedImage)#getWidth ())) in ();
         if (ratio > !imageRatio) then begin
             newWidth := (int_of_float ((((java_to_float (Obj.repr (((Obj.magic bufferedImage)#getHeight ())))) *. ratio))));
-            ignore ((Obj.magic !point)#set_x ((((!newWidth - ((Obj.magic bufferedImage)#getWidth ()))) / 2)))
+            ignore ((Obj.magic (!point))#set_x ((((!newWidth - ((Obj.magic bufferedImage)#getWidth ()))) / 2)))
         end else begin
             newHeight := (int_of_float ((((java_to_float (Obj.repr (((Obj.magic bufferedImage)#getWidth ())))) /. ratio))));
-            ignore ((Obj.magic !point)#set_y ((((!newHeight - ((Obj.magic bufferedImage)#getHeight ()))) / 2)))
+            ignore ((Obj.magic (!point))#set_y ((((!newHeight - ((Obj.magic bufferedImage)#getHeight ()))) / 2)))
         end;
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
-        ignore ((Obj.magic logUtil)#putF ((((((((((!commonLabels#wIDTH_LABEL ^ java_string_of (Obj.repr (((Obj.magic bufferedImage)#getWidth ())))) ^ " newWidth: ") ^ java_string_of (Obj.repr (!newWidth))) ^ !commonLabels#hEIGHT_LABEL) ^ java_string_of (Obj.repr (((Obj.magic bufferedImage)#getHeight ())))) ^ " newHeight: ") ^ java_string_of (Obj.repr (!newHeight))) ^ " needed ratio: ") ^ java_string_of (Obj.repr ((((float_of_int (!newWidth)) /. (float_of_int (!newHeight))))))), (Obj.magic self), "fudge"));
+        ignore ((Obj.magic logUtil)#putF (((((((((((!commonLabels)#wIDTH_LABEL ^ java_string_of (Obj.repr (((Obj.magic bufferedImage)#getWidth ())))) ^ " newWidth: ") ^ java_string_of (Obj.repr (!newWidth))) ^ (!commonLabels)#hEIGHT_LABEL) ^ java_string_of (Obj.repr (((Obj.magic bufferedImage)#getHeight ())))) ^ " newHeight: ") ^ java_string_of (Obj.repr (!newHeight))) ^ " needed ratio: ") ^ java_string_of (Obj.repr ((((float_of_int (!newWidth)) /. (float_of_int (!newHeight))))))), (Obj.magic self), "fudge"));
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (!newWidth, !newHeight)))) in ();
-        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !newBufferedImage)#createGraphics ()))) in ();
-        if ((Obj.magic !point)#x > 0) then begin
+        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic (!newBufferedImage))#createGraphics ()))) in ();
+        if ((Obj.magic (!point))#x > 0) then begin
             let firstColumnBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getSubimage (0, 0, 1, ((Obj.magic bufferedImage)#getHeight ()))))) in ();
             let lastColumnBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getSubimage ((((Obj.magic bufferedImage)#getWidth ()) - 1), 0, 1, ((Obj.magic bufferedImage)#getHeight ()))))) in ();
             ignore ((Obj.magic logUtil)#putF ("Draw some columns to fill in gap", (Obj.magic self), "fudge"));
-            for index = 0 to (Obj.magic !point)#x - 1 do
-                ignore ((Obj.magic !g)#drawImage ((Obj.magic !firstColumnBufferedImage), index, 0, (Obj.magic 0)));
-                ignore ((Obj.magic !g)#drawImage ((Obj.magic !lastColumnBufferedImage), (!newWidth - index), 0, (Obj.magic 0)))
+            for index = 0 to (Obj.magic (!point))#x - 1 do
+                ignore ((Obj.magic (!g))#drawImage ((Obj.magic !firstColumnBufferedImage), index, 0, (Obj.magic 0)));
+                ignore ((Obj.magic (!g))#drawImage ((Obj.magic !lastColumnBufferedImage), (!newWidth - index), 0, (Obj.magic 0)))
             done
         end;
-        if ((Obj.magic !point)#y > 0) then begin
+        if ((Obj.magic (!point))#y > 0) then begin
             let firstRowBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getSubimage (0, 0, ((Obj.magic bufferedImage)#getWidth ()), 1)))) in ();
             let lastRowBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getSubimage (0, (((Obj.magic bufferedImage)#getHeight ()) - 1), ((Obj.magic bufferedImage)#getWidth ()), 1)))) in ();
             ignore ((Obj.magic logUtil)#putF ("Draw some rows to fill in gap", (Obj.magic self), "fudge"));
-            for index = 0 to (Obj.magic !point)#y - 1 do
-                ignore ((Obj.magic !g)#drawImage ((Obj.magic !firstRowBufferedImage), 0, index, (Obj.magic 0)));
-                ignore ((Obj.magic !g)#drawImage ((Obj.magic !lastRowBufferedImage), 0, (!newHeight - index), (Obj.magic 0)))
+            for index = 0 to (Obj.magic (!point))#y - 1 do
+                ignore ((Obj.magic (!g))#drawImage ((Obj.magic !firstRowBufferedImage), 0, index, (Obj.magic 0)));
+                ignore ((Obj.magic (!g))#drawImage ((Obj.magic !lastRowBufferedImage), 0, (!newHeight - index), (Obj.magic 0)))
             done
         end;
-        ignore ((Obj.magic !g)#drawImage ((Obj.magic bufferedImage), (Obj.magic !point)#x, (Obj.magic !point)#y, ((Obj.magic bufferedImage)#getWidth ()), ((Obj.magic bufferedImage)#getHeight ()), (Obj.magic 0)));
+        ignore ((Obj.magic (!g))#drawImage ((Obj.magic bufferedImage), (Obj.magic (!point))#x, (Obj.magic (!point))#y, ((Obj.magic bufferedImage)#getWidth ()), ((Obj.magic bufferedImage)#getHeight ()), (Obj.magic 0)));
         (Obj.magic ((Obj.magic !newBufferedImage)))
         end [@@warning "-20"]
     

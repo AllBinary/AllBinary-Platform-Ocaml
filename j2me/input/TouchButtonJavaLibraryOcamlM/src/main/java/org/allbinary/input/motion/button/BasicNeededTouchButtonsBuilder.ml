@@ -41,16 +41,16 @@ class basicNeededTouchButtonsBuilder () =
             let basicTouchButtonCellPositionFactory : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "BasicTouchButtonCellPositionFactory" (Obj.repr ()))))) in ();
             let commonButtons : CommonButtons.commonButtons ref = ref (((CommonButtons.getInstance ()) :> CommonButtons.commonButtons)) in ();
             let animationInterface : Animation.animation ref = ref ((((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation)) in ();
-            let uP : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "TouchButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#uP, !animationInterface, !animationInterface, !commonButtons#nORMAL_BUTTON, (Obj.magic (Obj.magic !basicTouchButtonCellPositionFactory))#sECOND_FROM_BOTTOM_LEFT, (!touchButtonLocationHelper#getColumnsRemainderHalf ()), (!touchButtonLocationHelper#getRowsRemainderHalf ()))))))) in ();
-            let dOWN : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "TouchButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#dOWN, !animationInterface, !animationInterface, !commonButtons#nORMAL_BUTTON, (Obj.magic (Obj.magic !basicTouchButtonCellPositionFactory))#bOTTOM_LEFT, (!touchButtonLocationHelper#getColumnsRemainderHalf ()), (!touchButtonLocationHelper#getRowsRemainderHalf ()))))))) in ();
-            let lEFT : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "TouchButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#lEFT, !animationInterface, !animationInterface, !commonButtons#nORMAL_BUTTON, (Obj.magic (Obj.magic !basicTouchButtonCellPositionFactory))#bOTTOM_SECOND_FROM_RIGHT, (!touchButtonLocationHelper#getColumnsRemainderHalf ()), (!touchButtonLocationHelper#getRowsRemainderHalf ()))))))) in ();
-            let rIGHT : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "TouchButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#rIGHT, !animationInterface, !animationInterface, !commonButtons#nORMAL_BUTTON, (Obj.magic (Obj.magic !basicTouchButtonCellPositionFactory))#bOTTOM_RIGHT, (!touchButtonLocationHelper#getColumnsRemainderHalf ()), (!touchButtonLocationHelper#getRowsRemainderHalf ()))))))) in ();
-            ignore (!list#add ((Obj.magic !uP)));
-            ignore (!list#add ((Obj.magic !dOWN)));
-            ignore (!list#add ((Obj.magic !lEFT)));
-            ignore (!list#add ((Obj.magic !rIGHT)));
+            let uP : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "TouchButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#uP, !animationInterface, !animationInterface, (!commonButtons)#nORMAL_BUTTON, (Obj.magic (Obj.magic (!basicTouchButtonCellPositionFactory)))#sECOND_FROM_BOTTOM_LEFT, ((!touchButtonLocationHelper)#getColumnsRemainderHalf ()), ((!touchButtonLocationHelper)#getRowsRemainderHalf ()))))))) in ();
+            let dOWN : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "TouchButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#dOWN, !animationInterface, !animationInterface, (!commonButtons)#nORMAL_BUTTON, (Obj.magic (Obj.magic (!basicTouchButtonCellPositionFactory)))#bOTTOM_LEFT, ((!touchButtonLocationHelper)#getColumnsRemainderHalf ()), ((!touchButtonLocationHelper)#getRowsRemainderHalf ()))))))) in ();
+            let lEFT : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "TouchButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#lEFT, !animationInterface, !animationInterface, (!commonButtons)#nORMAL_BUTTON, (Obj.magic (Obj.magic (!basicTouchButtonCellPositionFactory)))#bOTTOM_SECOND_FROM_RIGHT, ((!touchButtonLocationHelper)#getColumnsRemainderHalf ()), ((!touchButtonLocationHelper)#getRowsRemainderHalf ()))))))) in ();
+            let rIGHT : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "TouchButton" (Obj.repr ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#rIGHT, !animationInterface, !animationInterface, (!commonButtons)#nORMAL_BUTTON, (Obj.magic (Obj.magic (!basicTouchButtonCellPositionFactory)))#bOTTOM_RIGHT, ((!touchButtonLocationHelper)#getColumnsRemainderHalf ()), ((!touchButtonLocationHelper)#getRowsRemainderHalf ()))))))) in ();
+            ignore ((!list)#add ((Obj.magic !uP)));
+            ignore ((!list)#add ((Obj.magic !dOWN)));
+            ignore ((!list)#add ((Obj.magic !lEFT)));
+            ignore ((!list)#add ((Obj.magic !rIGHT)));
             (Obj.magic (!list))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#gET_LIST, e));
             (Obj.magic (((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))
         end)

@@ -35,9 +35,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.ScaleProperties *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class actualRotationAnimation (lazyImageRotationAnimation_arg) =
+class actualRotationAnimation (jcaptured : (string * Obj.t) list) (lazyImageRotationAnimation_arg) =
   object (self)
-    inherit RotationAnimation.rotationAnimation ((AngleInfo.getInstance ((AngleFactory.getInstance ())#qUARTER_TOTAL_ANGLE)), (CircularIndexUtil.createInstance (4)), animationBehavior)
+    inherit RotationAnimation.rotationAnimation ((AngleInfo.getInstance ((AngleFactory.getInstance ())#qUARTER_TOTAL_ANGLE)), (CircularIndexUtil.createInstance (4)), (Obj.magic (Stdlib.List.assoc "animationBehavior" jcaptured)))
     val mutable lazyImageRotationAnimation : Obj.t = Obj.repr 0
     method lazyImageRotationAnimation : 'r. 'r = Obj.magic lazyImageRotationAnimation
     method set_lazyImageRotationAnimation : 'v. 'v -> unit = fun value' -> lazyImageRotationAnimation <- Obj.repr value'
@@ -64,9 +64,9 @@ class actualRotationAnimation (lazyImageRotationAnimation_arg) =
         (try
             ignore ((Obj.magic (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ())))#insertFirst ((Obj.magic self)));
             ignore ((Obj.magic lazyImageRotationAnimation)#set_animation ((Obj.magic lazyImageRotationAnimation)#nULL_INDEX_ANIMATION))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
+            ignore ((Obj.magic (!logUtil))#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
     
@@ -76,9 +76,9 @@ class actualRotationAnimation (lazyImageRotationAnimation_arg) =
         (try
             ignore ((Obj.magic (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ())))#insertFirst ((Obj.magic self)));
             ignore ((Obj.magic lazyImageRotationAnimation)#set_animation ((Obj.magic lazyImageRotationAnimation)#nULL_INDEX_ANIMATION))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
+            ignore ((Obj.magic (!logUtil))#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
 
@@ -91,6 +91,6 @@ class actualRotationAnimation (lazyImageRotationAnimation_arg) =
         lazyImageRotationAnimation <- Obj.repr (lazyImageRotationAnimation_arg)
       end
   end [@@warning "-20"]
-let () = java_register_constructor "ActualRotationAnimation" (fun arguments -> Obj.repr (new actualRotationAnimation (Obj.obj arguments)))
+let () = java_register_constructor "ActualRotationAnimation" (fun arguments -> Obj.repr (new actualRotationAnimation [] (Obj.obj arguments)))
 
 

@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class comboSequenceAI ((artificialIntelligenceInterface : ArtificialIntelligenceInterface.artificialIntelligenceInterface array), (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class comboSequenceAI ((artificialIntelligenceInterface : ArtificialIntelligenceInterface.artificialIntelligenceInterface array), (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit SequenceAI.sequenceAI (artificialIntelligenceInterface, ownerLayerInterface, gameInput) as super
+    inherit SequenceAI.sequenceAI (artificialIntelligenceInterface, ownerLayerInterface_arg, gameInput_arg) as super
     
     
 
@@ -32,7 +32,7 @@ class comboSequenceAI ((artificialIntelligenceInterface : ArtificialIntelligence
         let allBinaryLayerManager = Obj.repr allBinaryLayerManager in
         begin
         let artificialIntelligenceInterfaceArray : ArtificialIntelligenceInterface.artificialIntelligenceInterface array ref = ref ((self#getArtificialIntelligenceInterface ())) in ();
-        let size : int ref = ref ((Array.length !artificialIntelligenceInterfaceArray)) in ();
+        let size : int ref = ref ((Array.length (!artificialIntelligenceInterfaceArray))) in ();
         for index = 0 to !size - 1 do
             ignore (self#setIndex (index));
             ignore (super#processAI ((Obj.magic allBinaryLayerManager)))

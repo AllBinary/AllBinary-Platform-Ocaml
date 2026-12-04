@@ -61,13 +61,13 @@ class lapInfo ((totalLaps_arg : int)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("isDone: "));
-        ignore (!stringBuffer#appendboolean ((self#isDone ())));
-        ignore (!stringBuffer#append (" CurrentLap: "));
-        ignore (!stringBuffer#appendint ((self#getCurrentLap ())));
-        ignore (!stringBuffer#append (" Total Laps: "));
-        ignore (!stringBuffer#appendint ((self#getTotalLaps ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("isDone: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isDone ())));
+        ignore ((!stringBuffer)#append (" CurrentLap: "));
+        ignore ((!stringBuffer)#appendint ((self#getCurrentLap ())));
+        ignore ((!stringBuffer)#append (" Total Laps: "));
+        ignore ((!stringBuffer)#appendint ((self#getTotalLaps ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

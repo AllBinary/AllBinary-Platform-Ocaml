@@ -84,11 +84,17 @@ class userConfiguration () =
         ();
         ();
         userEmailConfigurationInterface <- (Obj.magic (new UserEmailConfiguration.userEmailConfiguration ()));
-        timeCreated <- (new TimeCreated.timeCreated (0));
-        timeLastModified <- (new TimeLastModified.timeLastModified (0))
+        timeCreated <- (TimeCreated.new_timeCreated_1_long (0));
+        timeLastModified <- (TimeLastModified.new_timeLastModified_1_long (0))
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_userConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : userConfiguration = Obj.magic jself in
+        self#set_userEmailConfigurationInterface ((Obj.magic (UserEmailConfiguration.new_userEmailConfiguration_1 (hashMap))));
+        self#set_timeCreated ((new TimeCreated.timeCreated ((Obj.magic (hashMap#get ((EntryData.getInstance ())#tIMECREATED))))));
+        self#set_timeLastModified ((new TimeLastModified.timeLastModified ((Obj.magic (hashMap#get ((EntryData.getInstance ())#lASTMODIFIED))))));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "UserConfiguration" (fun arguments -> Obj.repr (new userConfiguration (Obj.obj arguments)))
 let rec new_userConfiguration_1 ((hashMap : java_hash_map)) =
   let self = new userConfiguration () in

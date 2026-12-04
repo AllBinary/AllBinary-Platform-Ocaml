@@ -32,9 +32,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface *)
 (* import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface *)
 
-class testInputAutomationCaptureWorker ((inputAutomationActionInterface : InputAutomationActionInterface.inputAutomationActionInterface), (genericProfileActions_arg : GenericProfileActions.genericProfileActions), (_imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface.imageComparatorConstraintsInterface), (_motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface)) =
+class testInputAutomationCaptureWorker ((inputAutomationActionInterface_arg : InputAutomationActionInterface.inputAutomationActionInterface), (genericProfileActions_arg : GenericProfileActions.genericProfileActions), (_imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface.imageComparatorConstraintsInterface), (_motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface)) =
   object (self)
-    inherit AbstractInputAutomationWorker.abstractInputAutomationWorker (inputAutomationActionInterface)
+    inherit AbstractInputAutomationWorker.abstractInputAutomationWorker (inputAutomationActionInterface_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -59,20 +59,20 @@ class testInputAutomationCaptureWorker ((inputAutomationActionInterface : InputA
     method processDataWorkerResults () : unit =
         begin
         let cacheInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (CapturedBufferedImagesCacheSingleton.getInstance ())))) in ();
-        if ((((Obj.magic !cacheInterface)#keySet ())#size ()) > 0) then begin
+        if ((((Obj.magic (!cacheInterface))#keySet ())#size ()) > 0) then begin
             ignore ((Obj.magic logUtil)#putF (iMAGE_AVAILABLE_SO_PROCESSING, (Obj.magic self), pROCESS_DATA_WORKER_RESULTS));
-            let anyType : Obj.t ref = ref ((Obj.repr (((Obj.magic !cacheInterface)#keySet ())#toArray ()).(0))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr (((Obj.magic (!cacheInterface))#keySet ())#toArray ()).(0))) in ();
             let hashMap : java_hash_map ref = ref ((((self#getGenericProfileActions ())#getHashMap ()) :> java_hash_map)) in ();
-            let set : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
-            let actionNameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-            let size : int ref = ref ((Array.length !actionNameArray)) in ();
+            let set : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
+            let actionNameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+            let size : int ref = ref ((Array.length (!actionNameArray))) in ();
             for index = 0 to !size - 1 do
                 let actionNameString : string ref = ref ((Obj.magic !actionNameArray.(index))) in ();
-                let genericProfileAction : GenericProfileAction.genericProfileAction ref = ref (((Obj.magic (!hashMap#get (!actionNameString))) :> GenericProfileAction.genericProfileAction)) in ();
-                let genericProfileActionScript : GenericProfileActionScript.genericProfileActionScript ref = ref (((!genericProfileAction#getGenericProfileActionScript ()) :> GenericProfileActionScript.genericProfileActionScript)) in ();
-                let vector : BasicArrayList.basicArrayList ref = ref (((!genericProfileActionScript#getProfileActionConditionInterfaceVector ()) :> BasicArrayList.basicArrayList)) in ()
+                let genericProfileAction : GenericProfileAction.genericProfileAction ref = ref (((Obj.magic ((!hashMap)#get (!actionNameString))) :> GenericProfileAction.genericProfileAction)) in ();
+                let genericProfileActionScript : GenericProfileActionScript.genericProfileActionScript ref = ref ((((!genericProfileAction)#getGenericProfileActionScript ()) :> GenericProfileActionScript.genericProfileActionScript)) in ();
+                let vector : BasicArrayList.basicArrayList ref = ref ((((!genericProfileActionScript)#getProfileActionConditionInterfaceVector ()) :> BasicArrayList.basicArrayList)) in ()
             done;
-            ignore ((Obj.magic !cacheInterface)#get (!anyType))
+            ignore ((Obj.magic (!cacheInterface))#get (!anyType))
         end else begin
             ignore ((Obj.magic logUtil)#putF (iMAGE_NOT_AVAILABLE, (Obj.magic self), pROCESS_DATA_WORKER_RESULTS))
         end

@@ -62,8 +62,8 @@ class userEmailEventHandlerSingletons () =
             end;
             let newUserEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref (((new UserEmailEventHandler.userEmailEventHandler ()) :> UserEmailEventHandler.userEmailEventHandler)) in ();
             let vector : BasicArrayList.basicArrayList ref = ref (((EmailEventHandlerUtil.getUserEmailEventListenerVector ((Obj.magic abeClientInformation), (Obj.magic userEmailEventNameData), (Obj.magic userInterface))) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!newUserEmailEventHandler#addListener_j1_BasicArrayList (!vector));
-            ignore (!newUserEmailEventHandler#addListener ((new LogUserEmailEventListenerModule.logUserEmailEventListenerModule ())));
+            ignore ((!newUserEmailEventHandler)#addListener_j1_BasicArrayList (!vector));
+            ignore ((!newUserEmailEventHandler)#addListener ((new LogUserEmailEventListenerModule.logUserEmailEventListenerModule ())));
             ignore (userEmailEventHandlerHashMap#put ((Obj.magic userEmailEventNameData), !newUserEmailEventHandler));
             raise (Java_return (Obj.repr (!newUserEmailEventHandler)))
         end else begin

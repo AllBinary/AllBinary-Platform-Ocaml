@@ -89,12 +89,12 @@ class imageModifierUtil () =
         let image_arg = Obj.repr image_arg in
         begin
         let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image_arg)))) in ();
-        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
+        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!htmlImage))#getImage ())))) in ();
         let originalPlaynImage : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic (Obj.magic originalImage)))#getImage ())))) in ();
         let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic playnUtil)#getCanvas ((Obj.magic !canvasImage))))) in ();
-        ignore ((Obj.magic !canvas)#clear ());
-        ignore ((Obj.magic !canvas)#setAlpha (alpha));
-        ignore ((Obj.magic !canvas)#draw ((Obj.magic !originalPlaynImage), 0, 0))
+        ignore ((Obj.magic (!canvas))#clear ());
+        ignore ((Obj.magic (!canvas))#setAlpha (alpha));
+        ignore ((Obj.magic (!canvas))#draw ((Obj.magic !originalPlaynImage), 0, 0))
         end [@@warning "-20"]
     
 
@@ -104,9 +104,9 @@ class imageModifierUtil () =
         let alphaF : float ref = ref (alpha) in ();
         let alphaFloat : float ref = ref ((!alphaF /. 255.)) in ();
         let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image_arg)))) in ();
-        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
+        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!htmlImage))#getImage ())))) in ();
         let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic playnUtil)#getCanvas ((Obj.magic !canvasImage))))) in ();
-        ignore ((Obj.magic !canvas)#setAlpha (!alphaFloat))
+        ignore ((Obj.magic (!canvas))#setAlpha (!alphaFloat))
         end [@@warning "-20"]
     
 
@@ -130,11 +130,11 @@ class imageModifierUtil () =
         begin
         let image3_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic (Obj.magic image_arg)))#getImage ())))) in ();
         if ((Obj.magic !image3_arg) != (Obj.magic 0)) then begin
-            if ((((Obj.magic !image3_arg)#isReady ()) || ((((Obj.magic !image3_arg)#width ()) + ((Obj.magic !image3_arg)#height ())) <= 0)) || (((Obj.magic image_arg)#getName ()) = (Obj.magic resourceCallbackStrings)#fROM_DATA)) then begin
+            if ((((Obj.magic (!image3_arg))#isReady ()) || ((((Obj.magic (!image3_arg))#width ()) + ((Obj.magic (!image3_arg))#height ())) <= 0)) || (((Obj.magic image_arg)#getName ()) = (Obj.magic resourceCallbackStrings)#fROM_DATA)) then begin
                 (self#copy ((Obj.magic imageArray_arg), index_arg, (Obj.magic image_arg), (Obj.magic !image3_arg)))
             end else begin
                 let callback : Obj.t ref = ref ((Obj.repr (new ImageCopyCallback.imageCopyCallback (Obj.repr self) ((Obj.magic self), (Obj.magic imageArray_arg), index_arg, (Obj.magic image_arg), (Obj.magic !image3_arg))))) in ();
-                ignore ((Obj.magic !image3_arg)#addCallback ((Obj.magic !callback)))
+                ignore ((Obj.magic (!image3_arg))#addCallback ((Obj.magic !callback)))
             end
         end else begin
             ignore ((Obj.magic logUtil)#putF (((Obj.magic resourceCallbackStrings)#nULL + ((Obj.magic image_arg)#isMutable ())), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
@@ -149,10 +149,10 @@ class imageModifierUtil () =
         begin
         (try
             let image2 : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageWH" (Obj.repr ((java_to_int (Obj.repr (((Obj.magic image3_arg)#width ())))), (java_to_int (Obj.repr (((Obj.magic image3_arg)#height ())))))))))) in ();
-            let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !image2)#getGraphics ()))) in ();
-            ignore ((Obj.magic !graphics)#drawImage ((Obj.magic image_arg), 0, 0, (Anchor.get_tOP_LEFT ())));
+            let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!image2))#getGraphics ()))) in ();
+            ignore ((Obj.magic (!graphics))#drawImage ((Obj.magic image_arg), 0, 0, (Anchor.get_tOP_LEFT ())));
             (Obj.magic imageArray_arg).(index_arg) <- (Obj.magic !image2)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#putF ((commonStrings#eXCEPTION_LABEL ^ java_string_of (Obj.repr ((Obj.magic resourceCallbackStrings)#dONE))), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
         end)
         end [@@warning "-20"]

@@ -47,14 +47,14 @@ class waypointSelectedLogHelper () =
         let advancedRTSGameLayer = Obj.repr advancedRTSGameLayer in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (" onWaypointEvent: "));
-        ignore (!stringBuffer#append (((Obj.magic advancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (" onWaypointEvent: "));
+        ignore ((!stringBuffer)#append (((Obj.magic advancedRTSGameLayer)#getName ())));
         if (((Obj.magic advancedRTSGameLayer)#getParentLayer ()) != (Obj.magic 0)) then begin
-            ignore (!stringBuffer#append (" With Parent: "));
-            ignore (!stringBuffer#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
+            ignore ((!stringBuffer)#append (" With Parent: "));
+            ignore ((!stringBuffer)#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
         end;
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "onWaypointEvent"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "onWaypointEvent"))
         end [@@warning "-7-20"]
     
 
@@ -63,14 +63,14 @@ class waypointSelectedLogHelper () =
         let advancedRTSGameLayer = Obj.repr advancedRTSGameLayer in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (" Adding Waypoint: "));
-        ignore (!stringBuffer#append (((Obj.magic advancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (" Adding Waypoint: "));
+        ignore ((!stringBuffer)#append (((Obj.magic advancedRTSGameLayer)#getName ())));
         if (((Obj.magic advancedRTSGameLayer)#getParentLayer ()) != (Obj.magic 0)) then begin
-            ignore (!stringBuffer#append (" With Parent: "));
-            ignore (!stringBuffer#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
+            ignore ((!stringBuffer)#append (" With Parent: "));
+            ignore ((!stringBuffer)#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
         end;
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: onWaypointEvent"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "selected: onWaypointEvent"))
         end [@@warning "-7-20"]
     
 
@@ -79,10 +79,10 @@ class waypointSelectedLogHelper () =
         let list = Obj.repr list in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (" Waypoints: "));
-        ignore (!stringBuffer#append ((stringUtil#toString ((Obj.magic list)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: onWaypointEvent"))
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (" Waypoints: "));
+        ignore ((!stringBuffer)#append ((stringUtil#toString ((Obj.magic list)))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "selected: onWaypointEvent"))
         end [@@warning "-7-20"]
     
 
@@ -91,13 +91,13 @@ class waypointSelectedLogHelper () =
         let rtsLayer = Obj.repr rtsLayer in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (commonSeps#sPACE));
-        ignore (!stringBuffer#append (waypointName));
-        ignore (!stringBuffer#append (" Insert: "));
-        ignore (!stringBuffer#append (((Obj.magic rtsLayer)#getName ())));
-        ignore (!stringBuffer#append (" for Waypoint: "));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: insertWaypoint"))
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (commonSeps#sPACE));
+        ignore ((!stringBuffer)#append (waypointName));
+        ignore ((!stringBuffer)#append (" Insert: "));
+        ignore ((!stringBuffer)#append (((Obj.magic rtsLayer)#getName ())));
+        ignore ((!stringBuffer)#append (" for Waypoint: "));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "selected: insertWaypoint"))
         end [@@warning "-7-20"]
     
 
@@ -107,14 +107,14 @@ class waypointSelectedLogHelper () =
         let list = Obj.repr list in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (commonSeps#sPACE));
-        ignore (!stringBuffer#append (waypointName));
-        ignore (!stringBuffer#append (" Insert: "));
-        ignore (!stringBuffer#append (((Obj.magic rtsLayer)#getName ())));
-        ignore (!stringBuffer#append (" Waypoints: "));
-        ignore (!stringBuffer#append ((stringUtil#toString ((Obj.magic list)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: insertWaypoint"))
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (commonSeps#sPACE));
+        ignore ((!stringBuffer)#append (waypointName));
+        ignore ((!stringBuffer)#append (" Insert: "));
+        ignore ((!stringBuffer)#append (((Obj.magic rtsLayer)#getName ())));
+        ignore ((!stringBuffer)#append (" Waypoints: "));
+        ignore ((!stringBuffer)#append ((stringUtil#toString ((Obj.magic list)))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "selected: insertWaypoint"))
         end [@@warning "-7-20"]
     
 
@@ -124,13 +124,13 @@ class waypointSelectedLogHelper () =
         begin
         let size : int ref = ref (((Obj.magic pathsList)#size ())) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
-        ignore (!stringBuffer#append (commonSeps#sPACE));
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#sTART));
-        ignore (!stringBuffer#appendint (!size));
-        ignore (!stringBuffer#append (" -> "));
-        ignore (!stringBuffer#append ((stringUtil#toString ((Obj.magic pathsList)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selected: setRandomGeographicMapCellHistory"))
+        ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
+        ignore ((!stringBuffer)#append (commonSeps#sPACE));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#sTART));
+        ignore ((!stringBuffer)#appendint (!size));
+        ignore ((!stringBuffer)#append (" -> "));
+        ignore ((!stringBuffer)#append ((stringUtil#toString ((Obj.magic pathsList)))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "selected: setRandomGeographicMapCellHistory"))
         end [@@warning "-7-20"]
     
 

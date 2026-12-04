@@ -42,12 +42,12 @@ class paymentGatewayInterfaceFactory () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Getting", (Obj.magic self), !commonStrings#gET_INSTANCE))
+                ignore ((Obj.magic logUtil)#putF ("Getting", (Obj.magic self), (!commonStrings)#gET_INSTANCE))
             end;
             (Obj.magic ((self#getInstance (((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic httpServletRequest)))#toHashMap ())))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getInstance(HttpServletRequest)", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "getInstance(HttpServletRequest)", e))
             end;
             raise e
         end)
@@ -58,7 +58,7 @@ class paymentGatewayInterfaceFactory () =
         let paymentType = Obj.repr paymentType in
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), ((Obj.magic paymentType)#getName ())));
+        ignore ((!hashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), ((Obj.magic paymentType)#getName ())));
         (Obj.magic ((self#getInstance_j1_HashMap (!hashMap))))
         end [@@warning "-20"]
     
@@ -70,13 +70,13 @@ class paymentGatewayInterfaceFactory () =
             let gatewayName : string ref = ref ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))))))) in ();
             let paymentType : BasicPaymentType.basicPaymentType ref = ref ((((BasicPaymentTypeUtil.getInstance ())#get (!gatewayName)) :> BasicPaymentType.basicPaymentType)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
-                ignore ((Obj.magic logUtil)#putF (((("Getting PaymentGatewayInterface for PaymentType: " ^ (!paymentType#getName ())) ^ " with: ") ^ java_string_of (Obj.repr (hashMap))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+                ignore ((Obj.magic logUtil)#putF (((("Getting PaymentGatewayInterface for PaymentType: " ^ ((!paymentType)#getName ())) ^ " with: ") ^ java_string_of (Obj.repr (hashMap))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
             end;
-            let paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface ref = ref (((!paymentType#getPaymentGatewayInterfaceFactoryInterface ()) :> PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface)) in ();
-            (Obj.magic ((!paymentGatewayInterfaceFactoryInterface#getInstance (hashMap))))
-        with e -> begin
+            let paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface ref = ref ((((!paymentType)#getPaymentGatewayInterfaceFactoryInterface ()) :> PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface)) in ();
+            (Obj.magic (((!paymentGatewayInterfaceFactoryInterface)#getInstance (hashMap))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)
@@ -89,13 +89,13 @@ class paymentGatewayInterfaceFactory () =
             let gatewayName : string ref = ref ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))))))) in ();
             let paymentType : BasicPaymentType.basicPaymentType ref = ref ((((BasicPaymentTypeUtil.getInstance ())#get (!gatewayName)) :> BasicPaymentType.basicPaymentType)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
-                ignore ((Obj.magic logUtil)#putF (((("Getting PaymentGatewayInterface for PaymentType: " ^ (!paymentType#getName ())) ^ " with: ") ^ java_string_of (Obj.repr (hashMap))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+                ignore ((Obj.magic logUtil)#putF (((("Getting PaymentGatewayInterface for PaymentType: " ^ ((!paymentType)#getName ())) ^ " with: ") ^ java_string_of (Obj.repr (hashMap))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
             end;
-            let paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface ref = ref (((!paymentType#getPaymentGatewayInterfaceFactoryInterface ()) :> PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface)) in ();
-            (Obj.magic ((!paymentGatewayInterfaceFactoryInterface#getInstance (hashMap))))
-        with e -> begin
+            let paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface ref = ref ((((!paymentType)#getPaymentGatewayInterfaceFactoryInterface ()) :> PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface)) in ();
+            (Obj.magic (((!paymentGatewayInterfaceFactoryInterface)#getInstance (hashMap))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)

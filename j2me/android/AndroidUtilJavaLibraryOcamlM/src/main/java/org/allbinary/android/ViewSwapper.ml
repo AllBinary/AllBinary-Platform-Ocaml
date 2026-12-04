@@ -49,21 +49,21 @@ class viewSwapper (activity_arg, (rootViewId_arg : int)) =
         let viewGroup : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic activity)#findViewById (rootViewId))))) in ();
         if (id <> currentMainViewId) then begin
             for index = 0 to (Array.length (Obj.magic topViewArray)) - 1 do
-                ignore ((Obj.magic !viewGroup)#removeView ((Obj.magic topViewArray).(index)))
+                ignore ((Obj.magic (!viewGroup))#removeView ((Obj.magic topViewArray).(index)))
             done;
             for index = 0 to (Array.length (Obj.magic mainViewArray)) - 1 do
                 if (id <> ((Obj.magic mainViewArray).(index)#getId ())) then begin
-                    ignore ((Obj.magic !viewGroup)#removeView ((Obj.magic mainViewArray).(index)))
+                    ignore ((Obj.magic (!viewGroup))#removeView ((Obj.magic mainViewArray).(index)))
                 end
             done;
             for index = 0 to (Array.length (Obj.magic mainViewArray)) - 1 do
                 if (id = ((Obj.magic mainViewArray).(index)#getId ())) then begin
-                    ignore ((Obj.magic !viewGroup)#addView ((Obj.magic mainViewArray).(index)));
+                    ignore ((Obj.magic (!viewGroup))#addView ((Obj.magic mainViewArray).(index)));
                     currentMainViewId <- id
                 end
             done;
             for index = 0 to (Array.length (Obj.magic topViewArray)) - 1 do
-                ignore ((Obj.magic !viewGroup)#addView ((Obj.magic topViewArray).(index)))
+                ignore ((Obj.magic (!viewGroup))#addView ((Obj.magic topViewArray).(index)))
             done
         end
         end

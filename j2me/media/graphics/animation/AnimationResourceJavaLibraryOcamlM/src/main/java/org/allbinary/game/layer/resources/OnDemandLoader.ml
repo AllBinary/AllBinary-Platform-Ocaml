@@ -52,7 +52,7 @@ class onDemandLoader ((onDemandResourcesFactory_arg : OnDemandResourcesFactory.o
                 raise (Java_return (Obj.repr (())))
             end;
             (self#initAll ((Obj.magic imageCache), loadingString))
-        end else if (level <> (!resourceLoadingLevelFactory#lOAD_ALL#getLevel ())) then begin
+        end else if (level <> ((!resourceLoadingLevelFactory)#lOAD_ALL#getLevel ())) then begin
             let layerPlacementInterfaceBasicArrayListFactoryInterface : LayerPlacementInterfaceBasicArrayListFactoryInterface.layerPlacementInterfaceBasicArrayListFactoryInterface ref = ref (((gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory#getInstance (level)) :> LayerPlacementInterfaceBasicArrayListFactoryInterface.layerPlacementInterfaceBasicArrayListFactoryInterface)) in ();
             (self#initLevel (!layerPlacementInterfaceBasicArrayListFactoryInterface, (Obj.magic imageCache), level, loadingString))
         end
@@ -70,7 +70,7 @@ class onDemandLoader ((onDemandResourcesFactory_arg : OnDemandResourcesFactory.o
         while ((onDemandIndex := !onDemandIndex - 1; !onDemandIndex) >= 0) do
             onDemandResources := (onDemandResourcesFactory#remove (!onDemandIndex));
             if ((Obj.repr !onDemandResources) != (Obj.repr (OnDemandResources.get_nULL_ON_DEMAND_RESOURCES ()))) then begin
-                index := (!onDemandResources#initAt ((Obj.magic imageCache), resourceAnimationInterfaceFactoryInterfaceFactory, !portion, loadingString, !index))
+                index := ((!onDemandResources)#initAt ((Obj.magic imageCache), resourceAnimationInterfaceFactoryInterfaceFactory, !portion, loadingString, !index))
             end
         done
         end [@@warning "-20"]
@@ -84,13 +84,13 @@ class onDemandLoader ((onDemandResourcesFactory_arg : OnDemandResourcesFactory.o
         let portion : int ref = ref (120) in ();
         let index : int ref = ref (0) in ();
         let onDemandArray : int array ref = ref (((Obj.magic layerPlacementInterfaceBasicArrayListFactoryInterface)#getOnDemandResources ())) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!commonStrings#sTART))#appendint ((Array.length !onDemandArray))))), (Obj.magic self), "initLevel"))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((!commonStrings)#sTART))#appendint ((Array.length (!onDemandArray)))))), (Obj.magic self), "initLevel"))));
         let onDemandResources : OnDemandResources.onDemandResources ref = ref (((Obj.magic 0) :> OnDemandResources.onDemandResources)) in ();
-        let onDemandIndex : int ref = ref ((Array.length !onDemandArray)) in ();
+        let onDemandIndex : int ref = ref ((Array.length (!onDemandArray))) in ();
         while ((onDemandIndex := !onDemandIndex - 1; !onDemandIndex) >= 0) do
             onDemandResources := (onDemandResourcesFactory#remove (!onDemandArray.(!onDemandIndex)));
             if ((Obj.repr !onDemandResources) != (Obj.repr (OnDemandResources.get_nULL_ON_DEMAND_RESOURCES ()))) then begin
-                index := (!onDemandResources#initAt ((Obj.magic imageCache), resourceAnimationInterfaceFactoryInterfaceFactory, !portion, loadingString, !index))
+                index := ((!onDemandResources)#initAt ((Obj.magic imageCache), resourceAnimationInterfaceFactoryInterfaceFactory, !portion, loadingString, !index))
             end
         done
         end [@@warning "-20"]

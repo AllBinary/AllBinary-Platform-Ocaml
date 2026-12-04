@@ -33,23 +33,23 @@ class touchScreenTypeFactory () =
         let touchScreenFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ()))))) in ();
         let touchScreenTypesFactory : TouchScreenTypesFactory.touchScreenTypesFactory ref = ref (((TouchScreenTypesFactory.getInstance ()) :> TouchScreenTypesFactory.touchScreenTypesFactory)) in ();
         let configuration : Obj.t ref = ref ((Obj.repr (((Obj.magic activity)#getResources ())#getConfiguration ()))) in ();
-        let touchScreen : int ref = ref ((Obj.magic !configuration)#touchscreen) in ();
+        let touchScreen : int ref = ref ((Obj.magic (!configuration))#touchscreen) in ();
         if (!touchScreen = (Configuration.get_tOUCHSCREEN_FINGER ())) then begin
-            ignore ((Obj.magic !touchScreenFactory)#setTouchScreenType (!touchScreenTypesFactory#fINGER));
-            if (not ((Obj.magic !touchScreenFactory)#isTouch ())) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", (Obj.magic self), !commonStrings#pROCESS))));
-                ignore ((Obj.magic !touchScreenFactory)#setTouch (true))
+            ignore ((Obj.magic (!touchScreenFactory))#setTouchScreenType ((!touchScreenTypesFactory)#fINGER));
+            if (not ((Obj.magic (!touchScreenFactory))#isTouch ())) then begin
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", (Obj.magic self), (!commonStrings)#pROCESS))));
+                ignore ((Obj.magic (!touchScreenFactory))#setTouch (true))
             end
         end else if (!touchScreen = (Configuration.get_tOUCHSCREEN_STYLUS ())) then begin
-            ignore ((Obj.magic !touchScreenFactory)#setTouchScreenType (!touchScreenTypesFactory#sTYLUS));
-            if (not ((Obj.magic !touchScreenFactory)#isTouch ())) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", (Obj.magic self), !commonStrings#pROCESS))));
-                ignore ((Obj.magic !touchScreenFactory)#setTouch (true))
+            ignore ((Obj.magic (!touchScreenFactory))#setTouchScreenType ((!touchScreenTypesFactory)#sTYLUS));
+            if (not ((Obj.magic (!touchScreenFactory))#isTouch ())) then begin
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", (Obj.magic self), (!commonStrings)#pROCESS))));
+                ignore ((Obj.magic (!touchScreenFactory))#setTouch (true))
             end
         end else if (!touchScreen = (Configuration.get_tOUCHSCREEN_NOTOUCH ())) then begin
-            ignore ((Obj.magic !touchScreenFactory)#setTouchScreenType (!touchScreenTypesFactory#nOTOUCH))
+            ignore ((Obj.magic (!touchScreenFactory))#setTouchScreenType ((!touchScreenTypesFactory)#nOTOUCH))
         end else if (!touchScreen = (Configuration.get_tOUCHSCREEN_UNDEFINED ())) then begin
-            ignore ((Obj.magic !touchScreenFactory)#setTouchScreenType (!touchScreenTypesFactory#uNDEFINED))
+            ignore ((Obj.magic (!touchScreenFactory))#setTouchScreenType ((!touchScreenTypesFactory)#uNDEFINED))
         end
         end [@@warning "-20"]
 

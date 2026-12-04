@@ -59,7 +59,7 @@ class pathFindingInfoFactory () =
         ignore ((RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ())#init ());
         (self#init ((Obj.magic geographicMapInterface), !pathFindingInfo_arg, mapArray));
         ignore ((Obj.magic pathFinder)#init ((Obj.magic geographicMapInterface)));
-        ignore (!pathFindingInfo_arg#setPathFinder ((Obj.magic pathFinder)));
+        ignore ((!pathFindingInfo_arg)#setPathFinder ((Obj.magic pathFinder)));
         (Obj.magic (!pathFindingInfo_arg))
         end [@@warning "-7-20"]
     
@@ -85,11 +85,11 @@ class pathFindingInfoFactory () =
         begin
         let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((Obj.magic geographicMapInterface)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let totalColumns : int ref = ref ((!allBinaryTiledLayer#getColumns ())) in ();
-        let totalRows : int ref = ref ((!allBinaryTiledLayer#getRows ())) in ();
+        let totalColumns : int ref = ref (((!allBinaryTiledLayer)#getColumns ())) in ();
+        let totalRows : int ref = ref (((!allBinaryTiledLayer)#getRows ())) in ();
         for column = 0 to !totalColumns - 1 do
             for row = 0 to !totalRows - 1 do
-                (self#buildPathFindingNodesForCellPosition ((Obj.magic geographicMapInterface), (Obj.magic pathFindingInfo_arg), mapArray, (!geographicMapCellPositionFactory#getAt (column, row))))
+                (self#buildPathFindingNodesForCellPosition ((Obj.magic geographicMapInterface), (Obj.magic pathFindingInfo_arg), mapArray, ((!geographicMapCellPositionFactory)#getAt (column, row))))
             done
         done
         end [@@warning "-7-20"]

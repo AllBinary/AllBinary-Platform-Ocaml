@@ -61,16 +61,16 @@ class workAreaDom (document) =
         ();
         let workAreaNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName (wORKAREA)))) in ();
         if ((Obj.magic !workAreaNodeList) != (Obj.magic 0)) then begin
-            let numberOfworkAreas : int ref = ref (((Obj.magic !workAreaNodeList)#getLength ())) in ();
+            let numberOfworkAreas : int ref = ref (((Obj.magic (!workAreaNodeList))#getLength ())) in ();
             if (!numberOfworkAreas = 1) then begin
-                let numberOfNodes : int ref = ref (((Obj.magic !workAreaNodeList)#getLength ())) in ();
-                let nameNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (nAME, (((Obj.magic !workAreaNodeList)#item (0))#getChildNodes ()))))) in ();
-                let nameTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nameNode)#getFirstChild ()))) in ();
-                name <- ((Obj.magic !nameTextNode)#getNodeValue ())
+                let numberOfNodes : int ref = ref (((Obj.magic (!workAreaNodeList))#getLength ())) in ();
+                let nameNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (nAME, (((Obj.magic (!workAreaNodeList))#item (0))#getChildNodes ()))))) in ();
+                let nameTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nameNode))#getFirstChild ()))) in ();
+                name <- ((Obj.magic (!nameTextNode))#getNodeValue ())
             end else begin
                 raise (Failure (("Wrong Number of WorkAreas: " ^ java_string_of (Obj.repr (!numberOfworkAreas)))))
             end;
-            canvasNodeList <- ((DomHelper.getInstance ())#getChildrenWithoutTextNodes (fRAMES, (((Obj.magic !workAreaNodeList)#item (0))#getChildNodes ())))
+            canvasNodeList <- ((DomHelper.getInstance ())#getChildrenWithoutTextNodes (fRAMES, (((Obj.magic (!workAreaNodeList))#item (0))#getChildNodes ())))
         end else begin
             raise (Failure ("workArea Node Not Found"))
         end

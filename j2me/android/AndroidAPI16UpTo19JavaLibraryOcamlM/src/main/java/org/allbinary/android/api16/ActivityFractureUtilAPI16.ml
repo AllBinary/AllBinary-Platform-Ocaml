@@ -31,7 +31,7 @@ class activityFractureUtilAPI16 () =
         begin
         let decorView : Obj.t ref = ref ((Obj.repr (((Obj.magic activity)#getWindow ())#getDecorView ()))) in ();
         let visibility : int ref = ref (((View.get_sYSTEM_UI_FLAG_HIDE_NAVIGATION ()) lor (View.get_sYSTEM_UI_FLAG_FULLSCREEN ()))) in ();
-        ignore ((Obj.magic !decorView)#setSystemUiVisibility (!visibility))
+        ignore ((Obj.magic (!decorView))#setSystemUiVisibility (!visibility))
         end [@@warning "-7-20"]
 
     initializer

@@ -50,7 +50,7 @@ class weakCrypt ((key : int)) =
         (try
             let crypted : int array ref = ref ((abCrypt#encrypt (((Obj.magic tsUtil)#getByteArray (value))))) in ();
             (DatabaseEncoder.encode (!crypted))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("Encrypt Failed", (Obj.magic self), "encrypt", e))));
             (StringUtil.getInstance ())#eMPTY_STRING
         end)
@@ -62,7 +62,7 @@ class weakCrypt ((key : int)) =
         (try
             let decrypted : int array ref = ref ((abCrypt#decrypt ((DatabaseEncoder.decode (value))))) in ();
             (Obj.obj (java_new "String" (Obj.repr (!decrypted))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("decrypt Failed", (Obj.magic self), "decrypt", e))));
             (StringUtil.getInstance ())#eMPTY_STRING
         end)
@@ -75,9 +75,9 @@ class weakCrypt ((key : int)) =
         ();
         (try
             ignore (abCrypt#init (!keys.(key)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), "SuperCrypt(key)", e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "SuperCrypt(key)", e))))
         end)
       end
   end [@@warning "-20"]

@@ -84,11 +84,11 @@ class gameInput ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (remova
         begin
         let list : BasicArrayList.basicArrayList ref = ref ((gameKeyEventList :> BasicArrayList.basicArrayList)) in ();
         let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
-        let index : int ref = ref ((!list#size ())) in ();
+        let index : int ref = ref (((!list)#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
-            gameKeyEvent := (Obj.magic !list#objectArray.(!index));
-            if ((!gameKeyEvent#getSourceId ()) <> 1) then begin
-                ignore (!list#removeAt (!index))
+            gameKeyEvent := (Obj.magic (!list)#objectArray.(!index));
+            if (((!gameKeyEvent)#getSourceId ()) <> 1) then begin
+                ignore ((!list)#removeAt (!index))
             end
         done
         end
@@ -98,17 +98,17 @@ class gameInput ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (remova
         begin
         let removeList : BasicArrayList.basicArrayList ref = ref ((removalGameKeyEventList :> BasicArrayList.basicArrayList)) in ();
         let list : BasicArrayList.basicArrayList ref = ref ((gameKeyEventList :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!removeList#size ())) in ();
+        let size : int ref = ref (((!removeList)#size ())) in ();
         for index = 0 to !size - 1 do
-            let anyType : Obj.t ref = ref ((Obj.repr !removeList#objectArray.(index))) in ();
-            let index2 : int ref = ref ((!list#size ())) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr (!removeList)#objectArray.(index))) in ();
+            let index2 : int ref = ref (((!list)#size ())) in ();
             while ((index2 := !index2 - 1; !index2) >= 0) do
-                if ((Obj.repr !list#objectArray.(!index2)) == (Obj.repr !anyType)) then begin
-                    ignore (!list#removeAt (!index2))
+                if ((Obj.repr (!list)#objectArray.(!index2)) == (Obj.repr !anyType)) then begin
+                    ignore ((!list)#removeAt (!index2))
                 end
             done
         done;
-        ignore (!removeList#clear ())
+        ignore ((!removeList)#clear ())
         end
     
 

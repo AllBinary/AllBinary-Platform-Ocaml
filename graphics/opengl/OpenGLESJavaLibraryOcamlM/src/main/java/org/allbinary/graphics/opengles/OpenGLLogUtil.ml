@@ -29,18 +29,18 @@ class openGLLogUtil () =
         let error : int ref = ref (((Obj.magic gl)#glGetError ())) in ();
         if (!error <> (Obj.magic (java_call_static "GL10.get_gL_NO_ERROR" (Obj.repr ())))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((OpenGLStrings.getInstance ())#gL_ERROR_LABEL));
-            ignore (!stringBuffer#appendint (!error));
+            ignore ((!stringBuffer)#append ((OpenGLStrings.getInstance ())#gL_ERROR_LABEL));
+            ignore ((!stringBuffer)#appendint (!error));
             if (!error = 1281) then begin
-                ignore (!stringBuffer#append (mAX_TEXTURE));
+                ignore ((!stringBuffer)#append (mAX_TEXTURE));
                 let maxTextureSize : int array ref = ref ((Array.make (1) 0)) in ();
                 ignore ((Obj.magic gl)#glGetIntegerv ((Obj.magic (java_call_static "GL10.get_gL_MAX_TEXTURE_SIZE" (Obj.repr ()))), !maxTextureSize, 0));
-                ignore (!stringBuffer#appendint (!maxTextureSize.(0)))
+                ignore ((!stringBuffer)#appendint (!maxTextureSize.(0)))
             end;
             if (!error = 1280) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (OpenGLStrings.getInstance ())#sET))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (OpenGLStrings.getInstance ())#sET))))
             end else begin
-                ignore (ForcedLogUtil.log ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self)))
+                ignore (ForcedLogUtil.log ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self)))
             end
         end
         end [@@warning "-20"]
@@ -51,18 +51,18 @@ class openGLLogUtil () =
         let error : int ref = ref (((Obj.magic gl)#glGetError ())) in ();
         if (!error <> (Obj.magic (java_call_static "GL10.get_gL_NO_ERROR" (Obj.repr ())))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((OpenGLStrings.getInstance ())#gL_ERROR_LABEL));
-            ignore (!stringBuffer#appendint (!error));
+            ignore ((!stringBuffer)#append ((OpenGLStrings.getInstance ())#gL_ERROR_LABEL));
+            ignore ((!stringBuffer)#appendint (!error));
             if (!error = 1281) then begin
-                ignore (!stringBuffer#append (mAX_TEXTURE));
+                ignore ((!stringBuffer)#append (mAX_TEXTURE));
                 let maxTextureSize : int array ref = ref ((Array.make (1) 0)) in ();
                 ignore ((Obj.magic gl)#glGetIntegerv ((Obj.magic (java_call_static "GL10.get_gL_MAX_TEXTURE_SIZE" (Obj.repr ()))), !maxTextureSize, 0));
-                ignore (!stringBuffer#appendint (!maxTextureSize.(0)))
+                ignore ((!stringBuffer)#appendint (!maxTextureSize.(0)))
             end;
             if (!error = 1280) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (OpenGLStrings.getInstance ())#sET))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (OpenGLStrings.getInstance ())#sET))))
             end else begin
-                ignore (ForcedLogUtil.log ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self)))
+                ignore (ForcedLogUtil.log ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self)))
             end
         end
         end [@@warning "-20"]
@@ -75,17 +75,17 @@ class openGLLogUtil () =
         let error : int ref = ref (((Obj.magic gl)#glGetError ())) in ();
         if (!error <> (Obj.magic (java_call_static "GL10.get_gL_NO_ERROR" (Obj.repr ())))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((OpenGLStrings.getInstance ())#gL_ERROR_LABEL));
-            ignore (!stringBuffer#appendint (!error));
+            ignore ((!stringBuffer)#append ((OpenGLStrings.getInstance ())#gL_ERROR_LABEL));
+            ignore ((!stringBuffer)#appendint (!error));
             if (!error = 1281) then begin
-                ignore (!stringBuffer#append (mAX_TEXTURE));
+                ignore ((!stringBuffer)#append (mAX_TEXTURE));
                 let maxTextureSize : int array ref = ref ((Array.make (1) 0)) in ();
                 ignore ((Obj.magic gl)#glGetIntegerv ((Obj.magic (java_call_static "GL10.get_gL_MAX_TEXTURE_SIZE" (Obj.repr ()))), !maxTextureSize, 0));
-                ignore (!stringBuffer#appendint (!maxTextureSize.(0)))
+                ignore ((!stringBuffer)#appendint (!maxTextureSize.(0)))
             end;
-            ignore (!stringBuffer#append (iMAGE));
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic image)))));
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), lOG_ERROR))))
+            ignore ((!stringBuffer)#append (iMAGE));
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic image)))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), lOG_ERROR))))
         end
         end [@@warning "-20"]
 

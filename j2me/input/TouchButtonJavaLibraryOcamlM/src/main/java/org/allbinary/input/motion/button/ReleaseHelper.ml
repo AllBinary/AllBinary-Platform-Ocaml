@@ -33,7 +33,7 @@ class releaseHelper (touchButtonRecognizer_arg) =
         let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
         for index = (((Obj.magic touchButtonRecognizer)#currentlyPressedTouchButtonSingleton#size ()) - 1) downto 0 do
             nextTouchButtonInput := ((Obj.magic touchButtonRecognizer)#currentlyPressedTouchButtonSingleton#get (index));
-            gameKeyEvent := (!nextTouchButtonInput#getGameKeyEvent ());
+            gameKeyEvent := ((!nextTouchButtonInput)#getGameKeyEvent ());
             ignore ((Obj.magic touchButtonRecognizer)#upGameKeyEventHandler#fireEvent (!gameKeyEvent));
             ignore (((Obj.magic touchButtonRecognizer)#upGameKeyEventHandler#getInstanceForDevice (deviceId))#fireEvent (!gameKeyEvent));
             ignore ((Obj.magic touchButtonRecognizer)#currentlyPressedTouchButtonSingleton#removeAt (index))

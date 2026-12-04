@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.AnimationBehavior *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class imageSegmentAnimation (image, (sequenceArray_arg : int array), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class imageSegmentAnimation (image_arg, (sequenceArray_arg : int array), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageAnimation.imageAnimation (image, animationBehavior)
+    inherit ImageAnimation.imageAnimation (image_arg, animationBehavior)
     val mutable startX : int = 0
     method startX = startX
     method set_startX value' = startX <- value'

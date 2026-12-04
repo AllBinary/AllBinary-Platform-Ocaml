@@ -104,9 +104,9 @@ class logUtil () =
                     ignore (stringBuffer#append (!message));
                     ignore (stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
                     ignore (stringBuffer#append (((SpecialMessageUtil.getInstance ())#get ())));
-                    ignore ((Obj.magic !hashtable)#put (mESSAGE, (java_string_of (Obj.repr stringBuffer))));
+                    ignore ((Obj.magic (!hashtable))#put (mESSAGE, (java_string_of (Obj.repr stringBuffer))));
                     ignore ((new XmlRpcRemoteLogClient.xmlRpcRemoteLogClient (abeClientInformation))#get ((Obj.magic !hashtable)))
-                with e -> begin
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     (print_endline (java_string_of (Obj.repr ("Exception"))));
                     ignore (prerr_endline (Printexc.to_string e))
                 end)

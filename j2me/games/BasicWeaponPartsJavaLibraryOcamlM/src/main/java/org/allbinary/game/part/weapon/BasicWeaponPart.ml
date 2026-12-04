@@ -111,8 +111,8 @@ class basicWeaponPart ((animationInterface_arg : Animation.animation), (sourceLa
         let graphics = Obj.repr graphics in
         begin
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref ((((self#getOwnerLayerInterface ())#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        let viewX : int ref = ref ((!viewPosition#getX ())) in ();
-        let viewY : int ref = ref ((!viewPosition#getY ())) in ();
+        let viewX : int ref = ref (((!viewPosition)#getX ())) in ();
+        let viewY : int ref = ref (((!viewPosition)#getY ())) in ();
         ignore (animationInterface#paintXY ((Obj.magic graphics), !viewX, !viewY))
         end [@@warning "-20"]
     

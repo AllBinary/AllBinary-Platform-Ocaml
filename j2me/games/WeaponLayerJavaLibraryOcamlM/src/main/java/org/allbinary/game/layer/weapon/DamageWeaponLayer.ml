@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.physics.movement.Movement *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-class damageWeaponLayer ((name : string), remoteInfo, (movement : Movement.movement), (animationInterface : Animation.animation), (destroyedAnimationInterface : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase), (_username : string), (_actorSessionId : int), (_id : int), (multiPlayerType : int)) =
+class damageWeaponLayer ((name_arg : string), remoteInfo, (movement_arg : Movement.movement), (animationInterface_arg : Animation.animation), (destroyedAnimationInterface_arg : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase), (_username : string), (_actorSessionId : int), (_id : int), (multiPlayerType_arg : int)) =
   object (self)
-    inherit WeaponLayer.weaponLayer (name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
+    inherit WeaponLayer.weaponLayer (name_arg, remoteInfo, multiPlayerType_arg, movement_arg, animationInterface_arg, destroyedAnimationInterface_arg, rectangle, viewPosition_arg)
     
 
     initializer

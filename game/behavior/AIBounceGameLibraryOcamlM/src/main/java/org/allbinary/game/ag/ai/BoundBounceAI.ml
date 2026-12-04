@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class boundBounceAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput), (layerBounds_arg : LayerBounds.layerBounds), (boundsVisitorInterface_arg : BoundsVisitorInterface.boundsVisitorInterface)) =
+class boundBounceAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput), (layerBounds_arg : LayerBounds.layerBounds), (boundsVisitorInterface_arg : BoundsVisitorInterface.boundsVisitorInterface)) =
   object
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput)
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg)
     val mutable currentRelativeAngle : int = 0
     method currentRelativeAngle = currentRelativeAngle
     method set_currentRelativeAngle value' = currentRelativeAngle <- value'
@@ -45,7 +45,7 @@ class boundBounceAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gam
         let graphics = Obj.repr graphics in
         begin
         let rectange : Rectangle.rectangle ref = ref (((layerBounds#getRectangleP ()) :> Rectangle.rectangle)) in ();
-        ignore ((Obj.magic graphics)#drawRect (((!rectange#getPoint ())#getX ()), ((!rectange#getPoint ())#getY ()), (!rectange#getWidth ()), (!rectange#getHeight ())))
+        ignore ((Obj.magic graphics)#drawRect ((((!rectange)#getPoint ())#getX ()), (((!rectange)#getPoint ())#getY ()), ((!rectange)#getWidth ()), ((!rectange)#getHeight ())))
         end [@@warning "-7-20"]
     
 

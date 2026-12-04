@@ -50,19 +50,19 @@ class gameFeatureFormUtil () =
         let hashtable = Obj.repr hashtable in
         begin
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let choiceGroup : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "ChoiceGroup" (Obj.repr (name, option, ((StringUtil.getInstance ())#getArrayInstance ()), (NullImage.get_nULL_IMAGE_ARRAY ()))))))) in ();
+        let choiceGroup : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "ChoiceGroup:4" (Obj.repr (name, option, ((StringUtil.getInstance ())#getArrayInstance ()), (NullImage.get_nULL_IMAGE_ARRAY ()))))))) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic name)))) :> BasicArrayList.basicArrayList)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let aDD_CHOICE : string ref = ref (": Adding Choice: ") in ();
         let gET_CHOICE_GROUP : string ref = ref ("getChoiceGroup") in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         for index = 0 to !size - 1 do
-            let gameFeature : Feature.feature ref = ref (((Obj.magic !list#objectArray.(index)) :> Feature.feature)) in ();
-            ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker#append (name))#append (!aDD_CHOICE))#append ((java_string_of (Obj.repr !gameFeature)))))), (Obj.magic self), !gET_CHOICE_GROUP));
-            ignore ((Obj.magic !choiceGroup)#append ((java_string_of (Obj.repr !gameFeature)), (NullImage.get_nULL_IMAGE ())));
-            if (!features#isFeature (!gameFeature)) then begin
-                ignore ((Obj.magic !choiceGroup)#setSelectedIndex (index, true))
+            let gameFeature : Feature.feature ref = ref (((Obj.magic (!list)#objectArray.(index)) :> Feature.feature)) in ();
+            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((!stringMaker)#append (name))#append (!aDD_CHOICE))#append ((java_string_of (Obj.repr (!gameFeature))))))), (Obj.magic self), !gET_CHOICE_GROUP));
+            ignore ((Obj.magic (!choiceGroup))#append ((java_string_of (Obj.repr (!gameFeature))), (NullImage.get_nULL_IMAGE ())));
+            if ((!features)#isFeature (!gameFeature)) then begin
+                ignore ((Obj.magic (!choiceGroup))#setSelectedIndex (index, true))
             end
         done;
         (Obj.magic ((Obj.magic !choiceGroup)))
@@ -81,8 +81,8 @@ class gameFeatureFormUtil () =
         let name : string ref = ref ("") in ();
         for index = 0 to !size - 1 do
             name := (Obj.magic !objectArray.(index));
-            ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append (!aDDING_CHOICE_GROUP))#append (!name)))), (Obj.magic self), !aDD_CHOICE_GROUP));
+            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker)#append (!aDDING_CHOICE_GROUP))#append (!name)))), (Obj.magic self), !aDD_CHOICE_GROUP));
             ignore (meUtil#appendItem ((Obj.magic form), (self#getChoiceGroup ((Obj.magic hashtable), !name, option))))
         done
         end [@@warning "-20"]

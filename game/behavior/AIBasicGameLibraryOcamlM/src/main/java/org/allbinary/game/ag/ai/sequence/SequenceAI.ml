@@ -30,9 +30,9 @@ open Allbinary_java [@@warning "-33"]
 let sEQUENCE_AI : string = "Sequence AI"
 let get_sEQUENCE_AI () = sEQUENCE_AI
 let () = java_register_static "SequenceAI.get_sEQUENCE_AI" (fun _ -> Obj.repr (get_sEQUENCE_AI ()))
-class sequenceAI ((artificialIntelligenceInterfaceArray : ArtificialIntelligenceInterface.artificialIntelligenceInterface array), (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class sequenceAI ((artificialIntelligenceInterfaceArray_arg : ArtificialIntelligenceInterface.artificialIntelligenceInterface array), (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit ArrayAI.arrayAI (artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput) as super
+    inherit ArrayAI.arrayAI (artificialIntelligenceInterfaceArray_arg, ownerLayerInterface_arg, gameInput_arg) as super
     val mutable index : int = 0
     method index = index
     method set_index value' = index <- value'
@@ -50,9 +50,9 @@ class sequenceAI ((artificialIntelligenceInterfaceArray : ArtificialIntelligence
         begin
         index <- index + 1;
         let artificialIntelligenceInterface : ArtificialIntelligenceInterface.artificialIntelligenceInterface ref = ref (((self#getSelectedArtificialIntelligenceInterface ()) :> ArtificialIntelligenceInterface.artificialIntelligenceInterface)) in ();
-        if ((!artificialIntelligenceInterface#getId ()) == (ArtificialIntelligence.get_aI_ID ())) then begin
+        if (((!artificialIntelligenceInterface)#getId ()) == (ArtificialIntelligence.get_aI_ID ())) then begin
             let artificialIntelligenceTransitionInterface : ArtificialIntelligenceTransitionInterface.artificialIntelligenceTransitionInterface ref = ref (((Obj.magic !artificialIntelligenceInterface) :> ArtificialIntelligenceTransitionInterface.artificialIntelligenceTransitionInterface)) in ();
-            ignore (!artificialIntelligenceTransitionInterface#transition ())
+            ignore ((!artificialIntelligenceTransitionInterface)#transition ())
         end
         end [@@warning "-7"]
     
@@ -84,10 +84,10 @@ class sequenceAI ((artificialIntelligenceInterfaceArray : ArtificialIntelligence
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((super#toString ())));
-        ignore (!stringBuffer#append (" Selected AI: "));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((self#getSelectedArtificialIntelligenceInterface ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((super#toString ())));
+        ignore ((!stringBuffer)#append (" Selected AI: "));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((self#getSelectedArtificialIntelligenceInterface ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

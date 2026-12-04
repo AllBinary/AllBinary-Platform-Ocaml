@@ -64,7 +64,7 @@ class virtualKeyboardAPI3 (activity_arg) =
         let virtualKeyboardEvent = Obj.repr virtualKeyboardEvent in
         begin
         let isShow : bool ref = ref ((Obj.magic ((Obj.magic virtualKeyboardEvent)#getSource ()))) in ();
-        if !isShow then begin
+        if (!isShow) then begin
             (self#showVirtualKeyboard ())
         end else begin
             (self#hideVirtualKeyboard ())
@@ -111,8 +111,8 @@ class virtualKeyboardAPI3 (activity_arg) =
         showVirtualKeyboardRunnable <- ((new ShowVirtualKeyboardRunnable.showVirtualKeyboardRunnable ((Obj.magic activity))) :> java_runnable);
         hideVirtualKeyboardRunnable <- ((new HideVirtualKeyboardRunnable.hideVirtualKeyboardRunnable ((Obj.magic activity))) :> java_runnable);
         let virtualKeyboardEventHandler : VirtualKeyboardEventHandler.virtualKeyboardEventHandler ref = ref (((VirtualKeyboardEventHandler.getInstance ()) :> VirtualKeyboardEventHandler.virtualKeyboardEventHandler)) in ();
-        ignore (!virtualKeyboardEventHandler#removeAllListeners ());
-        ignore (!virtualKeyboardEventHandler#addListenerInterface ((Obj.magic self)))
+        ignore ((!virtualKeyboardEventHandler)#removeAllListeners ());
+        ignore ((!virtualKeyboardEventHandler)#addListenerInterface ((Obj.magic self)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "VirtualKeyboardAPI3" (fun arguments -> Obj.repr (new virtualKeyboardAPI3 (Obj.obj arguments)))

@@ -72,7 +72,7 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
@@ -87,7 +87,7 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
@@ -101,18 +101,18 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         begin
         let transformInfoData : TransformInfoData.transformInfoData ref = ref (((TransformInfoData.getInstance ()) :> TransformInfoData.transformInfoData)) in ();
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put (!transformInfoData#nAME, name));
+        ignore ((!keysAndValues)#put ((!transformInfoData)#nAME, name));
         let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
         if (!hashMap != (Obj.magic 0)) then begin
-            let anyType : Obj.t ref = ref ((Obj.repr (!hashMap#get (!transformInfoData#oBJECTCONFIG)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((!hashMap)#get ((!transformInfoData)#oBJECTCONFIG)))) in ();
             if (!anyType != (Obj.magic 0)) then begin
                 let string : string ref = ref ((Obj.magic !anyType)) in ();
-                ignore (!hashMap#put (!transformInfoData#oBJECTCONFIG, (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!string))))))))))
+                ignore ((!hashMap)#put ((!transformInfoData)#oBJECTCONFIG, (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!string))))))))))
             end;
-            let objectData : Obj.t ref = ref ((Obj.repr (!hashMap#get (!transformInfoData#dATA)))) in ();
+            let objectData : Obj.t ref = ref ((Obj.repr ((!hashMap)#get ((!transformInfoData)#dATA)))) in ();
             if (!objectData != (Obj.magic 0)) then begin
                 let string : string ref = ref ((Obj.magic !objectData)) in ();
-                ignore (!hashMap#put (!transformInfoData#dATA, (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!string))))))))))
+                ignore ((!hashMap)#put ((!transformInfoData)#dATA, (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!string))))))))))
             end;
             raise (Java_return (Obj.repr ((transformInfoFactoryInterface#getInstance (!hashMap, propertiesHashMap, (Obj.magic pageContext))))))
         end else begin
@@ -126,11 +126,11 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         begin
         let objectConfigVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let objectConfigColumnVector : BasicArrayList.basicArrayList ref = ref (((self#getColumnWhere ((TransformInfoData.getInstance ())#oBJECTCONFIG, (StoreFrontData.getInstance ())#nAME, storeName)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!objectConfigColumnVector#size ())) in ();
+        let size : int ref = ref (((!objectConfigColumnVector)#size ())) in ();
         for i = 0 to !size - 1 do
-            let objectConfigString : string ref = ref ((Obj.magic (!objectConfigColumnVector#get (i)))) in ();
+            let objectConfigString : string ref = ref ((Obj.magic ((!objectConfigColumnVector)#get (i)))) in ();
             objectConfigString := (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!objectConfigString))))))));
-            ignore (!objectConfigVector#add ((transformInfoObjectConfigAndManipulatorFactoryInterface#getInstance_j3 (abeClientInformation, (Obj.magic (Obj.magic self)), (DomDocumentHelper.create_j1_String (!objectConfigString))))))
+            ignore ((!objectConfigVector)#add ((transformInfoObjectConfigAndManipulatorFactoryInterface#getInstance_j3 (abeClientInformation, (Obj.magic (Obj.magic self)), (DomDocumentHelper.create_j1_String (!objectConfigString))))))
         done;
         (Obj.magic (!objectConfigVector))
         end [@@warning "-7"]
@@ -140,10 +140,10 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         begin
         let viewNameVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let columnVector : BasicArrayList.basicArrayList ref = ref (((self#getColumnWhere ((TransformInfoData.getInstance ())#nAME, (StoreFrontData.getInstance ())#nAME, storeName)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!columnVector#size ())) in ();
+        let size : int ref = ref (((!columnVector)#size ())) in ();
         for i = 0 to !size - 1 do
-            let viewNameString : string ref = ref ((Obj.magic (!columnVector#get (i)))) in ();
-            ignore (!viewNameVector#add (!viewNameString))
+            let viewNameString : string ref = ref ((Obj.magic ((!columnVector)#get (i)))) in ();
+            ignore ((!viewNameVector)#add (!viewNameString))
         done;
         (Obj.magic (!viewNameVector))
         end [@@warning "-7"]
@@ -153,36 +153,36 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         begin
         let transformInfoData : TransformInfoData.transformInfoData ref = ref (((TransformInfoData.getInstance ()) :> TransformInfoData.transformInfoData)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE));
-        ignore (!stringBuffer#append (tableName));
-        ignore (!stringBuffer#append ((self#sqlStrings)#sTART));
-        ignore (!stringBuffer#append (!transformInfoData#nAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((StoreFrontData.getInstance ())#nAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!transformInfoData#oBJECTFILENAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!transformInfoData#oBJECT));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (!transformInfoData#oBJECTCONFIGFILENAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!transformInfoData#oBJECTCONFIG));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (!transformInfoData#tEMPLATEFILENAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!transformInfoData#tEMPLATE));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (!transformInfoData#dATAFILENAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!transformInfoData#dATA));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append ((EntryData.getInstance ())#lASTMODIFIED));
-        ignore (!stringBuffer#append ((EntryData.getInstance ())#tIMECREATED));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((self#sqlStrings)#pRIMARY_KEY));
-        ignore (!stringBuffer#append (!transformInfoData#nAME));
-        ignore (!stringBuffer#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE));
+        ignore ((!stringBuffer)#append (tableName));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#sTART));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#nAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((StoreFrontData.getInstance ())#nAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#oBJECTFILENAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#oBJECT));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#oBJECTCONFIGFILENAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#oBJECTCONFIG));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#tEMPLATEFILENAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#tEMPLATE));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#dATAFILENAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#dATA));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((EntryData.getInstance ())#lASTMODIFIED));
+        ignore ((!stringBuffer)#append ((EntryData.getInstance ())#tIMECREATED));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#pRIMARY_KEY));
+        ignore ((!stringBuffer)#append ((!transformInfoData)#nAME));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

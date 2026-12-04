@@ -32,16 +32,16 @@ class dropLayerProcessor () =
         let allBinaryLayerManager = Obj.repr allBinaryLayerManager in
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#getList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic 0) :> AllBinaryLayer.allBinaryLayer)) in ();
         let dropLayerInterface : DropLayerInterface.dropLayerInterface ref = ref (((Obj.magic 0) :> DropLayerInterface.dropLayerInterface)) in ();
         for index = 0 to !size - 1 do
-            layerInterface := (Obj.magic !list#objectArray.(index));
+            layerInterface := (Obj.magic (!list)#objectArray.(index));
             dropLayerInterface := (Obj.magic !layerInterface);
-            layerInterface := (Obj.magic (!dropLayerInterface#getDroppedLayer ()));
+            layerInterface := (Obj.magic ((!dropLayerInterface)#getDroppedLayer ()));
             ignore ((Obj.magic allBinaryLayerManager)#append (!layerInterface))
         done;
-        ignore (!list#clear ())
+        ignore ((!list)#clear ())
         end [@@warning "-7-20"]
 
     initializer

@@ -31,10 +31,10 @@ class imageFileFilter () =
             raise (Java_return (Obj.repr (true)))
         end;
         let s : string ref = ref ((f#getName ())) in ();
-        let i : int ref = ref ((java_string_last_index_of !s (Obj.repr ('.')))) in ();
-        if ((!i > 0) && (!i < ((String.length !s) - 1))) then begin
-            let ext : string ref = ref ((String.lowercase_ascii (String.sub !s ((!i + 1)) (String.length !s - ((!i + 1)))))) in ();
-            if ((!ext = "jpg") || (!ext = "jpeg")) then begin
+        let i : int ref = ref ((java_string_last_index_of (!s) (Obj.repr ('.')))) in ();
+        if ((!i > 0) && (!i < ((String.length (!s)) - 1))) then begin
+            let ext : string ref = ref ((String.lowercase_ascii (String.sub (!s) ((!i + 1)) (String.length (!s) - ((!i + 1)))))) in ();
+            if (((!ext) = "jpg") || ((!ext) = "jpeg")) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         end;

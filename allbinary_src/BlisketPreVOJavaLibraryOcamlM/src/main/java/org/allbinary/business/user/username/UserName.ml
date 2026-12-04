@@ -55,7 +55,7 @@ class userName () =
         begin
         (try
             (self#isValid_j1 (userName))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), "isUserNameValid()", e))
             end;
@@ -75,20 +75,20 @@ class userName () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
             let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
-            let valid : bool ref = ref (!booleanFactory#tRUE) in ();
+            let valid : bool ref = ref ((!booleanFactory)#tRUE) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
-                ignore ((Obj.magic logUtil)#putF (("UserName: " ^ aUserName), (Obj.magic self), !commonStrings#iS_VALID))
+                ignore ((Obj.magic logUtil)#putF (("UserName: " ^ aUserName), (Obj.magic self), (!commonStrings)#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (aUserName, 5, (UserData.get_mAXLEN ())))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("UserName is invalid", (Obj.magic self), !commonStrings#iS_VALID))
+                    ignore ((Obj.magic logUtil)#putF ("UserName is invalid", (Obj.magic self), (!commonStrings)#iS_VALID))
                 end;
-                valid := !booleanFactory#fALSE
+                valid := (!booleanFactory)#fALSE
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (!commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -99,20 +99,20 @@ class userName () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
             let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
-            let valid : bool ref = ref (!booleanFactory#tRUE) in ();
+            let valid : bool ref = ref ((!booleanFactory)#tRUE) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
-                ignore ((Obj.magic logUtil)#putF (("UserName: " ^ aUserName), (Obj.magic self), !commonStrings#iS_VALID))
+                ignore ((Obj.magic logUtil)#putF (("UserName: " ^ aUserName), (Obj.magic self), (!commonStrings)#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (aUserName, 5, (UserData.get_mAXLEN ())))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
-                    ignore ((Obj.magic logUtil)#putF ("UserName is invalid", (Obj.magic self), !commonStrings#iS_VALID))
+                    ignore ((Obj.magic logUtil)#putF ("UserName is invalid", (Obj.magic self), (!commonStrings)#iS_VALID))
                 end;
-                valid := !booleanFactory#fALSE
+                valid := (!booleanFactory)#fALSE
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (!commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -127,6 +127,10 @@ class userName () =
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_userName_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : userName = Obj.magic jself in
+        self#set_userName ((Obj.magic (hashMap#get ((UserData.get_uSERNAME ())))));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "UserName" (fun arguments -> Obj.repr (new userName (Obj.obj arguments)))
 let rec new_userName_1 ((hashMap : java_hash_map)) =
   let self = new userName () in

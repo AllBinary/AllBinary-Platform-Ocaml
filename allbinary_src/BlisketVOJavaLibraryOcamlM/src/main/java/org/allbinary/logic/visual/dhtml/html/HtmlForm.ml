@@ -91,9 +91,9 @@ class htmlForm ((action_arg : string)) =
     method toString () : string =
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let result : string ref = ref (!stringUtil#eMPTY_STRING) in ();
+        let result : string ref = ref ((!stringUtil)#eMPTY_STRING) in ();
         let inputArray : Obj.t array ref = ref ((inputs#toArray ())) in ();
-        let inputSize : int ref = ref ((Array.length !inputArray)) in ();
+        let inputSize : int ref = ref ((Array.length (!inputArray))) in ();
         result := fORMBEGIN;
         result := (!result ^ java_string_of (Obj.repr (mETHOD)));
         result := (!result ^ java_string_of (Obj.repr (method_)));

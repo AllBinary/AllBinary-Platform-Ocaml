@@ -48,15 +48,15 @@ class hideVirtualKeyboardRunnable (activity_arg) =
             if (!viewCompositeInterface == (Obj.magic 0)) then begin
                 ignore (ForcedLogUtil.log ("Activity Null", (Obj.magic self)))
             end;
-            let view : Obj.t ref = ref ((Obj.repr (!viewCompositeInterface#getView ()))) in ();
-            if (((Obj.magic !view)#getWindowToken ()) == (Obj.magic 0)) then begin
-                ignore ((Obj.magic logUtil)#putF ("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", (Obj.magic self), !commonStrings#rUN));
+            let view : Obj.t ref = ref ((Obj.repr ((!viewCompositeInterface)#getView ()))) in ();
+            if (((Obj.magic (!view))#getWindowToken ()) == (Obj.magic 0)) then begin
+                ignore ((Obj.magic logUtil)#putF ("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", (Obj.magic self), (!commonStrings)#rUN));
                 raise (Java_return (Obj.repr (())))
             end;
-            let token : Obj.t ref = ref ((Obj.repr ((Obj.magic !view)#getWindowToken ()))) in ();
-            ignore ((Obj.magic !inputMethodManager)#hideSoftInputFromWindow ((Obj.magic !token), 0))
-        with e -> begin
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
+            let token : Obj.t ref = ref ((Obj.repr ((Obj.magic (!view))#getWindowToken ()))) in ();
+            ignore ((Obj.magic (!inputMethodManager))#hideSoftInputFromWindow ((Obj.magic !token), 0))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
         end)
         end
         with Java_return value -> Obj.obj value

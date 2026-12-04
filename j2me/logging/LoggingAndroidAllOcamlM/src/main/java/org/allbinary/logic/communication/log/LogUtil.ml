@@ -67,7 +67,7 @@ class logUtil () =
         let className : string ref = ref (lABEL) in ();
         className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType)))))))))))));
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
-        ignore ((Android.get_util ())#log#i (lABEL, !message))
+        ignore (Obj.magic (java_call_static "Log.i" (Obj.repr (lABEL, !message))))
         end
     
 
@@ -77,7 +77,7 @@ class logUtil () =
         let className : string ref = ref (lABEL) in ();
         className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (string))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (string)))))))))))));
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
-        ignore ((Android.get_util ())#log#i (lABEL, !message))
+        ignore (Obj.magic (java_call_static "Log.i" (Obj.repr (lABEL, !message))))
         end
 
     initializer

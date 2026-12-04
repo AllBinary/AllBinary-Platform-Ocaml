@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.color.ColorCompositeInterface *)
 (* import org.allbinary.math.AngleFactory *)
 
-class circleAnimation ((width_arg : int), (height_arg : int), (basicColor : BasicColor.basicColor)) =
+class circleAnimation ((width_arg : int), (height_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
     inherit Animation.animation () as super
     val mutable tOTAL_ANGLE : int = 0
@@ -72,7 +72,7 @@ class circleAnimation ((width_arg : int), (height_arg : int), (basicColor : Basi
         ();
         width <- width_arg;
         height <- height_arg;
-        (self#setBasicColorP (basicColor))
+        (self#setBasicColorP (basicColor_arg))
       end
   end
 let () = java_register_constructor "CircleAnimation" (fun arguments -> Obj.repr (new circleAnimation (Obj.obj arguments)))

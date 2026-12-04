@@ -89,9 +89,9 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
         let abeClientInformation = Obj.repr abeClientInformation in
         begin
         let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-        if ((not (self#isInitialized ())) && (((level = (!resourceLoadingLevelFactory#lOAD_ALL#getLevel ())) || (level = (!resourceLoadingLevelFactory#lOAD_EARLY#getLevel ()))))) then begin
+        if ((not (self#isInitialized ())) && (((level = ((!resourceLoadingLevelFactory)#lOAD_ALL#getLevel ())) || (level = ((!resourceLoadingLevelFactory)#lOAD_EARLY#getLevel ()))))) then begin
             let localPortion : int ref = ref (40) in ();
-            if (level = (!resourceLoadingLevelFactory#lOAD_EARLY#getLevel ())) then begin
+            if (level = ((!resourceLoadingLevelFactory)#lOAD_EARLY#getLevel ())) then begin
                 localPortion := 8
             end;
             (self#setInitialized (true));
@@ -99,14 +99,14 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
             (self#initKeyMapping ((Obj.magic abeClientInformation), (self#getPortion ())));
             ignore ((GameKeyEventFactory.getInstance ())#init ());
             let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-            ignore (!progressCanvas#addNormalPortion (!localPortion, "Game Key Events"));
+            ignore ((!progressCanvas)#addNormalPortion (!localPortion, "Game Key Events"));
             ignore ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#init ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ())));
             ignore (CancelTouchButtonInputFactory.getInstance ());
-            ignore (!progressCanvas#addNormalPortion (!localPortion, "Touch Input"));
+            ignore ((!progressCanvas)#addNormalPortion (!localPortion, "Touch Input"));
             ignore ((Obj.magic (java_call_static "CompleteMotionGestureInputToGameMotionGestureInput.getInstance" (Obj.repr ())))#init ());
-            ignore (!progressCanvas#addNormalPortion (!localPortion, "Motion Input"));
+            ignore ((!progressCanvas)#addNormalPortion (!localPortion, "Motion Input"));
             ignore (GameFeatureImageCacheFactory.init ());
-            ignore (!progressCanvas#addNormalPortion (!localPortion, "Image Cache"));
+            ignore ((!progressCanvas)#addNormalPortion (!localPortion, "Image Cache"));
             ignore (resourceInitializationArray.(eARLY_RESOURCES)#init ())
         end
         end [@@warning "-20"]
@@ -115,11 +115,11 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
     method resourceInitialization ((level : int)) : unit =
         begin
         let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-        if ((self#resourceAnimationChange ()) && (level = (!resourceLoadingLevelFactory#lOAD_EARLY#getLevel ()))) then begin
+        if ((self#resourceAnimationChange ()) && (level = ((!resourceLoadingLevelFactory)#lOAD_EARLY#getLevel ()))) then begin
             (self#clearResources ());
             ignore (resourceInitializationArray.(eARLY_CHANGABLE_RESOURCES)#init ())
         end;
-        if ((self#resourceAnimationChange ()) && (level = (!resourceLoadingLevelFactory#lOAD_ALL#getLevel ()))) then begin
+        if ((self#resourceAnimationChange ()) && (level = ((!resourceLoadingLevelFactory)#lOAD_ALL#getLevel ()))) then begin
             if allLoaded then begin
                 (self#clearResources ())
             end;
@@ -137,7 +137,7 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
         begin
         let changedGameFeatureListener : ChangedGameFeatureListener.changedGameFeatureListener ref = ref (((ChangedGameFeatureListener.getInstance ()) :> ChangedGameFeatureListener.changedGameFeatureListener)) in ();
         let gameConfigurationCentral : GameConfigurationCentral.gameConfigurationCentral ref = ref (((GameConfigurationCentral.getInstance ()) :> GameConfigurationCentral.gameConfigurationCentral)) in ();
-        if (!changedGameFeatureListener#isChangedGameConfiguration (!gameConfigurationCentral#sCALE)) then begin
+        if ((!changedGameFeatureListener)#isChangedGameConfiguration ((!gameConfigurationCentral)#sCALE)) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         if ((ChangedGameFeatureListener.getInstance ())#isChangedFeature ((MainFeatureFactory.getInstance ())#sTATIC)) then begin
@@ -153,7 +153,7 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
         allLoaded <- false;
         ignore (GameFeatureImageCacheFactory.releaseAll ());
         let featuredAnimationInterfaceFactoryInterfaceFactory : FeaturedAnimationInterfaceFactoryInterfaceFactory.featuredAnimationInterfaceFactoryInterfaceFactory ref = ref (((FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance ()) :> FeaturedAnimationInterfaceFactoryInterfaceFactory.featuredAnimationInterfaceFactoryInterfaceFactory)) in ();
-        ignore (!featuredAnimationInterfaceFactoryInterfaceFactory#clear ());
+        ignore ((!featuredAnimationInterfaceFactoryInterfaceFactory)#clear ());
         ignore ((FeaturedResourceRelativeRelationshipFactory.getInstance ())#clear ())
         end
     

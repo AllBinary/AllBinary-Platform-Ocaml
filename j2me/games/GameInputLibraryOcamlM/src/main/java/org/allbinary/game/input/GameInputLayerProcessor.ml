@@ -32,7 +32,7 @@ class gameInputLayerProcessor () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let gameInputInterface : GameInputInterface.gameInputInterface ref = ref (((Obj.magic (Obj.magic layerInterface)) :> GameInputInterface.gameInputInterface)) in ();
-        ignore (!gameInputInterface#processInput ((Obj.magic allBinaryLayerManager)))
+        ignore ((!gameInputInterface)#processInput ((Obj.magic allBinaryLayerManager)))
         end [@@warning "-7-20"]
     
 

@@ -52,21 +52,21 @@ class pooledThread (threadPool_arg) =
                 task2 := ((Obj.magic threadPool)#getTask ());
                 ignore ((Obj.magic threadPool)#set_runningTask (true));
                 ignore ((Obj.magic threadPool)#startTask (!task2))
-            with ex -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | ex -> begin
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                ignore ((Obj.magic !logUtil_arg)#putF (iNTERRUPT_EXCEPTION, (Obj.magic self), commonStrings#rUN));
+                ignore ((Obj.magic (!logUtil_arg))#putF (iNTERRUPT_EXCEPTION, (Obj.magic self), commonStrings#rUN));
                 raise Java_break
             end);
             if ((Obj.repr !task2) == (Obj.repr threadObjectUtil#nULL_PRIORITY_RUNNABLE)) then begin
                 raise Java_break
             end;
             (try
-                ignore (!task2#run ());
+                ignore ((!task2)#run ());
                 ignore ((Obj.magic threadPool)#completedTask (!task2));
                 ignore ((Obj.magic threadPool)#set_runningTask (false))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                ignore ((Obj.magic !logUtil_arg)#put ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append (((StringUtil.getInstance ())#toString (!task2)))))), (Obj.magic self), commonStrings#rUN, e))
+                ignore ((Obj.magic (!logUtil_arg))#put ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append (((StringUtil.getInstance ())#toString (!task2)))))), (Obj.magic self), commonStrings#rUN, e))
             end)
         done with Java_break -> ());
         ignore ((Obj.magic threadPool)#threadStopped ())

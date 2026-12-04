@@ -79,12 +79,12 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
         begin
         (try
             let inventoryViewSearchInterface : Obj.t ref = ref ((Obj.repr (InventoryViewFactory.getInstance (searchRequest)))) in ();
-            let result : string ref = ref (((Obj.magic !inventoryViewSearchInterface)#getProduct (id))) in ();
+            let result : string ref = ref (((Obj.magic (!inventoryViewSearchInterface))#getProduct (id))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Successfull Inventory View Summary", (Obj.magic self), "viewSummary()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to View Summary") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "viewSummary()", e))
@@ -100,16 +100,16 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
         (try
             let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
             let keywords : string ref = ref ((Obj.magic (((searchRequest#getParams ())#get ())#get (basicItemData#kEYWORDS)))) in ();
-            if ((!keywords = (Obj.magic 0)) || ((String.compare !keywords (!stringUtil#eMPTY_STRING)) == 0)) then begin
+            if ((!keywords = (Obj.magic 0)) || ((String.compare (!keywords) ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
                 raise (Java_return (Obj.repr ("Please enter a keyword in the search field above the Search button.")))
             end;
             let inventoryViewSearchInterface : Obj.t ref = ref ((Obj.repr (InventoryViewFactory.getInstance (searchRequest)))) in ();
-            let result : string ref = ref (((Obj.magic !inventoryViewSearchInterface)#searchSingleDynamicPage ())) in ();
+            let result : string ref = ref (((Obj.magic (!inventoryViewSearchInterface))#searchSingleDynamicPage ())) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Successful Inventory Dynamic Search", (Obj.magic self), "searchSingleDynamicPage()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to search Inventory by keyword") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "searchSingleDynamicPage()", e))

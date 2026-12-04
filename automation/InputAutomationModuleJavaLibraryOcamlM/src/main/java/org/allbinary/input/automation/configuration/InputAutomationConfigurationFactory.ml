@@ -47,25 +47,25 @@ class inputAutomationConfigurationFactory () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let iNPUT_AUTOMATION_CONFIGURATION : string ref = ref ("InputAutomationConfiguration") in ();
         let file : java_file ref = ref (((InputAutomationConfiguration.getFile ()) :> java_file)) in ();
-        if (!file#isFile ()) then begin
-            ignore ((Obj.magic !logUtil_arg)#putF ("LoadingConfiguration", !iNPUT_AUTOMATION_CONFIGURATION, !commonStrings#iNIT));
+        if ((!file)#isFile ()) then begin
+            ignore ((Obj.magic (!logUtil_arg))#putF ("LoadingConfiguration", !iNPUT_AUTOMATION_CONFIGURATION, (!commonStrings)#iNIT));
             let jaxbContext : Obj.t ref = ref ((Obj.repr (JAXBContext.newInstance ("InputAutomationConfiguration")))) in ();
-            let unmarshaller : Obj.t ref = ref ((Obj.repr ((Obj.magic !jaxbContext)#createUnmarshaller ()))) in ();
-            let root : Obj.t ref = ref ((Obj.repr ((Obj.magic !unmarshaller)#unmarshal ((new StreamSource.streamSource ((new java_file_input_stream (Obj.repr (!file))))), "InputAutomationConfiguration")))) in ();
-            inputAutomationConfiguration <- (Obj.magic ((Obj.magic !root)#getValue ()));
+            let unmarshaller : Obj.t ref = ref ((Obj.repr ((Obj.magic (!jaxbContext))#createUnmarshaller ()))) in ();
+            let root : Obj.t ref = ref ((Obj.repr ((Obj.magic (!unmarshaller))#unmarshal ((new StreamSource.streamSource ((new java_file_input_stream (Obj.repr (!file))))), "InputAutomationConfiguration")))) in ();
+            inputAutomationConfiguration <- (Obj.magic ((Obj.magic (!root))#getValue ()));
             let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr (inputAutomationConfiguration#getInputAutomationModuleConfigurationList ()))) in ();
-            ignore ((Obj.magic !logUtil_arg)#putF (((("isInstalled: " ^ java_string_of (Obj.repr ((inputAutomationConfiguration#isInstalled ())))) ^ " inputAutomationModuleConfigurationList: ") ^ java_string_of (Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList)))), !iNPUT_AUTOMATION_CONFIGURATION, !commonStrings#iNIT));
+            ignore ((Obj.magic (!logUtil_arg))#putF (((("isInstalled: " ^ java_string_of (Obj.repr ((inputAutomationConfiguration#isInstalled ())))) ^ " inputAutomationModuleConfigurationList: ") ^ java_string_of (Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList)))), !iNPUT_AUTOMATION_CONFIGURATION, (!commonStrings)#iNIT));
             if ((Obj.magic !inputAutomationModuleConfigurationList) != (Obj.magic 0)) then begin
-                let size : int ref = ref (((Obj.magic !inputAutomationModuleConfigurationList)#size ())) in ();
+                let size : int ref = ref (((Obj.magic (!inputAutomationModuleConfigurationList))#size ())) in ();
                 let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
                 for index = 0 to !size - 1 do
-                    inputAutomationModuleConfiguration := ((Obj.magic !inputAutomationModuleConfigurationList)#get (index));
-                    ignore (!inputAutomationModuleConfiguration#init_j1 ((Obj.magic abeClientInformation)))
+                    inputAutomationModuleConfiguration := ((Obj.magic (!inputAutomationModuleConfigurationList))#get (index));
+                    ignore ((!inputAutomationModuleConfiguration)#init_j1 ((Obj.magic abeClientInformation)))
                 done
             end;
-            ignore ((Obj.magic !logUtil_arg)#putF ("LoadedConfiguration", !iNPUT_AUTOMATION_CONFIGURATION, !commonStrings#iNIT))
+            ignore ((Obj.magic (!logUtil_arg))#putF ("LoadedConfiguration", !iNPUT_AUTOMATION_CONFIGURATION, (!commonStrings)#iNIT))
         end else begin
-            ignore ((Obj.magic !logUtil_arg)#putF ("New Configuration", !iNPUT_AUTOMATION_CONFIGURATION, !commonStrings#iNIT));
+            ignore ((Obj.magic (!logUtil_arg))#putF ("New Configuration", !iNPUT_AUTOMATION_CONFIGURATION, (!commonStrings)#iNIT));
             inputAutomationConfiguration <- (new InputAutomationConfiguration.inputAutomationConfiguration ())
         end
         end [@@warning "-20"]

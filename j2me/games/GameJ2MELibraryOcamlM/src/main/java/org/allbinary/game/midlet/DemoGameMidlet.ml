@@ -37,7 +37,7 @@ class demoGameMidlet ((clientInformationFactory : ClientInformationFactory.clien
         try
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr (self#getStartStateHashtable ()))) in ();
-        if (((Obj.magic !hashtable) != (Obj.magic 0)) && (((Obj.magic !hashtable)#size ()) > 0)) then begin
+        if (((Obj.magic !hashtable) != (Obj.magic 0)) && (((Obj.magic (!hashtable))#size ()) > 0)) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -87,7 +87,7 @@ class demoGameMidlet ((clientInformationFactory : ClientInformationFactory.clien
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "setDemo"));
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-        ignore (!progressCanvas#start ());
+        ignore ((!progressCanvas)#start ());
         ignore ((PrimaryThreadPool.getInstance ())#runTask ((Obj.obj (java_new "DemoRunnable" (Obj.repr ((Obj.magic self)))))))
         end [@@warning "-7"]
     
@@ -97,7 +97,7 @@ class demoGameMidlet ((clientInformationFactory : ClientInformationFactory.clien
         let cREATE_GAME : string ref = ref ("createGame") in ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), !cREATE_GAME));
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-        ignore (!progressCanvas#start ());
+        ignore ((!progressCanvas)#start ());
         let hashtable : Obj.t ref = ref ((Obj.repr (self#getStartStateHashtable ()))) in ();
         ignore (self#setStartStateHashtable ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#nULL_TABLE));
         ignore ((PrimaryThreadPool.getInstance ())#runTask ((Obj.obj (java_new "CreateGameRunnable" (Obj.repr ((Obj.magic self), (Obj.magic !hashtable)))))));

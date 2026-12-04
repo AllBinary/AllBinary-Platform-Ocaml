@@ -52,9 +52,9 @@ class mathData () =
         ();
         ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        eQUALS <- !commonSeps#eQUALS;
-        mINUS <- !commonSeps#dASH;
-        dIVIDE <- !commonSeps#fORWARD_SLASH;
+        eQUALS <- (!commonSeps)#eQUALS;
+        mINUS <- (!commonSeps)#dASH;
+        dIVIDE <- (!commonSeps)#fORWARD_SLASH;
         mULTIPLY <- (CommonPhoneStrings.getInstance ())#sTAR
       end
   end

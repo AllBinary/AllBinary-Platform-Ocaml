@@ -34,6 +34,7 @@ open Allbinary_java [@@warning "-33"]
 let nAME : string = "Mouse"
 let get_nAME () = nAME
 let () = java_register_static "MouseActionScriptInput.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let jskip_mouseActionScriptInput : bool ref = ref false
 class mouseActionScriptInput () =
   object (self)
     inherit BasicProfileActionScriptInput.basicProfileActionScriptInput (nAME) as super
@@ -87,8 +88,8 @@ class mouseActionScriptInput () =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((MouseActionScriptInputData.get_bUTTONS ()), (string_of_int ((self#getButtonClicks ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
+        ignore ((!hashMap)#put ((MouseActionScriptInputData.get_bUTTONS ()), (string_of_int ((self#getButtonClicks ())))));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -98,11 +99,11 @@ class mouseActionScriptInput () =
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
         let mouseNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (MouseActionScriptInputData.get_nAME ()), (self#toHashMap ()))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !mouseNode)));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !mouseNode)));
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((MouseActionScriptInputData.get_mOVE_X ()), (string_of_int ((self#getPoint ())#x))));
-        ignore (!hashMap#put ((MouseActionScriptInputData.get_mOVE_Y ()), (string_of_int ((self#getPoint ())#y))));
-        ignore ((Obj.magic !mouseNode)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (MouseActionScriptInputData.get_mOVE ()), !hashMap))));
+        ignore ((!hashMap)#put ((MouseActionScriptInputData.get_mOVE_X ()), (string_of_int ((self#getPoint ())#x))));
+        ignore ((!hashMap)#put ((MouseActionScriptInputData.get_mOVE_Y ()), (string_of_int ((self#getPoint ())#y))));
+        ignore ((Obj.magic (!mouseNode))#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (MouseActionScriptInputData.get_mOVE ()), !hashMap))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
@@ -116,42 +117,82 @@ class mouseActionScriptInput () =
     method log () : unit =
         begin
         let buttonStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!buttonStringBuffer#append ("1: "));
+        ignore ((!buttonStringBuffer)#append ("1: "));
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
-        if ((((self#getButtonClicks ()) land (InputEvent.get_bUTTON1_MASK ()))) != 0) then begin
-            ignore (!buttonStringBuffer#append (!booleanFactory#tRUE_STRING))
+        if ((((self#getButtonClicks ()) land (InputEvent.get_bUTTON1_MASK ()))) <> 0) then begin
+            ignore ((!buttonStringBuffer)#append ((!booleanFactory)#tRUE_STRING))
         end else begin
-            ignore (!buttonStringBuffer#append (!booleanFactory#fALSE_STRING))
+            ignore ((!buttonStringBuffer)#append ((!booleanFactory)#fALSE_STRING))
         end;
-        ignore (!buttonStringBuffer#append (" 2: "));
-        if ((((self#getButtonClicks ()) land (InputEvent.get_bUTTON2_MASK ()))) != 0) then begin
-            ignore (!buttonStringBuffer#append (!booleanFactory#tRUE_STRING))
+        ignore ((!buttonStringBuffer)#append (" 2: "));
+        if ((((self#getButtonClicks ()) land (InputEvent.get_bUTTON2_MASK ()))) <> 0) then begin
+            ignore ((!buttonStringBuffer)#append ((!booleanFactory)#tRUE_STRING))
         end else begin
-            ignore (!buttonStringBuffer#append (!booleanFactory#fALSE_STRING))
+            ignore ((!buttonStringBuffer)#append ((!booleanFactory)#fALSE_STRING))
         end;
-        ignore (!buttonStringBuffer#append (" 3: "));
-        if ((((self#getButtonClicks ()) land (InputEvent.get_bUTTON3_MASK ()))) != 0) then begin
-            ignore (!buttonStringBuffer#append (!booleanFactory#tRUE_STRING))
+        ignore ((!buttonStringBuffer)#append (" 3: "));
+        if ((((self#getButtonClicks ()) land (InputEvent.get_bUTTON3_MASK ()))) <> 0) then begin
+            ignore ((!buttonStringBuffer)#append ((!booleanFactory)#tRUE_STRING))
         end else begin
-            ignore (!buttonStringBuffer#append (!booleanFactory#fALSE_STRING))
+            ignore ((!buttonStringBuffer)#append ((!booleanFactory)#fALSE_STRING))
         end;
-        ignore ((Obj.magic logUtil)#putF (((((("Input Type: " ^ ((self#getInputRobotInterface ())#getName ())) ^ " Point: ") ^ java_string_of (Obj.repr ((self#getPoint ())))) ^ " Buttons Clicked: ") ^ (java_string_of (Obj.repr !buttonStringBuffer))), (Obj.magic self), "log"))
+        ignore ((Obj.magic logUtil)#putF (((((("Input Type: " ^ ((self#getInputRobotInterface ())#getName ())) ^ " Point: ") ^ java_string_of (Obj.repr ((self#getPoint ())))) ^ " Buttons Clicked: ") ^ (java_string_of (Obj.repr (!buttonStringBuffer)))), (Obj.magic self), "log"))
         end [@@warning "-7"]
 
     initializer
       begin
+        let jskip = !jskip_mouseActionScriptInput in jskip_mouseActionScriptInput := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         buttons <- 0;
         ();
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         point <- Obj.repr ((new Point.point ()));
         ignore (self#setAllowsChildren (false));
         mouseActionScriptInputJPanel <- Obj.repr ((new MouseActionScriptInputJPanel.mouseActionScriptInputJPanel ((Obj.magic self))))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_mouseActionScriptInput_1 (jself : Obj.t) (node) : unit =
+  let self : mouseActionScriptInput = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
+        self#set_point ((new Point.point ()));
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((MouseActionScriptInputData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionNode))#getChildNodes ()))) in ();
+            for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+                let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+                if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((MouseActionScriptInputData.get_bUTTONS ()))) == 0) then begin
+                    let buttons_arg : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    (self#setButtonClicks ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!buttons_arg)))))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((MouseActionScriptInputData.get_mOVE ()))) == 0) then begin
+                    let mouseXNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((MouseActionScriptInputData.get_mOVE_X ()), ((Obj.magic (!childNode))#getChildNodes ()))))) in ();
+                    let mouseXString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !mouseXNode)))) in ();
+                    let mouseXInteger : int ref = ref ((int_of_string (Stdlib.String.trim (!mouseXString)))) in ();
+                    let mouseYNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((MouseActionScriptInputData.get_mOVE_Y ()), ((Obj.magic (!childNode))#getChildNodes ()))))) in ();
+                    let mouseYString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !mouseYNode)))) in ();
+                    let mouseYInteger : int ref = ref ((int_of_string (Stdlib.String.trim (!mouseYString)))) in ();
+                    let newPoint : Obj.t ref = ref ((Obj.repr (new Point.point ((!mouseXInteger), (!mouseYInteger))))) in ();
+                    (self#setPoint ((Obj.magic !newPoint)))
+                end else begin
+                    raise (Failure ("Action Script Input Unknown Node"))
+                end
+            done
+        end else begin
+            raise (Failure ("Action Script Input Node Null"))
+        end;
+        ignore (self#setAllowsChildren (false));
+        self#set_mouseActionScriptInputJPanel ((new MouseActionScriptInputJPanel.mouseActionScriptInputJPanel ((Obj.magic self))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "MouseActionScriptInput" (fun arguments -> Obj.repr (new mouseActionScriptInput (Obj.obj arguments)))
+let new_mouseActionScriptInput_1 jarguments =
+  let self = new mouseActionScriptInput () in
+  jinit_mouseActionScriptInput_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "MouseActionScriptInput:1" (fun arguments -> Obj.repr (new_mouseActionScriptInput_1 (Obj.obj arguments)))
 
 

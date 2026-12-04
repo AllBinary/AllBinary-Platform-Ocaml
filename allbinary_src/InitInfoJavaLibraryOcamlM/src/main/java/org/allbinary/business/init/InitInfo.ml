@@ -64,19 +64,19 @@ class initInfo () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("created entity", "InitInfo", "set()"))))
             end;
-            if (not ((Obj.magic !initInfoEntity)#is ())) then begin
+            if (not ((Obj.magic (!initInfoEntity))#is ())) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("adding", "InitInfo", "set()"))))
                 end;
-                ignore ((Obj.magic !initInfoEntity)#add ())
+                ignore ((Obj.magic (!initInfoEntity))#add ())
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("update", "InitInfo", "set()"))))
                 end;
-                ignore ((Obj.magic !initInfoEntity)#update ())
+                ignore ((Obj.magic (!initInfoEntity))#update ())
             end;
             hasRead <- false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("error", "InitInfo", "set()", e))))
             end
@@ -90,19 +90,19 @@ class initInfo () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("created entity", "InitInfo", "set()"))))
             end;
-            if (not ((Obj.magic !initInfoEntity)#is ())) then begin
+            if (not ((Obj.magic (!initInfoEntity))#is ())) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("adding", "InitInfo", "set()"))))
                 end;
-                ignore ((Obj.magic !initInfoEntity)#add ())
+                ignore ((Obj.magic (!initInfoEntity))#add ())
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("update", "InitInfo", "set()"))))
                 end;
-                ignore ((Obj.magic !initInfoEntity)#update ())
+                ignore ((Obj.magic (!initInfoEntity))#update ())
             end;
             hasRead <- false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("error", "InitInfo", "set()", e))))
             end
@@ -116,7 +116,7 @@ class initInfo () =
             testing <- (Obj.magic (hashMap#get (tESTING)));
             mainPath <- (new AbPath.abPath ((Obj.magic (hashMap#get (mAINPATH))), (StringUtil.getInstance ())#eMPTY_STRING));
             testHtmlPath <- (new AbPath.abPath ((Obj.magic (hashMap#get (tESTHTMLPATH))), (StringUtil.getInstance ())#eMPTY_STRING))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("error", "InitInfo", "set()", e))))
             end
@@ -131,8 +131,8 @@ class initInfo () =
             mainPath <- (Obj.magic 0);
             testHtmlPath <- (Obj.magic 0);
             let initInfoEntity : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "InitInfoEntity" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !initInfoEntity)#get ())
-        with e -> begin
+            ignore ((Obj.magic (!initInfoEntity))#get ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("error", "InitInfo", "set()", e))))
             end;
@@ -154,7 +154,7 @@ class initInfo () =
                 hasRead <- true;
                 (self#get ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("error", "InitInfo", "updateIfNeeded()", e))))
             end;
@@ -168,7 +168,7 @@ class initInfo () =
         (try
             (self#updateIfNeeded ());
             ((BooleanUtil.getInstance ())#getFromString (testing))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("error", "InitInfo", "updateIfNeeded()", e))))
             end;
@@ -251,9 +251,9 @@ class initInfo () =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put (tESTING, (self#getTesting ())));
-        ignore (!hashMap#put (mAINPATH, (self#getMainPath ())));
-        ignore (!hashMap#put (tESTHTMLPATH, (self#getTestHtmlPath ())));
+        ignore ((!hashMap)#put (tESTING, (self#getTesting ())));
+        ignore ((!hashMap)#put (mAINPATH, (self#getMainPath ())));
+        ignore ((!hashMap)#put (tESTHTMLPATH, (self#getTestHtmlPath ())));
         (!hashMap :> java_hash_map)
         end
 

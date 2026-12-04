@@ -50,12 +50,12 @@ class layerManagerEvent ((layerManager : LayerManager.layerManager), (crud_arg :
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("LayerManagerEvent: \n"));
-        ignore (!stringBuffer#append ("LayerInterface: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getLayerInterface ())))));
-        ignore (!stringBuffer#append ("\nCRUD: "));
-        ignore (!stringBuffer#append (crud));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("LayerManagerEvent: \n"));
+        ignore ((!stringBuffer)#append ("LayerInterface: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#getLayerInterface ())))));
+        ignore ((!stringBuffer)#append ("\nCRUD: "));
+        ignore ((!stringBuffer)#append (crud));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer

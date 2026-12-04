@@ -32,7 +32,7 @@ class displayChangeEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let displayChangeEventListener : DisplayChangeEventListener.displayChangeEventListener ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> DisplayChangeEventListener.displayChangeEventListener)) in ();
-        ignore (!displayChangeEventListener#onDisplayChangeEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!displayChangeEventListener)#onDisplayChangeEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

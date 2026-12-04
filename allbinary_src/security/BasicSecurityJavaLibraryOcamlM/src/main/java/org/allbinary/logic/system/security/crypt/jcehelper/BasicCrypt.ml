@@ -39,7 +39,7 @@ class basicCrypt ((keyAsString : string)) =
         begin
         (try
             (self#mutilate (array))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("Encrypt Failed", (Obj.magic self), "encrypt", e))));
             (NullUtil.getInstance ())#nULL_BYTE_ARRAY
         end)
@@ -50,7 +50,7 @@ class basicCrypt ((keyAsString : string)) =
         begin
         (try
             (self#mutilate (array))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("decrypt Failed", (Obj.magic self), "decrypt", e))));
             (NullUtil.getInstance ())#nULL_BYTE_ARRAY
         end)
@@ -76,9 +76,9 @@ class basicCrypt ((keyAsString : string)) =
         let key_arg : int array ref = ref ((NullUtil.getInstance ())#nULL_BYTE_ARRAY) in ();
         (try
             key_arg := ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getByteArray (keyAsString))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (!commonStrings#eXCEPTION, (Obj.magic self), "AbCrypt(alg,key)", e))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "AbCrypt(alg,key)", e))))
         end);
         key <- !key_arg
       end

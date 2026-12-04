@@ -59,11 +59,11 @@ class numberTextFieldItemValidator (textFieldItem_arg, (maxChars_arg : int), (mi
         begin
         let result : bool ref = ref ((BooleanFactory.getInstance ())#tRUE) in ();
         let string : string ref = ref (((Obj.magic textFieldItem)#getString ())) in ();
-        let textLength : int ref = ref ((String.length !string)) in ();
+        let textLength : int ref = ref ((String.length (!string))) in ();
         if ((!textLength > 0) && (!textLength < maxChars)) then begin
             (try
                 ignore (int_of_string (((Obj.magic textFieldItem)#getString ())))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 result := (BooleanFactory.getInstance ())#fALSE
             end)
         end else begin
@@ -81,32 +81,32 @@ class numberTextFieldItemValidator (textFieldItem_arg, (maxChars_arg : int), (mi
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let string : string ref = ref (((Obj.magic textFieldItem)#getString ())) in ();
-        let textLength : int ref = ref ((String.length !string)) in ();
+        let textLength : int ref = ref ((String.length (!string))) in ();
         let label : string ref = ref (((Obj.magic textFieldItem)#getLabel ())) in ();
-        let name : string ref = ref ((String.sub !label (0) ((((String.length !label) - 2)) - (0)))) in ();
+        let name : string ref = ref ((String.sub (!label) (0) ((((String.length (!label)) - 2)) - (0)))) in ();
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if ((!textLength > 0) && (!textLength < maxChars)) then begin
             (try
-                let number : int ref = ref ((!smallIntegerSingletonFactory#createInstance ((int_of_string (((Obj.magic textFieldItem)#getString ())))))) in ();
-                if (!number > min) then begin
-                    ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                    ignore (!list#add ((java_string_of (Obj.repr ((!stringMaker#append (!name))#append (" is to small"))))))
-                end else if (!number > max) then begin
-                    ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                    ignore (!list#add ((java_string_of (Obj.repr ((!stringMaker#append (!name))#append (" is to large"))))))
+                let number : int ref = ref (((!smallIntegerSingletonFactory)#createInstance ((int_of_string (((Obj.magic textFieldItem)#getString ())))))) in ();
+                if ((!number) > min) then begin
+                    ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                    ignore ((!list)#add ((java_string_of (Obj.repr (((!stringMaker)#append (!name))#append (" is to small"))))))
+                end else if ((!number) > max) then begin
+                    ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                    ignore ((!list)#add ((java_string_of (Obj.repr (((!stringMaker)#append (!name))#append (" is to large"))))))
                 end
-            with e -> begin
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                ignore (!list#add ((java_string_of (Obj.repr ((!stringMaker#append (!name))#append (" is not a number"))))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                ignore ((!list)#add ((java_string_of (Obj.repr (((!stringMaker)#append (!name))#append (" is not a number"))))))
             end)
         end else begin
             if (!textLength < 1) then begin
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                ignore (!list#add ((java_string_of (Obj.repr ((!stringMaker#append (!name))#append (" is to short"))))))
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                ignore ((!list)#add ((java_string_of (Obj.repr (((!stringMaker)#append (!name))#append (" is to short"))))))
             end else if (!textLength > maxChars) then begin
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                ignore (!list#add ((java_string_of (Obj.repr ((!stringMaker#append (!name))#append (" is to long"))))))
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                ignore ((!list)#add ((java_string_of (Obj.repr (((!stringMaker)#append (!name))#append (" is to long"))))))
             end
         end;
         (Obj.magic (!list))

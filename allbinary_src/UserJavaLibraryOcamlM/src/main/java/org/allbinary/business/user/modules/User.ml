@@ -48,6 +48,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_user : bool ref = ref false
 class user () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -128,40 +129,40 @@ class user () =
 
     method getFormData ((userHashMap : java_hash_map)) : unit =
         begin
-        userName <- ((new UserName.userName (userHashMap))#get ());
+        userName <- ((UserName.new_userName_1 (userHashMap))#get ());
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let passwordString : string ref = ref ((!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pASSWORD ()))))))) in ();
+        let passwordString : string ref = ref (((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pASSWORD ()))))))) in ();
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if ((!stringValidationUtil#isEmpty (userName)) && (!stringValidationUtil#isEmpty (!passwordString))) then begin
-            userName <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((WeblisketSessionData.get_rEMOVABLEUSERNAME ()))))));
-            passwordString := (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((WeblisketSessionData.get_rEMOVABLEPASSWORD ()))))))
+        if (((!stringValidationUtil)#isEmpty (userName)) && ((!stringValidationUtil)#isEmpty (!passwordString))) then begin
+            userName <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((WeblisketSessionData.get_rEMOVABLEUSERNAME ()))))));
+            passwordString := ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((WeblisketSessionData.get_rEMOVABLEPASSWORD ()))))))
         end;
-        let encryption_arg : string ref = ref ((!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((EntryData.getInstance ())#eNCRYPTION)))))) in ();
-        let secret_arg : string ref = ref ((!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_sECRET ()))))))) in ();
+        let encryption_arg : string ref = ref (((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((EntryData.getInstance ())#eNCRYPTION)))))) in ();
+        let secret_arg : string ref = ref (((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_sECRET ()))))))) in ();
         password <- (new Password.password (!passwordString));
-        prefixName <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pREFIXNAME ()))))));
-        firstName <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_fIRSTNAME ()))))));
-        lastName <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_lASTNAME ()))))));
-        middleName <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_mIDDLENAME ()))))));
-        suffixName <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_sUFFIXNAME ()))))));
-        company <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_cOMPANY ()))))));
-        positionAtCompany <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pOSITIONATCOMPANY ()))))));
-        mainEmail <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_mAINEMAIL ()))))));
-        secondaryEmail <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_sECONDARYEMAIL ()))))));
-        homePhone <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_hOMEPHONE ()))))));
-        cellPhone <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_cELLPHONE ()))))));
-        workPhone <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_wORKPHONE ()))))));
-        otherContact <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_oTHERCONTACT ()))))));
-        electronicDevice <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_eLECTRONICDEVICE ()))))));
-        fax <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_fAX ()))))));
-        role <- (Obj.magic (java_call_static "UserRoleB.getRole" (Obj.repr ((Obj.magic (userHashMap#get ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))))))))));
-        permissions <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pERMISSIONS ()))))));
-        if ((not (!stringValidationUtil#isEmpty (permissions))) && ((String.compare permissions ((StoreFrontData.getInstance ())#nAME)) == 0)) then begin
-            permissions <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((StoreFrontData.getInstance ())#nAME)))))
+        prefixName <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pREFIXNAME ()))))));
+        firstName <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_fIRSTNAME ()))))));
+        lastName <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_lASTNAME ()))))));
+        middleName <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_mIDDLENAME ()))))));
+        suffixName <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_sUFFIXNAME ()))))));
+        company <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_cOMPANY ()))))));
+        positionAtCompany <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pOSITIONATCOMPANY ()))))));
+        mainEmail <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_mAINEMAIL ()))))));
+        secondaryEmail <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_sECONDARYEMAIL ()))))));
+        homePhone <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_hOMEPHONE ()))))));
+        cellPhone <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_cELLPHONE ()))))));
+        workPhone <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_wORKPHONE ()))))));
+        otherContact <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_oTHERCONTACT ()))))));
+        electronicDevice <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_eLECTRONICDEVICE ()))))));
+        fax <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_fAX ()))))));
+        role <- (Obj.magic (java_call_static "UserRoleB.getRole" (Obj.repr ((Obj.magic (userHashMap#get ((UserRoleData.get_nAME ()))))))));
+        permissions <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pERMISSIONS ()))))));
+        if ((not ((!stringValidationUtil)#isEmpty (permissions))) && ((String.compare permissions ((StoreFrontData.getInstance ())#nAME)) == 0)) then begin
+            permissions <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((StoreFrontData.getInstance ())#nAME)))))
         end else if (permissions = (Obj.magic 0)) then begin
             permissions <- "No Permissions"
         end;
-        enable <- (!stringUtil#getNonNull ((Obj.magic (userHashMap#get ((EntryData.getInstance ())#eNABLE)))))
+        enable <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((EntryData.getInstance ())#eNABLE)))))
         end
     
 
@@ -176,20 +177,20 @@ class user () =
                 valid := false
             end;
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (not (!stringValidationUtil#isValidRequired (firstName, 1, (UserData.get_mAXLEN ())))) then begin
+            if (not ((!stringValidationUtil)#isValidRequired (firstName, 1, (UserData.get_mAXLEN ())))) then begin
                 valid := false
             end;
-            if (not (!stringValidationUtil#isValidRequired (lastName, 1, (UserData.get_mAXLEN ())))) then begin
+            if (not ((!stringValidationUtil)#isValidRequired (lastName, 1, (UserData.get_mAXLEN ())))) then begin
                 valid := false
             end;
-            if ((not (!stringValidationUtil#isValidRequired (mainEmail, 1, (UserData.get_mAXLEN ())))) || ((java_string_index_of mainEmail (Obj.repr ("@"))) == (- 1))) then begin
+            if ((not ((!stringValidationUtil)#isValidRequired (mainEmail, 1, (UserData.get_mAXLEN ())))) || ((java_string_index_of mainEmail (Obj.repr ("@"))) == (- 1))) then begin
                 valid := false
             end;
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATIONERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), !commonStrings#iS_VALID, e))
+                ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (!commonStrings)#iS_VALID, e))
             end;
             false
         end)
@@ -201,19 +202,19 @@ class user () =
         (try
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((UserName.getValidationInfo (userName))));
-            ignore (!stringBuffer#append ((password#getValidationInfo ())));
-            if (not (!stringValidationUtil#isValidRequired (firstName, 1, (UserData.get_mAXLEN ())))) then begin
-                ignore (!stringBuffer#append ("Please enter a valid First Name.<br />"))
+            ignore ((!stringBuffer)#append ((UserName.getValidationInfo (userName))));
+            ignore ((!stringBuffer)#append ((password#getValidationInfo ())));
+            if (not ((!stringValidationUtil)#isValidRequired (firstName, 1, (UserData.get_mAXLEN ())))) then begin
+                ignore ((!stringBuffer)#append ("Please enter a valid First Name.<br />"))
             end;
-            if (not (!stringValidationUtil#isValidRequired (lastName, 1, (UserData.get_mAXLEN ())))) then begin
-                ignore (!stringBuffer#append ("Please enter a valid Last Name.<br />"))
+            if (not ((!stringValidationUtil)#isValidRequired (lastName, 1, (UserData.get_mAXLEN ())))) then begin
+                ignore ((!stringBuffer)#append ("Please enter a valid Last Name.<br />"))
             end;
-            if ((not (!stringValidationUtil#isValidRequired (mainEmail, 1, (UserData.get_mAXLEN ())))) || ((java_string_index_of mainEmail (Obj.repr ("@"))) == (- 1))) then begin
-                ignore (!stringBuffer#append ("Please enter a valid email address.<br />"))
+            if ((not ((!stringValidationUtil)#isValidRequired (mainEmail, 1, (UserData.get_mAXLEN ())))) || ((java_string_index_of mainEmail (Obj.repr ("@"))) == (- 1))) then begin
+                ignore ((!stringBuffer)#append ("Please enter a valid email address.<br />"))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -496,32 +497,32 @@ class user () =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!values#add (userName));
-        ignore (!values#add (prefixName));
-        ignore (!values#add (firstName));
-        ignore (!values#add (lastName));
-        ignore (!values#add (middleName));
-        ignore (!values#add (suffixName));
-        ignore (!values#add (company));
-        ignore (!values#add (positionAtCompany));
-        ignore (!values#add (mainEmail));
-        ignore (!values#add (secondaryEmail));
-        ignore (!values#add (homePhone));
-        ignore (!values#add (cellPhone));
-        ignore (!values#add (workPhone));
-        ignore (!values#add (otherContact));
-        ignore (!values#add (electronicDevice));
-        ignore (!values#add (fax));
-        ignore (!values#add ((java_string_of (Obj.repr (self#getRole ())))));
+        ignore ((!values)#add (userName));
+        ignore ((!values)#add (prefixName));
+        ignore ((!values)#add (firstName));
+        ignore ((!values)#add (lastName));
+        ignore ((!values)#add (middleName));
+        ignore ((!values)#add (suffixName));
+        ignore ((!values)#add (company));
+        ignore ((!values)#add (positionAtCompany));
+        ignore ((!values)#add (mainEmail));
+        ignore ((!values)#add (secondaryEmail));
+        ignore ((!values)#add (homePhone));
+        ignore ((!values)#add (cellPhone));
+        ignore ((!values)#add (workPhone));
+        ignore ((!values)#add (otherContact));
+        ignore ((!values)#add (electronicDevice));
+        ignore ((!values)#add (fax));
+        ignore ((!values)#add ((java_string_of (Obj.repr (self#getRole ())))));
         let userConfigurationDomDocumentMapping : UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping ref = ref (((new UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping ((self#getUserConfigurationInterface ()))) :> UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping)) in ();
-        ignore (!values#add ((!userConfigurationDomDocumentMapping#toDomDocumentString ())));
-        ignore (!values#add (permissions));
-        ignore (!values#addAllList ((password#toVector (secret))));
-        ignore (!values#add (enable));
+        ignore ((!values)#add (((!userConfigurationDomDocumentMapping)#toDomDocumentString ())));
+        ignore ((!values)#add (permissions));
+        ignore ((!values)#addAllList ((password#toVector (secret))));
+        ignore ((!values)#add (enable));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
-        ignore (!values#add (!time));
-        ignore (!values#add (!time));
+        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        ignore ((!values)#add (!time));
+        ignore ((!values)#add (!time));
         (Obj.magic (!values))
         end
     
@@ -529,33 +530,33 @@ class user () =
     method toHashMap () : java_hash_map =
         begin
         let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!values#put ((UserData.get_uSERNAME ()), userName));
-        ignore (!values#put ((UserData.get_pREFIXNAME ()), prefixName));
-        ignore (!values#put ((UserData.get_fIRSTNAME ()), firstName));
-        ignore (!values#put ((UserData.get_lASTNAME ()), lastName));
-        ignore (!values#put ((UserData.get_mIDDLENAME ()), middleName));
-        ignore (!values#put ((UserData.get_sUFFIXNAME ()), suffixName));
-        ignore (!values#put ((UserData.get_cOMPANY ()), company));
-        ignore (!values#put ((UserData.get_pOSITIONATCOMPANY ()), positionAtCompany));
-        ignore (!values#put ((UserData.get_mAINEMAIL ()), mainEmail));
-        ignore (!values#put ((UserData.get_sECONDARYEMAIL ()), secondaryEmail));
-        ignore (!values#put ((UserData.get_hOMEPHONE ()), homePhone));
-        ignore (!values#put ((UserData.get_cELLPHONE ()), cellPhone));
-        ignore (!values#put ((UserData.get_wORKPHONE ()), workPhone));
-        ignore (!values#put ((UserData.get_oTHERCONTACT ()), otherContact));
-        ignore (!values#put ((UserData.get_eLECTRONICDEVICE ()), electronicDevice));
-        ignore (!values#put ((UserData.get_fAX ()), fax));
+        ignore ((!values)#put ((UserData.get_uSERNAME ()), userName));
+        ignore ((!values)#put ((UserData.get_pREFIXNAME ()), prefixName));
+        ignore ((!values)#put ((UserData.get_fIRSTNAME ()), firstName));
+        ignore ((!values)#put ((UserData.get_lASTNAME ()), lastName));
+        ignore ((!values)#put ((UserData.get_mIDDLENAME ()), middleName));
+        ignore ((!values)#put ((UserData.get_sUFFIXNAME ()), suffixName));
+        ignore ((!values)#put ((UserData.get_cOMPANY ()), company));
+        ignore ((!values)#put ((UserData.get_pOSITIONATCOMPANY ()), positionAtCompany));
+        ignore ((!values)#put ((UserData.get_mAINEMAIL ()), mainEmail));
+        ignore ((!values)#put ((UserData.get_sECONDARYEMAIL ()), secondaryEmail));
+        ignore ((!values)#put ((UserData.get_hOMEPHONE ()), homePhone));
+        ignore ((!values)#put ((UserData.get_cELLPHONE ()), cellPhone));
+        ignore ((!values)#put ((UserData.get_wORKPHONE ()), workPhone));
+        ignore ((!values)#put ((UserData.get_oTHERCONTACT ()), otherContact));
+        ignore ((!values)#put ((UserData.get_eLECTRONICDEVICE ()), electronicDevice));
+        ignore ((!values)#put ((UserData.get_fAX ()), fax));
         if ((self#getRole ()) != (Obj.magic 0)) then begin
-            ignore (!values#put ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))), (java_string_of (Obj.repr (self#getRole ())))))
+            ignore ((!values)#put ((UserRoleData.get_nAME ()), (java_string_of (Obj.repr (self#getRole ())))))
         end;
         let userConfigurationDomDocumentMapping : UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping ref = ref (((new UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping ((self#getUserConfigurationInterface ()))) :> UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping)) in ();
-        ignore (!values#put ((UserData.get_cONFIGURATION ()), (!userConfigurationDomDocumentMapping#toDomDocumentString ())));
-        ignore (!values#put ((UserData.get_pERMISSIONS ()), permissions));
-        ignore (let target : java_hashtable = Obj.magic (!values) in let source : java_hashtable = Obj.magic ((password#toHashMap (secret))) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done);
-        ignore (!values#put ((EntryData.getInstance ())#eNABLE, enable));
+        ignore ((!values)#put ((UserData.get_cONFIGURATION ()), ((!userConfigurationDomDocumentMapping)#toDomDocumentString ())));
+        ignore ((!values)#put ((UserData.get_pERMISSIONS ()), permissions));
+        ignore (let target : java_hashtable = Obj.magic ((!values)) in let source : java_hashtable = Obj.magic ((password#toHashMap (secret))) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done);
+        ignore ((!values)#put ((EntryData.getInstance ())#eNABLE, enable));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
-        ignore (!values#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
+        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        ignore ((!values)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!values :> java_hash_map)
         end
     
@@ -619,6 +620,7 @@ class user () =
 
     initializer
       begin
+        let jskip = !jskip_user in jskip_user := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         userName <- "";
         prefixName <- "";
@@ -644,11 +646,23 @@ class user () =
         permissions <- "";
         ();
         ();
+        if not jskip then begin ();
         userConfigurationInterface <- (UserConfigurationInterfaceFactory.getInstance_j0 ());
         password <- (new Password.password ((StringUtil.getInstance ())#eMPTY_STRING))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_user_1_HttpServletRequest (jself : Obj.t) (request) : unit =
+  let self : user = Obj.magic jself in
+        (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
+        self#set_userConfigurationInterface ((UserConfigurationInterfaceFactory.getInstance_j1 ((self#getRole ()))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_user_1_HashMap (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =
+  let self : user = Obj.magic jself in
+        (self#getFormData (userHashMap));
+        self#set_userConfigurationInterface ((UserConfigurationInterfaceFactory.getInstance_j1 ((self#getRole ()))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "User" (fun arguments -> Obj.repr (new user (Obj.obj arguments)))
 let new_user_1_HttpServletRequest (request) =
   let self = new user () in

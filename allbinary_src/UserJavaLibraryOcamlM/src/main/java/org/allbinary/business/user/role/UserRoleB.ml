@@ -56,10 +56,10 @@ let getRole : 'return. string -> 'return = fun ((role : string)) ->
         ignore (Obj.magic (java_call_static "UserRoleFactory.getInstance" (Obj.repr ())));
         if (not ((StringValidationUtil.getInstance ())#isEmpty (role))) then begin
             let roleVector_arg : BasicArrayList.basicArrayList ref = ref (((getAll ()) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!roleVector_arg#size ())) in ();
+            let size : int ref = ref (((!roleVector_arg)#size ())) in ();
             for index = 0 to !size - 1 do
-                let userRole : UserRole.userRole ref = ref (((Obj.magic (!roleVector_arg#get (index))) :> UserRole.userRole)) in ();
-                if ((String.compare role ((java_string_of (Obj.repr !userRole)))) == 0) then begin
+                let userRole : UserRole.userRole ref = ref (((Obj.magic ((!roleVector_arg)#get (index))) :> UserRole.userRole)) in ();
+                if ((String.compare role ((java_string_of (Obj.repr (!userRole))))) == 0) then begin
                     raise (Java_return (Obj.repr (!userRole)))
                 end
             done

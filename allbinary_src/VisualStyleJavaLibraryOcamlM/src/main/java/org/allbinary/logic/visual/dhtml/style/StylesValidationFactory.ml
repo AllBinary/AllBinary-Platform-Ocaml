@@ -48,28 +48,28 @@ class stylesValidationFactory () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((StylesData.getInstance ())#nAME)))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Style Present: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+            ignore ((Obj.magic logUtil)#putF (("Style Present: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Styles Present: " ^ java_string_of (Obj.repr (((Obj.magic !nodeList)#getLength ())))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+            ignore ((Obj.magic logUtil)#putF (("Styles Present: " ^ java_string_of (Obj.repr (((Obj.magic (!nodeList))#getLength ())))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;
-        for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
-            let stylesNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
-            let styleNodeList : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((StyleData.getInstance ())#nAME, ((Obj.magic !stylesNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+        for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+            let stylesNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+            let styleNodeList : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((StyleData.getInstance ())#nAME, ((Obj.magic (!stylesNode))#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Number Of Style Nodes Present: " ^ java_string_of (Obj.repr ((!styleNodeList#size ())))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+                ignore ((Obj.magic logUtil)#putF (("Number Of Style Nodes Present: " ^ java_string_of (Obj.repr (((!styleNodeList)#size ())))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
             end;
-            for styleNodesIndex = 0 to (!styleNodeList#size ()) - 1 do
-                let styleNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!styleNodeList#get (styleNodesIndex))))) in ();
-                let cssElementStyleNodeList : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, ((Obj.magic !styleNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            for styleNodesIndex = 0 to ((!styleNodeList)#size ()) - 1 do
+                let styleNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!styleNodeList)#get (styleNodesIndex))))) in ();
+                let cssElementStyleNodeList : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, ((Obj.magic (!styleNode))#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Number Of Element Nodes Present: " ^ java_string_of (Obj.repr ((!cssElementStyleNodeList#size ())))), (Obj.magic self), !commonStrings#gET_INSTANCE))
+                    ignore ((Obj.magic logUtil)#putF (("Number Of Element Nodes Present: " ^ java_string_of (Obj.repr (((!cssElementStyleNodeList)#size ())))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
                 end;
                 raise (Java_return (Obj.repr ((CssElementsValidationFactory.getInstance_j1_BasicArrayList (!cssElementStyleNodeList)))))
             done
         done;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF ("No Style Present", (Obj.magic self), !commonStrings#gET_INSTANCE))
+            ignore ((Obj.magic logUtil)#putF ("No Style Present", (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;
         (Obj.magic ((new BasicArrayListD.basicArrayListD ())))
         end

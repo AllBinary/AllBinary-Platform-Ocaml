@@ -66,13 +66,13 @@ class dbConnectionInfo () =
         begin
         (self#updateHost ());
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((self#getHost ())));
-        ignore (!stringBuffer#append ((self#getName ())));
-        ignore (!stringBuffer#append ((self#getUserNameKey ())));
-        ignore (!stringBuffer#append ((self#getUserName ())));
-        ignore (!stringBuffer#append ((self#getPasswordKey ())));
-        ignore (!stringBuffer#append ((self#getPassword ())));
-        url <- (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((self#getHost ())));
+        ignore ((!stringBuffer)#append ((self#getName ())));
+        ignore ((!stringBuffer)#append ((self#getUserNameKey ())));
+        ignore ((!stringBuffer)#append ((self#getUserName ())));
+        ignore ((!stringBuffer)#append ((self#getPasswordKey ())));
+        ignore ((!stringBuffer)#append ((self#getPassword ())));
+        url <- (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -109,15 +109,15 @@ class dbConnectionInfo () =
     method updateHost () : unit =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((self#getSchema ())));
-        ignore (!stringBuffer#append (sCHEMA_SEP));
-        ignore (!stringBuffer#append ((self#getServer ())));
+        ignore ((!stringBuffer)#append ((self#getSchema ())));
+        ignore ((!stringBuffer)#append (sCHEMA_SEP));
+        ignore ((!stringBuffer)#append ((self#getServer ())));
         if (((self#getPort ()) != (Obj.magic 0)) && ((String.length (self#getPort ())) > 1)) then begin
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#cOLON));
-            ignore (!stringBuffer#append ((self#getPort ())))
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#cOLON));
+            ignore ((!stringBuffer)#append ((self#getPort ())))
         end;
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        host <- (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        host <- (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 

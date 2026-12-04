@@ -134,9 +134,9 @@ class inputToGameKeyMapping () =
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
         for index = 0 to (Array.length platformToGameKeyMapping) - 1 do
             if ((platformToGameKeyMapping.(index)#getId ()) == id) then begin
-                let input : Input.input ref = ref (((!inputFactory#getInstanceById (index)) :> Input.input)) in ();
+                let input : Input.input ref = ref ((((!inputFactory)#getInstanceById (index)) :> Input.input)) in ();
                 if (!input != (Obj.magic 0)) then begin
-                    ignore (!list#add (!input))
+                    ignore ((!list)#add (!input))
                 end
             end
         done;
@@ -189,7 +189,7 @@ class inputToGameKeyMapping () =
                     smallestKey := (- 256)
                 end;
                 negativePlatformToGameKeyMapping_arg := (Array.make ((- !smallestKey)) (Obj.magic 0));
-                let index : int ref = ref ((Array.length !negativePlatformToGameKeyMapping_arg)) in ();
+                let index : int ref = ref ((Array.length (!negativePlatformToGameKeyMapping_arg))) in ();
                 while ((index := !index - 1; !index) >= 0) do
                     !negativePlatformToGameKeyMapping_arg.(!index) <- (gameKeyFactory#nONE :> GameKey.gameKey)
                 done;
@@ -199,7 +199,7 @@ class inputToGameKeyMapping () =
             while ((index := !index - 1; !index) >= 0) do
                 (self#initGameKey ((Obj.magic canvas), mappedGameKeys.(!index)))
             done
-        with t -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | t -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#iNIT, t))
         end)
         end [@@warning "-7-20"]

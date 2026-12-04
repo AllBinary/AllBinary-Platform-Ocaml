@@ -45,17 +45,17 @@ class desktopBundle () =
         ();
         let bundleContext : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "InputAutomationBundleActivator.getBundleContext" (Obj.repr ()))))) in ();
         if ((Obj.magic !bundleContext) != (Obj.magic 0)) then begin
-            let bundleArray : Obj.t ref = ref ((Obj.repr ((Obj.magic !bundleContext)#getBundles ()))) in ();
-            for index = 0 to (Array.length (Obj.magic !bundleArray)) - 1 do
+            let bundleArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!bundleContext))#getBundles ()))) in ();
+            for index = 0 to (Array.length (Obj.magic (!bundleArray))) - 1 do
                 let bundle_arg : Obj.t ref = ref ((Obj.repr (Obj.magic !bundleArray).(index))) in ();
-                let symbolicName : string ref = ref (((Obj.magic !bundle_arg)#getSymbolicName ())) in ();
-                if ((String.compare !symbolicName (dESKTOP_SYMBOLIC_NAME)) == 0) then begin
+                let symbolicName : string ref = ref (((Obj.magic (!bundle_arg))#getSymbolicName ())) in ();
+                if ((String.compare (!symbolicName) (dESKTOP_SYMBOLIC_NAME)) == 0) then begin
                     bundle <- Obj.repr ((Obj.magic !bundle_arg))
                 end
             done
         end else begin
             let textJDialog : Obj.t ref = ref ((Obj.repr (new BasicTextJDialog.basicTextJDialog ("BundlContext is Null")))) in ();
-            ignore ((Obj.magic !textJDialog)#setVisible (true))
+            ignore ((Obj.magic (!textJDialog))#setVisible (true))
         end
       end
   end [@@warning "-20"]

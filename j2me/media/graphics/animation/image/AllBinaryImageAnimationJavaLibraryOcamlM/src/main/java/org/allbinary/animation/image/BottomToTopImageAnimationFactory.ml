@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.AnimationBehaviorFactory *)
 (* import org.allbinary.logic.math.PrimitiveIntUtil *)
 
-class bottomToTopImageAnimationFactory (image, (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class bottomToTopImageAnimationFactory (image_arg, (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, (PrimitiveIntUtil.getArrayInstance ()), (image#getWidth ()), (image#getHeight ()), 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), (image_arg#getWidth ()), (image_arg#getHeight ()), 0, 0, animationBehaviorFactory_arg)
     
     
 

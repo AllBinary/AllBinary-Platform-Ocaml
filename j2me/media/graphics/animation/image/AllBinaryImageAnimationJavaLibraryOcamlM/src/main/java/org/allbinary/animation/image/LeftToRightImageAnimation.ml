@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.AnimationBehavior *)
 (* import org.allbinary.graphics.Anchor *)
 
-class leftToRightImageAnimation (image, (sequenceArray : int array), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class leftToRightImageAnimation (image_arg, (sequenceArray_arg : int array), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageSegmentAnimation.imageSegmentAnimation (image, sequenceArray, animationBehavior) as super
+    inherit ImageSegmentAnimation.imageSegmentAnimation (image_arg, sequenceArray_arg, animationBehavior) as super
     val mutable currentWidth : int = 0
     method currentWidth = currentWidth
     method set_currentWidth value' = currentWidth <- value'

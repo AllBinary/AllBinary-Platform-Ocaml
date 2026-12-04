@@ -30,9 +30,9 @@ let () = java_register_static "GeologicalResourceInfoHudPaintable.get_rESOURCES"
 class geologicalResourceInfoHudPaintable () =
   object (self)
     inherit WaypointInfoHudPaintable.waypointInfoHudPaintable () as super
-    val mutable keyvalueDrawString : KeyValueDrawCharArray.keyValueDrawCharArray = (Obj.magic 0)
-    method keyvalueDrawString = keyvalueDrawString
-    method set_keyvalueDrawString value' = keyvalueDrawString <- value'
+    val mutable keyvalueDrawString_h : KeyValueDrawCharArray.keyValueDrawCharArray = (Obj.magic 0)
+    method keyvalueDrawString_h = keyvalueDrawString_h
+    method set_keyvalueDrawString_h value' = keyvalueDrawString_h <- value'
     val mutable fontHeight : int = 0
     method fontHeight = fontHeight
     method set_fontHeight value' = fontHeight <- value'
@@ -44,7 +44,7 @@ class geologicalResourceInfoHudPaintable () =
         begin
         ignore (super#updateMeasurement ((Obj.magic graphics)));
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeight <- ((2 * ((Obj.magic !font)#getHeight ())))
+        fontHeight <- ((2 * ((Obj.magic (!font))#getHeight ())))
         end [@@warning "-7-20"]
     
 
@@ -52,14 +52,14 @@ class geologicalResourceInfoHudPaintable () =
         begin
         ignore (super#updateSelectionInfo ());
         let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (self#rtsLayerP)) :> RTSLayer.rTSLayer)) in ();
-        let list : BasicArrayList.basicArrayList ref = ref (((!rtsLayer#geographicMapCellPositionAreaBase#getOccupyingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)) in ();
+        let list : BasicArrayList.basicArrayList ref = ref ((((!rtsLayer)#geographicMapCellPositionAreaBase#getOccupyingGeographicMapCellPositionList ()) :> BasicArrayList.basicArrayList)) in ();
         let total : int ref = ref (0) in ();
-        let index : int ref = ref ((!list#size ())) in ();
+        let index : int ref = ref (((!list)#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
-            let geographicMapCellPosition : GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition ref = ref (((Obj.magic (!list#get (!index))) :> GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition)) in ();
-            total := (!total + ((!geographicMapCellPosition#getGeologicalResource ())#getTotal ()))
+            let geographicMapCellPosition : GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition ref = ref (((Obj.magic ((!list)#get (!index))) :> GeologicalGeographicMapCellPosition.geologicalGeographicMapCellPosition)) in ();
+            total := (!total + (((!geographicMapCellPosition)#getGeologicalResource ())#getTotal ()))
         done;
-        ignore (keyvalueDrawString#update (((self#getPrimitiveLongUtil ())#getCharArray (!total)), ((self#getPrimitiveLongUtil ())#getCurrentTotalDigits ())))
+        ignore (keyvalueDrawString_h#update (((self#getPrimitiveLongUtil ())#getCharArray (!total)), ((self#getPrimitiveLongUtil ())#getCurrentTotalDigits ())))
         end [@@warning "-7"]
     
 
@@ -67,7 +67,7 @@ class geologicalResourceInfoHudPaintable () =
         let graphics = Obj.repr graphics in
         begin
         ignore (super#paint ((Obj.magic graphics)));
-        ignore (keyvalueDrawString#paint ((Obj.magic graphics), (((self#y) + fontHeight))))
+        ignore (keyvalueDrawString_h#paint ((Obj.magic graphics), (((self#y) + fontHeight))))
         end [@@warning "-7-20"]
 
     initializer
@@ -75,7 +75,7 @@ class geologicalResourceInfoHudPaintable () =
         ();
         fontHeight <- 0;
         ();
-        keyvalueDrawString <- (new KeyValueDrawCharArray.keyValueDrawCharArray (rESOURCES, (self#textX)))
+        keyvalueDrawString_h <- (new KeyValueDrawCharArray.keyValueDrawCharArray (rESOURCES, (self#textX)))
       end
   end
 let () = java_register_constructor "GeologicalResourceInfoHudPaintable" (fun arguments -> Obj.repr (new geologicalResourceInfoHudPaintable (Obj.obj arguments)))

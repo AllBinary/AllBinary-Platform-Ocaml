@@ -55,8 +55,8 @@ class geographicMapCellPositionTracking () =
         begin
         if ((Obj.repr (Obj.magic gameCanvasInterface)) != (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
             let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic ((Obj.magic gameCanvasInterface)#getLayerManager ())) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-            let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-            newGeographicMapCellPosition <- (!geographicMapInterface#getCellPositionAtXY ((((Obj.magic layer)#getXP ()) + ((Obj.magic layer)#getHalfWidth ())), (((Obj.magic layer)#getYP ()) + ((Obj.magic layer)#getHalfHeight ()))));
+            let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+            newGeographicMapCellPosition <- ((!geographicMapInterface)#getCellPositionAtXY ((((Obj.magic layer)#getXP ()) + ((Obj.magic layer)#getHalfWidth ())), (((Obj.magic layer)#getYP ()) + ((Obj.magic layer)#getHalfHeight ()))));
             if ((Obj.repr newGeographicMapCellPosition) != (Obj.repr currentGeographicMapCellPosition)) then begin
                 currentGeographicMapCellPosition <- newGeographicMapCellPosition;
                 raise (Java_return (Obj.repr (true)))

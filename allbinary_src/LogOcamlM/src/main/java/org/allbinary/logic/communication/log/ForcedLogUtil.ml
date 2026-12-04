@@ -26,7 +26,7 @@ let log : 'any2. string * 'any2 -> unit = fun ((message : string), anyType) ->
         begin
         (try
             raise (Failure (message))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((CommonStrings.getInstance ())#eXCEPTION, anyType, "log", e))))
         end)
         end

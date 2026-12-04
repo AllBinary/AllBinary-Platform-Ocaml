@@ -57,7 +57,7 @@ class tokenizer ((sep_arg : string)) =
             if (!index <> (- 1)) then begin
                 let end_ : int ref = ref ((java_string_index_of_from string (Obj.repr (endSep)) ((!index + (String.length sep))))) in ();
                 if (!end_ <> (- 1)) then begin
-                    ignore (!tokenList#add ((String.sub string ((!index + (String.length sep))) (((!end_ - (((String.length endSep) - 1)))) - ((!index + (String.length sep)))))));
+                    ignore ((!tokenList)#add ((String.sub string ((!index + (String.length sep))) (((!end_ - (((String.length endSep) - 1)))) - ((!index + (String.length sep)))))));
                     index := (!end_ + (String.length endSep))
                 end else begin
                     ()
@@ -98,9 +98,9 @@ class tokenizer ((sep_arg : string)) =
         let size : int ref = ref (((Obj.magic stringVector)#size ())) in ();
         for index = 0 to !size - 1 do
             string := (Obj.magic (Obj.magic stringVector)#objectArray.(index));
-            end_ := (java_string_index_of !string (Obj.repr (sep)));
+            end_ := (java_string_index_of (!string) (Obj.repr (sep)));
             if (!end_ >= 0) then begin
-                ignore ((Obj.magic !tokenHashtable)#put ((String.sub !string (0) ((!end_) - (0))), (String.sub !string ((!end_ + 1)) (((String.length !string)) - ((!end_ + 1))))))
+                ignore ((Obj.magic (!tokenHashtable))#put ((String.sub (!string) (0) ((!end_) - (0))), (String.sub (!string) ((!end_ + 1)) (((String.length (!string))) - ((!end_ + 1))))))
             end
         done;
         (Obj.magic ((Obj.magic !tokenHashtable)))

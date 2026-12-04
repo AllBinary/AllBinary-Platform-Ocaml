@@ -51,9 +51,10 @@ let get_tYPE_ID () = !tYPE_ID
 let set_tYPE_ID value' = tYPE_ID := value'
 let () = java_register_static "InventoryItemView.get_tYPE_ID" (fun _ -> Obj.repr (get_tYPE_ID ()))
 let () = java_register_static "InventoryItemView.set_tYPE_ID" (fun value' -> set_tYPE_ID (Obj.obj value'); Obj.repr ())
-class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+let jskip_inventoryItemView : bool ref = ref false
+class inventoryItemView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -90,27 +91,27 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
 
     method getFormData () : unit =
         begin
-        (self#setRequestHashMap (((new MultipartRequestParams.multipartRequestParams ((Obj.magic request)))#toHashMap ())));
+        (self#setRequestHashMap (((MultipartRequestParams.new_multipartRequestParams_1_HttpServletRequest ((Obj.magic request)))#toHashMap ())));
         let imageFileItemObject : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get (basicItemData#iMAGE)))) in ();
         if ((HttpFileUploadUtil.getInstance ())#isValid (!imageFileItemObject)) then begin
             let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !imageFileItemObject))) in ();
-            if (((Obj.magic !fileItem) != (Obj.magic 0)) && (((Obj.magic !fileItem)#getSize ()) > 1)) then begin
-                imageFileName <- ((HttpRequestUtil.getInstance ())#generateFileName (((Obj.magic !fileItem)#getName ())));
+            if (((Obj.magic !fileItem) != (Obj.magic 0)) && (((Obj.magic (!fileItem))#getSize ()) > 1)) then begin
+                imageFileName <- ((HttpRequestUtil.getInstance ())#generateFileName (((Obj.magic (!fileItem))#getName ())));
                 let pathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
                 let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();
-                mediaData <- (MediaData.get (((Obj.magic !pathData)#getExtension (imageFileName))));
-                imageFileName <- (!pathUtil#getWithoutExtension (imageFileName));
+                mediaData <- (MediaData.get (((Obj.magic (!pathData))#getExtension (imageFileName))));
+                imageFileName <- ((!pathUtil)#getWithoutExtension (imageFileName));
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append ("Uploaded File Data: "));
-                    ignore (!stringBuffer#append (imageFileName));
-                    ignore (!stringBuffer#append (" Extension: "));
-                    ignore (!stringBuffer#append ((mediaData#getName ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getFormData()"))
+                    ignore ((!stringBuffer)#append ("Uploaded File Data: "));
+                    ignore ((!stringBuffer)#append (imageFileName));
+                    ignore ((!stringBuffer)#append (" Extension: "));
+                    ignore ((!stringBuffer)#append ((mediaData#getName ())));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "getFormData()"))
                 end
             end
         end;
-        itemInterface <- (Obj.magic (new BasicItem.basicItem ((self#getRequestHashMap ()))))
+        itemInterface <- (Obj.magic (BasicItem.new_basicItem_1 ((self#getRequestHashMap ()))))
         end [@@warning "-7"]
     
 
@@ -121,7 +122,7 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
         let size : int ref = ref ((downloadableItemVector#size ())) in ();
         for index = 0 to !size - 1 do
             downloadableItem := (Obj.magic (downloadableItemVector#get (index)));
-            ignore (!vector#add ((new DownloadableItemView.downloadableItemView (!downloadableItem))))
+            ignore ((!vector)#add ((new DownloadableItemView.downloadableItemView (!downloadableItem))))
         done;
         ignore (self#addDomNodeInterface ((new BasicItemView.basicItemView (itemInterface, !vector))))
         end [@@warning "-7"]
@@ -138,7 +139,7 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
@@ -150,15 +151,15 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
     method processImageFiles () : unit =
         begin
         let set : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#keySet ()))) in ();
-        let fieldNameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !fieldNameArray)) in ();
+        let fieldNameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!fieldNameArray))) in ();
         for index = 0 to !size - 1 do
             let fieldName : string ref = ref ((Obj.magic !fieldNameArray.(index))) in ();
-            if ((String.compare !fieldName (basicItemData#iMAGE)) == 0) then begin
+            if ((String.compare (!fieldName) (basicItemData#iMAGE)) == 0) then begin
                 let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
                 let inventoryUploadMediaUtil : InventoryUploadMediaUtil.inventoryUploadMediaUtil ref = ref (((new InventoryUploadMediaUtil.inventoryUploadMediaUtil (!storeFrontInterface, itemInterface)) :> InventoryUploadMediaUtil.inventoryUploadMediaUtil)) in ();
                 let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getRequestHashMap ())#get (basicItemData#iMAGE))))) in ();
-                itemInterface <- (!inventoryUploadMediaUtil#saveFiles (((Obj.magic !fileItem)#get ()), imageFileName, mediaData))
+                itemInterface <- ((!inventoryUploadMediaUtil)#saveFiles (((Obj.magic (!fileItem))#get ()), imageFileName, mediaData))
             end
         done
         end [@@warning "-7"]
@@ -177,6 +178,7 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
 
     initializer
       begin
+        let jskip = !jskip_inventoryItemView in jskip_inventoryItemView := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
@@ -186,12 +188,26 @@ class inventoryItemView ((transformInfoInterface : TransformInfoInterface.transf
         downloadableItemVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         requestHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         request <- Obj.repr ((Obj.magic ((self#getPageContext ())#getRequest ())));
         (self#getFormData ())
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_inventoryItemView_2 (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (_empty : string)) : unit =
+  let self : inventoryItemView = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        self#set_request ((Obj.magic ((self#getPageContext ())#getRequest ())));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "InventoryItemView" (fun arguments -> Obj.repr (new inventoryItemView (Obj.obj arguments)))
+let new_inventoryItemView_2 ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (_empty : string)) =
+  jskip_inventoryItemView := true;
+  let self = new inventoryItemView ((Obj.magic transformInfoInterface_arg)) in
+        (* super(...) is the inherit clause *) ();
+        self#set_request ((Obj.magic ((self#getPageContext ())#getRequest ())));
+  self [@@warning "-26-27"]
+let () = java_register_constructor "InventoryItemView:2" (fun arguments -> Obj.repr (new_inventoryItemView_2 (Obj.obj arguments)))
 
 

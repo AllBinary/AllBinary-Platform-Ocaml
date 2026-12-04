@@ -29,11 +29,11 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (request) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            (Obj.magic ((Obj.magic (Payment.new_payment_1_HashMap ((Obj.magic request))))))
-        with e -> begin
+            (Obj.magic ((Obj.magic (Payment.new_payment_1_ServletRequest ((Obj.magic request))))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
-                ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "PaymentFactory", !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, "PaymentFactory", (!commonStrings)#gET_INSTANCE, e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)

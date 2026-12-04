@@ -30,9 +30,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-class pickupLayer ((name : string), remoteInfo, (_total : int), (pickedUpLayerInterfaceFactoryInterface_arg : PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface), (animationInterface_arg : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class pickupLayer ((name_arg : string), remoteInfo, (_total : int), (pickedUpLayerInterfaceFactoryInterface_arg : PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface), (animationInterface_arg : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit MultiPlayerGameLayer.multiPlayerGameLayer (remoteInfo, (BasicGroupFactory.getInstance ())#nONE_ARRAY, name, rectangle, viewPosition)
+    inherit MultiPlayerGameLayer.multiPlayerGameLayer (remoteInfo, (BasicGroupFactory.getInstance ())#nONE_ARRAY, name_arg, rectangle, viewPosition_arg)
     val mutable pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface = (Obj.magic 0)
     method pickedUpLayerInterfaceFactoryInterface = pickedUpLayerInterfaceFactoryInterface
     method set_pickedUpLayerInterfaceFactoryInterface value' = pickedUpLayerInterfaceFactoryInterface <- value'
@@ -65,8 +65,8 @@ class pickupLayer ((name : string), remoteInfo, (_total : int), (pickedUpLayerIn
         let graphics = Obj.repr graphics in
         begin
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((self#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        let viewX : int ref = ref ((!viewPosition#getX ())) in ();
-        let viewY : int ref = ref ((!viewPosition#getY ())) in ();
+        let viewX : int ref = ref (((!viewPosition)#getX ())) in ();
+        let viewY : int ref = ref (((!viewPosition)#getY ())) in ();
         ignore (animationInterface#paintXY ((Obj.magic graphics), !viewX, !viewY))
         end [@@warning "-7-20"]
     
@@ -75,8 +75,8 @@ class pickupLayer ((name : string), remoteInfo, (_total : int), (pickedUpLayerIn
         let graphics = Obj.repr graphics in
         begin
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((self#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        let viewX : int ref = ref ((!viewPosition#getX ())) in ();
-        let viewY : int ref = ref ((!viewPosition#getY ())) in ();
+        let viewX : int ref = ref (((!viewPosition)#getX ())) in ();
+        let viewY : int ref = ref (((!viewPosition)#getY ())) in ();
         ignore (animationInterface#paintThreedXYZ ((Obj.magic graphics), !viewX, !viewY, 3))
         end [@@warning "-7-20"]
     
@@ -124,7 +124,7 @@ class pickupLayer ((name : string), remoteInfo, (_total : int), (pickedUpLayerIn
         let gl = Obj.repr gl in
         begin
         let openGLSurfaceChangedInterface : OpenGLSurfaceChangedInterface.openGLSurfaceChangedInterface ref = ref (((Obj.magic animationInterface) :> OpenGLSurfaceChangedInterface.openGLSurfaceChangedInterface)) in ();
-        ignore (!openGLSurfaceChangedInterface#set ((Obj.magic gl)))
+        ignore ((!openGLSurfaceChangedInterface)#set ((Obj.magic gl)))
         end [@@warning "-7-20"]
 
     initializer

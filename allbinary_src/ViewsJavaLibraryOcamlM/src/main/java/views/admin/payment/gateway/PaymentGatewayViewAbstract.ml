@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 
-class paymentGatewayViewAbstract ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class paymentGatewayViewAbstract ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit TransformInfoHttpComposite.transformInfoHttpComposite (transformInfoInterface)
+    inherit TransformInfoHttpComposite.transformInfoHttpComposite (transformInfoInterface_arg)
     val mutable paymentGatewayPrimaryKey : PaymentGatewayPrimaryKey.paymentGatewayPrimaryKey = (Obj.magic 0)
     method paymentGatewayPrimaryKey = paymentGatewayPrimaryKey
     method set_paymentGatewayPrimaryKey value' = paymentGatewayPrimaryKey <- value'

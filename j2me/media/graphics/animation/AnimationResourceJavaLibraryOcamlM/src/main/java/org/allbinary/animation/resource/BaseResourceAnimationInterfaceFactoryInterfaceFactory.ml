@@ -64,7 +64,7 @@ class baseResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)
     method init ((_level : int)) : unit =
         begin
         let commonStrings_arg : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Available List of Animations: "))#append ((java_string_of (Obj.repr (Obj.magic hashtable))))))), (Obj.magic self), !commonStrings_arg#iNIT));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Available List of Animations: "))#append ((java_string_of (Obj.repr (Obj.magic hashtable))))))), (Obj.magic self), (!commonStrings_arg)#iNIT));
         (self#setInitialized (true))
         end
     
@@ -146,7 +146,7 @@ class baseResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)
         try
         begin
         let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-        if (level = (!resourceLoadingLevelFactory#lOAD_ALL#getLevel ())) then begin
+        if (level = ((!resourceLoadingLevelFactory)#lOAD_ALL#getLevel ())) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))

@@ -59,7 +59,7 @@ class logUtil () =
         end;
         let message : string ref = ref (((Obj.magic logFormatUtil)#getS (!className, functionName, specialMessage))) in ();
         let playN : Obj.t ref = ref ((Obj.repr (PlayN.getInstance ()))) in ();
-        ignore (((Obj.magic !playN)#log ())#debug ((lOG_SUCCESS ^ !message)))
+        ignore (((Obj.magic (!playN))#log ())#debug ((lOG_SUCCESS ^ !message)))
         end
     
 
@@ -67,7 +67,7 @@ class logUtil () =
         begin
         let message : string ref = ref (((Obj.magic logFormatUtil)#getS (className, functionName, specialMessage))) in ();
         let playN : Obj.t ref = ref ((Obj.repr (PlayN.getInstance ()))) in ();
-        ignore (((Obj.magic !playN)#log ())#debug ((lOG_SUCCESS ^ !message)))
+        ignore (((Obj.magic (!playN))#log ())#debug ((lOG_SUCCESS ^ !message)))
         end
     
 
@@ -82,9 +82,9 @@ class logUtil () =
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
         let playN : Obj.t ref = ref ((Obj.repr (PlayN.getInstance ()))) in ();
         if (exception_ != (Obj.magic 0)) then begin
-            ignore (((Obj.magic !playN)#log ())#error ((lOG_SUCCESS ^ !message), (Obj.magic exception_)))
+            ignore (((Obj.magic (!playN))#log ())#error ((lOG_SUCCESS ^ !message), (Obj.magic exception_)))
         end else begin
-            ignore (((Obj.magic !playN)#log ())#debug ((lOG_SUCCESS ^ !message)))
+            ignore (((Obj.magic (!playN))#log ())#debug ((lOG_SUCCESS ^ !message)))
         end
         end
 

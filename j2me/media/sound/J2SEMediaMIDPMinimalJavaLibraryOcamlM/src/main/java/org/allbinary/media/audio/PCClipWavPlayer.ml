@@ -60,7 +60,7 @@ class pCClipWavPlayer (inputStream) =
                 begin
                 (try
                     (outer_self#close2 ())
-                with e -> begin
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
@@ -92,7 +92,7 @@ class pCClipWavPlayer (inputStream) =
                 begin
                 (try
                     (outer_self#start2 ())
-                with e -> begin
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
@@ -113,8 +113,8 @@ class pCClipWavPlayer (inputStream) =
         let audioInputStream_arg = Obj.repr audioInputStream_arg in
         begin
         let clip_arg : Obj.t ref = ref ((Obj.repr (AudioSystem.getClip ()))) in ();
-        ignore ((Obj.magic !clip_arg)#addLineListener ((Obj.magic self)));
-        ignore ((Obj.magic !clip_arg)#open_ ((Obj.magic audioInputStream_arg)));
+        ignore ((Obj.magic (!clip_arg))#addLineListener ((Obj.magic self)));
+        ignore ((Obj.magic (!clip_arg))#open_ ((Obj.magic audioInputStream_arg)));
         (Obj.magic ((Obj.magic !clip_arg)))
         end [@@warning "-7-20"]
     
@@ -129,7 +129,7 @@ class pCClipWavPlayer (inputStream) =
                 begin
                 (try
                     (outer_self#stop2 ())
-                with e -> begin
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
@@ -165,7 +165,7 @@ class pCClipWavPlayer (inputStream) =
     method getVolume () : float =
         begin
         let masterGainFloatControl : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic clip)#getControl ((FloatControl.get_type_ ())#mASTER_GAIN))))) in ();
-        (java_to_float (Obj.repr ((Float.pow (10.) ((((Obj.magic !masterGainFloatControl)#getValue ()) /. 20.))))))
+        (Float.pow (10.) ((((Obj.magic (!masterGainFloatControl))#getValue ()) /. 20.)))
         end [@@warning "-7"]
     
 
@@ -175,7 +175,7 @@ class pCClipWavPlayer (inputStream) =
             raise (Failure (("Volume: " ^ java_string_of (Obj.repr (volume)))))
         end;
         let masterGainFloatControl : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic clip)#getControl ((FloatControl.get_type_ ())#mASTER_GAIN))))) in ();
-        ignore ((Obj.magic !masterGainFloatControl)#setValue ((20. *. (java_to_float (Obj.repr ((Float.log10 (volume))))))))
+        ignore ((Obj.magic (!masterGainFloatControl))#setValue ((20. *. (Float.log10 (volume)))))
         end [@@warning "-7"]
     
 
@@ -192,7 +192,7 @@ class pCClipWavPlayer (inputStream) =
             let size : int ref = ref (((self#listenersList)#size ())) in ();
             for _index = 0 to !size - 1 do
                 let listener : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#listenersList)#get (!size))))) in ();
-                ignore ((Obj.magic !listener)#playerUpdate ((Obj.magic self), (Obj.magic (java_call_static "PlayerListener.get_eND_OF_MEDIA" (Obj.repr ()))), (Obj.magic 0)))
+                ignore ((Obj.magic (!listener))#playerUpdate ((Obj.magic self), (Obj.magic (java_call_static "PlayerListener.get_eND_OF_MEDIA" (Obj.repr ()))), (Obj.magic 0)))
             done
         end
         end [@@warning "-7-20"]
@@ -212,7 +212,7 @@ class pCClipWavPlayer (inputStream) =
                 ignore ((Obj.magic logUtil)#put ("Clip was null", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, (Failure ("Exception"))));
                 raise (Failure ("RuntimeException"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))
         end);
         audioInputStream <- Obj.repr ((Obj.magic !audioInputStream_arg));

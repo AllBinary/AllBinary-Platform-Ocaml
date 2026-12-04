@@ -66,7 +66,7 @@ class customTextAnimationFactory ((text_arg : string), (fontSize : int), (animat
         end else begin
             customTextAnimation := (new CustomTextAnimation.customTextAnimation (text, scaleProperties#scaleHeight, (animationBehaviorFactory#getOrCreateInstance ())))
         end;
-        ignore (!customTextAnimation#setBasicColorP (basicColor));
+        ignore ((!customTextAnimation)#setBasicColorP (basicColor));
         (Obj.magic (!customTextAnimation))
         end
     
@@ -114,8 +114,8 @@ let createDXY : 'any5 'return. string * int * int * int * 'any5 -> 'return = fun
         let animationBehaviorFactory_arg = Obj.repr animationBehaviorFactory_arg in
         begin
         let customTextAnimationFactory : Obj.t ref = ref ((Obj.repr (new customTextAnimationFactory (text_arg, fontSize, (Obj.magic animationBehaviorFactory_arg))))) in ();
-        ignore ((Obj.magic !customTextAnimationFactory)#set_dx (dx_arg));
-        ignore ((Obj.magic !customTextAnimationFactory)#set_dy (dy_arg));
+        ignore ((Obj.magic (!customTextAnimationFactory))#set_dx (dx_arg));
+        ignore ((Obj.magic (!customTextAnimationFactory))#set_dy (dy_arg));
         (Obj.magic ((Obj.magic !customTextAnimationFactory)))
         end [@@warning "-20"]
 let () = java_register_static "CustomTextAnimationFactory.createDXY" (fun arguments -> Obj.repr (createDXY (Obj.obj arguments)))

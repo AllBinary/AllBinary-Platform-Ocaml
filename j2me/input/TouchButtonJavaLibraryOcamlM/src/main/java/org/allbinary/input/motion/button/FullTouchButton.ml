@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.PointFactory *)
 (* import org.allbinary.graphics.Rectangle *)
 
-class fullTouchButton ((touchButtonInput : TouchButtonInput.touchButtonInput), (animationInterface : Animation.animation), (hintAnimationInterface : Animation.animation), (rawRectangle : Rectangle.rectangle), (cellPosition : CellPosition.cellPosition), (xBorder : int), (yBorder : int)) =
+class fullTouchButton ((touchButtonInput_arg : TouchButtonInput.touchButtonInput), (animationInterface_arg : Animation.animation), (hintAnimationInterface_arg : Animation.animation), (rawRectangle_arg : Rectangle.rectangle), (cellPosition : CellPosition.cellPosition), (xBorder_arg : int), (yBorder_arg : int)) =
   object (self)
-    inherit TouchButton.touchButton (touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
+    inherit TouchButton.touchButton (touchButtonInput_arg, animationInterface_arg, hintAnimationInterface_arg, rawRectangle_arg, cellPosition, xBorder_arg, yBorder_arg)
     
     
 
@@ -36,12 +36,12 @@ class fullTouchButton ((touchButtonInput : TouchButtonInput.touchButtonInput), (
             let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
             let x : int ref = ref ((((self#rawRectangle)#getWidth ()) * ((self#cellPositionP)#getColumn ()))) in ();
             let y : int ref = ref ((((self#rawRectangle)#getHeight ()) * ((self#cellPositionP)#getRow ()))) in ();
-            (self#set_rectangleP) ((new Rectangle.rectangle ((!pointFactory#createXY (!x, !y)), (((self#rawRectangle)#getWidth ()) + ((2 * (self#xBorder)))), (((self#rawRectangle)#getHeight ()) + ((2 * (self#yBorder)))))));
+            (self#set_rectangleP) (Obj.magic ((new Rectangle.rectangle (((!pointFactory)#createXY (!x, !y)), (((self#rawRectangle)#getWidth ()) + ((2 * (self#xBorder)))), (((self#rawRectangle)#getHeight ()) + ((2 * (self#yBorder))))))));
             let point : GPoint.gPoint ref = ref ((((self#rectangleP)#getPoint ()) :> GPoint.gPoint)) in ();
-            (self#set_animationX) (((!point#getX ()) + (self#xBorder)));
-            (self#set_animationY) (((!point#getY ()) + (self#yBorder)));
+            (self#set_animationX) ((((!point)#getX ()) + (self#xBorder)));
+            (self#set_animationY) ((((!point)#getY ()) + (self#yBorder)));
             (self#set_hintAnimationY) ((((self#animationY) - ((self#rectangleP)#getHeight ())) asr 1))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "updateRectangle", e))
         end)
         end [@@warning "-7"]

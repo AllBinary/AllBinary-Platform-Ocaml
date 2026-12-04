@@ -29,6 +29,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_transformInfoTag : bool ref = ref false
 class transformInfoTag () =
   object (self)
     inherit ModifyTag.modifyTag ((new TransformInfoRequestHelperFactory.transformInfoRequestHelperFactory ())) as super
@@ -168,7 +169,7 @@ class transformInfoTag () =
         begin
         (try
             (super#doStartTag ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagRedirect ((self#pageContext), e));
             sKIP_BODY
         end)
@@ -176,6 +177,7 @@ class transformInfoTag () =
 
     initializer
       begin
+        let jskip = !jskip_transformInfoTag in jskip_transformInfoTag := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         name <- "";
         storeName <- "";
@@ -189,10 +191,20 @@ class transformInfoTag () =
         data <- "";
         type_ <- "";
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_transformInfoTag_1 (jself : Obj.t) (tagHelperFactoryInterface_arg) : unit =
+  let self : transformInfoTag = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "TransformInfoTag" (fun arguments -> Obj.repr (new transformInfoTag (Obj.obj arguments)))
+let new_transformInfoTag_1 jarguments =
+  let self = new transformInfoTag () in
+  jinit_transformInfoTag_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "TransformInfoTag:1" (fun arguments -> Obj.repr (new_transformInfoTag_1 (Obj.obj arguments)))
 
 

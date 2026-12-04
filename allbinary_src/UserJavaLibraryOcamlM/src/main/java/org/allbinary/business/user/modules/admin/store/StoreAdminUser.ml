@@ -21,6 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.modules.User *)
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface *)
 
+let jskip_storeAdminUser : bool ref = ref false
 class storeAdminUser () =
   object (self)
     inherit User.user () as super
@@ -44,11 +45,22 @@ class storeAdminUser () =
 
     initializer
       begin
+        let jskip = !jskip_storeAdminUser in jskip_storeAdminUser := false;
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_storeAdminUser_1 (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =
+  let self : storeAdminUser = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "StoreAdminUser" (fun arguments -> Obj.repr (new storeAdminUser (Obj.obj arguments)))
+let new_storeAdminUser_1 jarguments =
+  let self = new storeAdminUser () in
+  jinit_storeAdminUser_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "StoreAdminUser:1" (fun arguments -> Obj.repr (new_storeAdminUser_1 (Obj.obj arguments)))
 
 

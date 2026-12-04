@@ -29,27 +29,27 @@ let viewAll_j2_Class_String ((myClass : string), (lineBreak : string)) : string 
         if (myClass != (Obj.magic 0)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let classes : string array ref = ref ((myClass#getClasses ())) in ();
-            ignore (!stringBuffer#append (lineBreak));
-            ignore (!stringBuffer#append ("Class: "));
-            ignore (!stringBuffer#append (myClass));
-            ignore (!stringBuffer#append (" uses "));
-            ignore (!stringBuffer#appendint ((Array.length !classes)));
-            ignore (!stringBuffer#append (" other classes"));
-            ignore (!stringBuffer#append (lineBreak));
-            ignore (!stringBuffer#append (lineBreak));
-            ignore (!stringBuffer#append ("Classes: "));
-            ignore (!stringBuffer#append (lineBreak));
-            for index = 0 to (Array.length !classes) - 1 do
-                ignore (!stringBuffer#append ("Class: "));
-                ignore (!stringBuffer#append ((!classes.(index)#getName ())));
-                ignore (!stringBuffer#append (lineBreak))
+            ignore ((!stringBuffer)#append (lineBreak));
+            ignore ((!stringBuffer)#append ("Class: "));
+            ignore ((!stringBuffer)#append (myClass));
+            ignore ((!stringBuffer)#append (" uses "));
+            ignore ((!stringBuffer)#appendint ((Array.length (!classes))));
+            ignore ((!stringBuffer)#append (" other classes"));
+            ignore ((!stringBuffer)#append (lineBreak));
+            ignore ((!stringBuffer)#append (lineBreak));
+            ignore ((!stringBuffer)#append ("Classes: "));
+            ignore ((!stringBuffer)#append (lineBreak));
+            for index = 0 to (Array.length (!classes)) - 1 do
+                ignore ((!stringBuffer)#append ("Class: "));
+                ignore ((!stringBuffer)#append ((!classes.(index)#getName ())));
+                ignore ((!stringBuffer)#append (lineBreak))
             done;
-            ignore (!stringBuffer#append ((InterfaceUtil.viewAll (myClass, lineBreak))));
-            ignore (!stringBuffer#append (lineBreak));
-            ignore (!stringBuffer#append ((ConstructorUtil.viewAll (myClass, lineBreak))));
-            ignore (!stringBuffer#append (lineBreak));
-            ignore (!stringBuffer#append ((MethodUtil.viewAll (myClass, lineBreak))));
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+            ignore ((!stringBuffer)#append ((InterfaceUtil.viewAll (myClass, lineBreak))));
+            ignore ((!stringBuffer)#append (lineBreak));
+            ignore ((!stringBuffer)#append ((ConstructorUtil.viewAll (myClass, lineBreak))));
+            ignore ((!stringBuffer)#append (lineBreak));
+            ignore ((!stringBuffer)#append ((MethodUtil.viewAll (myClass, lineBreak))));
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end else begin
             raise (Java_return (Obj.repr ("Class Null")))
         end

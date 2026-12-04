@@ -61,17 +61,17 @@ class threadFactoryUtil () =
         if (J2MEUtil.isHTML ()) then begin
             if ((type_ = (Obj.magic (java_call_static "DemoCanvas.get_tYPE" (Obj.repr ())))) || (type_ = (Obj.magic (java_call_static "AllBinaryGameCanvas.get_tYPE" (Obj.repr ()))))) then begin
                 let demoGameSingleThreadStartRunnable : RunnableCanvasSingleThreadStartRunnable.runnableCanvasSingleThreadStartRunnable ref = ref (((new RunnableCanvasSingleThreadStartRunnable.runnableCanvasSingleThreadStartRunnable ((Obj.magic runnable))) :> RunnableCanvasSingleThreadStartRunnable.runnableCanvasSingleThreadStartRunnable)) in ();
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: "))#append (((StringUtil.getInstance ())#toString (runnable)))))), (Obj.magic self), !commonStrings#cONSTRUCTOR))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: "))#append (((StringUtil.getInstance ())#toString (runnable)))))), (Obj.magic self), (!commonStrings)#cONSTRUCTOR))));
                 let primaryThreadPool : Obj.t ref = ref ((Obj.repr (PrimaryThreadPool.getInstance ()))) in ();
-                ignore ((Obj.magic !primaryThreadPool)#runTask (!demoGameSingleThreadStartRunnable))
+                ignore ((Obj.magic (!primaryThreadPool))#runTask (!demoGameSingleThreadStartRunnable))
             end else begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Pseudo Thread for Runnable under PlayN/HTML5: "))#append (((StringUtil.getInstance ())#toString (runnable)))))), (Obj.magic self), !commonStrings#cONSTRUCTOR))));
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Pseudo Thread for Runnable under PlayN/HTML5: "))#append (((StringUtil.getInstance ())#toString (runnable)))))), (Obj.magic self), (!commonStrings)#cONSTRUCTOR))));
                 let primaryThreadPool : Obj.t ref = ref ((Obj.repr (PrimaryThreadPool.getInstance ()))) in ();
-                ignore ((Obj.magic !primaryThreadPool)#runTask (runnable))
+                ignore ((Obj.magic (!primaryThreadPool))#runTask (runnable))
             end
         end;
         let thread : java_thread ref = ref (((Obj.obj (java_new "Thread" (Obj.repr (runnable, (java_string_of (Obj.repr runnable)))))) :> java_thread)) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !thread)), (Obj.magic self), !commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!thread))), (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
         (!thread :> java_thread)
         end
     

@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
 
-class androidTitleProgressBar ((title : string), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class androidTitleProgressBar ((title_arg : string), (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit ProgressCanvas.progressCanvas (title, backgroundBasicColor, foregroundBasicColor) as super
+    inherit ProgressCanvas.progressCanvas (title_arg, backgroundBasicColor_arg, foregroundBasicColor) as super
     val mutable showTitleProgressBarRunnable : ShowTitleProgressBarRunnable.showTitleProgressBarRunnable = (Obj.magic 0)
     method showTitleProgressBarRunnable = showTitleProgressBarRunnable
     method set_showTitleProgressBarRunnable value' = showTitleProgressBarRunnable <- value'
@@ -73,7 +73,7 @@ class androidTitleProgressBar ((title : string), (backgroundBasicColor : BasicCo
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#sTART_METHOD_NAME));
             ignore (super#start ());
             ignore (progressActivity#runOnUiThread (showTitleProgressBarRunnable))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#sTART_METHOD_NAME, e))
         end)
         end [@@warning "-7"]
@@ -85,7 +85,7 @@ class androidTitleProgressBar ((title : string), (backgroundBasicColor : BasicCo
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#eND_METHOD_NAME));
             ignore (progressActivity#runOnUiThread (dismissTitleProgressBarRunnable));
             ignore (super#end_ ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#eND_METHOD_NAME, e))
         end)
         end [@@warning "-7"]
@@ -97,7 +97,7 @@ class androidTitleProgressBar ((title : string), (backgroundBasicColor : BasicCo
             ignore (super#addPortion (value, text, index));
             portion <- value;
             ignore (progressActivity#runOnUiThread (progressDialogPortionSetProgressRunnable))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#aDD_PORTION), e))
         end)
         end [@@warning "-7"]
@@ -109,7 +109,7 @@ class androidTitleProgressBar ((title : string), (backgroundBasicColor : BasicCo
             ignore (super#addNormalPortion (value, text));
             portion <- value;
             ignore (progressActivity#runOnUiThread (progressDialogPortionSetProgressRunnable))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#aDD_PORTION), e))
         end)
         end [@@warning "-7"]
@@ -120,7 +120,7 @@ class androidTitleProgressBar ((title : string), (backgroundBasicColor : BasicCo
         (try
             ignore (super#setValue (value));
             ignore (progressActivity#runOnUiThread (progressDialogSetProgressRunnable))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setValue", e))
         end)
         end [@@warning "-7"]

@@ -80,7 +80,7 @@ class gameCanvasInputProcessor (allBinaryGameCanvas_arg) =
             let keyCodeAsInteger : int ref = ref ((smallIntegerSingletonFactory#getAtNoThrow (keyCode))) in ();
             ignore (downKeyEventHandler#fireEventI (!keyCodeAsInteger));
             ignore ((downKeyEventHandler#getInstanceForDevice (deviceId))#fireEventI (!keyCodeAsInteger))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Key Event Error", (Obj.magic self), (self#gameInputStrings)#aDD_KEY_EVENT, e))
         end)
         end [@@warning "-7"]
@@ -106,7 +106,7 @@ class gameCanvasInputProcessor (allBinaryGameCanvas_arg) =
             end else begin
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((self#gameInputStrings)#nO_KEY))#appendint (keyCode)))), (Obj.magic self), (self#gameInputStrings)#rEMOVE_KEY_EVENT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Key Event Error", (Obj.magic self), (self#gameInputStrings)#rEMOVE_KEY_EVENT, e))
         end)
         end [@@warning "-7-20"]

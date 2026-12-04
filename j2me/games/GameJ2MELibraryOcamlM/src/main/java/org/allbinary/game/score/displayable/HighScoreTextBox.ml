@@ -38,9 +38,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory *)
 
-class highScoreTextBox ((highScoresFactoryInterface : HighScoresFactoryInterface.highScoresFactoryInterface), (highScoresHelper : HighScoresHelperBaseInterface.highScoresHelperBaseInterface), (abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (gameInfo : GameInfo.gameInfo), cmdListener, (name : string), highScore, (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class highScoreTextBox ((highScoresFactoryInterface : HighScoresFactoryInterface.highScoresFactoryInterface), (highScoresHelper : HighScoresHelperBaseInterface.highScoresHelperBaseInterface), (abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (gameInfo : GameInfo.gameInfo), cmdListener, (name_arg : string), highScore, (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit CustomTextBox.customTextBox (cmdListener, "New High Score Enter Name:", name, 12, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ()))), (Obj.magic (java_call_static "Font.getDefaultFont" (Obj.repr ()))), backgrounBasicColor, foregroundBasicColor) as super
+    inherit CustomTextBox.customTextBox (cmdListener, "New High Score Enter Name:", name_arg, 12, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ()))), (Obj.magic (java_call_static "Font.getDefaultFont" (Obj.repr ()))), backgrounBasicColor, foregroundBasicColor_arg) as super
     val mutable virtualKeyboardEventHandler : VirtualKeyboardEventHandler.virtualKeyboardEventHandler = (Obj.magic 0)
     method virtualKeyboardEventHandler = virtualKeyboardEventHandler
     method set_virtualKeyboardEventHandler value' = virtualKeyboardEventHandler <- value'
@@ -131,9 +131,9 @@ class highScoreTextBox ((highScoresFactoryInterface : HighScoresFactoryInterface
         submitted <- false;
         ();
         (* super(...) is the inherit clause *) ();
-        highScoreUtil <- (new HighScoreUtil.highScoreUtil (highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore));
+        highScoreUtil <- (new HighScoreUtil.highScoreUtil (highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name_arg, highScore));
         let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
-        if (!operatingSystemInterface#isOverScan ()) then begin
+        if ((!operatingSystemInterface)#isOverScan ()) then begin
             let username : string ref = ref (((Obj.magic (java_call_static "InApplicationPurchaseFactory.getInstance" (Obj.repr ())))#getUserName ())) in ();
             ignore ((self#getTextFieldItem ())#setString (!username))
         end

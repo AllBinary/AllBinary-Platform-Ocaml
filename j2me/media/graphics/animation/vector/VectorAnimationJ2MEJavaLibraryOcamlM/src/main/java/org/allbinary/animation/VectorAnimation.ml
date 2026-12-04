@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.math.PrimitiveIntUtil *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class vectorAnimation ((currentPoints_arg : int array array array), (basicColor : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class vectorAnimation ((currentPoints_arg : int array array array), (basicColor_arg : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
     inherit IndexedAnimation.indexedAnimation (animationBehavior) as super
     val mutable currentPoints : int array array array = (Obj.magic 0)
@@ -40,7 +40,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor 
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) != ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             changed := true
         end;
         ignore (super#setBasicColorP ((Obj.magic basicColor)));
@@ -54,7 +54,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor 
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getChangeBasicColor ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getChangeBasicColor ()))) != ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((self#getChangeBasicColor ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getChangeBasicColor ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             changed := true
         end;
         ignore (super#changeBasicColor ((Obj.magic basicColor)));
@@ -67,7 +67,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor 
     method setAlpha ((alpha : int)) : unit =
         begin
         let changed : bool ref = ref (false) in ();
-        if ((self#alphaP) != alpha) then begin
+        if ((self#alphaP) <> alpha) then begin
             changed := true
         end;
         ignore (super#setAlpha (alpha));
@@ -140,7 +140,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor 
             let nextPoint : int array ref = ref ((Obj.magic 0)) in ();
             let point : int array ref = ref ((Obj.magic 0)) in ();
             let currentPointsFrame : int array array ref = ref (currentPoints.((circularIndexUtil#getIndex ()))) in ();
-            let size : int ref = ref ((Array.length !currentPointsFrame)) in ();
+            let size : int ref = ref ((Array.length (!currentPointsFrame))) in ();
             let index : int ref = ref ((!size - 2)) in ();
             while ((index := !index - 1; !index) >= 0) do
                 nextPoint := !currentPointsFrame.(!index);
@@ -153,7 +153,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor 
                     index := !index - 1
                 end
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "paintVectors", e))
         end)
         end [@@warning "-7-20"]
@@ -204,7 +204,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor 
         ();
         (* super(...) is the inherit clause *) ();
         (self#setPoints (currentPoints_arg));
-        (self#setBasicColorP (basicColor))
+        (self#setBasicColorP (basicColor_arg))
       end
   end
 let () = java_register_constructor "VectorAnimation" (fun arguments -> Obj.repr (new vectorAnimation (Obj.obj arguments)))

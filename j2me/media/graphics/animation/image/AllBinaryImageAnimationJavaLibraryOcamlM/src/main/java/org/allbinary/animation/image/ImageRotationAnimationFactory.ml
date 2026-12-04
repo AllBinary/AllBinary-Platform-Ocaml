@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleFactory *)
 (* import org.allbinary.math.AngleInfo *)
 
-class imageRotationAnimationFactory (image, (width : int), (height : int), (dx : int), (dy : int), (angleIncrement_arg : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class imageRotationAnimationFactory (image_arg, (width : int), (height : int), (dx : int), (dy : int), (angleIncrement_arg : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory_arg)
     val mutable angleIncrement : int = 0
     method angleIncrement = angleIncrement
     method set_angleIncrement value' = angleIncrement <- value'
@@ -37,7 +37,7 @@ class imageRotationAnimationFactory (image, (width : int), (height : int), (dx :
     method getInstance : 'return. int -> 'return = fun ((_instanceId : int)) ->
         try
         begin
-        if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
+        if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
             raise (Java_return (Obj.repr ((new AdjustedImageBaseRotationAnimation.adjustedImageBaseRotationAnimation ((self#getImage ()), (AngleInfo.getInstance (angleIncrement)), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin

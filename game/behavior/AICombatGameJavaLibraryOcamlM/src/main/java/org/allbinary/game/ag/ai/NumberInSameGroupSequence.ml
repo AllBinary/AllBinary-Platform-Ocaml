@@ -71,16 +71,16 @@ class numberInSameGroupSequence () =
         ();
         ();
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
-        nUMBER_ON_SAME_TEAM_SEQUENCE_ZERO <- (!smallIntegerSingletonFactory#getAt (100));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_ONE <- (!smallIntegerSingletonFactory#getAt (101));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_TWO <- (!smallIntegerSingletonFactory#getAt (102));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_THREE <- (!smallIntegerSingletonFactory#getAt (103));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_FOUR <- (!smallIntegerSingletonFactory#getAt (104));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_FIVE <- (!smallIntegerSingletonFactory#getAt (105));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_SIX <- (!smallIntegerSingletonFactory#getAt (106));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN <- (!smallIntegerSingletonFactory#getAt (107));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT <- (!smallIntegerSingletonFactory#getAt (108));
-        nUMBER_ON_SAME_TEAM_SEQUENCE_NINE <- (!smallIntegerSingletonFactory#getAt (109));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_ZERO <- ((!smallIntegerSingletonFactory)#getAt (100));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_ONE <- ((!smallIntegerSingletonFactory)#getAt (101));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_TWO <- ((!smallIntegerSingletonFactory)#getAt (102));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_THREE <- ((!smallIntegerSingletonFactory)#getAt (103));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_FOUR <- ((!smallIntegerSingletonFactory)#getAt (104));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_FIVE <- ((!smallIntegerSingletonFactory)#getAt (105));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_SIX <- ((!smallIntegerSingletonFactory)#getAt (106));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN <- ((!smallIntegerSingletonFactory)#getAt (107));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT <- ((!smallIntegerSingletonFactory)#getAt (108));
+        nUMBER_ON_SAME_TEAM_SEQUENCE_NINE <- ((!smallIntegerSingletonFactory)#getAt (109));
         nUMBER_ON_SAME_TEAM_SEQUENCE <- [| nUMBER_ON_SAME_TEAM_SEQUENCE_ZERO; nUMBER_ON_SAME_TEAM_SEQUENCE_ONE; nUMBER_ON_SAME_TEAM_SEQUENCE_THREE; nUMBER_ON_SAME_TEAM_SEQUENCE_FOUR; nUMBER_ON_SAME_TEAM_SEQUENCE_FIVE; nUMBER_ON_SAME_TEAM_SEQUENCE_SIX; nUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN; nUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT; nUMBER_ON_SAME_TEAM_SEQUENCE_NINE |]
       end
   end

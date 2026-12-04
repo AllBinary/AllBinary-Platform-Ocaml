@@ -45,9 +45,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.BasicGeographicMap *)
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface *)
 
-class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaintable.rTSLayerInfoPaintable), (rtsPlayerLayerInterface_arg : RTSPlayerLayerInterface.rTSPlayerLayerInterface), (list_arg : BasicArrayList.basicArrayList), (playerInputId : int), selectRTSLayerVisitorFactoryInterface) =
+class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaintable.rTSLayerInfoPaintable), (rtsPlayerLayerInterface_arg : RTSPlayerLayerInterface.rTSPlayerLayerInterface), (list_arg : BasicArrayList.basicArrayList), (playerInputId_arg : int), selectRTSLayerVisitorFactoryInterface) =
   object (self)
-    inherit PlayerGameInput.playerGameInput (list_arg, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId)
+    inherit PlayerGameInput.playerGameInput (list_arg, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId_arg)
     val mutable inputProcessorArray : GameInputProcessor.gameInputProcessor array = (Obj.magic 0)
     method inputProcessorArray = inputProcessorArray
     method set_inputProcessorArray value' = inputProcessorArray <- value'
@@ -88,10 +88,10 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         let allBinaryGameLayerManager = Obj.repr allBinaryGameLayerManager in
         begin
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic allBinaryGameLayerManager)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        ignore (upgradeGameNotificationEvent#setBasicColorP ((!geographicMapInterface#getForegroundBasicColor ())));
-        ignore (noMoneyGameNotificationEvent#setBasicColorP ((!geographicMapInterface#getForegroundBasicColor ())));
-        ignore (downgradeGameNotificationEvent#setBasicColorP ((!geographicMapInterface#getForegroundBasicColor ())))
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        ignore (upgradeGameNotificationEvent#setBasicColorP (((!geographicMapInterface)#getForegroundBasicColor ())));
+        ignore (noMoneyGameNotificationEvent#setBasicColorP (((!geographicMapInterface)#getForegroundBasicColor ())));
+        ignore (downgradeGameNotificationEvent#setBasicColorP (((!geographicMapInterface)#getForegroundBasicColor ())))
         end [@@warning "-7-20"]
     
 
@@ -113,14 +113,14 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         let anyChanged : bool ref = ref (false) in ();
         for index = ((selectedRTSLayersList#size ()) - 1) downto 0 do
             let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (selectedRTSLayersList#get (index))) :> RTSLayer.rTSLayer)) in ();
-            if (!rtsLayer#isUpgradeable ()) then begin
+            if ((!rtsLayer)#isUpgradeable ()) then begin
                 let capital : Capital.capital ref = ref (((rtsPlayerLayerInterface#getCapital ()) :> Capital.capital)) in ();
-                let upgradeCost : int ref = ref ((!rtsLayer#getUpgradeCost ())) in ();
-                if (!upgradeCost <= (!capital#getTotalMoney ())) then begin
+                let upgradeCost : int ref = ref (((!rtsLayer)#getUpgradeCost ())) in ();
+                if (!upgradeCost <= ((!capital)#getTotalMoney ())) then begin
                     anyChanged := true;
                     ignore (rtsPlayerLayerInterface#add ((UpgradeSound.getInstance ())));
-                    ignore (!rtsLayer#upgrade ());
-                    ignore (!capital#removeMoney (!upgradeCost));
+                    ignore ((!rtsLayer)#upgrade ());
+                    ignore ((!capital)#removeMoney (!upgradeCost));
                     if (not (rtsPlayerLayerInterface#implmentsArtificialIntelligenceCompositeInterface ())) then begin
                         ignore ((GameNotificationEventHandler.getInstance ())#fireEvent (upgradeGameNotificationEvent))
                     end
@@ -134,7 +134,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         done;
         if !anyChanged then begin
             let rtsPlayerGameInput : Obj.t ref = ref ((Obj.repr ((Obj.magic (rtsPlayerLayerInterface#getPlayerGameInput ()))))) in ();
-            ignore ((Obj.magic !rtsPlayerGameInput)#updatePaintable ())
+            ignore ((Obj.magic (!rtsPlayerGameInput))#updatePaintable ())
         end
         end [@@warning "-7"]
     
@@ -145,13 +145,13 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         let index : int ref = ref ((selectedRTSLayersList#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (selectedRTSLayersList#get (!index))) :> RTSLayer.rTSLayer)) in ();
-            if (!rtsLayer#isDowngradeable ()) then begin
+            if ((!rtsLayer)#isDowngradeable ()) then begin
                 anyChanged := true;
                 ignore (rtsPlayerLayerInterface#add ((DowngradeSound.getInstance ())));
-                let downgradeCost : int ref = ref ((!rtsLayer#getDowngradeCost ())) in ();
-                ignore (!rtsLayer#downgrade ());
+                let downgradeCost : int ref = ref (((!rtsLayer)#getDowngradeCost ())) in ();
+                ignore ((!rtsLayer)#downgrade ());
                 let capital : Capital.capital ref = ref (((rtsPlayerLayerInterface#getCapital ()) :> Capital.capital)) in ();
-                ignore (!capital#addMoney (!downgradeCost));
+                ignore ((!capital)#addMoney (!downgradeCost));
                 if (not (rtsPlayerLayerInterface#implmentsArtificialIntelligenceCompositeInterface ())) then begin
                     ignore ((GameNotificationEventHandler.getInstance ())#fireEvent (downgradeGameNotificationEvent))
                 end
@@ -159,7 +159,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         done;
         if !anyChanged then begin
             let rtsPlayerGameInput : Obj.t ref = ref ((Obj.repr ((Obj.magic (rtsPlayerLayerInterface#getPlayerGameInput ()))))) in ();
-            ignore ((Obj.magic !rtsPlayerGameInput)#updatePaintable ())
+            ignore ((Obj.magic (!rtsPlayerGameInput))#updatePaintable ())
         end
         end [@@warning "-7"]
     
@@ -187,7 +187,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
             let key : int ref = ref (0) in ();
             for index = 0 to !size - 1 do
                 let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic (list#get (index))) :> GameKeyEvent.gameKeyEvent)) in ();
-                key := (!gameKeyEvent#getKey ());
+                key := ((!gameKeyEvent)#getKey ());
                 (self#processInputKey (!key))
             done;
             if isSingleKeyProcessing then begin
@@ -195,7 +195,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
             end else begin
                 ignore (self#update ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#pROCESS_INPUT, e))
         end)
         end [@@warning "-7-20"]
@@ -227,11 +227,11 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         let selectedLayer = Obj.repr selectedLayer in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Selected Layer: "));
+        ignore ((!stringBuffer)#append ("Selected Layer: "));
         if ((Obj.magic selectedLayer) != (Obj.magic 0)) then begin
-            ignore (!stringBuffer#append (((Obj.magic selectedLayer)#getName ())))
+            ignore ((!stringBuffer)#append (((Obj.magic selectedLayer)#getName ())))
         end;
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "setSelectedRTSLayer"));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "setSelectedRTSLayer"));
         paintSelectedRTSLayersList <- ((BasicArrayListUtil.getInstance ())#getImmutableInstance ());
         ignore (selectRTSLayerVisitorInterface#visit ((Obj.magic selectedLayer)));
         (self#deselectAll ());
@@ -264,12 +264,12 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
     method selectAllPreselected () : unit =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Select all Preselected: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr preSelectedRTSLayersList))));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "selectAllPreselected"));
+        ignore ((!stringBuffer)#append ("Select all Preselected: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr preSelectedRTSLayersList))));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "selectAllPreselected"));
         for index = ((preSelectedRTSLayersList#size ()) - 1) downto 0 do
             let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (preSelectedRTSLayersList#get (index))) :> RTSLayer.rTSLayer)) in ();
-            ignore (!rtsLayer#select ())
+            ignore ((!rtsLayer)#select ())
         done
         end [@@warning "-7"]
     
@@ -277,12 +277,12 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
     method deselectAllPreselected () : unit =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Deselect all Preselected: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr preSelectedRTSLayersList))));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "deselectAllPreselected"));
+        ignore ((!stringBuffer)#append ("Deselect all Preselected: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr preSelectedRTSLayersList))));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "deselectAllPreselected"));
         for index = ((preSelectedRTSLayersList#size ()) - 1) downto 0 do
             let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (preSelectedRTSLayersList#get (index))) :> RTSLayer.rTSLayer)) in ();
-            ignore (!rtsLayer#deselect ())
+            ignore ((!rtsLayer)#deselect ())
         done;
         ignore (preSelectedRTSLayersList#clear ())
         end [@@warning "-7"]
@@ -292,7 +292,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         begin
         for index = ((selectedRTSLayersList#size ()) - 1) downto 0 do
             let rtsLayer : RTSLayer.rTSLayer ref = ref (((Obj.magic (selectedRTSLayersList#get (index))) :> RTSLayer.rTSLayer)) in ();
-            ignore (!rtsLayer#deselect ())
+            ignore ((!rtsLayer)#deselect ())
         done
         end [@@warning "-7"]
     
@@ -340,9 +340,9 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         selectRTSLayerVisitorInterface <- (selectRTSLayerVisitorFactoryInterface#create ((Obj.magic self)));
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
-        upgradeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#uPGRADE, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE));
-        downgradeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#dOWNGRADE, (!smallIntegerSingletonFactory#getAt (2)), !basicColorFactory#pINK, (BooleanFactory.getInstance ())#fALSE))
+        upgradeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#uPGRADE, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE));
+        noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE));
+        downgradeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#dOWNGRADE, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE))
       end
   end
 let () = java_register_constructor "SelectedRTSLayersPlayerGameInput" (fun arguments -> Obj.repr (new selectedRTSLayersPlayerGameInput (Obj.obj arguments)))

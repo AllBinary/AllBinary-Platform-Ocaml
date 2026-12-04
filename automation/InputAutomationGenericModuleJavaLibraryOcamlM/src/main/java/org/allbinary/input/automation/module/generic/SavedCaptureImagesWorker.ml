@@ -87,16 +87,16 @@ class savedCaptureImagesWorker ((savedCaptureGenericProfileDataWorkerType_arg : 
             (self#setRunning (true));
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             while (self#isRunning ()) do
-                ignore (!timeHelper#setStartTimeTNT ());
+                ignore ((!timeHelper)#setStartTimeTNT ());
                 let frame : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (!index))))) in ();
                 let filePathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!filePathStringBuffer#append ((savedCaptureGenericProfileDataWorkerType#getPath ())));
-                ignore (!filePathStringBuffer#append ((LongUtil.fillIn ((string_of_int !frame)))));
-                ignore (!filePathStringBuffer#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
-                let filePath : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer))) in ();
+                ignore ((!filePathStringBuffer)#append ((savedCaptureGenericProfileDataWorkerType#getPath ())));
+                ignore ((!filePathStringBuffer)#append ((LongUtil.fillIn ((string_of_int (!frame))))));
+                ignore ((!filePathStringBuffer)#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
+                let filePath : string ref = ref ((java_string_of (Obj.repr (!filePathStringBuffer)))) in ();
                 ignore ((Obj.magic logUtil)#putF (("Loading Image File Path: " ^ !filePath), (Obj.magic self), commonStrings#rUN));
                 let file : java_file ref = ref (((new java_file (Obj.repr (!filePath))) :> java_file)) in ();
-                if (!file#isFile ()) then begin
+                if ((!file)#isFile ()) then begin
                     let bufferedImage : Obj.t ref = ref ((Obj.repr (ImageIO.read (!file)))) in ();
                     index := !index + 1;
                     ignore ((CapturedBufferedImagesCacheSingleton.getInstance ())#add ((new BufferedImageFrameCacheable.bufferedImageFrameCacheable ((Obj.magic !bufferedImage), !frame))));
@@ -105,11 +105,11 @@ class savedCaptureImagesWorker ((savedCaptureGenericProfileDataWorkerType_arg : 
                 end else begin
                     ignore ((Obj.magic logUtil)#putF (("Could Not Load File: " ^ !filePath), (Obj.magic self), commonStrings#rUN))
                 end;
-                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr ((!timeHelper#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
+                ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#eLAPSED ^ java_string_of (Obj.repr (((!timeHelper)#getElapsedTNT ())))), (Obj.magic self), commonStrings#rUN));
                 (self#setRunning (false))
             done;
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end [@@warning "-7"]

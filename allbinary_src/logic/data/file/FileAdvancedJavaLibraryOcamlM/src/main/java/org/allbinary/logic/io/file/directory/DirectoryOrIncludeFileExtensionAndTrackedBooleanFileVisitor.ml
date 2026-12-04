@@ -24,9 +24,10 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterStringBasicArrayList : BasicArrayList.basicArrayList)) =
+let jskip_directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor : bool ref = ref false
+class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterStringBasicArrayList_arg : BasicArrayList.basicArrayList)) =
   object
-    inherit IncludeFileExtensionsBooleanFileVisitor.includeFileExtensionsBooleanFileVisitor (filterStringBasicArrayList) as super
+    inherit IncludeFileExtensionsBooleanFileVisitor.includeFileExtensionsBooleanFileVisitor (filterStringBasicArrayList_arg) as super
     val mutable trackedStrings : TrackedStrings.trackedStrings = (Obj.magic 0)
     method trackedStrings = trackedStrings
     method set_trackedStrings value' = trackedStrings <- value'
@@ -77,8 +78,8 @@ class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterString
         begin
         let filePath : string ref = ref (((Obj.magic file)#getPath ())) in ();
         if (super#visit_j2 ((Obj.magic file), fileNameString)) then begin
-            if (not ((((java_string_contains !filePath (trackedStrings#aPPLICATION)) || (java_string_contains !filePath (trackedStrings#aPP))) || (java_string_contains !filePath (trackedStrings#hTML_TEMP))))) then begin
-                if (not (((java_string_contains !filePath (trackedStrings#tARGET_PATH_WINDOWS)) || (java_string_contains !filePath (trackedStrings#tARGET_PATH_UNIX))))) then begin
+            if (not ((((java_string_contains (!filePath) (trackedStrings#aPPLICATION)) || (java_string_contains (!filePath) (trackedStrings#aPP))) || (java_string_contains (!filePath) (trackedStrings#hTML_TEMP))))) then begin
+                if (not (((java_string_contains (!filePath) (trackedStrings#tARGET_PATH_WINDOWS)) || (java_string_contains (!filePath) (trackedStrings#tARGET_PATH_UNIX))))) then begin
                     if (gitProcessHelper#isTracked ((Obj.magic file))) then begin
                         raise (Java_return (Obj.repr (true)))
                     end else begin
@@ -101,8 +102,8 @@ class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterString
         begin
         let filePath : string ref = ref (((Obj.magic file)#getPath ())) in ();
         if (super#visit_j2 ((Obj.magic file), fileNameString)) then begin
-            if (not ((((java_string_contains !filePath (trackedStrings#aPPLICATION)) || (java_string_contains !filePath (trackedStrings#aPP))) || (java_string_contains !filePath (trackedStrings#hTML_TEMP))))) then begin
-                if (not (((java_string_contains !filePath (trackedStrings#tARGET_PATH_WINDOWS)) || (java_string_contains !filePath (trackedStrings#tARGET_PATH_UNIX))))) then begin
+            if (not ((((java_string_contains (!filePath) (trackedStrings#aPPLICATION)) || (java_string_contains (!filePath) (trackedStrings#aPP))) || (java_string_contains (!filePath) (trackedStrings#hTML_TEMP))))) then begin
+                if (not (((java_string_contains (!filePath) (trackedStrings#tARGET_PATH_WINDOWS)) || (java_string_contains (!filePath) (trackedStrings#tARGET_PATH_UNIX))))) then begin
                     if (gitProcessHelper#isTracked ((Obj.magic file))) then begin
                         raise (Java_return (Obj.repr (true)))
                     end else begin
@@ -121,24 +122,39 @@ class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterString
 
     initializer
       begin
+        let jskip = !jskip_directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor in jskip_directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor := false;
         trackedStrings <- ((TrackedStrings.getInstance ()) :> TrackedStrings.trackedStrings);
         gitProcessHelper <- ((GitProcessHelper.getInstance ()) :> GitProcessHelper.gitProcessHelper);
         ();
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         includesString <- (Obj.magic 0)
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_2 (jself : Obj.t) ((filterStringBasicArrayList_arg : BasicArrayList.basicArrayList), (includesString_arg : string)) : unit =
+  let self : directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        self#set_includesString (includesString_arg);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor" (fun arguments -> Obj.repr (new directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (Obj.obj arguments)))
+let new_directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_2 ((filterStringBasicArrayList_arg : BasicArrayList.basicArrayList), (includesString_arg : string)) =
+  jskip_directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor := true;
+  let self = new directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((Obj.magic filterStringBasicArrayList_arg)) in
+        (* super(...) is the inherit clause *) ();
+        self#set_includesString (includesString_arg);
+  self [@@warning "-26-27"]
+let () = java_register_constructor "DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor:2" (fun arguments -> Obj.repr (new_directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_2 (Obj.obj arguments)))
 
 let main ((_args : string array)) : unit =
         begin
         let commonFileStrings : CommonDataFileStrings.commonDataFileStrings ref = ref (((CommonDataFileStrings.getInstance ()) :> CommonDataFileStrings.commonDataFileStrings)) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!list#add (!commonFileStrings#jAVA));
+        ignore ((!list)#add ((!commonFileStrings)#jAVA));
         let filePath : string ref = ref ("G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java") in ();
-        let result : bool ref = ref (((new directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (!list))#visit ((Obj.magic (java_call_static "AbFile.createAbFileFromRawPath" (Obj.repr (!filePath))))))) in ();
+        let result : bool ref = ref (((new directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (!list))#visit_j1 ((Obj.magic (java_call_static "AbFile.createAbFileFromRawPath" (Obj.repr (!filePath))))))) in ();
         (print_endline (java_string_of (Obj.repr (((!filePath ^ " is Tracked: ") ^ java_string_of (Obj.repr (!result)))))))
         end
 let () = java_register_static "DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

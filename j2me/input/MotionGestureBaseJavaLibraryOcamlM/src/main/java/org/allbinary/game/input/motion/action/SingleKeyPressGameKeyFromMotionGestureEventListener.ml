@@ -46,11 +46,11 @@ class singleKeyPressGameKeyFromMotionGestureEventListener () =
         begin
         (try
             let gameKeyCompleteMotionGestureInputEvent : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic completeMotionGestureInputEvent)))) in ();
-            let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref ((((Obj.magic !gameKeyCompleteMotionGestureInputEvent)#getGameKeyEvent ()) :> GameKeyEvent.gameKeyEvent)) in ();
+            let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref ((((Obj.magic (!gameKeyCompleteMotionGestureInputEvent))#getGameKeyEvent ()) :> GameKeyEvent.gameKeyEvent)) in ();
             ignore ((PressGameKeyEventHandler.getInstance ())#fireEvent (!gameKeyEvent))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "onCompleteMotionGestureInputEvent", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "onCompleteMotionGestureInputEvent", e))
         end)
         end [@@warning "-7-20"]
 

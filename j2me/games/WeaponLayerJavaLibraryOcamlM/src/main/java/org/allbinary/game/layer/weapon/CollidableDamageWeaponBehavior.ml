@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior *)
 (* import org.allbinary.layer.AllBinaryLayer *)
 
-class collidableDamageWeaponBehavior ((collidable : bool)) =
+class collidableDamageWeaponBehavior ((collidable_arg : bool)) =
   object (self)
-    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable) as super
+    inherit CollidableDestroyableDamageableBehavior.collidableDestroyableDamageableBehavior (collidable_arg) as super
     val mutable collided : bool = false
     method collided = collided
     method set_collided value' = collided <- value'
@@ -78,7 +78,7 @@ class collidableDamageWeaponBehavior ((collidable : bool)) =
         begin
         if (collisionHelper#isCollidable ((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)))) then begin
             let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)) :> AllBinaryLayer.allBinaryLayer)) in ();
-            if ((Obj.repr ((Obj.magic ownerLayer)#getGroupInterface ()).(0)) != (Obj.repr (!layerInterface#getGroupInterface ()).(0))) then begin
+            if ((Obj.repr ((Obj.magic ownerLayer)#getGroupInterface ()).(0)) != (Obj.repr ((!layerInterface)#getGroupInterface ()).(0))) then begin
                 if ((self#layerCollisionUtil)#isCollision ((Obj.magic ownerLayer), !layerInterface)) then begin
                     raise (Java_return (Obj.repr (true)))
                 end

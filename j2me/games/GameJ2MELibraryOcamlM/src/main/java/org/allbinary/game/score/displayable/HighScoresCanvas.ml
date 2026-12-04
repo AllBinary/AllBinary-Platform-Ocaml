@@ -48,9 +48,9 @@ open Allbinary_java [@@warning "-33"]
 let nAME : string = "HighScoresCanvas"
 let get_nAME () = nAME
 let () = java_register_static "HighScoresCanvas.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
-class highScoresCanvas (commandListener, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (gameInfo_arg : GameInfo.gameInfo), (paintable_arg : HighScoresPaintable.highScoresPaintable), (highScoresFactoryInterface_arg : HighScoresFactoryInterface.highScoresFactoryInterface), highScoresCanvasInputProcessorFactoryInterface) =
+class highScoresCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (gameInfo_arg : GameInfo.gameInfo), (paintable_arg : HighScoresPaintable.highScoresPaintable), (highScoresFactoryInterface_arg : HighScoresFactoryInterface.highScoresFactoryInterface), highScoresCanvasInputProcessorFactoryInterface) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (commandListener, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
+    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
     val mutable paintable : Paintable.paintable = (Obj.magic 0)
     method paintable = paintable
     method set_paintable value' = paintable <- value'
@@ -127,7 +127,7 @@ class highScoresCanvas (commandListener, (allBinaryGameLayerManager : AllBinaryG
         begin
         (try
             ignore (highScoresFactoryInterface#fetchHighScores ((self#getGameInfo ()), (Obj.magic self)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#uPDATE, e))
         end)
         end [@@warning "-7"]
@@ -151,7 +151,7 @@ class highScoresCanvas (commandListener, (allBinaryGameLayerManager : AllBinaryG
             ignore (highScoresHelper#setHighScoresArray ((Obj.magic highScoresArray)));
             (self#updateCommand ((Obj.magic currentCommand)));
             (self#setPaintable ((self#getHighScoresPaintable ())))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#uPDATE, e))
         end)
         end [@@warning "-7-20"]
@@ -166,17 +166,17 @@ class highScoresCanvas (commandListener, (allBinaryGameLayerManager : AllBinaryG
             let index : int ref = ref ((highScoreCommandsFactory#getIndex ((Obj.magic command)))) in ();
             let nextIndex : int ref = ref ((!index + 1)) in ();
             let highScoresArray : Obj.t ref = ref ((Obj.repr (highScoresHelper#getHighScoresArray ()))) in ();
-            if (!nextIndex >= (Array.length (Obj.magic !highScoresArray))) then begin
+            if (!nextIndex >= (Array.length (Obj.magic (!highScoresArray)))) then begin
                 nextIndex := 0
             end;
-            if ((Array.length (Obj.magic !highScoresArray)) > 0) then begin
+            if ((Array.length (Obj.magic (!highScoresArray))) > 0) then begin
                 ignore ((self#getHighScoresPaintable ())#setHighScores ((Obj.magic !highScoresArray).(!index)))
             end else begin
                 ignore ((self#getHighScoresPaintable ())#setHighScores ((NullHighScoresSingletonFactory.getInstance ())))
             end;
             if (!index <> !nextIndex) then begin
                 ignore (self#removeAllCommands ());
-                ignore (self#addCommand (!gameCommandsFactory#cLOSE_AND_SHOW_GAME_CANVAS));
+                ignore (self#addCommand ((!gameCommandsFactory)#cLOSE_AND_SHOW_GAME_CANVAS));
                 ignore (self#addCommand (highScoreCommandsFactory#hIGH_SCORE_COMMANDS.(!nextIndex)))
             end
         end;

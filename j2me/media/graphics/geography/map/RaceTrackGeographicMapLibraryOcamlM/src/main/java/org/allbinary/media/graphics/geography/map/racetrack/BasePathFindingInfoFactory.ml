@@ -41,7 +41,7 @@ class basePathFindingInfoFactory () =
         let pathFindingInfo_arg = Obj.repr pathFindingInfo_arg in
         begin
         (* Java nested class RaceTrackGeographicMapCellPositionFactoryInitVisitor: move it to its own module *) ();
-        ignore (((Obj.magic geographicMapInterface_arg)#getGeographicMapCellPositionFactory ())#visit ((new RaceTrackGeographicMapCellPositionFactoryInitVisitor.raceTrackGeographicMapCellPositionFactoryInitVisitor ((Obj.magic self), (Obj.magic geographicMapInterface_arg), (Obj.magic pathFindingInfo_arg), mapArray_arg))))
+        ignore (((Obj.magic geographicMapInterface_arg)#getGeographicMapCellPositionFactory ())#visit ((new RaceTrackGeographicMapCellPositionFactoryInitVisitor.raceTrackGeographicMapCellPositionFactoryInitVisitor [] ((Obj.magic self), (Obj.magic geographicMapInterface_arg), (Obj.magic pathFindingInfo_arg), mapArray_arg))))
         end [@@warning "-20"]
     
 

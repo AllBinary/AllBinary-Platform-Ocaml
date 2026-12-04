@@ -44,8 +44,8 @@ class gestureOnlyMotionRecognizer () =
     method processStartMotionEvent ((x : int), (y : int), (deviceId : int), (modifiers : int)) : unit =
         begin
         let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
-        ignore (!point#setX (x));
-        ignore (!point#setY (y));
+        ignore ((!point)#setX (x));
+        ignore ((!point)#setY (y));
         ignore (motionGestureRecognizer#processPressedMotionEvent (!point, deviceId, modifiers))
         end [@@warning "-7"]
     
@@ -53,8 +53,8 @@ class gestureOnlyMotionRecognizer () =
     method processEndMotionEvent ((x : int), (y : int), (deviceId : int), (modifiers : int)) : unit =
         begin
         let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
-        ignore (!point#setX (x));
-        ignore (!point#setY (y));
+        ignore ((!point)#setX (x));
+        ignore ((!point)#setY (y));
         ignore (motionGestureRecognizer#processReleasedMotionEvent (!point, deviceId, modifiers))
         end [@@warning "-7"]
     
@@ -62,8 +62,8 @@ class gestureOnlyMotionRecognizer () =
     method processDraggedMotionEvent ((x : int), (y : int), (deviceId : int), (modifiers : int)) : unit =
         begin
         let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
-        ignore (!point#setX (x));
-        ignore (!point#setY (y));
+        ignore ((!point)#setX (x));
+        ignore ((!point)#setY (y));
         ignore (motionGestureRecognizer#processDraggedMotionEvent (!point, deviceId, modifiers))
         end [@@warning "-7"]
 

@@ -27,7 +27,7 @@ class bufferedImageUtil2 () =
             rows := !rows + 1
         end;
         let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create ((((Obj.magic bufferedImageArray).(0)#getWidth ((Obj.magic 0))) * !columns), (((Obj.magic bufferedImageArray).(0)#getHeight ((Obj.magic 0))) * !rows))))) in ();
-        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !bufferedImage)#createGraphics ()))) in ();
+        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic (!bufferedImage))#createGraphics ()))) in ();
         let columnIndex : int ref = ref (0) in ();
         let rowIndex : int ref = ref (0) in ();
         for index = 0 to (Array.length (Obj.magic bufferedImageArray)) - 1 do
@@ -35,10 +35,10 @@ class bufferedImageUtil2 () =
                 rowIndex := !rowIndex + 1;
                 columnIndex := 0
             end;
-            ignore ((Obj.magic !g)#drawImage ((Obj.magic bufferedImageArray).(index), (((Obj.magic bufferedImageArray).(index)#getWidth ((Obj.magic 0))) * !columnIndex), (((Obj.magic bufferedImageArray).(index)#getHeight ((Obj.magic 0))) * !rowIndex), ((Obj.magic bufferedImageArray).(index)#getWidth ((Obj.magic 0))), ((Obj.magic bufferedImageArray).(index)#getHeight ((Obj.magic 0))), (Obj.magic 0)));
+            ignore ((Obj.magic (!g))#drawImage ((Obj.magic bufferedImageArray).(index), (((Obj.magic bufferedImageArray).(index)#getWidth ((Obj.magic 0))) * !columnIndex), (((Obj.magic bufferedImageArray).(index)#getHeight ((Obj.magic 0))) * !rowIndex), ((Obj.magic bufferedImageArray).(index)#getWidth ((Obj.magic 0))), ((Obj.magic bufferedImageArray).(index)#getHeight ((Obj.magic 0))), (Obj.magic 0)));
             columnIndex := !columnIndex + 1
         done;
-        ignore ((Obj.magic !g)#dispose ());
+        ignore ((Obj.magic (!g))#dispose ());
         (Obj.magic ((Obj.magic !bufferedImage)))
         end [@@warning "-20"]
 

@@ -52,24 +52,24 @@ class transformInfoPropertiesDocument ((filePath : string)) =
         (try
             let transformInfoPropertiesHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             let transformInfosNode : Obj.t ref = ref ((Obj.repr (((Obj.magic document)#getElementsByTagName ((TransformInfosData.getInstance ())#nAME))#item (0)))) in ();
-            let transformInfosChildNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !transformInfosNode)#getChildNodes ()))) in ();
+            let transformInfosChildNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!transformInfosNode))#getChildNodes ()))) in ();
             let transformInfoNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((TransformInfoData.getInstance ())#nAME, (Obj.magic !transformInfosChildNodeList))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Size: " ^ java_string_of (Obj.repr ((!transformInfoNodeVector#size ())))), (Obj.magic self), "toTransformInfoPropertiesHashMap()"))
+                ignore ((Obj.magic logUtil)#putF (("Size: " ^ java_string_of (Obj.repr (((!transformInfoNodeVector)#size ())))), (Obj.magic self), "toTransformInfoPropertiesHashMap()"))
             end;
-            let size : int ref = ref ((!transformInfoNodeVector#size ())) in ();
+            let size : int ref = ref (((!transformInfoNodeVector)#size ())) in ();
             let node : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let transformInfoProperties : TransformInfoProperties.transformInfoProperties ref = ref (((Obj.magic 0) :> TransformInfoProperties.transformInfoProperties)) in ();
             for index = 0 to !size - 1 do
-                node := Obj.repr ((Obj.magic (!transformInfoNodeVector#get (index))));
+                node := Obj.repr ((Obj.magic ((!transformInfoNodeVector)#get (index))));
                 transformInfoProperties := ((TransformInfoPropertiesFactory.getInstance ())#getInstance ((Obj.magic !node)));
-                ignore (!transformInfoPropertiesHashMap#put ((!transformInfoProperties#getName ()), !transformInfoProperties))
+                ignore ((!transformInfoPropertiesHashMap)#put (((!transformInfoProperties)#getName ()), !transformInfoProperties))
             done;
             (!transformInfoPropertiesHashMap :> java_hash_map)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "toTransformInfoPropertiesHashMap()", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "toTransformInfoPropertiesHashMap()", e))
             end;
             ((Obj.magic 0) :> java_hash_map)
         end)

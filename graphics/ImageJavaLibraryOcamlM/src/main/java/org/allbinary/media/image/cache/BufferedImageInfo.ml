@@ -73,14 +73,14 @@ class bufferedImageInfo ((width_arg : int), (height_arg : int), (type__arg : int
         begin
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("BufferedImageInfo -"));
-        ignore (!stringBuffer#append (!commonLabels#wIDTH_LABEL));
-        ignore (!stringBuffer#appendint ((self#getWidth ())));
-        ignore (!stringBuffer#append (!commonLabels#hEIGHT_LABEL));
-        ignore (!stringBuffer#appendint ((self#getHeight ())));
-        ignore (!stringBuffer#append (" Type: "));
-        ignore (!stringBuffer#appendint ((self#getType ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("BufferedImageInfo -"));
+        ignore ((!stringBuffer)#append ((!commonLabels)#wIDTH_LABEL));
+        ignore ((!stringBuffer)#appendint ((self#getWidth ())));
+        ignore ((!stringBuffer)#append ((!commonLabels)#hEIGHT_LABEL));
+        ignore ((!stringBuffer)#appendint ((self#getHeight ())));
+        ignore ((!stringBuffer)#append (" Type: "));
+        ignore ((!stringBuffer)#appendint ((self#getType ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

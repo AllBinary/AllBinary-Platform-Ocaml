@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface *)
 
-class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFrontInterface), (propertiesHashMap : java_hash_map), pageContext) =
+class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFrontInterface), (propertiesHashMap_arg : java_hash_map), pageContext_arg) =
   object
-    inherit AbContext.abContext (propertiesHashMap, pageContext) as super
+    inherit AbContext.abContext (propertiesHashMap_arg, pageContext_arg) as super
     val mutable storeFrontInterface : StoreFrontInterface.storeFrontInterface = (Obj.magic 0)
     method storeFrontInterface = storeFrontInterface
     method set_storeFrontInterface value' = storeFrontInterface <- value'

@@ -35,6 +35,7 @@ open Allbinary_java [@@warning "-33"]
 let nAME : string = "None"
 let get_nAME () = nAME
 let () = java_register_static "TitleView.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let jskip_titleView : bool ref = ref false
 class titleView () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -69,7 +70,7 @@ class titleView () =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((TitleData.getInstance ())#tEXT, (self#getTitle ())));
+        ignore ((!hashMap)#put ((TitleData.getInstance ())#tEXT, (self#getTitle ())));
         (!hashMap :> java_hash_map)
         end
     
@@ -79,26 +80,48 @@ class titleView () =
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("TitleView HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toXmlNode()"))
+            ignore ((Obj.magic logUtil)#putF (("TitleView HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toXmlNode()"))
         end;
         (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (TitleData.getInstance ())#nAME, !hashMap))))
         end [@@warning "-20"]
 
     initializer
       begin
+        let jskip = !jskip_titleView in jskip_titleView := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         ();
+        if not jskip then begin ();
         title <- nAME
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_titleView_1_Node (jself : Obj.t) (node) : unit =
+  let self : titleView = Obj.magic jself in
+        let titleTextNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#tEXT, (node#getChildNodes ()))))) in ();
+        let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!titleTextNode))#getChildNodes ()))))) in ();
+        self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
+        if ((StringValidationUtil.getInstance ())#isEmpty (self#title)) then begin
+            self#set_title (nAME)
+        end;
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (("Title: " ^ java_string_of (Obj.repr ((self#getTitle ())))), (Obj.magic self), "Consructor()"))
+        end;
+  ignore self [@@warning "-26-27-32"]
+let jinit_titleView_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : titleView = Obj.magic jself in
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            ignore ((Obj.magic self#logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr hashMap))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
+        end;
+        (self#getFormData (hashMap));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "TitleView" (fun arguments -> Obj.repr (new titleView (Obj.obj arguments)))
 let new_titleView_1_Node (node) =
   let self = new titleView () in
         let titleTextNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#tEXT, (node#getChildNodes ()))))) in ();
-        let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic !titleTextNode)#getChildNodes ()))))) in ();
+        let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!titleTextNode))#getChildNodes ()))))) in ();
         self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
         if ((StringValidationUtil.getInstance ())#isEmpty (self#title)) then begin
             self#set_title (nAME)

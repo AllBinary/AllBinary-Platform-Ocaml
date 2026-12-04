@@ -61,14 +61,14 @@ class multipartRequestParamForwardHelper (parentHelperTag, (page_arg : string), 
             if (self#shouldForward ()) then begin
                 let params : string ref = ref ((self#getParams ())) in ();
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append (page));
-                ignore (!stringBuffer#append (!params));
-                ignore ((Obj.magic pageContext)#forward ((java_string_of (Obj.repr !stringBuffer))))
+                ignore ((!stringBuffer)#append (page));
+                ignore ((!stringBuffer)#append (!params));
+                ignore ((Obj.magic pageContext)#forward ((java_string_of (Obj.repr (!stringBuffer)))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "forward()", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "forward()", e))
             end
         end)
         end
@@ -77,25 +77,25 @@ class multipartRequestParamForwardHelper (parentHelperTag, (page_arg : string), 
     method getParams () : string =
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        let aMP : string ref = ref (!commonSeps#aMPERSAND) in ();
-        let qUESTION : string ref = ref (!commonSeps#qUESTION) in ();
-        let eQUALS : string ref = ref (!commonSeps#eQUALS) in ();
+        let aMP : string ref = ref ((!commonSeps)#aMPERSAND) in ();
+        let qUESTION : string ref = ref ((!commonSeps)#qUESTION) in ();
+        let eQUALS : string ref = ref ((!commonSeps)#eQUALS) in ();
         let hashMap : java_hash_map ref = ref (((requestMapInterface#getRequestHashMap ()) :> java_hash_map)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let size : int ref = ref ((paramVector#size ())) in ();
         for index = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic (paramVector#get (index)))) in ();
-            let value : string ref = ref ((Obj.magic (!hashMap#get (!key)))) in ();
+            let value : string ref = ref ((Obj.magic ((!hashMap)#get (!key)))) in ();
             if (index <> 0) then begin
-                ignore (!stringBuffer#append (!aMP))
+                ignore ((!stringBuffer)#append (!aMP))
             end else begin
-                ignore (!stringBuffer#append (!qUESTION))
+                ignore ((!stringBuffer)#append (!qUESTION))
             end;
-            ignore (!stringBuffer#append (!key));
-            ignore (!stringBuffer#append (!eQUALS));
-            ignore (!stringBuffer#append (!value))
+            ignore ((!stringBuffer)#append (!key));
+            ignore ((!stringBuffer)#append (!eQUALS));
+            ignore ((!stringBuffer)#append (!value))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -103,7 +103,7 @@ class multipartRequestParamForwardHelper (parentHelperTag, (page_arg : string), 
         try
         begin
         let hashMap : java_hash_map ref = ref (((requestMapInterface#getRequestHashMap ()) :> java_hash_map)) in ();
-        let requestCommand : string ref = ref ((Obj.magic (!hashMap#get ((GLOBALS2.get_aDMINCOMMAND ()))))) in ();
+        let requestCommand : string ref = ref ((Obj.magic ((!hashMap)#get ((GLOBALS2.get_aDMINCOMMAND ()))))) in ();
         if (((StringValidationUtil.getInstance ())#isEmpty (command)) || (((not ((StringValidationUtil.getInstance ())#isEmpty (!requestCommand))) && ((String.compare command (!requestCommand)) == 0)))) then begin
             raise (Java_return (Obj.repr (true)))
         end;

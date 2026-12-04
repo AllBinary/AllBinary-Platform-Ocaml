@@ -48,16 +48,16 @@ class androidServicesUtil () =
         try
         begin
         let activityManager : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic resourceUtil)#getContext ())#getSystemService ((Context.get_aCTIVITY_SERVICE ())))))) in ();
-        let runningServicesList : Obj.t ref = ref ((Obj.repr ((Obj.magic !activityManager)#getRunningServices (sERVICE_LIMIT_MAX)))) in ();
+        let runningServicesList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!activityManager))#getRunningServices (sERVICE_LIMIT_MAX)))) in ();
         let runningServiceInfo : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let serviceComponent : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let serviceName : string ref = ref ("") in ();
-        let size : int ref = ref (((Obj.magic !runningServicesList)#size ())) in ();
+        let size : int ref = ref (((Obj.magic (!runningServicesList))#size ())) in ();
         for index = 0 to !size - 1 do
-            runningServiceInfo := Obj.repr (((Obj.magic !runningServicesList)#get (index)));
-            serviceComponent := Obj.repr ((Obj.magic !runningServiceInfo)#service);
-            serviceName := (java_string_of (Obj.repr (Obj.magic !serviceComponent)));
-            if ((java_string_index_of !serviceName (Obj.repr (name))) >= 0) then begin
+            runningServiceInfo := Obj.repr (((Obj.magic (!runningServicesList))#get (index)));
+            serviceComponent := Obj.repr ((Obj.magic (!runningServiceInfo))#service);
+            serviceName := (java_string_of (Obj.repr (Obj.magic (!serviceComponent))));
+            if ((java_string_index_of (!serviceName) (Obj.repr (name))) >= 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end
         done;

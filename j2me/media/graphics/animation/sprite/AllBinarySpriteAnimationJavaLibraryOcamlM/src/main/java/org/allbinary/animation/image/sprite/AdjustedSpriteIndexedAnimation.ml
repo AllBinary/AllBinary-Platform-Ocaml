@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.graphics.color.BasicColorUtil *)
 
-class adjustedSpriteIndexedAnimation (sprite, image, (basicColorArray : BasicColor.basicColor array), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class adjustedSpriteIndexedAnimation (sprite_arg, image_arg, (basicColorArray_arg : BasicColor.basicColor array), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit SpriteIndexedAnimation.spriteIndexedAnimation (sprite, image, basicColorArray, animationBehavior) as super
+    inherit SpriteIndexedAnimation.spriteIndexedAnimation (sprite_arg, image_arg, basicColorArray_arg, animationBehavior) as super
     val mutable dx : int = 0
     method dx = dx
     method set_dx value' = dx <- value'

@@ -86,7 +86,7 @@ class inputAutomationModuleConfiguration () =
             ignore ((Obj.magic logUtil)#putF (("Name: " ^ (self#getName ())), (Obj.magic self), commonStrings#iNIT));
             ignore ((Obj.magic logUtil)#putF (("ClassName: " ^ className), (Obj.magic self), commonStrings#iNIT));
             (self#setInputAutomationModuleInterface ((Obj.magic (((AbeFactory.getInstance ())#getInstance ())#getInstance ((Obj.magic abeClientInformation), (self#getClassName ()))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e));
             raise (Failure ("RuntimeException"))
         end)
@@ -99,7 +99,7 @@ class inputAutomationModuleConfiguration () =
             ignore ((Obj.magic logUtil)#putF (("Name: " ^ (self#getName ())), (Obj.magic self), commonStrings#iNIT));
             ignore ((Obj.magic logUtil)#putF (("ClassName: " ^ className), (Obj.magic self), commonStrings#iNIT));
             (self#setInputAutomationModuleInterface ((Obj.magic (((AbeFactory.getInstance ())#getInstance ())#getInstance ((Obj.magic abeClientInformation), (self#getClassName ()))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e));
             raise (Failure ("RuntimeException"))
         end)
@@ -111,7 +111,7 @@ class inputAutomationModuleConfiguration () =
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((InputAutomationModuleData.get_nAME ()))))) in ();
         let classNameNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createTextNode ((Obj.magic document), (DynamicObjectData.get_nAME ()), (self#getClassName ()))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !classNameNode)));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !classNameNode)));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
     
@@ -168,6 +168,21 @@ class inputAutomationModuleConfiguration () =
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_inputAutomationModuleConfiguration_2 (jself : Obj.t) ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), node) : unit =
+  let self : inputAutomationModuleConfiguration = Obj.magic jself in
+        (self#init_j2 (abeClientInformation, node));
+  ignore self [@@warning "-26-27"]
+let jinit_inputAutomationModuleConfiguration_3 (jself : Obj.t) ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (name_arg : string), (className_arg : string)) : unit =
+  let self : inputAutomationModuleConfiguration = Obj.magic jself in
+        (self#setName (name_arg));
+        (self#setClassName (className_arg));
+        (self#init_j1 (abeClientInformation));
+  ignore self [@@warning "-26-27"]
+let jinit_inputAutomationModuleConfiguration_1 (jself : Obj.t) ((inputAutomationModuleInterface_arg : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface)) : unit =
+  let self : inputAutomationModuleConfiguration = Obj.magic jself in
+        (self#setInputAutomationModuleInterface (inputAutomationModuleInterface_arg));
+        (self#setClassName ((java_get_class (Obj.repr self#inputAutomationModuleInterface))));
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "InputAutomationModuleConfiguration" (fun arguments -> Obj.repr (new inputAutomationModuleConfiguration (Obj.obj arguments)))
 let rec new_inputAutomationModuleConfiguration_2 ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), node) =
   let self = new inputAutomationModuleConfiguration () in

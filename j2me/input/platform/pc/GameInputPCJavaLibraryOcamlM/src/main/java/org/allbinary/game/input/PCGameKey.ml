@@ -25,7 +25,7 @@ let getString ((keyCode : int)) : string =
         begin
         let input : Input.input ref = ref ((((InputFactory.getInstance ())#getInstanceById (keyCode)) :> Input.input)) in ();
         if (!input != (Obj.magic 0)) then begin
-            raise (Java_return (Obj.repr ((!input#getName ()))))
+            raise (Java_return (Obj.repr (((!input)#getName ()))))
         end else begin
             raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
         end
@@ -33,9 +33,9 @@ let getString ((keyCode : int)) : string =
         with Java_return value -> Obj.obj value
 
 let () = java_register_static "PCGameKey.getString" (fun arguments -> Obj.repr (getString (Obj.obj arguments)))
-class pCGameKey ((keyCode : int), (name : string)) =
+class pCGameKey ((keyCode : int), (name_arg : string)) =
   object (self)
-    inherit Input.input (keyCode, name) as super
+    inherit Input.input (keyCode, name_arg) as super
     
     
 

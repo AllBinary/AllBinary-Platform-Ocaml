@@ -62,13 +62,13 @@ class storeFrontHelper ((hashMap : java_hash_map), _pageContext) =
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         if (!storeName <> (Obj.magic 0)) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName));
-            currentLocation <- ((new Replace.replace ((CommonSeps.getInstance ())#sPACE, "%20"))#all (((storeFrontInterface#getCurrentHostName ()) + (storeFrontInterface#getCurrentHostNamePath ()))));
-            currentHomeLocation <- ((new Replace.replace ((CommonSeps.getInstance ())#sPACE, "%20"))#all (((storeFrontInterface#getCurrentHomeHostName ()) + (storeFrontInterface#getCurrentHomeHostNamePath ()))))
+            currentLocation <- ((Replace.new_replace_2_String_String (Obj.magic ((CommonSeps.getInstance ())#sPACE, "%20")))#all (((storeFrontInterface#getCurrentHostName ()) + (storeFrontInterface#getCurrentHostNamePath ()))));
+            currentHomeLocation <- ((Replace.new_replace_2_String_String (Obj.magic ((CommonSeps.getInstance ())#sPACE, "%20")))#all (((storeFrontInterface#getCurrentHomeHostName ()) + (storeFrontInterface#getCurrentHomeHostNamePath ()))))
         end else begin
             let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
             storeFrontInterface <- ((new StoreFront.storeFront ()) :> StoreFrontInterface.storeFrontInterface);
-            currentLocation <- !stringUtil#eMPTY_STRING;
-            currentHomeLocation <- !stringUtil#eMPTY_STRING
+            currentLocation <- (!stringUtil)#eMPTY_STRING;
+            currentHomeLocation <- (!stringUtil)#eMPTY_STRING
         end
       end
   end

@@ -152,9 +152,9 @@ let () = java_register_static "AllBinaryGameCanvas.get_id" (fun _ -> Obj.repr (g
 let tYPE : int = 2
 let get_tYPE () = tYPE
 let () = java_register_static "AllBinaryGameCanvas.get_tYPE" (fun _ -> Obj.repr (get_tYPE ()))
-class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGameLayerManager.allBinaryGameLayerManager), (highScoresFactoryInterface_arg : HighScoresFactoryInterface.highScoresFactoryInterface), (gameInitializationInterfaceFactoryInterface_arg : BasicBuildGameInitializerFactory.basicBuildGameInitializerFactory), (buffered : bool)) =
+class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinaryGameLayerManager.allBinaryGameLayerManager), (highScoresFactoryInterface_arg : HighScoresFactoryInterface.highScoresFactoryInterface), (gameInitializationInterfaceFactoryInterface_arg : BasicBuildGameInitializerFactory.basicBuildGameInitializerFactory), (buffered : bool)) =
   object (self)
-    inherit RunnableCanvas.runnableCanvas (commandListener, (CanvasStrings.getInstance ())#eMPTY_CHILD_NAME_LIST, true) as super
+    inherit RunnableCanvas.runnableCanvas (commandListener_arg, (CanvasStrings.getInstance ())#eMPTY_CHILD_NAME_LIST, true) as super
     val mutable basicColorFactory : BasicColorFactory.basicColorFactory = (Obj.magic 0)
     method basicColorFactory = basicColorFactory
     method set_basicColorFactory value' = basicColorFactory <- value'
@@ -400,18 +400,18 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         (try
             let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ((self#commonStrings)#sTART))#append ((self#canvasStrings)#fD_WIDTH))#appendint ((MyFontProcessor.defaultCharWidth ((Obj.magic !font)))))#append ((self#canvasStrings)#fD_HEIGHT))#appendint (((Obj.magic !font)#getHeight ()))))), (Obj.magic self), (self#canvasStrings)#uPDATE_MEASUREMENT));
-            fontHeightP <- ((Obj.magic !font)#getHeight ());
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ((self#commonStrings)#sTART))#append ((self#canvasStrings)#fD_WIDTH))#appendint ((MyFontProcessor.defaultCharWidth ((Obj.magic !font)))))#append ((self#canvasStrings)#fD_HEIGHT))#appendint (((Obj.magic (!font))#getHeight ()))))), (Obj.magic self), (self#canvasStrings)#uPDATE_MEASUREMENT));
+            fontHeightP <- ((Obj.magic (!font))#getHeight ());
             ignore (myFormUtil#updateMeasurement ((Obj.magic graphics)));
             let popupMenuRectangle : Rectangle.rectangle ref = ref (((myFormUtil#getPopupMenuRectangle ()) :> Rectangle.rectangle)) in ();
             let basicPopupMenuPaintable : BasicPopupMenuPaintable.basicPopupMenuPaintable ref = ref ((((Obj.magic (self#getOpenMenuPaintable ()))) :> BasicPopupMenuPaintable.basicPopupMenuPaintable)) in ();
-            ignore (!basicPopupMenuPaintable#init (!popupMenuRectangle));
+            ignore ((!basicPopupMenuPaintable)#init (!popupMenuRectangle));
             if ((Obj.repr (self#getPopupMenuInputProcessor ())) != (Obj.repr (NoMenuInputProcessor.getInstance ()))) then begin
                 let popupMenuInputProcessor_arg : Obj.t ref = ref ((Obj.repr ((Obj.magic (self#getPopupMenuInputProcessor ()))))) in ();
-                ignore ((Obj.magic !popupMenuInputProcessor_arg)#init (!popupMenuRectangle))
+                ignore ((Obj.magic (!popupMenuInputProcessor_arg))#init (!popupMenuRectangle))
             end;
             myFontProcessor <- (MyFontProcessor.getInstance ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#canvasStrings)#oN_DISPLAY_CHANGE_EVENT, e))
         end)
         end [@@warning "-7-20"]
@@ -446,7 +446,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((self#commonStrings)#sTART))#append ((java_string_of (Obj.repr (DisplayInfoSingleton.getInstance ()))))))), (Obj.magic self), (self#canvasStrings)#uPDATE_MEASUREMENT));
             myFontProcessor <- updateMyFontProcessor;
             ignore ((Obj.magic menuBehavior)#onDisplayChangeEvent ((Obj.magic self), (Obj.magic displayChangeEvent)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#canvasStrings)#oN_DISPLAY_CHANGE_EVENT, e))
         end)
         end [@@warning "-7-20"]
@@ -483,7 +483,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         if ((Obj.repr popupMenuInputProcessor) == (Obj.repr (NoMenuInputProcessor.getInstance ()))) then begin
             let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
             let popupMenuRectangle : Rectangle.rectangle ref = ref (((myFormUtil#getPopupMenuRectangle ()) :> Rectangle.rectangle)) in ();
-            if (!features#isFeature (touchFeatureFactory#tOUCH_ENABLED)) then begin
+            if ((!features)#isFeature (touchFeatureFactory#tOUCH_ENABLED)) then begin
                 (self#setOpenMenuPaintable ((new BasicPopupMenuPaintable.basicPopupMenuPaintable (!popupMenuRectangle, (gameLayerManager#getBackgroundBasicColor ()), (gameLayerManager#getForegroundBasicColor ())))));
                 (self#setPopupMenuInputProcessor ((Obj.obj (java_new "PopupMenuInputProcessor" (Obj.repr (((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), (- 1), (Obj.magic self), !popupMenuRectangle))))))
             end
@@ -497,7 +497,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         (try
             ignore ((Obj.magic menuBehavior)#initMenu ((Obj.magic self)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "initMenu", e))
         end)
         end [@@warning "-7"]
@@ -508,13 +508,13 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         (self#closeMenu ());
         let formType : FormType.formType ref = ref ((((FormTypeFactory.getInstance ())#getFormType ()) :> FormType.formType)) in ();
         let gameLimitedCommandTextItemArrayFactory : GameLimitedCommandTextItemArrayFactory.gameLimitedCommandTextItemArrayFactory ref = ref (((GameLimitedCommandTextItemArrayFactory.getInstance ()) :> GameLimitedCommandTextItemArrayFactory.gameLimitedCommandTextItemArrayFactory)) in ();
-        let commandTextItemArrayFactory : CommandTextItemArrayFactory.commandTextItemArrayFactory ref = ref (((!gameLimitedCommandTextItemArrayFactory#getCommandTextItemArrayFactory ()) :> CommandTextItemArrayFactory.commandTextItemArrayFactory)) in ();
-        let items : Obj.t ref = ref ((Obj.repr (!commandTextItemArrayFactory#getInstance ((self#getCommandStack ()), (gameLayerManager#getBackgroundBasicColor ()), (gameLayerManager#getForegroundBasicColor ()))))) in ();
+        let commandTextItemArrayFactory : CommandTextItemArrayFactory.commandTextItemArrayFactory ref = ref ((((!gameLimitedCommandTextItemArrayFactory)#getCommandTextItemArrayFactory ()) :> CommandTextItemArrayFactory.commandTextItemArrayFactory)) in ();
+        let items : Obj.t ref = ref ((Obj.repr ((!commandTextItemArrayFactory)#getInstance ((self#getCommandStack ()), (gameLayerManager#getBackgroundBasicColor ()), (gameLayerManager#getForegroundBasicColor ()))))) in ();
         let rectangle : Rectangle.rectangle ref = ref (((formUtil#createFormRectangle ()) :> Rectangle.rectangle)) in ();
         (self#setMenuForm ((CommandCurrentSelectionFormFactory.getInstance ((StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic !items), !rectangle, !formType, 25, false, (gameLayerManager#getBackgroundBasicColor ()), (gameLayerManager#getForegroundBasicColor ())))));
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref (((self#getMenuForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (!features#isFeature (touchFeatureFactory#tOUCH_ENABLED)) then begin
+        if ((!features)#isFeature (touchFeatureFactory#tOUCH_ENABLED)) then begin
             mainMenuInputProcessor <- ((Obj.obj (java_new "PopupCommandFormInputProcessor" (Obj.repr (((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), (- 1), (Obj.magic self), !scrollSelectionForm, (Obj.magic (self#getPopupMenuInputProcessor ())))))) :> BasicMenuInputProcessor.basicMenuInputProcessor)
         end else begin
             ()
@@ -533,7 +533,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         (try
             ignore ((Obj.magic menuBehavior)#updateMenu ((Obj.magic self)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "initMenu", e))
         end)
         end [@@warning "-7"]
@@ -542,17 +542,17 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
     method updateMenu2 () : unit =
         begin
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref (((self#getMenuForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-        ignore (!scrollSelectionForm#deleteAll ());
+        ignore ((!scrollSelectionForm)#deleteAll ());
         let gameLimitedCommandTextItemArrayFactory : GameLimitedCommandTextItemArrayFactory.gameLimitedCommandTextItemArrayFactory ref = ref (((GameLimitedCommandTextItemArrayFactory.getInstance ()) :> GameLimitedCommandTextItemArrayFactory.gameLimitedCommandTextItemArrayFactory)) in ();
-        let commandTextItemArrayFactory : CommandTextItemArrayFactory.commandTextItemArrayFactory ref = ref (((!gameLimitedCommandTextItemArrayFactory#getCommandTextItemArrayFactory ()) :> CommandTextItemArrayFactory.commandTextItemArrayFactory)) in ();
-        let items : Obj.t ref = ref ((Obj.repr (!commandTextItemArrayFactory#getInstance ((self#getCommandStack ()), (gameLayerManager#getBackgroundBasicColor ()), (gameLayerManager#getForegroundBasicColor ()))))) in ();
-        let size : int ref = ref ((Array.length (Obj.magic !items))) in ();
+        let commandTextItemArrayFactory : CommandTextItemArrayFactory.commandTextItemArrayFactory ref = ref ((((!gameLimitedCommandTextItemArrayFactory)#getCommandTextItemArrayFactory ()) :> CommandTextItemArrayFactory.commandTextItemArrayFactory)) in ();
+        let items : Obj.t ref = ref ((Obj.repr ((!commandTextItemArrayFactory)#getInstance ((self#getCommandStack ()), (gameLayerManager#getBackgroundBasicColor ()), (gameLayerManager#getForegroundBasicColor ()))))) in ();
+        let size : int ref = ref ((Array.length (Obj.magic (!items)))) in ();
         for index = 0 to !size - 1 do
-            ignore (!scrollSelectionForm#append ((Obj.magic !items).(index)))
+            ignore ((!scrollSelectionForm)#append ((Obj.magic !items).(index)))
         done;
         let formType : FormType.formType ref = ref ((((FormTypeFactory.getInstance ())#getFormType ()) :> FormType.formType)) in ();
         let rectangle : Rectangle.rectangle ref = ref (((formUtil#createFormRectangle ()) :> Rectangle.rectangle)) in ();
-        ignore (!scrollSelectionForm#init (!rectangle, !formType))
+        ignore ((!scrollSelectionForm)#init (!rectangle, !formType))
         end [@@warning "-7"]
     
 
@@ -683,7 +683,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         end;
         (self#setGameInputProcessor ((Processor.getInstance ())));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (!features#isFeature ((GameFeatureFactory.getInstance ())#cHEATING)) then begin
+        if ((!features)#isFeature ((GameFeatureFactory.getInstance ())#cHEATING)) then begin
             isCheating <- true;
             cheatProcessor <- ((Obj.obj (java_new "CheatGameInputProcessor" (Obj.repr ((Obj.magic self))))) :> PlayerGameInput.playerGameInput);
             ignore (gameKeyEventHandler#addListener (cheatProcessor))
@@ -727,24 +727,24 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         let abeClientInformation = Obj.repr abeClientInformation in
         begin
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-        ignore (!progressCanvas#addNormalPortion (50, "Setting Configurables"));
+        ignore ((!progressCanvas)#addNormalPortion (50, "Setting Configurables"));
         ignore ((GameInitializationUtil.getInstance ())#initGame ((Obj.magic abeClientInformation), (Obj.magic self), gameInitializationInterfaceFactoryInterface));
         let gameFeatureFactory : GameFeatureFactory.gameFeatureFactory ref = ref (((GameFeatureFactory.getInstance ()) :> GameFeatureFactory.gameFeatureFactory)) in ();
         let changedGameFeatureListener : ChangedGameFeatureListener.changedGameFeatureListener ref = ref (((ChangedGameFeatureListener.getInstance ()) :> ChangedGameFeatureListener.changedGameFeatureListener)) in ();
-        if (!changedGameFeatureListener#isChangedFeature (!gameFeatureFactory#sOUND)) then begin
+        if ((!changedGameFeatureListener)#isChangedFeature ((!gameFeatureFactory)#sOUND)) then begin
             let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Sound Changing To: "))#appendboolean ((!features#isFeature (!gameFeatureFactory#sOUND)))))), (Obj.magic self), "initConfigurable"));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Sound Changing To: "))#appendboolean (((!features)#isFeature ((!gameFeatureFactory)#sOUND)))))), (Obj.magic self), "initConfigurable"));
             (self#mediaInit ());
-            ignore (!changedGameFeatureListener#remove (!gameFeatureFactory#sOUND))
+            ignore ((!changedGameFeatureListener)#remove ((!gameFeatureFactory)#sOUND))
         end;
         let sensorFeatureFactory : SensorFeatureFactory.sensorFeatureFactory ref = ref (((SensorFeatureFactory.getInstance ()) :> SensorFeatureFactory.sensorFeatureFactory)) in ();
-        if (((!changedGameFeatureListener#isChangedFeature (!sensorFeatureFactory#oRIENTATION_SENSORS)) || (!changedGameFeatureListener#isChangedFeature (!sensorFeatureFactory#nO_ORIENTATION))) || (!changedGameFeatureListener#isChangedFeature (!sensorFeatureFactory#sIMULATED_ORIENTATION_SENSORS))) then begin
-            ignore (!changedGameFeatureListener#remove (!sensorFeatureFactory#nO_ORIENTATION));
-            ignore (!changedGameFeatureListener#remove (!sensorFeatureFactory#oRIENTATION_SENSORS));
-            ignore (!changedGameFeatureListener#remove (!sensorFeatureFactory#sIMULATED_ORIENTATION_SENSORS))
+        if ((((!changedGameFeatureListener)#isChangedFeature ((!sensorFeatureFactory)#oRIENTATION_SENSORS)) || ((!changedGameFeatureListener)#isChangedFeature ((!sensorFeatureFactory)#nO_ORIENTATION))) || ((!changedGameFeatureListener)#isChangedFeature ((!sensorFeatureFactory)#sIMULATED_ORIENTATION_SENSORS))) then begin
+            ignore ((!changedGameFeatureListener)#remove ((!sensorFeatureFactory)#nO_ORIENTATION));
+            ignore ((!changedGameFeatureListener)#remove ((!sensorFeatureFactory)#oRIENTATION_SENSORS));
+            ignore ((!changedGameFeatureListener)#remove ((!sensorFeatureFactory)#sIMULATED_ORIENTATION_SENSORS))
         end;
         let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-        (self#loadResourceLoadingLevel (!resourceLoadingLevelFactory#lOAD_GAME))
+        (self#loadResourceLoadingLevel ((!resourceLoadingLevelFactory)#lOAD_GAME))
         end [@@warning "-7-20"]
     
 
@@ -763,7 +763,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         let gameInitializedEvent : GameInitializedEvent.gameInitializedEvent ref = ref (((GameInitializationUtil.getInstance ())#eVENT :> GameInitializedEvent.gameInitializedEvent)) in ();
         let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
-        ignore (!gameInitializedEvent#setResourceLoadingLevel (!resourceLoadingLevelFactory#lOAD_TOUCH));
+        ignore ((!gameInitializedEvent)#setResourceLoadingLevel ((!resourceLoadingLevelFactory)#lOAD_TOUCH));
         ignore ((GameInitializedEventHandler.getInstance ())#fireEvent (!gameInitializedEvent));
         ignore (touchButtonFactory#defaultList ());
         (self#updateTouch ());
@@ -791,7 +791,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
     method updateTouch2 () : unit =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (!features#isFeature (touchFeatureFactory#aUTO_HIDE_SHOW_SCREEN_BUTTONS)) then begin
+        if ((!features)#isFeature (touchFeatureFactory#aUTO_HIDE_SHOW_SCREEN_BUTTONS)) then begin
             if ((((gameLayerManager#getGameInfo ())#getCurrentLevel ()) - (self#getStartLevel ())) == 1) then begin
                 (self#setTouchPaintableP ((NullPaintable.getInstance ())))
             end
@@ -820,11 +820,11 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
         let myCommandsFactory : MyCommandsFactory.myCommandsFactory ref = ref (((MyCommandsFactory.getInstance ()) :> MyCommandsFactory.myCommandsFactory)) in ();
         if ((Obj.repr (DebugFactory.getInstance ())) != (Obj.repr (NoDebug.getInstance ()))) then begin
-            ignore (self#addCommand (!gameCommandsFactory#sTART_TRACE))
+            ignore (self#addCommand ((!gameCommandsFactory)#sTART_TRACE))
         end;
-        ignore (self#addCommand (!gameCommandsFactory#rESTART_COMMAND));
-        ignore (self#addCommand (!myCommandsFactory#pAUSE_COMMAND));
-        ignore (self#addCommand (!gameCommandsFactory#qUIT_COMMAND));
+        ignore (self#addCommand ((!gameCommandsFactory)#rESTART_COMMAND));
+        ignore (self#addCommand ((!myCommandsFactory)#pAUSE_COMMAND));
+        ignore (self#addCommand ((!gameCommandsFactory)#qUIT_COMMAND));
         let isOverScan : bool ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ())) in ();
         if (J2MEUtil.isHTML ()) then begin
             ()
@@ -834,8 +834,8 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
             if (((Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ())))#isTouch ()) && ((new InGameFeatures.inGameFeatures ())#isAny ())) then begin
                 ignore (self#addCommand ((InGameOptionsForm.get_dISPLAY ())))
             end;
-            ignore (self#addCommand (!gameCommandsFactory#sAVE));
-            ignore (self#addCommand (!gameCommandsFactory#dISPLAY_LOAD_FORM))
+            ignore (self#addCommand ((!gameCommandsFactory)#sAVE));
+            ignore (self#addCommand ((!gameCommandsFactory)#dISPLAY_LOAD_FORM))
         end
         end [@@warning "-7"]
     
@@ -848,17 +848,17 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((self#commonLabels)#iTEM_LABEL))#append (!itemLabel)))), (Obj.magic self), "itemStateChanged"));
             if (java_instanceof (Obj.repr (Obj.magic item)) "ChoiceGroup") then begin
                 let gameFeatureUtil : GameFeatureUtil.gameFeatureUtil ref = ref (((GameFeatureUtil.getInstance ()) :> GameFeatureUtil.gameFeatureUtil)) in ();
-                if (!gameFeatureUtil#isExclusive (!itemLabel)) then begin
-                    ignore (!gameFeatureUtil#updateExclusiveForChoiceGroup ((Obj.magic (Obj.magic item))))
+                if ((!gameFeatureUtil)#isExclusive (!itemLabel)) then begin
+                    ignore ((!gameFeatureUtil)#updateExclusiveForChoiceGroup ((Obj.magic (Obj.magic item))))
                 end else begin
-                    ignore (!gameFeatureUtil#updateMultiple ((Obj.magic (Obj.magic item))))
+                    ignore ((!gameFeatureUtil)#updateMultiple ((Obj.magic (Obj.magic item))))
                 end
             end;
             ignore ((Obj.magic sensorGameUpdateProcessor)#process (gameLayerManager));
             (self#updateTouch ());
             (self#updateScreenButtonPaintable ());
             ignore ((Obj.magic sensorGameUpdateProcessor)#sendNotifications (gameLayerManager))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "itemStateChanged", e))
         end)
         end [@@warning "-7-20"]
@@ -873,12 +873,12 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
     method updateScreenButtonPaintable2 () : unit =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (!features#isFeature (touchFeatureFactory#aUTO_HIDE_SHOW_SCREEN_BUTTONS)) then begin
+        if ((!features)#isFeature (touchFeatureFactory#aUTO_HIDE_SHOW_SCREEN_BUTTONS)) then begin
             (self#setTouchPaintableP ((self#getTouchButtonsPaintable ())));
             (self#setStartLevel (((gameLayerManager#getGameInfo ())#getCurrentLevel ())))
-        end else if (!features#isFeature (touchFeatureFactory#sHOW_SCREEN_BUTTONS)) then begin
+        end else if ((!features)#isFeature (touchFeatureFactory#sHOW_SCREEN_BUTTONS)) then begin
             (self#setTouchPaintableP ((self#getTouchButtonsPaintable ())))
-        end else if (!features#isFeature (touchFeatureFactory#hIDE_SCREEN_BUTTONS)) then begin
+        end else if ((!features)#isFeature (touchFeatureFactory#hIDE_SCREEN_BUTTONS)) then begin
             (self#setTouchPaintableP ((NullPaintable.getInstance ())))
         end else begin
             (self#setTouchPaintableP ((NullPaintable.getInstance ())))
@@ -958,9 +958,9 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
     method updateGameState () : unit =
         begin
         let gameAdState : Obj.t ref = ref ((Obj.repr (gameAdStateFactory#getCurrentInstance ()))) in ();
-        ignore ((Obj.magic !gameAdState)#processAdState (gameState, ((gameLayerManager#getGameInfo ())#getGameType ())));
+        ignore ((Obj.magic (!gameAdState))#processAdState (gameState, ((gameLayerManager#getGameInfo ())#getGameType ())));
         if ((Obj.repr gameState) != (Obj.repr gameStateFactory#pLAYING_GAME_STATE)) then begin
-            ignore ((Obj.magic !gameAdState)#processPageAdState ())
+            ignore ((Obj.magic (!gameAdState))#processPageAdState ())
         end
         end [@@warning "-7"]
     
@@ -993,7 +993,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         for index = ((localPlayerGameInputList#size ()) - 1) downto 0 do
             let playerGameInput : PlayerGameInput.playerGameInput ref = ref (((Obj.magic (localPlayerGameInputList#get (index))) :> PlayerGameInput.playerGameInput)) in ();
             (self#removeKeyInputListener (!playerGameInput));
-            ignore (!playerGameInput#removeNonAIInputGameKeyEvents ())
+            ignore ((!playerGameInput)#removeNonAIInputGameKeyEvents ())
         done
         end [@@warning "-7"]
     
@@ -1031,7 +1031,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cLEANUP));
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-        ignore (!progressCanvas#addNormalPortion (10, "Cleaning Up"));
+        ignore ((!progressCanvas)#addNormalPortion (10, "Cleaning Up"));
         ignore (primaryPlayerQueue#clear ());
         ignore (secondaryPlayerQueue#clear ());
         ignore ((GameLevelDisplayChangeEventListenersFactory.getInstance ())#clear ())
@@ -1042,7 +1042,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         let resourceLoadingLevel = Obj.repr resourceLoadingLevel in
         begin
         let gameInitializedEvent : GameInitializedEvent.gameInitializedEvent ref = ref (((GameInitializationUtil.getInstance ())#eVENT :> GameInitializedEvent.gameInitializedEvent)) in ();
-        ignore (!gameInitializedEvent#setResourceLoadingLevel ((Obj.magic resourceLoadingLevel)));
+        ignore ((!gameInitializedEvent)#setResourceLoadingLevel ((Obj.magic resourceLoadingLevel)));
         ignore ((GameInitializedEventHandler.getInstance ())#fireEvent (!gameInitializedEvent))
         end [@@warning "-7-20"]
     
@@ -1050,7 +1050,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
     method loadResources ((level : int)) : unit =
         begin
         let gameInitializedEvent : GameInitializedEvent.gameInitializedEvent ref = ref (((GameInitializationUtil.getInstance ())#eVENT :> GameInitializedEvent.gameInitializedEvent)) in ();
-        ignore (!gameInitializedEvent#setLevel (level));
+        ignore ((!gameInitializedEvent)#setLevel (level));
         ignore ((GameInitializedEventHandler.getInstance ())#fireEvent (!gameInitializedEvent))
         end [@@warning "-7"]
     
@@ -1068,30 +1068,30 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         ignore (screenCapture#startRecording ());
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        ignore (!progressCanvas#addNormalPortion (portion, "Generic Build"));
+        ignore ((!progressCanvas)#addNormalPortion (portion, "Generic Build"));
         (self#removeAllGameKeyInputListenersOnBuild ());
         (self#updateTouch ());
-        ignore (!progressCanvas#addNormalPortion (portion, "High Scores"));
+        ignore ((!progressCanvas)#addNormalPortion (portion, "High Scores"));
         ignore (highScoresFactoryInterface#fetchHighScores ((gameLayerManager#getGameInfo ()), highScoresHelper));
         (self#setHighScoresPaintable ((NullPaintable.getInstance ())));
-        ignore (!progressCanvas#addNormalPortion (portion, "Finishing."));
+        ignore ((!progressCanvas)#addNormalPortion (portion, "Finishing."));
         ignore ((self#getEndGameInfoP ())#update (((self#getLayerManager ())#getGameInfo ()), (Obj.magic self)));
-        isSingleKeyRepeatableProcessing <- (!features#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_REPEAT_PRESS));
+        isSingleKeyRepeatableProcessing <- ((!features)#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_REPEAT_PRESS));
         (self#setGameOver (false));
-        ignore (!progressCanvas#addNormalPortion (portion, "Finishing.."));
+        ignore ((!progressCanvas)#addNormalPortion (portion, "Finishing.."));
         (self#updateColor ());
         ignore ((self#getStartIntermissionPaintable ())#update ());
         if (not (self#isRunningInAnotherThread ())) then begin
             raise (Java_return (Obj.repr (())))
         end;
-        ignore (!progressCanvas#addNormalPortion (portion, "Finishing..."));
+        ignore ((!progressCanvas)#addNormalPortion (portion, "Finishing..."));
         if ((self#isMainCanvas ()) || (not (self#isInitialized ()))) then begin
-            if (!features#isFeature ((MainFeatureFactory.getInstance ())#lOAD_ONDEMAND)) then begin
+            if ((!features)#isFeature ((MainFeatureFactory.getInstance ())#lOAD_ONDEMAND)) then begin
                 if ((self#getCustomCommandListener ()) != (Obj.magic 0)) then begin
-                    ignore (!progressCanvas#end_ ())
+                    ignore ((!progressCanvas)#end_ ())
                 end
             end else begin
-                ignore (!progressCanvas#end_ ())
+                ignore ((!progressCanvas)#end_ ())
             end;
             (self#setInitialized (true))
         end;
@@ -1113,8 +1113,8 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         let playerGameInput : PlayerGameInput.playerGameInput ref = ref (((Obj.magic 0) :> PlayerGameInput.playerGameInput)) in ();
         for index = ((localPlayerGameInputList#size ()) - 1) downto 0 do
             playerGameInput := (Obj.magic (localPlayerGameInputList#get (index)));
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (gameInputStrings#eNABLE_PLAYER_GAME_INPUT))#append ((java_string_of (Obj.repr !playerGameInput)))))), (Obj.magic self), bUILD_GAME))));
-            ignore (!playerGameInput#removeNonAIInputGameKeyEvents ());
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (gameInputStrings#eNABLE_PLAYER_GAME_INPUT))#append ((java_string_of (Obj.repr (!playerGameInput))))))), (Obj.magic self), bUILD_GAME))));
+            ignore ((!playerGameInput)#removeNonAIInputGameKeyEvents ());
             (self#addKeyInputListener (!playerGameInput))
         done
         end [@@warning "-7"]
@@ -1138,11 +1138,11 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#lOAD));
         let hashtable_arg : Obj.t ref = ref ((Obj.repr (self#getLoadStateHashtable ()))) in ();
-        if (((Obj.magic !hashtable_arg) != (Obj.magic 0)) && (((Obj.magic !hashtable_arg)#size ()) > 0)) then begin
-            let levelAsString : string ref = ref ((Obj.magic ((Obj.magic !hashtable_arg)#get ((Obj.magic (GameInfo.get_lEVEL_NAME ())))))) in ();
+        if (((Obj.magic !hashtable_arg) != (Obj.magic 0)) && (((Obj.magic (!hashtable_arg))#size ()) > 0)) then begin
+            let levelAsString : string ref = ref ((Obj.magic ((Obj.magic (!hashtable_arg))#get ((Obj.magic (GameInfo.get_lEVEL_NAME ())))))) in ();
             let level : int ref = ref ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!levelAsString)))))) in ();
             let gameInfo : GameInfo.gameInfo ref = ref (((gameLayerManager#getGameInfo ()) :> GameInfo.gameInfo)) in ();
-            ignore (!gameInfo#setCurrentLevel (!level))
+            ignore ((!gameInfo)#setCurrentLevel (!level))
         end
         end [@@warning "-7"]
     
@@ -1166,7 +1166,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         let hashtable_arg : Obj.t ref = ref ((Obj.repr ((self#stdUtil)#createHashtable ()))) in ();
         let level : int ref = ref (((gameLayerManager#getGameInfo ())#getCurrentLevel ())) in ();
-        ignore ((Obj.magic !hashtable_arg)#put ((java_string_of (Obj.repr (GameInfo.get_lEVEL_NAME ()))), (string_of_int (!level))));
+        ignore ((Obj.magic (!hashtable_arg))#put ((GameInfo.get_lEVEL_NAME ()), (string_of_int (!level))));
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("End: "))#append (((self#stringUtil)#toString ((Obj.magic !hashtable_arg))))))), (Obj.magic self), "getCurrentStateHashtable"));
         (Obj.magic ((Obj.magic !hashtable_arg)))
         end [@@warning "-7"]
@@ -1283,8 +1283,8 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         if (isProgress && (self#isMainCanvas ())) then begin
             let myCommandsFactory : MyCommandsFactory.myCommandsFactory ref = ref (((MyCommandsFactory.getInstance ()) :> MyCommandsFactory.myCommandsFactory)) in ();
             let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-            ignore (!progressCanvas#start ());
-            ignore ((self#getCustomCommandListener ())#commandAction (!myCommandsFactory#sET_DISPLAYABLE, !progressCanvas));
+            ignore ((!progressCanvas)#start ());
+            ignore ((self#getCustomCommandListener ())#commandAction ((!myCommandsFactory)#sET_DISPLAYABLE, !progressCanvas));
             portion := 4
         end;
         !portion
@@ -1335,12 +1335,12 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         if (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) then begin
             ()
-        end else if (!features#isFeature (openGLFeatureFactory#oPENGL_2D)) then begin
+        end else if ((!features)#isFeature (openGLFeatureFactory#oPENGL_2D)) then begin
             ()
         end else begin
-            if (!features#isDefault (openGLFeatureFactory#oPENGL)) then begin
+            if ((!features)#isDefault (openGLFeatureFactory#oPENGL)) then begin
                 let openGLImageSpecificFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "OpenGLImageSpecificFactory.getInstance" (Obj.repr ()))))) in ();
-                while (Obj.magic (Obj.magic !openGLImageSpecificFactory))#updating do
+                while (Obj.magic (Obj.magic (!openGLImageSpecificFactory)))#updating do
                     ignore (Unix.sleepf (Float.of_int (yIELD_SLEEP) /. 1000.0))
                 done
             end
@@ -1353,7 +1353,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         (try
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART_RUNNABLE, (Obj.magic self), (self#commonStrings)#rUN));
             let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-            ignore (!progressCanvas#addNormalPortion (50, "Game Thread"));
+            ignore ((!progressCanvas)#addNormalPortion (50, "Game Thread"));
             (self#setCurrentThread ());
             (self#setRunning (true));
             if ((Obj.repr (self#getCustomCommandListener ())) == (Obj.repr (NullCommandListener.get_nULL_COMMAND_LISTENER ()))) then begin
@@ -1366,11 +1366,11 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
             end;
             (self#open_ ());
             let gameAdState : Obj.t ref = ref ((Obj.repr (gameAdStateFactory#getCurrentInstance ()))) in ();
-            ignore ((Obj.magic !gameAdState)#init ());
-            ignore ((Obj.magic !gameAdState)#setGameIsReady (true));
+            ignore ((Obj.magic (!gameAdState))#init ());
+            ignore ((Obj.magic (!gameAdState))#setGameIsReady (true));
             ignore ((Obj.magic gameBehavior)#run ((Obj.magic self)));
             ignore ((self#logUtil)#putF ((self#commonStrings)#eND_RUNNABLE, (Obj.magic self), (self#commonStrings)#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#rUN, e))
         end)
         end [@@warning "-7"]
@@ -1379,18 +1379,18 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
     method run2 () : unit =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if ((!features#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) || (J2MEUtil.isHTML ())) then begin
-            if (!features#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) then begin
+        if (((!features)#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) || (J2MEUtil.isHTML ())) then begin
+            if ((!features)#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) then begin
                 ignore ((self#logUtil)#putF ((openGLFeatureFactory#oPENGL_AS_GAME_THREAD#getName ()), (Obj.magic self), (self#commonStrings)#rUN))
             end;
             if (J2MEUtil.isHTML ()) then begin
                 ignore ((self#logUtil)#putF ((GraphicsStrings.getInstance ())#hTML, (Obj.magic self), (self#commonStrings)#rUN))
             end;
             let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !currentDisplayableFactory)#setRunnable ((Obj.magic gameRunnable)));
-            ignore ((Obj.magic !currentDisplayableFactory)#setDisplayable ((Obj.magic self)));
+            ignore ((Obj.magic (!currentDisplayableFactory))#setRunnable ((Obj.magic gameRunnable)));
+            ignore ((Obj.magic (!currentDisplayableFactory))#setDisplayable ((Obj.magic self)));
             ignore ((Obj.magic (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ())))#onResume ())
-        end else if (!features#isDefault (openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) then begin
+        end else if ((!features)#isDefault (openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) then begin
             ignore ((self#logUtil)#putF ((openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS#getName ()), (Obj.magic self), (self#commonStrings)#rUN));
             ignore ((Obj.magic (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ())))#onResume ());
             while (self#isRunning ()) do
@@ -1424,15 +1424,15 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
             if running then begin
                 ()
             end else begin
-                if ((!features#isDefault (openGLFeatureFactory#oPENGL)) || (SWTUtil.get_isSWT ())) then begin
+                if (((!features)#isDefault (openGLFeatureFactory#oPENGL)) || (SWTUtil.get_isSWT ())) then begin
                     if ((Obj.repr ((gameLayerManager#getGameInfo ())#getGameType ())) != (Obj.repr gameTypeFactory#bOT)) then begin
                         let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
-                        ignore ((Obj.magic !currentDisplayableFactory)#clearRunnable ())
+                        ignore ((Obj.magic (!currentDisplayableFactory))#clearRunnable ())
                     end;
                     (self#end_ ())
                 end
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#sET_RUNNING), e))
         end)
         end [@@warning "-7"]
@@ -1455,14 +1455,14 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         ignore ((DisplayChangeEventHandler.getInstance ())#removeListener ((Obj.magic self)));
         ignore ((GameLevelDisplayChangeEventListenersFactory.getInstance ())#clear ());
         let gameAdState : Obj.t ref = ref ((Obj.repr (gameAdStateFactory#getCurrentInstance ()))) in ();
-        ignore ((Obj.magic !gameAdState)#notPlayingAdState ())
+        ignore ((Obj.magic (!gameAdState))#notPlayingAdState ())
         end [@@warning "-7"]
     
 
     method createHighScore : 'return. int -> 'return = fun ((score : int)) ->
         begin
         let gameInfo : GameInfo.gameInfo ref = ref (((gameLayerManager#getGameInfo ()) :> GameInfo.gameInfo)) in ();
-        (Obj.magic ((Obj.obj (java_new "HighScore" (Obj.repr (0, "NONE", (new GameInfo.gameInfo ((!gameInfo#getGameType ()), (!gameInfo#getGameMode ()), (PlayerTypesFactory.getInstance ())#pLAYER_TYPE_ONE, 0, 0)), score))))))
+        (Obj.magic ((Obj.obj (java_new "HighScore" (Obj.repr (0, "NONE", (new GameInfo.gameInfo (((!gameInfo)#getGameType ()), ((!gameInfo)#getGameMode ()), (PlayerTypesFactory.getInstance ())#pLAYER_TYPE_ONE, 0, 0)), score))))))
         end [@@warning "-7"]
     
 
@@ -1861,7 +1861,7 @@ class allBinaryGameCanvas (commandListener, (gameLayerManager_arg : AllBinaryGam
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let openGLFeatureFactory_arg : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
-        if (!features#isDefault (!openGLFeatureFactory_arg#oPENGL_AS_GAME_THREAD)) then begin
+        if ((!features)#isDefault ((!openGLFeatureFactory_arg)#oPENGL_AS_GAME_THREAD)) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr ((self#isRunning ()))))

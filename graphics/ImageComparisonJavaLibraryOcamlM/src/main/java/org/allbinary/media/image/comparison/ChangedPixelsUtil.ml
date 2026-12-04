@@ -49,23 +49,23 @@ let generateBufferedImageChacheables : 'any1 'return. 'any1 -> 'return = fun (im
         let bufferedImageCacheables : BufferedImageCacheable.bufferedImageCacheable array ref = ref ((Obj.magic 0)) in ();
         let originalBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageComparisonInfo)#getBufferedImages ()).(0))) in ();
         bufferedImageCacheables := (Array.make (2) (Obj.magic 0));
-        let bufferedImageInfo : BufferedImageInfo.bufferedImageInfo ref = ref (((BufferedImageInfoFactory.getInstance ((Obj.magic imageComparisonInfo)#imageWidth, (Obj.magic imageComparisonInfo)#imageHeight, ((Obj.magic !originalBufferedImage)#getType ()))) :> BufferedImageInfo.bufferedImageInfo)) in ();
+        let bufferedImageInfo : BufferedImageInfo.bufferedImageInfo ref = ref (((BufferedImageInfoFactory.getInstance ((Obj.magic imageComparisonInfo)#imageWidth, (Obj.magic imageComparisonInfo)#imageHeight, ((Obj.magic (!originalBufferedImage))#getType ()))) :> BufferedImageInfo.bufferedImageInfo)) in ();
         let poolInterface : PoolInterface.poolInterface ref = ref (((BufferedImagePoolSingleton.getInstance ()) :> PoolInterface.poolInterface)) in ();
-        for index = 0 to (Array.length !bufferedImageCacheables) - 1 do
-            let bufferedImageCacheable : BufferedImageCacheable.bufferedImageCacheable ref = ref (((Obj.magic (!poolInterface#remove (!bufferedImageInfo))) :> BufferedImageCacheable.bufferedImageCacheable)) in ();
+        for index = 0 to (Array.length (!bufferedImageCacheables)) - 1 do
+            let bufferedImageCacheable : BufferedImageCacheable.bufferedImageCacheable ref = ref (((Obj.magic ((!poolInterface)#remove (!bufferedImageInfo))) :> BufferedImageCacheable.bufferedImageCacheable)) in ();
             !bufferedImageCacheables.(index) <- (!bufferedImageCacheable :> BufferedImageCacheable.bufferedImageCacheable);
-            ignore ((!bufferedImageCacheables.(index)#getBufferedImage ())#setRGB (sTART_X, sTART_Y, (!bufferedImageInfo#getWidth ()), (!bufferedImageInfo#getHeight ()), cLEAR_INT_ARRAY, oFFSET, sCAN_SIZE))
+            ignore ((!bufferedImageCacheables.(index)#getBufferedImage ())#setRGB (sTART_X, sTART_Y, ((!bufferedImageInfo)#getWidth ()), ((!bufferedImageInfo)#getHeight ()), cLEAR_INT_ARRAY, oFFSET, sCAN_SIZE))
         done;
         let vector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic imageComparisonInfo)#getNonMatchingPixelVector ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let pixelDelta : PixelDelta.pixelDelta ref = ref (((Obj.magic (!vector#get (index))) :> PixelDelta.pixelDelta)) in ();
-            if ((!pixelDelta#getColorDelta ()) == (Obj.magic 0)) then begin
+            let pixelDelta : PixelDelta.pixelDelta ref = ref (((Obj.magic ((!vector)#get (index))) :> PixelDelta.pixelDelta)) in ();
+            if (((!pixelDelta)#getColorDelta ()) == (Obj.magic 0)) then begin
                 (print_string (java_string_of (Obj.repr ("ColorDelta"))));
                 ignore (exit (0))
             end;
-            ignore ((!bufferedImageCacheables.(0)#getBufferedImage ())#setRGB (((!pixelDelta#getPoint ())#getX ()), ((!pixelDelta#getPoint ())#getY ()), ((!pixelDelta#getColorDelta ())#getRgb1 ())));
-            ignore ((!bufferedImageCacheables.(1)#getBufferedImage ())#setRGB (((!pixelDelta#getPoint ())#getX ()), ((!pixelDelta#getPoint ())#getY ()), ((!pixelDelta#getColorDelta ())#getRgb2 ())))
+            ignore ((!bufferedImageCacheables.(0)#getBufferedImage ())#setRGB ((((!pixelDelta)#getPoint ())#getX ()), (((!pixelDelta)#getPoint ())#getY ()), (((!pixelDelta)#getColorDelta ())#getRgb1 ())));
+            ignore ((!bufferedImageCacheables.(1)#getBufferedImage ())#setRGB ((((!pixelDelta)#getPoint ())#getX ()), (((!pixelDelta)#getPoint ())#getY ()), (((!pixelDelta)#getColorDelta ())#getRgb2 ())))
         done;
         (Obj.magic (!bufferedImageCacheables))
         end [@@warning "-20"]

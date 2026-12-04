@@ -132,12 +132,12 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Creating Table: "));
-            ignore (!stringBuffer#append (tableData));
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr !stringBuffer)), iNIT_SQL, "createTable()"))));
+            ignore ((!stringBuffer)#append ("Creating Table: "));
+            ignore ((!stringBuffer)#append (tableData));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), iNIT_SQL, "createTable()"))));
             ignore (self#executeSQLStatement (tableData));
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, iNIT_SQL, "createTable()", e))))
             end;
@@ -152,7 +152,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
         (try
             ignore (self#executeSQLStatement (!sqlStatement));
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, iNIT_SQL, "dropTables()", e))))
             end;
@@ -165,41 +165,41 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
         try
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (sqlStrings#sELECT_ALL_FROM));
-        ignore (!stringBuffer#append (tableName));
-        ignore (!stringBuffer#append (sqlStrings#wHERE));
+        ignore ((!stringBuffer)#append (sqlStrings#sELECT_ALL_FROM));
+        ignore ((!stringBuffer)#append (tableName));
+        ignore ((!stringBuffer)#append (sqlStrings#wHERE));
         (try
             let result : java_hash_map ref = ref (((Obj.magic 0) :> java_hash_map)) in ();
             let set : Obj.t ref = ref ((Obj.repr (keysAndValues#keySet ()))) in ();
-            let keyArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-            let size : int ref = ref ((Array.length !keyArray)) in ();
+            let keyArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+            let size : int ref = ref ((Array.length (!keyArray))) in ();
             for i = 0 to !size - 1 do
                 let key : string ref = ref ((Obj.magic !keyArray.(i))) in ();
                 let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
-                ignore (!stringBuffer#append (!key));
-                ignore (!stringBuffer#append (sqlStrings#eQUAL_QUOTE));
-                ignore (!stringBuffer#append ((self#getValue (!value))));
-                ignore (!stringBuffer#append (sqlStrings#cLOSE_QUOTE));
+                ignore ((!stringBuffer)#append (!key));
+                ignore ((!stringBuffer)#append (sqlStrings#eQUAL_QUOTE));
+                ignore ((!stringBuffer)#append ((self#getValue (!value))));
+                ignore ((!stringBuffer)#append (sqlStrings#cLOSE_QUOTE));
                 if (i < (!size - 1)) then begin
-                    ignore (!stringBuffer#append (sqlStrings#aND))
+                    ignore ((!stringBuffer)#append (sqlStrings#aND))
                 end
             done;
-            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((sqlStrings#sQL_STATEMENT_LABEL ^ !sqlStatement), iNIT_SQL, mETHOD_GET_ROW))))
             end;
             let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
-            let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic !rset)#getMetaData ()))) in ();
-            while ((Obj.magic !rset)#next ()) do
+            let resultSetMetaData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!rset))#getMetaData ()))) in ();
+            while ((Obj.magic (!rset))#next ()) do
                 result := ((Obj.magic stdUtil)#createHashMap ());
-                let columnCount : int ref = ref (((Obj.magic !resultSetMetaData)#getColumnCount ())) in ();
+                let columnCount : int ref = ref (((Obj.magic (!resultSetMetaData))#getColumnCount ())) in ();
                 for index = 1 to !columnCount do
-                    let columnName : string ref = ref (((Obj.magic !resultSetMetaData)#getColumnName (index))) in ();
-                    let field : string ref = ref (((Obj.magic !rset)#getString (!columnName))) in ();
-                    ignore (!result#put (!columnName, !field))
+                    let columnName : string ref = ref (((Obj.magic (!resultSetMetaData))#getColumnName (index))) in ();
+                    let field : string ref = ref (((Obj.magic (!rset))#getString (!columnName))) in ();
+                    ignore ((!result)#put (!columnName, !field))
                 done;
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
-                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr !result))), iNIT_SQL, mETHOD_GET_ROW))))
+                    ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr (!result)))), iNIT_SQL, mETHOD_GET_ROW))))
                 end;
                 raise (Java_return (Obj.repr (!result)))
             done;
@@ -207,7 +207,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (nO_RESULTS_IN_RESULT_SET, iNIT_SQL, mETHOD_GET_ROW))))
             end;
             ((Obj.magic 0) :> java_hash_map)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((fAILED_SQL_STATEMENT ^ java_string_of (Obj.repr (!stringBuffer))), iNIT_SQL, mETHOD_GET_ROW, e))))
             end;
@@ -220,40 +220,40 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
     method updateWhere ((key : string), (value : string), (updatedKeyValuePairs : java_hash_map)) : unit =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (sqlStrings#uPDATE));
-        ignore (!stringBuffer#append (tableName));
-        ignore (!stringBuffer#append (sqlStrings#sET));
+        ignore ((!stringBuffer)#append (sqlStrings#uPDATE));
+        ignore ((!stringBuffer)#append (tableName));
+        ignore ((!stringBuffer)#append (sqlStrings#sET));
         (try
             let columnArray : Obj.t array ref = ref (((updatedKeyValuePairs#keySet ())#toArray ())) in ();
-            let size : int ref = ref ((Array.length !columnArray)) in ();
+            let size : int ref = ref ((Array.length (!columnArray))) in ();
             for i = 0 to !size - 1 do
                 let columnName : string ref = ref ((java_string_of (Obj.repr !columnArray.(i)))) in ();
-                ignore (!stringBuffer#append (commonSeps#sPACE));
-                ignore (!stringBuffer#append (!columnName));
-                ignore (!stringBuffer#append (eQUAL_QUOTE));
+                ignore ((!stringBuffer)#append (commonSeps#sPACE));
+                ignore ((!stringBuffer)#append (!columnName));
+                ignore ((!stringBuffer)#append (eQUAL_QUOTE));
                 let columnValue : string ref = ref ((Obj.magic (updatedKeyValuePairs#get (!columnName)))) in ();
                 if (!columnValue = (Obj.magic 0)) then begin
                     columnValue := stringUtil#eMPTY_STRING
                 end else begin
                     ()
                 end;
-                ignore (!stringBuffer#append ((self#getValue (!columnValue))));
-                ignore (!stringBuffer#append (sqlStrings#cLOSE_QUOTE));
+                ignore ((!stringBuffer)#append ((self#getValue (!columnValue))));
+                ignore ((!stringBuffer)#append (sqlStrings#cLOSE_QUOTE));
                 if (i < (!size - 1)) then begin
-                    ignore (!stringBuffer#append (commonSeps#cOMMA))
+                    ignore ((!stringBuffer)#append (commonSeps#cOMMA))
                 end
             done;
-            ignore (!stringBuffer#append (sqlStrings#wHERE));
-            ignore (!stringBuffer#append (key));
-            ignore (!stringBuffer#append (sqlStrings#eQUAL_QUOTE));
-            ignore (!stringBuffer#append ((self#getValue (value))));
-            ignore (!stringBuffer#append (sqlStrings#cLOSE_QUOTE));
-            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore ((!stringBuffer)#append (sqlStrings#wHERE));
+            ignore ((!stringBuffer)#append (key));
+            ignore ((!stringBuffer)#append (sqlStrings#eQUAL_QUOTE));
+            ignore ((!stringBuffer)#append ((self#getValue (value))));
+            ignore ((!stringBuffer)#append (sqlStrings#cLOSE_QUOTE));
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((sUCCESS_SQL_STATEMENT ^ !sqlStatement), iNIT_SQL, mETHOD_UPDATE_WHERE))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((fAILED_SQL_STATEMENT ^ java_string_of (Obj.repr (!stringBuffer))), iNIT_SQL, mETHOD_UPDATE_WHERE, e))))
             end
@@ -265,27 +265,27 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
         let values = Obj.repr values in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (sqlStrings#iNSERT_INTO));
-        ignore (!stringBuffer#append (tableName));
-        ignore (!stringBuffer#append (sqlStrings#vALUES));
+        ignore ((!stringBuffer)#append (sqlStrings#iNSERT_INTO));
+        ignore ((!stringBuffer)#append (tableName));
+        ignore ((!stringBuffer)#append (sqlStrings#vALUES));
         (try
             let size : int ref = ref (((Obj.magic values)#size ())) in ();
             for i = 0 to (!size - 1) - 1 do
                 let value : string ref = ref ((self#getValue ((Obj.magic ((Obj.magic values)#get (i)))))) in ();
-                ignore (!stringBuffer#append (!value));
-                ignore (!stringBuffer#append (sqlStrings#sINGLE_QUOTE_COMMA_SEP))
+                ignore ((!stringBuffer)#append (!value));
+                ignore ((!stringBuffer)#append (sqlStrings#sINGLE_QUOTE_COMMA_SEP))
             done;
             let value : string ref = ref ((self#getValue ((Obj.magic ((Obj.magic values)#get ((((Obj.magic values)#size ()) - 1))))))) in ();
-            ignore (!stringBuffer#append (!value));
-            ignore (!stringBuffer#append (iNSERT_END));
-            let sqlStatement : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore ((!stringBuffer)#append (!value));
+            ignore ((!stringBuffer)#append (iNSERT_END));
+            let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((sUCCESS_SQL_STATEMENT ^ !sqlStatement), iNIT_SQL, iNSERT))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((fAILED_SQL_STATEMENT ^ (java_string_of (Obj.repr !stringBuffer))), iNIT_SQL, iNSERT, e))))
+                ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((fAILED_SQL_STATEMENT ^ (java_string_of (Obj.repr (!stringBuffer)))), iNIT_SQL, iNSERT, e))))
             end
         end)
         end [@@warning "-20"]
@@ -310,11 +310,11 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
                 (self#initialize ())
             end;
             let stmt : Obj.t ref = ref ((Obj.repr ((Obj.magic conn)#createStatement ()))) in ();
-            ignore ((Obj.magic !stmt)#execute (statement));
-            let rset : Obj.t ref = ref ((Obj.repr ((Obj.magic !stmt)#getResultSet ()))) in ();
-            ignore ((Obj.magic !stmt)#close ());
+            ignore ((Obj.magic (!stmt))#execute (statement));
+            let rset : Obj.t ref = ref ((Obj.repr ((Obj.magic (!stmt))#getResultSet ()))) in ();
+            ignore ((Obj.magic (!stmt))#close ());
             (Obj.magic ((Obj.magic !rset)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, iNIT_SQL, "executeSQLStatement()", e))))
             end;
@@ -331,7 +331,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
             end else begin
                 conn <- Obj.repr ((DriverManager.getConnection ((databaseConnectionInfoInterface#getUrl ()))))
             end
-        with se -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | se -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, iNIT_SQL, "createConnection()", se))));
             raise se
         end)
@@ -345,7 +345,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
                 let jdbcDriver : string ref = ref ((databaseConnectionInfoInterface#getJdbcDriver ())) in ();
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Loading DbConnnectionInfo: "))#append ((java_get_class (Obj.repr databaseConnectionInfoInterface))))#append (" Driver: "))#append (!jdbcDriver)))), iNIT_SQL, "initialize()"))));
                 ignore ((Obj.magic (java_call_static "Class.forName" (Obj.repr (!jdbcDriver))))#newInstance ())
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (("LoadDriver Failed: " ^ java_string_of (Obj.repr ((databaseConnectionInfoInterface#getJdbcDriver ())))), iNIT_SQL, "initialize()", e))))
                 end;
@@ -355,7 +355,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
                 useridAndPassword <- true
             end;
             (self#createConnection ())
-        with se -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | se -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, iNIT_SQL, "initialize()", se))))
             end;

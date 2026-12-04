@@ -30,15 +30,15 @@ let process : 'any1. 'any1 * string -> unit = fun (abeClientInformation, (regist
         begin
         (try
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (((CommonLabels.getInstance ())#sTART_LABEL ^ "License Registration"), "LicenseRegistrationUtil", !commonStrings#pROCESS))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (((CommonLabels.getInstance ())#sTART_LABEL ^ "License Registration"), "LicenseRegistrationUtil", (!commonStrings)#pROCESS))));
             let registrationConfiguration : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "RegistrationConfiguration.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !registrationConfiguration)#setRegistrationCode (registrationId));
-            ignore ((Obj.magic !registrationConfiguration)#write ());
+            ignore ((Obj.magic (!registrationConfiguration))#setRegistrationCode (registrationId));
+            ignore ((Obj.magic (!registrationConfiguration))#write ());
             let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic abeClientInformation)#toHashtable ()))) in ();
-            ignore ((Obj.magic !hashtable)#put ((Obj.magic (java_call_static "RegistrationConfiguration.getInstance" (Obj.repr ())))#nAME, registrationId));
-            ignore ((Obj.magic !hashtable)#put ("message", ((SpecialMessageUtil.getInstance ())#get ())));
+            ignore ((Obj.magic (!hashtable))#put ((Obj.magic (java_call_static "RegistrationConfiguration.getInstance" (Obj.repr ())))#nAME, registrationId));
+            ignore ((Obj.magic (!hashtable))#put ("message", ((SpecialMessageUtil.getInstance ())#get ())));
             ignore ((new XmlRpcRemoteLicenseRegistrationClient.xmlRpcRemoteLicenseRegistrationClient ((Obj.magic abeClientInformation)))#get ((Obj.magic !hashtable)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("License Registration Exception", "LicenseRegistrationUtil", "License Registration", e))))
         end)
         end [@@warning "-20"]

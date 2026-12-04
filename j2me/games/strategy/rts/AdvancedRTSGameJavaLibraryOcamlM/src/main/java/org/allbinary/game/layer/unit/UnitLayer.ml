@@ -151,9 +151,9 @@ and getPartialpositionlist : 'return. unit -> 'return = fun () ->
 
 let () = java_register_static "UnitLayer.getStaticType" (fun arguments -> Obj.repr (getStaticType (Obj.obj arguments)))
 let () = java_register_static "UnitLayer.getPartialpositionlist" (fun arguments -> Obj.repr (getPartialpositionlist (Obj.obj arguments)))
-class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindingLayerInterface), (advancedRTSProperties : AdvancedRTSProperties.advancedRTSProperties), (groupInterface : Group.group array), (rootName : string), (name : string), (vehicleProperties_arg : VehicleProperties.vehicleProperties), (healthInterface : Health.health), (maxResourceLoad_arg : int), (moveSoundInterface_arg : Sound.sound), (waypointLayerInterfaceFactoryInterface_arg : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (decalAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (resourceAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (direction : Direction.direction), (x : int), (y : int), (_z : int), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), (advancedRTSProperties : AdvancedRTSProperties.advancedRTSProperties), (groupInterface_arg : Group.group array), (rootName_arg : string), (name_arg : string), (vehicleProperties_arg : VehicleProperties.vehicleProperties), (healthInterface_arg : Health.health), (maxResourceLoad_arg : int), (moveSoundInterface_arg : Sound.sound), (waypointLayerInterfaceFactoryInterface_arg : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (decalAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (resourceAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (direction : Direction.direction), (x_arg : int), (y_arg : int), (_z_arg : int), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit AdvancedRTSGameLayer.advancedRTSGameLayer (remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, (Obj.obj (java_new "WaypointRTSFormInput" (Obj.repr (groupInterface, true)))), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition) as super
+    inherit AdvancedRTSGameLayer.advancedRTSGameLayer (remoteInfo, parentLayer_arg, advancedRTSProperties, groupInterface_arg, rootName_arg, name_arg, healthInterface_arg, (Obj.obj (java_new "WaypointRTSFormInput" (Obj.repr (groupInterface_arg, true)))), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x_arg, y_arg, viewPosition_arg) as super
     val mutable basicColorFactory : BasicColorFactory.basicColorFactory = (Obj.magic 0)
     method basicColorFactory = basicColorFactory
     method set_basicColorFactory value' = basicColorFactory <- value'
@@ -259,9 +259,9 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
-        ignore ((Obj.magic !hashtable)#put (groupCommonFactory#iD, (self#getGroupInterface ())));
-        ignore ((Obj.magic !hashtable)#put ((Layer.get_iD ()), (Obj.magic self)));
-        ignore ((Obj.magic !hashtable)#put ((AllBinaryGameLayerManager.get_iD ()), (self#allBinaryGameLayerManagerP)));
+        ignore ((Obj.magic (!hashtable))#put (groupCommonFactory#iD, (self#getGroupInterface ())));
+        ignore ((Obj.magic (!hashtable))#put ((Layer.get_iD ()), (Obj.magic self)));
+        ignore ((Obj.magic (!hashtable))#put ((AllBinaryGameLayerManager.get_iD ()), (self#allBinaryGameLayerManagerP)));
         ignore (self#setWaypointBehavior ((Obj.obj (java_new "UnitWaypointBehavior2" (Obj.repr ((Obj.magic self), (Obj.magic (waypointLayerInterfaceFactoryInterface#getNextInstance ((Obj.magic !hashtable), (self#x), (self#y), (self#z))))))))));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let waypoint : WaypointBase.waypointBase ref = ref (((if (J2MEUtil.isHTML ()) then (Obj.obj (java_new "MultipassNoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ()))))) else (Obj.obj (java_new "NoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ())))))) :> WaypointBase.waypointBase)) in ();
@@ -292,19 +292,19 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
             ignore (sensorGeographicMapCellPositionList#add (!currentGeographicMapCellPosition));
             let sensorRange : int ref = ref ((weaponRange * sENSOR_RANGE_MULTIPLIER)) in ();
             let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-            let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-            let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-            let totalCells : int ref = ref ((((!sensorRange / (!tiledLayer#getCellHeight ()))) / 2)) in ();
-            let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref (((!geographicMapInterface#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
-            let column : int ref = ref ((!currentGeographicMapCellPosition#getColumn ())) in ();
-            let row : int ref = ref ((!currentGeographicMapCellPosition#getRow ())) in ();
+            let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+            let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+            let totalCells : int ref = ref ((((!sensorRange / ((!tiledLayer)#getCellHeight ()))) / 2)) in ();
+            let geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((!geographicMapInterface)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
+            let column : int ref = ref (((!currentGeographicMapCellPosition)#getColumn ())) in ();
+            let row : int ref = ref (((!currentGeographicMapCellPosition)#getRow ())) in ();
             let lastColumn : int ref = ref ((!column + !totalCells)) in ();
             let lastRow : int ref = ref ((!row + !totalCells)) in ();
-            if (!lastColumn > (!tiledLayer#getColumns ())) then begin
-                lastColumn := (!tiledLayer#getColumns ())
+            if (!lastColumn > ((!tiledLayer)#getColumns ())) then begin
+                lastColumn := ((!tiledLayer)#getColumns ())
             end;
-            if (!lastRow > (!tiledLayer#getRows ())) then begin
-                lastRow := (!tiledLayer#getRows ())
+            if (!lastRow > ((!tiledLayer)#getRows ())) then begin
+                lastRow := ((!tiledLayer)#getRows ())
             end;
             let firstColumn : int ref = ref ((!column - !totalCells)) in ();
             let firstRow : int ref = ref ((!row - !totalCells)) in ();
@@ -316,7 +316,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
             end;
             for index = (!lastColumn - 1) downto !firstColumn do
                 for index2 = (!lastRow - 1) downto !firstRow do
-                    let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (index, index2)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+                    let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt (index, index2)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                     if (not (sensorGeographicMapCellPositionList#contains (!geographicMapCellPosition))) then begin
                         ignore (sensorGeographicMapCellPositionList#add (!geographicMapCellPosition))
                     end
@@ -353,12 +353,12 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
             if (self#debug) then begin
                 rtsLogHelper <- (RTSLayerSelectedLogHelper.getInstance ())
             end;
-            (self#set_rtsLayer2LogHelper) ((RTSLayer2SelectedLogHelper.getInstance ()))
+            (self#set_rtsLayer2LogHelper) (Obj.magic ((RTSLayer2SelectedLogHelper.getInstance ())))
         end else begin
             if (self#debug) then begin
                 rtsLogHelper <- (RTSLayerLogHelper.getInstance ())
             end;
-            (self#set_rtsLayer2LogHelper) ((RTSLayer2LogHelper.getInstance ()))
+            (self#set_rtsLayer2LogHelper) (Obj.magic ((RTSLayer2LogHelper.getInstance ())))
         end
         end [@@warning "-7"]
     
@@ -372,8 +372,8 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         let currentDistance : int ref = ref (2147483647) in ();
         for index = (((Obj.magic pathsList)#size ()) - 1) downto 0 do
             let geographicMapCellPositionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((Obj.magic pathsList)#get (index))) :> BasicArrayList.basicArrayList)) in ();
-            let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic (!geographicMapCellPositionBasicArrayList#get (((!geographicMapCellPositionBasicArrayList#size ()) - 1)))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-            currentDistance := (layerDistanceUtil#getDistanceAt ((Obj.magic self), (!geographicMapCellPosition#getMidPoint ())));
+            let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((!geographicMapCellPositionBasicArrayList)#get ((((!geographicMapCellPositionBasicArrayList)#size ()) - 1)))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            currentDistance := (layerDistanceUtil#getDistanceAt ((Obj.magic self), ((!geographicMapCellPosition)#getMidPoint ())));
             if (!currentDistance < !shortestDistance) then begin
                 shortestDistance := !currentDistance;
                 closestIndex := index
@@ -381,7 +381,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         done;
         if (!closestIndex >= 0) then begin
             let geographicMapCellPositionBasicArrayList : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((Obj.magic pathsList)#get (!closestIndex))) :> BasicArrayList.basicArrayList)) in ();
-            let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic (!geographicMapCellPositionBasicArrayList#get (0))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((!geographicMapCellPositionBasicArrayList)#get (0))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             (self#teleportTo (!geographicMapCellPosition))
         end
         end [@@warning "-7-20"]
@@ -400,11 +400,11 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         begin
         (try
             let layerInterface : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic ((Obj.magic trackingEvent_arg)#getLayerInterface ())) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
-            if ((Obj.repr (!layerInterface#getGroupInterface ()).(0)) != (Obj.repr (self#getGroupInterface ()).(0))) then begin
+            if ((Obj.repr ((!layerInterface)#getGroupInterface ()).(0)) != (Obj.repr (self#getGroupInterface ()).(0))) then begin
                 ignore (((self#getUnitWaypointBehavior ())#getPossibleTargetList ())#add (!layerInterface));
-                ignore (!layerInterface#onMovementFound ((self#getTrackingEvent ())))
+                ignore ((!layerInterface)#onMovementFound ((self#getTrackingEvent ())))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "onMovement", e))
         end)
         end [@@warning "-7-20"]
@@ -414,7 +414,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         let trackingEvent_arg = Obj.repr trackingEvent_arg in
         begin
         let layerInterface : AdvancedRTSGameLayer.advancedRTSGameLayer ref = ref (((Obj.magic ((Obj.magic trackingEvent_arg)#getLayerInterface ())) :> AdvancedRTSGameLayer.advancedRTSGameLayer)) in ();
-        if ((Obj.repr (!layerInterface#getGroupInterface ()).(0)) != (Obj.repr (self#getGroupInterface ()).(0))) then begin
+        if ((Obj.repr ((!layerInterface)#getGroupInterface ()).(0)) != (Obj.repr (self#getGroupInterface ()).(0))) then begin
             ignore (((self#getUnitWaypointBehavior ())#getPossibleTargetList ())#add (!layerInterface))
         end
         end [@@warning "-7-20"]
@@ -423,13 +423,13 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method initRangeHack () : unit =
         begin
         let basicWeaponPart : BasicWeaponPart.basicWeaponPart ref = ref (((Obj.magic (self#getPartInterfaceArray ()).(0)) :> BasicWeaponPart.basicWeaponPart)) in ();
-        let weaponProperties : WeaponProperties.weaponProperties ref = ref (((!basicWeaponPart#getWeaponProperties ()) :> WeaponProperties.weaponProperties)) in ();
-        weaponRange <- (!weaponProperties#getRange ());
-        (self#set_initRangeAnimation) ((AdjustedCircleAnimation.createW (weaponRange, weaponRange, (self#getWidth ()), basicColorFactory#gREEN)));
+        let weaponProperties : WeaponProperties.weaponProperties ref = ref ((((!basicWeaponPart)#getWeaponProperties ()) :> WeaponProperties.weaponProperties)) in ();
+        weaponRange <- ((!weaponProperties)#getRange ());
+        (self#set_initRangeAnimation) (Obj.magic ((AdjustedCircleAnimation.createW (weaponRange, weaponRange, (self#getWidth ()), basicColorFactory#gREEN))));
         let sensorRange : int ref = ref ((weaponRange * sENSOR_RANGE_MULTIPLIER)) in ();
-        (self#set_initSensorRangeAnimation) ((AdjustedCircleAnimation.createW (!sensorRange, !sensorRange, (self#getWidth ()), basicColorFactory#rED)));
+        (self#set_initSensorRangeAnimation) (Obj.magic ((AdjustedCircleAnimation.createW (!sensorRange, !sensorRange, (self#getWidth ()), basicColorFactory#rED))));
         ignore ((self#getUnitWaypointBehavior ())#initRange (weaponRange));
-        (self#fireTimeHelper)#set_delay (((!weaponProperties#getReloadTime ())))
+        (self#fireTimeHelper)#set_delay ((((!weaponProperties)#getReloadTime ())))
         end [@@warning "-7"]
     
 
@@ -466,17 +466,17 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
         begin
         let point : GPoint.gPoint ref = ref ((((Obj.magic geographicMapCellPosition)#getMidPoint ()) :> GPoint.gPoint)) in ();
-        ignore (self#setPosition (((!point#getX ()) - (self#getHalfWidth ())), ((!point#getY ()) - (self#getHalfHeight ())), (self#z)))
+        ignore (self#setPosition ((((!point)#getX ()) - (self#getHalfWidth ())), (((!point)#getY ()) - (self#getHalfHeight ())), (self#z)))
         end [@@warning "-7-20"]
     
 
     method getCurrentGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapInterface#getCellPositionAtXY (((self#x) + (self#getHalfWidth ())), ((self#y) + (self#getHalfHeight ())))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+        let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapInterface)#getCellPositionAtXY (((self#x) + (self#getHalfWidth ())), ((self#y) + (self#getHalfHeight ())))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let raceTrackGeographicMap : RaceTrackGeographicMap.raceTrackGeographicMap ref = ref (((Obj.magic !geographicMapInterface) :> RaceTrackGeographicMap.raceTrackGeographicMap)) in ();
-        if (not (!raceTrackGeographicMap#isValid (!geographicMapCellPosition))) then begin
+        if (not ((!raceTrackGeographicMap)#isValid (!geographicMapCellPosition))) then begin
             raise (Failure (("Position is not really on the map: " ^ java_string_of (Obj.repr (!geographicMapCellPosition)))))
         end;
         (Obj.magic (!geographicMapCellPosition))
@@ -513,7 +513,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method down () : unit =
         begin
         let velocityProperties : VelocityProperties.velocityProperties ref = ref ((((self#getVehicleProperties ())#getVelocityProperties ()) :> VelocityProperties.velocityProperties)) in ();
-        if (not (!velocityProperties#isOverXYMaxForwardVelocity ())) then begin
+        if (not ((!velocityProperties)#isOverXYMaxForwardVelocity ())) then begin
             (self#accelerate (decelerationBasicDecimal))
         end
         end [@@warning "-7"]
@@ -522,7 +522,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method up () : unit =
         begin
         let velocityProperties : VelocityProperties.velocityProperties ref = ref ((((self#getVehicleProperties ())#getVelocityProperties ()) :> VelocityProperties.velocityProperties)) in ();
-        if (not (!velocityProperties#isOverXYMaxForwardVelocity ())) then begin
+        if (not ((!velocityProperties)#isOverXYMaxForwardVelocity ())) then begin
             (self#accelerate (accelerationBasicDecimal))
         end
         end [@@warning "-7"]
@@ -544,13 +544,13 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         let layerManager = Obj.repr layerManager in
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#getGameKeyEventList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         for index = 0 to !size - 1 do
-            let anyType : Obj.t ref = ref ((Obj.repr (!list#get (index)))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((!list)#get (index)))) in ();
             let key : int ref = ref ((GameKeyEventUtil.getKey (!anyType))) in ();
             ignore ((self#inputProcessorArray).(!key)#processEvent ((Obj.magic layerManager), (GameKeyEvent.get_nONE ())))
         done;
-        ignore (!list#clear ());
+        ignore ((!list)#clear ());
         (self#groundFriction ());
         (self#move ())
         end [@@warning "-7-20"]
@@ -567,10 +567,10 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         let layerManager = Obj.repr layerManager in
         begin
         let angleInfo : AngleInfo.angleInfo ref = ref (((rotationAnimationInterfaceP#getAngleInfoP ()) :> AngleInfo.angleInfo)) in ();
-        let angle : int ref = ref ((java_to_int (Obj.repr ((((!angleInfo#getAngle ()) + (self#slightAngle))))))) in ();
+        let angle : int ref = ref (((((!angleInfo)#getAngle ()) + (self#slightAngle)))) in ();
         ignore ((self#hashtable)#put (((SmallIntegerSingletonFactory.getInstance ())#getAt (1)), ((SmallIntegerSingletonFactory.getInstance ())#getAt ((java_to_int (Obj.repr ((((AngleFactory.getInstance ())#getAt (!angle))#getValue ()))))))));
         let salvoInterface : SalvoInterface.salvoInterface ref = ref (((Obj.magic (self#getPartInterfaceArray ()).(0)) :> SalvoInterface.salvoInterface)) in ();
-        ignore (!salvoInterface#process ((Obj.magic layerManager), !angle, 90))
+        ignore ((!salvoInterface)#process ((Obj.magic layerManager), !angle, 90))
         end [@@warning "-7-20"]
     
 
@@ -592,17 +592,17 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method groundFriction () : unit =
         begin
         let vehicleFrictionProperties : VehicleFrictionProperties.vehicleFrictionProperties ref = ref ((((self#getVehicleProperties ())#getVehicleFrictionProperties ()) :> VehicleFrictionProperties.vehicleFrictionProperties)) in ();
-        ignore (((self#getVehicleProperties ())#getVehicleFrictionProperties ())#friction (((self#getVehicleProperties ())#getVelocityProperties ()), (!vehicleFrictionProperties#getTireFrictionNominator ())))
+        ignore (((self#getVehicleProperties ())#getVehicleFrictionProperties ())#friction (((self#getVehicleProperties ())#getVelocityProperties ()), ((!vehicleFrictionProperties)#getTireFrictionNominator ())))
         end [@@warning "-7"]
     
 
     method trackTo ((reason : string)) : unit =
         begin
         let waypointBehaviorBase : WaypointBehaviorBase.waypointBehaviorBase ref = ref (((Obj.magic (self#waypointBehaviorBase)) :> WaypointBehaviorBase.waypointBehaviorBase)) in ();
-        let nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!waypointBehaviorBase#getNextUnvisitedPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        let point : GPoint.gPoint ref = ref (((!nextUnvisitedPathGeographicMapCellPosition#getMidPoint ()) :> GPoint.gPoint)) in ();
-        let dx : int ref = ref (((((self#getXP ()) + (self#getHalfWidth ()))) - (!point#getX ()))) in ();
-        let dy : int ref = ref (((((self#getYP ()) + (self#getHalfHeight ()))) - (!point#getY ()))) in ();
+        let nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!waypointBehaviorBase)#getNextUnvisitedPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let point : GPoint.gPoint ref = ref ((((!nextUnvisitedPathGeographicMapCellPosition)#getMidPoint ()) :> GPoint.gPoint)) in ();
+        let dx : int ref = ref (((((self#getXP ()) + (self#getHalfWidth ()))) - ((!point)#getX ()))) in ();
+        let dy : int ref = ref (((((self#getYP ()) + (self#getHalfHeight ()))) - ((!point)#getY ()))) in ();
         ignore (rtsLogHelper#trackTo ((Obj.magic self), !nextUnvisitedPathGeographicMapCellPosition, !dx, !dy, reason));
         (self#trackToDXY (!dx, !dy))
         end [@@warning "-7"]
@@ -620,7 +620,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         try
         begin
         let waypointBehaviorBase : WaypointBehaviorBase.waypointBehaviorBase ref = ref (((Obj.magic (self#waypointBehaviorBase)) :> WaypointBehaviorBase.waypointBehaviorBase)) in ();
-        let nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!waypointBehaviorBase#getNextUnvisitedPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!waypointBehaviorBase)#getNextUnvisitedPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let evading : bool ref = ref (false) in ();
         if ((Obj.repr ((self#getUnitWaypointBehavior ())#getSensorAction ())) == (Obj.repr (SensorActionFactory.getInstance ())#eVADE)) then begin
             ignore (rtsLogHelper#evade ((Obj.magic self)));
@@ -628,7 +628,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
             targetAngle := (!targetAngle + 180)
         end;
         let angleInfo : AngleInfo.angleInfo ref = ref (((rotationAnimationInterfaceP#getAngleInfoP ()) :> AngleInfo.angleInfo)) in ();
-        let angle : int ref = ref (((FrameUtil.getInstance ())#adjustAngleToFrameAngle (((!angleInfo#getAngle ()) - 270)))) in ();
+        let angle : int ref = ref (((FrameUtil.getInstance ())#adjustAngleToFrameAngle ((((!angleInfo)#getAngle ()) - 270)))) in ();
         ignore (rtsLogHelper#turnTo ((Obj.magic self), dx, dy, !angleInfo, !angle, movementAngle, !evading, !targetAngle));
         let gameKeyEventFactory : GameKeyEventFactory.gameKeyEventFactory ref = ref (((GameKeyEventFactory.getInstance ()) :> GameKeyEventFactory.gameKeyEventFactory)) in ();
         if ((dx = 0) && (dy = 0)) then begin
@@ -672,10 +672,10 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
                 let deltaAngle2 : int ref = ref (((movementAngle#getValue ()) - !angle)) in ();
                 if (!deltaAngle2 > 0) then begin
                     ignore (rtsLogHelper#rotateRight ((Obj.magic self)));
-                    ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))))
+                    ignore ((self#getGameKeyEventList ())#add (((!gameKeyEventFactory)#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))))
                 end else begin
                     ignore (rtsLogHelper#rotateLeft ((Obj.magic self)));
-                    ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))))
+                    ignore ((self#getGameKeyEventList ())#add (((!gameKeyEventFactory)#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ())))))))
                 end;
                 raise (Java_return (Obj.repr (true)))
             end else begin
@@ -690,7 +690,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method handleDeltalX ((dx : int), (_dy : int)) : unit =
         begin
         let waypointBehaviorBase : WaypointBehaviorBase.waypointBehaviorBase ref = ref (((Obj.magic (self#waypointBehaviorBase)) :> WaypointBehaviorBase.waypointBehaviorBase)) in ();
-        let nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!waypointBehaviorBase#getNextUnvisitedPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!waypointBehaviorBase)#getNextUnvisitedPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if (dx > 0) then begin
             movementAngle <- angleFactory#lEFT;
             steeringInsideGeographicMapCellPosition <- !nextUnvisitedPathGeographicMapCellPosition
@@ -705,7 +705,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method handleDeltalY ((_dx : int), (dy : int)) : unit =
         begin
         let waypointBehaviorBase : WaypointBehaviorBase.waypointBehaviorBase ref = ref (((Obj.magic (self#waypointBehaviorBase)) :> WaypointBehaviorBase.waypointBehaviorBase)) in ();
-        let nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!waypointBehaviorBase#getNextUnvisitedPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!waypointBehaviorBase)#getNextUnvisitedPathGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         if (dy > 0) then begin
             movementAngle <- angleFactory#uP;
             steeringInsideGeographicMapCellPosition <- !nextUnvisitedPathGeographicMapCellPosition
@@ -720,12 +720,12 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method trackToDXYTargetAngle ((dx : int), (dy : int), (targetAngle : int)) : unit =
         begin
         let list : BasicArrayList.basicArrayList ref = ref ((((self#getUnitWaypointBehavior ())#getSteeringVisitorList ()) :> BasicArrayList.basicArrayList)) in ();
-        if ((!list#size ()) > 0) then begin
-            for index = ((!list#size ()) - 1) downto 0 do
-                let steeringVisitor : SteeringVisitor.steeringVisitor ref = ref (((Obj.magic (!list#get (index))) :> SteeringVisitor.steeringVisitor)) in ();
-                let anyType : Obj.t ref = ref ((Obj.repr (!steeringVisitor#visit ((Obj.magic self))))) in ();
+        if (((!list)#size ()) > 0) then begin
+            for index = (((!list)#size ()) - 1) downto 0 do
+                let steeringVisitor : SteeringVisitor.steeringVisitor ref = ref (((Obj.magic ((!list)#get (index))) :> SteeringVisitor.steeringVisitor)) in ();
+                let anyType : Obj.t ref = ref ((Obj.repr ((!steeringVisitor)#visit ((Obj.magic self))))) in ();
                 if (!anyType == (Obj.magic 0)) then begin
-                    ignore (!list#removeAt (index))
+                    ignore ((!list)#removeAt (index))
                 end
             done;
             (self#fireOrMove ())
@@ -743,12 +743,12 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
             if ((self#showMoreCaptionStates) && (not (captionAnimationHelper#isShowing ()))) then begin
                 ignore (captionAnimationHelper#update (mOVE, basicColorFactory#gREEN))
             end;
-            ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))))))
+            ignore ((self#getGameKeyEventList ())#add (((!gameKeyEventFactory)#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ())))))))
         end else begin
             ignore (captionAnimationHelper#update ((CommonPhoneStrings.getInstance ())#fIRE, basicColorFactory#rED));
             ignore ((self#rtsLayer2LogHelper)#steeringFireOrStop ((Obj.magic self)));
             (self#allStop ());
-            ignore ((self#getGameKeyEventList ())#add ((!gameKeyEventFactory#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_kEY_NUM0" (Obj.repr ())))))));
+            ignore ((self#getGameKeyEventList ())#add (((!gameKeyEventFactory)#getInstanceForKey ((Obj.magic self), (Obj.magic (java_call_static "Canvas.get_kEY_NUM0" (Obj.repr ())))))));
             ignore ((TrackingEventHandler.getInstance ())#fireEvent ((self#getTrackingEvent ())))
         end
         end [@@warning "-7"]
@@ -758,22 +758,22 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         begin
         (try
             let velocityProperties : VelocityProperties.velocityProperties ref = ref ((((self#getVehicleProperties ())#getVelocityProperties ()) :> VelocityProperties.velocityProperties)) in ();
-            let velocityXScaled : int ref = ref ((java_to_int (Obj.repr (((!velocityProperties#getVelocityXBasicDecimalP ())#getScaled ()))))) in ();
-            let velocityYScaled : int ref = ref ((java_to_int (Obj.repr (((!velocityProperties#getVelocityYBasicDecimalP ())#getScaled ()))))) in ();
+            let velocityXScaled : int ref = ref ((java_to_int (Obj.repr ((((!velocityProperties)#getVelocityXBasicDecimalP ())#getScaled ()))))) in ();
+            let velocityYScaled : int ref = ref ((java_to_int (Obj.repr ((((!velocityProperties)#getVelocityYBasicDecimalP ())#getScaled ()))))) in ();
             ignore ((self#getUnitWaypointBehavior ())#move ());
             if ((!velocityXScaled <> 0) || (!velocityYScaled <> 0)) then begin
                 ignore ((self#getUnitWaypointBehavior ())#setMoving (true));
                 let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
-                let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref (((!geographicMapCompositeInterface#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
+                let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
                 ignore (layerPartialCellPositionsUtil#getAllDXY (!geographicMapInterface, (Obj.magic self), !velocityXScaled, !velocityYScaled, (getPartialpositionlist ())));
                 let cellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((DropCellPositionHistory.getInstance ())#getCellPositionWithDrop ((getPartialpositionlist ())))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                 if ((Obj.repr !cellPosition) == (Obj.repr cellPositionFactory#nONE)) then begin
-                    let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+                    let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
                     let tiledLayerUtil : TiledLayerUtil.tiledLayerUtil ref = ref (((TiledLayerUtil.getInstance ()) :> TiledLayerUtil.tiledLayerUtil)) in ();
                     let x : int ref = ref (((self#x) + !velocityXScaled)) in ();
                     let y : int ref = ref (((self#y) + !velocityYScaled)) in ();
-                    x := (!tiledLayerUtil#keepOnMapX (!tiledLayer, !x, (self#getWidth ())));
-                    y := (!tiledLayerUtil#keepOnMapY (!tiledLayer, !y, (self#getHeight ())));
+                    x := ((!tiledLayerUtil)#keepOnMapX (!tiledLayer, !x, (self#getWidth ())));
+                    y := ((!tiledLayerUtil)#keepOnMapY (!tiledLayer, !y, (self#getHeight ())));
                     ignore (self#setPosition (!x, !y, (self#z)))
                 end else begin
                     let allbinaryLayer : AllBinaryLayer.allBinaryLayer ref = ref ((((DropCellPositionHistory.getInstance ())#getLayerInterface (!cellPosition)) :> AllBinaryLayer.allBinaryLayer)) in ();
@@ -789,7 +789,7 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
             if (((self#getUnitWaypointBehavior ())#isMovingFromStopped ()) && (self#isVisible ())) then begin
                 ignore ((SecondaryPlayerQueueFactory.getInstance ())#add (moveSoundInterface))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "move", e))
         end)
         end [@@warning "-7"]
@@ -798,8 +798,8 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method allStop () : unit =
         begin
         let velocityProperties : VelocityProperties.velocityProperties ref = ref ((((self#getVehicleProperties ())#getVelocityProperties ()) :> VelocityProperties.velocityProperties)) in ();
-        ignore ((!velocityProperties#getVelocityXBasicDecimalP ())#setint (0));
-        ignore ((!velocityProperties#getVelocityYBasicDecimalP ())#setint (0))
+        ignore (((!velocityProperties)#getVelocityXBasicDecimalP ())#setint (0));
+        ignore (((!velocityProperties)#getVelocityYBasicDecimalP ())#setint (0))
         end [@@warning "-7"]
     
 
@@ -809,8 +809,8 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
         if (self#isVisible ()) then begin
             ignore (super#paint ((Obj.magic graphics)));
             let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((self#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-            let viewX : int ref = ref ((!viewPosition#getX ())) in ();
-            let viewY : int ref = ref ((!viewPosition#getY ())) in ();
+            let viewX : int ref = ref (((!viewPosition)#getX ())) in ();
+            let viewY : int ref = ref (((!viewPosition)#getY ())) in ();
             ignore (decalAnimation#paintXY ((Obj.magic graphics), !viewX, !viewY));
             ignore ((self#rangeAnimation)#paintXY ((Obj.magic graphics), !viewX, !viewY));
             ignore ((self#sensorRangeAnimation)#paintXY ((Obj.magic graphics), !viewX, !viewY));
@@ -924,8 +924,8 @@ class unitLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindin
     method createHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         let rtsLayerHudPaintable : RTSLayerHudPaintable.rTSLayerHudPaintable ref = ref (((RTSLayerHudPaintable.getInstance ()) :> RTSLayerHudPaintable.rTSLayerHudPaintable)) in ();
-        ignore (!rtsLayerHudPaintable#setBasicColorP (((self#allBinaryGameLayerManagerP)#getForegroundBasicColor ())));
-        ignore (!rtsLayerHudPaintable#setRtsLayer ((Obj.magic self)));
+        ignore ((!rtsLayerHudPaintable)#setBasicColorP (((self#allBinaryGameLayerManagerP)#getForegroundBasicColor ())));
+        ignore ((!rtsLayerHudPaintable)#setRtsLayer ((Obj.magic self)));
         (Obj.magic (!rtsLayerHudPaintable))
         end [@@warning "-7"]
     

@@ -63,13 +63,13 @@ class customLoaderTag () =
     method setCustomLoaderWebappPath () : unit =
         begin
         (try
-            let anyType : Obj.t ref = ref ((Obj.repr ((new CustomLoaderHelperFactory.customLoaderHelperFactory ())#getInstance (propertiesHashMap, pageContext)))) in ();
-            let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
+            let anyType : Obj.t ref = ref ((Obj.repr ((new CustomLoaderHelperFactory.customLoaderHelperFactory ())#getInstance_j2 (propertiesHashMap, pageContext)))) in ();
+            let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
             let methodParams : string array ref = ref ([| (java_get_class (Obj.repr webappPath)) |]) in ();
             let methodArgs : Obj.t array ref = ref ([| webappPath |]) in ();
-            let setMethod : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("setWebappPath", !methodParams)))) in ();
-            ignore ((Obj.magic !setMethod)#invoke (!anyType, !methodArgs))
-        with e -> begin
+            let setMethod : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            ignore ((Obj.magic (!setMethod))#invoke (!anyType, !methodArgs))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-7"]
@@ -88,7 +88,7 @@ class customLoaderTag () =
                 end
             end;
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

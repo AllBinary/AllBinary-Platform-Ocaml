@@ -16,10 +16,12 @@
 (* package org.allbinary.business.init.db *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
 let iNITFILE : string = "userdbinitdata.dat"
 let get_iNITFILE () = iNITFILE
 let () = java_register_static "UserDbInitInfo.get_iNITFILE" (fun _ -> Obj.repr (get_iNITFILE ()))
+let jskip_userDbInitInfo : bool ref = ref false
 class userDbInitInfo () =
   object
     inherit DbInitInfo.dbInitInfo (iNITFILE, true)
@@ -28,11 +30,22 @@ class userDbInitInfo () =
 
     initializer
       begin
+        let jskip = !jskip_userDbInitInfo in jskip_userDbInitInfo := false;
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_userDbInitInfo_1 (jself : Obj.t) ((read : bool)) : unit =
+  let self : userDbInitInfo = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "UserDbInitInfo" (fun arguments -> Obj.repr (new userDbInitInfo (Obj.obj arguments)))
+let new_userDbInitInfo_1 jarguments =
+  let self = new userDbInitInfo () in
+  jinit_userDbInitInfo_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "UserDbInitInfo:1" (fun arguments -> Obj.repr (new_userDbInitInfo_1 (Obj.obj arguments)))
 
 

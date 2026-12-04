@@ -44,10 +44,10 @@ class demoGameStartupRunnable (demoCanvas_arg) =
             ignore ((Obj.magic demoCanvas)#create ());
             ignore ((Obj.magic demoCanvas)#start ());
             ignore (self#setRunning (false))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (self#setRunning (false));
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
         end)
         end [@@warning "-7"]
     

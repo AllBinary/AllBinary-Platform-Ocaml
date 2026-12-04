@@ -84,12 +84,12 @@ class imageModifierUtil () =
         let image = Obj.repr image in
         begin
         let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
+        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!htmlImage))#getImage ())))) in ();
         let originalPlaynImage : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic (Obj.magic originalImage)))#getImage ())))) in ();
-        let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasImage)#canvas ()))) in ();
-        ignore ((Obj.magic !canvas)#clear ());
-        ignore ((Obj.magic !canvas)#setAlpha (alpha));
-        ignore ((Obj.magic !canvas)#drawImage ((Obj.magic !originalPlaynImage), 0, 0))
+        let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic (!canvasImage))#canvas ()))) in ();
+        ignore ((Obj.magic (!canvas))#clear ());
+        ignore ((Obj.magic (!canvas))#setAlpha (alpha));
+        ignore ((Obj.magic (!canvas))#drawImage ((Obj.magic !originalPlaynImage), 0, 0))
         end [@@warning "-20"]
     
 
@@ -99,9 +99,9 @@ class imageModifierUtil () =
         let alphaF : float ref = ref (alpha) in ();
         let alphaFloat : float ref = ref ((!alphaF /. 255.)) in ();
         let htmlImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !htmlImage)#getImage ())))) in ();
-        let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic !canvasImage)#canvas ()))) in ();
-        ignore ((Obj.magic !canvas)#setAlpha (!alphaFloat))
+        let canvasImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!htmlImage))#getImage ())))) in ();
+        let canvas : Obj.t ref = ref ((Obj.repr ((Obj.magic (!canvasImage))#canvas ()))) in ();
+        ignore ((Obj.magic (!canvas))#setAlpha (!alphaFloat))
         end [@@warning "-20"]
     
 
@@ -125,7 +125,7 @@ class imageModifierUtil () =
         begin
         let image3 : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic (Obj.magic image)))#getImage ())))) in ();
         if ((Obj.magic !image3) != (Obj.magic 0)) then begin
-            if ((((Obj.magic !image3)#isReady ()) || ((((Obj.magic !image3)#width ()) + ((Obj.magic !image3)#height ())) <= 0)) || (((Obj.magic image)#getName ()) = (Obj.magic resourceCallbackStrings)#fROM_DATA)) then begin
+            if ((((Obj.magic (!image3))#isReady ()) || ((((Obj.magic (!image3))#width ()) + ((Obj.magic (!image3))#height ())) <= 0)) || (((Obj.magic image)#getName ()) = (Obj.magic resourceCallbackStrings)#fROM_DATA)) then begin
                 (self#copy ((Obj.magic imageArray), index, (Obj.magic image), (Obj.magic !image3)))
             end else begin
                 let callback : Obj.t ref = ref ((Obj.repr (let outer_self = self in object (self)
@@ -135,7 +135,7 @@ class imageModifierUtil () =
                     method onSuccess : 'any1. 'any1 -> unit = fun (_resource) ->
                         begin
                         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                        ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr ((Obj.magic resourceCallbackStrings)#dONE)) ^ ((Obj.magic image)#getName ())), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE));
+                        ignore ((Obj.magic (!logUtil_arg))#putF ((java_string_of (Obj.repr ((Obj.magic resourceCallbackStrings)#dONE)) ^ ((Obj.magic image)#getName ())), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE));
                         (outer_self#copy ((Obj.magic imageArray), index, (Obj.magic image), (Obj.magic !image3)))
                         end
                     
@@ -143,10 +143,10 @@ class imageModifierUtil () =
                     method onFailure ((_e : exn)) : unit =
                         begin
                         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-                        ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append ((Obj.magic resourceCallbackStrings)#eRROR))#append (((Obj.magic image)#getName ()))))), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
+                        ignore ((Obj.magic (!logUtil_arg))#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append ((Obj.magic resourceCallbackStrings)#eRROR))#append (((Obj.magic image)#getName ()))))), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
                         end
                 end))) in ();
-                ignore ((Obj.magic !image3)#addCallback ((Obj.magic !callback)))
+                ignore ((Obj.magic (!image3))#addCallback ((Obj.magic !callback)))
             end
         end else begin
             ignore ((Obj.magic logUtil)#putF (((Obj.magic resourceCallbackStrings)#nULL + ((Obj.magic image)#isMutable ())), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
@@ -161,10 +161,10 @@ class imageModifierUtil () =
         begin
         (try
             let image2 : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImage" (Obj.repr (((Obj.magic image3)#width ()), ((Obj.magic image3)#height ()))))))) in ();
-            let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic !image2)#getGraphics ()))) in ();
-            ignore ((Obj.magic !graphics)#drawImage ((Obj.magic image), 0, 0, (Anchor.get_tOP_LEFT ())));
+            let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!image2))#getGraphics ()))) in ();
+            ignore ((Obj.magic (!graphics))#drawImage ((Obj.magic image), 0, 0, (Anchor.get_tOP_LEFT ())));
             (Obj.magic imageArray).(index) <- (Obj.magic !image2)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#putF ((commonStrings#eXCEPTION_LABEL ^ java_string_of (Obj.repr ((Obj.magic resourceCallbackStrings)#dONE))), (Obj.magic self), (Obj.magic resourceCallbackStrings)#hANDLE_IMAGE))
         end)
         end [@@warning "-20"]

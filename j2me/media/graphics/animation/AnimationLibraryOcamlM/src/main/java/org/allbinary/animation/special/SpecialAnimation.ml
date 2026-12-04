@@ -30,7 +30,7 @@ class specialAnimation ((animationBehavior : AnimationBehavior.animationBehavior
     method nextFrame () : unit =
         begin
         let indexedAnimationBehavior : IndexedAnimationBehavior.indexedAnimationBehavior ref = ref ((((Obj.magic (self#animationBehaviorP))) :> IndexedAnimationBehavior.indexedAnimationBehavior)) in ();
-        !indexedAnimationBehavior#set_loopIndex (!indexedAnimationBehavior#loopIndex + 1)
+        (!indexedAnimationBehavior)#set_loopIndex ((!indexedAnimationBehavior)#loopIndex + 1)
         end [@@warning "-7"]
     
 

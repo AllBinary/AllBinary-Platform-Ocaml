@@ -57,7 +57,7 @@ class gameConfiguration ((name_arg : string), (defaultValue_arg : int), (minValu
         if ((Obj.repr value) != (Obj.repr value_arg)) then begin
             let oldValue : int ref = ref (value) in ();
             value <- value_arg;
-            ignore ((GameFeatureEventHandler.getInstance ())#fireEvent ((new GameFeatureEvent.gameFeatureEvent ((Obj.magic self), (java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append (name))#append (" value: from: "))#appendint ((java_to_int (Obj.repr (!oldValue)))))#append (" to "))#appendint ((java_to_int (Obj.repr (value)))))))))))
+            ignore ((GameFeatureEventHandler.getInstance ())#fireEvent ((new GameFeatureEvent.gameFeatureEvent ((Obj.magic self), (java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append (name))#append (" value: from: "))#appendint ((!oldValue)))#append (" to "))#appendint (value))))))))
         end
         end
     
@@ -125,19 +125,19 @@ class gameConfiguration ((name_arg : string), (defaultValue_arg : int), (minValu
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Name: "));
-        ignore (!stringBuffer#append (name));
-        ignore (!stringBuffer#append (" Min: "));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((self#getMinValue ()))))));
-        ignore (!stringBuffer#append (" Max: "));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((self#getMaxValue ()))))));
-        ignore (!stringBuffer#append (" Value: "));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((self#getValue ()))))));
-        ignore (!stringBuffer#append (" Default: "));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((self#getDefaultValue ()))))));
-        ignore (!stringBuffer#append (" Modifiable: "));
-        ignore (!stringBuffer#appendboolean ((self#isModifiable ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("Name: "));
+        ignore ((!stringBuffer)#append (name));
+        ignore ((!stringBuffer)#append (" Min: "));
+        ignore ((!stringBuffer)#appendint ((self#getMinValue ())));
+        ignore ((!stringBuffer)#append (" Max: "));
+        ignore ((!stringBuffer)#appendint ((self#getMaxValue ())));
+        ignore ((!stringBuffer)#append (" Value: "));
+        ignore ((!stringBuffer)#appendint ((self#getValue ())));
+        ignore ((!stringBuffer)#append (" Default: "));
+        ignore ((!stringBuffer)#appendint ((self#getDefaultValue ())));
+        ignore ((!stringBuffer)#append (" Modifiable: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isModifiable ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 

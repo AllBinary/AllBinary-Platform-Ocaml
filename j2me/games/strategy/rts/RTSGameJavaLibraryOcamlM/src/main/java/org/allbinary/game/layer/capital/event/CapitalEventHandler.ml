@@ -31,7 +31,7 @@ class capitalEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let capitalEventListenerInterface : CapitalEventListenerInterface.capitalEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> CapitalEventListenerInterface.capitalEventListenerInterface)) in ();
-        ignore (!capitalEventListenerInterface#onCapitalChangeEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!capitalEventListenerInterface)#onCapitalChangeEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

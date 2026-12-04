@@ -52,13 +52,13 @@ class scoreComparator ((isHighestBest_arg : bool)) =
         let scoreOne : int ref = ref (0) in ();
         let scoreTwo : int ref = ref (0) in ();
         (try
-            ignore (!inputStreamOne#readUTF ());
-            ignore (!inputStreamTwo#readUTF ());
-            scoreOne := (!inputStreamOne#readLong ());
-            scoreTwo := (!inputStreamTwo#readLong ())
-        with e -> begin
+            ignore ((!inputStreamOne)#readUTF ());
+            ignore ((!inputStreamTwo)#readUTF ());
+            scoreOne := ((!inputStreamOne)#readLong ());
+            scoreTwo := ((!inputStreamTwo)#readLong ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "compare", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "compare", e))
         end);
         if isHighestBest then begin
             raise (Java_return (Obj.repr ((self#getHighTooLow (!scoreOne, !scoreTwo)))))

@@ -46,15 +46,15 @@ class anyRandomDropCellPositionGenerator () =
         let basicGeographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((Obj.magic geographicMapInterface_arg)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
         let randomFactory : MyRandomFactory.myRandomFactory ref = ref (((MyRandomFactory.getInstance ()) :> MyRandomFactory.myRandomFactory)) in ();
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface_arg)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let total : int ref = ref (((!tiledLayer#getColumns ()) * (!tiledLayer#getRows ()))) in ();
+        let total : int ref = ref ((((!tiledLayer)#getColumns ()) * ((!tiledLayer)#getRows ()))) in ();
         let randomColumn : int ref = ref (0) in ();
         let randomRow : int ref = ref (0) in ();
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic 0) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let index : int ref = ref (!total) in ();
         while ((index := !index - 1; !index) >= 0) do
-            randomColumn := (!randomFactory#getAbsoluteNextInt ((!tiledLayer#getColumns ())));
-            randomRow := (!randomFactory#getAbsoluteNextInt ((!tiledLayer#getRows ())));
-            geographicMapCellPosition := (!basicGeographicMapCellPositionFactory#getAt (!randomColumn, !randomRow));
+            randomColumn := ((!randomFactory)#getAbsoluteNextInt (((!tiledLayer)#getColumns ())));
+            randomRow := ((!randomFactory)#getAbsoluteNextInt (((!tiledLayer)#getRows ())));
+            geographicMapCellPosition := ((!basicGeographicMapCellPositionFactory)#getAt (!randomColumn, !randomRow));
             if (self#isDropAllowedAt (!geographicMapCellPosition)) then begin
                 ignore (list#add (!geographicMapCellPosition))
             end

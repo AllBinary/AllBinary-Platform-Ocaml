@@ -35,10 +35,10 @@ let main ((_args : string array)) : unit =
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 (try
-                    ignore ((Obj.magic !logUtil_arg)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#rUN));
+                    ignore ((Obj.magic (!logUtil_arg))#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#rUN));
                     ignore ((new ImageToolJFrame.imageToolJFrame ())#setVisible (true))
-                with e -> begin
-                    ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
                 end)
                 end
         end)))

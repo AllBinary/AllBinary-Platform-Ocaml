@@ -46,13 +46,13 @@ class inventorySearchLoopInfo () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (cURRENT));
-        ignore (!stringBuffer#appendint (currentPage));
-        ignore (!stringBuffer#append (nUM));
-        ignore (!stringBuffer#appendint (numberOfResults));
-        ignore (!stringBuffer#append (lAST));
-        ignore (!stringBuffer#appendint (lastPage));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (cURRENT));
+        ignore ((!stringBuffer)#appendint (currentPage));
+        ignore ((!stringBuffer)#append (nUM));
+        ignore ((!stringBuffer)#appendint (numberOfResults));
+        ignore ((!stringBuffer)#append (lAST));
+        ignore ((!stringBuffer)#appendint (lastPage));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

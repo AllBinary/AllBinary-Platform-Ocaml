@@ -81,19 +81,19 @@ class touchButtonLocationHelper () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("totalColumns: "));
-        ignore (!stringBuffer#appendint (totalColumns));
-        ignore (!stringBuffer#append (" totalRows: "));
-        ignore (!stringBuffer#appendint (totalRows));
-        ignore (!stringBuffer#append (" columnsRemainder: "));
-        ignore (!stringBuffer#appendint (columnsRemainder));
-        ignore (!stringBuffer#append (" rowsRemainder: "));
-        ignore (!stringBuffer#appendint (rowsRemainder));
-        ignore (!stringBuffer#append (" columnsRemainderHalf: "));
-        ignore (!stringBuffer#appendint (columnsRemainderHalf));
-        ignore (!stringBuffer#append (" rowsRemainderHalf: "));
-        ignore (!stringBuffer#appendint (rowsRemainderHalf));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("totalColumns: "));
+        ignore ((!stringBuffer)#appendint (totalColumns));
+        ignore ((!stringBuffer)#append (" totalRows: "));
+        ignore ((!stringBuffer)#appendint (totalRows));
+        ignore ((!stringBuffer)#append (" columnsRemainder: "));
+        ignore ((!stringBuffer)#appendint (columnsRemainder));
+        ignore ((!stringBuffer)#append (" rowsRemainder: "));
+        ignore ((!stringBuffer)#appendint (rowsRemainder));
+        ignore ((!stringBuffer)#append (" columnsRemainderHalf: "));
+        ignore ((!stringBuffer)#appendint (columnsRemainderHalf));
+        ignore ((!stringBuffer)#append (" rowsRemainderHalf: "));
+        ignore ((!stringBuffer)#appendint (rowsRemainderHalf));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer
@@ -107,11 +107,11 @@ class touchButtonLocationHelper () =
         ();
         let buttonSize : int ref = ref ((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        totalColumns <- (Float.to_int (Float.round (((float_of_int ((!displayInfo#getLastWidth ()))) /. (float_of_int (!buttonSize))))));
-        totalRows <- (Float.to_int (Float.round (((float_of_int ((!displayInfo#getLastHeight ()))) /. (float_of_int (!buttonSize))))));
-        columnsRemainder <- ((!displayInfo#getLastWidth ()) mod !buttonSize);
+        totalColumns <- (Float.to_int (Float.round (((float_of_int (((!displayInfo)#getLastWidth ()))) /. (float_of_int (!buttonSize))))));
+        totalRows <- (Float.to_int (Float.round (((float_of_int (((!displayInfo)#getLastHeight ()))) /. (float_of_int (!buttonSize))))));
+        columnsRemainder <- (((!displayInfo)#getLastWidth ()) mod !buttonSize);
         columnsRemainderHalf <- ((columnsRemainder asr 1));
-        rowsRemainder <- ((!displayInfo#getLastHeight ()) mod !buttonSize);
+        rowsRemainder <- (((!displayInfo)#getLastHeight ()) mod !buttonSize);
         rowsRemainderHalf <- ((rowsRemainder asr 1))
       end
   end

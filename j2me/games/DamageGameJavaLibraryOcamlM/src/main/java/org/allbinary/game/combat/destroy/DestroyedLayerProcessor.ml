@@ -50,23 +50,23 @@ class destroyedLayerProcessor () =
         let allBinaryLayerManager = Obj.repr allBinaryLayerManager in
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#getList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         let destroyedEventHandler : DestroyedEventHandler.destroyedEventHandler ref = ref (((DestroyedEventHandler.getInstance ()) :> DestroyedEventHandler.destroyedEventHandler)) in ();
         let destroyEventCircularStaticPool : DestroyEventCircularStaticPool.destroyEventCircularStaticPool ref = ref (((DestroyEventCircularStaticPool.getInstance ()) :> DestroyEventCircularStaticPool.destroyEventCircularStaticPool)) in ();
         let destroyedEvent : DestroyedEvent.destroyedEvent ref = ref (((Obj.magic 0) :> DestroyedEvent.destroyedEvent)) in ();
         let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic 0) :> AllBinaryLayer.allBinaryLayer)) in ();
         for index = 0 to !size - 1 do
-            let layerInterfaceCanBeNull : Obj.t ref = ref ((Obj.repr !list#objectArray.(index))) in ();
+            let layerInterfaceCanBeNull : Obj.t ref = ref ((Obj.repr (!list)#objectArray.(index))) in ();
             if (!layerInterfaceCanBeNull != (Obj.magic 0)) then begin
                 layerInterface := (Obj.magic !layerInterfaceCanBeNull);
                 ignore ((Obj.magic allBinaryLayerManager)#remove (!layerInterface));
-                destroyedEvent := (!destroyEventCircularStaticPool#getInstanceForLayer (!layerInterface));
-                ignore (!destroyedEventHandler#fireEvent (!destroyedEvent))
+                destroyedEvent := ((!destroyEventCircularStaticPool)#getInstanceForLayer (!layerInterface));
+                ignore ((!destroyedEventHandler)#fireEvent (!destroyedEvent))
             end else begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ()
             end
         done;
-        ignore (!list#clear ())
+        ignore ((!list)#clear ())
         end [@@warning "-7-20"]
 
     initializer

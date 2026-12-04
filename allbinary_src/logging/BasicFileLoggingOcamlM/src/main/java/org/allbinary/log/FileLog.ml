@@ -99,12 +99,12 @@ let rec createLogFile () : bool =
             end else begin
                 firstTime := false;
                 let raFile : Obj.t ref = ref ((Obj.repr (new RandomAccessFile.randomAccessFile (!logFile, "rw")))) in ();
-                ignore ((Obj.magic !raFile)#seek (((Obj.magic !raFile)#length ())));
-                fileOut := (new java_buffered_writer (Obj.repr ((new java_file_writer (Obj.repr (((Obj.magic !raFile)#getFD ())))))))
+                ignore ((Obj.magic (!raFile))#seek (((Obj.magic (!raFile))#length ())));
+                fileOut := (new java_buffered_writer (Obj.repr ((new java_file_writer (Obj.repr (((Obj.magic (!raFile))#getFD ())))))))
             end;
             let canWrite : bool ref = ref ((!logFile#canWrite ())) in ();
             !canWrite
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_endline (java_string_of (Obj.repr (("Error Creating Log: " ^ java_string_of (Obj.repr (e)))))));
             false
         end)
@@ -114,26 +114,26 @@ and createLogFileBackup () : bool =
         begin
         (try
             let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            logFileBak := (new java_file (Obj.repr (logPath, (java_string_of (Obj.repr (((!stringMaker#append (backupFileName))#append ((CommonSeps.getInstance ())#pERIOD))#appendint (!backupIndex)))))));
+            logFileBak := (new java_file (Obj.repr (logPath, (java_string_of (Obj.repr ((((!stringMaker)#append (backupFileName))#append ((CommonSeps.getInstance ())#pERIOD))#appendint (!backupIndex)))))));
             while (!logFileBak#isFile ()) do
                 backupIndex := !backupIndex + 1;
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                logFileBak := (new java_file (Obj.repr (logPath, (java_string_of (Obj.repr (((!stringMaker#append (backupFileName))#append ((CommonSeps.getInstance ())#pERIOD))#appendint (!backupIndex)))))))
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                logFileBak := (new java_file (Obj.repr (logPath, (java_string_of (Obj.repr ((((!stringMaker)#append (backupFileName))#append ((CommonSeps.getInstance ())#pERIOD))#appendint (!backupIndex)))))))
             done;
             let line : string ref = ref ("") in ();
             let tmpOut : java_buffered_writer ref = ref (((new java_buffered_writer (Obj.repr ((new java_file_writer (Obj.repr (!logFileBak)))))) :> java_buffered_writer)) in ();
             let tmpIn : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr ((new java_file_reader (Obj.repr (!logFile)))))) :> java_buffered_reader)) in ();
-            while (!tmpIn#ready ()) do
-                line := (!tmpIn#readLine ());
-                ignore (!tmpOut#write (!line, 0, (String.length !line)));
-                ignore (!tmpOut#newLine ())
+            while ((!tmpIn)#ready ()) do
+                line := ((!tmpIn)#readLine ());
+                ignore ((!tmpOut)#write (!line, 0, (String.length (!line))));
+                ignore ((!tmpOut)#newLine ())
             done;
-            ignore (!tmpOut#flush ());
-            ignore (!tmpOut#close ());
-            ignore (!tmpIn#close ());
+            ignore ((!tmpOut)#flush ());
+            ignore ((!tmpOut)#close ());
+            ignore ((!tmpIn)#close ());
             ignore (!logFile#delete ());
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_endline (java_string_of (Obj.repr (("Error Creating Backup: " ^ java_string_of (Obj.repr (e)))))));
             false
         end)
@@ -185,11 +185,11 @@ and put_j4 : 'any2. string * 'any2 * string * exn -> string = fun ((specialMessa
                 className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, !functionName, !specialMessage, exception_))) in ();
-            ignore (!fileOut#write (!message, 0, (String.length !message)));
+            ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());
             (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.obj (java_new "String" (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))))
         end)
         end
@@ -224,11 +224,11 @@ and put_j4_String_Object_String_Throwable : 'any2. string * 'any2 * string * exn
                 className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, !functionName, !specialMessage, exception_))) in ();
-            ignore (!fileOut#write (!message, 0, (String.length !message)));
+            ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());
             (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.obj (java_new "String" (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))))
         end)
         end
@@ -264,11 +264,11 @@ and put_j4_String_String_String_Exception ((specialMessage : string), (className
                 specialMessage := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (className, !functionName, !specialMessage, exception_))) in ();
-            ignore (!fileOut#write (!message, 0, (String.length !message)));
+            ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());
             (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message)))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (Obj.obj (java_new "String" (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))))
         end)
         end

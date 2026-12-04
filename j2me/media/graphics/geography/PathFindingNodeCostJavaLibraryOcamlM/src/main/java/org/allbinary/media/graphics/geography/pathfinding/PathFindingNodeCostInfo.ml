@@ -87,15 +87,15 @@ class pathFindingNodeCostInfo ((costFromStart : int), (costToGoal : int)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((java_get_class (Obj.repr self))));
-        ignore (!stringBuffer#append ((CommonLabels.getInstance ())#cOLON_SEP));
-        ignore (!stringBuffer#append ("CostFromStart: "));
-        ignore (!stringBuffer#appendlong (costFromStartP));
-        ignore (!stringBuffer#append (" CostToEnd: "));
-        ignore (!stringBuffer#appendlong (costToEndP));
-        ignore (!stringBuffer#append (" TotalCost: "));
-        ignore (!stringBuffer#appendlong (totalCostP));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((java_get_class (Obj.repr self))));
+        ignore ((!stringBuffer)#append ((CommonLabels.getInstance ())#cOLON_SEP));
+        ignore ((!stringBuffer)#append ("CostFromStart: "));
+        ignore ((!stringBuffer)#appendlong (costFromStartP));
+        ignore ((!stringBuffer)#append (" CostToEnd: "));
+        ignore ((!stringBuffer)#appendlong (costToEndP));
+        ignore ((!stringBuffer)#append (" TotalCost: "));
+        ignore ((!stringBuffer)#appendlong (totalCostP));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

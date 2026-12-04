@@ -42,6 +42,7 @@ open Allbinary_java [@@warning "-33"]
 let nAME : string = "If Color At"
 let get_nAME () = nAME
 let () = java_register_static "ColorAtActionScriptCondition.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
+let jskip_colorAtActionScriptCondition : bool ref = ref false
 class colorAtActionScriptCondition () =
   object (self)
     inherit BasicProfileActionScriptCondition.basicProfileActionScriptCondition (nAME) as super
@@ -89,15 +90,15 @@ class colorAtActionScriptCondition () =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_lOCATION_X ()), (string_of_int ((self#getPoint ())#x))));
-        ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_lOCATION_Y ()), (string_of_int ((self#getPoint ())#y))));
-        ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mIN_RED ()), (string_of_int (((self#getColorRangeInterface ())#getMinRed ())))));
-        ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mAX_RED ()), (string_of_int (((self#getColorRangeInterface ())#getMaxRed ())))));
-        ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mIN_GREEN ()), (string_of_int (((self#getColorRangeInterface ())#getMinGreen ())))));
-        ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mAX_GREEN ()), (string_of_int (((self#getColorRangeInterface ())#getMaxGreen ())))));
-        ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mIN_BLUE ()), (string_of_int (((self#getColorRangeInterface ())#getMinBlue ())))));
-        ignore (!hashMap#put ((ColorAtActionScriptConditionData.get_mAX_BLUE ()), (string_of_int (((self#getColorRangeInterface ())#getMaxBlue ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
+        ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_lOCATION_X ()), (string_of_int ((self#getPoint ())#x))));
+        ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_lOCATION_Y ()), (string_of_int ((self#getPoint ())#y))));
+        ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_mIN_RED ()), (string_of_int (((self#getColorRangeInterface ())#getMinRed ())))));
+        ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_mAX_RED ()), (string_of_int (((self#getColorRangeInterface ())#getMaxRed ())))));
+        ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_mIN_GREEN ()), (string_of_int (((self#getColorRangeInterface ())#getMinGreen ())))));
+        ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_mAX_GREEN ()), (string_of_int (((self#getColorRangeInterface ())#getMaxGreen ())))));
+        ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_mIN_BLUE ()), (string_of_int (((self#getColorRangeInterface ())#getMinBlue ())))));
+        ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_mAX_BLUE ()), (string_of_int (((self#getColorRangeInterface ())#getMaxBlue ())))));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -106,7 +107,7 @@ class colorAtActionScriptCondition () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (ColorAtActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
+        ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (ColorAtActionScriptConditionData.get_nAME ()), (self#toHashMap ())))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
@@ -115,11 +116,11 @@ class colorAtActionScriptCondition () =
         try
         begin
         let capturedBufferedImageCacheable : BufferedImageFrameCacheable.bufferedImageFrameCacheable ref = ref (((Obj.magic (((Obj.magic (CapturedBufferedImagesCacheSingleton.getInstance ())))#get ((frame)))) :> BufferedImageFrameCacheable.bufferedImageFrameCacheable)) in ();
-        let bufferedImage : Obj.t ref = ref ((Obj.repr (!capturedBufferedImageCacheable#getBufferedImage ()))) in ();
+        let bufferedImage : Obj.t ref = ref ((Obj.repr ((!capturedBufferedImageCacheable)#getBufferedImage ()))) in ();
         let automaticCacheInterface : AutomaticCacheInterface.automaticCacheInterface ref = ref (((ColorCacheFactory.getInstance ()) :> AutomaticCacheInterface.automaticCacheInterface)) in ();
-        let colorInteger : int ref = ref ((((Obj.magic !bufferedImage)#getRGB ((self#getPoint ())#x, (self#getPoint ())#y)))) in ();
-        let colorCacheable : ColorCacheable.colorCacheable ref = ref (((Obj.magic (!automaticCacheInterface#get (!colorInteger))) :> ColorCacheable.colorCacheable)) in ();
-        let color : Obj.t ref = ref ((Obj.repr (!colorCacheable#getColor ()))) in ();
+        let colorInteger : int ref = ref ((((Obj.magic (!bufferedImage))#getRGB ((self#getPoint ())#x, (self#getPoint ())#y)))) in ();
+        let colorCacheable : ColorCacheable.colorCacheable ref = ref (((Obj.magic ((!automaticCacheInterface)#get (!colorInteger))) :> ColorCacheable.colorCacheable)) in ();
+        let color : Obj.t ref = ref ((Obj.repr ((!colorCacheable)#getColor ()))) in ();
         if (colorRangeInterface#isInRange ((Obj.magic !color))) then begin
             raise (Java_return (Obj.repr ((super#shouldProcess (frame)))))
         end;
@@ -149,17 +150,65 @@ class colorAtActionScriptCondition () =
 
     initializer
       begin
+        let jskip = !jskip_colorAtActionScriptCondition in jskip_colorAtActionScriptCondition := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         colorAtActionScriptConditionJPanel <- ((Obj.magic 0) :> ColorAtActionScriptConditionJPanel.colorAtActionScriptConditionJPanel);
         ();
         colorRangeInterface <- ((Obj.magic (new ColorRange.colorRange ())) :> ColorRangeInterface.colorRangeInterface);
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         point <- Obj.repr ((new Point.point (0, 0)));
         (self#init ())
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_colorAtActionScriptCondition_1 (jself : Obj.t) (node) : unit =
+  let self : colorAtActionScriptCondition = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        self#set_point ((new Point.point (0, 0)));
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ColorAtActionScriptConditionData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionNode))#getChildNodes ()))) in ();
+            for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+                let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+                if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ColorAtActionScriptConditionData.get_lOCATION_X ()))) == 0) then begin
+                    let locationX : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((Obj.magic self#point)#set_x ((int_of_string (Stdlib.String.trim (!locationX)))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ColorAtActionScriptConditionData.get_lOCATION_Y ()))) == 0) then begin
+                    let locationY : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((Obj.magic self#point)#set_y ((int_of_string (Stdlib.String.trim (!locationY)))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ColorAtActionScriptConditionData.get_mIN_RED ()))) == 0) then begin
+                    let string : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((self#getColorRangeInterface ())#setMinRed ((int_of_string (Stdlib.String.trim (!string)))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ColorAtActionScriptConditionData.get_mAX_RED ()))) == 0) then begin
+                    let string : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((self#getColorRangeInterface ())#setMaxRed ((int_of_string (Stdlib.String.trim (!string)))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ColorAtActionScriptConditionData.get_mIN_GREEN ()))) == 0) then begin
+                    let string : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((self#getColorRangeInterface ())#setMinGreen ((int_of_string (Stdlib.String.trim (!string)))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ColorAtActionScriptConditionData.get_mAX_GREEN ()))) == 0) then begin
+                    let string : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((self#getColorRangeInterface ())#setMaxGreen ((int_of_string (Stdlib.String.trim (!string)))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ColorAtActionScriptConditionData.get_mIN_BLUE ()))) == 0) then begin
+                    let string : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((self#getColorRangeInterface ())#setMinBlue ((int_of_string (Stdlib.String.trim (!string)))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ColorAtActionScriptConditionData.get_mAX_BLUE ()))) == 0) then begin
+                    let string : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((self#getColorRangeInterface ())#setMaxBlue ((int_of_string (Stdlib.String.trim (!string)))))
+                end
+            done
+        end else begin
+            raise (Failure ("Color At Action Script Condition Node Null"))
+        end;
+        (self#init ());
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "ColorAtActionScriptCondition" (fun arguments -> Obj.repr (new colorAtActionScriptCondition (Obj.obj arguments)))
+let new_colorAtActionScriptCondition_1 jarguments =
+  let self = new colorAtActionScriptCondition () in
+  jinit_colorAtActionScriptCondition_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "ColorAtActionScriptCondition:1" (fun arguments -> Obj.repr (new_colorAtActionScriptCondition_1 (Obj.obj arguments)))
 
 

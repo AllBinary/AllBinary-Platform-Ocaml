@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.Rectangle *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-class multiPlayerGameLayer (_remoteInfo, (groupInterface : Group.group array), (name : string), (layerInfo : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class multiPlayerGameLayer (_remoteInfo, (groupInterface_arg : Group.group array), (name_arg : string), (layerInfo : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object
-    inherit CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer (groupInterface, name, layerInfo, viewPosition)
+    inherit CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer (groupInterface_arg, name_arg, layerInfo, viewPosition_arg)
     
     
 

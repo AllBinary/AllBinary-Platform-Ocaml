@@ -42,22 +42,22 @@ class uniqueTokens () =
             let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
             while (!index < ((Obj.magic stringVector)#size ())) do
                 let keywords : string ref = ref ((Obj.magic ((Obj.magic stringVector)#get (!index)))) in ();
-                let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer (!commonSeps#cOMMA)) :> Tokenizer.tokenizer)) in ();
-                let keywordVector : BasicArrayList.basicArrayList ref = ref (((!tokenizer#getTokensFromString (!keywords, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
-                for forIndex = 0 to (!keywordVector#size ()) - 1 do
-                    let cleanString : string ref = ref ((Obj.magic (!keywordVector#get (forIndex)))) in ();
-                    cleanString := (String.trim !cleanString);
-                    if ((java_string_index_of !cleanString (Obj.repr ('-'))) != (- 1)) then begin
-                        cleanString := ((new Replace.replace ("-", !commonSeps#sPACE))#all (!cleanString))
+                let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((!commonSeps)#cOMMA)) :> Tokenizer.tokenizer)) in ();
+                let keywordVector : BasicArrayList.basicArrayList ref = ref ((((!tokenizer)#getTokensFromString (!keywords, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
+                for forIndex = 0 to ((!keywordVector)#size ()) - 1 do
+                    let cleanString : string ref = ref ((Obj.magic ((!keywordVector)#get (forIndex)))) in ();
+                    cleanString := (String.trim (!cleanString));
+                    if ((java_string_index_of (!cleanString) (Obj.repr ('-'))) != (- 1)) then begin
+                        cleanString := ((Replace.new_replace_2_String_String (Obj.magic ("-", (!commonSeps)#sPACE)))#all (!cleanString))
                     end;
-                    ignore (!hashSet#add (!cleanString));
-                    if ((java_string_index_of !cleanString (Obj.repr (' '))) != (- 1)) then begin
-                        let spaceTokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer (!commonSeps#sPACE)) :> Tokenizer.tokenizer)) in ();
-                        let subKeywordVector : BasicArrayList.basicArrayList ref = ref (((!spaceTokenizer#getTokensFromString (!cleanString, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
-                        for spaceIndex = 0 to (!subKeywordVector#size ()) - 1 do
-                            let subCleanString : string ref = ref ((Obj.magic (!subKeywordVector#get (spaceIndex)))) in ();
+                    ignore ((!hashSet)#add (!cleanString));
+                    if ((java_string_index_of (!cleanString) (Obj.repr (' '))) != (- 1)) then begin
+                        let spaceTokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((!commonSeps)#sPACE)) :> Tokenizer.tokenizer)) in ();
+                        let subKeywordVector : BasicArrayList.basicArrayList ref = ref ((((!spaceTokenizer)#getTokensFromString (!cleanString, (new BasicArrayListD.basicArrayListD ()))) :> BasicArrayList.basicArrayList)) in ();
+                        for spaceIndex = 0 to ((!subKeywordVector)#size ()) - 1 do
+                            let subCleanString : string ref = ref ((Obj.magic ((!subKeywordVector)#get (spaceIndex)))) in ();
                             if ((not (self#isSpecialCharacter (!subCleanString))) && (not (self#numberOnly (!subCleanString)))) then begin
-                                ignore (!hashSet#add (!subCleanString))
+                                ignore ((!hashSet)#add (!subCleanString))
                             end
                         done
                     end
@@ -65,7 +65,7 @@ class uniqueTokens () =
                 index := !index + 1
             done;
             (!hashSet :> java_hash_set)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]
@@ -76,7 +76,7 @@ class uniqueTokens () =
         (try
             ignore (int_of_string (subCleaningString));
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false
         end)
         end

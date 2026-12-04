@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.GameTickTimeDelayHelperFactory *)
 (* import org.allbinary.time.TimeDelayHelper *)
 
-class imageArraySpecialAnimation (imageArray, (animationBehavior : AnimationBehavior.animationBehavior)) =
+class imageArraySpecialAnimation (imageArray_arg, (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageArrayAnimation.imageArrayAnimation (imageArray, animationBehavior) as super
+    inherit ImageArrayAnimation.imageArrayAnimation (imageArray_arg, animationBehavior) as super
     val mutable timeDelayHelper : TimeDelayHelper.timeDelayHelper = (Obj.magic 0)
     method timeDelayHelper = timeDelayHelper
     method set_timeDelayHelper value' = timeDelayHelper <- value'

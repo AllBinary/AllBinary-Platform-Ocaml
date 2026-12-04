@@ -36,30 +36,30 @@ class jarUtil ((jarURL_arg : java_uri)) =
         let cache : int array ref = ref ((Array.make (1024) 0)) in ();
         (try
             let conn : Obj.t ref = ref ((Obj.repr (Java_url_connection.java_open_connection (Obj.repr (jarURL))))) in ();
-            let jis : Obj.t ref = ref ((Obj.repr (new JarInputStream.jarInputStream (((Obj.magic !conn)#getInputStream ()))))) in ();
+            let jis : Obj.t ref = ref ((Obj.repr (new JarInputStream.jarInputStream (((Obj.magic (!conn))#getInputStream ()))))) in ();
             (try while true do
-                let entry : Obj.t ref = ref ((Obj.repr ((Obj.magic !jis)#getNextJarEntry ()))) in ();
+                let entry : Obj.t ref = ref ((Obj.repr ((Obj.magic (!jis))#getNextJarEntry ()))) in ();
                 if ((Obj.magic !entry) != (Obj.magic 0)) then begin
-                    if (not ((Obj.magic !entry)#isDirectory ())) then begin
+                    if (not ((Obj.magic (!entry))#isDirectory ())) then begin
                         let offset : int ref = ref (0) in ();
                         let i : int ref = ref (0) in ();
-                        while (((i := ((Obj.magic !jis)#read (!cache, !offset, ((Array.length !cache) - !offset))); !i)) != (- 1)) do
+                        while (((i := ((Obj.magic (!jis))#read (!cache, !offset, ((Array.length (!cache)) - !offset))); !i)) <> (- 1)) do
                             offset := (!offset + !i);
-                            if (!offset >= (Array.length !cache)) then begin
-                                let newcache : int array ref = ref ((Array.make (((Array.length !cache) + 1024)) 0)) in ();
-                                ignore (Array.blit (!cache) (0) (!newcache) (0) ((Array.length !cache)));
+                            if (!offset >= (Array.length (!cache))) then begin
+                                let newcache : int array ref = ref ((Array.make (((Array.length (!cache)) + 1024)) 0)) in ();
+                                ignore (Array.blit (!cache) (0) (!newcache) (0) ((Array.length (!cache))));
                                 cache := !newcache
                             end
                         done;
                         let tmp : int array ref = ref ((Array.make (!offset) 0)) in ();
                         ignore (Array.blit (!cache) (0) (!tmp) (0) (!offset));
-                        (print_endline (java_string_of (Obj.repr (((Obj.magic !entry)#getName ())))))
+                        (print_endline (java_string_of (Obj.repr (((Obj.magic (!entry))#getName ())))))
                     end
                 end else begin
                     raise Java_break
                 end
             done with Java_break -> ())
-        with ex -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | ex -> begin
             (print_endline (java_string_of (Obj.repr (ex))));
             ignore (prerr_endline (Printexc.to_string ex))
         end)

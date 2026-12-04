@@ -86,9 +86,9 @@ class touchButtonsPaintableComposite ((inputMappingInterface_arg : InputMappingI
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "onCompleteMotionGestureInputEvent"));
             let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
             let gameKeyCompleteMotionGestureInputEvent : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic completeMotionGestureInputEvent)))) in ();
-            let gameKey : GameKey.gameKey ref = ref ((((Obj.magic !gameKeyCompleteMotionGestureInputEvent)#getGameKey ()) :> GameKey.gameKey)) in ();
+            let gameKey : GameKey.gameKey ref = ref ((((Obj.magic (!gameKeyCompleteMotionGestureInputEvent))#getGameKey ()) :> GameKey.gameKey)) in ();
             let motionGestureInput : MotionGestureInput.motionGestureInput ref = ref ((((Obj.magic completeMotionGestureInputEvent)#getMotionGestureInput ()) :> MotionGestureInput.motionGestureInput)) in ();
-            if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic !touchMotionGestureFactory))#rELEASED)) then begin
+            if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic (!touchMotionGestureFactory)))#rELEASED)) then begin
                 ignore ((Obj.magic logUtil)#putF (rELEASE, (Obj.magic self), mETHOD_NAME));
                 released <- true;
                 raise (Java_return (Obj.repr (())))
@@ -104,7 +104,7 @@ class touchButtonsPaintableComposite ((inputMappingInterface_arg : InputMappingI
             released <- false;
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("GameKey: "))#append (((StringUtil.getInstance ())#toString (!gameKey))))#append (" MotionGestureInput: "))#append (((StringUtil.getInstance ())#toString (!motionGestureInput)))))), (Obj.magic self), mETHOD_NAME));
             ignore (inputMappingInterface#processInputMapping (!gameKey, !motionGestureInput))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), mETHOD_NAME, e))
         end)
         end

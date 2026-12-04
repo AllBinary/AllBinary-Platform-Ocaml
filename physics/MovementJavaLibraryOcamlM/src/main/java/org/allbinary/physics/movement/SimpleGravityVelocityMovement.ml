@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.physics.velocity.VelocityProperties *)
 (* import org.allbinary.logic.math.BasicDecimal *)
 
-class simpleGravityVelocityMovement ((speedBasicDecimal : BasicDecimal.basicDecimal)) =
+class simpleGravityVelocityMovement ((speedBasicDecimal_arg : BasicDecimal.basicDecimal)) =
   object (self)
-    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (speedBasicDecimal, ((new VelocityProperties.velocityProperties ((speedBasicDecimal#getUnscaled ()), (speedBasicDecimal#getUnscaled ()))) : VelocityProperties.velocityProperties :> BasicVelocityProperties.basicVelocityProperties)) as super
+    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (speedBasicDecimal_arg, ((new VelocityProperties.velocityProperties ((speedBasicDecimal_arg#getUnscaled ()), (speedBasicDecimal_arg#getUnscaled ()))) : VelocityProperties.velocityProperties :> BasicVelocityProperties.basicVelocityProperties)) as super
     val mutable gravityUtil : GravityUtil.gravityUtil = (Obj.magic 0)
     method gravityUtil = gravityUtil
     method set_gravityUtil value' = gravityUtil <- value'

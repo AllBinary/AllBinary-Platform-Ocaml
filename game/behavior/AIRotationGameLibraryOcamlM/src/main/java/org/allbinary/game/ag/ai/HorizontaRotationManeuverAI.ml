@@ -34,9 +34,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleIncrementInfo *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class horizontaRotationManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class horizontaRotationManeuverAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput) as super
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg) as super
     val mutable circularIndexUtil : CircularIndexUtil.circularIndexUtil = (Obj.magic 0)
     method circularIndexUtil = circularIndexUtil
     method set_circularIndexUtil value' = circularIndexUtil <- value'
@@ -58,26 +58,26 @@ class horizontaRotationManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBina
     method transition () : unit =
         begin
         let rotationAnimationInterface_arg : RotationAnimationInterface.rotationAnimationInterface ref = ref (((Obj.magic rotationAnimationInterface) :> RotationAnimationInterface.rotationAnimationInterface)) in ();
-        let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref ((((!rotationAnimationInterface_arg#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
+        let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref (((((!rotationAnimationInterface_arg)#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
         let rotationAnimationInterfaceCompositeInterface : RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface)) in ();
-        ignore (!rotationAnimationInterfaceCompositeInterface#setFrame (!angleIncrementInfo#rIGHT_FRAME));
+        ignore ((!rotationAnimationInterfaceCompositeInterface)#setFrame ((!angleIncrementInfo)#rIGHT_FRAME));
         let allbinaryLayer : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        ignore (!allbinaryLayer#setPosition ((!allbinaryLayer#getXP ()), 1, (!allbinaryLayer#getZP ())))
+        ignore ((!allbinaryLayer)#setPosition (((!allbinaryLayer)#getXP ()), 1, ((!allbinaryLayer)#getZP ())))
         end [@@warning "-7"]
     
 
     method processAI : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
         let rotationAnimationInterface_arg : RotationAnimationInterface.rotationAnimationInterface ref = ref ((((Obj.magic rotationAnimationInterface)) :> RotationAnimationInterface.rotationAnimationInterface)) in ();
-        let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref ((((!rotationAnimationInterface_arg#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
+        let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref (((((!rotationAnimationInterface_arg)#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
         let frame : int ref = ref ((rotationAnimationInterface#getFrame ())) in ();
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        if ((((!ownerLayerInterface#getXP ()) - (!ownerLayerInterface#getWidth ())) <= 0) && (!frame = !angleIncrementInfo#lEFT_FRAME)) then begin
+        if (((((!ownerLayerInterface)#getXP ()) - ((!ownerLayerInterface)#getWidth ())) <= 0) && (!frame = (!angleIncrementInfo)#lEFT_FRAME)) then begin
             (self#reverse ());
             (self#drop ())
         end;
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        if ((((!ownerLayerInterface#getX2 ()) + (!ownerLayerInterface#getWidth ())) > (!displayInfo#getLastWidth ())) && (!frame = !angleIncrementInfo#rIGHT_FRAME)) then begin
+        if (((((!ownerLayerInterface)#getX2 ()) + ((!ownerLayerInterface)#getWidth ())) > ((!displayInfo)#getLastWidth ())) && (!frame = (!angleIncrementInfo)#rIGHT_FRAME)) then begin
             (self#reverse ());
             (self#accelerate ());
             (self#drop ())
@@ -88,9 +88,9 @@ class horizontaRotationManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBina
             ignore (velocityInterface#limitMaxXYVelocity (((velocityInterface#getMaxForwardVelocity ()) / currentSpeedDivisor)))
         end;
         ignore (circularIndexUtil#next ());
-        if (!frame = !angleIncrementInfo#lEFT_FRAME) then begin
+        if (!frame = (!angleIncrementInfo)#lEFT_FRAME) then begin
             ignore (super#processKeyAI ((Obj.magic (java_call_static "Canvas.get_kEY_NUM0" (Obj.repr ())))))
-        end else if (!frame = !angleIncrementInfo#rIGHT_FRAME) then begin
+        end else if (!frame = (!angleIncrementInfo)#rIGHT_FRAME) then begin
             ignore (super#processKeyAI ((Obj.magic (java_call_static "Canvas.get_kEY_POUND" (Obj.repr ())))))
         end
         end [@@warning "-7-20"]
@@ -99,15 +99,15 @@ class horizontaRotationManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBina
     method reverse () : unit =
         begin
         let rotationAnimationInterface_arg : RotationAnimationInterface.rotationAnimationInterface ref = ref (((Obj.magic rotationAnimationInterface) :> RotationAnimationInterface.rotationAnimationInterface)) in ();
-        let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref ((((!rotationAnimationInterface_arg#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
+        let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref (((((!rotationAnimationInterface_arg)#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
         let frame : int ref = ref ((rotationAnimationInterface#getFrame ())) in ();
-        if (!frame = !angleIncrementInfo#lEFT_FRAME) then begin
+        if (!frame = (!angleIncrementInfo)#lEFT_FRAME) then begin
             let rotationAnimationInterfaceCompositeInterface : RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface)) in ();
-            ignore (!rotationAnimationInterfaceCompositeInterface#setFrame (!angleIncrementInfo#rIGHT_FRAME));
+            ignore ((!rotationAnimationInterfaceCompositeInterface)#setFrame ((!angleIncrementInfo)#rIGHT_FRAME));
             ignore (baseVelocityInterface#zero ())
-        end else if (!frame = !angleIncrementInfo#rIGHT_FRAME) then begin
+        end else if (!frame = (!angleIncrementInfo)#rIGHT_FRAME) then begin
             let rotationAnimationInterfaceCompositeInterface : RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface)) in ();
-            ignore (!rotationAnimationInterfaceCompositeInterface#setFrame (!angleIncrementInfo#lEFT_FRAME));
+            ignore ((!rotationAnimationInterfaceCompositeInterface)#setFrame ((!angleIncrementInfo)#lEFT_FRAME));
             ignore (baseVelocityInterface#zero ())
         end
         end [@@warning "-7"]
@@ -125,13 +125,13 @@ class horizontaRotationManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBina
         begin
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let y : int ref = ref ((!ownerLayerInterface#getYP ())) in ();
-        if (((!ownerLayerInterface#getY2 ()) + (!ownerLayerInterface#getHeight ())) > (!displayInfo#getLastHeight ())) then begin
+        let y : int ref = ref (((!ownerLayerInterface)#getYP ())) in ();
+        if ((((!ownerLayerInterface)#getY2 ()) + ((!ownerLayerInterface)#getHeight ())) > ((!displayInfo)#getLastHeight ())) then begin
             y := 0
         end else begin
-            y := (!y + ((!ownerLayerInterface#getHeight ()) + 1))
+            y := (!y + (((!ownerLayerInterface)#getHeight ()) + 1))
         end;
-        ignore (!ownerLayerInterface#setPosition ((!ownerLayerInterface#getXP ()), !y, (!ownerLayerInterface#getZP ())))
+        ignore ((!ownerLayerInterface)#setPosition (((!ownerLayerInterface)#getXP ()), !y, ((!ownerLayerInterface)#getZP ())))
         end [@@warning "-7"]
     
 
@@ -150,13 +150,13 @@ class horizontaRotationManeuverAI ((ownerLayerInterface : AllBinaryLayer.allBina
         ();
         (* super(...) is the inherit clause *) ();
         let rotationAnimationInterfaceCompositeInterface : RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface)) in ();
-        rotationAnimationInterface <- (!rotationAnimationInterfaceCompositeInterface#getRotationAnimationInterface ());
+        rotationAnimationInterface <- ((!rotationAnimationInterfaceCompositeInterface)#getRotationAnimationInterface ());
         let velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface)) in ();
-        baseVelocityInterface <- (!velocityInterfaceCompositeInterface#getVelocityProperties ());
+        baseVelocityInterface <- ((!velocityInterfaceCompositeInterface)#getVelocityProperties ());
         velocityInterface <- (Obj.magic baseVelocityInterface);
         let rotationAnimationInterface_arg : RotationAnimationInterface.rotationAnimationInterface ref = ref (((Obj.magic rotationAnimationInterface) :> RotationAnimationInterface.rotationAnimationInterface)) in ();
-        let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref ((((!rotationAnimationInterface_arg#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
-        ignore (!rotationAnimationInterfaceCompositeInterface#setFrame (!angleIncrementInfo#rIGHT_FRAME))
+        let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref (((((!rotationAnimationInterface_arg)#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
+        ignore ((!rotationAnimationInterfaceCompositeInterface)#setFrame ((!angleIncrementInfo)#rIGHT_FRAME))
       end
   end
 let () = java_register_constructor "HorizontaRotationManeuverAI" (fun arguments -> Obj.repr (new horizontaRotationManeuverAI (Obj.obj arguments)))

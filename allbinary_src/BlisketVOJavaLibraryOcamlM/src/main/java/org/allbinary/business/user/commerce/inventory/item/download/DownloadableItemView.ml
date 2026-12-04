@@ -53,35 +53,35 @@ class downloadableItemView ((downloadableItem_arg : DownloadableItem.downloadabl
         let hashMap : java_hash_map ref = ref (((downloadableItem#toHashMap ()) :> java_hash_map)) in ();
         let totalTime : int ref = ref ((java_int_value (Obj.repr (downloadableItem#getValidTime ())))) in ();
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let year : int ref = ref ((!calendar#get (java_calendar_YEAR))) in ();
-        let month : int ref = ref ((!calendar#get (java_calendar_MONTH))) in ();
-        let day : int ref = ref ((!calendar#get (java_calendar_DAY_OF_MONTH))) in ();
-        let hour : int ref = ref ((!calendar#get (java_calendar_HOUR))) in ();
-        let minute : int ref = ref ((!calendar#get (java_calendar_MINUTE))) in ();
-        let second : int ref = ref ((!calendar#get (java_calendar_SECOND))) in ();
-        ignore (!calendar#setTimeInMillis (((!calendar#getTimeInMillis ()) + !totalTime)));
-        let yearDelta : int ref = ref ((!calendar#get (java_calendar_YEAR))) in ();
-        let monthDelta : int ref = ref ((!calendar#get (java_calendar_MONTH))) in ();
-        let dayDelta : int ref = ref ((!calendar#get (java_calendar_DAY_OF_MONTH))) in ();
-        let hourDelta : int ref = ref ((!calendar#get (java_calendar_HOUR))) in ();
-        let minuteDelta : int ref = ref ((!calendar#get (java_calendar_MINUTE))) in ();
-        let secondDelta : int ref = ref ((!calendar#get (java_calendar_SECOND))) in ();
-        ignore (!hashMap#put ((DownloadItemData.get_vALID_TIME_YEARS ()), ((!yearDelta - !year))));
-        ignore (!hashMap#put ((DownloadItemData.get_vALID_TIME_MONTHS ()), ((!monthDelta - !month))));
-        ignore (!hashMap#put ((DownloadItemData.get_vALID_TIME_DAYS ()), ((!dayDelta - !day))));
-        ignore (!hashMap#put ((DownloadItemData.get_vALID_TIME_HOURS ()), ((!hourDelta - !hour))));
-        ignore (!hashMap#put ((DownloadItemData.get_vALID_TIME_MINUTES ()), ((!minuteDelta - !minute))));
-        ignore (!hashMap#put ((DownloadItemData.get_vALID_TIME_SECONDS ()), ((!secondDelta - !second))));
-        let keySet : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
+        let year : int ref = ref (((!calendar)#get (java_calendar_YEAR))) in ();
+        let month : int ref = ref (((!calendar)#get (java_calendar_MONTH))) in ();
+        let day : int ref = ref (((!calendar)#get (java_calendar_DAY_OF_MONTH))) in ();
+        let hour : int ref = ref (((!calendar)#get (java_calendar_HOUR))) in ();
+        let minute : int ref = ref (((!calendar)#get (java_calendar_MINUTE))) in ();
+        let second : int ref = ref (((!calendar)#get (java_calendar_SECOND))) in ();
+        ignore ((!calendar)#setTimeInMillis ((((!calendar)#getTimeInMillis ()) + !totalTime)));
+        let yearDelta : int ref = ref (((!calendar)#get (java_calendar_YEAR))) in ();
+        let monthDelta : int ref = ref (((!calendar)#get (java_calendar_MONTH))) in ();
+        let dayDelta : int ref = ref (((!calendar)#get (java_calendar_DAY_OF_MONTH))) in ();
+        let hourDelta : int ref = ref (((!calendar)#get (java_calendar_HOUR))) in ();
+        let minuteDelta : int ref = ref (((!calendar)#get (java_calendar_MINUTE))) in ();
+        let secondDelta : int ref = ref (((!calendar)#get (java_calendar_SECOND))) in ();
+        ignore ((!hashMap)#put ((DownloadItemData.get_vALID_TIME_YEARS ()), ((!yearDelta - !year))));
+        ignore ((!hashMap)#put ((DownloadItemData.get_vALID_TIME_MONTHS ()), ((!monthDelta - !month))));
+        ignore ((!hashMap)#put ((DownloadItemData.get_vALID_TIME_DAYS ()), ((!dayDelta - !day))));
+        ignore ((!hashMap)#put ((DownloadItemData.get_vALID_TIME_HOURS ()), ((!hourDelta - !hour))));
+        ignore ((!hashMap)#put ((DownloadItemData.get_vALID_TIME_MINUTES ()), ((!minuteDelta - !minute))));
+        ignore ((!hashMap)#put ((DownloadItemData.get_vALID_TIME_SECONDS ()), ((!secondDelta - !second))));
+        let keySet : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((DownloadItemData.get_nAME ()))))) in ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let nameArray : Obj.t array ref = ref (((Obj.magic !keySet)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !nameArray)) in ();
+        let nameArray : Obj.t array ref = ref (((Obj.magic (!keySet))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!nameArray))) in ();
         for index = 0 to !size - 1 do
             let name : string ref = ref ((Obj.magic !nameArray.(index))) in ();
-            let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
-            value := (!stringUtil#getNonNull (!value));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
+            let value : string ref = ref ((Obj.magic ((!hashMap)#get (!name)))) in ();
+            value := ((!stringUtil)#getNonNull (!value));
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]

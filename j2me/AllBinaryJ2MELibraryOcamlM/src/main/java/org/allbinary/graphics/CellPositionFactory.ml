@@ -45,11 +45,11 @@ class cellPositionFactory () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Init: columns: "));
-        ignore (!stringBuffer#appendint (columns_arg));
-        ignore (!stringBuffer#append (" rows: "));
-        ignore (!stringBuffer#appendint (rows_arg));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#iNIT));
+        ignore ((!stringBuffer)#append ("Init: columns: "));
+        ignore ((!stringBuffer)#appendint (columns_arg));
+        ignore ((!stringBuffer)#append (" rows: "));
+        ignore ((!stringBuffer)#appendint (rows_arg));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#iNIT));
         cellPositionArray <- (Array.make_matrix (columns_arg) (rows_arg) (Obj.magic 0));
         columns <- columns_arg;
         rows <- rows_arg;
@@ -65,9 +65,9 @@ class cellPositionFactory () =
         begin
         (try
             (Obj.magic (cellPositionArray.(i_column).(i_row)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((((((((new StringMaker.stringMaker ())#append ("columns: "))#appendint ((self#getColumns ())))#append (" rows: "))#appendint ((self#getRows ())))#append (" col: "))#appendint (i_column))#append (" row: "))#appendint (i_row)))), (Obj.magic self), !commonStrings#gET_INSTANCE, e));
+            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((((((((new StringMaker.stringMaker ())#append ("columns: "))#appendint ((self#getColumns ())))#append (" rows: "))#appendint ((self#getRows ())))#append (" col: "))#appendint (i_column))#append (" row: "))#appendint (i_row)))), (Obj.magic self), (!commonStrings)#gET_INSTANCE, e));
             (Obj.magic (nONE))
         end)
         end

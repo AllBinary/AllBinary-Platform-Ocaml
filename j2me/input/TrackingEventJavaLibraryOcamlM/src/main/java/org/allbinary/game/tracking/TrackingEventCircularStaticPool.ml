@@ -37,7 +37,7 @@ class trackingEventCircularStaticPool () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let trackingEvent : TrackingEvent.trackingEvent ref = ref (((Obj.magic (eVENT_POOL#getNextInstance ())) :> TrackingEvent.trackingEvent)) in ();
-        ignore (!trackingEvent#setLayerInterfaceForCircularStaticPool ((Obj.magic layerInterface)));
+        ignore ((!trackingEvent)#setLayerInterfaceForCircularStaticPool ((Obj.magic layerInterface)));
         (Obj.magic (!trackingEvent))
         end [@@warning "-20"]
 

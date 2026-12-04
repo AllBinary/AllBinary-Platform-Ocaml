@@ -25,14 +25,14 @@ class gameSpeed () =
     method getSpeed () : int =
         begin
         let speedGameConfiguration : GameConfiguration.gameConfiguration ref = ref (((GameConfigurationCentral.getInstance ())#sPEED :> GameConfiguration.gameConfiguration)) in ();
-        ((((java_int_value (Obj.repr (!speedGameConfiguration#getMaxValue ()))) - (java_int_value (Obj.repr (!speedGameConfiguration#getValue ())))) + 1))
+        ((((java_int_value (Obj.repr ((!speedGameConfiguration)#getMaxValue ()))) - (java_int_value (Obj.repr ((!speedGameConfiguration)#getValue ())))) + 1))
         end
     
 
     method getDelay () : int =
         begin
         let speedGameConfiguration : GameConfiguration.gameConfiguration ref = ref (((GameConfigurationCentral.getInstance ())#sPEED :> GameConfiguration.gameConfiguration)) in ();
-        (19 * (((java_int_value (Obj.repr (!speedGameConfiguration#getMaxValue ()))) - (java_int_value (Obj.repr (!speedGameConfiguration#getValue ()))))))
+        (19 * (((java_int_value (Obj.repr ((!speedGameConfiguration)#getMaxValue ()))) - (java_int_value (Obj.repr ((!speedGameConfiguration)#getValue ()))))))
         end
 
     initializer

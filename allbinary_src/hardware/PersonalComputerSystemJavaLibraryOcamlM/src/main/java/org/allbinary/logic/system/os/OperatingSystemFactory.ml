@@ -51,23 +51,23 @@ class operatingSystemFactory () =
         (try
             let operatingSystems : OperatingSystems.operatingSystems ref = ref (((OperatingSystems.getInstance ()) :> OperatingSystems.operatingSystems)) in ();
             let systemProperties : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "SystemProperties.getInstance" (Obj.repr ()))))) in ();
-            let osName : string ref = ref (((Obj.magic !systemProperties)#getName ())) in ();
-            let osArch : string ref = ref (((Obj.magic !systemProperties)#getArch ())) in ();
-            let osVersion : string ref = ref (((Obj.magic !systemProperties)#getVersion ())) in ();
+            let osName : string ref = ref (((Obj.magic (!systemProperties))#getName ())) in ();
+            let osArch : string ref = ref (((Obj.magic (!systemProperties))#getArch ())) in ();
+            let osVersion : string ref = ref (((Obj.magic (!systemProperties))#getVersion ())) in ();
             if (not hasDetected) then begin
                 ignore ((Obj.magic logUtil)#putF (("osName: " ^ !osName), (Obj.magic self), commonStrings#gET_INSTANCE));
                 hasDetected <- true;
-                if ((java_string_index_of !osName (Obj.repr (!operatingSystems#lINUX))) >= 0) then begin
+                if ((java_string_index_of (!osName) (Obj.repr ((!operatingSystems)#lINUX))) >= 0) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Found a Linux OS", (Obj.magic self), commonStrings#gET_INSTANCE))
                     end;
                     genericOperatingSystem <- ((LinuxOperatingSystemFactory.getInstance ())#getOperatingSystemInstance ())
-                end else if ((java_string_index_of !osName (Obj.repr (!operatingSystems#wINDOWS))) >= 0) then begin
+                end else if ((java_string_index_of (!osName) (Obj.repr ((!operatingSystems)#wINDOWS))) >= 0) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Found a Windows OS", (Obj.magic self), commonStrings#gET_INSTANCE))
                     end;
                     genericOperatingSystem <- ((WindowsOperatingSystemFactory.getInstance ())#getOperatingSystemInstance ())
-                end else if ((java_string_index_of !osName (Obj.repr (!operatingSystems#sOLARIS))) >= 0) then begin
+                end else if ((java_string_index_of (!osName) (Obj.repr ((!operatingSystems)#sOLARIS))) >= 0) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Found a Solaris OS", (Obj.magic self), commonStrings#gET_INSTANCE))
                     end;
@@ -76,11 +76,11 @@ class operatingSystemFactory () =
                     raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OS Not Supported: "))#append (!osName))))))
                 end;
                 let log : Log.log ref = ref (((Obj.magic (java_call_static "LogFactory.getInstanceF" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OperatingSystem Info: "))#append (((StringUtil.getInstance ())#toString (genericOperatingSystem)))))), (Obj.magic self), commonStrings#gET_INSTANCE)))) :> Log.log)) in ();
-                (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr !log))))));
+                (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (!log)))))));
                 ignore ((Obj.magic logUtil)#putL (!log))
             end;
             (Obj.magic (genericOperatingSystem))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#gET_INSTANCE, e))
             end;

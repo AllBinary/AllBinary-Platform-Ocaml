@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleFactory *)
 (* import org.allbinary.math.AngleInfo *)
 
-class allBinaryAndroidImageRotationAnimationFactory (image, (width : int), (height : int), (angleIncrement_arg : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory), (resizeCanvasForRotation_arg : bool)) =
+class allBinaryAndroidImageRotationAnimationFactory (image_arg, (width : int), (height : int), (angleIncrement_arg : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory), (resizeCanvasForRotation_arg : bool)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), width, height, 0, 0, animationBehaviorFactory_arg)
     val mutable angleIncrement : int = 0
     method angleIncrement = angleIncrement
     method set_angleIncrement value' = angleIncrement <- value'
@@ -53,7 +53,7 @@ class allBinaryAndroidImageRotationAnimationFactory (image, (width : int), (heig
         try
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (resizeCanvasForRotation && (not (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
+        if (resizeCanvasForRotation && (not ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
             raise (Java_return (Obj.repr (((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImageScale ((self#getImage ()), 1.44, false)))))
         end else begin
             raise (Java_return (Obj.repr ((self#getImage ()))))
@@ -68,7 +68,7 @@ class allBinaryAndroidImageRotationAnimationFactory (image, (width : int), (heig
         let canvasImage : Obj.t ref = ref ((Obj.repr (self#getCanvasImage ()))) in ();
         let scaledImage : Obj.t ref = ref ((Obj.repr ((self#animationFactoryImageScaleUtil)#createImage ((Obj.magic !canvasImage), (self#animationFactoryInitializationVisitor)#width, (self#animationFactoryInitializationVisitor)#height, (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight)))) in ();
         let copyOfScaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage ((Obj.magic !scaledImage))))) in ();
-        if (((self#animationFactoryInitializationVisitor)#dx != 0) || ((self#animationFactoryInitializationVisitor)#dy != 0)) then begin
+        if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
             raise (Java_return (Obj.repr ((new AllBinaryAdjustedAndroidImageRotationAnimation.allBinaryAdjustedAndroidImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance (angleIncrement)), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((Obj.magic animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
@@ -108,7 +108,7 @@ and createFactoryU : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (image,
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false)))) in ();
-        ignore ((Obj.magic !androidImageRotationAnimationFactory)#init ((- ((((Obj.magic image)#getWidth ()) asr 2))), (- ((((Obj.magic image)#getHeight ()) asr 2)))));
+        ignore ((Obj.magic (!androidImageRotationAnimationFactory))#init ((- ((((Obj.magic image)#getWidth ()) asr 2))), (- ((((Obj.magic image)#getHeight ()) asr 2)))));
         (Obj.magic ((Obj.magic !androidImageRotationAnimationFactory)))
         end [@@warning "-20"]
 
@@ -117,7 +117,7 @@ and createFactoryDXYU : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'retur
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false)))) in ();
-        ignore ((Obj.magic !androidImageRotationAnimationFactory)#init (dx, dy));
+        ignore ((Obj.magic (!androidImageRotationAnimationFactory))#init (dx, dy));
         (Obj.magic ((Obj.magic !androidImageRotationAnimationFactory)))
         end [@@warning "-20"]
 
@@ -126,7 +126,7 @@ and createFactoryADXY : 'any1 'any7 'return. 'any1 * int * int * int * int * int
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
         let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), width, height, angleIncrement_arg, (Obj.magic animationBehaviorFactory), resizeCanvasForRotation_arg)))) in ();
-        ignore ((Obj.magic !androidImageRotationAnimationFactory)#init (dx, dy));
+        ignore ((Obj.magic (!androidImageRotationAnimationFactory))#init (dx, dy));
         (Obj.magic ((Obj.magic !androidImageRotationAnimationFactory)))
         end [@@warning "-20"]
 let () = java_register_static "AllBinaryAndroidImageRotationAnimationFactory.createFactory" (fun arguments -> Obj.repr (createFactory (Obj.obj arguments)))

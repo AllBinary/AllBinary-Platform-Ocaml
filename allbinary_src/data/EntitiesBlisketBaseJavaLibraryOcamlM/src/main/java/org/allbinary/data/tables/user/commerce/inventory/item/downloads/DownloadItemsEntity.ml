@@ -55,7 +55,7 @@ class downloadItemsEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
@@ -70,7 +70,7 @@ class downloadItemsEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
@@ -88,12 +88,12 @@ class downloadItemsEntity () =
         begin
         let returnVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put (basicItemData#iD, id));
+        ignore ((!keysAndValues)#put (basicItemData#iD, id));
         let vector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let hashMap : java_hash_map ref = ref (((Obj.magic (!vector#get (index))) :> java_hash_map)) in ();
-            ignore (!returnVector#add ((new DownloadableItem.downloadableItem (!hashMap))))
+            let hashMap : java_hash_map ref = ref (((Obj.magic ((!vector)#get (index))) :> java_hash_map)) in ();
+            ignore ((!returnVector)#add ((DownloadableItem.new_downloadableItem_1_HashMap (!hashMap))))
         done;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Found: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "getForItem"))
@@ -105,12 +105,12 @@ class downloadItemsEntity () =
         begin
         let returnVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put (basicItemData#iD, id));
+        ignore ((!keysAndValues)#put (basicItemData#iD, id));
         let vector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let hashMap : java_hash_map ref = ref (((Obj.magic (!vector#get (index))) :> java_hash_map)) in ();
-            ignore (!returnVector#add ((new DownloadableItem.downloadableItem (!hashMap))))
+            let hashMap : java_hash_map ref = ref (((Obj.magic ((!vector)#get (index))) :> java_hash_map)) in ();
+            ignore ((!returnVector)#add ((DownloadableItem.new_downloadableItem_1_HashMap (!hashMap))))
         done;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Found: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "getForItem"))
@@ -123,13 +123,13 @@ class downloadItemsEntity () =
         begin
         let returnVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put (basicItemData#iD, id));
-        ignore (!keysAndValues#put ((DownloadItemData.get_iD ()), downloadItemId));
+        ignore ((!keysAndValues)#put (basicItemData#iD, id));
+        ignore ((!keysAndValues)#put ((DownloadItemData.get_iD ()), downloadItemId));
         let vector : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keysAndValues)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!vector#size ())) in ();
+        let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let hashMap : java_hash_map ref = ref (((Obj.magic (!vector#get (index))) :> java_hash_map)) in ();
-            ignore (!returnVector#add ((new DownloadableItem.downloadableItem (!hashMap))))
+            let hashMap : java_hash_map ref = ref (((Obj.magic ((!vector)#get (index))) :> java_hash_map)) in ();
+            ignore ((!returnVector)#add ((DownloadableItem.new_downloadableItem_1_HashMap (!hashMap))))
         done;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Found: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "getForItem"))
@@ -141,9 +141,9 @@ class downloadItemsEntity () =
     method createTableStatement () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (((((((((((((((((((((!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append ((DownloadItemData.get_iD ())))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append (basicItemData#iD))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#eNABLE))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_sPECIAL_NAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_vERSION ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_cHANGES ())))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((DownloadItemData.get_sYSTEM ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_pLATFORM ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_lICENSE_FILE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (((((((((((((((!stringBuffer#append ((DownloadItemData.get_fILE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_sIZE ())))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((DownloadItemData.get_vALID_TIME ())))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((DownloadItemData.get_rETRIES ())))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append ((DownloadItemData.get_iD ())))#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((((((((((((((((((((((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append ((DownloadItemData.get_iD ())))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append (basicItemData#iD))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#eNABLE))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_sPECIAL_NAME ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_vERSION ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_cHANGES ())))#append ((self#sqlTypeStrings)#bLOB_NOT_NULL))#append ((DownloadItemData.get_sYSTEM ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_pLATFORM ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_lICENSE_FILE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((((((((((((((((!stringBuffer)#append ((DownloadItemData.get_fILE ())))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append ((DownloadItemData.get_sIZE ())))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((DownloadItemData.get_vALID_TIME ())))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((DownloadItemData.get_rETRIES ())))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#tIMECREATED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((EntryData.getInstance ())#lASTMODIFIED))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append ((DownloadItemData.get_iD ())))#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

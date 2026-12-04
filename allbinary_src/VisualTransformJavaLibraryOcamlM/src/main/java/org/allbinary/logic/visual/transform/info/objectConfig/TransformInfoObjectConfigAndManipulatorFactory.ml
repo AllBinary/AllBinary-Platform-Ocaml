@@ -50,9 +50,9 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         (try
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((Obj.magic objectConfigFileAbPath)))) in ();
             (Obj.magic ((self#getInstance_j3 ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (getInstance ()), (self#commonStrings)#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (self#commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)
@@ -66,9 +66,9 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         (try
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((Obj.magic objectConfigFileAbPath)))) in ();
             (Obj.magic ((self#getInstance_j3 ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (getInstance ()), (self#commonStrings)#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (self#commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)
@@ -82,9 +82,9 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         (try
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((Obj.magic objectConfigFileAbPath)))) in ();
             (Obj.magic ((self#getInstance_j3 ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (getInstance ()), (self#commonStrings)#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (self#commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)
@@ -98,18 +98,18 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         begin
         (try
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (((Obj.magic transformInfoInterface) != (Obj.magic 0)) && (not (!stringValidationUtil#isEmpty (((Obj.magic transformInfoInterface)#getStoreName ()))))) then begin
+            if (((Obj.magic transformInfoInterface) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isEmpty (((Obj.magic transformInfoInterface)#getStoreName ()))))) then begin
                 raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "GenericStoreTransformInfoObjectConfig" (Obj.repr ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface)))))))))
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "TransformInfoObjectConfig" (Obj.repr ((Obj.magic transformInfoInterface)))))))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed To Get Instance: ") in ();
             if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
                 error := (!error ^ ((Obj.magic transformInfoInterface)#getName ()))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (getInstance ()), (Obj.magic commonStrings)#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (Obj.magic commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)
@@ -125,18 +125,18 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         begin
         (try
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (((Obj.magic transformInfoInterface) != (Obj.magic 0)) && (not (!stringValidationUtil#isEmpty (((Obj.magic transformInfoInterface)#getStoreName ()))))) then begin
-                raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "GenericStoreTransformInfoObjectConfig" (Obj.repr ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (Obj.magic document)))))))))
+            if (((Obj.magic transformInfoInterface) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isEmpty (((Obj.magic transformInfoInterface)#getStoreName ()))))) then begin
+                raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "GenericStoreTransformInfoObjectConfig:3" (Obj.repr ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (Obj.magic document)))))))))
             end else begin
-                raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "TransformInfoObjectConfig" (Obj.repr ((Obj.magic transformInfoInterface), (Obj.magic document)))))))))
+                raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "TransformInfoObjectConfig:2" (Obj.repr ((Obj.magic transformInfoInterface), (Obj.magic document)))))))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed To Get Instance: ") in ();
             if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
                 error := (!error ^ ((Obj.magic transformInfoInterface)#getName ()))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (getInstance ()), "getInstance(document)", e))
+                ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), "getInstance(document)", e))
             end;
             raise e
         end)

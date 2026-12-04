@@ -46,11 +46,11 @@ class repaintBehavior () =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let openGLFeatureFactory : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
-        if (!features#isFeature (!openGLFeatureFactory#oPENGL)) then begin
+        if ((!features)#isFeature ((!openGLFeatureFactory)#oPENGL)) then begin
             ignore ((DisplayInfoSingleton.getInstance ())#process ())
         end else begin
             let thread : java_thread ref = ref (((Obj.obj (java_new "Thread" (Obj.repr ((new RepaintRunnable.repaintRunnable ((Obj.magic canvas))), nAME)))) :> java_thread)) in ();
-            ignore (!thread#start ())
+            ignore ((!thread)#start ())
         end
         end [@@warning "-20"]
 

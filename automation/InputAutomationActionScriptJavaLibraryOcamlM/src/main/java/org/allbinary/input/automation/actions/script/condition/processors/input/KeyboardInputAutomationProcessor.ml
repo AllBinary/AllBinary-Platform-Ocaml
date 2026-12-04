@@ -29,33 +29,33 @@ let process : 'any1. 'any1 -> unit = fun (keyActionScriptInputInterface) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ (java_string_of (Obj.repr (Obj.magic keyActionScriptInputInterface)))), "KeyInputAutomationProcessor", !commonStrings#pROCESS));
+        ignore ((Obj.magic (!logUtil))#putF (((CommonLabels.getInstance ())#sTART ^ (java_string_of (Obj.repr (Obj.magic keyActionScriptInputInterface)))), "KeyInputAutomationProcessor", (!commonStrings)#pROCESS));
         let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref ((((Obj.magic keyActionScriptInputInterface)#getInputRobotInterface ()) :> InputRobotInterface.inputRobotInterface)) in ();
         let integer : int array ref = ref (((Obj.magic keyActionScriptInputInterface)#getKeyArray ())) in ();
         if (((Obj.magic keyActionScriptInputInterface)#getDelayBetweenKeys ()) = 0) then begin
             for index = 0 to (Array.length ((Obj.magic keyActionScriptInputInterface)#getKeyArray ())) - 1 do
                 if ((Obj.magic keyActionScriptInputInterface)#isPress ()) then begin
-                    ignore (!inputRobotInterface#keyPress (!integer.(index)))
+                    ignore ((!inputRobotInterface)#keyPress (!integer.(index)))
                 end
             done;
             ignore (Unix.sleepf (Float.of_int (((Obj.magic keyActionScriptInputInterface)#getTime ())) /. 1000.0));
             for index = ((Array.length ((Obj.magic keyActionScriptInputInterface)#getKeyArray ())) - 1) downto 0 do
                 if ((Obj.magic keyActionScriptInputInterface)#isRelease ()) then begin
-                    ignore (!inputRobotInterface#keyRelease (!integer.(index)))
+                    ignore ((!inputRobotInterface)#keyRelease (!integer.(index)))
                 end
             done
         end else begin
             for index = 0 to (Array.length ((Obj.magic keyActionScriptInputInterface)#getKeyArray ())) - 1 do
                 if ((Obj.magic keyActionScriptInputInterface)#isPress ()) then begin
-                    ignore (!inputRobotInterface#keyPress (!integer.(index)))
+                    ignore ((!inputRobotInterface)#keyPress (!integer.(index)))
                 end;
                 ignore (Unix.sleepf (Float.of_int (((Obj.magic keyActionScriptInputInterface)#getTime ())) /. 1000.0));
                 if ((Obj.magic keyActionScriptInputInterface)#isRelease ()) then begin
-                    ignore (!inputRobotInterface#keyRelease (!integer.(index)))
+                    ignore ((!inputRobotInterface)#keyRelease (!integer.(index)))
                 end;
                 let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (((Obj.magic keyActionScriptInputInterface)#getDelayBetweenKeys ()))) :> TimeDelayHelper.timeDelayHelper)) in ();
                 let toLong : int ref = ref (0) in ();
-                while ((not (!timeHelper#isTimeTNT ())) || (!toLong > 6000)) do
+                while ((not ((!timeHelper)#isTimeTNT ())) || (!toLong > 6000)) do
                     toLong := !toLong + 1;
                     ignore (Unix.sleepf (Float.of_int (50) /. 1000.0))
                 done

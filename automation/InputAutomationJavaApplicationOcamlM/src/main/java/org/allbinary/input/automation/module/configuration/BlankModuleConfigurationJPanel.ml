@@ -36,8 +36,8 @@ class blankModuleConfigurationJPanel () =
         ignore ((Obj.magic jLabel1)#setText ("No Configuration Available"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap (231, 32767))#addComponent ((Obj.magic jLabel1)))#addGap (225, 225, 225))))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jLabel1)))#addContainerGap (362, 32767))))))
+        ignore ((Obj.magic (!layout))#setHorizontalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((Obj.magic (!layout))#createSequentialGroup ())#addContainerGap (231, 32767))#addComponent ((Obj.magic jLabel1)))#addGap (225, 225, 225))))));
+        ignore ((Obj.magic (!layout))#setVerticalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic (!layout))#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jLabel1)))#addContainerGap (362, 32767))))))
         end [@@warning "-7"]
 
     initializer

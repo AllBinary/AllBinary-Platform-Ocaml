@@ -42,13 +42,13 @@ class imageCacheRunnable (jouter : Obj.t) (imageCache_arg) =
             ignore ((Obj.magic imageCache)#loadRemainingAnimations ());
             ignore (self#setRunning (false));
             let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-            if (not !progressCanvas#inProgress) then begin
-                ignore (!progressCanvas#endFromInitialLazyLoadingComplete ())
+            if (not (!progressCanvas)#inProgress) then begin
+                ignore ((!progressCanvas)#endFromInitialLazyLoadingComplete ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (self#setRunning (false));
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#rUN, e))
+            ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
         end)
         end [@@warning "-7"]
 

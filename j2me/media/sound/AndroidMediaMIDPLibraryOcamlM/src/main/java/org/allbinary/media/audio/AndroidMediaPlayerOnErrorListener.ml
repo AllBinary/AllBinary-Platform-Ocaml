@@ -25,7 +25,7 @@ class androidMediaPlayerOnErrorListener (jouter : Obj.t) (androidMediaPlayerWrap
     method onError : 'any1. 'any1 * int * int -> bool = fun (_mp, (what : int), (extra : int)) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#sTART_LABEL))#append ("What: "))#appendint (what))#append (" Extra: "))#appendint (extra)))), (Obj.magic self), oN_ERROR));
+        ignore ((Obj.magic (!logUtil))#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#sTART_LABEL))#append ("What: "))#appendint (what))#append (" Extra: "))#appendint (extra)))), (Obj.magic self), oN_ERROR));
         ignore ((Obj.magic androidMediaPlayerWrapperListener)#androidMediaPlayerWrapper#update ((Obj.magic (java_call_static "PlayerListener.get_eRROR" (Obj.repr ())))));
         true
         end [@@warning "-7-20"]

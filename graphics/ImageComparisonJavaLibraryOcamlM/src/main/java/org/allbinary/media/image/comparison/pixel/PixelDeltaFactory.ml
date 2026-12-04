@@ -69,11 +69,11 @@ let () =
         let sTATIC_BLOCK : string ref = ref ("Static Block") in ();
         let instance : string ref = ref ("PixelDeltaFactory") in ();
         (try
-            ignore ((Obj.magic !logUtil_arg)#putF (!commonStrings#sTART, !instance, !sTATIC_BLOCK));
+            ignore ((Obj.magic (!logUtil_arg))#putF ((!commonStrings)#sTART, !instance, !sTATIC_BLOCK));
             cacheInterface := (Obj.magic (Obj.magic (java_call_static "CacheInterfaceFactory.getInstance" (Obj.repr ((Obj.magic (java_call_static "CacheTypeFactory.getInstance" (Obj.repr ())))#cACHE, (CachePolicyFactory.getInstance ())#tHIRTY_MINUTES_TEN_THOUSAND_MAX)))));
-            ignore ((Obj.magic !logUtil_arg)#putF (!commonStrings#eND, !instance, !sTATIC_BLOCK))
-        with e -> begin
-            ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, !instance, !sTATIC_BLOCK, e))
+            ignore ((Obj.magic (!logUtil_arg))#putF ((!commonStrings)#eND, !instance, !sTATIC_BLOCK))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, !instance, !sTATIC_BLOCK, e))
         end)
         end
 

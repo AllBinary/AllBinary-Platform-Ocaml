@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.NamedInterface *)
 (* import org.allbinary.string.CommonStrings *)
 
-class allBinaryTiledLayer ((dataId_arg : int), (width : int), (height : int), (cellWidth_arg : int), (cellHeight_arg : int)) =
+class allBinaryTiledLayer ((dataId_arg : int), (width_arg : int), (height_arg : int), (cellWidth_arg : int), (cellHeight_arg : int)) =
   object (self)
     inherit Layer.layer (0, 0) as super
     val mutable cellWidth : int = 0
@@ -55,15 +55,15 @@ class allBinaryTiledLayer ((dataId_arg : int), (width : int), (height : int), (c
     method setCells ((mapTwoDArray : int array array)) : unit =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Start: r: "));
-        ignore (!stringBuffer#appendint ((Array.length mapTwoDArray)));
-        ignore (!stringBuffer#append (" c: "));
-        ignore (!stringBuffer#appendint ((Array.length mapTwoDArray.(0))));
-        ignore (!stringBuffer#append (" rows: "));
-        ignore (!stringBuffer#appendint ((self#getRows ())));
-        ignore (!stringBuffer#append (" columns: "));
-        ignore (!stringBuffer#appendint ((self#getColumns ())));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "setCells"));
+        ignore ((!stringBuffer)#append ("Start: r: "));
+        ignore ((!stringBuffer)#appendint ((Array.length mapTwoDArray)));
+        ignore ((!stringBuffer)#append (" c: "));
+        ignore ((!stringBuffer)#appendint ((Array.length mapTwoDArray.(0))));
+        ignore ((!stringBuffer)#append (" rows: "));
+        ignore ((!stringBuffer)#appendint ((self#getRows ())));
+        ignore ((!stringBuffer)#append (" columns: "));
+        ignore ((!stringBuffer)#appendint ((self#getColumns ())));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "setCells"));
         let rows : int ref = ref ((self#getRows ())) in ();
         let columns : int ref = ref ((self#getColumns ())) in ();
         for col = 0 to !columns - 1 do
@@ -121,7 +121,7 @@ class allBinaryTiledLayer ((dataId_arg : int), (width : int), (height : int), (c
 
     method getZ2 () : int =
         begin
-        (java_to_int (Obj.repr ((((self#z) + (self#getDepth ()))))))
+        (((self#z) + (self#getDepth ())))
         end [@@warning "-7"]
     
 
@@ -220,8 +220,8 @@ class allBinaryTiledLayer ((dataId_arg : int), (width : int), (height : int), (c
         ();
         (* super(...) is the inherit clause *) ();
         dataId <- dataId_arg;
-        ignore (self#setLayerWidth (width));
-        ignore (self#setLayerHeight (height));
+        ignore (self#setLayerWidth (width_arg));
+        ignore (self#setLayerHeight (height_arg));
         ignore (super#setPosition (0, 0, 0));
         cellWidth <- cellWidth_arg;
         cellHeight <- cellHeight_arg;

@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.AnimationBehavior *)
 (* import org.allbinary.math.AngleInfo *)
 
-class imageArrayRotationAnimation (imageArray, (angleInfo : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class imageArrayRotationAnimation (imageArray_arg, (angleInfo_arg : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageArrayBaseRotationAnimation.imageArrayBaseRotationAnimation (imageArray, angleInfo, animationBehavior) as super
+    inherit ImageArrayBaseRotationAnimation.imageArrayBaseRotationAnimation (imageArray_arg, angleInfo_arg, animationBehavior) as super
     val mutable expectedTotalFrames : int = 0
     method expectedTotalFrames = expectedTotalFrames
     method set_expectedTotalFrames value' = expectedTotalFrames <- value'
@@ -52,7 +52,7 @@ class imageArrayRotationAnimation (imageArray, (angleInfo : AngleInfo.angleInfo)
         expectedTotalFrames <- 0;
         ();
         (* super(...) is the inherit clause *) ();
-        (self#initImageArray (imageArray, angleInfo, totalAngle))
+        (self#initImageArray (imageArray_arg, angleInfo_arg, totalAngle))
       end
   end
 let () = java_register_constructor "ImageArrayRotationAnimation" (fun arguments -> Obj.repr (new imageArrayRotationAnimation (Obj.obj arguments)))
@@ -62,7 +62,7 @@ let createAnimation : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (anyTy
         let animationBehavior = Obj.repr animationBehavior in
         begin
         let imageRotationAnimationInfo : ImageArrayRotationAnimationInfo.imageArrayRotationAnimationInfo ref = ref (((Obj.magic anyType) :> ImageArrayRotationAnimationInfo.imageArrayRotationAnimationInfo)) in ();
-        (Obj.magic ((new imageArrayRotationAnimation ((!imageRotationAnimationInfo#getImageArray ()), (!imageRotationAnimationInfo#getAngleInfoP ()), (!imageRotationAnimationInfo#getTotalAngle ()), (Obj.magic animationBehavior)))))
+        (Obj.magic ((new imageArrayRotationAnimation (((!imageRotationAnimationInfo)#getImageArray ()), ((!imageRotationAnimationInfo)#getAngleInfoP ()), ((!imageRotationAnimationInfo)#getTotalAngle ()), (Obj.magic animationBehavior)))))
         end [@@warning "-20"]
 let () = java_register_static "ImageArrayRotationAnimation.createAnimation" (fun arguments -> Obj.repr (createAnimation (Obj.obj arguments)))
 

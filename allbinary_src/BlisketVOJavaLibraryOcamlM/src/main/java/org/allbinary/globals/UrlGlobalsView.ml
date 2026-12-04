@@ -33,7 +33,7 @@ class urlGlobalsView () =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((UrlGlobalsData.get_wEBAPPPATH ()), (uRLGLOBALS#getWebappPath ())));
+        ignore ((!hashMap)#put ((UrlGlobalsData.get_wEBAPPPATH ()), (URLGLOBALS.getWebappPath ())));
         let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (UrlGlobalsData.get_nAME ()), !hashMap)))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]

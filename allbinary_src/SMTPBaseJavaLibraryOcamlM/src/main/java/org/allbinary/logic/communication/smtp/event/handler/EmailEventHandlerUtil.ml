@@ -40,11 +40,11 @@ let getUserEmailEventListenerVector : 'any1 'any2 'any3 'return. 'any1 * 'any2 *
         let userInterface = Obj.repr userInterface in
         begin
         let userConfigurationInterface : UserConfigurationInterface.userConfigurationInterface ref = ref ((((Obj.magic userInterface)#getUserConfigurationInterface ()) :> UserConfigurationInterface.userConfigurationInterface)) in ();
-        let userEmailConfigurationInterface : UserEmailConfigurationInterface.userEmailConfigurationInterface ref = ref (((!userConfigurationInterface#getUserEmailConfigurationInterface ()) :> UserEmailConfigurationInterface.userEmailConfigurationInterface)) in ();
-        let userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface ref = ref (((!userEmailConfigurationInterface#getUserEmailEventsConfigurationInterface ()) :> UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface)) in ();
-        let userEmailEventListenerInterface : UserEmailEventListenerInterface.userEmailEventListenerInterface ref = ref (((!userEmailEventsConfigurationInterface#getEventListener ((Obj.magic abeClientInformation), (Obj.magic userEmailEventNameData), (Obj.magic userInterface))) :> UserEmailEventListenerInterface.userEmailEventListenerInterface)) in ();
+        let userEmailConfigurationInterface : UserEmailConfigurationInterface.userEmailConfigurationInterface ref = ref ((((!userConfigurationInterface)#getUserEmailConfigurationInterface ()) :> UserEmailConfigurationInterface.userEmailConfigurationInterface)) in ();
+        let userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface ref = ref ((((!userEmailConfigurationInterface)#getUserEmailEventsConfigurationInterface ()) :> UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface)) in ();
+        let userEmailEventListenerInterface : UserEmailEventListenerInterface.userEmailEventListenerInterface ref = ref ((((!userEmailEventsConfigurationInterface)#getEventListener ((Obj.magic abeClientInformation), (Obj.magic userEmailEventNameData), (Obj.magic userInterface))) :> UserEmailEventListenerInterface.userEmailEventListenerInterface)) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!vector#add (!userEmailEventListenerInterface));
+        ignore ((!vector)#add (!userEmailEventListenerInterface));
         (Obj.magic (!vector))
         end [@@warning "-20"]
 
@@ -64,18 +64,18 @@ class emailEventHandlerUtil () =
         begin
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Returning UserEmailEventHandler for "));
-            ignore (!stringBuffer#appendint (((Obj.magic userVector)#size ())));
-            ignore (!stringBuffer#append (" users."));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "getEventHandler"))
+            ignore ((!stringBuffer)#append ("Returning UserEmailEventHandler for "));
+            ignore ((!stringBuffer)#appendint (((Obj.magic userVector)#size ())));
+            ignore ((!stringBuffer)#append (" users."));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "getEventHandler"))
         end;
         let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref (((new UserEmailEventHandler.userEmailEventHandler ()) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-        ignore (!userEmailEventHandler#addListener ((new LogUserEmailEventListenerModule.logUserEmailEventListenerModule ())));
+        ignore ((!userEmailEventHandler)#addListener ((new LogUserEmailEventListenerModule.logUserEmailEventListenerModule ())));
         let size : int ref = ref (((Obj.magic userVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let userInterface : UserInterface.userInterface ref = ref (((Obj.magic ((Obj.magic userVector)#get (index))) :> UserInterface.userInterface)) in ();
             let vector : BasicArrayList.basicArrayList ref = ref (((getUserEmailEventListenerVector ((Obj.magic abeClientInformation), (Obj.magic userEmailEventNameData), !userInterface)) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!userEmailEventHandler#addListener_j1_BasicArrayList (!vector))
+            ignore ((!userEmailEventHandler)#addListener_j1_BasicArrayList (!vector))
         done;
         (Obj.magic (!userEmailEventHandler))
         end [@@warning "-20"]

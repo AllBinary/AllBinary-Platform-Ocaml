@@ -62,7 +62,7 @@ class storeFrontsHelper ((hashMap : java_hash_map), _pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), (self#commonStrings)#dROP))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to drop storefronts table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#dROP, e))
@@ -80,7 +80,7 @@ class storeFrontsHelper ((hashMap : java_hash_map), _pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "create()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to create new storefronts table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), "create()", e))
@@ -99,7 +99,7 @@ class storeFrontsHelper ((hashMap : java_hash_map), _pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "restore()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to restore backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), "restore()", e))
@@ -118,7 +118,7 @@ class storeFrontsHelper ((hashMap : java_hash_map), _pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "backup()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to make backup") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), "backup()", e))
@@ -134,18 +134,18 @@ class storeFrontsHelper ((hashMap : java_hash_map), _pageContext) =
             let success : string ref = ref ((CommonSeps.getInstance ())#sPACE) in ();
             let storeNamesVector : BasicArrayList.basicArrayList ref = ref (((((StoreFrontsEntityFactory.getInstance ())#getStoreFrontsEntityInstance ())#getStoreFrontNames ()) :> BasicArrayList.basicArrayList)) in ();
             let storeSelect : HtmlSelect.htmlSelect ref = ref (((new HtmlSelect.htmlSelect ((StringUtil.getInstance ())#eMPTY_STRING, commonPhoneStrings#oNE, (StoreFrontData.getInstance ())#sELECTSTORENAME, (StringUtil.getInstance ())#eMPTY_STRING)) :> HtmlSelect.htmlSelect)) in ();
-            ignore (!storeSelect#addAttribute (cLASS, tEXT));
-            let size : int ref = ref ((!storeNamesVector#size ())) in ();
+            ignore ((!storeSelect)#addAttribute (cLASS, tEXT));
+            let size : int ref = ref (((!storeNamesVector)#size ())) in ();
             for index = 0 to !size - 1 do
-                let storeName : string ref = ref ((Obj.magic (!storeNamesVector#get (index)))) in ();
-                ignore (!storeSelect#addOption (!storeName))
+                let storeName : string ref = ref ((Obj.magic ((!storeNamesVector)#get (index)))) in ();
+                ignore ((!storeSelect)#addOption (!storeName))
             done;
             success := (!success ^ java_string_of (Obj.repr (!storeSelect)));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "generateSelect()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to generate storefronts select") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), "generateSelect()", e))

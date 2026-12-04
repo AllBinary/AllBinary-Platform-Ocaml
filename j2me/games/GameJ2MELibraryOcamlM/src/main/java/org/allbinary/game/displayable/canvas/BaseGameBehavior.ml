@@ -37,7 +37,7 @@ class baseGameBehavior () =
     method init () : unit =
         begin
         let gameAdState : Obj.t ref = ref ((Obj.repr ((GameAdStateFactory.getInstance ())#getCurrentInstance ()))) in ();
-        ignore ((Obj.magic !gameAdState)#playingAdState ())
+        ignore ((Obj.magic (!gameAdState))#playingAdState ())
         end [@@warning "-7"]
     
 
@@ -45,9 +45,9 @@ class baseGameBehavior () =
         let allBinaryGameCanvas = Obj.repr allBinaryGameCanvas in
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL_AS_GAME_THREAD)) then begin
+        if ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL_AS_GAME_THREAD)) then begin
             let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !currentDisplayableFactory)#setRunnable ((Obj.magic (Obj.magic allBinaryGameCanvas))#gamePauseRunnable))
+            ignore ((Obj.magic (!currentDisplayableFactory))#setRunnable ((Obj.magic (Obj.magic allBinaryGameCanvas))#gamePauseRunnable))
         end
         end [@@warning "-7-20"]
     
@@ -57,8 +57,8 @@ class baseGameBehavior () =
         begin
         if ((Features.getInstance ())#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL_AS_GAME_THREAD)) then begin
             let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic !currentDisplayableFactory)#setRunnable ((Obj.magic (Obj.magic allBinaryGameCanvas))#gameRunnable));
-            ignore ((Obj.magic !currentDisplayableFactory)#setDisplayable ((Obj.magic allBinaryGameCanvas)))
+            ignore ((Obj.magic (!currentDisplayableFactory))#setRunnable ((Obj.magic (Obj.magic allBinaryGameCanvas))#gameRunnable));
+            ignore ((Obj.magic (!currentDisplayableFactory))#setDisplayable ((Obj.magic allBinaryGameCanvas)))
         end
         end [@@warning "-7-20"]
     

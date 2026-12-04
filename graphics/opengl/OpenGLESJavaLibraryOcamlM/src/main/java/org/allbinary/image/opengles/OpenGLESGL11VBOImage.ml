@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.platform.graphics.PlatformBitmapBaseFactory *)
 (* import org.allbinary.platform.opengles.PlatformTextureBaseFactory *)
 
-class openGLESGL11VBOImage (image, (bitmapFactory : PlatformBitmapBaseFactory.platformBitmapBaseFactory), (textureFactory : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
+class openGLESGL11VBOImage (image, (bitmapFactory : PlatformBitmapBaseFactory.platformBitmapBaseFactory), (textureFactory_arg : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
   object (self)
-    inherit OpenGLESImage.openGLESImage (image, bitmapFactory, textureFactory) as super
+    inherit OpenGLESImage.openGLESImage (image, bitmapFactory, textureFactory_arg) as super
     val mutable glUtil : GLUtil.gLUtil = (Obj.magic 0)
     method glUtil = glUtil
     method set_glUtil value' = glUtil <- value'
@@ -73,7 +73,7 @@ class openGLESGL11VBOImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
         let gl10 : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic gl)))) in ();
         if (super#initTexture ((Obj.magic !gl10))) then begin
             ignore ((self#textureFactory)#load ((Obj.magic !gl10), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, (Obj.magic self), 0, true));
-            ignore ((Obj.magic !gl10)#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
+            ignore ((Obj.magic (!gl10))#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
             ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl10), (Obj.magic self)))
         end
         end [@@warning "-7-20"]
@@ -119,7 +119,7 @@ class openGLESGL11VBOImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
         regionRectangleFloatArray.(0) <- (float_of_int (x));
         regionRectangleFloatArray.(7) <- (java_to_float (Obj.repr (((((DisplayInfoSingleton.getInstance ())#getLastHeight ()) - y)))));
         regionRectangleFloatArray.(1) <- (regionRectangleFloatArray.(7) -. (self#getHeight ()));
-        regionRectangleFloatArray.(3) <- (java_to_float (Obj.repr (((x + (self#getWidth ()))))));
+        regionRectangleFloatArray.(3) <- (float_of_int (((x + (self#getWidth ())))));
         regionRectangleFloatArray.(4) <- regionRectangleFloatArray.(1);
         regionRectangleFloatArray.(6) <- (float_of_int (x));
         regionRectangleFloatArray.(9) <- regionRectangleFloatArray.(3);

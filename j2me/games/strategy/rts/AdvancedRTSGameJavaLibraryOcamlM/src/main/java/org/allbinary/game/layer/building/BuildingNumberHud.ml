@@ -31,9 +31,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.font.MyFontProcessor *)
 (* import org.allbinary.logic.math.MathUtil *)
 
-class buildingNumberHud ((label : string), (maximum : int), (basicHudFactory : BasicHudFactory.basicHudFactory), (basicColor : BasicColor.basicColor), (baseTextX_arg : int), (baseY_arg : int), (row_arg : int), (prefixLength_arg : int), (positionBeforeMeasurement_arg : bool)) =
+class buildingNumberHud ((label : string), (maximum : int), (basicHudFactory : BasicHudFactory.basicHudFactory), (basicColor_arg : BasicColor.basicColor), (baseTextX_arg : int), (baseY_arg : int), (row_arg : int), (prefixLength_arg : int), (positionBeforeMeasurement_arg : bool)) =
   object (self)
-    inherit NumberStringHud.numberStringHud (label, maximum, basicHudFactory#aBSOLUTE, basicHudFactory#hORIZONTAL, 0, basicColor) as super
+    inherit NumberStringHud.numberStringHud (label, maximum, (Obj.magic basicHudFactory)#aBSOLUTE, (Obj.magic basicHudFactory)#hORIZONTAL, 0, basicColor_arg) as super
     val mutable baseTextX : int = 0
     method baseTextX = baseTextX
     method set_baseTextX value' = baseTextX <- value'
@@ -59,8 +59,8 @@ class buildingNumberHud ((label : string), (maximum : int), (basicHudFactory : B
             ignore (super#updateMeasurement ((Obj.magic graphics)))
         end;
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        (self#set_updateMaxWidth) ((baseTextX + (prefixLength * ((Obj.magic !font)#getHeight ()))));
-        (self#set_updateMaxHeight) ((baseY + (row * ((Obj.magic !font)#getHeight ()))));
+        (self#set_updateMaxWidth) ((baseTextX + (prefixLength * ((Obj.magic (!font))#getHeight ()))));
+        (self#set_updateMaxHeight) ((baseY + (row * ((Obj.magic (!font))#getHeight ()))));
         if positionBeforeMeasurement then begin
             ignore (super#updateMeasurement ((Obj.magic graphics)))
         end

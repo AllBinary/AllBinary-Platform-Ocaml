@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.paint.ColorFillPaintableFactory *)
 (* import org.allbinary.graphics.paint.Paintable *)
 
-class basicPaintablesCanvas (cmdListener, (name : string), (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (paintableArray_arg : Paintable.paintable array)) =
+class basicPaintablesCanvas (cmdListener, (name_arg : string), (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (paintableArray_arg : Paintable.paintable array)) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (cmdListener, name, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
+    inherit GameCommandCanvas.gameCommandCanvas (cmdListener, name_arg, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
     val mutable paintableArray : Paintable.paintable array = (Obj.magic 0)
     method paintableArray = paintableArray
     method set_paintableArray value' = paintableArray <- value'

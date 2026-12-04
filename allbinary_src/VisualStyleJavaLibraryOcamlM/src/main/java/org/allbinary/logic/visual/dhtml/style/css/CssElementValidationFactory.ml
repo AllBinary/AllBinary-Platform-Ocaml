@@ -35,7 +35,7 @@ let () = java_register_constructor "CssElementValidationFactory" (fun arguments 
 let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
-        (Obj.magic ((Obj.magic (Obj.obj (java_new "CssElementValidation" (Obj.repr ((Obj.magic node))))))))
+        (Obj.magic ((Obj.magic (Obj.obj (java_new "CssElementValidation:1" (Obj.repr ((Obj.magic node))))))))
         end [@@warning "-20"]
 let () = java_register_static "CssElementValidationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 

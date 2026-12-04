@@ -45,8 +45,8 @@ class imageCompleteUtil () =
         try
         begin
         let playnImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-        let playnCoreImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !playnImage)#getImage ())))) in ();
-        if ((not ((Obj.magic !playnCoreImage)#isReady ())) || ((((Obj.magic !playnCoreImage)#width ()) + ((Obj.magic !playnCoreImage)#height ())) <= 0)) then begin
+        let playnCoreImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!playnImage))#getImage ())))) in ();
+        if ((not ((Obj.magic (!playnCoreImage))#isReady ())) || ((((Obj.magic (!playnCoreImage))#width ()) + ((Obj.magic (!playnCoreImage))#height ())) <= 0)) then begin
             (self#handleTimeout (name));
             raise (Java_return (Obj.repr (false)))
         end;
@@ -57,7 +57,7 @@ class imageCompleteUtil () =
             end
         end;
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((cOMPLETE ^ ((Obj.magic image)#getName ())), (Obj.magic self), !commonStrings#sUCCESS))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((cOMPLETE ^ ((Obj.magic image)#getName ())), (Obj.magic self), (!commonStrings)#sUCCESS))));
         true
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

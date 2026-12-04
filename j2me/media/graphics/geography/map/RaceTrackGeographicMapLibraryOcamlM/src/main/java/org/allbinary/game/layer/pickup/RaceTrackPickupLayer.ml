@@ -44,7 +44,7 @@ class raceTrackPickupLayer () =
         let tiledLayer = Obj.repr tiledLayer in
         begin
         let viewPosition : TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition ref = ref (((Obj.magic (self#getViewPosition ())) :> TileLayerPositionIntoViewPosition.tileLayerPositionIntoViewPosition)) in ();
-        ignore (!viewPosition#setTiledLayer ((Obj.magic tiledLayer)));
+        ignore ((!viewPosition)#setTiledLayer ((Obj.magic tiledLayer)));
         ignore (viewPositionEventHandler#addListener ((Obj.magic (Obj.magic self))))
         end [@@warning "-7-20"]
     

@@ -49,7 +49,7 @@ class weblisketFinder () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "findAll"));
             (Obj.magic ((subDirectory#search_j2 (kEY, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path))))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "findAll", e));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "findAll", e))
@@ -65,12 +65,12 @@ class weblisketFinder () =
         begin
         (try
             let filePath : string ref = ref (((Obj.magic file)#getPath ())) in ();
-            let end_ : int ref = ref ((java_string_index_of !filePath (Obj.repr (kEY)))) in ();
+            let end_ : int ref = ref ((java_string_index_of (!filePath) (Obj.repr (kEY)))) in ();
             if (!end_ < 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end;
-            (String.sub !filePath (0) ((!end_) - (0)))
-        with e -> begin
+            (String.sub (!filePath) (0) ((!end_) - (0)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getInstallationPath", e))
             end;
@@ -102,8 +102,8 @@ let rec getInstance : 'return. unit -> 'return = fun () ->
 and main ((_args : string array)) : unit =
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let vector : BasicArrayList.basicArrayList ref = ref ((((getInstance ())#findAll (!stringUtil#eMPTY_STRING)) :> BasicArrayList.basicArrayList)) in ();
-        (print_endline (java_string_of (Obj.repr ((!vector#size ())))))
+        let vector : BasicArrayList.basicArrayList ref = ref ((((getInstance ())#findAll ((!stringUtil)#eMPTY_STRING)) :> BasicArrayList.basicArrayList)) in ();
+        (print_endline (java_string_of (Obj.repr (((!vector)#size ())))))
         end
 let () = java_register_static "WeblisketFinder.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "WeblisketFinder.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

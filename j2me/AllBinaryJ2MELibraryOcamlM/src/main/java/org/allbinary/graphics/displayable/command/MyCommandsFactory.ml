@@ -41,11 +41,11 @@ class myCommandsFactory () =
 
     initializer
       begin
-        nO_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, (- 1), (- 1))))));
-        gAUGE_CHANGE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("GAUGE_CHANGE", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_iTEM" (Obj.repr ()))), 1)))));
-        sET_DISPLAYABLE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Display", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2)))));
-        pAUSE_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Pause", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 0)))));
-        rESUME_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Resume", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 0)))));
+        nO_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, (- 1), (- 1))))));
+        gAUGE_CHANGE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("GAUGE_CHANGE", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_iTEM" (Obj.repr ()))), 1)))));
+        sET_DISPLAYABLE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Display", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2)))));
+        pAUSE_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Pause", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 0)))));
+        rESUME_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Resume", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 0)))));
         ();
         ()
       end

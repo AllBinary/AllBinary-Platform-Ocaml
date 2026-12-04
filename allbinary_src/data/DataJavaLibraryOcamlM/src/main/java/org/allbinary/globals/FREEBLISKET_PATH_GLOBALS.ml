@@ -76,30 +76,30 @@ class fREEBLISKET_PATH_GLOBALS () =
         eRRORPAGE <- "Error.jsp";
         ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("install"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        iNSTALLPATH <- (java_string_of (Obj.repr !stringBuffer));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        ignore (!stringBuffer#append ((PATH_GLOBALS.getInstance ())#iNIT_PATH));
-        ignore (!stringBuffer#append ("views"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        xSLPATH <- (java_string_of (Obj.repr !stringBuffer));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        ignore (!stringBuffer#append (xSLPATH));
-        ignore (!stringBuffer#append ("configuration"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        cONFIGURATIONPATH <- (java_string_of (Obj.repr !stringBuffer));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        ignore (!stringBuffer#append (cONFIGURATIONPATH));
-        ignore (!stringBuffer#append ("user"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        uSERCONFIGURATIONPATH <- (java_string_of (Obj.repr !stringBuffer));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        ignore (!stringBuffer#append (cONFIGURATIONPATH));
-        ignore (!stringBuffer#append ("context"));
-        ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
-        cONTEXTCONFIGURATIONPATH <- (java_string_of (Obj.repr !stringBuffer));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())))
+        ignore ((!stringBuffer)#append ("install"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        iNSTALLPATH <- (java_string_of (Obj.repr (!stringBuffer)));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        ignore ((!stringBuffer)#append ((PATH_GLOBALS.getInstance ())#iNIT_PATH));
+        ignore ((!stringBuffer)#append ("views"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        xSLPATH <- (java_string_of (Obj.repr (!stringBuffer)));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        ignore ((!stringBuffer)#append (xSLPATH));
+        ignore ((!stringBuffer)#append ("configuration"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        cONFIGURATIONPATH <- (java_string_of (Obj.repr (!stringBuffer)));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        ignore ((!stringBuffer)#append (cONFIGURATIONPATH));
+        ignore ((!stringBuffer)#append ("user"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        uSERCONFIGURATIONPATH <- (java_string_of (Obj.repr (!stringBuffer)));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        ignore ((!stringBuffer)#append (cONFIGURATIONPATH));
+        ignore ((!stringBuffer)#append ("context"));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
+        cONTEXTCONFIGURATIONPATH <- (java_string_of (Obj.repr (!stringBuffer)));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())))
       end
   end
 let () = java_register_constructor "FREEBLISKET_PATH_GLOBALS" (fun arguments -> Obj.repr (new fREEBLISKET_PATH_GLOBALS (Obj.obj arguments)))

@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.graphics.color.ColorCompositeInterface *)
 
-class rectangleFilledAnimation ((width : int), (height : int), (basicColor : BasicColor.basicColor)) =
+class rectangleFilledAnimation ((width : int), (height : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
     inherit Animation.animation () as super
     val mutable widthP : int = 0
@@ -79,7 +79,7 @@ class rectangleFilledAnimation ((width : int), (height : int), (basicColor : Bas
         ();
         widthP <- width;
         heightP <- height;
-        (self#setBasicColorP (basicColor))
+        (self#setBasicColorP (basicColor_arg))
       end
   end
 let () = java_register_constructor "RectangleFilledAnimation" (fun arguments -> Obj.repr (new rectangleFilledAnimation (Obj.obj arguments)))

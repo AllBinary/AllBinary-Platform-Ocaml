@@ -57,7 +57,7 @@ class lineReader ((fileName_arg : string)) =
                 raise (Java_return (Obj.repr (false)))
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "hasNext", e));
             begin
                 ()
@@ -78,7 +78,7 @@ class lineReader ((fileName_arg : string)) =
             let temp : string ref = ref ((String.sub string (index) ((!nextIndex) - (index)))) in ();
             index <- (!nextIndex + 1);
             !temp
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "next", e));
             begin
                 ()
@@ -103,7 +103,7 @@ class lineReader ((fileName_arg : string)) =
             idFile <- Obj.repr ((Obj.obj (java_new "AbFileInputStream" (Obj.repr (fileName_arg)))));
             ignore ((Obj.magic idFile)#read_j1 (!bytes));
             string <- (Obj.obj (java_new "String" (Obj.repr (!bytes))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (("File: " ^ fileName_arg), (Obj.magic self), "LineReader", e));
             begin
                 ()

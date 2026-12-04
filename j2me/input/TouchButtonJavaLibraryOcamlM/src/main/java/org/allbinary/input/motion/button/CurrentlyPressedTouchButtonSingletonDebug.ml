@@ -58,10 +58,10 @@ class currentlyPressedTouchButtonSingletonDebug () =
         let touchButtonInput = Obj.repr touchButtonInput in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic touchButtonInput)))));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append (append));
-        appendText <- (java_string_of (Obj.repr !stringBuffer));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic touchButtonInput)))));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append (append));
+        appendText <- (java_string_of (Obj.repr (!stringBuffer)));
         string <- (java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (listString))#append (appendText))))
         end [@@warning "-7-20"]
     

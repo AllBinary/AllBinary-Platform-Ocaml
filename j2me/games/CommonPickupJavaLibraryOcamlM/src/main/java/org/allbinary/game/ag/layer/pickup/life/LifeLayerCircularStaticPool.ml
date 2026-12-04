@@ -34,8 +34,8 @@ class lifeLayerCircularStaticPool ((allbinaryLayerFactoryInterface : AllBinaryLa
         begin
         let lifeLayer : LifeLayer.lifeLayer ref = ref (((Obj.magic (self#getNextInstance ())) :> LifeLayer.lifeLayer)) in ();
         let lifeInterfaceCompositeInterface : LifeInterfaceCompositeInterface.lifeInterfaceCompositeInterface ref = ref (((Obj.magic (Obj.magic sourceLayerInterface)) :> LifeInterfaceCompositeInterface.lifeInterfaceCompositeInterface)) in ();
-        let lifeInterface : Life.life ref = ref (((!lifeInterfaceCompositeInterface#getLifeInterface ()) :> Life.life)) in ();
-        ignore (!lifeLayer#visit (!lifeInterface))
+        let lifeInterface : Life.life ref = ref ((((!lifeInterfaceCompositeInterface)#getLifeInterface ()) :> Life.life)) in ();
+        ignore ((!lifeLayer)#visit (!lifeInterface))
         end [@@warning "-7-20"]
 
     initializer

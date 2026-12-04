@@ -88,7 +88,7 @@ class reverseVelocityBoundsVisitor ((layerInterface_arg : LayerInterface.layerIn
         ();
         layerInterface <- layerInterface_arg;
         let velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface ref = ref (((Obj.magic layerInterface_arg) :> VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface)) in ();
-        velocityInterface <- (Obj.magic (!velocityInterfaceCompositeInterface#getVelocityProperties ()))
+        velocityInterface <- (Obj.magic ((!velocityInterfaceCompositeInterface)#getVelocityProperties ()))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "ReverseVelocityBoundsVisitor" (fun arguments -> Obj.repr (new reverseVelocityBoundsVisitor (Obj.obj arguments)))

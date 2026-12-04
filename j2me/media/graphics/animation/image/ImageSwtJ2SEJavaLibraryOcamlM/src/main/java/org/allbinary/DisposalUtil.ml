@@ -38,7 +38,7 @@ class disposalUtil () =
         end;
         if ((Obj.magic image)#isMutable ()) then begin
             let mutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            (self#disposeResource ((Obj.magic ((Obj.magic !mutableImage)#getImage ()))))
+            (self#disposeResource ((Obj.magic ((Obj.magic (!mutableImage))#getImage ()))))
         end else begin
             ()
         end

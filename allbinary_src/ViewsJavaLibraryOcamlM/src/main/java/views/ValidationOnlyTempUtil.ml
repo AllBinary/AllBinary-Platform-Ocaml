@@ -41,9 +41,9 @@ class validationOnlyTempUtil () =
                 ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (((Obj.magic validationComponentInterface)#getTransformInfoInterface ())#getName ())), (Obj.magic self), "view()"))
             end;
             (StringUtil.getInstance ())#eMPTY_STRING
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "view()", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
         end)

@@ -130,9 +130,9 @@ class baseMusicService () =
                 (self#resume ());
                 raise (Java_return (Obj.repr (())))
             end else begin
-                songId <- ((Obj.magic intent_arg)#getIntExtra (!musicStrings#sONG_EXTRA, (- 1)));
-                leftVolume <- ((Obj.magic intent_arg)#getIntExtra (!musicStrings#lEFT_VOLUME, (- 1)));
-                rightVolume <- ((Obj.magic intent_arg)#getIntExtra (!musicStrings#rIGHT_VOLUME, (- 1)))
+                songId <- ((Obj.magic intent_arg)#getIntExtra ((!musicStrings)#sONG_EXTRA, (- 1)));
+                leftVolume <- ((Obj.magic intent_arg)#getIntExtra ((!musicStrings)#lEFT_VOLUME, (- 1)));
+                rightVolume <- ((Obj.magic intent_arg)#getIntExtra ((!musicStrings)#rIGHT_VOLUME, (- 1)))
             end
         end else begin
             raise (Failure ("Started service without intent"))
@@ -144,7 +144,7 @@ class baseMusicService () =
                 ignore ((Obj.magic logUtil)#putF (aLREADY_PLAYING, (Obj.magic self), commonStateStrings#oN_START_COMMAND));
                 let runnable : java_runnable ref = ref (((new MusicRunnable.musicRunnable ((Obj.magic self), (Obj.magic !player_arg), (Obj.magic intent_arg))) :> java_runnable)) in ();
                 let thread : java_thread ref = ref (((Obj.obj (java_new "Thread" (Obj.repr (!runnable)))) :> java_thread)) in ();
-                ignore (!thread#start ());
+                ignore ((!thread)#start ());
                 raise (Java_return (Obj.repr (())))
             end;
             (self#start ())

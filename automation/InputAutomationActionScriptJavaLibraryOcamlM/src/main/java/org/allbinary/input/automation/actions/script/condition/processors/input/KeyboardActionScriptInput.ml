@@ -45,16 +45,17 @@ let getText ((integerArray : int array)) : string =
         while (!index < (Array.length integerArray)) do
             let nextInteger : int ref = ref (integerArray.(!index)) in ();
             if (KeyUtil.isNormallyDisplayed (!nextInteger)) then begin
-                ignore (!stringBuffer#append ((KeyEvent.getKeyText (!nextInteger))))
+                ignore ((!stringBuffer)#append ((KeyEvent.getKeyText (!nextInteger))))
             end else begin
-                ignore (!stringBuffer#append ((("&#" ^ java_string_of (Obj.repr (!nextInteger))) ^ ";")))
+                ignore ((!stringBuffer)#append ((("&#" ^ java_string_of (Obj.repr (!nextInteger))) ^ ";")))
             end;
             index := !index + 1
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 let () = java_register_static "KeyboardActionScriptInput.getText" (fun arguments -> Obj.repr (getText (Obj.obj arguments)))
+let jskip_keyboardActionScriptInput : bool ref = ref false
 class keyboardActionScriptInput () =
   object (self)
     inherit BasicProfileActionScriptInput.basicProfileActionScriptInput (nAME) as super
@@ -178,17 +179,17 @@ class keyboardActionScriptInput () =
                     if (!endIndex <> (- 1)) then begin
                         let nextCharString : string ref = ref ((String.sub text ((!index + 2)) ((!endIndex) - ((!index + 2))))) in ();
                         ignore ((Obj.magic logUtil)#putF ((((CommonLabels.getInstance ())#nEXT ^ " Char String: ") ^ !nextCharString), (Obj.magic self), "integerArrayValue"));
-                        ignore (!vector#add ((int_of_string (Stdlib.String.trim ((String.sub !nextCharString (!index) (((String.length !nextCharString)) - (!index))))))));
-                        index := ((!index + (String.length !nextCharString)) + 3);
+                        ignore ((!vector)#add ((int_of_string (Stdlib.String.trim ((String.sub (!nextCharString) (!index) (((String.length (!nextCharString))) - (!index))))))));
+                        index := ((!index + (String.length (!nextCharString))) + 3);
                         raise Java_continue
                     end
                 end
             end;
-            ignore (!vector#add (((KeySingletonFactory.getHashtable ())#get ((java_string_of (Obj.repr (!aChar)))))));
+            ignore ((!vector)#add (((KeySingletonFactory.getHashtable ())#get ((java_string_of (Obj.repr (!aChar)))))));
             index := !index + 1
             with Java_continue -> ())
         done;
-        let integerArray : int array ref = ref ((Obj.magic (!vector#toArrayType ((Array.make ((!vector#size ())) (Obj.magic 0)))))) in ();
+        let integerArray : int array ref = ref ((Obj.magic ((!vector)#toArrayType ((Array.make (((!vector)#size ())) (Obj.magic 0)))))) in ();
         !integerArray
         end [@@warning "-7"]
     
@@ -197,12 +198,12 @@ class keyboardActionScriptInput () =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         for index = 0 to (Array.length (self#getKeyArray ())) - 1 do
-            ignore (!hashMap#put (((KeyboardActionScriptInputData.get_kEY ()) ^ java_string_of (Obj.repr (index))), (string_of_int ((self#getKeyArray ()).(index)))))
+            ignore ((!hashMap)#put (((KeyboardActionScriptInputData.get_kEY ()) ^ java_string_of (Obj.repr (index))), (string_of_int ((self#getKeyArray ()).(index)))))
         done;
-        ignore (!hashMap#put ((KeyboardActionScriptInputData.get_dELAY_BETWEEN_KEYS ()), (string_of_int ((self#getDelayBetweenKeys ())))));
-        ignore (!hashMap#put ((KeyboardActionScriptInputData.get_pRESS ()), (string_of_bool ((self#isPress ())))));
-        ignore (!hashMap#put ((KeyboardActionScriptInputData.get_rELEASE ()), (string_of_bool ((self#isRelease ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
+        ignore ((!hashMap)#put ((KeyboardActionScriptInputData.get_dELAY_BETWEEN_KEYS ()), (string_of_int ((self#getDelayBetweenKeys ())))));
+        ignore ((!hashMap)#put ((KeyboardActionScriptInputData.get_pRESS ()), (string_of_bool ((self#isPress ())))));
+        ignore ((!hashMap)#put ((KeyboardActionScriptInputData.get_rELEASE ()), (string_of_bool ((self#isRelease ())))));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -211,7 +212,7 @@ class keyboardActionScriptInput () =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
-        ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (KeyboardActionScriptInputData.get_nAME ()), (self#toHashMap ())))));
+        ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (KeyboardActionScriptInputData.get_nAME ()), (self#toHashMap ())))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
     
@@ -231,20 +232,21 @@ class keyboardActionScriptInput () =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((super#toString ())));
-        ignore (!stringBuffer#append (" Text: "));
-        ignore (!stringBuffer#append ((self#getText ())));
-        ignore (!stringBuffer#append (" isPress: "));
-        ignore (!stringBuffer#appendboolean ((self#isPress ())));
-        ignore (!stringBuffer#append (" isRelease: "));
-        ignore (!stringBuffer#appendboolean ((self#isRelease ())));
-        ignore (!stringBuffer#append (" Between Key Delay: "));
-        ignore (!stringBuffer#appendint ((self#getDelayBetweenKeys ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((super#toString ())));
+        ignore ((!stringBuffer)#append (" Text: "));
+        ignore ((!stringBuffer)#append ((self#getText ())));
+        ignore ((!stringBuffer)#append (" isPress: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isPress ())));
+        ignore ((!stringBuffer)#append (" isRelease: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isRelease ())));
+        ignore ((!stringBuffer)#append (" Between Key Delay: "));
+        ignore ((!stringBuffer)#appendint ((self#getDelayBetweenKeys ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer
       begin
+        let jskip = !jskip_keyboardActionScriptInput in jskip_keyboardActionScriptInput := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         keyArray <- [| (KeySingletonFactory.getInstance ((KeyEvent.get_vK_0 ()))) |];
         ();
@@ -252,6 +254,7 @@ class keyboardActionScriptInput () =
         release <- false;
         delayBetweenKeys <- 0;
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         if ((not (self#isPress ())) && (not (self#isRelease ()))) then begin
             (self#setNormal ())
@@ -259,9 +262,51 @@ class keyboardActionScriptInput () =
         ignore (self#setAllowsChildren (false));
         ignore (self#setTime (120));
         keyboardActionScriptInputJPanel <- (new KeyboardActionScriptInputJPanel.keyboardActionScriptInputJPanel ((Obj.magic self)))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_keyboardActionScriptInput_1 (jself : Obj.t) (node) : unit =
+  let self : keyboardActionScriptInput = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((KeyboardActionScriptInputData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionNode))#getChildNodes ()))) in ();
+            let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+            for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+                let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+                if (((Obj.magic (!childNode))#getNodeName ())#startsWith ((KeyboardActionScriptInputData.get_kEY ()))) then begin
+                    let keyString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    ignore ((!vector)#add ((int_of_string (Stdlib.String.trim (!keyString)))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((KeyboardActionScriptInputData.get_dELAY_BETWEEN_KEYS ()))) == 0) then begin
+                    let time : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    (self#setDelayBetweenKeys ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!time)))))))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((KeyboardActionScriptInputData.get_pRESS ()))) == 0) then begin
+                    let value : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    (self#setPress ((Stdlib.String.lowercase_ascii (!value) = "true")))
+                end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((KeyboardActionScriptInputData.get_rELEASE ()))) == 0) then begin
+                    let value : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
+                    (self#setRelease ((Stdlib.String.lowercase_ascii (!value) = "true")))
+                end else begin
+                    raise (Failure ("Action Script Input Unknown Node"))
+                end
+            done;
+            (self#setKeyArray ((Obj.magic ((!vector)#toArrayType ((Array.make (((!vector)#size ())) (Obj.magic 0)))))))
+        end else begin
+            raise (Failure ("Action Script Input Node Null"))
+        end;
+        ignore (self#setAllowsChildren (false));
+        if ((not (self#isPress ())) && (not (self#isRelease ()))) then begin
+            (self#setNormal ())
+        end;
+        self#set_keyboardActionScriptInputJPanel ((new KeyboardActionScriptInputJPanel.keyboardActionScriptInputJPanel ((Obj.magic self))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "KeyboardActionScriptInput" (fun arguments -> Obj.repr (new keyboardActionScriptInput (Obj.obj arguments)))
+let new_keyboardActionScriptInput_1 jarguments =
+  let self = new keyboardActionScriptInput () in
+  jinit_keyboardActionScriptInput_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "KeyboardActionScriptInput:1" (fun arguments -> Obj.repr (new_keyboardActionScriptInput_1 (Obj.obj arguments)))
 
 

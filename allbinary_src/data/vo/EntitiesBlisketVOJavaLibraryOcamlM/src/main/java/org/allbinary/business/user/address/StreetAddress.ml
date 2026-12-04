@@ -34,6 +34,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_streetAddress : bool ref = ref false
 class streetAddress () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -195,33 +196,33 @@ class streetAddress () =
     method validationInfo () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Address Failed To Validate - All fields must contain data.<br></br>"));
+        ignore ((!stringBuffer)#append ("Address Failed To Validate - All fields must contain data.<br></br>"));
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (not (!stringValidationUtil#isValidRequired ((self#getName ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
-            ignore (!stringBuffer#append ("Please enter a valid name"));
-            ignore (!stringBuffer#append ("<br></br>"))
+        if (not ((!stringValidationUtil)#isValidRequired ((self#getName ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
+            ignore ((!stringBuffer)#append ("Please enter a valid name"));
+            ignore ((!stringBuffer)#append ("<br></br>"))
         end;
-        if (not (!stringValidationUtil#isValidRequired ((self#getStreet ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
-            ignore (!stringBuffer#append ("Please enter a valid street"));
-            ignore (!stringBuffer#append ("<br></br>"))
+        if (not ((!stringValidationUtil)#isValidRequired ((self#getStreet ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
+            ignore ((!stringBuffer)#append ("Please enter a valid street"));
+            ignore ((!stringBuffer)#append ("<br></br>"))
         end;
-        if (not (!stringValidationUtil#isValidRequired ((self#getCity ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
-            ignore (!stringBuffer#append ("Please enter a valid city"));
-            ignore (!stringBuffer#append ("<br></br>"))
+        if (not ((!stringValidationUtil)#isValidRequired ((self#getCity ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
+            ignore ((!stringBuffer)#append ("Please enter a valid city"));
+            ignore ((!stringBuffer)#append ("<br></br>"))
         end;
-        if (not (!stringValidationUtil#isValidRequired ((self#getState ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
-            ignore (!stringBuffer#append ("Please enter a valid state"));
-            ignore (!stringBuffer#append ("<br></br>"))
+        if (not ((!stringValidationUtil)#isValidRequired ((self#getState ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
+            ignore ((!stringBuffer)#append ("Please enter a valid state"));
+            ignore ((!stringBuffer)#append ("<br></br>"))
         end;
-        if (not (!stringValidationUtil#isValidRequired ((self#getCode ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
-            ignore (!stringBuffer#append ("Please enter a valid zipcode"));
-            ignore (!stringBuffer#append ("<br></br>"))
+        if (not ((!stringValidationUtil)#isValidRequired ((self#getCode ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
+            ignore ((!stringBuffer)#append ("Please enter a valid zipcode"));
+            ignore ((!stringBuffer)#append ("<br></br>"))
         end;
-        if (not (!stringValidationUtil#isValidRequired ((self#getCountry ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
-            ignore (!stringBuffer#append ("Please enter a valid country"));
-            ignore (!stringBuffer#append ("<br></br>"))
+        if (not ((!stringValidationUtil)#isValidRequired ((self#getCountry ()), (StreetAddressData.get_mIN ()), (StreetAddressData.get_mAX ())))) then begin
+            ignore ((!stringBuffer)#append ("Please enter a valid country"));
+            ignore ((!stringBuffer)#append ("<br></br>"))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -236,12 +237,12 @@ class streetAddress () =
         begin
         (try
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StreetAddressData.get_fORM ()))))) in ();
-            ignore ((Obj.magic !node)#appendChild ((self#toXmlNode ((Obj.magic document)))));
+            ignore ((Obj.magic (!node))#appendChild ((self#toXmlNode ((Obj.magic document)))));
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "toValidationInfoNode", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "toValidationInfoNode", e))
             end;
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -251,13 +252,13 @@ class streetAddress () =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((StreetAddressData.get_iD ()), id));
-        ignore (!hashMap#put ((StreetAddressData.get_nAME ()), name));
-        ignore (!hashMap#put ((StreetAddressData.get_sTREET ()), street));
-        ignore (!hashMap#put ((StreetAddressData.get_cITY ()), city));
-        ignore (!hashMap#put ((StreetAddressData.get_sTATE ()), state));
-        ignore (!hashMap#put ((StreetAddressData.get_cODE ()), code));
-        ignore (!hashMap#put ((StreetAddressData.get_cOUNTRY ()), country));
+        ignore ((!hashMap)#put ((StreetAddressData.get_iD ()), id));
+        ignore ((!hashMap)#put ((StreetAddressData.get_nAME ()), name));
+        ignore ((!hashMap)#put ((StreetAddressData.get_sTREET ()), street));
+        ignore ((!hashMap)#put ((StreetAddressData.get_cITY ()), city));
+        ignore ((!hashMap)#put ((StreetAddressData.get_sTATE ()), state));
+        ignore ((!hashMap)#put ((StreetAddressData.get_cODE ()), code));
+        ignore ((!hashMap)#put ((StreetAddressData.get_cOUNTRY ()), country));
         (!hashMap :> java_hash_map)
         end
     
@@ -267,20 +268,21 @@ class streetAddress () =
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        let keySet : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
-        let keyArray : Obj.t array ref = ref (((Obj.magic !keySet)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !keyArray)) in ();
+        let keySet : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keySet))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StreetAddressData.get_aDDRESS ()))))) in ();
         for i = 0 to !size - 1 do
             let name_arg : string ref = ref ((Obj.magic !keyArray.(i))) in ();
-            let value : string ref = ref ((!stringUtil#getNonNull ((Obj.magic (!hashMap#get (!name_arg)))))) in ();
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name_arg, !value))))
+            let value : string ref = ref (((!stringUtil)#getNonNull ((Obj.magic ((!hashMap)#get (!name_arg)))))) in ();
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name_arg, !value))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 
     initializer
       begin
+        let jskip = !jskip_streetAddress in jskip_streetAddress := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
@@ -291,10 +293,78 @@ class streetAddress () =
         ();
         isDefault <- false;
         ();
+        if not jskip then begin ();
         ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_streetAddress_6 (jself : Obj.t) ((name_arg : string), (street_arg : string), (city_arg : string), (state_arg : string), (code_arg : string), (country_arg : string)) : unit =
+  let self : streetAddress = Obj.magic jself in
+        self#set_name (name_arg);
+        self#set_street (street_arg);
+        self#set_city (city_arg);
+        self#set_state (state_arg);
+        self#set_code (code_arg);
+        self#set_country (country_arg);
+        (self#log ());
+  ignore self [@@warning "-26-27"]
+let jinit_streetAddress_1_Node (jself : Obj.t) (node) : unit =
+  let self : streetAddress = Obj.magic jself in
+        let nameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !nameNode))));
+        let streetNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTREET ()), (node#getChildNodes ()))))) in ();
+        self#set_street ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !streetNode))));
+        let cityNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cITY ()), (node#getChildNodes ()))))) in ();
+        self#set_city ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !cityNode))));
+        let stateNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTATE ()), (node#getChildNodes ()))))) in ();
+        self#set_state ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !stateNode))));
+        let codeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cODE ()), (node#getChildNodes ()))))) in ();
+        self#set_code ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !codeNode))));
+        let countryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cOUNTRY ()), (node#getChildNodes ()))))) in ();
+        self#set_country ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !countryNode))));
+        (self#log ());
+  ignore self [@@warning "-26-27-32"]
+let jinit_streetAddress_1_StreetAddress (jself : Obj.t) (streetAddress) : unit =
+  let self : streetAddress = Obj.magic jself in
+        self#set_id ((streetAddress#getId ()));
+        self#set_name ((streetAddress#getName ()));
+        self#set_street ((streetAddress#getStreet ()));
+        self#set_city ((streetAddress#getCity ()));
+        self#set_state ((streetAddress#getState ()));
+        self#set_code ((streetAddress#getCode ()));
+        self#set_country ((streetAddress#getCountry ()));
+        self#set_isDefault ((streetAddress#isDefault ()));
+        (self#log ());
+  ignore self [@@warning "-26-27-32"]
+let jinit_streetAddress_1_HttpServletRequest (jself : Obj.t) (request) : unit =
+  let self : streetAddress = Obj.magic jself in
+        (self#setId ((request#getParameter ((StreetAddressData.get_iD ())))));
+        (self#setName ((request#getParameter ((StreetAddressData.get_nAME ())))));
+        (self#setStreet ((request#getParameter ((StreetAddressData.get_sTREET ())))));
+        (self#setCity ((request#getParameter ((StreetAddressData.get_cITY ())))));
+        (self#setState ((request#getParameter ((StreetAddressData.get_sTATE ())))));
+        (self#setCode ((request#getParameter ((StreetAddressData.get_cODE ())))));
+        (self#setCountry ((request#getParameter ((StreetAddressData.get_cOUNTRY ())))));
+        (self#log ());
+  ignore self [@@warning "-26-27-32"]
+let jinit_streetAddress_1_HashMap (jself : Obj.t) ((address : java_hash_map)) : unit =
+  let self : streetAddress = Obj.magic jself in
+        self#set_id ((Obj.magic (address#get ((StreetAddressData.get_iD ())))));
+        self#set_name ((Obj.magic (address#get ((StreetAddressData.get_nAME ())))));
+        self#set_street ((Obj.magic (address#get ((StreetAddressData.get_sTREET ())))));
+        self#set_city ((Obj.magic (address#get ((StreetAddressData.get_cITY ())))));
+        self#set_state ((Obj.magic (address#get ((StreetAddressData.get_sTATE ())))));
+        self#set_code ((Obj.magic (address#get ((StreetAddressData.get_cODE ())))));
+        self#set_country ((Obj.magic (address#get ((StreetAddressData.get_cOUNTRY ())))));
+        let def : string ref = ref ((Obj.magic (address#get ((StreetAddressData.get_dEFAULT ()))))) in ();
+        if ((!def <> (Obj.magic 0)) && ((String.compare (!def) ((StreetAddressData.get_dEFAULT ()))) == 0)) then begin
+            self#set_isDefault (true)
+        end else begin
+            self#set_isDefault (false)
+        end;
+        (self#log ());
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "StreetAddress" (fun arguments -> Obj.repr (new streetAddress (Obj.obj arguments)))
 let rec new_streetAddress_6 ((name_arg : string), (street_arg : string), (city_arg : string), (state_arg : string), (code_arg : string), (country_arg : string)) =
   let self = new streetAddress () in
@@ -356,7 +426,7 @@ let new_streetAddress_1_HashMap ((address : java_hash_map)) =
         self#set_code ((Obj.magic (address#get ((StreetAddressData.get_cODE ())))));
         self#set_country ((Obj.magic (address#get ((StreetAddressData.get_cOUNTRY ())))));
         let def : string ref = ref ((Obj.magic (address#get ((StreetAddressData.get_dEFAULT ()))))) in ();
-        if ((!def <> (Obj.magic 0)) && ((String.compare !def ((StreetAddressData.get_dEFAULT ()))) == 0)) then begin
+        if ((!def <> (Obj.magic 0)) && ((String.compare (!def) ((StreetAddressData.get_dEFAULT ()))) == 0)) then begin
             self#set_isDefault (true)
         end else begin
             self#set_isDefault (false)

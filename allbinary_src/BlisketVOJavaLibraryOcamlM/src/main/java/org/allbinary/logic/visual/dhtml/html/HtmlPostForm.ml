@@ -17,9 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class htmlPostForm ((action : string)) =
+class htmlPostForm ((action_arg : string)) =
   object (self)
-    inherit HtmlForm.htmlForm (action)
+    inherit HtmlForm.htmlForm (action_arg)
     
 
     initializer

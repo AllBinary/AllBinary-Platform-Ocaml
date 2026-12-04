@@ -39,7 +39,7 @@ class artificialIntelligenceInterfaceFactoryInterfaceFactory () =
         let hashtable = Obj.repr hashtable in
         begin
         let typeInteger : int ref = ref ((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (BasicAI.get_iD ())))))) in ();
-        let type_ : int ref = ref (!typeInteger) in ();
+        let type_ : int ref = ref ((!typeInteger)) in ();
         let artificialIntelligenceInterfaceFactoryInterface : ArtificialIntelligenceInterfaceFactoryInterface.artificialIntelligenceInterfaceFactoryInterface ref = ref (((Obj.magic list#objectArray.((!type_ - 1))) :> ArtificialIntelligenceInterfaceFactoryInterface.artificialIntelligenceInterfaceFactoryInterface)) in ();
         (Obj.magic (!artificialIntelligenceInterfaceFactoryInterface))
         end [@@warning "-20"]

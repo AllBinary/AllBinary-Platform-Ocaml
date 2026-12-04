@@ -109,20 +109,20 @@ class basicGroupItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
     method getHashMap () : java_hash_map =
         begin
         let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!values#put (basicItemData#iD, id));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_ONE ()), itemOne));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_TWO ()), itemTwo));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_THREE ()), itemThree));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_FOUR ()), itemFour));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_FIVE ()), itemFive));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_SIX ()), itemSix));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_SEVEN ()), itemSeven));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_EIGHT ()), itemEight));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_NINE ()), itemNine));
-        ignore (!values#put ((BasicGroupItemData.get_iTEM_TEN ()), itemTen));
+        ignore ((!values)#put (basicItemData#iD, id));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_ONE ()), itemOne));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_TWO ()), itemTwo));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_THREE ()), itemThree));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_FOUR ()), itemFour));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_FIVE ()), itemFive));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_SIX ()), itemSix));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_SEVEN ()), itemSeven));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_EIGHT ()), itemEight));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_NINE ()), itemNine));
+        ignore ((!values)#put ((BasicGroupItemData.get_iTEM_TEN ()), itemTen));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
-        ignore (!values#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
+        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        ignore ((!values)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!values :> java_hash_map)
         end [@@warning "-7"]
     
@@ -131,28 +131,28 @@ class basicGroupItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr ((!calendar#getTimeInMillis ())))))))))))) in ();
+            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!values#add (id));
-            ignore (!values#add (itemOne));
-            ignore (!values#add (itemTwo));
-            ignore (!values#add (itemThree));
-            ignore (!values#add (itemFour));
-            ignore (!values#add (itemFive));
-            ignore (!values#add (itemSix));
-            ignore (!values#add (itemSeven));
-            ignore (!values#add (itemEight));
-            ignore (!values#add (itemNine));
-            ignore (!values#add (itemTen));
-            ignore (!values#add (!time));
-            ignore (!values#add (!time));
+            ignore ((!values)#add (id));
+            ignore ((!values)#add (itemOne));
+            ignore ((!values)#add (itemTwo));
+            ignore ((!values)#add (itemThree));
+            ignore ((!values)#add (itemFour));
+            ignore ((!values)#add (itemFive));
+            ignore ((!values)#add (itemSix));
+            ignore ((!values)#add (itemSeven));
+            ignore ((!values)#add (itemEight));
+            ignore ((!values)#add (itemNine));
+            ignore ((!values)#add (itemTen));
+            ignore ((!values)#add (!time));
+            ignore ((!values)#add (!time));
             ignore (((BasicGroupItemsEntityFactory.getInstance ())#getBasicGroupItemsEntityInstance ())#insert (!values));
             let success : string ref = ref ((("Successfully inserted " ^ id) ^ " into items table")) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "insert()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ((("Failed to insert " ^ id) ^ " into items table")) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "inserts()", e))
@@ -171,7 +171,7 @@ class basicGroupItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "delete()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to delete") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
@@ -191,7 +191,7 @@ class basicGroupItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (id))#append ((CommonSeps.getInstance ())#sPACE))#append (!success)))), (Obj.magic self), "update()"))
             end;
             !success
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref (("Failed to update: " ^ id)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))

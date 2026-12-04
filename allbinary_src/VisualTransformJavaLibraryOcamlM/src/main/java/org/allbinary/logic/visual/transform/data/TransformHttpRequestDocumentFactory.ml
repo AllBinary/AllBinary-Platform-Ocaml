@@ -25,7 +25,7 @@ let getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (pageConte
         let pageContext = Obj.repr pageContext in
         let weblisketSession = Obj.repr weblisketSession in
         begin
-        (Obj.magic ((Obj.magic (new TransformHttpRequestDocument.transformHttpRequestDocument ((Obj.magic pageContext), (Obj.magic weblisketSession))))))
+        (Obj.magic ((Obj.magic (TransformHttpRequestDocument.new_transformHttpRequestDocument_2 ((Obj.magic pageContext), (Obj.magic weblisketSession))))))
         end [@@warning "-20"]
 
 let () = java_register_static "TransformHttpRequestDocumentFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

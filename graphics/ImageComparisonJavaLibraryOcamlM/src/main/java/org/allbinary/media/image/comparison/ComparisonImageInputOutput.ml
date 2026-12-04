@@ -46,13 +46,13 @@ class comparisonImageInputOutput () =
         if (frame > 0) then begin
             let imageComparisonResultFrameCacheable : ImageComparisonResultFrameCacheable.imageComparisonResultFrameCacheable ref = ref (((Obj.magic (((Obj.magic (ImageComparisonResultCacheSingleton.getInstance ())))#get (frame))) :> ImageComparisonResultFrameCacheable.imageComparisonResultFrameCacheable)) in ();
             if (!imageComparisonResultFrameCacheable != (Obj.magic 0)) then begin
-                let imageComparisonResult : ImageComparisonResult.imageComparisonResult ref = ref (((!imageComparisonResultFrameCacheable#getImageComparisonResult ()) :> ImageComparisonResult.imageComparisonResult)) in ();
-                (self#save_j2 (!imageComparisonResult, (!imageComparisonResultFrameCacheable#getFrame ())))
+                let imageComparisonResult : ImageComparisonResult.imageComparisonResult ref = ref ((((!imageComparisonResultFrameCacheable)#getImageComparisonResult ()) :> ImageComparisonResult.imageComparisonResult)) in ();
+                (self#save_j2 (!imageComparisonResult, ((!imageComparisonResultFrameCacheable)#getFrame ())))
             end else begin
-                ignore ((Obj.magic logUtil)#putF (("Comparison Results Not Available for Output: " ^ java_string_of (Obj.repr (frame))), (Obj.magic self), !commonStrings#sAVE))
+                ignore ((Obj.magic logUtil)#putF (("Comparison Results Not Available for Output: " ^ java_string_of (Obj.repr (frame))), (Obj.magic self), (!commonStrings)#sAVE))
             end
         end else begin
-            ignore ((Obj.magic logUtil)#putF (("No Comparison Results: for first frame: " ^ java_string_of (Obj.repr (frame))), (Obj.magic self), !commonStrings#sAVE))
+            ignore ((Obj.magic logUtil)#putF (("No Comparison Results: for first frame: " ^ java_string_of (Obj.repr (frame))), (Obj.magic self), (!commonStrings)#sAVE))
         end
         end
     
@@ -62,28 +62,28 @@ class comparisonImageInputOutput () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let filePathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!filePathStringBuffer#append ((ImageOutputData.get_sAVE_PATH ())));
-        ignore (!filePathStringBuffer#append ((LongUtil.fillIn ((string_of_int frame)))));
-        ignore (!filePathStringBuffer#append (rOOT_NAME));
+        ignore ((!filePathStringBuffer)#append ((ImageOutputData.get_sAVE_PATH ())));
+        ignore ((!filePathStringBuffer)#append ((LongUtil.fillIn ((string_of_int frame)))));
+        ignore ((!filePathStringBuffer)#append (rOOT_NAME));
         let filePathStringBuffer1 : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!filePathStringBuffer1#append ((java_string_of (Obj.repr !filePathStringBuffer))));
-        ignore (!filePathStringBuffer1#append ("_1"));
-        ignore (!filePathStringBuffer1#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
-        let filePath1 : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer1))) in ();
+        ignore ((!filePathStringBuffer1)#append ((java_string_of (Obj.repr (!filePathStringBuffer)))));
+        ignore ((!filePathStringBuffer1)#append ("_1"));
+        ignore ((!filePathStringBuffer1)#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
+        let filePath1 : string ref = ref ((java_string_of (Obj.repr (!filePathStringBuffer1)))) in ();
         let filePathStringBuffer2 : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!filePathStringBuffer2#append ((java_string_of (Obj.repr !filePathStringBuffer))));
-        ignore (!filePathStringBuffer2#append ("_2"));
-        ignore (!filePathStringBuffer2#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
-        let filePath2 : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer2))) in ();
+        ignore ((!filePathStringBuffer2)#append ((java_string_of (Obj.repr (!filePathStringBuffer)))));
+        ignore ((!filePathStringBuffer2)#append ("_2"));
+        ignore ((!filePathStringBuffer2)#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
+        let filePath2 : string ref = ref ((java_string_of (Obj.repr (!filePathStringBuffer2)))) in ();
         let bufferedImageCacheables : BufferedImageCacheable.bufferedImageCacheable array ref = ref ((ChangedPixelsUtil.generateBufferedImageChacheables ((Obj.magic imageComparisonResult)))) in ();
-        ignore ((Obj.magic logUtil)#putF (("Comparison Image File Path 1: " ^ !filePath1), (Obj.magic self), !commonStrings#sAVE));
-        ignore ((Obj.magic logUtil)#putF (("Comparison Image File Path 2: " ^ !filePath2), (Obj.magic self), !commonStrings#sAVE));
+        ignore ((Obj.magic logUtil)#putF (("Comparison Image File Path 1: " ^ !filePath1), (Obj.magic self), (!commonStrings)#sAVE));
+        ignore ((Obj.magic logUtil)#putF (("Comparison Image File Path 2: " ^ !filePath2), (Obj.magic self), (!commonStrings)#sAVE));
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (2) (Obj.magic 0)))) in ();
         (Obj.magic !bufferedImageArray).(0) <- (!bufferedImageCacheables.(0)#getBufferedImage ());
         (Obj.magic !bufferedImageArray).(1) <- (!bufferedImageCacheables.(1)#getBufferedImage ());
         let imagePersistanceUtil : ImagePersistanceUtil.imagePersistanceUtil ref = ref (((ImagePersistanceUtil.getInstance ()) :> ImagePersistanceUtil.imagePersistanceUtil)) in ();
-        ignore (!imagePersistanceUtil#saveWithImageIO_j2_String_BufferedImage (!filePath1, (Obj.magic !bufferedImageArray).(0)));
-        ignore (!imagePersistanceUtil#saveWithImageIO_j2_String_BufferedImage (!filePath2, (Obj.magic !bufferedImageArray).(1)))
+        ignore ((!imagePersistanceUtil)#saveWithImageIO_j2_String_BufferedImage (!filePath1, (Obj.magic !bufferedImageArray).(0)));
+        ignore ((!imagePersistanceUtil)#saveWithImageIO_j2_String_BufferedImage (!filePath2, (Obj.magic !bufferedImageArray).(1)))
         end [@@warning "-20"]
 
     method save_j2 : 'any1. 'any1 * int -> unit = fun (imageComparisonResult, (frame : int)) ->
@@ -91,28 +91,28 @@ class comparisonImageInputOutput () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let filePathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!filePathStringBuffer#append ((ImageOutputData.get_sAVE_PATH ())));
-        ignore (!filePathStringBuffer#append ((LongUtil.fillIn ((string_of_int frame)))));
-        ignore (!filePathStringBuffer#append (rOOT_NAME));
+        ignore ((!filePathStringBuffer)#append ((ImageOutputData.get_sAVE_PATH ())));
+        ignore ((!filePathStringBuffer)#append ((LongUtil.fillIn ((string_of_int frame)))));
+        ignore ((!filePathStringBuffer)#append (rOOT_NAME));
         let filePathStringBuffer1 : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!filePathStringBuffer1#append ((java_string_of (Obj.repr !filePathStringBuffer))));
-        ignore (!filePathStringBuffer1#append ("_1"));
-        ignore (!filePathStringBuffer1#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
-        let filePath1 : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer1))) in ();
+        ignore ((!filePathStringBuffer1)#append ((java_string_of (Obj.repr (!filePathStringBuffer)))));
+        ignore ((!filePathStringBuffer1)#append ("_1"));
+        ignore ((!filePathStringBuffer1)#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
+        let filePath1 : string ref = ref ((java_string_of (Obj.repr (!filePathStringBuffer1)))) in ();
         let filePathStringBuffer2 : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!filePathStringBuffer2#append ((java_string_of (Obj.repr !filePathStringBuffer))));
-        ignore (!filePathStringBuffer2#append ("_2"));
-        ignore (!filePathStringBuffer2#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
-        let filePath2 : string ref = ref ((java_string_of (Obj.repr !filePathStringBuffer2))) in ();
+        ignore ((!filePathStringBuffer2)#append ((java_string_of (Obj.repr (!filePathStringBuffer)))));
+        ignore ((!filePathStringBuffer2)#append ("_2"));
+        ignore ((!filePathStringBuffer2)#append (((MediaDataFactory.getInstance ())#jPG#getExtension ())));
+        let filePath2 : string ref = ref ((java_string_of (Obj.repr (!filePathStringBuffer2)))) in ();
         let bufferedImageCacheables : BufferedImageCacheable.bufferedImageCacheable array ref = ref ((ChangedPixelsUtil.generateBufferedImageChacheables ((Obj.magic imageComparisonResult)))) in ();
-        ignore ((Obj.magic logUtil)#putF (("Comparison Image File Path 1: " ^ !filePath1), (Obj.magic self), !commonStrings#sAVE));
-        ignore ((Obj.magic logUtil)#putF (("Comparison Image File Path 2: " ^ !filePath2), (Obj.magic self), !commonStrings#sAVE));
+        ignore ((Obj.magic logUtil)#putF (("Comparison Image File Path 1: " ^ !filePath1), (Obj.magic self), (!commonStrings)#sAVE));
+        ignore ((Obj.magic logUtil)#putF (("Comparison Image File Path 2: " ^ !filePath2), (Obj.magic self), (!commonStrings)#sAVE));
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (2) (Obj.magic 0)))) in ();
         (Obj.magic !bufferedImageArray).(0) <- (!bufferedImageCacheables.(0)#getBufferedImage ());
         (Obj.magic !bufferedImageArray).(1) <- (!bufferedImageCacheables.(1)#getBufferedImage ());
         let imagePersistanceUtil : ImagePersistanceUtil.imagePersistanceUtil ref = ref (((ImagePersistanceUtil.getInstance ()) :> ImagePersistanceUtil.imagePersistanceUtil)) in ();
-        ignore (!imagePersistanceUtil#saveWithImageIO_j2_String_BufferedImage (!filePath1, (Obj.magic !bufferedImageArray).(0)));
-        ignore (!imagePersistanceUtil#saveWithImageIO_j2_String_BufferedImage (!filePath2, (Obj.magic !bufferedImageArray).(1)))
+        ignore ((!imagePersistanceUtil)#saveWithImageIO_j2_String_BufferedImage (!filePath1, (Obj.magic !bufferedImageArray).(0)));
+        ignore ((!imagePersistanceUtil)#saveWithImageIO_j2_String_BufferedImage (!filePath2, (Obj.magic !bufferedImageArray).(1)))
         end [@@warning "-20"]
 
     initializer

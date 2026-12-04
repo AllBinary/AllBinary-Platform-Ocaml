@@ -51,7 +51,7 @@ class groupLayerManagerListener () =
         let size : int ref = ref ((list#size ())) in ();
         for index = (!size - 1) downto 0 do
             groupList := (Obj.magic list#objectArray.(index));
-            ignore (!groupList#clear ())
+            ignore ((!groupList)#clear ())
         done
         end [@@warning "-7"]
     
@@ -90,7 +90,7 @@ class groupLayerManagerListener () =
     method getGroupSizeById ((groupId : int)) : int =
         begin
         let groupList : BasicArrayList.basicArrayList ref = ref (((Obj.magic list#objectArray.(groupId)) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!groupList#size ())) in ();
+        let size : int ref = ref (((!groupList)#size ())) in ();
         !size
         end [@@warning "-7"]
     
@@ -125,10 +125,10 @@ class groupLayerManagerListener () =
         let groupId : int ref = ref (0) in ();
         for index = (!size - 1) downto 0 do
             groupInterfaceArray := (Obj.magic (Obj.magic excludeGroupList)#objectArray.(index));
-            let size2 : int ref = ref ((Array.length !groupInterfaceArray)) in ();
+            let size2 : int ref = ref ((Array.length (!groupInterfaceArray))) in ();
             for index2 = 0 to !size2 - 1 do
                 groupInterface := !groupInterfaceArray.(index2);
-                groupId := (!groupInterface#getGroupId ());
+                groupId := ((!groupInterface)#getGroupId ());
                 if (!groupId = id) then begin
                     raise (Java_return (Obj.repr (true)))
                 end
@@ -175,8 +175,8 @@ class groupLayerManagerListener () =
         let layerManagerEvent = Obj.repr layerManagerEvent in
         begin
         let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref ((((Obj.magic layerManagerEvent)#getLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let groupInterfaceArray : Group.group array ref = ref ((!layerInterface#getGroupInterface ())) in ();
-        let size : int ref = ref ((Array.length !groupInterfaceArray)) in ();
+        let groupInterfaceArray : Group.group array ref = ref (((!layerInterface)#getGroupInterface ())) in ();
+        let size : int ref = ref ((Array.length (!groupInterfaceArray))) in ();
         let id : int ref = ref (0) in ();
         let groupList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         for index = 0 to !size - 1 do
@@ -185,8 +185,8 @@ class groupLayerManagerListener () =
             if (!groupList == (Obj.magic 0)) then begin
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("id: "))#appendint (!id)))), (Obj.magic self), "onCreateLayerManagerEvent"))
             end;
-            if (not (!groupList#contains (!layerInterface))) then begin
-                ignore (!groupList#add (!layerInterface))
+            if (not ((!groupList)#contains (!layerInterface))) then begin
+                ignore ((!groupList)#add (!layerInterface))
             end else begin
                 ()
             end
@@ -198,14 +198,14 @@ class groupLayerManagerListener () =
         let layerManagerEvent = Obj.repr layerManagerEvent in
         begin
         let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref ((((Obj.magic layerManagerEvent)#getLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let groupInterfaceArray : Group.group array ref = ref ((!layerInterface#getGroupInterface ())) in ();
-        let size : int ref = ref ((Array.length !groupInterfaceArray)) in ();
+        let groupInterfaceArray : Group.group array ref = ref (((!layerInterface)#getGroupInterface ())) in ();
+        let size : int ref = ref ((Array.length (!groupInterfaceArray))) in ();
         let id : int ref = ref (0) in ();
         let groupList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         for index = 0 to !size - 1 do
             id := (java_to_int (Obj.repr ((!groupInterfaceArray.(index)#getGroupId ()))));
             groupList := (Obj.magic list#objectArray.(!id));
-            ignore (!groupList#remove (!layerInterface))
+            ignore ((!groupList)#remove (!layerInterface))
         done
         end [@@warning "-7-20"]
     
@@ -219,14 +219,14 @@ class groupLayerManagerListener () =
         let size : int ref = ref ((list#size ())) in ();
         for index = (!size - 1) downto 0 do
             let groupList : BasicArrayList.basicArrayList ref = ref (((Obj.magic list#objectArray.(index)) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!stringBuffer#append (!gROUP));
-            ignore (!stringBuffer#appendint (index));
-            ignore (!stringBuffer#append (!sPACE));
-            ignore (!stringBuffer#append (!tOTAL_LABEL));
-            ignore (!stringBuffer#appendint ((!groupList#size ())));
-            ignore (!stringBuffer#append (!sPACE))
+            ignore ((!stringBuffer)#append (!gROUP));
+            ignore ((!stringBuffer)#appendint (index));
+            ignore ((!stringBuffer)#append (!sPACE));
+            ignore ((!stringBuffer)#append (!tOTAL_LABEL));
+            ignore ((!stringBuffer)#appendint (((!groupList)#size ())));
+            ignore ((!stringBuffer)#append (!sPACE))
         done;
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "log"))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "log"))
         end [@@warning "-7"]
 
     initializer

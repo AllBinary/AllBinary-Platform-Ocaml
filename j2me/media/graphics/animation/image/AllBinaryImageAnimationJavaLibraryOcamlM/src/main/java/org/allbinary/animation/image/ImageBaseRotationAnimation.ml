@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleInfo *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class imageBaseRotationAnimation (image_arg, (angleInfo : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class imageBaseRotationAnimation (image_arg, (angleInfo_arg : AngleInfo.angleInfo), (totalAngle : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit RotationAnimation.rotationAnimation (angleInfo, (CircularIndexUtil.createInstance ((totalAngle / ((angleInfo#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior)
+    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((totalAngle / ((angleInfo_arg#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior)
     val mutable image : Obj.t = Obj.repr 0
     method image : 'r. 'r = Obj.magic image
     method set_image : 'v. 'v -> unit = fun value' -> image <- Obj.repr value'

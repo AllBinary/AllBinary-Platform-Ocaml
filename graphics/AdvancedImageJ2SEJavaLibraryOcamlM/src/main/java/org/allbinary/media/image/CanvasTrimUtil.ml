@@ -37,12 +37,12 @@ class canvasTrimUtil () =
         let visitor = Obj.repr visitor in
         begin
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic imageProcessorInput)#getBufferedImageArray ()))) in ();
-        let subBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic !bufferedImageArray))) (Obj.magic 0)))) in ();
-        let size : int ref = ref ((Array.length (Obj.magic !bufferedImageArray))) in ();
+        let subBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic (!bufferedImageArray)))) (Obj.magic 0)))) in ();
+        let size : int ref = ref ((Array.length (Obj.magic (!bufferedImageArray)))) in ();
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             bufferedImage := Obj.repr ((Obj.magic !bufferedImageArray).(index));
-            (Obj.magic !subBufferedImageArray).(index) <- ((Obj.magic !bufferedImage)#getSubimage (cutCanvasFromLeftReduction, cutCanvasFromTopReduction, ((((Obj.magic !bufferedImage)#getWidth ()) - cutCanvasFromLeftReduction) - cutCanvasFromRightReduction), ((((Obj.magic !bufferedImage)#getHeight ()) - cutCanvasFromTopReduction) - cutCanvasFromBottomReduction)));
+            (Obj.magic !subBufferedImageArray).(index) <- ((Obj.magic (!bufferedImage))#getSubimage (cutCanvasFromLeftReduction, cutCanvasFromTopReduction, ((((Obj.magic (!bufferedImage))#getWidth ()) - cutCanvasFromLeftReduction) - cutCanvasFromRightReduction), ((((Obj.magic (!bufferedImage))#getHeight ()) - cutCanvasFromTopReduction) - cutCanvasFromBottomReduction)));
             ignore ((Obj.magic visitor)#visit ((Obj.magic !subBufferedImageArray).(index), stringUtil#eMPTY_STRING, index))
         done
         end [@@warning "-20"]

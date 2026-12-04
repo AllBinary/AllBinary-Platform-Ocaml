@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.visitor.Visitor *)
 (* import org.allbinary.time.GameTickTimeDelayHelperFactory *)
 
-class basicRandomAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput), (inputProbability_arg : InputProbability.inputProbability), (visitor_arg : Visitor.visitor)) =
+class basicRandomAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput), (inputProbability_arg : InputProbability.inputProbability), (visitor_arg : Visitor.visitor)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput)
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg)
     val mutable i_random : int = 0
     method i_random = i_random
     method set_i_random value' = i_random <- value'
@@ -65,7 +65,7 @@ class basicRandomAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gam
                 (try for index = 0 to !size - 1 do
                     let key : int ref = ref (keyArray.(index)) in ();
                     likelyhoodIntegerKeyArray := !likelyhoodIntegerArray.(!key);
-                    if (((Array.length !likelyhoodIntegerArray) >= !key) && (!likelyhoodIntegerKeyArray.(0) != (Obj.magic 0))) then begin
+                    if (((Array.length (!likelyhoodIntegerArray)) >= !key) && (!likelyhoodIntegerKeyArray.(0) != (Obj.magic 0))) then begin
                         if ((i_random >= (java_int_value (Obj.repr !likelyhoodIntegerKeyArray.(0)))) && (i_random < (java_int_value (Obj.repr !likelyhoodIntegerKeyArray.(1))))) then begin
                             ignore (self#setLastKey (!key));
                             raise Java_break

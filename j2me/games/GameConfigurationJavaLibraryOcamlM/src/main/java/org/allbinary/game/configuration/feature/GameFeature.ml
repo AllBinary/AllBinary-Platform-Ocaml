@@ -17,9 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class gameFeature ((name : string)) =
+class gameFeature ((name_arg : string)) =
   object
-    inherit Feature.feature (name)
+    inherit Feature.feature (name_arg)
     
 
     initializer

@@ -17,9 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class htmlSubmitInput ((before : string), (name : string), (value : string), (after : string)) =
+class htmlSubmitInput ((before_arg : string), (name_arg : string), (value_arg : string), (after_arg : string)) =
   object
-    inherit HtmlValueInput.htmlValueInput (before, (HtmlInputData.getInstance ())#sUBMIT, name, value, after)
+    inherit HtmlValueInput.htmlValueInput (before_arg, (HtmlInputData.getInstance ())#sUBMIT, name_arg, value_arg, after_arg)
     
 
     initializer

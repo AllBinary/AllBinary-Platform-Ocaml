@@ -44,11 +44,11 @@ class cacheType ((vendor_arg : string), (type__arg : string)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("CacheType: Vendor: "));
-        ignore (!stringBuffer#append ((self#getVendor ())));
-        ignore (!stringBuffer#append (" Type: "));
-        ignore (!stringBuffer#append ((self#getType ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("CacheType: Vendor: "));
+        ignore ((!stringBuffer)#append ((self#getVendor ())));
+        ignore ((!stringBuffer)#append (" Type: "));
+        ignore ((!stringBuffer)#append ((self#getType ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

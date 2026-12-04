@@ -44,8 +44,8 @@ class motionEventFactory ((source_arg : Obj.t), (id_arg : int)) =
         try
         begin
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
-        let input : Input.input ref = ref (((!inputFactory#getInstanceById ((let value = !index in index := !index + 1; value))) :> Input.input)) in ();
-        if ((Obj.repr !input) == (Obj.repr !inputFactory#nO_INPUT)) then begin
+        let input : Input.input ref = ref ((((!inputFactory)#getInstanceById ((let value = !index in index := !index + 1; value))) :> Input.input)) in ();
+        if ((Obj.repr !input) == (Obj.repr (!inputFactory)#nO_INPUT)) then begin
             raise (Java_return (Obj.repr ((new MotionGestureEvent.motionGestureEvent ((Obj.repr (source)), id, (Obj.magic (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ())))#nO_MOTION))))))
         end else begin
             raise (Java_return (Obj.repr ((new MotionGestureEvent.motionGestureEvent ((Obj.repr (source)), id, (Obj.magic !input))))))

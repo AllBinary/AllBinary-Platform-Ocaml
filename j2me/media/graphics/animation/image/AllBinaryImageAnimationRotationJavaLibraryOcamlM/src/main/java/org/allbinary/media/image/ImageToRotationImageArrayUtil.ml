@@ -32,7 +32,7 @@ class imageToRotationImageArrayUtil () =
         let imageArray : Obj.t ref = ref ((Obj.repr (Array.make (!totalFrames) (Obj.magic 0)))) in ();
         (Obj.magic !imageArray).(0) <- (Obj.magic image);
         for index = 1 to !totalFrames - 1 do
-            (Obj.magic !imageArray).(index) <- ((Obj.magic !imageRotationUtil)#createRotatedImage ((Obj.magic image), (index * angleIncrement)))
+            (Obj.magic !imageArray).(index) <- ((Obj.magic (!imageRotationUtil))#createRotatedImage ((Obj.magic image), (index * angleIncrement)))
         done;
         (Obj.magic ((Obj.magic !imageArray)))
         end [@@warning "-20"]

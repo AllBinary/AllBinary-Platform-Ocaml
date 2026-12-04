@@ -35,9 +35,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class overrideObjectConfigRootContextView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class overrideObjectConfigRootContextView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface)
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -52,13 +52,13 @@ class overrideObjectConfigRootContextView ((transformInfoInterface : TransformIn
             end;
             let rootTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((Obj.magic (new TransformInfoHttp.transformInfoHttp ((Obj.magic (self#getTransformInfoInterface ()))))) :> TransformInfoInterface.transformInfoInterface)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (((self#getTransformInfoInterface ())#getStoreName ())));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-            let nameStart : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            ignore ((!stringBuffer)#append (((self#getTransformInfoInterface ())#getStoreName ())));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+            let nameStart : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             if ((((self#getTransformInfoInterface ())#getName ())#indexOf ((GeneratorTransformInfoData.get_nAME ()))) > 0) then begin
-                ignore (!rootTransformInfoInterface#setName ((!nameStart ^ (GeneratorTransformInfoData.get_nAME ()))))
+                ignore ((!rootTransformInfoInterface)#setName ((!nameStart ^ (GeneratorTransformInfoData.get_nAME ()))))
             end else if ((((self#getTransformInfoInterface ())#getName ())#indexOf ((RootTransformInfoData.get_nAME ()))) > 0) then begin
-                ignore (!rootTransformInfoInterface#setName ((!nameStart ^ (RootTransformInfoData.get_nAME ()))))
+                ignore ((!rootTransformInfoInterface)#setName ((!nameStart ^ (RootTransformInfoData.get_nAME ()))))
             end else begin
                 raise (Failure ("Override Currently Not Supported"))
             end;
@@ -67,16 +67,16 @@ class overrideObjectConfigRootContextView ((transformInfoInterface : TransformIn
                 ignore ((Obj.magic logUtil)#putF (("Retrieved OverrideObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !overrideObjectConfigDocument)))), (Obj.magic self), "view()"))
             end;
             let transformFactory : TransformFactory.transformFactory ref = ref (((TransformFactory.getInstance ()) :> TransformFactory.transformFactory)) in ();
-            let rootComponentInterface : TransformInterface.transformInterface ref = ref (((!transformFactory#getInstance_j3_AbeClientInformationInterface_String_TransformInfoInterface ((self#abeClientInformation), (!rootTransformInfoInterface#getName ()), !rootTransformInfoInterface)) :> TransformInterface.transformInterface)) in ();
+            let rootComponentInterface : TransformInterface.transformInterface ref = ref ((((!transformFactory)#getInstance_j3_AbeClientInformationInterface_String_TransformInfoInterface ((self#abeClientInformation), ((!rootTransformInfoInterface)#getName ()), !rootTransformInfoInterface)) :> TransformInterface.transformInterface)) in ();
             let transformTemplateInterface : TransformTemplateInterface.transformTemplateInterface ref = ref (((Obj.magic !rootComponentInterface) :> TransformTemplateInterface.transformTemplateInterface)) in ();
-            let componentInterface : TransformInterface.transformInterface ref = ref (((!transformFactory#getInstance_j3_AbeClientInformationInterface_String_TransformInfoInterface ((self#abeClientInformation), (!transformTemplateInterface#getName ()), (!rootComponentInterface#getTransformInfoInterface ()))) :> TransformInterface.transformInterface)) in ();
-            let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((TransformInfoObjectConfigAndManipulatorFactory.getInstance ())#getInstance ((self#abeClientInformation), (!componentInterface#getTransformInfoInterface ()), (Obj.magic !overrideObjectConfigDocument))) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
-            ignore ((!componentInterface#getTransformInfoInterface ())#setObjectConfigInterface (!transformInfoObjectConfigInterface));
+            let componentInterface : TransformInterface.transformInterface ref = ref ((((!transformFactory)#getInstance_j3_AbeClientInformationInterface_String_TransformInfoInterface ((self#abeClientInformation), ((!transformTemplateInterface)#getName ()), ((!rootComponentInterface)#getTransformInfoInterface ()))) :> TransformInterface.transformInterface)) in ();
+            let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((TransformInfoObjectConfigAndManipulatorFactory.getInstance ())#getInstance ((self#abeClientInformation), ((!componentInterface)#getTransformInfoInterface ()), (Obj.magic !overrideObjectConfigDocument))) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
+            ignore (((!componentInterface)#getTransformInfoInterface ())#setObjectConfigInterface (!transformInfoObjectConfigInterface));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Set OverrideObjectConfig: " ^ (java_string_of (Obj.repr ((!componentInterface#getTransformInfoInterface ())#getObjectConfigInterface ())))), (Obj.magic self), "view()"))
+                ignore ((Obj.magic logUtil)#putF (("Set OverrideObjectConfig: " ^ (java_string_of (Obj.repr (((!componentInterface)#getTransformInfoInterface ())#getObjectConfigInterface ())))), (Obj.magic self), "view()"))
             end;
-            (!componentInterface#view ())
-        with e -> begin
+            ((!componentInterface)#view ())
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
@@ -90,7 +90,7 @@ class overrideObjectConfigRootContextView ((transformInfoInterface : TransformIn
         ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface#getName ())), (Obj.magic self), "OverrideObjectRootContextView()"))
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface_arg#getName ())), (Obj.magic self), "OverrideObjectRootContextView()"))
         end
       end
   end [@@warning "-20"]

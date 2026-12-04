@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition *)
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellType *)
 
-class baseRaceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackInfo), (raceTrackData_arg : RaceTrackData.raceTrackData), (tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer), (miniGeographicMap_arg : BasicGeographicMap.basicGeographicMap), (geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface.geographicMapCellPositionFactoryInterface), (geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory), (geographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) =
+class baseRaceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackInfo), (raceTrackData_arg : RaceTrackData.raceTrackData), (tiledLayer_arg : AllBinaryTiledLayer.allBinaryTiledLayer), (miniGeographicMap_arg : BasicGeographicMap.basicGeographicMap), (geographicMapCellPositionFactoryInterface_arg : GeographicMapCellPositionFactoryInterface.geographicMapCellPositionFactoryInterface), (geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory), (geographicMapCellTypeFactory_arg : GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) =
   object (self)
-    inherit BasicGeographicMap.basicGeographicMap ((raceTrackInfo_arg#getId ()), (raceTrackInfo_arg#getName ()), (raceTrackData_arg#getCellTypeIdToGeographicMapCellTypeArray ()), tiledLayer, (raceTrackInfo_arg#getForegroundBasicColor ()), (raceTrackInfo_arg#getBackgroundBasicColor ()), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) as super
+    inherit BasicGeographicMap.basicGeographicMap ((raceTrackInfo_arg#getId ()), (raceTrackInfo_arg#getName ()), (raceTrackData_arg#getCellTypeIdToGeographicMapCellTypeArray ()), tiledLayer_arg, (raceTrackInfo_arg#getForegroundBasicColor ()), (raceTrackInfo_arg#getBackgroundBasicColor ()), geographicMapCellPositionFactoryInterface_arg, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -146,16 +146,16 @@ class baseRaceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackIn
         raceTrackData <- raceTrackData_arg;
         miniGeographicMap <- miniGeographicMap_arg;
         let miniTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((miniGeographicMap#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        if ((!miniTiledLayer#getColumns ()) <> ((self#getGeographicMapCellPositionFactory ())#getColumns ())) then begin
-            let error : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("RaceTrackMap has incorrect Mini Map columns: "))#appendint ((!miniTiledLayer#getColumns ())))#append (" != "))#appendint ((java_to_int (Obj.repr (((self#getGeographicMapCellPositionFactory ())#getColumns ()))))))))) in ();
+        if (((!miniTiledLayer)#getColumns ()) <> ((self#getGeographicMapCellPositionFactory ())#getColumns ())) then begin
+            let error : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("RaceTrackMap has incorrect Mini Map columns: "))#appendint (((!miniTiledLayer)#getColumns ())))#append (" != "))#appendint ((java_to_int (Obj.repr (((self#getGeographicMapCellPositionFactory ())#getColumns ()))))))))) in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
             raise (Failure (!error))
         end;
-        if ((!miniTiledLayer#getRows ()) <> ((self#getGeographicMapCellPositionFactory ())#getRows ())) then begin
+        if (((!miniTiledLayer)#getRows ()) <> ((self#getGeographicMapCellPositionFactory ())#getRows ())) then begin
             let error : string ref = ref ("RaceTrackMap has incorrect Mini Map rows") in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR));
+            ignore ((Obj.magic logUtil)#putF ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
             raise (Failure (!error))
         end
       end

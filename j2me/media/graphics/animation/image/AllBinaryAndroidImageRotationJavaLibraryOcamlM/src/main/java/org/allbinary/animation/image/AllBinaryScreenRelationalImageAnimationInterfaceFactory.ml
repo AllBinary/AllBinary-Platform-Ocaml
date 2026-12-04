@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.image.ImageScaleUtil *)
 (* import org.microemu.android.device.AndroidImageInterface *)
 
-class allBinaryScreenRelationalImageAnimationInterfaceFactory (image, (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory)) =
+class allBinaryScreenRelationalImageAnimationInterfaceFactory (image_arg, (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image, (PrimitiveIntUtil.getArrayInstance ()), 0, 0, 0, 0, animationBehaviorFactory)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), 0, 0, 0, 0, animationBehaviorFactory_arg)
     val mutable lastImage : Obj.t = Obj.repr 0
     method lastImage : 'r. 'r = Obj.magic lastImage
     method set_lastImage : 'v. 'v -> unit = fun value' -> lastImage <- Obj.repr value'
@@ -48,9 +48,9 @@ class allBinaryScreenRelationalImageAnimationInterfaceFactory (image, (animation
         (* super(...) is the inherit clause *) ();
         if ((Obj.repr (Obj.magic lastImage)) != (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
             let androidImageInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic lastImage)))) in ();
-            ignore (((Obj.magic !androidImageInterface)#getBitmap ())#recycle ())
+            ignore (((Obj.magic (!androidImageInterface))#getBitmap ())#recycle ())
         end;
-        let scale : float ref = ref (((ScreenRelationalUtil.getInstance ())#getScaleImage (image))) in ();
+        let scale : float ref = ref (((ScreenRelationalUtil.getInstance ())#getScaleImage (image_arg))) in ();
         lastImage <- Obj.repr (((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage ((GameFeatureImageCacheFactory.getInstance ()), (self#getImage ()), !scale, !scale, false)))
       end
   end [@@warning "-20"]

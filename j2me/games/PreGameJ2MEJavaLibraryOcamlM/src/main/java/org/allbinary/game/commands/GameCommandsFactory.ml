@@ -115,33 +115,33 @@ class gameCommandsFactory () =
 
     initializer
       begin
-        tOGGLE_FULLSCREEN <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Toggle FullScreen", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        tOGGLE_KEYBOARD <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Keyboard", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        sET_MENU_DISPLAYABLE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Set Menu Displayable", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        aPPLICATION_UPDATE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ((CommonStrings.getInstance ())#uPDATE, (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        dISPLAY_ABOUT <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ((CanvasStrings.getInstance ())#aBOUT, (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2)))));
-        oPEN_WEB_URL <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Open Web URL", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2)))));
-        cLOSE_OPTIONS <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Back", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        dISPLAY_OPTIONS <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ((CanvasStrings.getInstance ())#oPTIONS, (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2)))));
-        sTART_TRACE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Start Trace", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        sTOP_TRACE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Stop Trace", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        dEFAULT_OPTIONS <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Default", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        sHOW_GAME_CANVAS <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Back to Game", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        cLOSE_AND_SHOW_GAME_CANVAS <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Back", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        qUIT_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Quit", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sTOP" (Obj.repr ()))), 1)))));
-        rESTART_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Restart", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 0)))));
-        dISPLAY_SAVE_FORM <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Save To", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 3)))));
-        sAVE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Save", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 3)))));
-        dISPLAY_LOAD_FORM <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Load", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 3)))));
-        lOAD_FILE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Load File", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 3)))));
-        dELETE_FILE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Delete File", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        eXIT_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Exit", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_eXIT" (Obj.repr ()))), 2)))));
-        eXIT_WITHOUT_PROGRESS_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Exit Without Progress", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_eXIT" (Obj.repr ()))), 2)))));
-        sTART_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ((CommonStrings.getInstance ())#sTART, (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        cONTINUE_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Continue", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        sELECT_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Select", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        fEATURE_UPDATE <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("Feature Update", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
-        bUY_COMMAND <- (Obj.repr (Obj.obj (java_new "Command" (Obj.repr ("BUY", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        tOGGLE_FULLSCREEN <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Toggle FullScreen", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        tOGGLE_KEYBOARD <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Keyboard", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        sET_MENU_DISPLAYABLE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Set Menu Displayable", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        aPPLICATION_UPDATE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ((CommonStrings.getInstance ())#uPDATE, (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        dISPLAY_ABOUT <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ((CanvasStrings.getInstance ())#aBOUT, (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2)))));
+        oPEN_WEB_URL <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Open Web URL", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2)))));
+        cLOSE_OPTIONS <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Back", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        dISPLAY_OPTIONS <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ((CanvasStrings.getInstance ())#oPTIONS, (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2)))));
+        sTART_TRACE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Start Trace", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        sTOP_TRACE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Stop Trace", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        dEFAULT_OPTIONS <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Default", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        sHOW_GAME_CANVAS <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Back to Game", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        cLOSE_AND_SHOW_GAME_CANVAS <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Back", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        qUIT_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Quit", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sTOP" (Obj.repr ()))), 1)))));
+        rESTART_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Restart", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 0)))));
+        dISPLAY_SAVE_FORM <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Save To", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 3)))));
+        sAVE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Save", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 3)))));
+        dISPLAY_LOAD_FORM <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Load", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 3)))));
+        lOAD_FILE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Load File", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 3)))));
+        dELETE_FILE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Delete File", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        eXIT_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Exit", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_eXIT" (Obj.repr ()))), 2)))));
+        eXIT_WITHOUT_PROGRESS_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Exit Without Progress", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_eXIT" (Obj.repr ()))), 2)))));
+        sTART_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ((CommonStrings.getInstance ())#sTART, (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        cONTINUE_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Continue", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        sELECT_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Select", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        fEATURE_UPDATE <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("Feature Update", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
+        bUY_COMMAND <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("BUY", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
         ();
         ()
       end

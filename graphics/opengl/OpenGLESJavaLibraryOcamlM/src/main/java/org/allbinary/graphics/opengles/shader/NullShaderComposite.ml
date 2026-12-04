@@ -27,16 +27,16 @@ let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanc
 let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "NullShaderComposite.get_instance" (fun _ -> Obj.repr (get_instance ()))
 let () = java_register_static "NullShaderComposite.set_instance" (fun value' -> set_instance value'; Obj.repr ())
-class nullShaderComposite ((requiresOpenGLVersion : string), (shaderArray : Shader.shader array), compositeShaderUpdater, (shaderInitializer : ShaderInitializer.shaderInitializer), (modelViewProjection : ModelViewProjection.modelViewProjection), (colorOpenGLProcessor : OpenGLProcessor.openGLProcessor), (vertexOpenGLProcessor : OpenGLProcessor.openGLProcessor), (disableProgramShaderOpenGLProcessor : OpenGLProcessor.openGLProcessor)) =
+class nullShaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : Shader.shader array), compositeShaderUpdater_arg, (shaderInitializer_arg : ShaderInitializer.shaderInitializer), (modelViewProjection_arg : ModelViewProjection.modelViewProjection), (colorOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (vertexOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (disableProgramShaderOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor)) =
   object (self)
-    inherit ShaderComposite.shaderComposite (requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
+    inherit ShaderComposite.shaderComposite (requiresOpenGLVersion_arg, shaderArray_arg, compositeShaderUpdater_arg, shaderInitializer_arg, modelViewProjection_arg, colorOpenGLProcessor_arg, vertexOpenGLProcessor_arg, disableProgramShaderOpenGLProcessor_arg)
     
 
     initializer
       begin
         ();
         (* super(...) is the inherit clause *) ();
-        (self#set_useProgramShaderOpenGLProcessor) ((NullOpenGLProcessorFactory.getInstance ()))
+        (self#set_useProgramShaderOpenGLProcessor) (Obj.magic ((NullOpenGLProcessorFactory.getInstance ())))
       end
   end
 let () = java_register_constructor "NullShaderComposite" (fun arguments -> Obj.repr (new nullShaderComposite (Obj.obj arguments)))

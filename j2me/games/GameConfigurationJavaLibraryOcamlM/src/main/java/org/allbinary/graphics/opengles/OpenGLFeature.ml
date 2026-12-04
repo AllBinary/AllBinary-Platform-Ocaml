@@ -18,9 +18,9 @@
 open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.configuration.feature.Feature *)
 
-class openGLFeature ((name : string)) =
+class openGLFeature ((name_arg : string)) =
   object
-    inherit Feature.feature (name)
+    inherit Feature.feature (name_arg)
     
 
     initializer

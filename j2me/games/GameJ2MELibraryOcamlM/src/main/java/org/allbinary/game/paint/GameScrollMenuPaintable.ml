@@ -27,9 +27,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.paint.Paintable *)
 (* import org.allbinary.logic.util.event.AllBinaryEventObject *)
 
-class gameScrollMenuPaintable ((mainDemoStatePaintable : Paintable.paintable), (ownershipPaintable : Paintable.paintable), (helpPaintableInterface : Paintable.paintable), (basicColor : BasicColor.basicColor)) =
+class gameScrollMenuPaintable ((mainDemoStatePaintable_arg : Paintable.paintable), (ownershipPaintable_arg : Paintable.paintable), (helpPaintableInterface_arg : Paintable.paintable), (basicColor : BasicColor.basicColor)) =
   object (self)
-    inherit BasicGameDemoPaintable.basicGameDemoPaintable (mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)
+    inherit BasicGameDemoPaintable.basicGameDemoPaintable (mainDemoStatePaintable_arg, ownershipPaintable_arg, helpPaintableInterface_arg)
     
     
 
@@ -49,17 +49,17 @@ class gameScrollMenuPaintable ((mainDemoStatePaintable : Paintable.paintable), (
         let basicColor = Obj.repr basicColor in
         begin
         let mainGameDemoStatePaintable : MainGameDemoStatePaintable.mainGameDemoStatePaintable ref = ref (((Obj.magic (self#getMainDemoStatePaintable ())) :> MainGameDemoStatePaintable.mainGameDemoStatePaintable)) in ();
-        let formPaintable : FormPaintable.formPaintable ref = ref (((Obj.magic (!mainGameDemoStatePaintable#getMenuPaintableInterface ())) :> FormPaintable.formPaintable)) in ();
-        let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref (((Obj.magic (!formPaintable#getForm ())) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-        ignore ((!mainGameDemoStatePaintable#getOwnershipPaintableInterface ())#setBasicColorP ((Obj.magic basicColor)));
-        ignore (!scrollSelectionForm#setButtonBasicColor ((Obj.magic basicColor)));
+        let formPaintable : FormPaintable.formPaintable ref = ref (((Obj.magic ((!mainGameDemoStatePaintable)#getMenuPaintableInterface ())) :> FormPaintable.formPaintable)) in ();
+        let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref (((Obj.magic ((!formPaintable)#getForm ())) :> ScrollSelectionForm.scrollSelectionForm)) in ();
+        ignore (((!mainGameDemoStatePaintable)#getOwnershipPaintableInterface ())#setBasicColorP ((Obj.magic basicColor)));
+        ignore ((!scrollSelectionForm)#setButtonBasicColor ((Obj.magic basicColor)));
         let item : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let stringComponent : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-        for index = ((!scrollSelectionForm#size ()) - 1) downto 0 do
-            item := Obj.repr ((Obj.magic (!scrollSelectionForm#get (index))));
-            stringComponent := Obj.repr (((Obj.magic !item)#getLabelStringComponent ()));
+        for index = (((!scrollSelectionForm)#size ()) - 1) downto 0 do
+            item := Obj.repr ((Obj.magic ((!scrollSelectionForm)#get (index))));
+            stringComponent := Obj.repr (((Obj.magic (!item))#getLabelStringComponent ()));
             if ((Obj.magic !stringComponent) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !stringComponent)#setForegroundBasicColor ((Obj.magic basicColor)))
+                ignore ((Obj.magic (!stringComponent))#setForegroundBasicColor ((Obj.magic basicColor)))
             end
         done
         end [@@warning "-7-20"]

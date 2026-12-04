@@ -52,7 +52,7 @@ class demoRunnable (demoGameMidlet_arg) =
             ignore ((Obj.magic demoGameMidlet)#startGameCanvasRunnableInterface ());
             ignore ((Obj.magic demoGameMidlet)#postDemoSetup ());
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND_RUNNABLE, (Obj.magic self), commonStrings#rUN))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
         end)
         end

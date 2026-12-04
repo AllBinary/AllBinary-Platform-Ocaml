@@ -49,9 +49,9 @@ class imageArrayRotationUtil () =
         end;
         let generatedBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic imageProcessorInput)#getBufferedImageArray ()))) in ();
-        for index = 0 to (Array.length (Obj.magic !bufferedImageArray)) - 1 do
+        for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
             ignore ((Obj.magic logUtil)#putF ((tOTAL_ANGLE ^ java_string_of (Obj.repr (!totalAngle))), (Obj.magic self), commonStrings#rUN));
-            generatedBufferedImage := Obj.repr (((ImageJ2SERotationUtil.getInstance ())#getRotatedImage ((Obj.magic !bufferedImageArray).(index), !totalAngle)));
+            generatedBufferedImage := Obj.repr (((ImageJ2SERotationUtil.getInstance ())#getRotatedImage ((Obj.magic !bufferedImageArray).(index), (!totalAngle))));
             ignore ((Obj.magic visitor)#visit ((Obj.magic !generatedBufferedImage), input, index))
         done
         end [@@warning "-20"]

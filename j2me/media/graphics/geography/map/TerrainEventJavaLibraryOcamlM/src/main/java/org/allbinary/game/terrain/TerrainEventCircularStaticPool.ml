@@ -36,7 +36,7 @@ class terrainEventCircularStaticPool () =
         let basicTerrainInfo = Obj.repr basicTerrainInfo in
         begin
         let trackingEvent : TerrainEvent.terrainEvent ref = ref (((Obj.magic (eVENT_POOL#getNextInstance ())) :> TerrainEvent.terrainEvent)) in ();
-        ignore (!trackingEvent#setBasicTerrainInfoForCircularStaticPool ((Obj.magic basicTerrainInfo)));
+        ignore ((!trackingEvent)#setBasicTerrainInfoForCircularStaticPool ((Obj.magic basicTerrainInfo)));
         (Obj.magic (!trackingEvent))
         end [@@warning "-20"]
 

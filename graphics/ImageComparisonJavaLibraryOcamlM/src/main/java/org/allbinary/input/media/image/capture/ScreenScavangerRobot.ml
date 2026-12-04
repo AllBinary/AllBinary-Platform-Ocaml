@@ -46,8 +46,8 @@ class screenScavangerRobot () =
         let robotHashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get ()))) in ();
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (1) (Obj.magic 0)))) in ();
         let index : int ref = ref (0) in ();
-        let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic ((Obj.magic !robotHashtable)#get ("Java Robot"))) :> InputRobotInterface.inputRobotInterface)) in ();
-        (Obj.magic !bufferedImageArray).(!index) <- (!inputRobotInterface#createScreenCapture ((Obj.magic !rectScreenSize)));
+        let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic ((Obj.magic (!robotHashtable))#get ("Java Robot"))) :> InputRobotInterface.inputRobotInterface)) in ();
+        (Obj.magic !bufferedImageArray).(!index) <- ((!inputRobotInterface)#createScreenCapture ((Obj.magic !rectScreenSize)));
         ignore ((Obj.magic logUtil)#putF ("Finish", (Obj.magic self), "getScreenAsBufferedImages"));
         (Obj.magic ((Obj.magic !bufferedImageArray)))
         end

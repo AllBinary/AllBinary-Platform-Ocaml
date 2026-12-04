@@ -43,8 +43,8 @@ class fileStreamFactory (context_arg) =
     method getFileOutputStreamInstance : 'return. string * string -> 'return = fun ((_path : string), (fileName : string)) ->
         begin
         let context_arg : Obj.t ref = ref ((Obj.repr (self#getContext ()))) in ();
-        ignore ((Obj.magic !context_arg)#deleteFile (fileName));
-        (Obj.magic ((Obj.obj (java_new "AbFileOutputStream" (Obj.repr (((Obj.magic !context_arg)#openFileOutput (fileName, 0))))))))
+        ignore ((Obj.magic (!context_arg))#deleteFile (fileName));
+        (Obj.magic ((Obj.obj (java_new "AbFileOutputStream" (Obj.repr (((Obj.magic (!context_arg))#openFileOutput (fileName, 0))))))))
         end
     
 

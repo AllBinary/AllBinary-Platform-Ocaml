@@ -25,6 +25,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.w3c.dom.Node *)
 
+let jskip_logConfig : bool ref = ref false
 class logConfig (node) =
   object
     val mutable isEnabled : bool = false
@@ -113,25 +114,46 @@ class logConfig (node) =
 
     initializer
       begin
+        let jskip = !jskip_logConfig in jskip_logConfig := false;
         ();
         ();
         ();
         ();
         ();
         ();
+        if not jskip then begin ();
         let enabledValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#eNABLE, (node#getChildNodes ()))))) in ();
         let isEnabledString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !enabledValueNode)))) in ();
         isEnabled <- ((BooleanUtil.getInstance ())#getFromString (!isEnabledString));
         let logConfigData : LogConfigData.logConfigData ref = ref (((LogConfigData.getInstance ()) :> LogConfigData.logConfigData)) in ();
-        let nameValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!logConfigData#nAME, (node#getChildNodes ()))))) in ();
+        let nameValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#nAME, (node#getChildNodes ()))))) in ();
         name <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !nameValueNode)));
-        let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!logConfigData#dESCRIPTION, (node#getChildNodes ()))))) in ();
+        let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#dESCRIPTION, (node#getChildNodes ()))))) in ();
         description <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode)));
-        let fileValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode (!logConfigData#fILE, (node#getChildNodes ()))))) in ();
+        let fileValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#fILE, (node#getChildNodes ()))))) in ();
         fileName <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !fileValueNode)))
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_logConfig_4 (jself : Obj.t) ((aName : string), (aDescription : string), (aPath : string), (aFileName : string)) : unit =
+  let self : logConfig = Obj.magic jself in
+        self#set_isEnabled (false);
+        self#set_name (aName);
+        self#set_description (aDescription);
+        self#set_path (aPath);
+        self#set_fileName (aFileName);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "LogConfig" (fun arguments -> Obj.repr (new logConfig (Obj.obj arguments)))
+let new_logConfig_4 ((aName : string), (aDescription : string), (aPath : string), (aFileName : string)) =
+  jskip_logConfig := true;
+  let self = new logConfig ((Obj.magic 0)) in
+        self#set_isEnabled (false);
+        self#set_name (aName);
+        self#set_description (aDescription);
+        self#set_path (aPath);
+        self#set_fileName (aFileName);
+  self [@@warning "-26-27"]
+let () = java_register_constructor "LogConfig:4" (fun arguments -> Obj.repr (new_logConfig_4 (Obj.obj arguments)))
 
 

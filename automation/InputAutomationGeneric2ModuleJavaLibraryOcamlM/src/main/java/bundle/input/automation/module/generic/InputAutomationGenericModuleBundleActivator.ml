@@ -28,7 +28,7 @@ class inputAutomationGenericModuleBundleActivator () =
     method init () : unit =
         begin
         let inputAutomationGenericModuleServiceFactory : InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory ref = ref (((InputAutomationGenericModuleServiceFactory.getInstance ()) :> InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory)) in ();
-        ignore (self#setInputAutomationModuleInterface ((!inputAutomationGenericModuleServiceFactory#getInputAutomationModuleInterfaceArray ())));
+        ignore (self#setInputAutomationModuleInterface (((!inputAutomationGenericModuleServiceFactory)#getInputAutomationModuleInterfaceArray ())));
         ignore (self#setServiceFactory (!inputAutomationGenericModuleServiceFactory))
         end [@@warning "-7"]
 

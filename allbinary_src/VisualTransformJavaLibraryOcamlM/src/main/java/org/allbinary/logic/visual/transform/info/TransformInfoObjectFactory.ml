@@ -42,7 +42,7 @@ class transformInfoObjectFactory () =
         (try
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#putF (("Creating View: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), !commonStrings#gET_INSTANCE))
+                ignore ((Obj.magic logUtil)#putF (("Creating View: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
             end;
             let params : Obj.t array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
             let classes : string array ref = ref ((Array.make (1) (Obj.magic 0))) in ();
@@ -52,24 +52,24 @@ class transformInfoObjectFactory () =
             if (!anyType == (Obj.magic 0)) then begin
                 if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append ("\nNo Such View Name: "));
-                    ignore (!stringBuffer#append (((Obj.magic transformInfoInterface)#getName ())));
-                    ignore (!stringBuffer#append ("\nNo Such View Object: "));
-                    ignore (!stringBuffer#append (((Obj.magic transformInfoInterface)#getObjectFile ())));
-                    raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+                    ignore ((!stringBuffer)#append ("\nNo Such View Name: "));
+                    ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getName ())));
+                    ignore ((!stringBuffer)#append ("\nNo Such View Object: "));
+                    ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getObjectFile ())));
+                    raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
                 end else begin
                     raise (Failure ("No Such View Object since transformInfo is null"))
                 end
             end;
             (Obj.magic (!anyType))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed To Get Instance: ") in ();
             if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
                 error := (!error ^ ((Obj.magic transformInfoInterface)#getName ()))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!error, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put (!error, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)

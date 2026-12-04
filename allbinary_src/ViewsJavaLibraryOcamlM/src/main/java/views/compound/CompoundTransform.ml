@@ -30,9 +30,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class compoundTransform ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class compoundTransform ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit AbTransformer.abTransformer (transformInfoInterface)
+    inherit AbTransformer.abTransformer (transformInfoInterface_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -48,11 +48,11 @@ class compoundTransform ((transformInfoInterface : TransformInfoInterface.transf
         ();
         (* super(...) is the inherit clause *) ();
         ignore (self#setURIResolver ((Obj.magic (new StoreUriResolver.storeUriResolver ((self#getTransformInfoInterface ()), (Obj.magic (self#getURIResolver ())))))));
-        let objectConfig : Obj.t ref = ref ((Obj.repr (new CompoundContextTransformInfoObjectConfig.compoundContextTransformInfoObjectConfig (abeClientInformation, (self#getTransformInfoInterface ()), (((self#getTransformInfoInterface ())#getObjectConfigInterface ())#toXmlDoc ()))))) in ();
+        let objectConfig : Obj.t ref = ref ((Obj.repr (CompoundContextTransformInfoObjectConfig.new_compoundContextTransformInfoObjectConfig_3 (abeClientInformation, (self#getTransformInfoInterface ()), (((self#getTransformInfoInterface ())#getObjectConfigInterface ())#toXmlDoc ()))))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("\nObjectConfig: \n" ^ (java_string_of (Obj.repr (Obj.magic !objectConfig)))), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (("\nObjectConfig: \n" ^ (java_string_of (Obj.repr (Obj.magic (!objectConfig))))), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
-        let templateInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !objectConfig)#createInputStream ()))) in ();
+        let templateInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!objectConfig))#createInputStream ()))) in ();
         ignore (self#setInputStream ((Obj.magic !templateInputStream)))
       end
   end [@@warning "-20"]

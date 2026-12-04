@@ -190,10 +190,10 @@ class windowsHardware () =
         let size : int ref = ref ((componentInterfaceVector#size ())) in ();
         for index = 0 to !size - 1 do
             let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref (((Obj.magic (componentInterfaceVector#get (index))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
-            ignore (!hardwareBuffer#append ((java_string_of (Obj.repr !componentInterface))));
-            ignore (!hardwareBuffer#append ((CommonSeps.getInstance ())#nEW_LINE))
+            ignore ((!hardwareBuffer)#append ((java_string_of (Obj.repr (!componentInterface)))));
+            ignore ((!hardwareBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE))
         done;
-        (java_string_of (Obj.repr !hardwareBuffer))
+        (java_string_of (Obj.repr (!hardwareBuffer)))
         end
     
 
@@ -242,7 +242,7 @@ class windowsHardware () =
             if ((componentInterfaceVector#size ()) < mINHARDWARE) then begin
                 raise (Failure ("Not Enough Data For A Valid License On Windows"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
       end

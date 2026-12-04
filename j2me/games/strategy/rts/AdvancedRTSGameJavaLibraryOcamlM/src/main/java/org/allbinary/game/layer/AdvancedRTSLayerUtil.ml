@@ -29,7 +29,7 @@ class advancedRTSLayerUtil () =
         let baseRaceTrackGeographicMap = Obj.repr baseRaceTrackGeographicMap in
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr ((RTSLayerUtil.getInstance ())#createFakeRTSLayerHashtable ((Obj.magic baseRaceTrackGeographicMap))))) in ();
-        ignore ((Obj.magic !hashtable)#put ((WorkWaypoint.get_iD ()), ((SmallIntegerSingletonFactory.getInstance ())#getAt (50))));
+        ignore ((Obj.magic (!hashtable))#put ((WorkWaypoint.get_iD ()), ((SmallIntegerSingletonFactory.getInstance ())#getAt (50))));
         (Obj.magic ((Obj.magic !hashtable)))
         end [@@warning "-20"]
 

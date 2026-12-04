@@ -37,14 +37,14 @@ class imageRotationUtil () =
         begin
         if ((Obj.magic image)#isMutable ()) then begin
             let j2seImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
-            let newBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !j2seImage)#getImage ())))) in ();
+            let newBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!j2seImage))#getImage ())))) in ();
             let originalAwtImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             if ((Obj.magic originalImage)#isMutable ()) then begin
                 let originalJ2SEImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-                originalAwtImage := Obj.repr ((Obj.magic ((Obj.magic !originalJ2SEImage)#getImage ())))
+                originalAwtImage := Obj.repr ((Obj.magic ((Obj.magic (!originalJ2SEImage))#getImage ())))
             end else begin
                 let originalJ2SEImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-                originalAwtImage := Obj.repr ((Obj.magic ((Obj.magic !originalJ2SEImage)#getImage ())))
+                originalAwtImage := Obj.repr ((Obj.magic ((Obj.magic (!originalJ2SEImage))#getImage ())))
             end;
             ignore (imageJ2SERotationUtil#rotateImage ((Obj.magic !originalAwtImage), (Obj.magic !newBufferedImage), totalAngle))
         end else begin
@@ -58,17 +58,17 @@ class imageRotationUtil () =
         try
         begin
         let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH (((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ()))))) in ();
-        if ((Obj.magic !image)#isMutable ()) then begin
+        if ((Obj.magic (!image))#isMutable ()) then begin
             let originalAwtImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             if ((Obj.magic originalImage)#isMutable ()) then begin
                 let originalJ2SEImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-                originalAwtImage := Obj.repr ((Obj.magic ((Obj.magic !originalJ2SEImage)#getImage ())))
+                originalAwtImage := Obj.repr ((Obj.magic ((Obj.magic (!originalJ2SEImage))#getImage ())))
             end else begin
                 let originalJ2SEImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-                originalAwtImage := Obj.repr ((Obj.magic ((Obj.magic !originalJ2SEImage)#getImage ())))
+                originalAwtImage := Obj.repr ((Obj.magic ((Obj.magic (!originalJ2SEImage))#getImage ())))
             end;
             let j2seImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !image)))) in ();
-            let newBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !j2seImage)#getImage ())))) in ();
+            let newBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!j2seImage))#getImage ())))) in ();
             let bufferedImage : Obj.t ref = ref ((Obj.repr (imageJ2SERotationUtil#createRotatedImage ((Obj.magic !originalAwtImage), (Obj.magic !newBufferedImage), rotationInDegrees)))) in ();
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin

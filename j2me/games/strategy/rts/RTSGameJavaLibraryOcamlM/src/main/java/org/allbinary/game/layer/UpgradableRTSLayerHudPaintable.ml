@@ -77,7 +77,7 @@ class upgradableRTSLayerHudPaintable () =
         begin
         ignore (super#updateMeasurement ((Obj.magic graphics)));
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        charHeight <- ((Obj.magic !font)#getHeight ());
+        charHeight <- ((Obj.magic (!font))#getHeight ());
         charWidth <- (MyFontProcessor.defaultCharWidth ((Obj.magic !font)))
         end [@@warning "-7-20"]
     
@@ -86,11 +86,11 @@ class upgradableRTSLayerHudPaintable () =
         begin
         ignore (super#update ());
         let commonButtons : CommonButtons.commonButtons ref = ref (((CommonButtons.getInstance ()) :> CommonButtons.commonButtons)) in ();
-        costY <- (((self#y) + !commonButtons#sTANDARD_BUTTON_SIZE));
-        costY1 <- ((((self#y) + !commonButtons#sTANDARD_BUTTON_SIZE) - charHeight));
-        percentCompleteX2 <- (((self#imageX) + !commonButtons#sTANDARD_BUTTON_SIZE) - charWidth);
+        costY <- (((self#y) + (!commonButtons)#sTANDARD_BUTTON_SIZE));
+        costY1 <- ((((self#y) + (!commonButtons)#sTANDARD_BUTTON_SIZE) - charHeight));
+        percentCompleteX2 <- (((self#imageX) + (!commonButtons)#sTANDARD_BUTTON_SIZE) - charWidth);
         let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        if ((!displayInfoSingleton#getLastWidth ()) > 320) then begin
+        if (((!displayInfoSingleton)#getLastWidth ()) > 320) then begin
             rtsLayerCompositePaintableLateInit <- Obj.repr ((Obj.obj (java_new "UpgradableWideRTSLayerPaintable" (Obj.repr ((Obj.magic self))))))
         end else begin
             rtsLayerCompositePaintableLateInit <- Obj.repr ((Obj.obj (java_new "RTSLayerCompositePaintable" (Obj.repr ((Obj.magic self))))))
@@ -102,15 +102,15 @@ class upgradableRTSLayerHudPaintable () =
         begin
         let rtsLayer_arg : RTSLayer.rTSLayer ref = ref (((Obj.magic (self#getRtsLayer ())) :> RTSLayer.rTSLayer)) in ();
         ignore ((Obj.magic rtsLayerCompositePaintableLateInit)#update (!rtsLayer_arg));
-        ignore (self#setAnimationInterface ((!rtsLayer_arg#getVerticleBuildAnimationInterface ())));
-        ignore (self#setName ((!rtsLayer_arg#getName ())))
+        ignore (self#setAnimationInterface (((!rtsLayer_arg)#getVerticleBuildAnimationInterface ())));
+        ignore (self#setName (((!rtsLayer_arg)#getName ())))
         end [@@warning "-7"]
     
 
     method updateInfo () : unit =
         begin
         let rtsLayer_arg : RTSLayer.rTSLayer ref = ref (((Obj.magic (self#getRtsLayer ())) :> RTSLayer.rTSLayer)) in ();
-        percentComplete <- (!rtsLayer_arg#getPercentComplete ());
+        percentComplete <- ((!rtsLayer_arg)#getPercentComplete ());
         if (percentComplete < 10) then begin
             percentCompleteX <- 32
         end else if (percentComplete < 100) then begin

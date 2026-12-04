@@ -24,7 +24,7 @@ let getInstance : 'return. unit -> 'return = fun () ->
         try
         begin
         let configuration : MotionGestureConfiguration.motionGestureConfiguration ref = ref (((MotionGestureConfigurationFactory.getInstance ()) :> MotionGestureConfiguration.motionGestureConfiguration)) in ();
-        if (not (!configuration#isExecutingActionsAllowed ())) then begin
+        if (not ((!configuration)#isExecutingActionsAllowed ())) then begin
             raise (Java_return (Obj.repr ((new NullCompleteMotionGestureReceiver.nullCompleteMotionGestureReceiver ()))))
         end else begin
             raise (Java_return (Obj.repr ((new ResolveCompleteMotionGestureListener.resolveCompleteMotionGestureListener ()))))

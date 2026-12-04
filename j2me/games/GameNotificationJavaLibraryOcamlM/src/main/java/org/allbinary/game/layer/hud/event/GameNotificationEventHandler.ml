@@ -36,8 +36,8 @@ class gameNotificationEventHandler () =
         begin
         let eventListenerInterface : EventListenerInterface.eventListenerInterface ref = ref (((NullEventListener.get_nULL_EVENT_LISTENER ()) :> EventListenerInterface.eventListenerInterface)) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((self#eventListenerInterfaceList) :> BasicArrayList.basicArrayList)) in ();
-        if ((!list#size ()) > 0) then begin
-            eventListenerInterface := (Obj.magic !list#objectArray.(0))
+        if (((!list)#size ()) > 0) then begin
+            eventListenerInterface := (Obj.magic (!list)#objectArray.(0))
         end;
         ignore (super#removeAllListeners ());
         if ((Obj.repr !eventListenerInterface) != (Obj.repr (NullEventListener.get_nULL_EVENT_LISTENER ()))) then begin
@@ -55,7 +55,7 @@ class gameNotificationEventHandler () =
             raise (Java_return (Obj.repr (())))
         end;
         let gameNotificationListenerInterface : GameNotificationListenerInterface.gameNotificationListenerInterface ref = ref (((Obj.magic (Obj.magic eventListenerInterface)) :> GameNotificationListenerInterface.gameNotificationListenerInterface)) in ();
-        ignore (!gameNotificationListenerInterface#onGameNotificationEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!gameNotificationListenerInterface)#onGameNotificationEvent ((Obj.magic (Obj.magic eventObject))))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
 

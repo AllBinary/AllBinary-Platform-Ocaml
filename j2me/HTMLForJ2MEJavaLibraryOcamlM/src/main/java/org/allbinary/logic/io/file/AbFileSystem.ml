@@ -75,10 +75,10 @@ class abFileSystem () =
         (try
             if (closeable != (Obj.magic 0)) then begin
                 let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic closeable)))) in ();
-                ignore ((Obj.magic !inputStream)#close ())
+                ignore ((Obj.magic (!inputStream))#close ())
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cLOSE, e));
             false
         end)

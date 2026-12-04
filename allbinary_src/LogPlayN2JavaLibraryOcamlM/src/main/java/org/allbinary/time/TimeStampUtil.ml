@@ -29,7 +29,7 @@ class timeStampUtil () =
         begin
         let simpleDataFormat : Obj.t ref = ref ((Obj.repr (DateTimeFormat.getFormat ("yyyy-MM-dd HH:mm:ss.SSS")))) in ();
         let date : java_date ref = ref (((Obj.obj (java_new "Date" (Obj.repr ()))) :> java_date)) in ();
-        ((Obj.magic !simpleDataFormat)#format (!date))
+        ((Obj.magic (!simpleDataFormat))#format (!date))
         end
 
     initializer

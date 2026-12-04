@@ -28,9 +28,10 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_transformTag : bool ref = ref false
 class transformTag () =
   object (self)
-    inherit TransformInfoTag.transformInfoTag ((new ViewHelperFactory.viewHelperFactory ()))
+    inherit TransformInfoTag.transformInfoTag ()
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -41,9 +42,9 @@ class transformTag () =
     method view () : string =
         begin
         (try
-            let result : string ref = ref ((Obj.magic (((java_get_class (Obj.repr (self#getHelper ())))#getMethod ("view", (Obj.magic 0)))#invoke ((self#getHelper ()), (Obj.magic 0))))) in ();
+            let result : string ref = ref ((Obj.magic ((failwith "NoSuchMethodException")#invoke ((self#getHelper ()), (Obj.magic 0))))) in ();
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
@@ -60,11 +61,11 @@ class transformTag () =
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("ViewTag Start For: "));
-                ignore (!stringBuffer#append ((self#getName ())));
-                ignore (!stringBuffer#append ("\nViewFile: "));
-                ignore (!stringBuffer#append ((self#getObjectFile ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
+                ignore ((!stringBuffer)#append ("ViewTag Start For: "));
+                ignore ((!stringBuffer)#append ((self#getName ())));
+                ignore ((!stringBuffer)#append ("\nViewFile: "));
+                ignore ((!stringBuffer)#append ((self#getObjectFile ())));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             ignore (self#setHelper ());
             ignore (((Obj.magic pageContext)#getOut ())#print ((self#view ())));
@@ -72,7 +73,7 @@ class transformTag () =
                 ignore ((Obj.magic logUtil)#putF ("Tag End", (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)
@@ -80,15 +81,33 @@ class transformTag () =
 
     initializer
       begin
+        let jskip = !jskip_transformTag in jskip_transformTag := false;
+        if not jskip then begin
+        ignore (TransformInfoTag.jinit_transformInfoTag_1 (Obj.repr self) (Obj.magic ((new ViewHelperFactory.viewHelperFactory ())))); () end;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_transformTag_1 (jself : Obj.t) (tagHelperFactoryInterface_arg) : unit =
+  let self : transformTag = Obj.magic jself in
+  ignore (TransformInfoTag.jinit_transformInfoTag_1 jself (Obj.magic (tagHelperFactoryInterface_arg)));
+        (* super(...) is the inherit clause *) ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+            ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
+        end;
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "TransformTag" (fun arguments -> Obj.repr (new transformTag (Obj.obj arguments)))
+let new_transformTag_1 jarguments =
+  let self = new transformTag () in
+  jinit_transformTag_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "TransformTag:1" (fun arguments -> Obj.repr (new_transformTag_1 (Obj.obj arguments)))
 
 

@@ -31,10 +31,10 @@ class rTSLayerEvent ((rtsLayer_arg : PathFindingLayerInterface.pathFindingLayerI
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("RTSLayerEvent: \n"));
-        ignore (!stringBuffer#append ("RTSLayer: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getRtsLayer ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("RTSLayerEvent: \n"));
+        ignore ((!stringBuffer)#append ("RTSLayer: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#getRtsLayer ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

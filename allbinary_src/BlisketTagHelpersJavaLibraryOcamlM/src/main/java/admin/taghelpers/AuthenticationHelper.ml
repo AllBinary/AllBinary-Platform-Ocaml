@@ -83,7 +83,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
         (try
             ignore (weblisketSession#clear ());
             (Obj.obj (java_new "Integer" (Obj.repr ((TagSupport.get_eVAL_BODY_INCLUDE ())))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "invalidateSession()", e))
             end;
@@ -99,17 +99,17 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
             let timeCreated : int ref = ref ((weblisketSession#getCreationTime ())) in ();
             let sessionTimout : int ref = ref ((role#getSessionTimeout ())) in ();
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let timeFirst : int ref = ref (((!calendar#getTimeInMillis ()) - !sessionTimout)) in ();
+            let timeFirst : int ref = ref ((((!calendar)#getTimeInMillis ()) - !sessionTimout)) in ();
             if (!timeFirst > !timeCreated) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append ("Session Is Old - Timeout: "));
-                    ignore (!stringBuffer#appendlong (!sessionTimout));
-                    ignore (!stringBuffer#append (" Eval: "));
-                    ignore (!stringBuffer#appendlong (!timeFirst));
-                    ignore (!stringBuffer#append (" > "));
-                    ignore (!stringBuffer#appendlong (!timeCreated));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "isSessionOld()"))
+                    ignore ((!stringBuffer)#append ("Session Is Old - Timeout: "));
+                    ignore ((!stringBuffer)#appendlong (!sessionTimout));
+                    ignore ((!stringBuffer)#append (" Eval: "));
+                    ignore ((!stringBuffer)#appendlong (!timeFirst));
+                    ignore ((!stringBuffer)#append (" > "));
+                    ignore ((!stringBuffer)#appendlong (!timeCreated));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "isSessionOld()"))
                 end;
                 raise (Java_return (Obj.repr (true)))
             end
@@ -130,16 +130,16 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
             let lastAccess : int ref = ref ((weblisketSession#getLastAccessedTime ())) in ();
             let inactivityAllowed : int ref = ref ((role#getSessionInactivityTimeout ())) in ();
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let timeFirst : int ref = ref (((!calendar#getTimeInMillis ()) - !lastAccess)) in ();
+            let timeFirst : int ref = ref ((((!calendar)#getTimeInMillis ()) - !lastAccess)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Session Is Rarely Used - Timeout: "));
-                ignore (!stringBuffer#appendlong (!lastAccess));
-                ignore (!stringBuffer#append (" Eval: "));
-                ignore (!stringBuffer#appendlong (!timeFirst));
-                ignore (!stringBuffer#append (" > "));
-                ignore (!stringBuffer#appendlong (!inactivityAllowed));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "isRarelyUsedSession()"))
+                ignore ((!stringBuffer)#append ("Session Is Rarely Used - Timeout: "));
+                ignore ((!stringBuffer)#appendlong (!lastAccess));
+                ignore ((!stringBuffer)#append (" Eval: "));
+                ignore ((!stringBuffer)#appendlong (!timeFirst));
+                ignore ((!stringBuffer)#append (" > "));
+                ignore ((!stringBuffer)#appendlong (!inactivityAllowed));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "isRarelyUsedSession()"))
             end
         end else begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
@@ -154,9 +154,9 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Trying New login<p/>"));
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            ignore ((!stringBuffer)#append ("Trying New login<p/>"));
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to set valid role") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "validRole()", e))
@@ -171,10 +171,10 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
         (try
             ignore (weblisketSession#setAuthenticated_j1 (false));
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Sorry your username and password is invalid on this page. "));
-            ignore (!stringBuffer#append ("Trying New login<p/>"));
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            ignore ((!stringBuffer)#append ("Sorry your username and password is invalid on this page. "));
+            ignore ((!stringBuffer)#append ("Trying New login<p/>"));
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to set role invalid") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "invalidRole()", e))
@@ -206,14 +206,14 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
                     if (sessionUserName <> (Obj.magic 0)) then begin
                         let basicUserRole : BasicUserRole.basicUserRole ref = ref (((role#getBasicUserRole ()) :> BasicUserRole.basicUserRole)) in ();
                         let basicUserRoleArray : Obj.t array ref = ref (((Obj.magic roles)#toArray ())) in ();
-                        let size : int ref = ref ((Array.length !basicUserRoleArray)) in ();
+                        let size : int ref = ref ((Array.length (!basicUserRoleArray))) in ();
                         for index = 0 to !size - 1 do
                             let mustBeOfRole : BasicUserRole.basicUserRole ref = ref (((Obj.magic !basicUserRoleArray.(index)) :> BasicUserRole.basicUserRole)) in ();
-                            if (!basicUserRole#equals (!mustBeOfRole)) then begin
-                                if (!basicUserRole#equals ((UserRoleFactory.getInstance ())#cUSTOMER)) then begin
+                            if ((!basicUserRole)#equals (!mustBeOfRole)) then begin
+                                if ((!basicUserRole)#equals ((UserRoleFactory.getInstance ())#cUSTOMER)) then begin
                                     let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
-                                    let userInterface : UserInterface.userInterface ref = ref (((!userEntityInterface#getUser (sessionUserName)) :> UserInterface.userInterface)) in ();
-                                    if (not (java_boolean_value (Obj.repr (!userInterface#isSessionValid ())))) then begin
+                                    let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (sessionUserName)) :> UserInterface.userInterface)) in ();
+                                    if (not (java_boolean_value (Obj.repr ((!userInterface)#isSessionValid ())))) then begin
                                         raise (Java_return (Obj.repr (false)))
                                     end
                                 end;
@@ -229,7 +229,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
                 end
             end;
             false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "isAuthenticatedSessionValid()", e))
             end;
@@ -259,10 +259,10 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
             if ((((userName <> (Obj.magic 0)) && ((String.compare userName ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) && (password <> (Obj.magic 0))) && ((String.compare password ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) then begin
                 let login : string ref = ref ("") in ();
                 let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
-                login := (!userEntityInterface#login (userName, password));
-                if ((String.compare !login ((GLOBALS2.get_lOGINSUCCESS ()))) == 0) then begin
-                    let userInterface : UserInterface.userInterface ref = ref (((!userEntityInterface#getUser (userName)) :> UserInterface.userInterface)) in ();
-                    if (java_boolean_value (Obj.repr (!userInterface#isSessionValid ()))) then begin
+                login := ((!userEntityInterface)#login (userName, password));
+                if ((String.compare (!login) ((GLOBALS2.get_lOGINSUCCESS ()))) == 0) then begin
+                    let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (userName)) :> UserInterface.userInterface)) in ();
+                    if (java_boolean_value (Obj.repr ((!userInterface)#isSessionValid ()))) then begin
                         ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr (0))))));
                         raise (Java_return (Obj.repr (true)))
                     end
@@ -272,7 +272,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
             end;
             (self#nextAttempt ());
             false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "processIfNewLogin()", e))
             end;
@@ -294,7 +294,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
                 ignore (weblisketSession#setTimeout ((BooleanFactory.getInstance ())#tRUE_STRING));
                 false
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "processInvalidation()", e))
             end;
@@ -311,29 +311,29 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
             let timeCreated : int ref = ref ((weblisketSession#getCreationTime ())) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let lastAccess : int ref = ref ((weblisketSession#getLastAccessedTime ())) in ();
-            ignore (!stringBuffer#append ((("Time Since Last Access: " ^ java_string_of (Obj.repr ((((!calendar#getTimeInMillis ()) - !lastAccess))))) ^ "<br/>\n")));
+            ignore ((!stringBuffer)#append ((("Time Since Last Access: " ^ java_string_of (Obj.repr (((((!calendar)#getTimeInMillis ()) - !lastAccess))))) ^ "<br/>\n")));
             if (role != (Obj.magic 0)) then begin
-                ignore (!stringBuffer#append ("Auth: "));
-                ignore (!stringBuffer#append (authenticated));
-                ignore (!stringBuffer#append (" UserName: "));
-                ignore (!stringBuffer#append (sessionUserName));
-                ignore (!stringBuffer#append (" Role: "));
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr role))));
-                ignore (!stringBuffer#append ("<br/>\n"));
-                ignore (!stringBuffer#append ("Time Left: "));
-                ignore (!stringBuffer#appendlong ((((role#getSessionTimeout ()) - (((!calendar#getTimeInMillis ()) - !timeCreated))))));
-                ignore (!stringBuffer#append ("<br/>\n"));
-                ignore (!stringBuffer#append ("Inactivity Time Allowed: "));
-                ignore (!stringBuffer#appendlong ((role#getSessionTimeout ())));
-                ignore (!stringBuffer#append ("<br/>\n"));
-                ignore (!stringBuffer#append ("Inactivity Time Allowed: "));
-                ignore (!stringBuffer#appendlong ((role#getSessionInactivityTimeout ())));
-                ignore (!stringBuffer#append ("<br/>\n"))
+                ignore ((!stringBuffer)#append ("Auth: "));
+                ignore ((!stringBuffer)#append (authenticated));
+                ignore ((!stringBuffer)#append (" UserName: "));
+                ignore ((!stringBuffer)#append (sessionUserName));
+                ignore ((!stringBuffer)#append (" Role: "));
+                ignore ((!stringBuffer)#append ((java_string_of (Obj.repr role))));
+                ignore ((!stringBuffer)#append ("<br/>\n"));
+                ignore ((!stringBuffer)#append ("Time Left: "));
+                ignore ((!stringBuffer)#appendlong ((((role#getSessionTimeout ()) - ((((!calendar)#getTimeInMillis ()) - !timeCreated))))));
+                ignore ((!stringBuffer)#append ("<br/>\n"));
+                ignore ((!stringBuffer)#append ("Inactivity Time Allowed: "));
+                ignore ((!stringBuffer)#appendlong ((role#getSessionTimeout ())));
+                ignore ((!stringBuffer)#append ("<br/>\n"));
+                ignore ((!stringBuffer)#append ("Inactivity Time Allowed: "));
+                ignore ((!stringBuffer)#appendlong ((role#getSessionInactivityTimeout ())));
+                ignore ((!stringBuffer)#append ("<br/>\n"))
             end else begin
-                ignore (!stringBuffer#append ("Role Is Not Set<br/>\n"))
+                ignore ((!stringBuffer)#append ("Role Is Not Set<br/>\n"))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             "Error"
         end)
         end [@@warning "-7"]
@@ -363,5 +363,13 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "AuthenticationHelper" (fun arguments -> Obj.repr (new authenticationHelper (Obj.obj arguments)))
+let new_authenticationHelper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) =
+  let self = new authenticationHelper (Obj.magic (hashMap, (Obj.magic (pageContext#getRequest ())))) in
+  self [@@warning "-26-27"]
+let () = java_register_constructor "AuthenticationHelper:2_HashMap_PageContext" (fun arguments -> Obj.repr (new_authenticationHelper_2_HashMap_PageContext (Obj.obj arguments)))
+let jsuper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) = (hashMap, (Obj.magic (pageContext#getRequest ()))) [@@warning "-27-32"]
+let jinit_authenticationHelper_2_HashMap_PageContext (jself : Obj.t) ((hashMap : java_hash_map), pageContext) : unit =
+  let self : authenticationHelper = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 
 

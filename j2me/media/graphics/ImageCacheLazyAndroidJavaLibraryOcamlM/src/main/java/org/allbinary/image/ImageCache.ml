@@ -97,16 +97,16 @@ class imageCache () =
         let key = Obj.repr key in
         begin
         let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
-        let resourceId : int ref = ref (((Obj.magic !resourceUtil)#getResourceId ((Obj.magic key)))) in ();
+        let resourceId : int ref = ref (((Obj.magic (!resourceUtil))#getResourceId ((Obj.magic key)))) in ();
         let image : Obj.t ref = ref ((Obj.repr (self#getImage (!resourceId)))) in ();
         if ((Obj.repr (Obj.magic !image)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
             let inputStream : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             (try
                 ignore ((Obj.magic logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
                 image := Obj.repr ((self#createImage_j2 (key, (Obj.magic !inputStream))))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((Obj.magic logUtil)#put ("Exception: Trying Again After GC", (Obj.magic self), commonStrings#gET, e));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append ((java_string_of (Obj.repr (Obj.magic !inputStream))))))), (Obj.magic self), commonStrings#gET));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append ((java_string_of (Obj.repr (Obj.magic (!inputStream)))))))), (Obj.magic self), commonStrings#gET));
                 ignore ((Obj.magic tsUtil)#gc ());
                 ignore ((Obj.magic tsUtil)#gc ());
                 ignore ((Obj.magic logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
@@ -124,10 +124,10 @@ class imageCache () =
         try
         begin
         let gdResources : GDResources.gDResources ref = ref (((GDResources.getInstance ()) :> GDResources.gDResources)) in ();
-        let resourceStringArray : string array ref = ref (!gdResources#resourceStringArray) in ();
-        let size : int ref = ref ((Array.length !resourceStringArray)) in ();
+        let resourceStringArray : string array ref = ref ((!gdResources)#resourceStringArray) in ();
+        let size : int ref = ref ((Array.length (!resourceStringArray))) in ();
         for index = 0 to !size - 1 do
-            if ((Obj.repr !resourceStringArray.(index)) == (Obj.repr key)) then begin
+            if ((Obj.repr !resourceStringArray.(index)) = (Obj.repr key)) then begin
                 raise (Java_return (Obj.repr (index)))
             end
         done;

@@ -7,9 +7,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.AngleInfo *)
 (* import org.allbinary.util.CircularIndexUtil *)
 
-class nullRotationAnimation ((angleInfo : AngleInfo.angleInfo), (circularIndexUtil : CircularIndexUtil.circularIndexUtil), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class nullRotationAnimation ((angleInfo_arg : AngleInfo.angleInfo), (circularIndexUtil_arg : CircularIndexUtil.circularIndexUtil), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object
-    inherit RotationAnimation.rotationAnimation (angleInfo, circularIndexUtil, animationBehavior)
+    inherit RotationAnimation.rotationAnimation (angleInfo_arg, circularIndexUtil_arg, animationBehavior)
     
     
 

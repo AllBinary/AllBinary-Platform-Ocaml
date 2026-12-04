@@ -34,8 +34,8 @@ class userEmailEventConfigurationMapping ((userEmailEventConfigurationInterface_
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((UserEmailEventConfigurationData.get_nAME ()), (userEmailEventConfigurationInterface#getName ())));
-        ignore (!hashMap#put ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()), (userEmailEventConfigurationInterface#getEventListenerClassPath ())));
+        ignore ((!hashMap)#put ((UserEmailEventConfigurationData.get_nAME ()), (userEmailEventConfigurationInterface#getName ())));
+        ignore ((!hashMap)#put ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()), (userEmailEventConfigurationInterface#getEventListenerClassPath ())));
         (!hashMap :> java_hash_map)
         end
     
@@ -49,8 +49,8 @@ class userEmailEventConfigurationMapping ((userEmailEventConfigurationInterface_
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!vector#add ((userEmailEventConfigurationInterface#getName ())));
-        ignore (!vector#add ((userEmailEventConfigurationInterface#getEventListenerClassPath ())));
+        ignore ((!vector)#add ((userEmailEventConfigurationInterface#getName ())));
+        ignore ((!vector)#add ((userEmailEventConfigurationInterface#getEventListenerClassPath ())));
         (Obj.magic (!vector))
         end
 

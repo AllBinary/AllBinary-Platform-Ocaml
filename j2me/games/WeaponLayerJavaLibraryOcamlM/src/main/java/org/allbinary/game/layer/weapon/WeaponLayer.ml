@@ -46,9 +46,9 @@ let getStaticType () : int =
         end
 
 let () = java_register_static "WeaponLayer.getStaticType" (fun arguments -> Obj.repr (getStaticType (Obj.obj arguments)))
-class weaponLayer ((name : string), remoteInfo, (multiPlayerType_arg : int), (movement_arg : Movement.movement), (animationInterface_arg : Animation.animation), (destroyedAnimationInterface_arg : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class weaponLayer ((name_arg : string), remoteInfo, (multiPlayerType_arg : int), (movement_arg : Movement.movement), (animationInterface_arg : Animation.animation), (destroyedAnimationInterface_arg : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit MultiPlayerGameLayer.multiPlayerGameLayer (remoteInfo, (BasicGroupFactory.getInstance ())#nONE_ARRAY, name, rectangle, viewPosition) as super
+    inherit MultiPlayerGameLayer.multiPlayerGameLayer (remoteInfo, (BasicGroupFactory.getInstance ())#nONE_ARRAY, name_arg, rectangle, viewPosition_arg) as super
     val mutable animationInterface : Animation.animation = (Obj.magic 0)
     method animationInterface = animationInterface
     method set_animationInterface value' = animationInterface <- value'
@@ -128,8 +128,8 @@ class weaponLayer ((name : string), remoteInfo, (multiPlayerType_arg : int), (mo
     method setGroupInterfaces () : unit =
         begin
         let basicGroupFactory : BasicGroupFactory.basicGroupFactory ref = ref (((BasicGroupFactory.getInstance ()) :> BasicGroupFactory.basicGroupFactory)) in ();
-        if ((Obj.repr (sourceLayerInterface#getGroupInterface ()).(0)) == (Obj.repr !basicGroupFactory#eNEMY)) then begin
-            ignore (self#setGroupInterface (!basicGroupFactory#eNEMY_ARRAY))
+        if ((Obj.repr (sourceLayerInterface#getGroupInterface ()).(0)) == (Obj.repr (!basicGroupFactory)#eNEMY)) then begin
+            ignore (self#setGroupInterface ((!basicGroupFactory)#eNEMY_ARRAY))
         end else begin
             ignore (self#setGroupInterface ((sourceLayerInterface#getGroupInterface ())))
         end
@@ -141,15 +141,15 @@ class weaponLayer ((name : string), remoteInfo, (multiPlayerType_arg : int), (mo
         if ((self#isExhausted ()) && (not (self#isDestroyed ()))) then begin
             if (self#isReadyForExplosion ()) then begin
                 let indexedAnimationInterface : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic (self#getAnimationInterface ())) :> IndexedAnimation.indexedAnimation)) in ();
-                let currentFrame : int ref = ref ((!indexedAnimationInterface#getFrame ())) in ();
-                if (!currentFrame < ((!indexedAnimationInterface#getAnimationSize ()) - 1)) then begin
-                    ignore (!indexedAnimationInterface#nextFrame ())
+                let currentFrame : int ref = ref (((!indexedAnimationInterface)#getFrame ())) in ();
+                if (!currentFrame < (((!indexedAnimationInterface)#getAnimationSize ()) - 1)) then begin
+                    ignore ((!indexedAnimationInterface)#nextFrame ())
                 end else begin
                     (self#setDestroyed (true))
                 end
             end else begin
                 let collidableWeaponBehavior_arg : CollidableWeaponBehavior.collidableWeaponBehavior ref = ref (((Obj.magic (self#getCollidableInferface ())) :> CollidableWeaponBehavior.collidableWeaponBehavior)) in ();
-                if (!collidableWeaponBehavior_arg#isCollided ()) then begin
+                if ((!collidableWeaponBehavior_arg)#isCollided ()) then begin
                     (self#setAnimationInterface (destroyedAnimationInterface));
                     ignore ((self#getMovement ())#stop ());
                     ignore (self#setReadyForExplosion (true))
@@ -271,7 +271,7 @@ class weaponLayer ((name : string), remoteInfo, (multiPlayerType_arg : int), (mo
         let graphics = Obj.repr graphics in
         begin
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((self#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        ignore (animationInterface#paintXY ((Obj.magic graphics), ((!viewPosition#getX ()) - (self#getHalfWidth ())), ((!viewPosition#getY ()) - (self#getHalfHeight ()))))
+        ignore (animationInterface#paintXY ((Obj.magic graphics), (((!viewPosition)#getX ()) - (self#getHalfWidth ())), (((!viewPosition)#getY ()) - (self#getHalfHeight ()))))
         end [@@warning "-7-20"]
     
 
@@ -279,7 +279,7 @@ class weaponLayer ((name : string), remoteInfo, (multiPlayerType_arg : int), (mo
         let graphics = Obj.repr graphics in
         begin
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref (((self#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        ignore (animationInterface#paintThreedXYZ ((Obj.magic graphics), ((!viewPosition#getX ()) - (self#getHalfWidth ())), ((!viewPosition#getY ()) - (self#getHalfHeight ())), ((!viewPosition#getZ ()) - (self#getHalfDepth ()))))
+        ignore (animationInterface#paintThreedXYZ ((Obj.magic graphics), (((!viewPosition)#getX ()) - (self#getHalfWidth ())), (((!viewPosition)#getY ()) - (self#getHalfHeight ())), (((!viewPosition)#getZ ()) - (self#getHalfDepth ()))))
         end [@@warning "-7-20"]
     
 

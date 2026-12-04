@@ -112,7 +112,7 @@ class basicGeographicMapUtil () =
         let index : int ref = ref ((!size + startIndex)) in ();
         while ((index := !index - 1; !index) >= startIndex) do
             geographicMapInterface := geographicMapInterfaceArray.(!index);
-            tiledLayerArray.((let value = !count in count := !count + 1; value)) <- ((!geographicMapInterface#getAllBinaryTiledLayer ()) :> Layer.layer)
+            tiledLayerArray.((let value = !count in count := !count + 1; value)) <- (((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> Layer.layer)
         done;
         (Obj.magic (tiledLayerArray))
         end
@@ -125,7 +125,7 @@ class basicGeographicMapUtil () =
         let index : int ref = ref (!size) in ();
         while ((index := !index - 1; !index) >= 0) do
             geographicMapInterface := geographicMapInterfaceArray.(!index);
-            ignore ((!geographicMapInterface#getAllBinaryTiledLayer ())#moveDXY (dx, dy))
+            ignore (((!geographicMapInterface)#getAllBinaryTiledLayer ())#moveDXY (dx, dy))
         done
         end
     
@@ -137,7 +137,7 @@ class basicGeographicMapUtil () =
         let index : int ref = ref (!size) in ();
         while ((index := !index - 1; !index) >= 0) do
             geographicMapInterface := geographicMapInterfaceArray.(!index);
-            ignore ((!geographicMapInterface#getAllBinaryTiledLayer ())#setPosition (x, y, ((!geographicMapInterface#getAllBinaryTiledLayer ())#getZP ())))
+            ignore (((!geographicMapInterface)#getAllBinaryTiledLayer ())#setPosition (x, y, (((!geographicMapInterface)#getAllBinaryTiledLayer ())#getZP ())))
         done
         end
 

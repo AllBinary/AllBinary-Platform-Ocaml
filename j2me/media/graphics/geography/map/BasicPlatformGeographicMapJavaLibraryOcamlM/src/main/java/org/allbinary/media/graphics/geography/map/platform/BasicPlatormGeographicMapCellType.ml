@@ -60,7 +60,7 @@ class basicPlatormGeographicMapCellType ((types_arg : BasicArrayList.basicArrayL
         let type_ : int ref = ref (0) in ();
         for index = 0 to !size - 1 do
             typeAsInteger := ((Obj.magic (types_arg#get (index))));
-            type_ := !typeAsInteger;
+            type_ := (!typeAsInteger);
             ignore (new GeographicMapCellType.geographicMapCellType (!type_, 0));
             !typeArray.(index) <- !type_
         done;
@@ -72,7 +72,7 @@ let () = java_register_constructor "BasicPlatormGeographicMapCellType" (fun argu
 let createType : 'return. int -> 'return = fun ((type_ : int)) ->
         begin
         let types_arg : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListS.basicArrayListS (1)) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!types_arg#add (((SmallIntegerSingletonFactory.getInstance ())#getAt (type_))));
+        ignore ((!types_arg)#add (((SmallIntegerSingletonFactory.getInstance ())#getAt (type_))));
         let basicPlatormGeographicMapCellType : Obj.t ref = ref ((Obj.repr (new basicPlatormGeographicMapCellType (!types_arg)))) in ();
         (Obj.magic ((Obj.magic !basicPlatormGeographicMapCellType)))
         end

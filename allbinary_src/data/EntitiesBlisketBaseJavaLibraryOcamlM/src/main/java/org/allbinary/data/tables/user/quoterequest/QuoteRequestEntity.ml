@@ -52,7 +52,7 @@ class quoteRequestEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
@@ -64,8 +64,8 @@ class quoteRequestEntity () =
         try
         begin
         let row : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!row#put ((UserData.get_uSERNAME ()), userName));
-        ignore (!row#put ((QuoteRequestData.getInstance ())#iD, (string_of_int (id))));
+        ignore ((!row)#put ((UserData.get_uSERNAME ()), userName));
+        ignore ((!row)#put ((QuoteRequestData.getInstance ())#iD, (string_of_int (id))));
         let quoteRequestHashMap : java_hash_map ref = ref (((super#getRow (!row)) :> java_hash_map)) in ();
         if (!quoteRequestHashMap != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr ((new QuoteRequest.quoteRequest (!quoteRequestHashMap)))))
@@ -89,7 +89,7 @@ class quoteRequestEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "deleteWhere"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "deleteWhere", e))
             end
@@ -103,7 +103,7 @@ class quoteRequestEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "deleteWhere"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), "deleteWhere", e))
             end
@@ -115,28 +115,28 @@ class quoteRequestEntity () =
         begin
         let quoteRequestData : QuoteRequestData.quoteRequestData ref = ref (((QuoteRequestData.getInstance ()) :> QuoteRequestData.quoteRequestData)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (((!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART));
-        ignore ((!stringBuffer#append (!quoteRequestData#iD))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((UserData.get_uSERNAME ())));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append (!quoteRequestData#pROJECT_INFO));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (!quoteRequestData#cUSTOMER_COMMENTS));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (!quoteRequestData#bUDGET));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (!quoteRequestData#tIMEFRAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append (!quoteRequestData#cOMMENTS));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
-        ignore (!stringBuffer#append ((EntryData.getInstance ())#tIMECREATED));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((EntryData.getInstance ())#lASTMODIFIED));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((self#sqlStrings)#pRIMARY_KEY));
-        ignore (!stringBuffer#append (!quoteRequestData#iD));
-        ignore (!stringBuffer#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART));
+        ignore (((!stringBuffer)#append ((!quoteRequestData)#iD))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((UserData.get_uSERNAME ())));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!quoteRequestData)#pROJECT_INFO));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!quoteRequestData)#cUSTOMER_COMMENTS));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!quoteRequestData)#bUDGET));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!quoteRequestData)#tIMEFRAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((!quoteRequestData)#cOMMENTS));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#bLOB_NOT_NULL));
+        ignore ((!stringBuffer)#append ((EntryData.getInstance ())#tIMECREATED));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((EntryData.getInstance ())#lASTMODIFIED));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#pRIMARY_KEY));
+        ignore ((!stringBuffer)#append ((!quoteRequestData)#iD));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

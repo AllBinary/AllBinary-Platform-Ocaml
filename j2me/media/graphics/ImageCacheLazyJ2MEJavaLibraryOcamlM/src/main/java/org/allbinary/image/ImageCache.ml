@@ -124,8 +124,8 @@ class imageCache () =
             endProcessor <- ((new NotHTMLEndProcessor.notHTMLEndProcessor (Obj.repr self) ()) :> Processor.processor);
             (try
                 (self#runTask ())
-            with e -> begin
-                ignore ((Obj.magic !logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#eND_METHOD_NAME))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                ignore ((Obj.magic (!logUtil))#putF (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#eND_METHOD_NAME))
             end)
         end
         end [@@warning "-7"]
@@ -141,8 +141,8 @@ class imageCache () =
         begin
         if firstTime then begin
             let abToGBUtil : ABToGBUtil.aBToGBUtil ref = ref (((ABToGBUtil.getInstance ()) :> ABToGBUtil.aBToGBUtil)) in ();
-            let abCanvas : AllBinaryGameCanvas.allBinaryGameCanvas ref = ref (((Obj.magic !abToGBUtil#abCanvas) :> AllBinaryGameCanvas.allBinaryGameCanvas)) in ();
-            while (((loadNowList#isEmpty ()) && (((not (!abCanvas#isInitialized ())) || (((!abCanvas#isInitialized ()) && hasAnyLazyAnimationFactories))))) && (not progressEnded)) do
+            let abCanvas : AllBinaryGameCanvas.allBinaryGameCanvas ref = ref (((Obj.magic (!abToGBUtil)#abCanvas) :> AllBinaryGameCanvas.allBinaryGameCanvas)) in ();
+            while (((loadNowList#isEmpty ()) && (((not ((!abCanvas)#isInitialized ())) || ((((!abCanvas)#isInitialized ()) && hasAnyLazyAnimationFactories))))) && (not progressEnded)) do
                 ignore (Unix.sleepf (Float.of_int (120) /. 1000.0))
             done;
             firstTime <- false
@@ -187,10 +187,10 @@ class imageCache () =
             begin (* synchronized *)
                 ignore (loadNowList#remove ((Obj.magic !lazyImageRotationAnimation)))
             end;
-            if ((Obj.magic (Obj.magic !lazyImageRotationAnimation))#layoutIndex <> 0) then begin
+            if ((Obj.magic (Obj.magic (!lazyImageRotationAnimation)))#layoutIndex <> 0) then begin
                 let list : BasicArrayList.basicArrayList ref = ref (((self#getAssociated ((Obj.magic !lazyImageRotationAnimation))) :> BasicArrayList.basicArrayList)) in ();
                 begin (* synchronized *)
-                    let size : int ref = ref ((!list#size ())) in ();
+                    let size : int ref = ref (((!list)#size ())) in ();
                     if (!size > 0) then begin
                         ignore (loadSoonList#addAllList (!list))
                     end
@@ -199,10 +199,10 @@ class imageCache () =
             let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
             let isHTML : bool ref = ref ((J2MEUtil.isHTML ())) in ();
             if ((loadNowList#isEmpty ()) && (((not !isHTML) || firstTime))) then begin
-                ignore (!progressCanvas#endFromInitialLazyLoadingComplete ())
+                ignore ((!progressCanvas)#endFromInitialLazyLoadingComplete ())
             end else begin
                 if ((totalLoaded mod 10) = 0) then begin
-                    ignore (!progressCanvas#addNormalPortion (1, lOAD_IMAGE_FOR_ANIMATION))
+                    ignore ((!progressCanvas)#addNormalPortion (1, lOAD_IMAGE_FOR_ANIMATION))
                 end
             end
         end
@@ -292,11 +292,11 @@ class imageCache () =
             end else begin
                 let key : string ref = ref (((Obj.magic image)#getName ())) in ();
                 let image2 : Obj.t ref = ref ((Obj.repr (self#creatImage (!key)))) in ();
-                if ((Obj.magic !image2)#isReady ()) then begin
+                if ((Obj.magic (!image2))#isReady ()) then begin
                     (self#init_j2 ((Obj.magic image), (Obj.magic !image2)));
                     raise (Java_return (Obj.repr (true)))
                 end else begin
-                    ignore ((Obj.magic image)#setImage (((Obj.magic !image2)#getImage ())))
+                    ignore ((Obj.magic image)#setImage (((Obj.magic (!image2))#getImage ())))
                 end
             end
         end;
@@ -317,7 +317,7 @@ class imageCache () =
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic resourceUtil)#getResourceAsStream (key)))) in ();
         let image : Obj.t ref = ref ((Obj.repr ((ImageFactory.getInstance ())#createImageFromInputStream ((Obj.magic !inputStream))))) in ();
-        ignore ((Obj.magic !image)#setName (key));
+        ignore ((Obj.magic (!image))#setName (key));
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-7"]
     
@@ -355,7 +355,7 @@ class imageCache () =
             let inputStream : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             (try
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !inputStream))))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ("Exception: Trying Again After GC", (Obj.magic self), commonStrings#gET, e));
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic !inputStream))))))), (Obj.magic self), commonStrings#gET));
                 ignore ((Obj.magic tsUtil)#gc ());
@@ -375,10 +375,10 @@ class imageCache () =
         try
         begin
         let gdResources_arg : GDResources.gDResources ref = ref (((GDResources.getInstance ()) :> GDResources.gDResources)) in ();
-        let resourceStringArray : string array ref = ref (!gdResources_arg#resourceStringArray) in ();
-        let size : int ref = ref ((Array.length !resourceStringArray)) in ();
+        let resourceStringArray : string array ref = ref ((!gdResources_arg)#resourceStringArray) in ();
+        let size : int ref = ref ((Array.length (!resourceStringArray))) in ();
         for index = 0 to !size - 1 do
-            if ((Obj.repr !resourceStringArray.(index)) == (Obj.repr key)) then begin
+            if ((Obj.repr !resourceStringArray.(index)) = (Obj.repr key)) then begin
                 raise (Java_return (Obj.repr (index)))
             end
         done;
@@ -393,17 +393,17 @@ class imageCache () =
         try
         begin
         let gdLazyResources : GDLazyResources.gDLazyResources ref = ref (((GDLazyResources.getInstance ()) :> GDLazyResources.gDLazyResources)) in ();
-        let resourceStringArray : string array ref = ref (!gdLazyResources#requiredResourcesBeforeLoadingArray) in ();
-        let size : int ref = ref ((Array.length !resourceStringArray)) in ();
+        let resourceStringArray : string array ref = ref ((!gdLazyResources)#requiredResourcesBeforeLoadingArray) in ();
+        let size : int ref = ref ((Array.length (!resourceStringArray))) in ();
         for index = 0 to !size - 1 do
-            if ((Obj.repr key) == (Obj.repr !resourceStringArray.(index))) then begin
+            if ((Obj.repr key) = (Obj.repr !resourceStringArray.(index))) then begin
                 raise (Java_return (Obj.repr ((self#creatImage ((Obj.magic key))))))
             end
         done;
         (self#runTask ());
         let index : int ref = ref ((self#getIndex (key))) in ();
-        let width : int ref = ref (!gdLazyResources#imageResourceWidthArray.(!index)) in ();
-        let height : int ref = ref (!gdLazyResources#imageResourceHeightArray.(!index)) in ();
+        let width : int ref = ref ((!gdLazyResources)#imageResourceWidthArray.(!index)) in ();
+        let height : int ref = ref ((!gdLazyResources)#imageResourceHeightArray.(!index)) in ();
         let image : Obj.t ref = ref ((Obj.repr (self#createImageLater ((Obj.magic key), !width, !height)))) in ();
         begin (* synchronized *)
             ignore (loadList#add ((Obj.magic !image)))
@@ -428,13 +428,13 @@ class imageCache () =
             let size : int ref = ref ((loadAfterList#size ())) in ();
             for index = 0 to !size - 1 do
                 lazyImageRotationAnimation2 := Obj.repr ((Obj.magic (loadAfterList#get (index))));
-                if ((Obj.magic (Obj.magic !lazyImageRotationAnimation2))#instanceId = (Obj.magic (Obj.magic lazyImageRotationAnimation))#instanceId) then begin
-                    ignore (!list#add ((Obj.magic !lazyImageRotationAnimation2)))
+                if ((Obj.magic (Obj.magic (!lazyImageRotationAnimation2)))#instanceId = (Obj.magic (Obj.magic lazyImageRotationAnimation))#instanceId) then begin
+                    ignore ((!list)#add ((Obj.magic !lazyImageRotationAnimation2)))
                 end
             done;
-            let size2 : int ref = ref ((!list#size ())) in ();
+            let size2 : int ref = ref (((!list)#size ())) in ();
             for index = 0 to !size2 - 1 do
-                ignore (loadAfterList#remove ((!list#get (index))))
+                ignore (loadAfterList#remove (((!list)#get (index))))
             done
         end;
         (Obj.magic (!list))

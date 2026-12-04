@@ -39,9 +39,9 @@ let loadLibrary : 'any1. 'any1 -> unit = fun (inputRobotInterface) ->
         begin
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         if (InterfaceUtil.isImplemented ("SecuredNativeLibraryInterface", (Obj.magic inputRobotInterface))) then begin
-            ignore ((Obj.magic !logUtil_arg)#putF (("Loading Library: " ^ ((Obj.magic inputRobotInterface)#getName ())), "InputRobotFactory", "loadLibraries"));
+            ignore ((Obj.magic (!logUtil_arg))#putF (("Loading Library: " ^ ((Obj.magic inputRobotInterface)#getName ())), "InputRobotFactory", "loadLibraries"));
             let securedNativeLibraryInterface : SecuredNativeLibraryInterface.securedNativeLibraryInterface ref = ref (((Obj.magic (Obj.magic inputRobotInterface)) :> SecuredNativeLibraryInterface.securedNativeLibraryInterface)) in ();
-            ignore (!securedNativeLibraryInterface#load ())
+            ignore ((!securedNativeLibraryInterface)#load ())
         end
         end [@@warning "-20"]
 
@@ -95,8 +95,8 @@ class inputRobotFactory () =
         begin
         let set : Obj.t ref = ref ((Obj.repr ((self#get_j0 ())#keySet ()))) in ();
         ignore ((Obj.magic logUtil)#putF ("Loading Libraries", (Obj.magic self), "loadLibraries"));
-        let nameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !nameArray)) in ();
+        let nameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!nameArray))) in ();
         for index = 0 to !size - 1 do
             let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref ((((Obj.magic (java_call_static "InputRobotFactory.getInstance" (Obj.repr ())))#get ((Obj.magic !nameArray.(index)))) :> InputRobotInterface.inputRobotInterface)) in ();
             ignore (loadLibrary (!inputRobotInterface))
@@ -109,14 +109,14 @@ class inputRobotFactory () =
         ignore ((Obj.magic logUtil)#putF ("Unloading Libraries", (Obj.magic self), "unloadLibraries"));
         let set : Obj.t ref = ref ((Obj.repr ((self#get_j0 ())#keySet ()))) in ();
         let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic 0) :> InputRobotInterface.inputRobotInterface)) in ();
-        let inputRobotArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !inputRobotArray)) in ();
+        let inputRobotArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!inputRobotArray))) in ();
         for index = 0 to !size - 1 do
             inputRobotInterface := (self#get_j1 ((Obj.magic !inputRobotArray.(index))));
             if (InterfaceUtil.isImplemented ("SecuredNativeLibraryInterface", !inputRobotInterface)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Unloading Library: " ^ (!inputRobotInterface#getName ())), (Obj.magic self), "unloadLibraries"));
+                ignore ((Obj.magic logUtil)#putF (("Unloading Library: " ^ ((!inputRobotInterface)#getName ())), (Obj.magic self), "unloadLibraries"));
                 let securedNativeLibraryInterface : SecuredNativeLibraryInterface.securedNativeLibraryInterface ref = ref (((Obj.magic !inputRobotInterface) :> SecuredNativeLibraryInterface.securedNativeLibraryInterface)) in ();
-                ignore (!securedNativeLibraryInterface#unload ())
+                ignore ((!securedNativeLibraryInterface)#unload ())
             end
         done
         end
@@ -148,15 +148,15 @@ class inputRobotFactory () =
         ();
         (try
             let graphenv : Obj.t ref = ref ((Obj.repr (GraphicsEnvironment.getLocalGraphicsEnvironment ()))) in ();
-            let screens : Obj.t ref = ref ((Obj.repr ((Obj.magic !graphenv)#getScreenDevices ()))) in ();
+            let screens : Obj.t ref = ref ((Obj.repr ((Obj.magic (!graphenv))#getScreenDevices ()))) in ();
             let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic 0) :> InputRobotInterface.inputRobotInterface)) in ();
-            for i = 0 to (Array.length (Obj.magic !screens)) - 1 do
+            for i = 0 to (Array.length (Obj.magic (!screens))) - 1 do
                 inputRobotInterface := (Obj.magic (new InputRobot.inputRobot ((Obj.magic !screens).(i))));
-                ignore ((Obj.magic logUtil)#putF (("Adding Robot: " ^ (!inputRobotInterface#getName ())), (Obj.magic self), "getRobots"));
-                ignore ((self#get_j0 ())#put ((!inputRobotInterface#getName ()), !inputRobotInterface))
+                ignore ((Obj.magic logUtil)#putF (("Adding Robot: " ^ ((!inputRobotInterface)#getName ())), (Obj.magic self), "getRobots"));
+                ignore ((self#get_j0 ())#put (((!inputRobotInterface)#getName ()), !inputRobotInterface))
             done;
             ignore ((Obj.magic logUtil)#putF (("Number Of Robots: " ^ java_string_of (Obj.repr (((Obj.magic hashtable)#size ())))), (Obj.magic self), "getRobots"))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end)
       end
@@ -176,10 +176,10 @@ and loadLibraries : 'any1. 'any1 -> unit = fun (collection) ->
         let collection = Obj.repr collection in
         begin
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !logUtil_arg)#putF ("Loading Libraries", "InputRobotFactory", "loadLibraries"));
+        ignore ((Obj.magic (!logUtil_arg))#putF ("Loading Libraries", "InputRobotFactory", "loadLibraries"));
         let iterator : Obj.t ref = ref ((Obj.repr ((Obj.magic collection)#iterator ()))) in ();
-        while ((Obj.magic !iterator)#hasNext ()) do
-            ignore (loadLibrary ((Obj.magic ((Obj.magic !iterator)#next ()))))
+        while ((Obj.magic (!iterator))#hasNext ()) do
+            ignore (loadLibrary ((Obj.magic ((Obj.magic (!iterator))#next ()))))
         done
         end [@@warning "-20"]
 let () = java_register_static "InputRobotFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

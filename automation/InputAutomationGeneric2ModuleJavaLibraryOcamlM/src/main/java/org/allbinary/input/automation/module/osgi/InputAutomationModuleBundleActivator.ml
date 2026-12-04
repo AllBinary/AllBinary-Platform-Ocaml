@@ -81,10 +81,10 @@ class inputAutomationModuleBundleActivator () =
             if ((Obj.magic !inputAutomationConfigurationModuleChangeListener) != (Obj.magic 0)) then begin
                 for index = 0 to (Array.length (self#getInputAutomationModuleInterface ())) - 1 do
                     let inputAutomationConfigurationModuleChangeEvent : InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent ref = ref (((InputAutomationConfigurationUtil.getChangeEvent ((self#getInputAutomationModuleInterface ()).(index))) :> InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent)) in ();
-                    ignore ((Obj.magic !inputAutomationConfigurationModuleChangeListener)#onAdd (!inputAutomationConfigurationModuleChangeEvent))
+                    ignore ((Obj.magic (!inputAutomationConfigurationModuleChangeListener))#onAdd (!inputAutomationConfigurationModuleChangeEvent))
                 done
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "addModules"))
         end)
         end [@@warning "-20"]
@@ -106,10 +106,10 @@ class inputAutomationModuleBundleActivator () =
             if ((Obj.magic !inputAutomationConfigurationModuleChangeListener) != (Obj.magic 0)) then begin
                 for index = 0 to (Array.length (self#getInputAutomationModuleInterface ())) - 1 do
                     let inputAutomationConfigurationModuleChangeEvent : InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent ref = ref (((InputAutomationConfigurationUtil.getChangeEvent ((self#getInputAutomationModuleInterface ()).(index))) :> InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent)) in ();
-                    ignore ((Obj.magic !inputAutomationConfigurationModuleChangeListener)#onRemove (!inputAutomationConfigurationModuleChangeEvent))
+                    ignore ((Obj.magic (!inputAutomationConfigurationModuleChangeListener))#onRemove (!inputAutomationConfigurationModuleChangeEvent))
                 done
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "removeModules"))
         end)
         end [@@warning "-20"]

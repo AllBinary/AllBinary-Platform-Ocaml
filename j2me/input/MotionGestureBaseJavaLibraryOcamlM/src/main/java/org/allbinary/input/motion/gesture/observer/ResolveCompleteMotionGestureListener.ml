@@ -39,12 +39,12 @@ class resolveCompleteMotionGestureListener () =
         let list = Obj.repr list in
         begin
         let configuration : MotionGestureConfiguration.motionGestureConfiguration ref = ref (((MotionGestureConfigurationFactory.getInstance ()) :> MotionGestureConfiguration.motionGestureConfiguration)) in ();
-        let commandActionsList : BasicArrayList.basicArrayList ref = ref (((!configuration#getAssociateCommandActionsList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!commandActionsList#size ())) in ();
+        let commandActionsList : BasicArrayList.basicArrayList ref = ref ((((!configuration)#getAssociateCommandActionsList ()) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref (((!commandActionsList)#size ())) in ();
         (try for index = (!size - 1) downto 0 do
-            let association : MotionGestureToMotionGestureActionAssociation.motionGestureToMotionGestureActionAssociation ref = ref (((Obj.magic !commandActionsList#objectArray.(index)) :> MotionGestureToMotionGestureActionAssociation.motionGestureToMotionGestureActionAssociation)) in ();
-            if ((!association#isMotionGestureArrayEquals ((Obj.magic list))) = true) then begin
-                let completeMotionGestureInputEvent : Obj.t ref = ref ((Obj.repr (Obj.magic (!association#getCommandAction ())))) in ();
+            let association : MotionGestureToMotionGestureActionAssociation.motionGestureToMotionGestureActionAssociation ref = ref (((Obj.magic (!commandActionsList)#objectArray.(index)) :> MotionGestureToMotionGestureActionAssociation.motionGestureToMotionGestureActionAssociation)) in ();
+            if (((!association)#isMotionGestureArrayEquals ((Obj.magic list))) = true) then begin
+                let completeMotionGestureInputEvent : Obj.t ref = ref ((Obj.repr (Obj.magic ((!association)#getCommandAction ())))) in ();
                 ignore ((CompleteMotionGestureInputEventHandler.getInstance ())#fireEvent ((Obj.magic !completeMotionGestureInputEvent)));
                 raise Java_break
             end
@@ -56,7 +56,7 @@ class resolveCompleteMotionGestureListener () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF ("MotionGesture to CompleteMotionGesture Reciever", (Obj.magic self), !commonStrings#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF ("MotionGesture to CompleteMotionGesture Reciever", (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
         ignore ((CompleteMotionGestureInputEventHandler.getInstance ())#addListener ((new GameKeyFromMotionGestureEventListener.gameKeyFromMotionGestureEventListener ())))
       end
   end [@@warning "-20"]

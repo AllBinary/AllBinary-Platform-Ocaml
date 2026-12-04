@@ -51,10 +51,10 @@ class newWorkFlowFactory () =
             !params.(1) <- (Obj.repr ((Obj.magic (Obj.magic pageContext))));
             let anyType : Obj.t ref = ref ((Obj.repr ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !className, !classes, !params)))) in ();
             (Obj.magic ((Obj.magic (new WorkFlowWrapper.workFlowWrapper ((Obj.repr (!anyType)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getInstance(HashMap)", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "getInstance(HashMap)", e))
             end;
             raise e
         end)
@@ -74,10 +74,10 @@ class newWorkFlowFactory () =
             !params.(1) <- (Obj.repr ((Obj.magic (Obj.magic pageContext))));
             let anyType : Obj.t ref = ref ((Obj.repr ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !className, !classes, !params)))) in ();
             (Obj.magic ((Obj.magic (new WorkFlowWrapper.workFlowWrapper ((Obj.repr (!anyType)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "getInstance(HashMap)", e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "getInstance(HashMap)", e))
             end;
             raise e
         end)
@@ -90,16 +90,16 @@ class newWorkFlowFactory () =
         begin
         (try
             let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-            if ((className <> (Obj.magic 0)) && ((String.compare className (!stringUtil#eMPTY_STRING)) != 0)) then begin
+            if ((className <> (Obj.magic 0)) && ((String.compare className ((!stringUtil)#eMPTY_STRING)) != 0)) then begin
                 let anyType : Obj.t ref = ref ((Obj.repr ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), className, (Obj.magic 0), (Obj.magic 0))))) in ();
                 raise (Java_return (Obj.repr ((Obj.magic (new WorkFlowWrapper.workFlowWrapper ((Obj.repr (!anyType))))))))
             end else begin
                 raise (Failure ("No WorkFlow ClassName"))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)

@@ -94,14 +94,14 @@ class simpleFileUtil () =
             let outputStream2 : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             byteArray := (streamUtil#getByteArray ((Obj.magic inputStream), !outputStream2, byteArray1));
             ignore (streamUtil#close ((Obj.magic inputStream)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (streamUtil#close ((Obj.magic inputStream)));
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#aDD, e))
         end);
         if (!byteArray == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (!stringList)))
         end;
-        let size : int ref = ref ((Array.length !byteArray)) in ();
+        let size : int ref = ref ((Array.length (!byteArray))) in ();
         let index : int ref = ref (0) in ();
         let startIndex : int ref = ref (0) in ();
         let returnLine : int ref = ref (0) in ();
@@ -118,7 +118,7 @@ class simpleFileUtil () =
                 end
             end;
             let s : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (!byteArray, !startIndex, ((((!index + includeReturnLine) - !returnLine) - !startIndex))))))) in ();
-            ignore (!stringList#add (!s));
+            ignore ((!stringList)#add (!s));
             index := !index + 1
         done;
         (Obj.magic (!stringList))
@@ -131,9 +131,9 @@ class simpleFileUtil () =
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let size : int ref = ref ((Array.length stringArray)) in ();
         for index = 0 to !size - 1 do
-            ignore (!stringMaker#append (stringArray.(index)))
+            ignore ((!stringMaker)#append (stringArray.(index)))
         done;
-        (java_string_of (Obj.repr !stringMaker))
+        (java_string_of (Obj.repr (!stringMaker)))
         end
 
     initializer

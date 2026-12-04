@@ -61,12 +61,12 @@ class spriteSplitterUtil () =
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let generatedBufferedImageArray : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic imageProcessorInput)#getBufferedImageArray ()))) in ();
-        for index = 0 to (Array.length (Obj.magic !bufferedImageArray)) - 1 do
+        for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
             bufferedImage := Obj.repr ((Obj.magic !bufferedImageArray).(index));
             ignore ((Obj.magic logUtil)#putF (spriteType, (Obj.magic self), commonStrings#rUN));
             if (spriteType = hORIZONTAL_SPRITE) then begin
-                let cellHeight : int ref = ref ((((Obj.magic !bufferedImage)#getHeight ()) / totalAnimations)) in ();
-                let cellWidth : int ref = ref ((((Obj.magic !bufferedImage)#getWidth ()) / totalFrames)) in ();
+                let cellHeight : int ref = ref ((((Obj.magic (!bufferedImage))#getHeight ()) / totalAnimations)) in ();
+                let cellWidth : int ref = ref ((((Obj.magic (!bufferedImage))#getWidth ()) / totalFrames)) in ();
                 let columns : int ref = ref (totalFrames) in ();
                 let rows : int ref = ref (totalAnimations) in ();
                 generatedBufferedImageArray := Obj.repr ((Array.make_matrix (!rows) (!columns) (Obj.magic 0)));
@@ -80,9 +80,9 @@ class spriteSplitterUtil () =
                     y := (!cellHeight * index2);
                     for index3 = 0 to !columns - 1 do
                         x := (!cellWidth * index3);
-                        (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic !bufferedImage)#getSubimage ((!x + widthReduction), (!y + heightReduction), (!cellWidth - ((widthReduction * 2))), (!cellHeight - ((heightReduction * 2)))));
+                        (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic (!bufferedImage))#getSubimage ((!x + widthReduction), (!y + heightReduction), (!cellWidth - ((widthReduction * 2))), (!cellHeight - ((heightReduction * 2)))));
                         if ((increaseWidth <> 0) || (increaseHeight <> 0)) then begin
-                            (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic !imageUtil)#createBufferedImageAllowTranslate ((Obj.magic !generatedBufferedImageArray).(index2).(index3), (!cellWidth + increaseWidth), (!cellHeight + increaseHeight), false, true))
+                            (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic (!imageUtil))#createBufferedImageAllowTranslate ((Obj.magic !generatedBufferedImageArray).(index2).(index3), (!cellWidth + increaseWidth), (!cellHeight + increaseHeight), false, true))
                         end;
                         nameEnding := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#appendint (index2))#append (commonSeps#uNDERSCORE))#appendint (index3))));
                         ignore ((Obj.magic visitor)#visit ((Obj.magic !generatedBufferedImageArray).(index2).(index3), !nameEnding, index))
@@ -90,10 +90,10 @@ class spriteSplitterUtil () =
                 done;
                 ignore ((Obj.magic logUtil)#putF ("Processing Rows from Cells", (Obj.magic self), commonStrings#rUN));
                 let imageUnifierProperties : ImageUnifierProperties.imageUnifierProperties ref = ref (((new ImageUnifierProperties.imageUnifierProperties ()) :> ImageUnifierProperties.imageUnifierProperties)) in ();
-                ignore (!imageUnifierProperties#setRows ((1)));
-                ignore (!imageUnifierProperties#setColumns ((!columns)));
+                ignore ((!imageUnifierProperties)#setRows ((1)));
+                ignore ((!imageUnifierProperties)#setColumns ((!columns)));
                 let imageUnifierCell : ImageUnifierCell.imageUnifierCell ref = ref (((new ImageUnifierCell.imageUnifierCell (((!cellWidth - ((2 * widthReduction)))), ((!cellHeight - ((2 * heightReduction)))))) :> ImageUnifierCell.imageUnifierCell)) in ();
-                ignore (!imageUnifierProperties#setImageUnifierCell (!imageUnifierCell));
+                ignore ((!imageUnifierProperties)#setImageUnifierCell (!imageUnifierCell));
                 for index2 = 0 to !rows - 1 do
                     y := (!cellHeight * index2);
                     let tempBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (!columns) (Obj.magic 0)))) in ();
@@ -108,8 +108,8 @@ class spriteSplitterUtil () =
                 ()
             end else if (spriteType = dIRECTIONAL_ANIMATIONS) then begin
                 let totalFrames2 : int ref = ref (4) in ();
-                let cellHeight : int ref = ref ((((Obj.magic !bufferedImage)#getHeight ()) / !totalFrames2)) in ();
-                let cellWidth : int ref = ref ((((Obj.magic !bufferedImage)#getWidth ()) / totalAnimations)) in ();
+                let cellHeight : int ref = ref ((((Obj.magic (!bufferedImage))#getHeight ()) / !totalFrames2)) in ();
+                let cellWidth : int ref = ref ((((Obj.magic (!bufferedImage))#getWidth ()) / totalAnimations)) in ();
                 let columns : int ref = ref (totalAnimations) in ();
                 let rows : int ref = ref (!totalFrames2) in ();
                 generatedBufferedImageArray := Obj.repr ((Array.make_matrix (!rows) (!columns) (Obj.magic 0)));
@@ -121,7 +121,7 @@ class spriteSplitterUtil () =
                     y := (!cellHeight * index2);
                     for index3 = 0 to !columns - 1 do
                         x := (!cellWidth * index3);
-                        (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic !bufferedImage)#getSubimage ((!x + widthReduction), (!y + heightReduction), (!cellWidth - ((widthReduction * 2))), (!cellHeight - ((heightReduction * 2)))));
+                        (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic (!bufferedImage))#getSubimage ((!x + widthReduction), (!y + heightReduction), (!cellWidth - ((widthReduction * 2))), (!cellHeight - ((heightReduction * 2)))));
                         if ((increaseWidth <> 0) || (increaseHeight <> 0)) then begin
                             (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImageAllowTranslate ((Obj.magic !generatedBufferedImageArray).(index2).(index3), (!cellWidth + increaseWidth), (!cellHeight + increaseHeight), false, true))
                         end;
@@ -130,10 +130,10 @@ class spriteSplitterUtil () =
                     done
                 done;
                 let imageUnifierProperties : ImageUnifierProperties.imageUnifierProperties ref = ref (((new ImageUnifierProperties.imageUnifierProperties ()) :> ImageUnifierProperties.imageUnifierProperties)) in ();
-                ignore (!imageUnifierProperties#setRows ((1)));
-                ignore (!imageUnifierProperties#setColumns ((!columns)));
+                ignore ((!imageUnifierProperties)#setRows ((1)));
+                ignore ((!imageUnifierProperties)#setColumns ((!columns)));
                 let imageUnifierCell : ImageUnifierCell.imageUnifierCell ref = ref (((new ImageUnifierCell.imageUnifierCell ((((!cellWidth - ((2 * widthReduction)))) + increaseWidth), (((!cellHeight - ((2 * heightReduction))) + increaseHeight)))) :> ImageUnifierCell.imageUnifierCell)) in ();
-                ignore (!imageUnifierProperties#setImageUnifierCell (!imageUnifierCell));
+                ignore ((!imageUnifierProperties)#setImageUnifierCell (!imageUnifierCell));
                 ignore ((Obj.magic logUtil)#putF ("Processing Rows from Cells for each Direction", (Obj.magic self), commonStrings#rUN));
                 for index2 = 0 to !rows - 1 do
                     y := (!cellHeight * index2);

@@ -62,8 +62,8 @@ class inputRobot (graphicsDevice) =
         let rectangle = Obj.repr rectangle in
         begin
         let point : Obj.t ref = ref ((Obj.repr (PointHelper.getCenterPoint ((Obj.magic rectangle))))) in ();
-        ignore ((Obj.magic robot)#mouseMove (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
-        let message : string ref = ref ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint ((java_to_int (Obj.repr ((Obj.magic !point)#x)))))#append (" y: "))#appendint ((java_to_int (Obj.repr ((Obj.magic !point)#y)))))#append (" in the middle of: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic rectangle)))))))) in ();
+        ignore ((Obj.magic robot)#mouseMove (((Obj.magic (!point))#x + x), ((Obj.magic (!point))#y + y)));
+        let message : string ref = ref ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint ((java_to_int (Obj.repr ((Obj.magic (!point))#x)))))#append (" y: "))#appendint ((java_to_int (Obj.repr ((Obj.magic (!point))#y)))))#append (" in the middle of: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic rectangle)))))))) in ();
         ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "moveMouseToTarget"))
         end [@@warning "-20"]
 
@@ -71,8 +71,8 @@ class inputRobot (graphicsDevice) =
         let rectangle = Obj.repr rectangle in
         begin
         let point : Obj.t ref = ref ((Obj.repr (PointHelper.getCenterPoint ((Obj.magic rectangle))))) in ();
-        ignore ((Obj.magic robot)#mouseMove (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
-        let message : string ref = ref ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint ((java_to_int (Obj.repr ((Obj.magic !point)#x)))))#append (" y: "))#appendint ((java_to_int (Obj.repr ((Obj.magic !point)#y)))))#append (" in the middle of: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic rectangle)))))))) in ();
+        ignore ((Obj.magic robot)#mouseMove (((Obj.magic (!point))#x + x), ((Obj.magic (!point))#y + y)));
+        let message : string ref = ref ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Moved Mouse To: x: "))#appendint ((java_to_int (Obj.repr ((Obj.magic (!point))#x)))))#append (" y: "))#appendint ((java_to_int (Obj.repr ((Obj.magic (!point))#y)))))#append (" in the middle of: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic rectangle)))))))) in ();
         ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "moveMouseToTarget"))
         end [@@warning "-20"]
     

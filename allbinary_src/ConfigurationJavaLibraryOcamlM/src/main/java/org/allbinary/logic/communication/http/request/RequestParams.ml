@@ -30,6 +30,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
+let jskip_requestParams : bool ref = ref false
 class requestParams () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -72,21 +73,21 @@ class requestParams () =
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((RequestData.get_rEQUEST ()))))) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let keys : Obj.t ref = ref ((Obj.repr ((Obj.magic map)#keySet ()))) in ();
-            let keyArray : Obj.t array ref = ref (((Obj.magic !keys)#toArray ())) in ();
-            let size : int ref = ref ((Array.length !keyArray)) in ();
+            let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
+            let size : int ref = ref ((Array.length (!keyArray))) in ();
             for i = 0 to !size - 1 do
                 let key : string ref = ref ((Obj.magic !keyArray.(i))) in ();
                 let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
-                ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                ignore (!stringBuffer#append (kEY));
-                ignore (!stringBuffer#append (!key));
-                ignore (!stringBuffer#append (vALUE));
-                ignore (!stringBuffer#append (!values.(0)));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "toXmlNode(document)"));
-                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j4_Document_String_String_String ((Obj.magic document), (RequestData.get_pARAMETER ()), (Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))))
+                ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                ignore ((!stringBuffer)#append (kEY));
+                ignore ((!stringBuffer)#append (!key));
+                ignore ((!stringBuffer)#append (vALUE));
+                ignore ((!stringBuffer)#append (!values.(0)));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "toXmlNode(document)"));
+                ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j4_Document_String_String_String ((Obj.magic document), (RequestData.get_pARAMETER ()), (Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))))
             done;
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlNode(document)", e));
             (Obj.magic ((Obj.magic 0)))
         end)
@@ -97,35 +98,48 @@ class requestParams () =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let keys : Obj.t ref = ref ((Obj.repr ((Obj.magic map)#keySet ()))) in ();
-        let keyArray : Obj.t array ref = ref (((Obj.magic !keys)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !keyArray)) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         for i = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(i))) in ();
             let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
-            ignore (!hashMap#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))
+            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))
         done;
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        ignore (!stringBuffer#append ("RequestParams: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic map)))));
-        ignore (!stringBuffer#append ("\ntoHashMap: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr !hashMap))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "toHashMap()"));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        ignore ((!stringBuffer)#append ("RequestParams: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic map)))));
+        ignore ((!stringBuffer)#append ("\ntoHashMap: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!hashMap)))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end
 
     initializer
       begin
+        let jskip = !jskip_requestParams in jskip_requestParams := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         kEY <- "Key: ";
         vALUE <- " Value: ";
         ();
+        if not jskip then begin ();
         ignore ((Obj.magic logUtil)#putF ("New RequestParams Size: 0", (Obj.magic self), commonStrings#cONSTRUCTOR))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_requestParams_1_HttpServletRequest (jself : Obj.t) (request) : unit =
+  let self : requestParams = Obj.magic jself in
+        self#set_map ((request#getParameterMap ()));
+        ignore ((Obj.magic self#logUtil)#putF (("RequestParams Size: " ^ java_string_of (Obj.repr ((((self#getMap ())#keySet ())#size ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+  ignore self [@@warning "-26-27-32"]
+let jinit_requestParams_1_PageContext (jself : Obj.t) (pageContext) : unit =
+  let self : requestParams = Obj.magic jself in
+        self#set_map (((pageContext#getRequest ())#getParameterMap ()));
+        ignore ((Obj.magic self#logUtil)#putF (("Request Params Size: " ^ java_string_of (Obj.repr ((((self#getMap ())#keySet ())#size ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "RequestParams" (fun arguments -> Obj.repr (new requestParams (Obj.obj arguments)))
 let new_requestParams_1_HttpServletRequest (request) =
   let self = new requestParams () in

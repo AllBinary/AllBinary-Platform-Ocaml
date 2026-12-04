@@ -86,7 +86,7 @@ class selectionHudPaintable () =
         begin
         let commonButtons : CommonButtons.commonButtons ref = ref (((CommonButtons.getInstance ()) :> CommonButtons.commonButtons)) in ();
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        (self#setHeight ((!commonButtons#sTANDARD_BUTTON_SIZE + ((Obj.magic !font)#getHeight ()))));
+        (self#setHeight (((!commonButtons)#sTANDARD_BUTTON_SIZE + ((Obj.magic (!font))#getHeight ()))));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     
@@ -96,10 +96,10 @@ class selectionHudPaintable () =
         let commonButtons : CommonButtons.commonButtons ref = ref (((CommonButtons.getInstance ()) :> CommonButtons.commonButtons)) in ();
         let touchButtonLocationHelper : TouchButtonLocationHelper.touchButtonLocationHelper ref = ref (((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper)) in ();
         let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-        x <- (!commonButtons#sTANDARD_BUTTON_SIZE + (!touchButtonLocationHelper#getColumnsRemainderHalf ()));
+        x <- ((!commonButtons)#sTANDARD_BUTTON_SIZE + ((!touchButtonLocationHelper)#getColumnsRemainderHalf ()));
         textX <- ((self#getX ()) + 4);
-        width <- ((!displayInfoSingleton#getLastWidth ()) - ((self#getX ()) * 2));
-        imageX <- (((self#getWidth ()) + (!touchButtonLocationHelper#getColumnsRemainderHalf ())) - 10);
+        width <- (((!displayInfoSingleton)#getLastWidth ()) - ((self#getX ()) * 2));
+        imageX <- (((self#getWidth ()) + ((!touchButtonLocationHelper)#getColumnsRemainderHalf ())) - 10);
         myFontProcessor <- updateMyFontProcessor
         end [@@warning "-7"]
     

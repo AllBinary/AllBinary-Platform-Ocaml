@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class storeFrontStatisticsComponent ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class storeFrontStatisticsComponent ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface) as super
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -54,7 +54,7 @@ class storeFrontStatisticsComponent ((transformInfoInterface : TransformInfoInte
         (try
             (self#addDomNodeInterfaces ());
             (super#view ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
@@ -69,7 +69,7 @@ class storeFrontStatisticsComponent ((transformInfoInterface : TransformInfoInte
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        newStoreFrontInterface <- (Obj.magic (StoreFrontFactory.getInstance ((transformInfoInterface#getStoreName ()))));
+        newStoreFrontInterface <- (Obj.magic (StoreFrontFactory.getInstance ((transformInfoInterface_arg#getStoreName ()))));
         domNodeInterface <- ((new RealTimeStoreFrontStatisticsView.realTimeStoreFrontStatisticsView (((new RealTimeStoreFrontStatistics.realTimeStoreFrontStatistics (newStoreFrontInterface)) : RealTimeStoreFrontStatistics.realTimeStoreFrontStatistics :> StoreFrontStatisticsInterface.storeFrontStatisticsInterface), ((self#getWeblisketSession ())#getRole ()))) :> DomNodeInterface.domNodeInterface)
       end
   end [@@warning "-20"]

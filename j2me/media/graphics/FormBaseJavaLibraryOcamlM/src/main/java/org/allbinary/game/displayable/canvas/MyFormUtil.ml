@@ -49,14 +49,14 @@ class myFormUtil () =
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        let isOpenGL : bool ref = ref ((!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) in ();
+        let isOpenGL : bool ref = ref (((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) in ();
         let tOTAL_CHAR_WIDTH : int ref = ref ((if (((Obj.magic (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ())))#isJOGL ()) && !isOpenGL) then 2 else 3)) in ();
         let width : int ref = ref ((MyFontProcessor.defaultStringWidth ((Obj.magic !font), !tOTAL_CHAR_WIDTH))) in ();
         let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
-        if ((!displayInfo#getLastHeight ()) < 320) then begin
-            popupMenuRectangle <- (new Rectangle.rectangle ((!pointFactory#createXY (0, 25)), !width, (((((Obj.magic !font)#getHeight ()) * 4)) + 2)))
+        if (((!displayInfo)#getLastHeight ()) < 320) then begin
+            popupMenuRectangle <- (new Rectangle.rectangle (((!pointFactory)#createXY (0, 25)), !width, (((((Obj.magic (!font))#getHeight ()) * 4)) + 2)))
         end else begin
-            popupMenuRectangle <- (new Rectangle.rectangle ((!pointFactory#createXY (0, ((!displayInfo#getLastHalfHeight ()) - 70))), !width, ((((Obj.magic !font)#getHeight ()) * 5))))
+            popupMenuRectangle <- (new Rectangle.rectangle (((!pointFactory)#createXY (0, (((!displayInfo)#getLastHalfHeight ()) - 70))), !width, ((((Obj.magic (!font))#getHeight ()) * 5))))
         end
         end [@@warning "-20"]
     

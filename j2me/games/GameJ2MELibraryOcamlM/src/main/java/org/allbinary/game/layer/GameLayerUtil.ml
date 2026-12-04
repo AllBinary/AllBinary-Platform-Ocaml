@@ -51,7 +51,7 @@ let isOnScreen : 'any1. 'any1 -> bool = fun (layer) ->
         begin
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let viewPosition : ViewPositionBase.viewPositionBase ref = ref ((((Obj.magic layer)#getViewPosition ()) :> ViewPositionBase.viewPositionBase)) in ();
-        (isInside ((!viewPosition#getX ()), (!viewPosition#getY ()), (!viewPosition#getX2 ()), (!viewPosition#getY2 ()), 0, 0, (!displayInfo#getLastWidth ()), (!displayInfo#getLastHeight ())))
+        (isInside (((!viewPosition)#getX ()), ((!viewPosition)#getY ()), ((!viewPosition)#getX2 ()), ((!viewPosition)#getY2 ()), 0, 0, ((!displayInfo)#getLastWidth ()), ((!displayInfo)#getLastHeight ())))
         end [@@warning "-20"]
 let () = java_register_static "GameLayerUtil.isOnScreen" (fun arguments -> Obj.repr (isOnScreen (Obj.obj arguments)))
 

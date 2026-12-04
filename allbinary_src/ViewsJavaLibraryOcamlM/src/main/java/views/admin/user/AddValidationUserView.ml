@@ -31,9 +31,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 (* import views.ValidationOnlyTempUtil *)
 
-class addValidationUserView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class addValidationUserView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpContextView.httpContextView (transformInfoInterface) as super
+    inherit HttpContextView.httpContextView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -57,7 +57,7 @@ class addValidationUserView ((transformInfoInterface : TransformInfoInterface.tr
                 raise (Java_return (Obj.repr (false)))
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -75,13 +75,13 @@ class addValidationUserView ((transformInfoInterface : TransformInfoInterface.tr
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("User already exists", (Obj.magic self), "validationInfo()"))
                 end;
-                ignore (!stringBuffer#append ("The User Name you selected is already in use.<br/>  Please select another User Name.<br />"))
+                ignore ((!stringBuffer)#append ("The User Name you selected is already in use.<br/>  Please select another User Name.<br />"))
             end;
             if ((Obj.repr (user#isValid ())) == (Obj.repr false)) then begin
-                ignore (!stringBuffer#append ((user#validationInfo ())))
+                ignore ((!stringBuffer)#append ((user#validationInfo ())))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -119,7 +119,7 @@ class addValidationUserView ((transformInfoInterface : TransformInfoInterface.tr
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        user <- (NewUserFactory.getInstance_j1 (transformInfoInterface))
+        user <- (NewUserFactory.getInstance_j1 (transformInfoInterface_arg))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AddValidationUserView" (fun arguments -> Obj.repr (new addValidationUserView (Obj.obj arguments)))

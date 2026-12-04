@@ -33,7 +33,7 @@ class pointsLayerCircularStaticPool ((allbinaryLayerFactoryInterface : AllBinary
         begin
         let pointsLayer : PointsLayer.pointsLayer ref = ref (((Obj.magic (self#getNextInstance ())) :> PointsLayer.pointsLayer)) in ();
         let scoreableInterface : ScoreableInterface.scoreableInterface ref = ref (((Obj.magic (Obj.magic sourceLayerInterface)) :> ScoreableInterface.scoreableInterface)) in ();
-        ignore (!pointsLayer#visit (!scoreableInterface))
+        ignore ((!pointsLayer)#visit (!scoreableInterface))
         end [@@warning "-7-20"]
 
     initializer

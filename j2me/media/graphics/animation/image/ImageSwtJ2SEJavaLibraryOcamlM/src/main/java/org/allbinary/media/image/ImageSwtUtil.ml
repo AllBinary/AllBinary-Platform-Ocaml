@@ -17,7 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
-(* import org.eclipse.swt.graphics.Color *)
+(* import org.eclipse.swt.graphics.EclipseColor *)
 (* import org.eclipse.swt.graphics.RGB *)
 (* import org.microemu.app.BareMain *)
 

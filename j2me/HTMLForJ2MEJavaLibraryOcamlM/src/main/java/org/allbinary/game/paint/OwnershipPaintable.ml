@@ -63,8 +63,8 @@ class ownershipPaintable () =
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        cOPYRIGHT_Y <- (2 * ((Obj.magic !font)#getHeight ()));
-        beginWidth <- ((((Obj.magic !font)#stringWidth (cOPYRIGHT)) asr 1));
+        cOPYRIGHT_Y <- (2 * ((Obj.magic (!font))#getHeight ()));
+        beginWidth <- ((((Obj.magic (!font))#stringWidth (cOPYRIGHT)) asr 1));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     

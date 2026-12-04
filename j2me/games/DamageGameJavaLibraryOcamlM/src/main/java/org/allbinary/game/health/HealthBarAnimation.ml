@@ -48,17 +48,17 @@ class healthBarAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (loc
         x2 <- newX2;
         let quarter : int ref = ref ((((allbinaryLayer#getWidth ()) asr 2))) in ();
         if (x2 > (!quarter * 3)) then begin
-            (self#set_basicColor) (basicColorFactory#gREEN);
-            (self#set_colorP) ((java_int_value (Obj.repr (self#basicColor))))
+            (self#set_basicColor) (Obj.magic (basicColorFactory#gREEN));
+            (self#set_colorP) (((self#basicColor)#intValue ()))
         end else if (x2 > (!quarter * 2)) then begin
-            (self#set_basicColor) (basicColorFactory#yELLOW);
-            (self#set_colorP) ((java_int_value (Obj.repr (self#basicColor))))
+            (self#set_basicColor) (Obj.magic (basicColorFactory#yELLOW));
+            (self#set_colorP) (((self#basicColor)#intValue ()))
         end else if (x2 > !quarter) then begin
-            (self#set_basicColor) (basicColorFactory#oRANGE);
-            (self#set_colorP) ((java_int_value (Obj.repr (self#basicColor))))
+            (self#set_basicColor) (Obj.magic (basicColorFactory#oRANGE));
+            (self#set_colorP) (((self#basicColor)#intValue ()))
         end else begin
-            (self#set_basicColor) (basicColorFactory#rED);
-            (self#set_colorP) ((java_int_value (Obj.repr (self#basicColor))))
+            (self#set_basicColor) (Obj.magic (basicColorFactory#rED));
+            (self#set_colorP) (((self#basicColor)#intValue ()))
         end
         end [@@warning "-7"]
     
@@ -67,9 +67,9 @@ class healthBarAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (loc
         try
         begin
         let basicHudFactory : BasicHudFactory.basicHudFactory ref = ref (((BasicHudFactory.getInstance ()) :> BasicHudFactory.basicHudFactory)) in ();
-        if (location = !basicHudFactory#tOPLEFT) then begin
+        if (location = (!basicHudFactory)#tOPLEFT) then begin
             raise (Java_return (Obj.repr ((((allbinaryLayer#getViewPosition ())#getY ()) - 4))))
-        end else if (location = !basicHudFactory#bOTTOMLEFT) then begin
+        end else if (location = (!basicHudFactory)#bOTTOMLEFT) then begin
             raise (Java_return (Obj.repr ((((allbinaryLayer#getViewPosition ())#getY2 ()) + 4))))
         end;
         (- 1)
@@ -87,7 +87,7 @@ class healthBarAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (loc
         allbinaryLayer <- layerInterface;
         location <- location_arg;
         let basicHudFactory : BasicHudFactory.basicHudFactory ref = ref (((BasicHudFactory.getInstance ()) :> BasicHudFactory.basicHudFactory)) in ();
-        if ((location <> !basicHudFactory#tOPLEFT) && (location <> !basicHudFactory#bOTTOMLEFT)) then begin
+        if ((location <> (!basicHudFactory)#tOPLEFT) && (location <> (!basicHudFactory)#bOTTOMLEFT)) then begin
             raise (Failure ("Location Not Valid"))
         end;
         if ((layerInterface#getWidth ()) > 40) then begin

@@ -88,13 +88,13 @@ class baseChangedGameFeatureListener () =
         begin
         let isChanged : bool ref = ref ((list#contains ((Obj.magic gameFeature)))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("GameFeature: "));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((Obj.magic gameFeature)))));
-        ignore (!stringBuffer#append (" isFeature: "));
-        ignore (!stringBuffer#appendboolean (((Obj.magic (java_call_static "Features.getInstance" (Obj.repr ())))#isFeature ((Obj.magic gameFeature)))));
-        ignore (!stringBuffer#append (" isChanged: "));
-        ignore (!stringBuffer#appendboolean (!isChanged));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "isChanged"));
+        ignore ((!stringBuffer)#append ("GameFeature: "));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((Obj.magic gameFeature)))));
+        ignore ((!stringBuffer)#append (" isFeature: "));
+        ignore ((!stringBuffer)#appendboolean (((Obj.magic (java_call_static "Features.getInstance" (Obj.repr ())))#isFeature ((Obj.magic gameFeature)))));
+        ignore ((!stringBuffer)#append (" isChanged: "));
+        ignore ((!stringBuffer)#appendboolean (!isChanged));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "isChanged"));
         !isChanged
         end [@@warning "-20"]
     

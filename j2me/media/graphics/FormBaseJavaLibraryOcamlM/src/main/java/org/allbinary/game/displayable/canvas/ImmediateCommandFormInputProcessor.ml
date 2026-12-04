@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.TimeDelayHelper *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class immediateCommandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList), (playerInputId : int), gameCommandCanvas_arg, (form : ScrollSelectionForm.scrollSelectionForm)) =
+class immediateCommandFormInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (playerInputId_arg : int), gameCommandCanvas_arg, (form_arg : ScrollSelectionForm.scrollSelectionForm)) =
   object (self)
-    inherit CommandFormInputProcessor.commandFormInputProcessor (gameKeyEventList, playerInputId, gameCommandCanvas_arg, form) as super
+    inherit CommandFormInputProcessor.commandFormInputProcessor (gameKeyEventList_arg, playerInputId_arg, gameCommandCanvas_arg, form_arg) as super
     val mutable timeHelper : TimeDelayHelper.timeDelayHelper = (Obj.magic 0)
     method timeHelper = timeHelper
     method set_timeHelper value' = timeHelper <- value'
@@ -44,7 +44,7 @@ class immediateCommandFormInputProcessor ((gameKeyEventList : BasicArrayList.bas
                 ignore (self#processInputList ());
                 ignore ((Obj.magic gameCommandCanvas)#repaintBehavior#onChangeRepaint ((self#getCanvas ())))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#oN_PRESS_GAME_KEY, e))
         end)
         end [@@warning "-7-20"]
@@ -59,7 +59,7 @@ class immediateCommandFormInputProcessor ((gameKeyEventList : BasicArrayList.bas
                 ignore (self#processInputList ());
                 ignore ((Obj.magic gameCommandCanvas)#repaintBehavior#onChangeRepaint ((self#getCanvas ())))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#oN_DOWN_GAME_KEY, e))
         end)
         end [@@warning "-7-20"]
@@ -74,7 +74,7 @@ class immediateCommandFormInputProcessor ((gameKeyEventList : BasicArrayList.bas
                 ignore (self#processInputList ());
                 ignore ((Obj.magic gameCommandCanvas)#repaintBehavior#onChangeRepaint ((self#getCanvas ())))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#oN_UP_GAME_KEY, e))
         end)
         end [@@warning "-7-20"]
@@ -89,7 +89,7 @@ class immediateCommandFormInputProcessor ((gameKeyEventList : BasicArrayList.bas
                 ignore (self#processInputList ());
                 ignore ((Obj.magic gameCommandCanvas)#repaintBehavior#onChangeRepaint ((self#getCanvas ())))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "onMotionGestureEvent", e))
         end)
         end [@@warning "-7-20"]

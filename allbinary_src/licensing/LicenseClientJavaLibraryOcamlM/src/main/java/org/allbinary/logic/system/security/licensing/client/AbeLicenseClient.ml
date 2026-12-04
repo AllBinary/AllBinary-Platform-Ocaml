@@ -47,28 +47,28 @@ class abeLicenseClient () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#gET));
             let xmlRpcAbeLicenseClient : XmlRpcAbeClient.xmlRpcAbeClient ref = ref (((new XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient ((Obj.magic abeClientInformation))) :> XmlRpcAbeClient.xmlRpcAbeClient)) in ();
-            let abeLicenseInterface : AbeLicenseInterface.abeLicenseInterface ref = ref (((Obj.magic (!xmlRpcAbeLicenseClient#get ((Obj.magic 0)))) :> AbeLicenseInterface.abeLicenseInterface)) in ();
-            let licenseId : string ref = ref ((!abeLicenseInterface#getLicenseId ())) in ();
-            let servers : BasicArrayList.basicArrayList ref = ref (((!abeLicenseInterface#getServers ()) :> BasicArrayList.basicArrayList)) in ();
+            let abeLicenseInterface : AbeLicenseInterface.abeLicenseInterface ref = ref (((Obj.magic ((!xmlRpcAbeLicenseClient)#get ((Obj.magic 0)))) :> AbeLicenseInterface.abeLicenseInterface)) in ();
+            let licenseId : string ref = ref (((!abeLicenseInterface)#getLicenseId ())) in ();
+            let servers : BasicArrayList.basicArrayList ref = ref ((((!abeLicenseInterface)#getServers ()) :> BasicArrayList.basicArrayList)) in ();
             let isNewLicenseId : bool ref = ref (false) in ();
             let isBetterServerList : bool ref = ref (false) in ();
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if ((!stringValidationUtil#isEmpty (((Obj.magic abeClientInformation)#getLicenseId ()))) && (not ((Obj.magic abeClientInformation)#isSameId (!licenseId)))) then begin
+            if (((!stringValidationUtil)#isEmpty (((Obj.magic abeClientInformation)#getLicenseId ()))) && (not ((Obj.magic abeClientInformation)#isSameId (!licenseId)))) then begin
                 isNewLicenseId := true
             end;
-            if (((!servers#size ()) >= mINSERVERS) && ((Obj.magic abeClientInformation)#isLargerOrDifferentServerList (!servers))) then begin
+            if ((((!servers)#size ()) >= mINSERVERS) && ((Obj.magic abeClientInformation)#isLargerOrDifferentServerList (!servers))) then begin
                 isBetterServerList := true
             end;
             if (!isBetterServerList || !isNewLicenseId) then begin
                 let initInfo : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#read ()))) in ();
-                ignore ((Obj.magic !initInfo)#setLicenseId (!licenseId));
-                ignore ((Obj.magic !initInfo)#setServerList (!servers));
+                ignore ((Obj.magic (!initInfo))#setLicenseId (!licenseId));
+                ignore ((Obj.magic (!initInfo))#setServerList (!servers));
                 ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#write ((Obj.magic !initInfo)));
                 ignore ((Obj.magic abeClientInformation)#init ())
             end;
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#gET));
             (Obj.magic (!abeLicenseInterface))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end [@@warning "-20"]

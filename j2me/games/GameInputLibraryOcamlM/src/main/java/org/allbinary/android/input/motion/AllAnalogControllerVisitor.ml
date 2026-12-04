@@ -33,8 +33,8 @@ class allAnalogControllerVisitor () =
         begin
         let analogLocationInputList : BasicArrayList.basicArrayList ref = ref ((((AnalogLocationInputFactory.getInstance ())#getList ()) :> BasicArrayList.basicArrayList)) in ();
         let analogLocationInput : AnalogLocationInput.analogLocationInput ref = ref (((Obj.magic 0) :> AnalogLocationInput.analogLocationInput)) in ();
-        for index = ((!analogLocationInputList#size ()) - 1) downto 0 do
-            analogLocationInput := (Obj.magic (!analogLocationInputList#get (index)));
+        for index = (((!analogLocationInputList)#size ()) - 1) downto 0 do
+            analogLocationInput := (Obj.magic ((!analogLocationInputList)#get (index)));
             ignore ((Obj.magic analogLocationInputProcessor)#process ((Obj.magic allbinaryLayerManager), !analogLocationInput))
         done
         end [@@warning "-7-20"]

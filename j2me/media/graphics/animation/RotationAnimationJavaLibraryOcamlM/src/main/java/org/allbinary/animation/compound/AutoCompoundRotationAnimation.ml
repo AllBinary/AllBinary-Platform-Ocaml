@@ -204,7 +204,7 @@ class autoCompoundRotationAnimation ((animationInterfaceArray_arg : RotationAnim
         ();
         (* super(...) is the inherit clause *) ();
         animationInterfaceArray <- animationInterfaceArray_arg;
-        (self#set_circularIndexUtil) ((CircularIndexUtil.createInstance ((Array.length animationInterfaceArray))))
+        (self#set_circularIndexUtil) (Obj.magic ((CircularIndexUtil.createInstance ((Array.length animationInterfaceArray)))))
       end
   end
 let () = java_register_constructor "AutoCompoundRotationAnimation" (fun arguments -> Obj.repr (new autoCompoundRotationAnimation (Obj.obj arguments)))

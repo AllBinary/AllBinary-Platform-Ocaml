@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.AnimationBehavior *)
 (* import org.allbinary.graphics.Anchor *)
 
-class topToBottomImageAnimation (image, (sequenceArray : int array), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class topToBottomImageAnimation (image_arg, (sequenceArray_arg : int array), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit ImageSegmentAnimation.imageSegmentAnimation (image, sequenceArray, animationBehavior) as super
+    inherit ImageSegmentAnimation.imageSegmentAnimation (image_arg, sequenceArray_arg, animationBehavior) as super
     val mutable currentHeight : int = 0
     method currentHeight = currentHeight
     method set_currentHeight value' = currentHeight <- value'

@@ -101,7 +101,7 @@ let () = java_register_constructor "IndexedBasicArrayListCache" (fun arguments -
 let createCache : 'return. int -> 'return = fun ((size_arg : int)) ->
         begin
         let indexedBasicArrayListCache : Obj.t ref = ref ((Obj.repr (new indexedBasicArrayListCache ()))) in ();
-        ignore ((Obj.magic !indexedBasicArrayListCache)#init (size_arg));
+        ignore ((Obj.magic (!indexedBasicArrayListCache))#init (size_arg));
         (Obj.magic ((Obj.magic !indexedBasicArrayListCache)))
         end
 let () = java_register_static "IndexedBasicArrayListCache.createCache" (fun arguments -> Obj.repr (createCache (Obj.obj arguments)))

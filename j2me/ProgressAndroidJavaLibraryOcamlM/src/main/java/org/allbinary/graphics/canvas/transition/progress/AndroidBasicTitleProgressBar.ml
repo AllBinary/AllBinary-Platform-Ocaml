@@ -60,9 +60,9 @@ let setBackgroundResource ((background_arg : int)) : unit =
         end
 
 let () = java_register_static "AndroidBasicTitleProgressBar.setBackgroundResource" (fun arguments -> Obj.repr (setBackgroundResource (Obj.obj arguments)))
-class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class androidBasicTitleProgressBar ((title_arg : string), (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit ProgressCanvas.progressCanvas (title, backgroundBasicColor, foregroundBasicColor) as super
+    inherit ProgressCanvas.progressCanvas (title_arg, backgroundBasicColor_arg, foregroundBasicColor) as super
     val mutable showTitleProgressBarRunnable : ARunnable.aRunnable = (Obj.magic 0)
     method showTitleProgressBarRunnable = showTitleProgressBarRunnable
     method set_showTitleProgressBarRunnable value' = showTitleProgressBarRunnable <- value'
@@ -101,7 +101,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
                 ignore (GameFeatureImageCacheFactory.init ());
                 image <- Obj.repr (((ImageCacheFactory.getInstance ())#getWithKey (rESOURCE)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#iNIT, e))
         end)
         end [@@warning "-7"]
@@ -120,7 +120,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
                 (self#loadProgressImages ())
             end;
             (self#updateCurrent ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#iNIT, e))
         end)
         end [@@warning "-7-20"]
@@ -134,7 +134,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
             end else if (!background <> 0) then begin
                 let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
                 let currentImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-                if (!displayInfo#isPortrait ()) then begin
+                if ((!displayInfo)#isPortrait ()) then begin
                     currentImage := Obj.repr ((self#getImage (0)))
                 end else begin
                     currentImage := Obj.repr ((self#getImage (2)))
@@ -145,7 +145,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
                     animation <- ((new ImageAnimation.imageAnimation ((Obj.magic !currentImage), (AnimationBehavior.getInstance ()))) :> Animation.animation)
                 end
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#uPDATE, e))
         end)
         end [@@warning "-7"]
@@ -162,8 +162,8 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
         (try
             (self#loadProgressImages ());
             (self#updateCurrent ())
-        with e -> begin
-            ignore ((self#logUtil)#putF (((self#commonStrings)#eXCEPTION_LABEL + ((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))), (Obj.magic self), (self#canvasStrings)#oN_DISPLAY_CHANGE_EVENT));
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((self#logUtil)#putF (((self#commonStrings)#eXCEPTION_LABEL ^ java_string_of (Obj.repr (((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))))), (Obj.magic self), (self#canvasStrings)#oN_DISPLAY_CHANGE_EVENT));
             animation <- ((NullAnimationFactory.getFactoryInstance ())#getInstance (0))
         end)
         end [@@warning "-7-20"]
@@ -173,14 +173,14 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
         begin
         (try
             let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
-            let lastWidth : int ref = ref ((!displayInfo#getLastWidth ())) in ();
-            let lastHeight : int ref = ref ((!displayInfo#getLastHeight ())) in ();
-            if (!displayInfo#isPortraitWH (!lastWidth, !lastHeight)) then begin
+            let lastWidth : int ref = ref (((!displayInfo)#getLastWidth ())) in ();
+            let lastHeight : int ref = ref (((!displayInfo)#getLastHeight ())) in ();
+            if ((!displayInfo)#isPortraitWH (!lastWidth, !lastHeight)) then begin
                 (self#setImages (0, !lastWidth, !lastHeight))
             end else begin
                 (self#setImages (2, !lastWidth, !lastHeight))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#putF (("IllegalArgumentException " ^ java_string_of (Obj.repr (((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))))), (Obj.magic self), "loadProgressImages"));
             animation <- ((NullAnimationFactory.getFactoryInstance ())#getInstance (0))
         end)
@@ -205,7 +205,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#sTART_METHOD_NAME));
             ignore (super#start ());
             ignore ((Obj.magic midletActivity)#runOnUiThread (showTitleProgressBarRunnable))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#sTART_METHOD_NAME, e))
         end)
         end [@@warning "-7"]
@@ -217,7 +217,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#eND_METHOD_NAME));
             ignore ((Obj.magic midletActivity)#runOnUiThread (dismissTitleProgressBarRunnable));
             ignore (super#end_ ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#eND_METHOD_NAME, e))
         end)
         end [@@warning "-7"]
@@ -231,7 +231,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
             if ((Obj.repr (Obj.magic midletActivity)) != (Obj.repr (Obj.magic (java_call_static "AndroidUtil.get_nULL_ACTIVITY" (Obj.repr ()))))) then begin
                 ignore ((Obj.magic midletActivity)#runOnUiThread (titleProgressDialogPortionSetProgressRunnable))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#aDD_PORTION), e))
         end)
         end [@@warning "-7"]
@@ -243,7 +243,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
             portion <- value;
             ignore (super#addPortion (value, text, index));
             ignore ((Obj.magic midletActivity)#runOnUiThread (titleProgressDialogPortionSetProgressRunnable))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#aDD_PORTION), e))
         end)
         end [@@warning "-7"]
@@ -255,7 +255,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
             portion <- value;
             ignore (super#addNormalPortion (value, text));
             ignore ((Obj.magic midletActivity)#runOnUiThread (titleProgressDialogPortionSetProgressRunnable))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#aDD_PORTION), e))
         end)
         end [@@warning "-7"]
@@ -266,7 +266,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
         (try
             ignore (super#setValue (value));
             ignore ((Obj.magic midletActivity)#runOnUiThread (titleProgressDialogSetProgressRunnable))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "setValue", e))
         end)
         end [@@warning "-7"]
@@ -284,12 +284,12 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
         if ((Obj.repr (Obj.magic !image_arg)) != (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
             if ((Features.getInstance ())#isFeature ((MainFeatureFactory.getInstance ())#fULL_SCREEN)) then begin
                 if ((Obj.repr (Obj.magic iMAGE).(index)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
-                    (Obj.magic iMAGE).(index) <- ((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((ImageCacheFactory.getInstance ()), (Obj.magic !image_arg), (float_of_int (lastWidth)), (float_of_int (((Obj.magic !image_arg)#getWidth ()))), ((float_of_int (lastHeight)) -. 20.), (float_of_int (((Obj.magic !image_arg)#getHeight ()))), false))
+                    (Obj.magic iMAGE).(index) <- ((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((ImageCacheFactory.getInstance ()), (Obj.magic !image_arg), (float_of_int (lastWidth)), (float_of_int (((Obj.magic (!image_arg))#getWidth ()))), ((float_of_int (lastHeight)) -. 20.), (float_of_int (((Obj.magic (!image_arg))#getHeight ()))), false))
                 end
             end else begin
                 let nextIndex : int ref = ref ((index + 1)) in ();
                 if ((Obj.repr (Obj.magic iMAGE).(!nextIndex)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
-                    (Obj.magic iMAGE).(!nextIndex) <- ((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((ImageCacheFactory.getInstance ()), (Obj.magic !image_arg), (float_of_int (lastWidth)), (float_of_int (((Obj.magic !image_arg)#getWidth ()))), ((float_of_int (lastHeight)) -. 28.), (float_of_int (((Obj.magic !image_arg)#getHeight ()))), false))
+                    (Obj.magic iMAGE).(!nextIndex) <- ((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage2 ((ImageCacheFactory.getInstance ()), (Obj.magic !image_arg), (float_of_int (lastWidth)), (float_of_int (((Obj.magic (!image_arg))#getWidth ()))), ((float_of_int (lastHeight)) -. 28.), (float_of_int (((Obj.magic (!image_arg))#getHeight ()))), false))
                 end
             end
         end
@@ -304,7 +304,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
         let size : int ref = ref ((Array.length (Obj.magic iMAGE))) in ();
         for index = 0 to !size - 1 do
             if ((Obj.repr (Obj.magic iMAGE).(index)) != (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
-                (Obj.magic iMAGE).(index) <- ((Obj.magic !preResourceImageUtil)#encapsulate ((Obj.magic iMAGE).(index)))
+                (Obj.magic iMAGE).(index) <- ((Obj.magic (!preResourceImageUtil))#encapsulate ((Obj.magic iMAGE).(index)))
             end
         done;
         (self#updateCurrent ())
@@ -321,7 +321,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
         let size : int ref = ref ((Array.length (Obj.magic iMAGE))) in ();
         for index = 0 to !size - 1 do
             if ((Obj.repr (Obj.magic iMAGE).(index)) != (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
-                ignore ((Obj.magic !preResourceImageUtil)#update ((Obj.magic graphics), (Obj.magic iMAGE).(index)))
+                ignore ((Obj.magic (!preResourceImageUtil))#update ((Obj.magic graphics), (Obj.magic iMAGE).(index)))
             end
         done
         end [@@warning "-7-20"]
@@ -345,7 +345,7 @@ class androidBasicTitleProgressBar ((title : string), (backgroundBasicColor : Ba
         (try
             ignore (animation#paintXY ((Obj.magic graphics), 0, 20));
             ignore (super#paint2 ((Obj.magic graphics)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#canvasStrings)#pAINT, e))
         end)
         end [@@warning "-7-20"]

@@ -29,9 +29,9 @@ class clientInformationFactory () =
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF (!commonStrings#nOT_IMPLEMENTED, (Obj.magic self), !commonStrings#gET_INSTANCE));
+        ignore ((Obj.magic (!logUtil))#putF ((!commonStrings)#nOT_IMPLEMENTED, (Obj.magic self), (!commonStrings)#gET_INSTANCE));
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        (Obj.magic ((new ClientInformation.clientInformation (!stringUtil#nULL_STRING, !stringUtil#nULL_STRING, !stringUtil#nULL_STRING, !stringUtil#nULL_STRING))))
+        (Obj.magic ((new ClientInformation.clientInformation ((!stringUtil)#nULL_STRING, (!stringUtil)#nULL_STRING, (!stringUtil)#nULL_STRING, (!stringUtil)#nULL_STRING))))
         end
 
     initializer

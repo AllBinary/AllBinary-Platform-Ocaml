@@ -39,12 +39,12 @@ class camelCaseUtil () =
         ignore ((Obj.magic stringBuilder)#delete (0, ((Obj.magic stringBuilder)#length ())));
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let tokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer (commonSeps#uNDERSCORE)) :> Tokenizer.tokenizer)) in ();
-        ignore (!tokenizer#getTokensFromString (string, !list));
-        let size : int ref = ref ((!list#size ())) in ();
+        ignore ((!tokenizer)#getTokensFromString (string, !list));
+        let size : int ref = ref (((!list)#size ())) in ();
         let word : string ref = ref ("") in ();
         for i = 0 to !size - 1 do
-            word := (Obj.magic (!list#get (i)));
-            word := (if (!stringValidationUtil#isEmpty (!word)) then !word else (java_string_of (Obj.repr (((new StringMaker.stringMaker ())#appendchar ((Char.uppercase_ascii ((String.get !word (0))))))#append ((String.lowercase_ascii (String.sub !word (1) (String.length !word - (1)))))))));
+            word := (Obj.magic ((!list)#get (i)));
+            word := (if ((!stringValidationUtil)#isEmpty (!word)) then !word else (java_string_of (Obj.repr (((new StringMaker.stringMaker ())#appendchar ((Char.uppercase_ascii ((String.get (!word) (0))))))#append ((String.lowercase_ascii (String.sub (!word) (1) (String.length (!word) - (1)))))))));
             ignore ((Obj.magic stringBuilder)#append (!word))
         done;
         (java_string_of (Obj.repr (Obj.magic stringBuilder)))

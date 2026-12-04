@@ -72,9 +72,9 @@ open Allbinary_java [@@warning "-33"]
 let id : int = 0
 let get_id () = id
 let () = java_register_static "GameCommandCanvas.get_id" (fun _ -> Obj.repr (get_id ()))
-class gameCommandCanvas (cmdListener, (name : string), (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor_arg : BasicColor.basicColor)) =
+class gameCommandCanvas (cmdListener, (name_arg : string), (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit MyCanvas.myCanvas (name, (CanvasStrings.getInstance ())#eMPTY_CHILD_NAME_LIST)
+    inherit MyCanvas.myCanvas (name_arg, (CanvasStrings.getInstance ())#eMPTY_CHILD_NAME_LIST)
     val mutable repaintProcessor : Processor.processor = (Obj.magic 0)
     method repaintProcessor = repaintProcessor
     method set_repaintProcessor value' = repaintProcessor <- value'
@@ -140,12 +140,12 @@ class gameCommandCanvas (cmdListener, (name : string), (backgroundBasicColor_arg
         begin
         (try
             let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ((self#commonStrings)#sTART))#append ((self#canvasStrings)#fD_WIDTH))#appendint ((MyFontProcessor.defaultCharWidth ((Obj.magic !font)))))#append ((self#canvasStrings)#fD_HEIGHT))#appendint (((Obj.magic !font)#getHeight ()))))), (Obj.magic self), (self#canvasStrings)#uPDATE_MEASUREMENT));
-            fontHeight <- ((Obj.magic !font)#getHeight ());
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append ((self#commonStrings)#sTART))#append ((self#canvasStrings)#fD_WIDTH))#appendint ((MyFontProcessor.defaultCharWidth ((Obj.magic !font)))))#append ((self#canvasStrings)#fD_HEIGHT))#appendint (((Obj.magic (!font))#getHeight ()))))), (Obj.magic self), (self#canvasStrings)#uPDATE_MEASUREMENT));
+            fontHeight <- ((Obj.magic (!font))#getHeight ());
             let rectangle : Rectangle.rectangle ref = ref (((self#createRectangle ((menuForm#size ()))) :> Rectangle.rectangle)) in ();
             ignore (menuForm#init (!rectangle, (FormTypeFactory.getInstance ())#vERTICAL_CENTER_FORM));
             (self#update ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#canvasStrings)#oN_DISPLAY_CHANGE_EVENT, e))
         end);
         myFontProcessor <- (MyFontProcessor.getInstance ())
@@ -189,7 +189,7 @@ class gameCommandCanvas (cmdListener, (name : string), (backgroundBasicColor_arg
     method createForm : 'return. unit -> 'return = fun () ->
         begin
         let items : Obj.t ref = ref ((Obj.repr ((new CommandTextItemArrayFactory.commandTextItemArrayFactory (((new AllCommandsVisitor.allCommandsVisitor ()) : AllCommandsVisitor.allCommandsVisitor :> Visitor.visitor)))#getInstance ((self#getCommandStack ()), backgroundBasicColor, foregroundBasicColor)))) in ();
-        let rectangle : Rectangle.rectangle ref = ref (((self#createRectangle ((Array.length (Obj.magic !items)))) :> Rectangle.rectangle)) in ();
+        let rectangle : Rectangle.rectangle ref = ref (((self#createRectangle ((Array.length (Obj.magic (!items))))) :> Rectangle.rectangle)) in ();
         (Obj.magic ((CommandCurrentSelectionFormFactory.getInstance ((StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic !items), !rectangle, (FormTypeFactory.getInstance ())#vERTICAL_CENTER_FORM, 15, false, backgroundBasicColor, foregroundBasicColor))))
         end [@@warning "-7"]
     
@@ -199,7 +199,7 @@ class gameCommandCanvas (cmdListener, (name : string), (backgroundBasicColor_arg
         let height : int ref = ref ((size * fontHeight)) in ();
         let startY : int ref = ref (((((((self#displayInfo)#getLastHeight ()) * 2) / 3)) - !height)) in ();
         let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
-        let rectangle : Rectangle.rectangle ref = ref (((new Rectangle.rectangle ((!pointFactory#createXY (30, !startY)), (((self#displayInfo)#getLastWidth ()) - 30), !startY)) :> Rectangle.rectangle)) in ();
+        let rectangle : Rectangle.rectangle ref = ref (((new Rectangle.rectangle (((!pointFactory)#createXY (30, !startY)), (((self#displayInfo)#getLastWidth ()) - 30), !startY)) :> Rectangle.rectangle)) in ();
         (Obj.magic (!rectangle))
         end [@@warning "-7"]
     
@@ -284,7 +284,7 @@ class gameCommandCanvas (cmdListener, (name : string), (backgroundBasicColor_arg
             end else begin
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (gameInputStrings#nO_KEY))#appendint (keyCode)))), (Obj.magic self), gameInputStrings#aDD_KEY_EVENT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ("Key Event Error", (Obj.magic self), gameInputStrings#aDD_KEY_EVENT, e))
         end)
         end [@@warning "-7"]
@@ -301,7 +301,7 @@ class gameCommandCanvas (cmdListener, (name : string), (backgroundBasicColor_arg
             end else begin
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (gameInputStrings#nO_KEY))#appendint (keyCode)))), (Obj.magic self), gameInputStrings#rEMOVE_KEY_EVENT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ("Key Event Error", (Obj.magic self), gameInputStrings#rEMOVE_KEY_EVENT, e))
         end)
         end [@@warning "-7"]
@@ -361,7 +361,7 @@ class gameCommandCanvas (cmdListener, (name : string), (backgroundBasicColor_arg
             (try
                 (self#initMenu ());
                 ignore (repaintProcessor#process ())
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 raise (Failure ("RuntimeException"))
             end)
         end

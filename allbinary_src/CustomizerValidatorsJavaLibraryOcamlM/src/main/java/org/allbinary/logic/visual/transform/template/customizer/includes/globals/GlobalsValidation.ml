@@ -30,7 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class globalsValidation ((storeName : string)) =
+let jskip_globalsValidation : bool ref = ref false
+class globalsValidation () =
   object (self)
     inherit Validation.validation ()
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -48,7 +49,7 @@ class globalsValidation ((storeName : string)) =
         (try
             let valid : bool ref = ref (true) in ();
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -61,8 +62,8 @@ class globalsValidation ((storeName : string)) =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -87,19 +88,37 @@ class globalsValidation ((storeName : string)) =
         let document = Obj.repr document in
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((GlobalsData.get_nAME ()))))) in ();
-        ignore ((Obj.magic !node)#appendChild (((new StoreFrontView.storeFrontView (storeFrontInterface))#toXmlNode ((Obj.magic document)))));
+        ignore ((Obj.magic (!node))#appendChild (((new StoreFrontView.storeFrontView (storeFrontInterface))#toXmlNode ((Obj.magic document)))));
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
 
     initializer
       begin
+        let jskip = !jskip_globalsValidation in jskip_globalsValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
-        storeFrontInterface <- (StoreFrontFactory.getInstance (storeName))
+        if not jskip then begin ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_globalsValidation_1_String (jself : Obj.t) ((storeName : string)) : unit =
+  let self : globalsValidation = Obj.magic jself in
+        self#set_storeFrontInterface ((StoreFrontFactory.getInstance (storeName)));
+  ignore self [@@warning "-26-27-32"]
+let jinit_globalsValidation_1_Document (jself : Obj.t) (_document) : unit =
+  let self : globalsValidation = Obj.magic jself in
+        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "GlobalsValidation" (fun arguments -> Obj.repr (new globalsValidation (Obj.obj arguments)))
+let new_globalsValidation_1_String ((storeName : string)) =
+  let self = new globalsValidation () in
+        self#set_storeFrontInterface ((StoreFrontFactory.getInstance (storeName)));
+  self [@@warning "-26-27"]
+let new_globalsValidation_1_Document (_document) =
+  let self = new globalsValidation () in
+        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED));
+  self [@@warning "-26-27"]
 
 

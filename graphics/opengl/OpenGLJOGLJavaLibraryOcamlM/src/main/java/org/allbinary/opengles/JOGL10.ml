@@ -87,9 +87,9 @@ class jOGL10 (_gl, gl2) =
         end
     
 
-    method glAlphaFunc ((func : int), (ref_ : float)) : unit =
+    method glAlphaFunc ((func : int), (ref__l : float)) : unit =
         begin
-        ignore ((Obj.magic gl10)#glAlphaFunc (func, ref_))
+        ignore ((Obj.magic gl10)#glAlphaFunc (func, ref__l))
         end
     
 
@@ -597,9 +597,9 @@ class jOGL10 (_gl, gl2) =
         end
     
 
-    method glStencilFunc ((func : int), (ref_ : int), (mask : int)) : unit =
+    method glStencilFunc ((func : int), (ref__l : int), (mask : int)) : unit =
         begin
-        ignore ((Obj.magic gl10)#glStencilFunc (func, ref_, mask))
+        ignore ((Obj.magic gl10)#glStencilFunc (func, ref__l, mask))
         end
     
 

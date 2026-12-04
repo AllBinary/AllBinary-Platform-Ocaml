@@ -43,10 +43,10 @@ class levelLayersFinder () =
         let cachedIntegerCanBeNull : int ref = ref ((Obj.magic 0)) in ();
         while (enumerationUtil#hasMoreElements (!enumeration)) do
             layerHashtableCanBeNull := Obj.repr ((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (enumerationUtil#nextElement (!enumeration)))))));
-            integerCanBeNull := (Obj.magic ((Obj.magic !layerHashtableCanBeNull)#get ((Obj.magic (Layer.get_iD ())))));
-            cachedIntegerCanBeNull := (!smallIntegerSingletonFactory#getAt (!integerCanBeNull));
-            if (not (!list#contains (!cachedIntegerCanBeNull))) then begin
-                ignore (!list#add (!cachedIntegerCanBeNull))
+            integerCanBeNull := (Obj.magic ((Obj.magic (!layerHashtableCanBeNull))#get ((Obj.magic (Layer.get_iD ())))));
+            cachedIntegerCanBeNull := ((!smallIntegerSingletonFactory)#getAt ((!integerCanBeNull)));
+            if (not ((!list)#contains (!cachedIntegerCanBeNull))) then begin
+                ignore ((!list)#add (!cachedIntegerCanBeNull))
             end
         done;
         (Obj.magic (!list))

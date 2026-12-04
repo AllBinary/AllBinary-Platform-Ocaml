@@ -54,19 +54,19 @@ class orderHistoryTag () =
             let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#pageContext)#getRequest ())))) in ();
             let anyType : Obj.t ref = ref ((Obj.repr ((new OrderHistoryRequestHelperFactory.orderHistoryRequestHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
             if (status = (Obj.magic 0)) then begin
-                let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
-                let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("setOrderStatus", (Obj.magic 0))))) in ();
-                let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, (Obj.magic 0))))) in ();
+                let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
+                let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+                let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
                 raise (Java_return (Obj.repr (!result)))
             end else begin
-                let helperClass : string ref = ref ((java_get_class (Obj.repr !anyType))) in ();
+                let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
                 let methodParams : string array ref = ref ([| (java_get_class (Obj.repr status)) |]) in ();
-                let method_ : Obj.t ref = ref ((Obj.repr (!helperClass#getMethod ("setOrderStatus", !methodParams)))) in ();
+                let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
                 let methodArgs : Obj.t array ref = ref ([| status |]) in ();
-                let result : string ref = ref ((Obj.magic ((Obj.magic !method_)#invoke (!anyType, !methodArgs)))) in ();
+                let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, !methodArgs)))) in ();
                 raise (Java_return (Obj.repr (!result)))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
         end
@@ -88,7 +88,7 @@ class orderHistoryTag () =
                 end
             end;
             sKIP_BODY
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY
         end)

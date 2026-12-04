@@ -37,9 +37,9 @@ class platformInputMappingFactory () =
             if ((Obj.repr inputToGameKeyMapping) == (Obj.repr (PersistentInputMapping.getNullInstance ()))) then begin
                 inputToGameKeyMapping <- ((new MotionLaptopGameInputMapping.motionLaptopGameInputMapping ()) :> PersistentInputMapping.persistentInputMapping)
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
         end);
         (Obj.magic (inputToGameKeyMapping))
         end

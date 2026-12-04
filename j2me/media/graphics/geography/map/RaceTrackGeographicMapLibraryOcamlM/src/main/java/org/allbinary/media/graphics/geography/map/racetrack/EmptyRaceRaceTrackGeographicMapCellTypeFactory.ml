@@ -29,7 +29,7 @@ class emptyRaceRaceTrackGeographicMapCellTypeFactory () =
       begin
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        (self#set_eMPTY_CELL_TYPE) ((new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (!commonStrings#eMPTY, 0, (PathFindingNodeCostInfoData.getInstance ())#mAX_NODE_COST, 1)));
+        (self#set_eMPTY_CELL_TYPE) ((new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((!commonStrings)#eMPTY, 0, (PathFindingNodeCostInfoData.getInstance ())#mAX_NODE_COST, 1)));
         (self#set_eASY_CELL_TYPE) ((new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ("Easy", 19, 1, 0)));
         (self#set_fINISH_LINE_ROAD_CELL_TYPE) ((self#dEFAULT_FINISH_LINE_ROAD_CELL_TYPE))
       end

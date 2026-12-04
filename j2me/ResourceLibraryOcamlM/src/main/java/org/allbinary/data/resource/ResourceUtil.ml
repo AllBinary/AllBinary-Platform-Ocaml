@@ -68,14 +68,14 @@ class resourceUtil () =
         try
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        let index : int ref = ref ((java_string_index_of resource (Obj.repr (!commonSeps#cOLON)))) in ();
+        let index : int ref = ref ((java_string_index_of resource (Obj.repr ((!commonSeps)#cOLON)))) in ();
         let resourcePath : string ref = ref ((String.sub resource ((!index + startIndex)) (String.length resource - ((!index + startIndex))))) in ();
         let inputStream : Obj.t ref = ref ((Obj.repr (java_get_resource_as_stream (!resourcePath)))) in ();
         if ((Obj.magic !inputStream) != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;
         let classLoader_arg : Obj.t ref = ref ((Obj.repr (Obj.magic !classLoader))) in ();
-        inputStream := Obj.repr (((Obj.magic !classLoader_arg)#getResourceAsStream (!resourcePath)));
+        inputStream := Obj.repr (((Obj.magic (!classLoader_arg))#getResourceAsStream (!resourcePath)));
         if ((Obj.magic !inputStream) != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;

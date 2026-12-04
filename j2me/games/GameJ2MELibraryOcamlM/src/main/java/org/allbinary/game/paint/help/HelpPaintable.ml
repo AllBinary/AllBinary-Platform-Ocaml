@@ -69,11 +69,11 @@ class helpPaintable ((title_arg : string), (_backgroundBasicColor : BasicColor.b
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        titleBeginWidth <- ((((Obj.magic !font)#stringWidth (title)) asr 1));
-        charHeight <- ((Obj.magic !font)#getHeight ());
+        titleBeginWidth <- ((((Obj.magic (!font))#stringWidth (title)) asr 1));
+        charHeight <- ((Obj.magic (!font))#getHeight ());
         let size : int ref = ref ((Array.length inputInfo)) in ();
         for index = 0 to !size - 1 do
-            beginWidthArray.(index) <- ((((Obj.magic !font)#stringWidth (inputInfo.(index))) asr 1))
+            beginWidthArray.(index) <- ((((Obj.magic (!font))#stringWidth (inputInfo.(index))) asr 1))
         done;
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]

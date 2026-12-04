@@ -54,16 +54,16 @@ class emailsNotUsed () =
             let size : int ref = ref ((emailInfoVector#size ())) in ();
             for index = 0 to !size - 1 do
                 let email : Email.email ref = ref (((Obj.magic (emailInfoVector#get (index))) :> Email.email)) in ();
-                let emailNode : Obj.t ref = ref ((Obj.repr (!email#toXmlNode ((Obj.magic document))))) in ();
+                let emailNode : Obj.t ref = ref ((Obj.repr ((!email)#toXmlNode ((Obj.magic document))))) in ();
                 if ((Obj.magic !emailNode) != (Obj.magic 0)) then begin
-                    ignore ((Obj.magic !node)#appendChild ((Obj.magic !emailNode)))
+                    ignore ((Obj.magic (!node))#appendChild ((Obj.magic !emailNode)))
                 end
             done;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), "toXmlNode()"))
             end;
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlNode()", e))
             end;

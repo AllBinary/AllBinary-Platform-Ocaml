@@ -38,19 +38,19 @@ class partnerIdentifierFileUtil () =
         begin
         (try
             let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
-            let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !resourceUtil)#getResourceAsStream (fILE_NAME)))) in ();
+            let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!resourceUtil))#getResourceAsStream (fILE_NAME)))) in ();
             let inputStreamReader : java_input_stream_reader ref = ref (((new java_input_stream_reader (Obj.repr ((Obj.magic !inputStream)))) :> java_input_stream_reader)) in ();
             let chars : char array ref = ref ((Array.make (30) '\000')) in ();
-            let size : int ref = ref ((!inputStreamReader#read (!chars))) in ();
+            let size : int ref = ref (((!inputStreamReader)#read (!chars))) in ();
             let partnerString : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if (!size > 0) then begin
                 partnerString := (Obj.obj (java_new "String" (Obj.repr (!chars, 0, !size))))
             end;
-            ignore (!inputStreamReader#close ());
+            ignore ((!inputStreamReader)#close ());
             !partnerString
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET, e));
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET, e));
             (StringUtil.getInstance ())#nULL_STRING
         end)
         end

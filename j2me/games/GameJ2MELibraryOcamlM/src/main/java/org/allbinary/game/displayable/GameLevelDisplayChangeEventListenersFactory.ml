@@ -45,7 +45,7 @@ class gameLevelDisplayChangeEventListenersFactory () =
         let index : int ref = ref ((list#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
             displayChangeEventListener := (Obj.magic list#objectArray.(!index));
-            ignore ((Obj.magic !displayChangeEventHandler)#removeListener (!displayChangeEventListener))
+            ignore ((Obj.magic (!displayChangeEventHandler))#removeListener (!displayChangeEventListener))
         done;
         ignore (list#clear ())
         end

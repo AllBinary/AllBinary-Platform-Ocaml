@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.CollidableCompositeLayer *)
 (* import org.allbinary.logic.communication.log.ForcedLogUtil *)
 
-class collidableDestroyableDamageableBehavior ((collidable : bool)) =
+class collidableDestroyableDamageableBehavior ((collidable_arg : bool)) =
   object (self)
-    inherit CollidableBaseBehavior.collidableBaseBehavior (collidable) as super
+    inherit CollidableBaseBehavior.collidableBaseBehavior (collidable_arg) as super
     val mutable damageUtil : DamageUtil.damageUtil = (Obj.magic 0)
     method damageUtil = damageUtil
     method set_damageUtil value' = damageUtil <- value'
@@ -51,7 +51,7 @@ class collidableDestroyableDamageableBehavior ((collidable : bool)) =
         begin
         let ownerCollidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref (((Obj.magic (Obj.magic ownerLayer)) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
         let collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer ref = ref (((Obj.magic (Obj.magic collidableInterfaceCompositeInterface)) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer)) in ();
-        ignore (!ownerCollidableDestroyableDamageableLayer#damage ((!collidableDestroyableDamageableLayer#getDamage (0)), 0))
+        ignore ((!ownerCollidableDestroyableDamageableLayer)#damage (((!collidableDestroyableDamageableLayer)#getDamage (0)), 0))
         end [@@warning "-7-20"]
     
 

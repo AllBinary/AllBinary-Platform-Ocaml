@@ -25,7 +25,7 @@ class androidMediaPlayerOnBufferingUpdateListener (jouter : Obj.t) (androidMedia
     method onBufferingUpdate : 'any1. 'any1 * int -> unit = fun (_mediaPlayer, (i : int)) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("Update buffer: "))#appendint (i))#append ("%")))), (Obj.magic self), oN_BUFFERING_UPDATE));
+        ignore ((Obj.magic (!logUtil))#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("Update buffer: "))#appendint (i))#append ("%")))), (Obj.magic self), oN_BUFFERING_UPDATE));
         ignore ((Obj.magic androidMediaPlayerWrapperListener)#androidMediaPlayerWrapper#update ((Obj.magic (java_call_static "PlayerListener.get_dEVICE_UNAVAILABLE" (Obj.repr ())))))
         end [@@warning "-7-20"]
 

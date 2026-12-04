@@ -26,9 +26,9 @@ let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanc
 let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "SecondaryThreadPool.get_instance" (fun _ -> Obj.repr (get_instance ()))
 let () = java_register_static "SecondaryThreadPool.set_instance" (fun value' -> set_instance value'; Obj.repr ())
-class secondaryThreadPool ((poolName : string), (numThreads : int), (priority : int)) =
+class secondaryThreadPool ((poolName : string), (numThreads_arg : int), (priority : int)) =
   object (self)
-    inherit ThreadPool.threadPool (poolName, numThreads, priority) as super
+    inherit ThreadPool.threadPool (poolName, numThreads_arg, priority) as super
     
     
 

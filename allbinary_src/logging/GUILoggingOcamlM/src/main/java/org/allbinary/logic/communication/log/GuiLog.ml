@@ -43,17 +43,17 @@ class guiLog () =
         if (!x > 550) then begin
             x := 550
         end;
-        ignore (((Obj.magic !error)#getContentPane ())#setLayout ((new GridLayout.gridLayout (1, 1))));
+        ignore (((Obj.magic (!error))#getContentPane ())#setLayout ((new GridLayout.gridLayout (1, 1))));
         if (!size > 255) then begin
             let y : int ref = ref (550) in ();
-            ignore ((Obj.magic !error)#setSize (!x, !y));
-            ignore (((Obj.magic !error)#getContentPane ())#add ((new JScrollPane.jScrollPane ((new JTextArea.jTextArea (msg))))))
+            ignore ((Obj.magic (!error))#setSize (!x, !y));
+            ignore (((Obj.magic (!error))#getContentPane ())#add ((new JScrollPane.jScrollPane ((new JTextArea.jTextArea (msg))))))
         end else if (!size > 0) then begin
             let y : int ref = ref (50) in ();
-            ignore ((Obj.magic !error)#setSize (!x, !y));
-            ignore (((Obj.magic !error)#getContentPane ())#add ((new JScrollPane.jScrollPane ((new JLabel.jLabel (msg))))))
+            ignore ((Obj.magic (!error))#setSize (!x, !y));
+            ignore (((Obj.magic (!error))#getContentPane ())#add ((new JScrollPane.jScrollPane ((new JLabel.jLabel (msg))))))
         end;
-        ignore ((Obj.magic !error)#show ())
+        ignore ((Obj.magic (!error))#show ())
         end
     
 
@@ -78,7 +78,7 @@ class guiLog () =
             (self#showDialog (!data));
             (print_endline (java_string_of (Obj.repr (!data))));
             !data
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "put", e))));
             "Logging Error"
         end)
@@ -92,7 +92,7 @@ class guiLog () =
             (self#showDialog (!data));
             (print_endline (java_string_of (Obj.repr (!data))));
             !data
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "put", e))));
             "Logging Error"
         end)
@@ -106,7 +106,7 @@ class guiLog () =
             (self#showDialog (!data));
             (print_endline (java_string_of (Obj.repr (!data))));
             !data
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "put", e))));
             "Logging Error"
         end)
@@ -126,7 +126,7 @@ class guiLog () =
             (self#showDialog (!data));
             (print_endline (java_string_of (Obj.repr (!data))));
             !data
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), "put", e))));
             "Logging Error"
         end)

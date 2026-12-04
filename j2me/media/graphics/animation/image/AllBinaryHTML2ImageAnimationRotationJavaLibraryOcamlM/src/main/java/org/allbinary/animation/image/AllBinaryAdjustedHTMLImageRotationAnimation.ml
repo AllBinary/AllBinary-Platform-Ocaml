@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.AnimationBehavior *)
 (* import org.allbinary.math.AngleInfo *)
 
-class allBinaryAdjustedHTMLImageRotationAnimation (originalImage, image, (angleInfo : AngleInfo.angleInfo), (totalAngle : int), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class allBinaryAdjustedHTMLImageRotationAnimation (originalImage_arg, image_arg, (angleInfo_arg : AngleInfo.angleInfo), (totalAngle : int), (dx_arg : int), (dy_arg : int), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit AllBinaryHTMLImageRotationAnimation.allBinaryHTMLImageRotationAnimation (originalImage, image, angleInfo, totalAngle, animationBehavior) as super
+    inherit AllBinaryHTMLImageRotationAnimation.allBinaryHTMLImageRotationAnimation (originalImage_arg, image_arg, angleInfo_arg, totalAngle, animationBehavior) as super
     val mutable dx : int = 0
     method dx = dx
     method set_dx value' = dx <- value'

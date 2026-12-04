@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.math.BasicDecimal *)
 
-class yAxisMathVector ((magnitudeBasicDecimal : BasicDecimal.basicDecimal), (direction : int)) =
+class yAxisMathVector ((magnitudeBasicDecimal_arg : BasicDecimal.basicDecimal), (direction_arg : int)) =
   object (self)
-    inherit MathVector.mathVector (magnitudeBasicDecimal, direction)
+    inherit MathVector.mathVector (magnitudeBasicDecimal_arg, direction_arg)
     
     
 
@@ -34,7 +34,7 @@ class yAxisMathVector ((magnitudeBasicDecimal : BasicDecimal.basicDecimal), (dir
     method calculate () : unit =
         begin
         let result : int ref = ref ((YAxisMathVectorUtil.calculate (((self#getMagnitude ())#getUnscaled ()), (self#getDirection ())))) in ();
-        (self#set_resultBasicDecimal) ((new BasicDecimal.basicDecimal (!result)))
+        (self#set_resultBasicDecimal) (Obj.magic ((new BasicDecimal.basicDecimal (!result))))
         end [@@warning "-7"]
 
     initializer

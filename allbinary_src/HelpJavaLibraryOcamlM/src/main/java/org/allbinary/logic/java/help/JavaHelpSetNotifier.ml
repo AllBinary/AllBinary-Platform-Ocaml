@@ -36,18 +36,18 @@ let get : 'return. unit -> 'return = fun () ->
 and isNotified : 'any1. 'any1 -> bool = fun (helpSet) ->
         let helpSet = Obj.repr helpSet in
         begin
-        let isNotified : bool ref = ref (false) in ();
+        let isNotified_arg : bool ref = ref (false) in ();
         let url : java_uri ref = ref ((((Obj.magic helpSet)#getHelpSetURL ()) :> java_uri)) in ();
         let size : int ref = ref ((!vector#size ())) in ();
         let urlArray : Obj.t array ref = ref ((!vector#toArray ())) in ();
         for i = 0 to !size - 1 do
             let nextURL : java_uri ref = ref (((Obj.magic !urlArray.(i)) :> java_uri)) in ();
-            if ((String.compare (java_string_of (Obj.repr !url)) ((java_string_of (Obj.repr !nextURL)))) == 0) then begin
-                isNotified := true
+            if ((String.compare (java_string_of (Obj.repr (!url))) ((java_string_of (Obj.repr (!nextURL))))) == 0) then begin
+                isNotified_arg := true
             end
         done;
         ignore (!vector#add (!url));
-        !isNotified
+        !isNotified_arg
         end [@@warning "-20"]
 
 let () = java_register_static "JavaHelpSetNotifier.get" (fun arguments -> Obj.repr (get (Obj.obj arguments)))

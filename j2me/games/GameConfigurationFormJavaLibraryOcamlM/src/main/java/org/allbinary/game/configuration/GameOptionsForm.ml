@@ -42,9 +42,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.StdUtil *)
 (* import org.allbinary.util.ABHashtable *)
 
-class gameOptionsForm (commandListener, (title : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit CommandForm.commandForm (commandListener, title, backgrounBasicColor, foregroundBasicColor) as super
+    inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor) as super
     val mutable meUtil : MIDPUtil.mIDPUtil = (Obj.magic 0)
     method meUtil = meUtil
     method set_meUtil value' = meUtil <- value'
@@ -64,10 +64,10 @@ class gameOptionsForm (commandListener, (title : string), (backgrounBasicColor :
         let key : string ref = ref ((OrientationData.getInstance ())#oRIENTATION_SENSOR_INPUT) in ();
         let hashtable : Obj.t ref = ref ((Obj.repr ((GameFeatureChoiceGroups.getExclusiveInstance ())#get ()))) in ();
         if ((Obj.magic !hashtable) != (Obj.magic 0)) then begin
-            let listCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic !hashtable)#get (!key)))) in ();
+            let listCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (!hashtable))#get (!key)))) in ();
             if (!listCanBeNull != (Obj.magic 0)) then begin
                 let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic !listCanBeNull) :> BasicArrayList.basicArrayList)) in ();
-                if (!list#contains ((SensorFeatureFactory.getInstance ())#sIMULATED_ORIENTATION_SENSORS)) then begin
+                if ((!list)#contains ((SensorFeatureFactory.getInstance ())#sIMULATED_ORIENTATION_SENSORS)) then begin
                     (self#addTextFields ())
                 end
             end
@@ -78,13 +78,13 @@ class gameOptionsForm (commandListener, (title : string), (backgrounBasicColor :
     method addTextFields () : unit =
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr (GameConfigurationTextInput.getHashtable ()))) in ();
-        let size : int ref = ref (((Obj.magic !hashtable)#size ())) in ();
+        let size : int ref = ref (((Obj.magic (!hashtable))#size ())) in ();
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray ((Obj.magic !hashtable)))) in ();
         let gameConfigurationTextInput : GameConfigurationTextInput.gameConfigurationTextInput ref = ref (((Obj.magic 0) :> GameConfigurationTextInput.gameConfigurationTextInput)) in ();
         let textField : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
-            gameConfigurationTextInput := (Obj.magic ((Obj.magic !hashtable)#get ((Obj.magic !objectArray.(index)))));
-            textField := Obj.repr ((Obj.obj (java_new "TextField" (Obj.repr ((!gameConfigurationTextInput#getLabel ()), (!gameConfigurationTextInput#getText ()), 30, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ()))))))));
+            gameConfigurationTextInput := (Obj.magic ((Obj.magic (!hashtable))#get ((Obj.magic !objectArray.(index)))));
+            textField := Obj.repr ((Obj.obj (java_new "TextField" (Obj.repr (((!gameConfigurationTextInput)#getLabel ()), ((!gameConfigurationTextInput)#getText ()), 30, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ()))))))));
             ignore (meUtil#appendItem ((Obj.magic self), (Obj.magic !textField)))
         done
         end [@@warning "-7"]
@@ -97,16 +97,16 @@ class gameOptionsForm (commandListener, (title : string), (backgrounBasicColor :
         let list : BasicArrayList.basicArrayList ref = ref ((((GameConfigurationSingleton.getInstance ())#getOptionsBasicArrayList ()) :> BasicArrayList.basicArrayList)) in ();
         let gAUGE_CHANGE : Obj.t ref = ref ((Obj.repr (MyCommandsFactory.getInstance ())#gAUGE_CHANGE)) in ();
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         let gameConfiguration : GameConfiguration.gameConfiguration ref = ref (((Obj.magic 0) :> GameConfiguration.gameConfiguration)) in ();
         let gauge : GameConfigurationGauge.gameConfigurationGauge ref = ref (((Obj.magic 0) :> GameConfigurationGauge.gameConfigurationGauge)) in ();
         for index = 0 to !size - 1 do
-            gameConfiguration := (Obj.magic !list#objectArray.(index));
-            ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append (!nAME))#append ((java_string_of (Obj.repr !gameConfiguration)))))), (Obj.magic self), !mETHOD_NAME));
+            gameConfiguration := (Obj.magic (!list)#objectArray.(index));
+            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker)#append (!nAME))#append ((java_string_of (Obj.repr (!gameConfiguration))))))), (Obj.magic self), !mETHOD_NAME));
             gauge := (new GameConfigurationGauge.gameConfigurationGauge (!gameConfiguration));
-            ignore (!gauge#setDefaultCommand ((Obj.magic !gAUGE_CHANGE)));
-            ignore (!gauge#setItemCommandListener ((Obj.obj (java_new "GameFeatureItemCommandListener" (Obj.repr ((Obj.magic self)))))));
+            ignore ((!gauge)#setDefaultCommand ((Obj.magic !gAUGE_CHANGE)));
+            ignore ((!gauge)#setItemCommandListener ((Obj.obj (java_new "GameFeatureItemCommandListener" (Obj.repr ((Obj.magic self)))))));
             ignore (meUtil#appendItem ((Obj.magic self), !gauge))
         done
         end [@@warning "-7"]
@@ -117,8 +117,8 @@ class gameOptionsForm (commandListener, (title : string), (backgrounBasicColor :
         begin
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
         ignore (self#removeAllCommands ());
-        ignore (self#addCommand (!gameCommandsFactory#cLOSE_OPTIONS));
-        ignore (self#addCommand (!gameCommandsFactory#dEFAULT_OPTIONS));
+        ignore (self#addCommand ((!gameCommandsFactory)#cLOSE_OPTIONS));
+        ignore (self#addCommand ((!gameCommandsFactory)#dEFAULT_OPTIONS));
         ignore (self#setCommandListener ((Obj.magic cmdListener)))
         end [@@warning "-7-20"]
     
@@ -139,17 +139,17 @@ class gameOptionsForm (commandListener, (title : string), (backgrounBasicColor :
         ignore ((Obj.magic (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ())))#updateCompetitionValue ());
         let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
         let sCALE : GameConfiguration.gameConfiguration ref = ref (((GameConfigurationCentral.getInstance ())#sCALE :> GameConfiguration.gameConfiguration)) in ();
-        ignore ((Obj.magic !hashtable)#put ((!sCALE#getName ()), (string_of_int ((java_int_value (Obj.repr (!sCALE#getValue ())))))));
+        ignore ((Obj.magic (!hashtable))#put (((!sCALE)#getName ()), (string_of_int ((java_int_value (Obj.repr ((!sCALE)#getValue ())))))));
         let keyValuePersistance : Obj.t ref = ref ((Obj.repr (GameConfigurationPersistanceSingleton.getInstance ()))) in ();
-        ignore ((Obj.magic !keyValuePersistance)#clear ());
-        ignore ((Obj.magic !keyValuePersistance)#loadAll ((Obj.magic abeClientInformation)));
-        let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic !keyValuePersistance)#getIds ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore ((Obj.magic !keyValuePersistance)#save ((Obj.magic abeClientInformation), (Obj.magic !hashtable)));
-        let size2 : int ref = ref ((!list#size ())) in ();
+        ignore ((Obj.magic (!keyValuePersistance))#clear ());
+        ignore ((Obj.magic (!keyValuePersistance))#loadAll ((Obj.magic abeClientInformation)));
+        let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!keyValuePersistance))#getIds ()) :> BasicArrayList.basicArrayList)) in ();
+        ignore ((Obj.magic (!keyValuePersistance))#save ((Obj.magic abeClientInformation), (Obj.magic !hashtable)));
+        let size2 : int ref = ref (((!list)#size ())) in ();
         let integer : int ref = ref ((Obj.magic 0)) in ();
         for index = 0 to !size2 - 1 do
-            integer := (Obj.magic !list#objectArray.(index));
-            ignore ((Obj.magic !keyValuePersistance)#delete ((Obj.magic abeClientInformation), !integer))
+            integer := (Obj.magic (!list)#objectArray.(index));
+            ignore ((Obj.magic (!keyValuePersistance))#delete ((Obj.magic abeClientInformation), (!integer)))
         done
         end [@@warning "-7-20"]
 
@@ -161,8 +161,8 @@ class gameOptionsForm (commandListener, (title : string), (backgrounBasicColor :
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         (self#addConfiguration ());
         let gameFeatureFormUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "GameFeatureFormUtil.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !gameFeatureFormUtil)#addChoiceGroup ((Obj.magic self), ((GameFeatureChoiceGroups.getExclusiveInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_eXCLUSIVE" (Obj.repr ())))));
-        ignore ((Obj.magic !gameFeatureFormUtil)#addChoiceGroup ((Obj.magic self), ((GameFeatureChoiceGroups.getMultipleInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_mULTIPLE" (Obj.repr ())))));
+        ignore ((Obj.magic (!gameFeatureFormUtil))#addChoiceGroup ((Obj.magic self), ((GameFeatureChoiceGroups.getExclusiveInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_eXCLUSIVE" (Obj.repr ())))));
+        ignore ((Obj.magic (!gameFeatureFormUtil))#addChoiceGroup ((Obj.magic self), ((GameFeatureChoiceGroups.getMultipleInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_mULTIPLE" (Obj.repr ())))));
         (self#initCommands (commandListener));
         ignore (self#setItemStateListener ((Obj.obj (java_new "GameFeatureItemStateListener" (Obj.repr ((Obj.magic self)))))));
         (self#addTextFieldsIfSimulated ())

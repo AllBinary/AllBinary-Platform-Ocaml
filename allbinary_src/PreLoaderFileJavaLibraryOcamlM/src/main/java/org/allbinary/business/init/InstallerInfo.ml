@@ -70,17 +70,17 @@ class installerInfo () =
 
     method write () : unit =
         begin
-        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + pACKAGE), iNITFILENAME)) :> AbPath.abPath)) in ();
+        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr (pACKAGE))), iNITFILENAME)) :> AbPath.abPath)) in ();
         (try
             let newFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
-            ignore ((Obj.magic !newFile)#createNewFile ());
+            ignore ((Obj.magic (!newFile))#createNewFile ());
             let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !newFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
-            let cryptedUserName : int array ref = ref ((((new WeakCrypt.weakCrypt (1))#encrypt ((self#getUserName ())))#getBytes ())) in ();
-            let cryptedPassword : int array ref = ref ((((new WeakCrypt.weakCrypt (2))#encrypt ((self#getPassword ())))#getBytes ())) in ();
-            ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedUserName))));
-            ignore (!dataOutputStream#writeUTF ((DatabaseEncoder.encode (!cryptedPassword))));
+            let cryptedUserName : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (1))#encrypt ((self#getUserName ()))))) in ();
+            let cryptedPassword : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (2))#encrypt ((self#getPassword ()))))) in ();
+            ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedUserName))));
+            ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedPassword))));
             hasRead := false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "write"))
             end;
@@ -91,22 +91,22 @@ class installerInfo () =
 
     method read () : unit =
         begin
-        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getMainPath ()) + pACKAGE), iNITFILENAME)) :> AbPath.abPath)) in ();
+        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr (pACKAGE))), iNITFILENAME)) :> AbPath.abPath)) in ();
         (try
             let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
-            if ((Obj.magic !file)#isFile ()) then begin
+            if ((Obj.magic (!file))#isFile ()) then begin
                 let iFile : AbFileLocalInputStream.abFileLocalInputStream ref = ref (((new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic !file))) :> AbFileLocalInputStream.abFileLocalInputStream)) in ();
                 let iData : AbDataInputStream.abDataInputStream ref = ref (((new AbDataInputStream.abDataInputStream (!iFile)) :> AbDataInputStream.abDataInputStream)) in ();
-                let decryptedUserName : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
-                let decryptedPassword : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode ((!iData#readUTF ())))))))) in ();
+                let decryptedUserName : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
+                let decryptedPassword : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
                 (self#setUserName (((new WeakCrypt.weakCrypt (1))#decrypt (!decryptedUserName))));
                 (self#setPassword (((new WeakCrypt.weakCrypt (2))#decrypt (!decryptedPassword))))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr !fILEABPATH))), (Obj.magic self), "read"))
+                    ignore ((Obj.magic logUtil)#putF (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr (!fILEABPATH)))), (Obj.magic self), "read"))
                 end
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "read"))
             end

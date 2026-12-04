@@ -40,9 +40,9 @@ let () = java_register_static "GameInputMappingInstructionsCanvas.set_cLOSE" (fu
 let nAME : string = "GameInputMappingInstructionsCanvas"
 let get_nAME () = nAME
 let () = java_register_static "GameInputMappingInstructionsCanvas.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
-class gameInputMappingInstructionsCanvas (commandListener, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager)) =
+class gameInputMappingInstructionsCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager)) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (commandListener, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
+    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
     val mutable drawStringUtil : DrawStringUtil.drawStringUtil = (Obj.magic 0)
     method drawStringUtil = drawStringUtil
     method set_drawStringUtil value' = drawStringUtil <- value'
@@ -98,8 +98,8 @@ class gameInputMappingInstructionsCanvas (commandListener, (allBinaryGameLayerMa
   end
 let () = java_register_constructor "GameInputMappingInstructionsCanvas" (fun arguments -> Obj.repr (new gameInputMappingInstructionsCanvas (Obj.obj arguments)))
 
-let () = dISPLAY_cell := lazy (Obj.repr ((Obj.obj (java_new "Command" (Obj.repr ("Help", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
+let () = dISPLAY_cell := lazy (Obj.repr ((Obj.obj (java_new "Command:4" (Obj.repr ("Help", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
 
-let () = cLOSE_cell := lazy (Obj.repr ((Obj.obj (java_new "Command" (Obj.repr ("Close", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
+let () = cLOSE_cell := lazy (Obj.repr ((Obj.obj (java_new "Command:4" (Obj.repr ("Close", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1))))))
 
 

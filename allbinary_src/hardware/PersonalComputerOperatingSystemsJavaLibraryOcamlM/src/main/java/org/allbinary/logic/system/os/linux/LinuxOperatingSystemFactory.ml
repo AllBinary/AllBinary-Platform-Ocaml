@@ -40,20 +40,20 @@ class linuxOperatingSystemFactory () =
             let operatingSystems : OperatingSystems.operatingSystems ref = ref (((OperatingSystems.getInstance ()) :> OperatingSystems.operatingSystems)) in ();
             let osName : string ref = ref (((Obj.magic (java_call_static "SystemProperties.getInstance" (Obj.repr ())))#getName ())) in ();
             let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref (((Obj.magic 0) :> GenericOperatingSystem.genericOperatingSystem)) in ();
-            if ((String.compare !osName (!operatingSystems#lINUX)) == 0) then begin
+            if ((String.compare (!osName) ((!operatingSystems)#lINUX)) == 0) then begin
                 operatingSystemInterface := ((new LinuxOS.linuxOS ()) :> GenericOperatingSystem.genericOperatingSystem)
             end else begin
-                if (!operatingSystems#isUnknownSpecificOSAllowed ()) then begin
+                if ((!operatingSystems)#isUnknownSpecificOSAllowed ()) then begin
                     operatingSystemInterface := ((new LinuxOS.linuxOS ()) :> GenericOperatingSystem.genericOperatingSystem)
                 end else begin
                     raise (Failure (("Specific Linux OS Not Supported: " ^ !osName)))
                 end
             end;
             (Obj.magic (!operatingSystemInterface))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;
             (Obj.magic ((NoOperatingSystem.get_nO_OPERATING_SYSTEM ())))
         end)

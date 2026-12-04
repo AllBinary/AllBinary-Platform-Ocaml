@@ -111,7 +111,7 @@ class basicTouchInputFactory () =
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#sTART))#appendint (((Obj.magic list_arg)#size ()))))), (Obj.magic self), "updateAll"));
         for index = (((Obj.magic list_arg)#size ()) - 1) downto 0 do
             let touchButtonInput : TouchButtonInput.touchButtonInput ref = ref (((Obj.magic ((Obj.magic list_arg)#get (index))) :> TouchButtonInput.touchButtonInput)) in ();
-            ignore (!touchButtonInput#update ((Obj.magic inputToGameKeyMapping)))
+            ignore ((!touchButtonInput)#update ((Obj.magic inputToGameKeyMapping)))
         done
         end [@@warning "-20"]
     

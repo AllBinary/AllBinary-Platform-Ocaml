@@ -47,7 +47,7 @@ class basicPaymentTypeUtil () =
         let size : int ref = ref ((paymentTypeVector#size ())) in ();
         for i = 0 to !size - 1 do
             let paymentType : Obj.t ref = ref ((Obj.repr (Obj.magic (paymentTypeVector#get (i))))) in ();
-            if ((String.compare ((Obj.magic !paymentType)#getName ()) (paymentTypeString)) == 0) then begin
+            if ((String.compare ((Obj.magic (!paymentType))#getName ()) (paymentTypeString)) == 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic !paymentType))))
             end
         done;
@@ -71,7 +71,7 @@ class basicPaymentTypeUtil () =
         for i = 0 to !size - 1 do
             let paymentType : Obj.t ref = ref ((Obj.repr (Obj.magic (paymentTypeVector#get (i))))) in ();
             if (not ((Obj.magic a_PaymentTypeVector)#contains ((Obj.magic !paymentType)))) then begin
-                ignore (!diff#add ((Obj.magic !paymentType)))
+                ignore ((!diff)#add ((Obj.magic !paymentType)))
             end
         done;
         (Obj.magic (!diff))

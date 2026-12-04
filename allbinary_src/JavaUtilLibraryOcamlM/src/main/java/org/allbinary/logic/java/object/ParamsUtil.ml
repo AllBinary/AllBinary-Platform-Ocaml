@@ -26,10 +26,10 @@ let viewParams ((params : string array)) : string =
         if (params != (Obj.magic 0)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             for index = 0 to (Array.length params) - 1 do
-                ignore (!stringBuffer#append (" "));
-                ignore (!stringBuffer#append ((params.(index)#getName ())))
+                ignore ((!stringBuffer)#append (" "));
+                ignore ((!stringBuffer)#append ((params.(index)#getName ())))
             done;
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end else begin
             raise (Java_return (Obj.repr ("Params Null")))
         end

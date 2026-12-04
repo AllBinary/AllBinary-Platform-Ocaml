@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.input.mapping.InputToGameKeyMapping *)
 (* import org.allbinary.input.motion.gesture.MotionGestureInput *)
 
-class gameKeyCompleteMotionGestureInputEvent ((name : string), (motionGestureInput : MotionGestureInput.motionGestureInput), (_inputToGameKeyMapping : InputToGameKeyMapping.inputToGameKeyMapping)) =
+class gameKeyCompleteMotionGestureInputEvent ((name_arg : string), (motionGestureInput_arg : MotionGestureInput.motionGestureInput), (_inputToGameKeyMapping : InputToGameKeyMapping.inputToGameKeyMapping)) =
   object
-    inherit CompleteMotionGestureInputEvent.completeMotionGestureInputEvent (name, motionGestureInput)
+    inherit CompleteMotionGestureInputEvent.completeMotionGestureInputEvent (name_arg, motionGestureInput_arg)
     val mutable gameKey : GameKey.gameKey = (Obj.magic 0)
     method gameKey = gameKey
     method set_gameKey value' = gameKey <- value'

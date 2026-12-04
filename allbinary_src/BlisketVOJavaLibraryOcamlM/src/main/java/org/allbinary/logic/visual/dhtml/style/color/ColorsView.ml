@@ -46,18 +46,18 @@ class colorsView () =
         begin
         let hexColorStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if (redIndex < hEXRADIX) then begin
-            ignore (!hexColorStringBuffer#append (commonPhoneStrings#zERO))
+            ignore ((!hexColorStringBuffer)#append (commonPhoneStrings#zERO))
         end;
-        ignore (!hexColorStringBuffer#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (redIndex, hEXRADIX))))));
+        ignore ((!hexColorStringBuffer)#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (redIndex, hEXRADIX))))));
         if (greenIndex < hEXRADIX) then begin
-            ignore (!hexColorStringBuffer#append (commonPhoneStrings#zERO))
+            ignore ((!hexColorStringBuffer)#append (commonPhoneStrings#zERO))
         end;
-        ignore (!hexColorStringBuffer#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (greenIndex, hEXRADIX))))));
+        ignore ((!hexColorStringBuffer)#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (greenIndex, hEXRADIX))))));
         if (blueIndex < hEXRADIX) then begin
-            ignore (!hexColorStringBuffer#append (commonPhoneStrings#zERO))
+            ignore ((!hexColorStringBuffer)#append (commonPhoneStrings#zERO))
         end;
-        ignore (!hexColorStringBuffer#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (blueIndex, hEXRADIX))))));
-        let colorNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ColorData.getInstance ())#nAME, (java_string_of (Obj.repr !hexColorStringBuffer)))))) in ();
+        ignore ((!hexColorStringBuffer)#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (blueIndex, hEXRADIX))))));
+        let colorNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ColorData.getInstance ())#nAME, (java_string_of (Obj.repr (!hexColorStringBuffer))))))) in ();
         (Obj.magic ((Obj.magic !colorNode)))
         end [@@warning "-20"]
     
@@ -67,35 +67,35 @@ class colorsView () =
         begin
         let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ColorsData.getInstance ())#nAME, "RGB Colors In Hex")))) in ();
         let blackNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ColorData.getInstance ())#nAME, "000000")))) in ();
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !blackNode)));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !blackNode)));
         let index : int ref = ref (0) in ();
         while (!index < mAX) do
             let hexColorStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if (!index < hEXRADIX) then begin
-                ignore (!hexColorStringBuffer#append (commonPhoneStrings#zERO))
+                ignore ((!hexColorStringBuffer)#append (commonPhoneStrings#zERO))
             end;
-            ignore (!hexColorStringBuffer#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (!index, hEXRADIX))))));
+            ignore ((!hexColorStringBuffer)#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (!index, hEXRADIX))))));
             if (!index < hEXRADIX) then begin
-                ignore (!hexColorStringBuffer#append (commonPhoneStrings#zERO))
+                ignore ((!hexColorStringBuffer)#append (commonPhoneStrings#zERO))
             end;
-            ignore (!hexColorStringBuffer#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (!index, hEXRADIX))))));
+            ignore ((!hexColorStringBuffer)#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (!index, hEXRADIX))))));
             if (!index < hEXRADIX) then begin
-                ignore (!hexColorStringBuffer#append (commonPhoneStrings#zERO))
+                ignore ((!hexColorStringBuffer)#append (commonPhoneStrings#zERO))
             end;
-            ignore (!hexColorStringBuffer#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (!index, hEXRADIX))))));
-            let colorNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ColorData.getInstance ())#nAME, (java_string_of (Obj.repr !hexColorStringBuffer)))))) in ();
-            ignore ((Obj.magic !node)#appendChild ((Obj.magic !colorNode)));
+            ignore ((!hexColorStringBuffer)#append ((Obj.magic (java_call_static "Integer.toString" (Obj.repr (!index, hEXRADIX))))));
+            let colorNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ColorData.getInstance ())#nAME, (java_string_of (Obj.repr (!hexColorStringBuffer))))))) in ();
+            ignore ((Obj.magic (!node))#appendChild ((Obj.magic !colorNode)));
             index := (!index + delta)
         done;
         let whiteNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (ColorData.getInstance ())#nAME, "FFFFFF")))) in ();
-        ignore ((Obj.magic !node)#appendChild ((Obj.magic !whiteNode)));
+        ignore ((Obj.magic (!node))#appendChild ((Obj.magic !whiteNode)));
         let blueIndex : int ref = ref ((mAX / 2)) in ();
         while (!blueIndex < mAX) do
             let greenIndex : int ref = ref (0) in ();
             while (!greenIndex < (mAX / 2)) do
                 let redIndex : int ref = ref (0) in ();
                 while (!redIndex < (mAX / 2)) do
-                    ignore ((Obj.magic !node)#appendChild ((self#getColorNode ((Obj.magic document), !redIndex, !greenIndex, !blueIndex))));
+                    ignore ((Obj.magic (!node))#appendChild ((self#getColorNode ((Obj.magic document), !redIndex, !greenIndex, !blueIndex))));
                     redIndex := (!redIndex + delta)
                 done;
                 greenIndex := (!greenIndex + delta)
@@ -108,7 +108,7 @@ class colorsView () =
             while (!greenIndex < (mAX / 2)) do
                 let blueIndex : int ref = ref (0) in ();
                 while (!blueIndex < (mAX / 2)) do
-                    ignore ((Obj.magic !node)#appendChild ((self#getColorNode ((Obj.magic document), !redIndex, !greenIndex, !blueIndex))));
+                    ignore ((Obj.magic (!node))#appendChild ((self#getColorNode ((Obj.magic document), !redIndex, !greenIndex, !blueIndex))));
                     blueIndex := (!blueIndex + delta)
                 done;
                 greenIndex := (!greenIndex + delta)
@@ -121,7 +121,7 @@ class colorsView () =
             while (!redIndex < (mAX / 2)) do
                 let blueIndex : int ref = ref (0) in ();
                 while (!blueIndex < (mAX / 2)) do
-                    ignore ((Obj.magic !node)#appendChild ((self#getColorNode ((Obj.magic document), !redIndex, !greenIndex, !blueIndex))));
+                    ignore ((Obj.magic (!node))#appendChild ((self#getColorNode ((Obj.magic document), !redIndex, !greenIndex, !blueIndex))));
                     blueIndex := (!blueIndex + delta)
                 done;
                 redIndex := (!redIndex + delta)
@@ -134,7 +134,7 @@ class colorsView () =
             while (!redIndex < mAX) do
                 let blueIndex : int ref = ref (0) in ();
                 while (!blueIndex < mAX) do
-                    ignore ((Obj.magic !node)#appendChild ((self#getColorNode ((Obj.magic document), !redIndex, !greenIndex, !blueIndex))));
+                    ignore ((Obj.magic (!node))#appendChild ((self#getColorNode ((Obj.magic document), !redIndex, !greenIndex, !blueIndex))));
                     blueIndex := (!blueIndex + (2 * delta))
                 done;
                 redIndex := (!redIndex + (2 * delta))

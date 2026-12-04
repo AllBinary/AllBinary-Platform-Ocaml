@@ -28,10 +28,10 @@ let getInstance : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_
         try
         begin
         if (hashMap != (Obj.magic 0)) then begin
-            let roleString : string ref = ref ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (UserRoleData.get_nAME ()))))))) in ();
+            let roleString : string ref = ref ((Obj.magic (hashMap#get ((UserRoleData.get_nAME ()))))) in ();
             if (not ((StringValidationUtil.getInstance ())#isEmpty (!roleString))) then begin
                 let role : UserRole.userRole ref = ref (((UserRoleB.getRole (!roleString)) :> UserRole.userRole)) in ();
-                raise (Java_return (Obj.repr (((!role#getUserFactory ())#getInstance (hashMap)))))
+                raise (Java_return (Obj.repr ((((!role)#getUserFactory ())#getInstance (hashMap)))))
             end else begin
                 raise (Failure ("No Role Specified"))
             end

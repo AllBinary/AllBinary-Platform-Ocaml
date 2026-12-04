@@ -50,11 +50,11 @@ class compositeGroup ((groupInterface_arg : Group.group)) =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let groupCommonFactory : GroupCommonFactory.groupCommonFactory ref = ref (((GroupCommonFactory.getInstance ()) :> GroupCommonFactory.groupCommonFactory)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (!groupCommonFactory#aDDING_LABEL));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.magic groupInterface_arg)))));
-        ignore (!stringBuffer#append (!groupCommonFactory#tO_LABEL));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (groupInterface))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !commonStrings#aDD));
+        ignore ((!stringBuffer)#append ((!groupCommonFactory)#aDDING_LABEL));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic groupInterface_arg)))));
+        ignore ((!stringBuffer)#append ((!groupCommonFactory)#tO_LABEL));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (groupInterface))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#aDD));
         ignore (list#add ((Obj.magic groupInterface_arg)))
         end [@@warning "-20"]
     

@@ -47,16 +47,16 @@ class transformGeneratorUtil () =
                 ignore ((Obj.magic logUtil)#putF (("Generating View: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "generate()"))
             end;
             let componentInterface : TransformInterface.transformInterface ref = ref ((((TransformFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), ((Obj.magic transformInfoInterface)#getName ()), (Obj.magic ownerTransformInfoInterface))) :> TransformInterface.transformInterface)) in ();
-            let result : string ref = ref ((!componentInterface#view ())) in ();
-            let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (!componentInterface#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
+            let result : string ref = ref (((!componentInterface)#view ())) in ();
+            let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic ((!componentInterface)#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
             let inputOutputTypeData : InputOutputTypeData.inputOutputTypeData ref = ref (((InputOutputTypeData.getInstance ()) :> InputOutputTypeData.inputOutputTypeData)) in ();
-            if ((java_string_index_of !result (Obj.repr ("<HTML>"))) >= 0) then begin
-                ignore ((!httpTransformInfoInterface#getPropertiesHashMap ())#put (!inputOutputTypeData#nAME, !inputOutputTypeData#dEFAULT))
+            if ((java_string_index_of (!result) (Obj.repr ("<HTML>"))) >= 0) then begin
+                ignore (((!httpTransformInfoInterface)#getPropertiesHashMap ())#put ((!inputOutputTypeData)#nAME, (!inputOutputTypeData)#dEFAULT))
             end else begin
-                ignore ((!httpTransformInfoInterface#getPropertiesHashMap ())#put (!inputOutputTypeData#nAME, !inputOutputTypeData#dEFAULT_FRAGMENT))
+                ignore (((!httpTransformInfoInterface)#getPropertiesHashMap ())#put ((!inputOutputTypeData)#nAME, (!inputOutputTypeData)#dEFAULT_FRAGMENT))
             end;
-            ignore ((new StoreFileGenerator.storeFileGenerator ((!componentInterface#getTransformInfoInterface ())))#process (!result))
-        with e -> begin
+            ignore ((new StoreFileGenerator.storeFileGenerator (((!componentInterface)#getTransformInfoInterface ())))#process (!result))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate a view", (Obj.magic self), "generate()", e))
             end;
@@ -74,16 +74,16 @@ class transformGeneratorUtil () =
                 ignore ((Obj.magic logUtil)#putF (("Generating View: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "generate()"))
             end;
             let componentInterface : TransformInterface.transformInterface ref = ref ((((TransformFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), ((Obj.magic transformInfoInterface)#getName ()), (Obj.magic ownerTransformInfoInterface))) :> TransformInterface.transformInterface)) in ();
-            let result : string ref = ref ((!componentInterface#view ())) in ();
-            let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (!componentInterface#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
+            let result : string ref = ref (((!componentInterface)#view ())) in ();
+            let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic ((!componentInterface)#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
             let inputOutputTypeData : InputOutputTypeData.inputOutputTypeData ref = ref (((InputOutputTypeData.getInstance ()) :> InputOutputTypeData.inputOutputTypeData)) in ();
-            if ((java_string_index_of !result (Obj.repr ("<HTML>"))) >= 0) then begin
-                ignore ((!httpTransformInfoInterface#getPropertiesHashMap ())#put (!inputOutputTypeData#nAME, !inputOutputTypeData#dEFAULT))
+            if ((java_string_index_of (!result) (Obj.repr ("<HTML>"))) >= 0) then begin
+                ignore (((!httpTransformInfoInterface)#getPropertiesHashMap ())#put ((!inputOutputTypeData)#nAME, (!inputOutputTypeData)#dEFAULT))
             end else begin
-                ignore ((!httpTransformInfoInterface#getPropertiesHashMap ())#put (!inputOutputTypeData#nAME, !inputOutputTypeData#dEFAULT_FRAGMENT))
+                ignore (((!httpTransformInfoInterface)#getPropertiesHashMap ())#put ((!inputOutputTypeData)#nAME, (!inputOutputTypeData)#dEFAULT_FRAGMENT))
             end;
-            ignore ((new StoreFileGenerator.storeFileGenerator ((!componentInterface#getTransformInfoInterface ())))#process (!result))
-        with e -> begin
+            ignore ((new StoreFileGenerator.storeFileGenerator (((!componentInterface)#getTransformInfoInterface ())))#process (!result))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate a view", (Obj.magic self), "generate()", e))
             end;

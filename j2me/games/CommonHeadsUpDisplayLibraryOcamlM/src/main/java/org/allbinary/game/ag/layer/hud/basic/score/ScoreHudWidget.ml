@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.graphics.color.BasicColorFactory *)
 
-class scoreHudWidget ((maxscore : int), (location : int), (direction : int), (bufferZone : int), (basicColor : BasicColor.basicColor)) =
+class scoreHudWidget ((maxscore : int), (location_arg : int), (direction_arg : int), (bufferZone_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit NumberStringHud.numberStringHud ("Pts ", maxscore, location, direction, bufferZone, basicColor) as super
+    inherit NumberStringHud.numberStringHud ("Pts ", maxscore, location_arg, direction_arg, bufferZone_arg, basicColor_arg) as super
     
     
 
@@ -33,7 +33,7 @@ class scoreHudWidget ((maxscore : int), (location : int), (direction : int), (bu
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        (self#set_updateMaxWidth) ((((Obj.magic !font)#getSize ()) * 5));
+        (self#set_updateMaxWidth) ((((Obj.magic (!font))#getSize ()) * 5));
         ignore (super#updateMeasurement ((Obj.magic graphics)))
         end [@@warning "-7-20"]
 

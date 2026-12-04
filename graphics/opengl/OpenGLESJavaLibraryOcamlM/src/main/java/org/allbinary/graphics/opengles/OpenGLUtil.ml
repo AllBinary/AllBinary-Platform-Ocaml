@@ -71,7 +71,7 @@ class openGLUtil () =
                 created <- true;
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (((CommonLabels.getInstance ())#sTART_LABEL ^ (java_string_of (Obj.repr (Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ())))))), (Obj.magic self), renderStrings#oN_SURFACE_CREATED))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
         end)
         end [@@warning "-20"]
@@ -83,7 +83,7 @@ class openGLUtil () =
                 created <- true;
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (((CommonLabels.getInstance ())#sTART_LABEL ^ (java_string_of (Obj.repr (Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ())))))), (Obj.magic self), renderStrings#oN_SURFACE_CREATED))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
         end)
         end [@@warning "-20"]
@@ -96,7 +96,7 @@ class openGLUtil () =
         (try
             ignore ((Obj.magic loadTextures)#load ((Obj.magic gl)));
             ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic gl)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
         end)
         end [@@warning "-20"]
@@ -112,7 +112,7 @@ class openGLUtil () =
         end;
         ignore ((Obj.magic graphics)#update ());
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-        ignore (!progressCanvas#update ((Obj.magic graphics)));
+        ignore ((!progressCanvas)#update ((Obj.magic graphics)));
         ignore (((Obj.magic (Obj.magic (java_call_static "OpenGLImageCacheFactory.getInstance" (Obj.repr ())))))#update ((Obj.magic gl)));
         (self#processRunnables ());
         (self#set ((Obj.magic gl)))
@@ -161,7 +161,7 @@ class openGLUtil () =
             let size : int ref = ref ((runnableList#size ())) in ();
             for index = 0 to !size - 1 do
                 runnable := (Obj.magic (runnableList#get (index)));
-                ignore (!runnable#run ())
+                ignore ((!runnable)#run ())
             done;
             ignore (runnableList#clear ())
         end
@@ -175,7 +175,7 @@ class openGLUtil () =
         let image : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index2 = 0 to !size - 1 do
             image := Obj.repr ((Obj.magic (list#get (index2))));
-            ignore ((Obj.magic !image)#set ((Obj.magic gl)))
+            ignore ((Obj.magic (!image))#set ((Obj.magic gl)))
         done
         end [@@warning "-20"]
 

@@ -43,7 +43,7 @@ class pathFindingNodeCostInfoFactory ((_max : int)) =
         let geographicMapCellType2 : GeographicMapCellType.geographicMapCellType ref = ref ((((Obj.magic geographicMapInterface)#getCellTypeAt ((Obj.magic geographicMapCellPosition))) :> GeographicMapCellType.geographicMapCellType)) in ();
         let raceTrackGeographicMapCellType : RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ref = ref (((Obj.magic !geographicMapCellType) :> RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType)) in ();
         let raceTrackGeographicMapCellType2 : RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ref = ref (((Obj.magic !geographicMapCellType2) :> RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType)) in ();
-        ((!raceTrackGeographicMapCellType#getTravelCost ()) + (!raceTrackGeographicMapCellType2#getTravelCost ()))
+        (((!raceTrackGeographicMapCellType)#getTravelCost ()) + ((!raceTrackGeographicMapCellType2)#getTravelCost ()))
         end [@@warning "-7-20"]
 
     initializer

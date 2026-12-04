@@ -26,7 +26,7 @@ class androidMediaPlayerOnPreparedListener (jouter : Obj.t) (androidMediaPlayerW
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF (!commonStrings#sTART, (Obj.magic self), oN_PREPARE));
+        ignore ((Obj.magic (!logUtil))#putF ((!commonStrings)#sTART, (Obj.magic self), oN_PREPARE));
         ignore ((Obj.magic androidMediaPlayerWrapperListener)#androidMediaPlayerWrapper#update ((Obj.magic (java_call_static "PlayerListener.get_dEVICE_AVAILABLE" (Obj.repr ())))))
         end [@@warning "-7-20"]
 

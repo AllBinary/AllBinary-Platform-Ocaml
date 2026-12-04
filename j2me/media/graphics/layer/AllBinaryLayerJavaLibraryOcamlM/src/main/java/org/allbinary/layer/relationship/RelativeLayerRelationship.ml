@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class relativeLayerRelationship ((layer_arg : AllBinaryLayer.allBinaryLayer), (point : GPoint.gPoint), (typesAllowedList : BasicArrayList.basicArrayList)) =
+class relativeLayerRelationship ((layer_arg : AllBinaryLayer.allBinaryLayer), (point : GPoint.gPoint), (typesAllowedList_arg : BasicArrayList.basicArrayList)) =
   object
-    inherit RelativeRelationship.relativeRelationship (point, typesAllowedList) as super
+    inherit RelativeRelationship.relativeRelationship (point, typesAllowedList_arg) as super
     val mutable layer : AllBinaryLayer.allBinaryLayer = (Obj.magic 0)
     method layer = layer
     method set_layer value' = layer <- value'

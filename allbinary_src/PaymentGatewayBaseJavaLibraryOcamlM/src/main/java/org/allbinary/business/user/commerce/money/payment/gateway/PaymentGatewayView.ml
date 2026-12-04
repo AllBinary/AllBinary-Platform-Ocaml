@@ -63,10 +63,10 @@ class paymentGatewayView ((paymentGatewayInterface_arg : PaymentGatewayInterface
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toXmlNode"))
             end;
             let hashMap : java_hash_map ref = ref ((((new PaymentGatewayMapping.paymentGatewayMapping (paymentGatewayInterface))#toHashMap ()) :> java_hash_map)) in ();
-            ignore (let target : java_hashtable = Obj.magic (!hashMap) in let source : java_hashtable = Obj.magic ((self#toHashMap ())) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done);
+            ignore (let target : java_hashtable = Obj.magic ((!hashMap)) in let source : java_hashtable = Obj.magic ((self#toHashMap ())) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done);
             let paymentGatewayNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), !hashMap)))) in ();
             (Obj.magic ((Obj.magic !paymentGatewayNode)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toXmlNode", e))
             end;

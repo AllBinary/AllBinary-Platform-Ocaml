@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.thirdparty.store.LongArrayIdentifierInterface *)
 
-class storeAppClientInformation ((name : string), (version : string), (specialName : string), (shortName : string), (longArrayIdentifier_arg : int array)) =
+class storeAppClientInformation ((name_arg : string), (version_arg : string), (specialName_arg : string), (shortName_arg : string), (longArrayIdentifier_arg : int array)) =
   object
-    inherit AbeClientInformation.abeClientInformation (name, version, specialName, shortName)
+    inherit AbeClientInformation.abeClientInformation (name_arg, version_arg, specialName_arg, shortName_arg)
     val mutable longArrayIdentifier : int array = (Obj.magic 0)
     method longArrayIdentifier = longArrayIdentifier
     method set_longArrayIdentifier value' = longArrayIdentifier <- value'

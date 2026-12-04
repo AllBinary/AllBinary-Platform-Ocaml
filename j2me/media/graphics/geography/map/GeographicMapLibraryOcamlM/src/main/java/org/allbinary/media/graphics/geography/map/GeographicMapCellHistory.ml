@@ -80,7 +80,7 @@ class geographicMapCellHistory () =
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        fontHeight <- ((Obj.magic !font)#getHeight ());
+        fontHeight <- ((Obj.magic (!font))#getHeight ());
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-20"]
     
@@ -144,9 +144,9 @@ class geographicMapCellHistory () =
         try
         begin
         let localList : BasicArrayList.basicArrayList ref = ref ((list :> BasicArrayList.basicArrayList)) in ();
-        let index : int ref = ref ((!localList#indexOf ((Obj.magic geographicMapCellPosition)))) in ();
-        if ((!localList#size ()) > (!index + 1)) then begin
-            raise (Java_return (Obj.repr ((Obj.magic (!localList#get ((!index + 1)))))))
+        let index : int ref = ref (((!localList)#indexOf ((Obj.magic geographicMapCellPosition)))) in ();
+        if (((!localList)#size ()) > (!index + 1)) then begin
+            raise (Java_return (Obj.repr ((Obj.magic ((!localList)#get ((!index + 1)))))))
         end;
         (Obj.magic ((Obj.magic geographicMapCellPosition)))
         end
@@ -158,15 +158,15 @@ class geographicMapCellHistory () =
         begin
         let localList : BasicArrayList.basicArrayList ref = ref ((list :> BasicArrayList.basicArrayList)) in ();
         let localVisitedList : BasicArrayList.basicArrayList ref = ref ((visitedList :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!localVisitedList#size ())) in ();
+        let size : int ref = ref (((!localVisitedList)#size ())) in ();
         let value : bool ref = ref ((Obj.magic 0)) in ();
         for index = 0 to !size - 1 do
             value := (Obj.magic (visitedList#get (index)));
             if ((Obj.repr !value) == (Obj.repr booleanFactory#fALSE)) then begin
-                raise (Java_return (Obj.repr ((Obj.magic (!localList#get (index))))))
+                raise (Java_return (Obj.repr ((Obj.magic ((!localList)#get (index))))))
             end
         done;
-        (Obj.magic ((Obj.magic (!localList#get (0)))))
+        (Obj.magic ((Obj.magic ((!localList)#get (0)))))
         end
         with Java_return value -> Obj.obj value
     
@@ -175,7 +175,7 @@ class geographicMapCellHistory () =
         try
         begin
         let localVisitedList : BasicArrayList.basicArrayList ref = ref ((visitedList :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!localVisitedList#size ())) in ();
+        let size : int ref = ref (((!localVisitedList)#size ())) in ();
         let value : bool ref = ref ((Obj.magic 0)) in ();
         for index = 0 to !size - 1 do
             value := (Obj.magic (visitedList#get (index)));
@@ -197,8 +197,8 @@ class geographicMapCellHistory () =
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic 0) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         for index = 0 to !size - 1 do
             geographicMapCellPosition := (Obj.magic ((Obj.magic pathList)#get (index)));
-            if (not (!localList#contains (!geographicMapCellPosition))) then begin
-                ignore (!inPathButNotTrackedList#add (!geographicMapCellPosition))
+            if (not ((!localList)#contains (!geographicMapCellPosition))) then begin
+                ignore ((!inPathButNotTrackedList)#add (!geographicMapCellPosition))
             end
         done;
         (Obj.magic (!inPathButNotTrackedList))
@@ -289,9 +289,9 @@ class geographicMapCellHistory () =
         begin
         let localVisitedList : BasicArrayList.basicArrayList ref = ref ((visitedList :> BasicArrayList.basicArrayList)) in ();
         let localFalseBoolean : bool ref = ref (booleanFactory#fALSE) in ();
-        let size : int ref = ref ((!localVisitedList#size ())) in ();
+        let size : int ref = ref (((!localVisitedList)#size ())) in ();
         for index = (!size - 1) downto 0 do
-            ignore (!localVisitedList#set (index, !localFalseBoolean))
+            ignore ((!localVisitedList)#set (index, !localFalseBoolean))
         done;
         totalVisited <- 0
         end
@@ -320,20 +320,20 @@ class geographicMapCellHistory () =
             ignore (myFontProcessor#process ((Obj.magic graphics)));
             ignore ((Obj.magic graphics)#setColor (rED));
             let localVisitedList : BasicArrayList.basicArrayList ref = ref ((visitedList :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!localVisitedList#size ())) in ();
+            let size : int ref = ref (((!localVisitedList)#size ())) in ();
             let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic 0) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let isCellVisitedBoolean : bool ref = ref ((Obj.magic 0)) in ();
             let index : int ref = ref (!size) in ();
             while ((index := !index - 1; !index) >= 0) do
                 geographicMapCellPosition := (Obj.magic (list#get (!index)));
-                isCellVisitedBoolean := (Obj.magic (!localVisitedList#get (!index)));
-                if (not !isCellVisitedBoolean) then begin
-                    (self#paintNotVisitedRelativeToPoint ((Obj.magic graphics), ((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()), (!geographicMapCellPosition#getPoint ())))
+                isCellVisitedBoolean := (Obj.magic ((!localVisitedList)#get (!index)));
+                if (not (!isCellVisitedBoolean)) then begin
+                    (self#paintNotVisitedRelativeToPoint ((Obj.magic graphics), ((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()), ((!geographicMapCellPosition)#getPoint ())))
                 end
             done
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "paintNotVisited", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "paintNotVisited", e))
         end)
         end [@@warning "-20"]
     

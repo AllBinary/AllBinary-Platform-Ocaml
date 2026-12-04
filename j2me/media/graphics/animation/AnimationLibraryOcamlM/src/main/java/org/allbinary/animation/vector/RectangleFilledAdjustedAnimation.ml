@@ -21,9 +21,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.graphics.color.ColorCompositeInterface *)
 
-class rectangleFilledAdjustedAnimation ((width : int), (height : int), (offsetX_arg : int), (offsetY_arg : int), (basicColor : BasicColor.basicColor)) =
+class rectangleFilledAdjustedAnimation ((width : int), (height : int), (offsetX_arg : int), (offsetY_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit RectangleFilledAnimation.rectangleFilledAnimation (width, height, basicColor) as super
+    inherit RectangleFilledAnimation.rectangleFilledAnimation (width, height, basicColor_arg) as super
     val mutable offsetX : int = 0
     method offsetX = offsetX
     method set_offsetX value' = offsetX <- value'
@@ -79,7 +79,7 @@ class rectangleFilledAdjustedAnimation ((width : int), (height : int), (offsetX_
         (* super(...) is the inherit clause *) ();
         offsetX <- offsetX_arg;
         offsetY <- offsetY_arg;
-        (self#setBasicColorP (basicColor))
+        (self#setBasicColorP (basicColor_arg))
       end
   end
 let () = java_register_constructor "RectangleFilledAdjustedAnimation" (fun arguments -> Obj.repr (new rectangleFilledAdjustedAnimation (Obj.obj arguments)))

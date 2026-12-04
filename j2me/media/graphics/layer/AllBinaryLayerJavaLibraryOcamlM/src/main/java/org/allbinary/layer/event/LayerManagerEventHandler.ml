@@ -70,8 +70,8 @@ class layerManagerEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let layerManagerEventListener : LayerManagerEventListener.layerManagerEventListener ref = ref (((Obj.magic list#objectArray.(!index)) :> LayerManagerEventListener.layerManagerEventListener)) in ();
-                ignore (!layerManagerEventListener#onCreateLayerManagerEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((!layerManagerEventListener)#onCreateLayerManagerEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -86,8 +86,8 @@ class layerManagerEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let layerManagerEventListener : LayerManagerEventListener.layerManagerEventListener ref = ref (((Obj.magic list#objectArray.(!index)) :> LayerManagerEventListener.layerManagerEventListener)) in ();
-                ignore (!layerManagerEventListener#onDeleteLayerManagerEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((!layerManagerEventListener)#onDeleteLayerManagerEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -95,12 +95,12 @@ class layerManagerEventHandler () =
         let eventListenerInterface : EventListenerInterface.eventListenerInterface ref = ref (((Obj.magic 0) :> EventListenerInterface.eventListenerInterface)) in ();
         let layerManagerEventListenerInterface : LayerManagerEventListenerInterface.layerManagerEventListenerInterface ref = ref (((Obj.magic 0) :> LayerManagerEventListenerInterface.layerManagerEventListenerInterface)) in ();
         let listenerIndex : int ref = ref (0) in ();
-        while (!listenerIndex < (!eventListenerInterfaceList#size ())) do
+        while (!listenerIndex < ((!eventListenerInterfaceList)#size ())) do
             (try
-                eventListenerInterface := (Obj.magic !eventListenerInterfaceList#objectArray.(!listenerIndex));
+                eventListenerInterface := (Obj.magic (!eventListenerInterfaceList)#objectArray.(!listenerIndex));
                 layerManagerEventListenerInterface := ((Obj.magic !eventListenerInterface));
-                ignore (!layerManagerEventListenerInterface#onDeleteLayerManagerEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((!layerManagerEventListenerInterface)#onDeleteLayerManagerEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end);
             listenerIndex := !listenerIndex + 1
@@ -113,7 +113,7 @@ class layerManagerEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let layerManagerEventListenerInterface : LayerManagerEventListenerInterface.layerManagerEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> LayerManagerEventListenerInterface.layerManagerEventListenerInterface)) in ();
-        ignore (!layerManagerEventListenerInterface#onCreateLayerManagerEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!layerManagerEventListenerInterface)#onCreateLayerManagerEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

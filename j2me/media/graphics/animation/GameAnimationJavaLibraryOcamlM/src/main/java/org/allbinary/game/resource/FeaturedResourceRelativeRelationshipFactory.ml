@@ -42,9 +42,9 @@ class featuredResourceRelativeRelationshipFactory () =
         let featureReleaseList : BasicArrayList.basicArrayList ref = ref (((self#getList ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref (((self#getList ())#size ())) in ();
         for index = 0 to !size - 1 do
-            let featureInterface : ResourceRelativeRelationshipFactoryInterface.resourceRelativeRelationshipFactoryInterface ref = ref (((Obj.magic !featureReleaseList#objectArray.(index)) :> ResourceRelativeRelationshipFactoryInterface.resourceRelativeRelationshipFactoryInterface)) in ();
-            if (!featureInterface#isFeature ()) then begin
-                let list : BasicArrayList.basicArrayList ref = ref (((!featureInterface#getResourceRelativeRelationshipList (resource)) :> BasicArrayList.basicArrayList)) in ();
+            let featureInterface : ResourceRelativeRelationshipFactoryInterface.resourceRelativeRelationshipFactoryInterface ref = ref (((Obj.magic (!featureReleaseList)#objectArray.(index)) :> ResourceRelativeRelationshipFactoryInterface.resourceRelativeRelationshipFactoryInterface)) in ();
+            if ((!featureInterface)#isFeature ()) then begin
+                let list : BasicArrayList.basicArrayList ref = ref ((((!featureInterface)#getResourceRelativeRelationshipList (resource)) :> BasicArrayList.basicArrayList)) in ();
                 if ((Obj.repr !list) != (Obj.repr (basicArrayListUtil#getImmutableInstance ()))) then begin
                     raise (Java_return (Obj.repr ((self#duplicate (!list, (Obj.magic layer))))))
                 end
@@ -64,7 +64,7 @@ class featuredResourceRelativeRelationshipFactory () =
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
         for index = 0 to !size - 1 do
             let relativeRelationship : RelativeRelationship.relativeRelationship ref = ref (((Obj.magic (Obj.magic list)#objectArray.(index)) :> RelativeRelationship.relativeRelationship)) in ();
-            ignore (!newList#add ((new RelativeLayerRelationship.relativeLayerRelationship ((Obj.magic layer), (!pointFactory#createXY ((!relativeRelationship#getX ()), (!relativeRelationship#getY ()))), ((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))))
+            ignore ((!newList)#add ((new RelativeLayerRelationship.relativeLayerRelationship ((Obj.magic layer), ((!pointFactory)#createXY (((!relativeRelationship)#getX ()), ((!relativeRelationship)#getY ()))), ((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))))
         done;
         (Obj.magic (!newList))
         end [@@warning "-7-20"]

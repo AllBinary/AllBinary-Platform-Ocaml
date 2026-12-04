@@ -34,6 +34,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
+let jskip_basicProfileActionScriptInput : bool ref = ref false
 class basicProfileActionScriptInput ((label : string)) =
   object (self)
     inherit BasicProfileActionScriptProcessor.basicProfileActionScriptProcessor (label) as super
@@ -65,9 +66,9 @@ class basicProfileActionScriptInput ((label : string)) =
     method basicProfileActionScriptInput_toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((GenericProfileActionScriptInputData.get_tYPE ()), ((self#getInputRobotInterface ())#getName ())));
-        ignore (!hashMap#put ((GenericProfileActionScriptInputData.get_dELAY ()), (string_of_int ((self#getTime ())))));
-        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "toHashMap()"));
+        ignore ((!hashMap)#put ((GenericProfileActionScriptInputData.get_tYPE ()), ((self#getInputRobotInterface ())#getName ())));
+        ignore ((!hashMap)#put ((GenericProfileActionScriptInputData.get_dELAY ()), (string_of_int ((self#getTime ())))));
+        ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -96,35 +97,70 @@ class basicProfileActionScriptInput ((label : string)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((super#toString ())));
-        ignore (!stringBuffer#append (" Input Type: "));
+        ignore ((!stringBuffer)#append ((super#toString ())));
+        ignore ((!stringBuffer)#append (" Input Type: "));
         if ((self#getInputRobotInterface ()) != (Obj.magic 0)) then begin
-            ignore (!stringBuffer#append (((self#getInputRobotInterface ())#getName ())))
+            ignore ((!stringBuffer)#append (((self#getInputRobotInterface ())#getName ())))
         end else begin
-            ignore (!stringBuffer#append ((StringUtil.getInstance ())#nULL_STRING))
+            ignore ((!stringBuffer)#append ((StringUtil.getInstance ())#nULL_STRING))
         end;
-        ignore (!stringBuffer#append (" Time: "));
-        ignore (!stringBuffer#appendlong ((self#getTime ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (" Time: "));
+        ignore ((!stringBuffer)#appendlong ((self#getTime ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer
       begin
+        let jskip = !jskip_basicProfileActionScriptInput in jskip_basicProfileActionScriptInput := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         inputRobotInterface <- ((Obj.magic 0) :> InputRobotInterface.inputRobotInterface);
         time <- 0;
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#commonStrings)#sTART)) ^ label), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
+        ignore ((Obj.magic logUtil)#putF (((self#commonStrings)#sTART ^ label), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         let inputRobotFactory : InputRobotFactory.inputRobotFactory ref = ref (((InputRobotFactory.getInstance ()) :> InputRobotFactory.inputRobotFactory)) in ();
-        let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic (!inputRobotFactory#get_j0 ())))) in ();
-        let set : Obj.t ref = ref ((Obj.repr ((Obj.magic !hashtable)#keySet ()))) in ();
-        let iterator : Obj.t ref = ref ((Obj.repr ((Obj.magic !set)#iterator ()))) in ();
-        (self#setInputRobotInterface ((!inputRobotFactory#get_j1 ((Obj.magic ((Obj.magic !iterator)#next ()))))));
+        let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic ((!inputRobotFactory)#get_j0 ())))) in ();
+        let set : Obj.t ref = ref ((Obj.repr ((Obj.magic (!hashtable))#keySet ()))) in ();
+        let iterator : Obj.t ref = ref ((Obj.repr ((Obj.magic (!set))#iterator ()))) in ();
+        (self#setInputRobotInterface (((!inputRobotFactory)#get_j1 ((Obj.magic ((Obj.magic (!iterator))#next ()))))));
         (self#setTime (0))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_basicProfileActionScriptInput_2 (jself : Obj.t) ((label : string), node) : unit =
+  let self : basicProfileActionScriptInput = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        ignore ((Obj.magic self#logUtil)#putF (((self#commonStrings)#sTART ^ label), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_tYPE ()), (node#getChildNodes ()))))) in ();
+        let inputTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNode)))) in ();
+        let timeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((GenericProfileActionScriptInputData.get_dELAY ()), (node#getChildNodes ()))))) in ();
+        if ((Obj.magic !timeNode) != (Obj.magic 0)) then begin
+            let delayString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !timeNode)))) in ();
+            (self#setTime ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!delayString)))))))
+        end else begin
+            (self#setTime (0))
+        end;
+        (self#setInputRobotInterface (((InputRobotFactory.getInstance ())#get (!inputTypeString))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "BasicProfileActionScriptInput" (fun arguments -> Obj.repr (new basicProfileActionScriptInput (Obj.obj arguments)))
+let new_basicProfileActionScriptInput_2 ((label : string), node) =
+  jskip_basicProfileActionScriptInput := true;
+  let self = new basicProfileActionScriptInput ((Obj.magic label)) in
+        (* super(...) is the inherit clause *) ();
+        ignore ((Obj.magic self#logUtil)#putF (((self#commonStrings)#sTART ^ label), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_tYPE ()), (node#getChildNodes ()))))) in ();
+        let inputTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNode)))) in ();
+        let timeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((GenericProfileActionScriptInputData.get_dELAY ()), (node#getChildNodes ()))))) in ();
+        if ((Obj.magic !timeNode) != (Obj.magic 0)) then begin
+            let delayString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !timeNode)))) in ();
+            (self#setTime ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!delayString)))))))
+        end else begin
+            (self#setTime (0))
+        end;
+        (self#setInputRobotInterface (((InputRobotFactory.getInstance ())#get (!inputTypeString))));
+  self [@@warning "-26-27"]
+let () = java_register_constructor "BasicProfileActionScriptInput:2" (fun arguments -> Obj.repr (new_basicProfileActionScriptInput_2 (Obj.obj arguments)))
 
 

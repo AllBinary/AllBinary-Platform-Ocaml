@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 (* import org.allbinary.logic.visual.transform.info.TransformInfoInterface *)
 
-class contextTransformer ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class contextTransformer ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit BasicTransformer.basicTransformer (abeClientInformation, transformInfoInterface)
+    inherit BasicTransformer.basicTransformer (abeClientInformation_arg, transformInfoInterface_arg)
     
 
     initializer

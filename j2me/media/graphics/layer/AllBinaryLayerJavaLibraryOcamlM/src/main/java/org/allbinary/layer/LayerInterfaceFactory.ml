@@ -49,10 +49,10 @@ class layerInterfaceFactory () =
         let hashtable = Obj.repr hashtable in
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (hASHTABLE_LABEL))#append (((StringUtil.getInstance ())#toString ((Obj.magic hashtable))))))), (Obj.magic self), !commonStrings#gET_INSTANCE));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (hASHTABLE_LABEL))#append (((StringUtil.getInstance ())#toString ((Obj.magic hashtable))))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
         let typeInteger : int ref = ref ((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (Layer.get_iD ())))))) in ();
-        let layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface ref = ref (((Obj.magic list#objectArray.((!typeInteger - 1))) :> LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface)) in ();
-        (Obj.magic ((!layerInterfaceFactoryInterface#getNextInstance ((Obj.magic hashtable), x, y, z))))
+        let layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface ref = ref (((Obj.magic list#objectArray.(((!typeInteger) - 1))) :> LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface)) in ();
+        (Obj.magic (((!layerInterfaceFactoryInterface)#getNextInstance ((Obj.magic hashtable), x, y, z))))
         end [@@warning "-20"]
     
 

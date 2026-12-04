@@ -40,7 +40,7 @@ class diveAndDirectionalTrackingAIFactory () =
             visitorCanBeNull := (Obj.repr ((ThrustAIVisitorFactory.getInstance ())))
         end;
         let hashtable2 : Obj.t ref = ref ((Obj.repr ((new BasicProbabilityAIDataFactory.basicProbabilityAIDataFactory ())#getInstance ()))) in ();
-        ignore ((Obj.magic !hashtable2)#put ((BasicAI.get_aI_VISITOR ()), (LastKeyAIVisitorFactory.getInstance ())));
+        ignore ((Obj.magic (!hashtable2))#put ((BasicAI.get_aI_VISITOR ()), (LastKeyAIVisitorFactory.getInstance ())));
         let artificialIntelligenceInterface : ArtificialIntelligenceInterface.artificialIntelligenceInterface ref = ref ((((new BasicRandomAIFactory.basicRandomAIFactory ())#getInstance ((Obj.magic !hashtable2), (Obj.magic ownerLayerInterface), (Obj.magic gameInput))) :> ArtificialIntelligenceInterface.artificialIntelligenceInterface)) in ();
         (Obj.magic ((new DiveAndDirectionalTrackingAI.diveAndDirectionalTrackingAI ((Obj.magic ownerLayerInterface), !artificialIntelligenceInterface, (Obj.magic gameInput), (Obj.magic !visitorCanBeNull)))))
         end [@@warning "-20"]

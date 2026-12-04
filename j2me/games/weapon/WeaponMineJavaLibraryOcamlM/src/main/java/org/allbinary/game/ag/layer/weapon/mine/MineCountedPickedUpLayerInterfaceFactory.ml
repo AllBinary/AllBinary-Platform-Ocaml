@@ -68,7 +68,7 @@ class mineCountedPickedUpLayerInterfaceFactory () =
         let sourceLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (smallIntegerSingletonFactory#getAt (0)))))) :> AllBinaryLayer.allBinaryLayer)) in ();
         let angle : int ref = ref ((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (smallIntegerSingletonFactory#getAt (1))))))) in ();
         let scoreableInterface : ScoreableInterface.scoreableInterface ref = ref (((Obj.magic !sourceLayerInterface) :> ScoreableInterface.scoreableInterface)) in ();
-        (Obj.magic ((weaponLayerCircularStaticPool#getInstanceWeaponLayer (!sourceLayerInterface, x, y, z, (java_to_int (Obj.repr (!angle))), 0, weaponProperties, !scoreableInterface))))
+        (Obj.magic ((weaponLayerCircularStaticPool#getInstanceWeaponLayer (!sourceLayerInterface, x, y, z, (!angle), 0, weaponProperties, !scoreableInterface))))
         end [@@warning "-7-20"]
 
     initializer

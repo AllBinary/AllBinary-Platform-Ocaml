@@ -64,16 +64,16 @@ class pathFinder () =
         begin
         geographicMapInterface <- (Obj.repr ((Obj.magic geographicMapInterface_arg)));
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface_arg)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        costArray <- (Array.make_matrix ((!tiledLayer#getColumns ())) ((!tiledLayer#getRows ())) (Obj.magic 0));
+        costArray <- (Array.make_matrix (((!tiledLayer)#getColumns ())) (((!tiledLayer)#getRows ())) (Obj.magic 0));
         let basicGeographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((Obj.magic geographicMapInterface_arg)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
         let node : PathFindingNodeCost.pathFindingNodeCost ref = ref (((Obj.magic 0) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         let sizeX : int ref = ref ((Array.length costArray)) in ();
         let sizeY : int ref = ref ((Array.length costArray.(0))) in ();
         for column = 0 to !sizeX - 1 do
             for row = 0 to !sizeY - 1 do
-                let geographicMapCellType : GeographicMapCellType.geographicMapCellType ref = ref ((((Obj.magic geographicMapInterface_arg)#getCellTypeAt ((!basicGeographicMapCellPositionFactory#getAt (column, row)))) :> GeographicMapCellType.geographicMapCellType)) in ();
+                let geographicMapCellType : GeographicMapCellType.geographicMapCellType ref = ref ((((Obj.magic geographicMapInterface_arg)#getCellTypeAt (((!basicGeographicMapCellPositionFactory)#getAt (column, row)))) :> GeographicMapCellType.geographicMapCellType)) in ();
                 let raceTrackGeographicMapCellType : RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ref = ref (((Obj.magic !geographicMapCellType) :> RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType)) in ();
-                node := (new PathFindingNodeCost.pathFindingNodeCost ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (!basicGeographicMapCellPositionFactory#getAt (column, row)), (new PathFindingNodeCostInfo.pathFindingNodeCostInfo ((!raceTrackGeographicMapCellType#getTravelCost ()), (- 1)))));
+                node := (new PathFindingNodeCost.pathFindingNodeCost ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), ((!basicGeographicMapCellPositionFactory)#getAt (column, row)), (new PathFindingNodeCostInfo.pathFindingNodeCostInfo (((!raceTrackGeographicMapCellType)#getTravelCost ()), (- 1)))));
                 costArray.(column).(row) <- !node
             done
         done
@@ -86,9 +86,9 @@ class pathFinder () =
         begin
         (try
             (Obj.magic ((self#search ((Obj.magic ((Obj.magic startPathFindingNodeList)#get (0))), (Obj.magic ((Obj.magic endPathFindingNodeList)#get (0)))))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "search", e));
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "search", e));
             (Obj.magic ((basicArrayListUtil#getImmutableInstance ())))
         end)
         end [@@warning "-7-20"]
@@ -118,7 +118,7 @@ class pathFinder () =
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#findPath ((Obj.magic startPathFindingNode)#geographicMapCellPosition, (Obj.magic endPathFindingNode)#geographicMapCellPosition)) :> BasicArrayList.basicArrayList)) in ();
         let pathList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!pathList#add (!list));
+        ignore ((!pathList)#add (!list));
         (Obj.magic (!pathList))
         end [@@warning "-7-20"]
     
@@ -143,7 +143,7 @@ class pathFinder () =
             raise (Java_return (Obj.repr ((basicArrayListUtil#getImmutableInstance ()))))
         end;
         let pathList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!pathList#add (!list));
+        ignore ((!pathList)#add (!list));
         ignore ((Obj.magic multipassState)#set_iteration (0));
         ignore ((Obj.magic multipassState)#set_step (0));
         (Obj.magic (!pathList))
@@ -168,41 +168,41 @@ class pathFinder () =
             for row = 0 to !sizeY - 1 do
                 discoveryCalculation := ((mathUtil#abs ((column - !targetColumn))) + (mathUtil#abs ((row - !targetRow))));
                 node := costArray.(column).(row);
-                !node#pathFindingNodeCostInfoP#set_totalCostP (0);
-                !node#pathFindingNodeCostInfoP#set_costToEndP (!discoveryCalculation)
+                (!node)#pathFindingNodeCostInfoP#set_totalCostP (0);
+                (!node)#pathFindingNodeCostInfoP#set_costToEndP (!discoveryCalculation)
             done
         done;
         let startNode : PathFindingNodeCost.pathFindingNodeCost ref = ref ((costArray.(((Obj.magic start)#getColumn ())).(((Obj.magic start)#getRow ())) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         ignore (openPriorityQueue#add (!startNode));
         let geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap ref = ref (((Obj.magic geographicMapInterface) :> BasicGeographicMap.basicGeographicMap)) in ();
-        let basicGeographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref (((!geographicMapInterface_arg#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
-        let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface_arg#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+        let basicGeographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((!geographicMapInterface_arg)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
+        let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface_arg)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let targetNode : PathFindingNodeCost.pathFindingNodeCost ref = ref ((costArray.(((Obj.magic target)#getColumn ())).(((Obj.magic target)#getRow ())) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         let current : PathFindingNodeCost.pathFindingNodeCost ref = ref (((Obj.magic 0) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         (try while true do
             current := (openPriorityQueue#poll ());
             ignore (closedSet#add (!current));
-            if (!current#equals (!targetNode)) then begin
+            if (java_equals (Obj.repr ((!current))) (Obj.repr (!targetNode))) then begin
                 raise (Java_return (Obj.repr ((self#extractPath ((Obj.magic start), !current)))))
             end;
             let neighbor : PathFindingNodeCost.pathFindingNodeCost ref = ref (((Obj.magic 0) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
             let neighborInfo : PathFindingNodeCostInfo.pathFindingNodeCostInfo ref = ref (((Obj.magic 0) :> PathFindingNodeCostInfo.pathFindingNodeCostInfo)) in ();
             let calculatedCost : int ref = ref (0) in ();
-            for column = ((!current#geographicMapCellPosition#getColumn ()) - 1) to ((!current#geographicMapCellPosition#getColumn ()) + 2) - 1 do
-                for row = ((!current#geographicMapCellPosition#getRow ()) - 1) to ((!current#geographicMapCellPosition#getRow ()) + 2) - 1 do
+            for column = (((!current)#geographicMapCellPosition#getColumn ()) - 1) to (((!current)#geographicMapCellPosition#getColumn ()) + 2) - 1 do
+                for row = (((!current)#geographicMapCellPosition#getRow ()) - 1) to (((!current)#geographicMapCellPosition#getRow ()) + 2) - 1 do
                     (try
-                    if (((((column > 0) && (row > 0)) && (column < (!allBinaryTiledLayer#getColumns ()))) && (row < (!allBinaryTiledLayer#getRows ()))) && (!geographicMapInterface_arg#isOnMap ((!basicGeographicMapCellPositionFactory#getAt (column, row))))) then begin
+                    if (((((column > 0) && (row > 0)) && (column < ((!allBinaryTiledLayer)#getColumns ()))) && (row < ((!allBinaryTiledLayer)#getRows ()))) && ((!geographicMapInterface_arg)#isOnMap (((!basicGeographicMapCellPositionFactory)#getAt (column, row))))) then begin
                         neighbor := costArray.(column).(row);
                         if (closedSet#contains (!neighbor)) then begin
                             raise Java_continue
                         end;
-                        neighborInfo := !neighbor#pathFindingNodeCostInfoP;
-                        calculatedCost := ((!neighborInfo#costToEndP + !neighborInfo#costFromStartP) + !current#pathFindingNodeCostInfoP#totalCostP);
-                        if ((!calculatedCost < !neighborInfo#totalCostP) || (not (openPriorityQueue#contains (!neighbor)))) then begin
-                            !neighborInfo#set_totalCostP (!calculatedCost);
-                            !neighbor#set_parent (!current);
+                        neighborInfo := (!neighbor)#pathFindingNodeCostInfoP;
+                        calculatedCost := (((!neighborInfo)#costToEndP + (!neighborInfo)#costFromStartP) + (!current)#pathFindingNodeCostInfoP#totalCostP);
+                        if ((!calculatedCost < (!neighborInfo)#totalCostP) || (not (openPriorityQueue#contains (!neighbor)))) then begin
+                            (!neighborInfo)#set_totalCostP (!calculatedCost);
+                            (!neighbor)#set_parent (!current);
                             if (not (openPriorityQueue#contains (!neighbor))) then begin
-                                if (!geographicMapInterface_arg#isOfFourDirections (!current#geographicMapCellPosition, !neighbor#geographicMapCellPosition)) then begin
+                                if ((!geographicMapInterface_arg)#isOfFourDirections ((!current)#geographicMapCellPosition, (!neighbor)#geographicMapCellPosition)) then begin
                                     ignore (openPriorityQueue#add (!neighbor))
                                 end
                             end
@@ -235,8 +235,8 @@ class pathFinder () =
             for row = 0 to !sizeY - 1 do
                 discoveryCalculation := ((mathUtil#abs ((column - !targetColumn))) + (mathUtil#abs ((row - !targetRow))));
                 node := costArray.(column).(row);
-                !node#pathFindingNodeCostInfoP#set_totalCostP (0);
-                !node#pathFindingNodeCostInfoP#set_costToEndP (!discoveryCalculation)
+                (!node)#pathFindingNodeCostInfoP#set_totalCostP (0);
+                (!node)#pathFindingNodeCostInfoP#set_costToEndP (!discoveryCalculation)
             done
         done;
         let startNode : PathFindingNodeCost.pathFindingNodeCost ref = ref ((costArray.(((Obj.magic start)#getColumn ())).(((Obj.magic start)#getRow ())) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
@@ -251,35 +251,35 @@ class pathFinder () =
         try
         begin
         let geographicMapInterface_arg : BasicGeographicMap.basicGeographicMap ref = ref (((Obj.magic geographicMapInterface) :> BasicGeographicMap.basicGeographicMap)) in ();
-        let basicGeographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref (((!geographicMapInterface_arg#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
-        let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((!geographicMapInterface_arg#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+        let basicGeographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ref = ref ((((!geographicMapInterface_arg)#getGeographicMapCellPositionFactory ()) :> BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory)) in ();
+        let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface_arg)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let targetNode : PathFindingNodeCost.pathFindingNodeCost ref = ref ((costArray.(((Obj.magic target)#getColumn ())).(((Obj.magic target)#getRow ())) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         let current : PathFindingNodeCost.pathFindingNodeCost ref = ref (((Obj.magic 0) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         let total : int ref = ref (0) in ();
         (try while true do
             current := (openPriorityQueue#poll ());
             ignore (closedSet#add (!current));
-            if (!current#equals (!targetNode)) then begin
+            if (java_equals (Obj.repr ((!current))) (Obj.repr (!targetNode))) then begin
                 raise (Java_return (Obj.repr ((self#extractPath ((Obj.magic start), !current)))))
             end;
             let neighbor : PathFindingNodeCost.pathFindingNodeCost ref = ref (((Obj.magic 0) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
             let neighborInfo : PathFindingNodeCostInfo.pathFindingNodeCostInfo ref = ref (((Obj.magic 0) :> PathFindingNodeCostInfo.pathFindingNodeCostInfo)) in ();
             let calculatedCost : int ref = ref (0) in ();
-            for column = ((!current#geographicMapCellPosition#getColumn ()) - 1) to ((!current#geographicMapCellPosition#getColumn ()) + 2) - 1 do
-                for row = ((!current#geographicMapCellPosition#getRow ()) - 1) to ((!current#geographicMapCellPosition#getRow ()) + 2) - 1 do
+            for column = (((!current)#geographicMapCellPosition#getColumn ()) - 1) to (((!current)#geographicMapCellPosition#getColumn ()) + 2) - 1 do
+                for row = (((!current)#geographicMapCellPosition#getRow ()) - 1) to (((!current)#geographicMapCellPosition#getRow ()) + 2) - 1 do
                     (try
-                    if (((((column > 0) && (row > 0)) && (column < (!allBinaryTiledLayer#getColumns ()))) && (row < (!allBinaryTiledLayer#getRows ()))) && (!geographicMapInterface_arg#isOnMap ((!basicGeographicMapCellPositionFactory#getAt (column, row))))) then begin
+                    if (((((column > 0) && (row > 0)) && (column < ((!allBinaryTiledLayer)#getColumns ()))) && (row < ((!allBinaryTiledLayer)#getRows ()))) && ((!geographicMapInterface_arg)#isOnMap (((!basicGeographicMapCellPositionFactory)#getAt (column, row))))) then begin
                         neighbor := costArray.(column).(row);
                         if (closedSet#contains (!neighbor)) then begin
                             raise Java_continue
                         end;
-                        neighborInfo := !neighbor#pathFindingNodeCostInfoP;
-                        calculatedCost := ((!neighborInfo#costToEndP + !neighborInfo#costFromStartP) + !current#pathFindingNodeCostInfoP#totalCostP);
-                        if ((!calculatedCost < !neighborInfo#totalCostP) || (not (openPriorityQueue#contains (!neighbor)))) then begin
-                            !neighborInfo#set_totalCostP (!calculatedCost);
-                            !neighbor#set_parent (!current);
+                        neighborInfo := (!neighbor)#pathFindingNodeCostInfoP;
+                        calculatedCost := (((!neighborInfo)#costToEndP + (!neighborInfo)#costFromStartP) + (!current)#pathFindingNodeCostInfoP#totalCostP);
+                        if ((!calculatedCost < (!neighborInfo)#totalCostP) || (not (openPriorityQueue#contains (!neighbor)))) then begin
+                            (!neighborInfo)#set_totalCostP (!calculatedCost);
+                            (!neighbor)#set_parent (!current);
                             if (not (openPriorityQueue#contains (!neighbor))) then begin
-                                if (!geographicMapInterface_arg#isOfFourDirections (!current#geographicMapCellPosition, !neighbor#geographicMapCellPosition)) then begin
+                                if ((!geographicMapInterface_arg)#isOfFourDirections ((!current)#geographicMapCellPosition, (!neighbor)#geographicMapCellPosition)) then begin
                                     ignore (openPriorityQueue#add (!neighbor))
                                 end
                             end
@@ -305,11 +305,11 @@ class pathFinder () =
         let current = ref current in
         begin
         let path : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        while ((Obj.repr (Obj.magic !current)#parent) != (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) do
-            ignore (!path#add ((Obj.magic !current)#geographicMapCellPosition));
-            current := Obj.repr ((Obj.magic (Obj.magic !current)#parent))
+        while ((Obj.repr (Obj.magic (!current))#parent) != (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) do
+            ignore ((!path)#add ((Obj.magic (!current))#geographicMapCellPosition));
+            current := Obj.repr ((Obj.magic (Obj.magic (!current))#parent))
         done;
-        ignore (!path#add ((Obj.magic start)));
+        ignore ((!path)#add ((Obj.magic start)));
         ignore (basicArrayListUtil#reverse (!path));
         (Obj.magic (!path))
         end [@@warning "-7-20"]

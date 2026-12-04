@@ -26,7 +26,7 @@ class touchScreenTypeFactory () =
       begin
         ();
         let touchScreenFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !touchScreenFactory)#setTouch (true))
+        ignore ((Obj.magic (!touchScreenFactory))#setTouch (true))
       end
   end
 let () = java_register_constructor "TouchScreenTypeFactory" (fun arguments -> Obj.repr (new touchScreenTypeFactory (Obj.obj arguments)))

@@ -49,30 +49,30 @@ class gameKeyMappingFactory () =
         intKeyToGameKey <- (Array.make ((InputFactory.getInstance ())#mAX) (Obj.magic 0));
         ();
         let gameKeyFactory : GameKeyFactory.gameKeyFactory ref = ref (((GameKeyFactory.getInstance ()) :> GameKeyFactory.gameKeyFactory)) in ();
-        (self#setGameKey (!gameKeyFactory#nONE));
-        (self#setGameKey (!gameKeyFactory#uP));
-        (self#setGameKey (!gameKeyFactory#dOWN));
-        (self#setGameKey (!gameKeyFactory#lEFT));
-        (self#setGameKey (!gameKeyFactory#rIGHT));
-        (self#setGameKey (!gameKeyFactory#kEY_POUND));
-        (self#setGameKey (!gameKeyFactory#kEY_STAR));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM0));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM1));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM2));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM3));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM4));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM5));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM6));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM7));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM8));
-        (self#setGameKey (!gameKeyFactory#kEY_NUM9));
-        (self#setGameKey (!gameKeyFactory#gAME_A));
-        (self#setGameKey (!gameKeyFactory#gAME_B));
-        (self#setGameKey (!gameKeyFactory#gAME_C));
-        (self#setGameKey (!gameKeyFactory#gAME_D));
-        (self#setGameKey (!gameKeyFactory#fIRE));
-        (self#setGameKey (!gameKeyFactory#lEVEL_DOWN));
-        (self#setGameKey (!gameKeyFactory#lEVEL_UP))
+        (self#setGameKey ((!gameKeyFactory)#nONE));
+        (self#setGameKey ((!gameKeyFactory)#uP));
+        (self#setGameKey ((!gameKeyFactory)#dOWN));
+        (self#setGameKey ((!gameKeyFactory)#lEFT));
+        (self#setGameKey ((!gameKeyFactory)#rIGHT));
+        (self#setGameKey ((!gameKeyFactory)#kEY_POUND));
+        (self#setGameKey ((!gameKeyFactory)#kEY_STAR));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM0));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM1));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM2));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM3));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM4));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM5));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM6));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM7));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM8));
+        (self#setGameKey ((!gameKeyFactory)#kEY_NUM9));
+        (self#setGameKey ((!gameKeyFactory)#gAME_A));
+        (self#setGameKey ((!gameKeyFactory)#gAME_B));
+        (self#setGameKey ((!gameKeyFactory)#gAME_C));
+        (self#setGameKey ((!gameKeyFactory)#gAME_D));
+        (self#setGameKey ((!gameKeyFactory)#fIRE));
+        (self#setGameKey ((!gameKeyFactory)#lEVEL_DOWN));
+        (self#setGameKey ((!gameKeyFactory)#lEVEL_UP))
       end
   end
 let () = java_register_constructor "GameKeyMappingFactory" (fun arguments -> Obj.repr (new gameKeyMappingFactory (Obj.obj arguments)))

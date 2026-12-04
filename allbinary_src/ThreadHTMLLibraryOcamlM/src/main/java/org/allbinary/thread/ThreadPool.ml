@@ -84,7 +84,7 @@ class threadPool ((_poolName : string), (_numThreads_arg : int), (_priority : in
         begin
         let runnable : java_runnable ref = ref (((self#getTask ()) :> java_runnable)) in ();
         if (!runnable != (Obj.magic 0)) then begin
-            ignore (!runnable#run ())
+            ignore ((!runnable)#run ())
         end
         end
     
@@ -110,7 +110,7 @@ class threadPool ((_poolName : string), (_numThreads_arg : int), (_priority : in
             let lowerPriorityRunnable : PriorityRunnable.priorityRunnable ref = ref ((threadObjectUtil#nULL_PRIORITY_RUNNABLE :> PriorityRunnable.priorityRunnable)) in ();
             (try for index = 0 to !size - 1 do
                 runnable := (Obj.magic (taskQueue#get (index)));
-                if ((!runnable#getPriority ()) > ((Obj.magic task)#getPriority ())) then begin
+                if (((!runnable)#getPriority ()) > ((Obj.magic task)#getPriority ())) then begin
                     lowerPriorityRunnable := !runnable;
                     raise Java_break
                 end

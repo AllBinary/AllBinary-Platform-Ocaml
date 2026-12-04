@@ -27,9 +27,9 @@ let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanc
 let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "ImageThreadPool.get_instance" (fun _ -> Obj.repr (get_instance ()))
 let () = java_register_static "ImageThreadPool.set_instance" (fun value' -> set_instance value'; Obj.repr ())
-class imageThreadPool ((poolName : string), (numThreads : int), (priority : int)) =
+class imageThreadPool ((poolName : string), (numThreads_arg : int), (priority : int)) =
   object
-    inherit ThreadPool.threadPool (poolName, numThreads, priority) as super
+    inherit ThreadPool.threadPool (poolName, numThreads_arg, priority) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'

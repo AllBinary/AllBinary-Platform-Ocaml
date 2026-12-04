@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.ABHashtable *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class terrainPatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class terrainPatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit PacePatrolAI.pacePatrolAI (hashtable, ownerLayerInterface, gameInput) as super
+    inherit PacePatrolAI.pacePatrolAI (hashtable, ownerLayerInterface_arg, gameInput_arg) as super
     val mutable terrainEventListener : TerrainEventListener.terrainEventListener = (Obj.magic 0)
     method terrainEventListener = terrainEventListener
     method set_terrainEventListener value' = terrainEventListener <- value'
@@ -54,11 +54,11 @@ class terrainPatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinar
     method changeDirectionIfCliffReached () : unit =
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((terrainEventListener#getList ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!list#size ())) in ();
+        let size : int ref = ref (((!list)#size ())) in ();
         for index = 0 to !size - 1 do
-            let terrainEvent : TerrainEvent.terrainEvent ref = ref (((Obj.magic (!list#removeAt (index))) :> TerrainEvent.terrainEvent)) in ();
-            let basicTerrainInfo : BasicTerrainInfo.basicTerrainInfo ref = ref (((!terrainEvent#getBasicTerrainInfo ()) :> BasicTerrainInfo.basicTerrainInfo)) in ();
-            let angle : Angle.angle ref = ref (((!basicTerrainInfo#getAngle ()) :> Angle.angle)) in ();
+            let terrainEvent : TerrainEvent.terrainEvent ref = ref (((Obj.magic ((!list)#removeAt (index))) :> TerrainEvent.terrainEvent)) in ();
+            let basicTerrainInfo : BasicTerrainInfo.basicTerrainInfo ref = ref ((((!terrainEvent)#getBasicTerrainInfo ()) :> BasicTerrainInfo.basicTerrainInfo)) in ();
+            let angle : Angle.angle ref = ref ((((!basicTerrainInfo)#getAngle ()) :> Angle.angle)) in ();
             if ((Obj.repr !angle) == (Obj.repr dOWN)) then begin
                 ignore (self#nextDirection ());
                 if (not (self#isFollowLimitedByTerrain)) then begin
@@ -76,7 +76,7 @@ class terrainPatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinar
         cLIFF <- ((new BasicTerrainInfo.basicTerrainInfo (dOWN)) :> BasicTerrainInfo.basicTerrainInfo);
         ();
         (* super(...) is the inherit clause *) ();
-        ignore ((TerrainEventHandler.getInstance (ownerLayerInterface))#addListener (terrainEventListener));
+        ignore ((TerrainEventHandler.getInstance (ownerLayerInterface_arg))#addListener (terrainEventListener));
         ignore (terrainEventListener#onTerrainEvent (((TerrainEventCircularStaticPool.getInstance ())#getNext (cLIFF))))
       end
   end

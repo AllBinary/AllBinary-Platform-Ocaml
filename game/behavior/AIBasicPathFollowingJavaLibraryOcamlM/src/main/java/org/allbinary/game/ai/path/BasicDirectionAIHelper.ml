@@ -76,14 +76,14 @@ class basicDirectionAIHelper ((name_arg : string), (angleInfo_arg : AngleInfo.an
         let keyDirection : int ref = ref ((- 1)) in ();
         let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref (((angleInfo#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
         let directionFactory : DirectionFactory.directionFactory ref = ref (((DirectionFactory.getInstance ()) :> DirectionFactory.directionFactory)) in ();
-        if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr !directionFactory#dOWN)) then begin
-            keyDirection := (self#getAIKeyPressed (!angleIncrementInfo#dOWN_FRAME))
-        end else if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr !directionFactory#uP)) then begin
-            keyDirection := (self#getAIKeyPressed (!angleIncrementInfo#uP_FRAME))
-        end else if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr !directionFactory#lEFT)) then begin
-            keyDirection := (self#getAIKeyPressed (!angleIncrementInfo#lEFT_FRAME))
-        end else if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr !directionFactory#rIGHT)) then begin
-            keyDirection := (self#getAIKeyPressed (!angleIncrementInfo#rIGHT_FRAME))
+        if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr (!directionFactory)#dOWN)) then begin
+            keyDirection := (self#getAIKeyPressed ((!angleIncrementInfo)#dOWN_FRAME))
+        end else if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr (!directionFactory)#uP)) then begin
+            keyDirection := (self#getAIKeyPressed ((!angleIncrementInfo)#uP_FRAME))
+        end else if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr (!directionFactory)#lEFT)) then begin
+            keyDirection := (self#getAIKeyPressed ((!angleIncrementInfo)#lEFT_FRAME))
+        end else if ((Obj.repr (Obj.magic geographicMapDirectionData)) == (Obj.repr (!directionFactory)#rIGHT)) then begin
+            keyDirection := (self#getAIKeyPressed ((!angleIncrementInfo)#rIGHT_FRAME))
         end;
         !keyDirection
         end [@@warning "-20"]

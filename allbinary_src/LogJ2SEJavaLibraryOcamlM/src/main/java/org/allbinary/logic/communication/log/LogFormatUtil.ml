@@ -73,33 +73,33 @@ class logFormatUtil () =
         let exception_ = Obj.repr exception_ in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((self#getF (className, functionName)) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((self#getO (exception_))));
-        ignore (!stringBuffer#append (sPECIAL_MESSAGE));
-        ignore (!stringBuffer#append (specialMessage));
-        ignore (!stringBuffer#append (commonSeps#nEW_LINE));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((self#getO (exception_))));
+        ignore ((!stringBuffer)#append (sPECIAL_MESSAGE));
+        ignore ((!stringBuffer)#append (specialMessage));
+        ignore ((!stringBuffer)#append (commonSeps#nEW_LINE));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
     method getS ((className : string), (functionName : string), (specialMessage : string)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((self#getF (className, functionName)) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (sPECIAL_MESSAGE));
-        ignore (!stringBuffer#append (specialMessage));
-        ignore (!stringBuffer#append (commonSeps#nEW_LINE));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (sPECIAL_MESSAGE));
+        ignore ((!stringBuffer)#append (specialMessage));
+        ignore ((!stringBuffer)#append (commonSeps#nEW_LINE));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
     method getF : 'return. string * string -> 'return = fun ((className : string), (functionName : string)) ->
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (tIME));
-        ignore (!stringBuffer#append (((Obj.magic timeStampUtil)#getAsString ())));
-        ignore (!stringBuffer#append (cLASS_NAME));
-        ignore (!stringBuffer#append (className));
-        ignore (!stringBuffer#append (fUNCTION_CALL));
-        ignore (!stringBuffer#append (functionName));
+        ignore ((!stringBuffer)#append (tIME));
+        ignore ((!stringBuffer)#append (((Obj.magic timeStampUtil)#getAsString ())));
+        ignore ((!stringBuffer)#append (cLASS_NAME));
+        ignore ((!stringBuffer)#append (className));
+        ignore ((!stringBuffer)#append (fUNCTION_CALL));
+        ignore ((!stringBuffer)#append (functionName));
         (Obj.magic (!stringBuffer))
         end
     
@@ -110,16 +110,16 @@ class logFormatUtil () =
         begin
         if ((Obj.repr exception_) != (Obj.repr nullUtil#nULL_OBJECT)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (lOG_ERROR));
+            ignore ((!stringBuffer)#append (lOG_ERROR));
             let exceptionAsString : string ref = ref ((java_string_of (Obj.repr exception_))) in ();
-            ignore (!stringBuffer#append (!exceptionAsString));
-            ignore (!stringBuffer#append (sTACK_TRACE));
+            ignore ((!stringBuffer)#append (!exceptionAsString));
+            ignore ((!stringBuffer)#append (sTACK_TRACE));
             if ((Obj.repr exception_) != (Obj.repr nullUtil#nULL_OBJECT)) then begin
-                ignore (!stringBuffer#append (((Obj.magic exceptionUtil)#getStackTrace ((Obj.magic exception_)))))
+                ignore ((!stringBuffer)#append (((Obj.magic exceptionUtil)#getStackTrace ((Obj.magic exception_)))))
             end else begin
-                ignore (!stringBuffer#append (stringUtil#nULL_STRING))
+                ignore ((!stringBuffer)#append (stringUtil#nULL_STRING))
             end;
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end else begin
             raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
         end

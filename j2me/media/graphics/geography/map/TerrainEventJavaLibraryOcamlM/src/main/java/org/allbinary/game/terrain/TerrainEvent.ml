@@ -33,10 +33,10 @@ class terrainEvent ((basicTerrainInfo_arg : Obj.t)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("TerrainEvent: \n"));
-        ignore (!stringBuffer#append ("LayerInterface: "));
-        ignore (!stringBuffer#append ((java_string_of (Obj.repr basicTerrainInfo))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ("TerrainEvent: \n"));
+        ignore ((!stringBuffer)#append ("LayerInterface: "));
+        ignore ((!stringBuffer)#append ((java_string_of (Obj.repr basicTerrainInfo))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 

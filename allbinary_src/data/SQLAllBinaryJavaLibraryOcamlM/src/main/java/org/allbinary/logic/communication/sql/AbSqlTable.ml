@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class abSqlTable ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnectionInfo)) =
+class abSqlTable ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnectionInfo)) =
   object (self)
-    inherit AbSqlBasic.abSqlBasic (databaseConnectionInfoInterface)
+    inherit AbSqlBasic.abSqlBasic (databaseConnectionInfoInterface_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -66,7 +66,7 @@ class abSqlTable ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnecti
                 ignore ((Obj.magic logUtil)#putF ((((tABLE_CREATION_SUCCESS ^ tableName) ^ " with statement: ") ^ data), (Obj.magic self), mETHOD_CREATED_TABLE))
             end;
             (tableName ^ (self#sqlStrings)#cREATE_RETURN)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((("Table Creation Failed: " ^ tableName) ^ " with statement: ") ^ data), (Obj.magic self), mETHOD_CREATED_TABLE, e))
             end;
@@ -81,12 +81,12 @@ class abSqlTable ((databaseConnectionInfoInterface : DbConnectionInfo.dbConnecti
         (try
             ignore (self#executeSQLStatement (!sqlStatement));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((self#sUCCESS_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_DROP_TABLE))
+                ignore ((Obj.magic logUtil)#putF (((self#sUCCESS_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), mETHOD_DROP_TABLE))
             end;
             (tableName ^ dROPPED_SUCCESS)
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#fAILED_SQL_STATEMENT))) ^ !sqlStatement), (Obj.magic self), mETHOD_DROP_TABLE, e))
+                ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), mETHOD_DROP_TABLE, e))
             end;
             (("Failed to Drop " ^ tableName) ^ " table.")
         end)

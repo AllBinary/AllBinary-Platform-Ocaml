@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.CollidableRTSBehavior *)
 (* import org.allbinary.game.collision.CollidableInterfaceCompositeInterface *)
 
-class collidableWaypointBehavior ((collidable : bool)) =
+class collidableWaypointBehavior ((collidable_arg : bool)) =
   object
-    inherit CollidableRTSBehavior.collidableRTSBehavior (collidable)
+    inherit CollidableRTSBehavior.collidableRTSBehavior (collidable_arg)
     
     
 

@@ -20,9 +20,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.input.Input *)
 (* import org.allbinary.game.input.InputFactory *)
 
-class motionGestureInput ((id : int), (name : string)) =
+class motionGestureInput ((id_arg : int), (name_arg : string)) =
   object (self)
-    inherit Input.input (id, name)
+    inherit Input.input (id_arg, name_arg)
     
 
     initializer
@@ -30,7 +30,7 @@ class motionGestureInput ((id : int), (name : string)) =
         ();
         (* super(...) is the inherit clause *) ();
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
-        ignore (!inputFactory#add ((self#getId ()), (Obj.magic self)))
+        ignore ((!inputFactory)#add ((self#getId ()), (Obj.magic self)))
       end
   end
 let () = java_register_constructor "MotionGestureInput" (fun arguments -> Obj.repr (new motionGestureInput (Obj.obj arguments)))

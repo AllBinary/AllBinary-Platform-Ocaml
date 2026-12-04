@@ -25,17 +25,17 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory *)
 (* import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface *)
 
-class transformInfoCustomUriTransformer ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class transformInfoCustomUriTransformer ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit BasicTransformer.basicTransformer (abeClientInformation, transformInfoInterface)
+    inherit BasicTransformer.basicTransformer (abeClientInformation_arg, transformInfoInterface_arg)
     
 
     initializer
       begin
         ();
         (* super(...) is the inherit clause *) ();
-        let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref (((Obj.magic ((TransformInfoObjectConfigAndManipulatorFactory.getInstance ())#getInstance (abeClientInformation, transformInfoInterface))) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
-        ignore (self#setURIResolver ((Obj.magic (new CustomUriResolver.customUriResolver ((!transformInfoObjectConfigInterface#getImportUriPath ()), (Obj.magic (self#getURIResolver ())))))))
+        let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref (((Obj.magic ((TransformInfoObjectConfigAndManipulatorFactory.getInstance ())#getInstance (abeClientInformation_arg, transformInfoInterface_arg))) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
+        ignore (self#setURIResolver ((Obj.magic (new CustomUriResolver.customUriResolver (((!transformInfoObjectConfigInterface)#getImportUriPath ()), (Obj.magic (self#getURIResolver ())))))))
       end
   end
 let () = java_register_constructor "TransformInfoCustomUriTransformer" (fun arguments -> Obj.repr (new transformInfoCustomUriTransformer (Obj.obj arguments)))

@@ -28,6 +28,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.regex.replace.Replace *)
 (* import org.allbinary.string.CommonSeps *)
 
+let jskip_basicPaymentType : bool ref = ref false
 class basicPaymentType ((paymentMethod : string)) =
   object (self)
     val mutable name : string = ""
@@ -50,11 +51,11 @@ class basicPaymentType ((paymentMethod : string)) =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let uNDERSCORE : string ref = ref ("_") in ();
-        ignore (!hashMap#put ((CommonSeps.getInstance ())#sPACE, !uNDERSCORE));
-        ignore (!hashMap#put ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP, !uNDERSCORE));
-        ignore (!hashMap#put ("-", !uNDERSCORE));
+        ignore ((!hashMap)#put ((CommonSeps.getInstance ())#sPACE, !uNDERSCORE));
+        ignore ((!hashMap)#put ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP, !uNDERSCORE));
+        ignore ((!hashMap)#put ("-", !uNDERSCORE));
         let replace : Replace.replace ref = ref (((new Replace.replace (!hashMap)) :> Replace.replace)) in ();
-        name <- (!replace#all (paymentMethod));
+        name <- ((!replace)#all (paymentMethod));
         value <- paymentMethod;
         ignore ((Obj.magic (java_call_static "BasicPaymentTypeUtil.getInstance" (Obj.repr ())))#add ((Obj.magic self)))
         end
@@ -99,8 +100,8 @@ class basicPaymentType ((paymentMethod : string)) =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!vector#add (name));
-        ignore (!vector#add (value));
+        ignore ((!vector)#add (name));
+        ignore ((!vector)#add (value));
         (Obj.magic (!vector))
         end
     
@@ -108,8 +109,8 @@ class basicPaymentType ((paymentMethod : string)) =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), name));
-        ignore (!hashMap#put ((java_string_of (Obj.repr (PaymentGatewayData.get_vALUE ()))), value));
+        ignore ((!hashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), name));
+        ignore ((!hashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_vALUE ()))), value));
         (!hashMap :> java_hash_map)
         end
     
@@ -121,15 +122,32 @@ class basicPaymentType ((paymentMethod : string)) =
 
     initializer
       begin
+        let jskip = !jskip_basicPaymentType in jskip_basicPaymentType := false;
         name <- "";
         value <- "";
         ();
         ();
         ();
+        if not jskip then begin ();
         (self#init (paymentMethod))
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_basicPaymentType_3 (jself : Obj.t) ((paymentMethod : string), (paymentGatewayInterfaceFactoryInterface_arg : PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface), (paymentGatewayDomNodeFactoryInterface_arg : PaymentGatewayDomNodeFactoryInterface.paymentGatewayDomNodeFactoryInterface)) : unit =
+  let self : basicPaymentType = Obj.magic jself in
+        (self#init (paymentMethod));
+        self#set_paymentGatewayInterfaceFactoryInterface (paymentGatewayInterfaceFactoryInterface_arg);
+        self#set_paymentGatewayDomNodeFactoryInterface (paymentGatewayDomNodeFactoryInterface_arg);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "BasicPaymentType" (fun arguments -> Obj.repr (new basicPaymentType (Obj.obj arguments)))
+let new_basicPaymentType_3 ((paymentMethod : string), (paymentGatewayInterfaceFactoryInterface_arg : PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface), (paymentGatewayDomNodeFactoryInterface_arg : PaymentGatewayDomNodeFactoryInterface.paymentGatewayDomNodeFactoryInterface)) =
+  jskip_basicPaymentType := true;
+  let self = new basicPaymentType ((Obj.magic paymentMethod)) in
+        (self#init (paymentMethod));
+        self#set_paymentGatewayInterfaceFactoryInterface (paymentGatewayInterfaceFactoryInterface_arg);
+        self#set_paymentGatewayDomNodeFactoryInterface (paymentGatewayDomNodeFactoryInterface_arg);
+  self [@@warning "-26-27"]
+let () = java_register_constructor "BasicPaymentType:3" (fun arguments -> Obj.repr (new_basicPaymentType_3 (Obj.obj arguments)))
 
 

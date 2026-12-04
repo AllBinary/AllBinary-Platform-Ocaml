@@ -31,8 +31,8 @@ class polygonRasterizer () =
         let minY : int ref = ref (height) in ();
         let maxY : int ref = ref (0) in ();
         for i = 0 to numPoints - 1 do
-            !x.(i) <- (!fixedPoint#toInt (polyX.(i)));
-            !y.(i) <- (!fixedPoint#toInt (polyY.(i)));
+            !x.(i) <- ((!fixedPoint)#toInt (polyX.(i)));
+            !y.(i) <- ((!fixedPoint)#toInt (polyY.(i)));
             if (!y.(i) < !minY) then begin
                 minY := !y.(i)
             end;
@@ -71,7 +71,7 @@ class polygonRasterizer () =
                     end
                 done
             done;
-            let i : int ref = ref (0) in ();
+            (try let i : int ref = ref (0) in ();
             while (!i < !intersectCount) do
                 if ((!i + 1) >= !intersectCount) then begin
                     raise Java_break
@@ -89,7 +89,7 @@ class polygonRasterizer () =
                     buffer.((!rowOffset + pixelX)) <- colorRGB
                 done;
                 i := (!i + 2)
-            done
+            done with Java_break -> ())
         done
         end
         with Java_return value -> Obj.obj value

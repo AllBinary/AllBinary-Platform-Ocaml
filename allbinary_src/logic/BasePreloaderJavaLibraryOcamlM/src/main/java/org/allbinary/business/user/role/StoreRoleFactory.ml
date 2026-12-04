@@ -58,11 +58,11 @@ class storeRoleFactory () =
         wholesaleRoles <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
         let basicUserRoleFactory : BasicUserRoleFactory.basicUserRoleFactory ref = ref (((BasicUserRoleFactory.getInstance ()) :> BasicUserRoleFactory.basicUserRoleFactory)) in ();
-        ignore (roles#add (!basicUserRoleFactory#cUSTOMER));
-        ignore (roles#add (!basicUserRoleFactory#sUBSCRIBERCUSTOMER));
-        ignore (roles#add (!basicUserRoleFactory#wHOLESALECUSTOMER));
-        ignore (subscriberRoles#add (!basicUserRoleFactory#sUBSCRIBERCUSTOMER));
-        ignore (wholesaleRoles#add (!basicUserRoleFactory#wHOLESALECUSTOMER))
+        ignore (roles#add ((!basicUserRoleFactory)#cUSTOMER));
+        ignore (roles#add ((!basicUserRoleFactory)#sUBSCRIBERCUSTOMER));
+        ignore (roles#add ((!basicUserRoleFactory)#wHOLESALECUSTOMER));
+        ignore (subscriberRoles#add ((!basicUserRoleFactory)#sUBSCRIBERCUSTOMER));
+        ignore (wholesaleRoles#add ((!basicUserRoleFactory)#wHOLESALECUSTOMER))
       end
   end
 let () = java_register_constructor "StoreRoleFactory" (fun arguments -> Obj.repr (new storeRoleFactory (Obj.obj arguments)))

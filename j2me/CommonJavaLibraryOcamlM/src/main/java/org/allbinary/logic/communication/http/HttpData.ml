@@ -43,9 +43,9 @@ class httpData () =
         uRL_LABEL <- "Url: ";
         ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        eQUALS <- !commonSeps#eQUALS;
-        pARAM_SEP <- !commonSeps#aMPERSAND;
-        uRL_PARAM_SEP <- !commonSeps#qUESTION
+        eQUALS <- (!commonSeps)#eQUALS;
+        pARAM_SEP <- (!commonSeps)#aMPERSAND;
+        uRL_PARAM_SEP <- (!commonSeps)#qUESTION
       end
   end
 let () = java_register_constructor "HttpData" (fun arguments -> Obj.repr (new httpData (Obj.obj arguments)))

@@ -38,9 +38,9 @@ let get_basicLayerProcessor () = !basicLayerProcessor
 let set_basicLayerProcessor value' = basicLayerProcessor := value'
 let () = java_register_static "CombatGameCanvas.get_basicLayerProcessor" (fun _ -> Obj.repr (get_basicLayerProcessor ()))
 let () = java_register_static "CombatGameCanvas.set_basicLayerProcessor" (fun value' -> set_basicLayerProcessor (Obj.obj value'); Obj.repr ())
-class combatGameCanvas (cmdListener, (gameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (highScoresFactoryInterface : HighScoresFactoryInterface.highScoresFactoryInterface), (gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory.basicBuildGameInitializerFactory), (buffered : bool)) =
+class combatGameCanvas (cmdListener, (gameLayerManager_arg : AllBinaryGameLayerManager.allBinaryGameLayerManager), (highScoresFactoryInterface_arg : HighScoresFactoryInterface.highScoresFactoryInterface), (gameInitializationInterfaceFactoryInterface_arg : BasicBuildGameInitializerFactory.basicBuildGameInitializerFactory), (buffered : bool)) =
   object (self)
-    inherit AllBinaryGameCanvas.allBinaryGameCanvas (cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered) as super
+    inherit AllBinaryGameCanvas.allBinaryGameCanvas (cmdListener, gameLayerManager_arg, highScoresFactoryInterface_arg, gameInitializationInterfaceFactoryInterface_arg, buffered) as super
     
     
 
@@ -65,7 +65,7 @@ class combatGameCanvas (cmdListener, (gameLayerManager : AllBinaryGameLayerManag
         ignore ((ProgressCanvasFactory.getInstance ())#addNormalPortion (portion, "Basic Processors"));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let gameFeatureFactory : GameFeatureFactory.gameFeatureFactory ref = ref (((GameFeatureFactory.getInstance ()) :> GameFeatureFactory.gameFeatureFactory)) in ();
-        if ((!features#isFeature (!gameFeatureFactory#dROPPED_ITEMS)) && (!features#isFeature (!gameFeatureFactory#dROPPED_ITEMS_FROM_DEATH))) then begin
+        if (((!features)#isFeature ((!gameFeatureFactory)#dROPPED_ITEMS)) && ((!features)#isFeature ((!gameFeatureFactory)#dROPPED_ITEMS_FROM_DEATH))) then begin
             basicLayerProcessor := (Array.make (2) (Obj.magic 0));
             !basicLayerProcessor.(0) <- (DestroyedLayerProcessor.getInstance ());
             !basicLayerProcessor.(1) <- (DropLayerProcessor.getInstance ())

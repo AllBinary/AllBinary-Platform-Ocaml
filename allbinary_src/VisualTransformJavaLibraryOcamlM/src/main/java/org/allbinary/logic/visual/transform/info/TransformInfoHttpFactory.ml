@@ -35,21 +35,21 @@ let getInstance : 'any2 'return. java_hash_map * 'any2 -> 'return = fun ((proper
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            let weblisketSession : WeblisketSession.weblisketSession ref = ref (((new WeblisketSession.weblisketSession (propertiesHashMap, (Obj.magic pageContext))) :> WeblisketSession.weblisketSession)) in ();
-            if (not ((StringValidationUtil.getInstance ())#isEmpty ((!weblisketSession#getStoreName ())))) then begin
-                let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance ((!weblisketSession#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
+            let weblisketSession : WeblisketSession.weblisketSession ref = ref (((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (propertiesHashMap, (Obj.magic pageContext))) :> WeblisketSession.weblisketSession)) in ();
+            if (not ((StringValidationUtil.getInstance ())#isEmpty (((!weblisketSession)#getStoreName ())))) then begin
+                let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((!weblisketSession)#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
                 if (!storeFrontInterface != (Obj.magic 0)) then begin
-                    raise (Java_return (Obj.repr ((Obj.magic (new TransformInfoHttpStore.transformInfoHttpStore (!storeFrontInterface, propertiesHashMap, (Obj.magic pageContext)))))))
+                    raise (Java_return (Obj.repr ((Obj.magic (TransformInfoHttpStore.new_transformInfoHttpStore_3_StoreFrontInterface_HashMap_PageContext (Obj.magic (!storeFrontInterface, propertiesHashMap, (Obj.magic pageContext))))))))
                 end else begin
-                    raise (Failure (("No StoreFront with: " ^ java_string_of (Obj.repr ((!weblisketSession#getStoreName ()))))))
+                    raise (Failure (("No StoreFront with: " ^ java_string_of (Obj.repr (((!weblisketSession)#getStoreName ()))))))
                 end
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic (new TransformInfoHttpContext.transformInfoHttpContext (propertiesHashMap, (Obj.magic pageContext)))))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-                ignore ((Obj.magic !logUtil)#put (!commonStrings#eXCEPTION, "TransformInfoFactory", !commonStrings#gET_INSTANCE, e))
+                ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, "TransformInfoFactory", (!commonStrings)#gET_INSTANCE, e))
             end;
             raise e
         end)

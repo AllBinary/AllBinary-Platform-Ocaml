@@ -47,15 +47,15 @@ class touchButtonsPaintable ((basicColor : BasicColor.basicColor)) =
         let list : BasicArrayList.basicArrayList ref = ref (((touchButtonFactory#getList ()) :> BasicArrayList.basicArrayList)) in ();
         ignore (basicSetColorUtil#setBasicColorP3 ((Obj.magic graphics), foregroundBasicColor, foregroundColor));
         let touchButton : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-        let index : int ref = ref ((!list#size ())) in ();
+        let index : int ref = ref (((!list)#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
-            touchButton := Obj.repr ((Obj.magic !list#objectArray.(!index)));
-            ignore ((Obj.magic !touchButton)#paint ((Obj.magic graphics)))
+            touchButton := Obj.repr ((Obj.magic (!list)#objectArray.(!index)));
+            ignore ((Obj.magic (!touchButton))#paint ((Obj.magic graphics)))
         done;
-        let index : int ref = ref ((!list#size ())) in ();
+        let index : int ref = ref (((!list)#size ())) in ();
         while ((index := !index - 1; !index) >= 0) do
-            touchButton := Obj.repr ((Obj.magic !list#objectArray.(!index)));
-            ignore ((Obj.magic !touchButton)#paintHint ((Obj.magic graphics)))
+            touchButton := Obj.repr ((Obj.magic (!list)#objectArray.(!index)));
+            ignore ((Obj.magic (!touchButton))#paintHint ((Obj.magic graphics)))
         done
         end [@@warning "-7-20"]
 

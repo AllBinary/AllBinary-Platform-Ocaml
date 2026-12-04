@@ -24,16 +24,16 @@ open Allbinary_java [@@warning "-33"]
 let viewAll ((myClass : string), (lineBreak : string)) : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let interfaces : string array ref = ref ((myClass#getInterfaces ())) in ();
-        ignore (!stringBuffer#append (lineBreak));
-        ignore (!stringBuffer#append ("Interfaces: "));
-        ignore (!stringBuffer#append (lineBreak));
-        for index = 0 to (Array.length !interfaces) - 1 do
-            ignore (!stringBuffer#append ("Interface: "));
-            ignore (!stringBuffer#append ((!interfaces.(index)#getName ())));
-            ignore (!stringBuffer#append (lineBreak))
+        let interfaces : string array ref = ref ([||]) in ();
+        ignore ((!stringBuffer)#append (lineBreak));
+        ignore ((!stringBuffer)#append ("Interfaces: "));
+        ignore ((!stringBuffer)#append (lineBreak));
+        for index = 0 to (Array.length (!interfaces)) - 1 do
+            ignore ((!stringBuffer)#append ("Interface: "));
+            ignore ((!stringBuffer)#append ((!interfaces.(index)#getName ())));
+            ignore ((!stringBuffer)#append (lineBreak))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 and getClass ((interfaceName : string), (interfaces : string array)) : string =
@@ -54,8 +54,8 @@ and isImplemented : 'any2. string * 'any2 -> bool = fun ((clazz : string), anyTy
         let anyType = Obj.repr anyType in
         try
         begin
-        let classes : string array ref = ref (((java_get_class (Obj.repr anyType))#getInterfaces ())) in ();
-        for index = 0 to (Array.length !classes) - 1 do
+        let classes : string array ref = ref ([||]) in ();
+        for index = 0 to (Array.length (!classes)) - 1 do
             if ((clazz#compareTo ((!classes.(index)#getName ()))) == 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end
@@ -67,8 +67,8 @@ and isImplemented_j2_Class_Object : 'any2. string * 'any2 -> bool = fun ((clazz 
         let anyType = Obj.repr anyType in
         try
         begin
-        let classes : string array ref = ref (((java_get_class (Obj.repr anyType))#getInterfaces ())) in ();
-        for index = 0 to (Array.length !classes) - 1 do
+        let classes : string array ref = ref ([||]) in ();
+        for index = 0 to (Array.length (!classes)) - 1 do
             if ((clazz#compareTo ((!classes.(index)#getName ()))) == 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end
@@ -81,8 +81,8 @@ and isImplemented_j2_String_Object : 'any2. string * 'any2 -> bool = fun ((class
         let anyType = Obj.repr anyType in
         try
         begin
-        let classes : string array ref = ref (((java_get_class (Obj.repr anyType))#getInterfaces ())) in ();
-        for index = 0 to (Array.length !classes) - 1 do
+        let classes : string array ref = ref ([||]) in ();
+        for index = 0 to (Array.length (!classes)) - 1 do
             if (((!classes.(index)#getName ())#indexOf (className)) == 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end
@@ -95,16 +95,16 @@ and isImplementedView : 'any2. string * 'any2 -> string = fun ((clazz : string),
         let anyType = Obj.repr anyType in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let classes : string array ref = ref (((java_get_class (Obj.repr anyType))#getInterfaces ())) in ();
-        ignore (!stringBuffer#append ("isImplementedView: \n"));
-        for index = 0 to (Array.length !classes) - 1 do
-            ignore (!stringBuffer#append (clazz));
-            ignore (!stringBuffer#append (" should be = "));
-            ignore (!stringBuffer#append ((!classes.(index)#getName ())));
-            ignore (!stringBuffer#append ((!classes.(index)#getName ())));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE))
+        let classes : string array ref = ref ([||]) in ();
+        ignore ((!stringBuffer)#append ("isImplementedView: \n"));
+        for index = 0 to (Array.length (!classes)) - 1 do
+            ignore ((!stringBuffer)#append (clazz));
+            ignore ((!stringBuffer)#append (" should be = "));
+            ignore ((!stringBuffer)#append ((!classes.(index)#getName ())));
+            ignore ((!stringBuffer)#append ((!classes.(index)#getName ())));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE))
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
 let () = java_register_static "InterfaceUtil.viewAll" (fun arguments -> Obj.repr (viewAll (Obj.obj arguments)))

@@ -33,7 +33,7 @@ class optimizedTickableLayerProcessor () =
         let layerInterface = Obj.repr layerInterface in
         begin
         let tickableInterface : AllBinaryGameLayer.allBinaryGameLayer ref = ref (((Obj.magic (Obj.magic layerInterface)) :> AllBinaryGameLayer.allBinaryGameLayer)) in ();
-        ignore (!tickableInterface#processTick ((Obj.magic allBinaryLayerManager)))
+        ignore ((!tickableInterface)#processTick ((Obj.magic allBinaryLayerManager)))
         end [@@warning "-7-20"]
     
 

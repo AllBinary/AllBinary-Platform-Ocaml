@@ -25,9 +25,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class storeThemeCategoryPathView ((categoryInterface : StoreThemeCategoryInterface.storeThemeCategoryInterface)) =
+class storeThemeCategoryPathView ((categoryInterface_arg : StoreThemeCategoryInterface.storeThemeCategoryInterface)) =
   object (self)
-    inherit CategoryView.categoryView (((Obj.magic categoryInterface) : StoreThemeCategoryInterface.storeThemeCategoryInterface :> CategoryInterface.categoryInterface)) as super
+    inherit CategoryView.categoryView (((Obj.magic categoryInterface_arg) : StoreThemeCategoryInterface.storeThemeCategoryInterface :> CategoryInterface.categoryInterface)) as super
     
     
 
@@ -36,12 +36,12 @@ class storeThemeCategoryPathView ((categoryInterface : StoreThemeCategoryInterfa
         begin
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
         let storeThemeCategoryInterface : StoreThemeCategoryInterface.storeThemeCategoryInterface ref = ref (((Obj.magic (self#getCategoryInterface ())) :> StoreThemeCategoryInterface.storeThemeCategoryInterface)) in ();
-        let themeArray : Obj.t array ref = ref (((!storeThemeCategoryInterface#getThemes ())#toArray ())) in ();
-        let size : int ref = ref ((Array.length !themeArray)) in ();
+        let themeArray : Obj.t array ref = ref ((((!storeThemeCategoryInterface)#getThemes ())#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!themeArray))) in ();
         for i = 0 to !size - 1 do
             let themeValidation : ThemeValidation.themeValidation ref = ref (((Obj.magic !themeArray.(i)) :> ThemeValidation.themeValidation)) in ();
             let domNodeInterface : DomNodeInterface.domNodeInterface ref = ref (((Obj.magic (new ThemePropertiesView.themePropertiesView ((Obj.magic !themeValidation)))) :> DomNodeInterface.domNodeInterface)) in ();
-            ignore ((Obj.magic !node)#appendChild ((!domNodeInterface#toXmlNode ((Obj.magic document)))))
+            ignore ((Obj.magic (!node))#appendChild (((!domNodeInterface)#toXmlNode ((Obj.magic document)))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]

@@ -66,8 +66,8 @@ class pressGameKeyEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let playerGameInput : PlayerGameInput.playerGameInput ref = ref (((Obj.magic list#objectArray.(!index)) :> PlayerGameInput.playerGameInput)) in ();
-                ignore (!playerGameInput#onPressGameKeyEvent ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((!playerGameInput)#onPressGameKeyEvent ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -80,7 +80,7 @@ class pressGameKeyEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let pressGameKeyEventListenerInterface : PressGameKeyEventListenerInterface.pressGameKeyEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> PressGameKeyEventListenerInterface.pressGameKeyEventListenerInterface)) in ();
-        ignore (!pressGameKeyEventListenerInterface#onPressGameKeyEvent ((Obj.magic (Obj.magic eventObject))))
+        ignore ((!pressGameKeyEventListenerInterface)#onPressGameKeyEvent ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

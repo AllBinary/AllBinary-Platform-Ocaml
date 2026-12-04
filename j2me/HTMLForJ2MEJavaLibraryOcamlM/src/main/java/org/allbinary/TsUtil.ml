@@ -60,10 +60,10 @@ class tsUtil () =
         let recordStore : Obj.t ref = ref ((Obj.repr (Obj.magic anyType))) in ();
         let data : int array ref = ref ((Obj.magic 0)) in ();
         begin (* synchronized *)
-            data := (Array.make (((Obj.magic !recordStore)#getRecordSize (recordId))) 0);
-            ignore ((Obj.magic !recordStore)#getRecord (recordId, !data, 0))
+            data := (Array.make (((Obj.magic (!recordStore))#getRecordSize (recordId))) 0);
+            ignore ((Obj.magic (!recordStore))#getRecord (recordId, !data, 0))
         end;
-        (if ((Array.length !data) < 1) then (NullUtil.getInstance ())#nULL_BYTE_ARRAY else !data)
+        (if ((Array.length (!data)) < 1) then (NullUtil.getInstance ())#nULL_BYTE_ARRAY else !data)
         end
     
 

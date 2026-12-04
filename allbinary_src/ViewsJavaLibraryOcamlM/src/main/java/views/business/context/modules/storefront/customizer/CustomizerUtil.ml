@@ -51,7 +51,7 @@ class customizerUtil () =
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
         let viewName : string ref = ref (((Obj.magic transformInfoInterface)#getName ())) in ();
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic customizerTransformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
-        let customizedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!transformInfoEntityInterface#get (!viewName, (!httpTransformInfoInterface#getPropertiesHashMap ()), (!httpTransformInfoInterface#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
+        let customizedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewName, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
         (Obj.magic (!customizedTransformInfoInterface))
         end [@@warning "-20"]
     
@@ -66,7 +66,7 @@ class customizerUtil () =
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
         let viewName : string ref = ref (((Obj.magic transformInfoInterface)#getName ())) in ();
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic customizerTransformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
-        let customizedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!transformInfoEntityInterface#get (!viewName, (!httpTransformInfoInterface#getPropertiesHashMap ()), (!httpTransformInfoInterface#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
+        let customizedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewName, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
         (Obj.magic ((self#getTransformInfoObjectConfigComponentNodes (!customizedTransformInfoInterface))))
         end [@@warning "-20"]
     
@@ -78,7 +78,7 @@ class customizerUtil () =
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "getTransformInfoObjectConfigComponentNodes()"))
         end;
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((Obj.magic transformInfoInterface)#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
-        (Obj.magic ((!transformInfoObjectConfigInterface#getTransforms ())))
+        (Obj.magic (((!transformInfoObjectConfigInterface)#getTransforms ())))
         end [@@warning "-20"]
     
 
@@ -89,7 +89,7 @@ class customizerUtil () =
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "getTransformInfoObjectConfigComponentNodes()"))
         end;
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((Obj.magic transformInfoInterface)#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
-        (Obj.magic ((!transformInfoObjectConfigInterface#getGroupTransforms ())))
+        (Obj.magic (((!transformInfoObjectConfigInterface)#getGroupTransforms ())))
         end [@@warning "-20"]
     
 
@@ -103,51 +103,51 @@ class customizerUtil () =
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
         let allViewsToBeModified : BasicArrayList.basicArrayList ref = ref (((self#getTransformInfoObjectConfigGroupComponentNodes ((Obj.magic transformInfoInterface))) :> BasicArrayList.basicArrayList)) in ();
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
-        ignore ((Obj.magic !document)#appendChild (((Obj.magic domNodeInterface)#toXmlNode ((Obj.magic !document)))));
+        ignore ((Obj.magic (!document))#appendChild (((Obj.magic domNodeInterface)#toXmlNode ((Obj.magic !document)))));
         let documentString : string ref = ref ((XmlDocumentHelper.toString ((Obj.magic !document)))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore (!stringBuffer#append ("Total Views For Modification: "));
-            ignore (!stringBuffer#appendint ((!allViewsToBeModified#size ())));
-            ignore (!stringBuffer#append (" New Xml/Data: "));
-            ignore (!stringBuffer#append (!documentString));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "insert()"))
+            ignore ((!stringBuffer)#append ("Total Views For Modification: "));
+            ignore ((!stringBuffer)#appendint (((!allViewsToBeModified)#size ())));
+            ignore ((!stringBuffer)#append (" New Xml/Data: "));
+            ignore ((!stringBuffer)#append (!documentString));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "insert()"))
         end;
         ignore ((Obj.magic transformInfoInterface)#setData (!documentString));
-        let size : int ref = ref ((!allViewsToBeModified#size ())) in ();
+        let size : int ref = ref (((!allViewsToBeModified)#size ())) in ();
         for index = 0 to !size - 1 do
-            let transformInfo : TransformInfo.transformInfo ref = ref (((Obj.magic (!allViewsToBeModified#get (index))) :> TransformInfo.transformInfo)) in ();
-            let viewNameOfViewToBeModified : string ref = ref ((!transformInfo#getName ())) in ();
+            let transformInfo : TransformInfo.transformInfo ref = ref (((Obj.magic ((!allViewsToBeModified)#get (index))) :> TransformInfo.transformInfo)) in ();
+            let viewNameOfViewToBeModified : string ref = ref (((!transformInfo)#getName ())) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                ignore (!stringBuffer#append (((Obj.magic transformInfoInterface)#getName ())));
-                ignore (!stringBuffer#append (" is modifying view: "));
-                ignore (!stringBuffer#append (!viewNameOfViewToBeModified));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "insert()"))
+                ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getName ())));
+                ignore ((!stringBuffer)#append (" is modifying view: "));
+                ignore ((!stringBuffer)#append (!viewNameOfViewToBeModified));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "insert()"))
             end;
             let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic transformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
-            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!transformInfoEntityInterface#get (!viewNameOfViewToBeModified, (!httpTransformInfoInterface#getPropertiesHashMap ()), (!httpTransformInfoInterface#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
+            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewNameOfViewToBeModified, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
             if (!specifiedTransformInfoInterface == (Obj.magic 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                    ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                    ignore (!stringBuffer#append (((Obj.magic transformInfoInterface)#getName ())));
-                    ignore (!stringBuffer#append (" is unable to add data to view: "));
-                    ignore (!stringBuffer#append (!viewNameOfViewToBeModified));
-                    ignore (!stringBuffer#append (" since it does not exist"));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "insert()"))
+                    ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                    ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getName ())));
+                    ignore ((!stringBuffer)#append (" is unable to add data to view: "));
+                    ignore ((!stringBuffer)#append (!viewNameOfViewToBeModified));
+                    ignore ((!stringBuffer)#append (" since it does not exist"));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "insert()"))
                 end
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF (((((Obj.magic transformInfoInterface)#getName ()) ^ " is adding data to view: ") ^ !viewNameOfViewToBeModified), (Obj.magic self), "insert()"))
                 end;
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                    ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-                    ignore (!stringBuffer#append (!viewNameOfViewToBeModified));
-                    ignore (!stringBuffer#append (" is changing data in "));
-                    ignore (!stringBuffer#append ((java_string_of (Obj.repr (!specifiedTransformInfoInterface#getDataFilePath ())))));
-                    ignore (!stringBuffer#append (" to the following data:\n"));
-                    ignore (!stringBuffer#append (!documentString));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "insert()"))
+                    ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+                    ignore ((!stringBuffer)#append (!viewNameOfViewToBeModified));
+                    ignore ((!stringBuffer)#append (" is changing data in "));
+                    ignore ((!stringBuffer)#append ((java_string_of (Obj.repr ((!specifiedTransformInfoInterface)#getDataFilePath ())))));
+                    ignore ((!stringBuffer)#append (" to the following data:\n"));
+                    ignore ((!stringBuffer)#append (!documentString));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "insert()"))
                 end;
                 (self#write (!specifiedTransformInfoInterface, !documentString))
             end
@@ -163,7 +163,7 @@ class customizerUtil () =
         end;
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
         ignore ((Obj.magic specifiedTransformInfoInterface)#setData (documentString));
-        ignore (!transformInfoEntityInterface#update (((Obj.magic specifiedTransformInfoInterface)#toHashMap ())))
+        ignore ((!transformInfoEntityInterface)#update (((Obj.magic specifiedTransformInfoInterface)#toHashMap ())))
         end [@@warning "-20"]
     
 
@@ -175,15 +175,15 @@ class customizerUtil () =
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "getViewDataForComponentsInObjectConfig()"))
         end;
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((Obj.magic transformInfoInterface)#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
-        let allViewsToBeModified : BasicArrayList.basicArrayList ref = ref (((!transformInfoObjectConfigInterface#getGroupTransforms ()) :> BasicArrayList.basicArrayList)) in ();
+        let allViewsToBeModified : BasicArrayList.basicArrayList ref = ref ((((!transformInfoObjectConfigInterface)#getGroupTransforms ()) :> BasicArrayList.basicArrayList)) in ();
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
-        let size : int ref = ref ((!allViewsToBeModified#size ())) in ();
+        let size : int ref = ref (((!allViewsToBeModified)#size ())) in ();
         for index = 0 to !size - 1 do
-            let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic (!allViewsToBeModified#get (index))) :> TransformInfo.transformInfo)) in ();
-            let viewNameOfViewToBeModified : string ref = ref ((!nextTransformInfoInterface#getName ())) in ();
+            let nextTransformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((!allViewsToBeModified)#get (index))) :> TransformInfo.transformInfo)) in ();
+            let viewNameOfViewToBeModified : string ref = ref (((!nextTransformInfoInterface)#getName ())) in ();
             let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic transformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
-            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((!transformInfoEntityInterface#get (!viewNameOfViewToBeModified, (!httpTransformInfoInterface#getPropertiesHashMap ()), (!httpTransformInfoInterface#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
-            raise (Java_return (Obj.repr ((!specifiedTransformInfoInterface#getDataDocument ()))))
+            let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewNameOfViewToBeModified, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
+            raise (Java_return (Obj.repr (((!specifiedTransformInfoInterface)#getDataDocument ()))))
         done;
         raise (Failure ("No Components Specified in ObjectConfig"))
         end

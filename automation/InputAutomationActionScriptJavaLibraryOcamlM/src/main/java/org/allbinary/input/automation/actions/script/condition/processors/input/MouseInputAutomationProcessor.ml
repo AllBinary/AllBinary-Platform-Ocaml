@@ -28,16 +28,16 @@ let process : 'any1. 'any1 -> unit = fun (mouseActionScriptInputInterface) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Start - Processing Mouse Input at: "))#append ((java_string_of (Obj.repr ((Obj.magic mouseActionScriptInputInterface)#getPoint ())))))#append (" clicks: "))#appendint (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()))))), "MouseInputAutomationProcessor", !commonStrings#pROCESS));
+        ignore ((Obj.magic (!logUtil))#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Start - Processing Mouse Input at: "))#append ((java_string_of (Obj.repr ((Obj.magic mouseActionScriptInputInterface)#getPoint ())))))#append (" clicks: "))#appendint (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()))))), "MouseInputAutomationProcessor", (!commonStrings)#pROCESS));
         let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref ((((Obj.magic mouseActionScriptInputInterface)#getInputRobotInterface ()) :> InputRobotInterface.inputRobotInterface)) in ();
         if ((((Obj.magic mouseActionScriptInputInterface)#getPoint ())#x != (- 1)) && (((Obj.magic mouseActionScriptInputInterface)#getPoint ())#y != (- 1))) then begin
-            ignore (!inputRobotInterface#mouseMove_j1 (((Obj.magic mouseActionScriptInputInterface)#getPoint ())))
+            ignore ((!inputRobotInterface)#mouseMove_j1 (((Obj.magic mouseActionScriptInputInterface)#getPoint ())))
         end;
         ignore (Unix.sleepf (Float.of_int (((Obj.magic mouseActionScriptInputInterface)#getTime ())) /. 1000.0));
         if (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ()) <> 0) then begin
-            ignore (!inputRobotInterface#mousePress (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())));
+            ignore ((!inputRobotInterface)#mousePress (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())));
             ignore (Unix.sleepf (Float.of_int (((Obj.magic mouseActionScriptInputInterface)#getTime ())) /. 1000.0));
-            ignore (!inputRobotInterface#mouseRelease (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))
+            ignore ((!inputRobotInterface)#mouseRelease (((Obj.magic mouseActionScriptInputInterface)#getButtonClicks ())))
         end;
         ignore (Unix.sleepf (Float.of_int (((Obj.magic mouseActionScriptInputInterface)#getTime ())) /. 1000.0))
         end [@@warning "-20"]

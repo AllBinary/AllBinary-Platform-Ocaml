@@ -33,6 +33,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
+let jskip_order : bool ref = ref false
 class order ((basket_arg : BasketInterface.basketInterface)) =
   object (self)
     val mutable basket : BasketInterface.basketInterface = (Obj.magic 0)
@@ -233,15 +234,15 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
     method toHashMapOrder () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put ((PaymentData.get_mETHOD ()), paymentMethod));
-        ignore (!hashMap#put ((ShippingMethodData.get_nAME ()), shippingType));
-        ignore (!hashMap#put ((StoreFrontData.getInstance ())#nAME, storeName));
-        ignore (!hashMap#put ((EntryData.getInstance ())#sPECIAL, special));
-        ignore (!hashMap#put ((OrderData.get_iD ()), id));
-        ignore (!hashMap#put ((OrderData.get_cUSTOMERCOMMENT ()), userComment));
-        ignore (!hashMap#put ((OrderData.get_cUSTOMERCANCELCOMMENT ()), userCancelComment));
-        ignore (!hashMap#put ((OrderData.get_sTORECOMMENT ()), storeComment));
-        ignore (!hashMap#put ((OrderData.get_sTORECANCELCOMMENT ()), storeCancelComment));
+        ignore ((!hashMap)#put ((PaymentData.get_mETHOD ()), paymentMethod));
+        ignore ((!hashMap)#put ((ShippingMethodData.get_nAME ()), shippingType));
+        ignore ((!hashMap)#put ((StoreFrontData.getInstance ())#nAME, storeName));
+        ignore ((!hashMap)#put ((EntryData.getInstance ())#sPECIAL, special));
+        ignore ((!hashMap)#put ((OrderData.get_iD ()), id));
+        ignore ((!hashMap)#put ((OrderData.get_cUSTOMERCOMMENT ()), userComment));
+        ignore ((!hashMap)#put ((OrderData.get_cUSTOMERCANCELCOMMENT ()), userCancelComment));
+        ignore ((!hashMap)#put ((OrderData.get_sTORECOMMENT ()), storeComment));
+        ignore ((!hashMap)#put ((OrderData.get_sTORECANCELCOMMENT ()), storeCancelComment));
         (!hashMap :> java_hash_map)
         end
     
@@ -250,21 +251,22 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMapOrder ()) :> java_hash_map)) in ();
-        let keySet : Obj.t ref = ref ((Obj.repr (!hashMap#keySet ()))) in ();
-        let keyArray : Obj.t array ref = ref (((Obj.magic !keySet)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !keyArray)) in ();
+        let keySet : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keySet))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!keyArray))) in ();
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((OrderData.get_oRDER ()))))) in ();
         for i = 0 to !size - 1 do
             let name : string ref = ref ((Obj.magic !keyArray.(i))) in ();
-            let value : string ref = ref ((Obj.magic (!hashMap#get (!name)))) in ();
+            let value : string ref = ref ((Obj.magic ((!hashMap)#get (!name)))) in ();
             value := ((StringUtil.getInstance ())#getNonNull (!value));
-            ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
+            ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
 
     initializer
       begin
+        let jskip = !jskip_order in jskip_order := false;
         ();
         ();
         ();
@@ -276,12 +278,34 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
         storeComment <- "";
         storeCancelComment <- "";
         ();
+        if not jskip then begin ();
         basket <- basket_arg;
         id <- (Obj.magic 0);
         shippingType <- (StringUtil.getInstance ())#eMPTY_STRING
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_order_6 (jself : Obj.t) ((storeName_arg : string), (basket_arg : BasketInterface.basketInterface), (id_arg : string), (shippingType_arg : string), (special_arg : string), (paymentMethod_arg : string)) : unit =
+  let self : order = Obj.magic jself in
+        self#set_storeName (storeName_arg);
+        self#set_basket (basket_arg);
+        self#set_id (id_arg);
+        self#set_shippingType (shippingType_arg);
+        self#set_special (special_arg);
+        self#set_paymentMethod (paymentMethod_arg);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "Order" (fun arguments -> Obj.repr (new order (Obj.obj arguments)))
+let new_order_6 ((storeName_arg : string), (basket_arg : BasketInterface.basketInterface), (id_arg : string), (shippingType_arg : string), (special_arg : string), (paymentMethod_arg : string)) =
+  jskip_order := true;
+  let self = new order ((Obj.magic basket_arg)) in
+        self#set_storeName (storeName_arg);
+        self#set_basket (basket_arg);
+        self#set_id (id_arg);
+        self#set_shippingType (shippingType_arg);
+        self#set_special (special_arg);
+        self#set_paymentMethod (paymentMethod_arg);
+  self [@@warning "-26-27"]
+let () = java_register_constructor "Order:6" (fun arguments -> Obj.repr (new_order_6 (Obj.obj arguments)))
 
 

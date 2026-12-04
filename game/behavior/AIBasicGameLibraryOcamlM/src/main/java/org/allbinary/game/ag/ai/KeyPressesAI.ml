@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.ai.BasicAI *)
 (* import org.allbinary.util.ABHashtable *)
 
-class keyPressesAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class keyPressesAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput) as super
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg) as super
     val mutable on : bool = false
     method on = on
     method set_on value' = on <- value'
@@ -87,7 +87,7 @@ class keyPressesAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLa
         (* super(...) is the inherit clause *) ();
         keys <- (Array.make ((hashtable#size ())) (Obj.magic 0));
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray (hashtable))) in ();
-        let size : int ref = ref ((Array.length !objectArray)) in ();
+        let size : int ref = ref ((Array.length (!objectArray))) in ();
         for index = 0 to !size - 1 do
             keys.(index) <- (Obj.magic (hashtable#get ((Obj.magic !objectArray.(index)))))
         done

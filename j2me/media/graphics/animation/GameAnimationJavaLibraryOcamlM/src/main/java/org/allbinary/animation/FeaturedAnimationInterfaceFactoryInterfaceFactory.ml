@@ -49,11 +49,11 @@ class featuredAnimationInterfaceFactoryInterfaceFactory () =
         let scale : int ref = ref ((java_int_value (Obj.repr ((GameConfigurationCentral.getInstance ())#sCALE#getValue ())))) in ();
         let size : int ref = ref (((self#getList ())#size ())) in ();
         for index = 0 to !size - 1 do
-            let featureInterface : FeatureResourceAnimationInterfaceFactoryInterface.featureResourceAnimationInterfaceFactoryInterface ref = ref (((Obj.magic !list#objectArray.(index)) :> FeatureResourceAnimationInterfaceFactoryInterface.featureResourceAnimationInterfaceFactoryInterface)) in ();
-            if (!featureInterface#isFeature ()) then begin
-                let rectangle : Rectangle.rectangle ref = ref (((!featureInterface#getRectangle (resource)) :> Rectangle.rectangle)) in ();
+            let featureInterface : FeatureResourceAnimationInterfaceFactoryInterface.featureResourceAnimationInterfaceFactoryInterface ref = ref (((Obj.magic (!list)#objectArray.(index)) :> FeatureResourceAnimationInterfaceFactoryInterface.featureResourceAnimationInterfaceFactoryInterface)) in ();
+            if ((!featureInterface)#isFeature ()) then begin
+                let rectangle : Rectangle.rectangle ref = ref ((((!featureInterface)#getRectangle (resource)) :> Rectangle.rectangle)) in ();
                 if ((Obj.repr !rectangle) != (Obj.repr (RectangleFactory.get_sINGLETON ()))) then begin
-                    raise (Java_return (Obj.repr ((new Rectangle.rectangle ((!pointFactory#createXY (x, y)), (((((!rectangle#getWidth ()) * !scale)) asr 1)), (((((!rectangle#getHeight ()) * !scale)) asr 1)))))))
+                    raise (Java_return (Obj.repr ((new Rectangle.rectangle (((!pointFactory)#createXY (x, y)), ((((((!rectangle)#getWidth ()) * !scale)) asr 1)), ((((((!rectangle)#getHeight ()) * !scale)) asr 1)))))))
                 end
             end
         done;
@@ -83,55 +83,55 @@ class featuredAnimationInterfaceFactoryInterfaceFactory () =
         let featureInterface : FeatureResourceAnimationInterfaceFactoryInterface.featureResourceAnimationInterfaceFactoryInterface ref = ref (((Obj.magic 0) :> FeatureResourceAnimationInterfaceFactoryInterface.featureResourceAnimationInterfaceFactoryInterface)) in ();
         let animationInterfaceFactoryInterface : BasicAnimationInterfaceFactoryInterface.basicAnimationInterfaceFactoryInterface ref = ref (((Obj.magic 0) :> BasicAnimationInterfaceFactoryInterface.basicAnimationInterfaceFactoryInterface)) in ();
         for index = 0 to !size - 1 do
-            featureInterface := (Obj.magic !list#objectArray.(index));
-            if (!featureInterface#isFeature ()) then begin
-                ignore (!resourceTypeAvailableList#add (!featureInterface));
-                animationInterfaceFactoryInterface := (!featureInterface#getBasicAnimationInterfaceFactoryInstance (resource));
+            featureInterface := (Obj.magic (!list)#objectArray.(index));
+            if ((!featureInterface)#isFeature ()) then begin
+                ignore ((!resourceTypeAvailableList)#add (!featureInterface));
+                animationInterfaceFactoryInterface := ((!featureInterface)#getBasicAnimationInterfaceFactoryInstance (resource));
                 if ((Obj.repr !animationInterfaceFactoryInterface) != (Obj.repr (NullAnimationFactory.get_nULL_NOT_FOR_USE_ANIMATION_FACTORY ()))) then begin
                     raise (Java_return (Obj.repr (!animationInterfaceFactoryInterface)))
                 end
             end
         done;
-        if ((!resourceTypeAvailableList#size ()) > 0) then begin
+        if (((!resourceTypeAvailableList)#size ()) > 0) then begin
             let nO_ANIMATION_AVAILABLE_FROM : string ref = ref ("No animation available from: ") in ();
             let fOR_FACTORIES : string ref = ref (" factories: ") in ();
             let fOR_RESOURCE : string ref = ref (" for Resource: ") in ();
             let hAS_KEY : string ref = ref (" has: ") in ();
             let rESOURCES_LABEL : string ref = ref (" resources ") in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (!nO_ANIMATION_AVAILABLE_FROM));
-            ignore (!stringBuffer#appendint ((!resourceTypeAvailableList#size ())));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#fORWARD_SLASH));
-            ignore (!stringBuffer#appendint (!size));
-            ignore (!stringBuffer#append (!fOR_FACTORIES));
-            let size2 : int ref = ref ((!resourceTypeAvailableList#size ())) in ();
+            ignore ((!stringBuffer)#append (!nO_ANIMATION_AVAILABLE_FROM));
+            ignore ((!stringBuffer)#appendint (((!resourceTypeAvailableList)#size ())));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#fORWARD_SLASH));
+            ignore ((!stringBuffer)#appendint (!size));
+            ignore ((!stringBuffer)#append (!fOR_FACTORIES));
+            let size2 : int ref = ref (((!resourceTypeAvailableList)#size ())) in ();
             for index = 0 to !size2 - 1 do
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr (!resourceTypeAvailableList#get (index))))));
-                ignore (!stringBuffer#append ((CommonSeps.getInstance ())#cOMMA_SEP))
+                ignore ((!stringBuffer)#append ((java_string_of (Obj.repr ((!resourceTypeAvailableList)#get (index))))));
+                ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#cOMMA_SEP))
             done;
-            ignore (!stringBuffer#append (!fOR_RESOURCE));
-            ignore (!stringBuffer#append (resource));
+            ignore ((!stringBuffer)#append (!fOR_RESOURCE));
+            ignore ((!stringBuffer)#append (resource));
             for index = 0 to !size - 1 do
-                ignore (!stringBuffer#append ((CommonSeps.getInstance ())#nEW_LINE));
-                featureInterface := (Obj.magic !list#objectArray.(index));
-                if (!featureInterface#isFeature ()) then begin
-                    ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (!featureInterface))));
-                    ignore (!stringBuffer#append (!hAS_KEY));
-                    ignore (!stringBuffer#appendint (((!featureInterface#getHashtable ())#size ())));
-                    ignore (!stringBuffer#append (!rESOURCES_LABEL))
+                ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#nEW_LINE));
+                featureInterface := (Obj.magic (!list)#objectArray.(index));
+                if ((!featureInterface)#isFeature ()) then begin
+                    ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (!featureInterface))));
+                    ignore ((!stringBuffer)#append (!hAS_KEY));
+                    ignore ((!stringBuffer)#appendint ((((!featureInterface)#getHashtable ())#size ())));
+                    ignore ((!stringBuffer)#append (!rESOURCES_LABEL))
                 end
             done;
-            raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end else begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             for index = 0 to !size - 1 do
-                featureInterface := (Obj.magic !list#objectArray.(index));
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr !featureInterface))));
-                ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE))
+                featureInterface := (Obj.magic (!list)#objectArray.(index));
+                ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!featureInterface)))));
+                ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE))
             done;
-            let result : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
-            ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-            raise (Failure ((java_string_of (Obj.repr ((((!stringBuffer#append ("No feature resource type available for Resource: "))#append (resource))#append (" Resource Factories Available: "))#append (!result))))))
+            let result : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
+            ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+            raise (Failure ((java_string_of (Obj.repr (((((!stringBuffer)#append ("No feature resource type available for Resource: "))#append (resource))#append (" Resource Factories Available: "))#append (!result))))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]

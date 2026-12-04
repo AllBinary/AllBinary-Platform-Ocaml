@@ -31,10 +31,10 @@ let get : 'any1 'any2 'return. 'any1 * 'any2 * int -> 'return = fun (geographicM
         let pathFindingInfo = Obj.repr pathFindingInfo in
         begin
         let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic pathFindingInfo)#getStartPathFindingNodeList ()) :> BasicArrayList.basicArrayList)) in ();
-        let startPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic (!list#get (index))) :> PathFindingNode.pathFindingNode)) in ();
-        let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((!startPathFindingNode#geographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        let point : GPoint.gPoint ref = ref (((!geographicMapCellPosition#getPoint ()) :> GPoint.gPoint)) in ();
-        (Obj.magic (((PointFactory.getInstance ())#createXY ((!point#getX ()), ((!point#getY ()) + (((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ())#getHalfCellHeight ()))))))
+        let startPathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic ((!list)#get (index))) :> PathFindingNode.pathFindingNode)) in ();
+        let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!startPathFindingNode)#geographicMapCellPosition :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+        let point : GPoint.gPoint ref = ref ((((!geographicMapCellPosition)#getPoint ()) :> GPoint.gPoint)) in ();
+        (Obj.magic (((PointFactory.getInstance ())#createXY (((!point)#getX ()), (((!point)#getY ()) + (((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ())#getHalfCellHeight ()))))))
         end [@@warning "-20"]
 
 let () = java_register_static "RaceTrackStartPointUtil.get" (fun arguments -> Obj.repr (get (Obj.obj arguments)))

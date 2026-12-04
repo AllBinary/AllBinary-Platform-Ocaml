@@ -119,7 +119,7 @@ class rootCategoryPropertiesAbstract () =
     method toHashMap () : java_hash_map =
         begin
         let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!categoryHashMap#put ((CategoryData.getInstance ())#nAME, category));
+        ignore ((!categoryHashMap)#put ((CategoryData.getInstance ())#nAME, category));
         (!categoryHashMap :> java_hash_map)
         end
     
@@ -127,7 +127,7 @@ class rootCategoryPropertiesAbstract () =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let categoryVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!categoryVector#add (category));
+        ignore ((!categoryVector)#add (category));
         (Obj.magic (!categoryVector))
         end
     

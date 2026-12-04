@@ -18,7 +18,7 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.eclipse.swt.SWT *)
-(* import org.eclipse.swt.widgets.Canvas *)
+(* import org.eclipse.swt.widgets.EclipseCanvas *)
 (* import org.eclipse.swt.widgets.Composite *)
 (* import org.eclipse.swt.graphics.GC *)
 (* import org.eclipse.swt.graphics.ImageData *)
@@ -27,12 +27,12 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonLabels *)
-(* import org.eclipse.swt.events.PaintEvent *)
+(* import org.eclipse.swt.events.EclipsePaintEvent *)
 (* import org.eclipse.swt.events.PaintListener *)
 (* import org.eclipse.swt.graphics.Transform *)
 (* import org.eclipse.swt.widgets.EclipseDisplay *)
 (* import org.microemu.app.BareMain *)
-(* import org.eclipse.swt.graphics.Image *)
+(* import org.eclipse.swt.graphics.EclipseImage *)
 
 class imageUtil () =
   object (self)
@@ -57,7 +57,7 @@ class imageUtil () =
     method create : 'return. int * int -> 'return = fun ((width : int), (height : int)) ->
         begin
         let display : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "BareMain.get_shell" (Obj.repr ())))#getDisplay ()))) in ();
-        (Obj.magic ((new Image.image ((Obj.magic !display), width, height))))
+        (Obj.magic ((EclipseImage.new_eclipseImage_3_EclipseDevice_int_int (Obj.magic ((Obj.magic !display), width, height)))))
         end
     
 
@@ -70,9 +70,9 @@ class imageUtil () =
         let imageData : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             bufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
-            imageData := Obj.repr (((Obj.magic !bufferedImage)#getImageData ()));
-            let newWidth : int ref = ref (((((Obj.magic !imageData)#width * percent) / 100))) in ();
-            let newHeight : int ref = ref (((((Obj.magic !imageData)#height * percent) / 100))) in ();
+            imageData := Obj.repr (((Obj.magic (!bufferedImage))#getImageData ()));
+            let newWidth : int ref = ref (((((Obj.magic (!imageData))#width * percent) / 100))) in ();
+            let newHeight : int ref = ref (((((Obj.magic (!imageData))#height * percent) / 100))) in ();
             (Obj.magic !scaledBufferedImageArray).(index) <- (self#createBufferedImage5 ((Obj.magic !bufferedImage), !newWidth, !newHeight, scale))
         done;
         (Obj.magic ((Obj.magic !scaledBufferedImageArray)))
@@ -88,9 +88,9 @@ class imageUtil () =
         let imageData : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             bufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
-            imageData := Obj.repr (((Obj.magic !bufferedImage)#getImageData ()));
-            let newWidth : int ref = ref ((int_of_float ((((float_of_int ((Obj.magic !imageData)#width)) *. percent))))) in ();
-            let newHeight : int ref = ref ((int_of_float ((((float_of_int ((Obj.magic !imageData)#height)) *. percent))))) in ();
+            imageData := Obj.repr (((Obj.magic (!bufferedImage))#getImageData ()));
+            let newWidth : int ref = ref ((int_of_float ((((float_of_int ((Obj.magic (!imageData))#width)) *. percent))))) in ();
+            let newHeight : int ref = ref ((int_of_float ((((float_of_int ((Obj.magic (!imageData))#height)) *. percent))))) in ();
             (Obj.magic !scaledBufferedImageArray).(index) <- (self#createBufferedImage5 ((Obj.magic !bufferedImage), !newWidth, !newHeight, scale))
         done;
         (Obj.magic ((Obj.magic !scaledBufferedImageArray)))
@@ -127,8 +127,8 @@ class imageUtil () =
         let bufferedImage = Obj.repr bufferedImage in
         begin
         let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getImageData ()))) in ();
-        let width : float ref = ref ((float_of_int ((Obj.magic !imageData)#width))) in ();
-        let height : float ref = ref ((float_of_int ((Obj.magic !imageData)#height))) in ();
+        let width : float ref = ref ((float_of_int ((Obj.magic (!imageData))#width))) in ();
+        let height : float ref = ref ((float_of_int ((Obj.magic (!imageData))#height))) in ();
         let d_newWidth : float ref = ref ((float_of_int (newWidth))) in ();
         let d_newHeight : float ref = ref ((float_of_int (newHeight))) in ();
         let widthRatio : float ref = ref ((!d_newWidth /. !width)) in ();
@@ -147,16 +147,16 @@ class imageUtil () =
             dy := ((((float_of_int (newHeight)) -. !height)) /. 2.);
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Translate dx: "))#appendfloat (!dx))#append (" dy: "))#appendfloat (!dy)))), (Obj.magic self), cREATE_BUFFERED_IMAGE))
         end;
-        let newBufferedImage : Obj.t ref = ref ((Obj.repr (new Image.image (((Obj.magic (java_call_static "BareMain.get_shell" (Obj.repr ())))#getDisplay ()), newWidth, newHeight)))) in ();
-        let gc : Obj.t ref = ref ((Obj.repr (new GC.gC ((Obj.magic !newBufferedImage))))) in ();
-        let affineTransform : Obj.t ref = ref ((Obj.repr (new Transform.transform (((Obj.magic !gc)#getDevice ()))))) in ();
-        ignore ((Obj.magic !affineTransform)#scale (!ratioX, !ratioY));
-        ignore ((Obj.magic !affineTransform)#translate (!dx, !dy));
-        ignore ((Obj.magic !gc)#setTransform ((Obj.magic !affineTransform)));
-        ignore ((Obj.magic !gc)#setAntialias ((SWT.get_oN ())));
-        ignore ((Obj.magic !gc)#setInterpolation ((SWT.get_hIGH ())));
-        ignore ((Obj.magic !gc)#drawImage_j9 ((Obj.magic bufferedImage), 0, 0, ((Obj.magic bufferedImage)#getBounds ())#width, ((Obj.magic bufferedImage)#getBounds ())#height, 0, 0, newWidth, newHeight));
-        ignore ((Obj.magic !gc)#dispose ());
+        let newBufferedImage : Obj.t ref = ref ((Obj.repr (EclipseImage.new_eclipseImage_3_EclipseDevice_int_int (Obj.magic (((Obj.magic (java_call_static "BareMain.get_shell" (Obj.repr ())))#getDisplay ()), newWidth, newHeight))))) in ();
+        let gc : Obj.t ref = ref ((Obj.repr (GC.new_gC_1 ((Obj.magic !newBufferedImage))))) in ();
+        let affineTransform : Obj.t ref = ref ((Obj.repr (Transform.new_transform_1 (((Obj.magic (!gc))#getDevice ()))))) in ();
+        ignore ((Obj.magic (!affineTransform))#scale (!ratioX, !ratioY));
+        ignore ((Obj.magic (!affineTransform))#translate (!dx, !dy));
+        ignore ((Obj.magic (!gc))#setTransform ((Obj.magic !affineTransform)));
+        ignore ((Obj.magic (!gc))#setAntialias ((SWT.get_oN ())));
+        ignore ((Obj.magic (!gc))#setInterpolation ((SWT.get_hIGH ())));
+        ignore ((Obj.magic (!gc))#drawImage_j9 ((Obj.magic bufferedImage), 0, 0, ((Obj.magic bufferedImage)#getBounds ())#width, ((Obj.magic bufferedImage)#getBounds ())#height, 0, 0, newWidth, newHeight));
+        ignore ((Obj.magic (!gc))#dispose ());
         (Obj.magic ((Obj.magic !newBufferedImage)))
         end [@@warning "-20"]
     
@@ -165,8 +165,8 @@ class imageUtil () =
         let image = Obj.repr image in
         let parent = Obj.repr parent in
         begin
-        let imageCanvas : Obj.t ref = ref ((Obj.repr (new Canvas.canvas ((Obj.magic parent), (SWT.get_nONE ()))))) in ();
-        ignore ((Obj.magic !imageCanvas)#addPaintListener ((object (self)
+        let imageCanvas : Obj.t ref = ref ((Obj.repr (EclipseCanvas.new_eclipseCanvas_2 ((Obj.magic parent), (SWT.get_nONE ()))))) in ();
+        ignore ((Obj.magic (!imageCanvas))#addPaintListener ((object (self)
             inherit PaintListener.paintListener as super
             
 
@@ -174,11 +174,11 @@ class imageUtil () =
                 let event = Obj.repr event in
                 begin
                 let gc : Obj.t ref = ref ((Obj.repr (Obj.magic event)#gc)) in ();
-                let affineTransform : Obj.t ref = ref ((Obj.repr (new Transform.transform (((Obj.magic !gc)#getDevice ()))))) in ();
-                ignore ((Obj.magic !affineTransform)#translate (dx, dy));
-                ignore ((Obj.magic !gc)#setAntialias ((SWT.get_oN ())));
-                ignore ((Obj.magic !gc)#setInterpolation ((SWT.get_hIGH ())));
-                ignore ((Obj.magic !gc)#drawImage_j9 ((Obj.magic image), 0, 0, ((Obj.magic image)#getBounds ())#width, ((Obj.magic image)#getBounds ())#height, 0, 0, width, height))
+                let affineTransform : Obj.t ref = ref ((Obj.repr (Transform.new_transform_1 (((Obj.magic (!gc))#getDevice ()))))) in ();
+                ignore ((Obj.magic (!affineTransform))#translate (dx, dy));
+                ignore ((Obj.magic (!gc))#setAntialias ((SWT.get_oN ())));
+                ignore ((Obj.magic (!gc))#setInterpolation ((SWT.get_hIGH ())));
+                ignore ((Obj.magic (!gc))#drawImage_j9 ((Obj.magic image), 0, 0, ((Obj.magic image)#getBounds ())#width, ((Obj.magic image)#getBounds ())#height, 0, 0, width, height))
                 end [@@warning "-20"]
         end)));
         (Obj.magic ((Obj.magic !imageCanvas)))
@@ -191,14 +191,14 @@ class imageUtil () =
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getImageData ()))) in ();
-        ignore (!stringBuffer#append (" org.eclipse.swt.graphics.Image: "));
-        ignore (!stringBuffer#append (!commonLabels#wIDTH_LABEL));
-        ignore (!stringBuffer#appendint ((Obj.magic !imageData)#width));
-        ignore (!stringBuffer#append (!commonLabels#hEIGHT_LABEL));
-        ignore (!stringBuffer#appendint ((Obj.magic !imageData)#height));
-        ignore (!stringBuffer#append (" Type: "));
-        ignore (!stringBuffer#appendint ((Obj.magic !imageData)#type_));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (" org.eclipse.swt.graphics.Image: "));
+        ignore ((!stringBuffer)#append ((!commonLabels)#wIDTH_LABEL));
+        ignore ((!stringBuffer)#appendint ((Obj.magic (!imageData))#width));
+        ignore ((!stringBuffer)#append ((!commonLabels)#hEIGHT_LABEL));
+        ignore ((!stringBuffer)#appendint ((Obj.magic (!imageData))#height));
+        ignore ((!stringBuffer)#append (" Type: "));
+        ignore ((!stringBuffer)#appendint ((Obj.magic (!imageData))#type_));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]
 
     initializer
@@ -211,7 +211,7 @@ class imageUtil () =
         ();
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end

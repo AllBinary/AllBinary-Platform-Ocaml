@@ -30,10 +30,10 @@ let () = java_register_static "BufferedImageInfoFactory.set_hashMap" (fun value'
 let getInstance : 'return. int * int * int -> 'return = fun ((width : int), (height : int), (type_ : int)) ->
         begin
         let stringbuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringbuffer#appendint (width));
-        ignore (!stringbuffer#appendint (height));
-        ignore (!stringbuffer#appendint (type_));
-        let key : string ref = ref ((java_string_of (Obj.repr !stringbuffer))) in ();
+        ignore ((!stringbuffer)#appendint (width));
+        ignore ((!stringbuffer)#appendint (height));
+        ignore ((!stringbuffer)#appendint (type_));
+        let key : string ref = ref ((java_string_of (Obj.repr (!stringbuffer)))) in ();
         let bufferedImageInfo : BufferedImageInfo.bufferedImageInfo ref = ref (((Obj.magic (!hashMap#get (!key))) :> BufferedImageInfo.bufferedImageInfo)) in ();
         if (!bufferedImageInfo == (Obj.magic 0)) then begin
             bufferedImageInfo := (new BufferedImageInfo.bufferedImageInfo (width, height, type_));

@@ -54,8 +54,8 @@ class fullScreenPaintable () =
         let graphics = Obj.repr graphics in
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
-        y <- (4 * ((Obj.magic !font)#getHeight ()));
-        beginWidth <- ((((Obj.magic !font)#stringWidth (fULLSCREEN_TEXT)) asr 1));
+        y <- (4 * ((Obj.magic (!font))#getHeight ()));
+        beginWidth <- ((((Obj.magic (!font))#stringWidth (fULLSCREEN_TEXT)) asr 1));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     

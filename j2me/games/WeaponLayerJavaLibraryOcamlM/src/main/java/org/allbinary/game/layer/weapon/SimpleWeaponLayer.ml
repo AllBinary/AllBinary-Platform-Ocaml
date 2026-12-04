@@ -33,9 +33,9 @@ let createDestroyed : 'return. unit -> 'return = fun () ->
         end
 
 let () = java_register_static "SimpleWeaponLayer.createDestroyed" (fun arguments -> Obj.repr (createDestroyed (Obj.obj arguments)))
-class simpleWeaponLayer ((name : string), remoteInfo, (multiPlayerType : int), (movement : Movement.movement), (animationInterface : Animation.animation), (destroyedAnimationInterface : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition : ViewPositionBase.viewPositionBase)) =
+class simpleWeaponLayer ((name_arg : string), remoteInfo, (multiPlayerType_arg : int), (movement_arg : Movement.movement), (animationInterface_arg : Animation.animation), (destroyedAnimationInterface_arg : Animation.animation), (rectangle : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit WeaponLayer.weaponLayer (name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
+    inherit WeaponLayer.weaponLayer (name_arg, remoteInfo, multiPlayerType_arg, movement_arg, animationInterface_arg, destroyedAnimationInterface_arg, rectangle, viewPosition_arg)
     
 
     initializer

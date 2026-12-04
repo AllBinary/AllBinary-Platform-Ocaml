@@ -46,14 +46,14 @@ class statesView () =
         begin
         (try
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((StreetAddressData.get_sTATES ()))))) in ();
-            let statesFile : string ref = ref ((java_string_of (Obj.repr (((URLGLOBALS.getMainPath ()) + (FREEBLISKET_PATH_GLOBALS.getInstance ())#lINEDATAPATH))) ^ "states.txt")) in ();
+            let statesFile : string ref = ref ((((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#lINEDATAPATH))) ^ "states.txt")) in ();
             let lineReader : LineReader.lineReader ref = ref (((new LineReader.lineReader (!statesFile)) :> LineReader.lineReader)) in ();
-            while (!lineReader#hasNext ()) do
-                let option : string ref = ref ((!lineReader#next ())) in ();
-                ignore ((Obj.magic !node)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (StreetAddressData.get_sTATE ()), !option))))
+            while ((!lineReader)#hasNext ()) do
+                let option : string ref = ref (((!lineReader)#next ())) in ();
+                ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (StreetAddressData.get_sTATE ()), !option))))
             done;
             (Obj.magic ((Obj.magic !node)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "toXmlNode", e))
             end;

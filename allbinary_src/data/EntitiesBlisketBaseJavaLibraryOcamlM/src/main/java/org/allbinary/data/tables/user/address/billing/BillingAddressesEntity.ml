@@ -16,11 +16,12 @@
 (* package org.allbinary.data.tables.user.address.billing *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.data.tables.user.address.StreetAddressesEntity *)
 
-class billingAddressesEntity ((userName : string)) =
+class billingAddressesEntity ((userName_arg : string)) =
   object (self)
-    inherit StreetAddressesEntity.streetAddressesEntity (userName)
+    inherit StreetAddressesEntity.streetAddressesEntity ()
     val mutable tABLENAME : string = ""
     method tABLENAME = tABLENAME
     method set_tABLENAME value' = tABLENAME <- value'
@@ -28,6 +29,7 @@ class billingAddressesEntity ((userName : string)) =
 
     initializer
       begin
+        ignore (StreetAddressesEntity.jinit_streetAddressesEntity_1 (Obj.repr self) (Obj.magic (userName_arg)));
         tABLENAME <- "billing";
         ();
         (* super(...) is the inherit clause *) ();

@@ -66,15 +66,15 @@ class gameFeatureItemStateListener (gameOptionsForm_arg) =
                 ignore ((Obj.magic (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ())))#change ((Obj.magic gameOptionsForm), (Obj.magic (Obj.magic item))))
             end else if (java_instanceof (Obj.repr (Obj.magic item)) "ChoiceGroup") then begin
                 let gameFeatureUtil : GameFeatureUtil.gameFeatureUtil ref = ref (((GameFeatureUtil.getInstance ()) :> GameFeatureUtil.gameFeatureUtil)) in ();
-                if (!gameFeatureUtil#isExclusive (!itemLabel)) then begin
-                    ignore (!gameFeatureUtil#updateExclusiveForChoiceGroup ((Obj.magic (Obj.magic item))))
+                if ((!gameFeatureUtil)#isExclusive (!itemLabel)) then begin
+                    ignore ((!gameFeatureUtil)#updateExclusiveForChoiceGroup ((Obj.magic (Obj.magic item))))
                 end else begin
-                    ignore (!gameFeatureUtil#updateMultiple ((Obj.magic (Obj.magic item))))
+                    ignore ((!gameFeatureUtil)#updateMultiple ((Obj.magic (Obj.magic item))))
                 end
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#put (!commonStrings#eXCEPTION, (Obj.magic self), "itemStateChanged", e))
+            ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "itemStateChanged", e))
         end)
         end [@@warning "-20"]
 
@@ -85,14 +85,14 @@ class gameFeatureItemStateListener (gameOptionsForm_arg) =
         ();
         gameOptionsForm <- Obj.repr (gameOptionsForm_arg);
         let gameFeatureFactory : GameFeatureFactory.gameFeatureFactory ref = ref (((GameFeatureFactory.getInstance ()) :> GameFeatureFactory.gameFeatureFactory)) in ();
-        ignore (add (!gameFeatureFactory#aRTIFICIAL_INTELLEGENCE_PROCESSOR));
-        ignore (add (!gameFeatureFactory#cOLLIDABLE_INTERFACE_LAYER_PROCESSOR));
-        ignore (add (!gameFeatureFactory#dAMAGE_FLOATERS));
-        ignore (add (!gameFeatureFactory#dROPPED_ITEMS));
-        ignore (add (!gameFeatureFactory#gAME_INPUT_LAYER_PROCESSOR));
-        ignore (add (!gameFeatureFactory#hEALTH_BARS));
-        ignore (add (!gameFeatureFactory#sOUND));
-        ignore (add (!gameFeatureFactory#tICKABLE_LAYER_PROCESSOR))
+        ignore (add ((!gameFeatureFactory)#aRTIFICIAL_INTELLEGENCE_PROCESSOR));
+        ignore (add ((!gameFeatureFactory)#cOLLIDABLE_INTERFACE_LAYER_PROCESSOR));
+        ignore (add ((!gameFeatureFactory)#dAMAGE_FLOATERS));
+        ignore (add ((!gameFeatureFactory)#dROPPED_ITEMS));
+        ignore (add ((!gameFeatureFactory)#gAME_INPUT_LAYER_PROCESSOR));
+        ignore (add ((!gameFeatureFactory)#hEALTH_BARS));
+        ignore (add ((!gameFeatureFactory)#sOUND));
+        ignore (add ((!gameFeatureFactory)#tICKABLE_LAYER_PROCESSOR))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "GameFeatureItemStateListener" (fun arguments -> Obj.repr (new gameFeatureItemStateListener (Obj.obj arguments)))

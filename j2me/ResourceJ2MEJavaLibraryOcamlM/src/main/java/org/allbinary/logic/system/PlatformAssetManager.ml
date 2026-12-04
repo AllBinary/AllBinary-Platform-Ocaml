@@ -27,7 +27,7 @@ class platformAssetManager () =
     method getResourceAsStream : 'return. string -> 'return = fun ((resource : string)) ->
         begin
         let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
-        let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic !resourceUtil)#getResourceAsStream (resource)))) in ();
+        let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!resourceUtil))#getResourceAsStream (resource)))) in ();
         (Obj.magic ((Obj.magic !inputStream)))
         end
 

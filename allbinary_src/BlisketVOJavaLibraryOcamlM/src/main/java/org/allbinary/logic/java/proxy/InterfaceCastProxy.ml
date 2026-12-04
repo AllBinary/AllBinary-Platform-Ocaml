@@ -33,9 +33,9 @@ class interfaceCastProxy ((anyType_arg : Obj.t)) =
         let proxyMethod = Obj.repr proxyMethod in
         begin
         let methodName : string ref = ref (((Obj.magic proxyMethod)#getName ())) in ();
-        let realMethod : Obj.t ref = ref ((Obj.repr ((java_get_class (Obj.repr anyType))#getMethod (!methodName, ((Obj.magic proxyMethod)#getParameterTypes ()))))) in ();
-        if (not ((Obj.magic !realMethod)#isAccessible ())) then begin
-            ignore ((Obj.magic !realMethod)#setAccessible (true))
+        let realMethod : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+        if (not ((Obj.magic (!realMethod))#isAccessible ())) then begin
+            ignore ((Obj.magic (!realMethod))#setAccessible (true))
         end;
         (Obj.repr (((Obj.magic proxyMethod)#invoke (anyType, proxyArgs))))
         end [@@warning "-20"]
@@ -52,7 +52,7 @@ let () = java_register_constructor "InterfaceCastProxy" (fun arguments -> Obj.re
 let newInstance : 'any1. 'any1 -> Obj.t = fun (anyType_arg) ->
         let anyType_arg = Obj.repr anyType_arg in
         begin
-        (Obj.repr ((Proxy.newProxyInstance ((Obj.magic java_null), ((java_get_class (Obj.repr anyType_arg))#getInterfaces ()), (new interfaceCastProxy ((Obj.repr (anyType_arg))))))))
+        (Obj.repr ((Proxy.newProxyInstance ((Obj.magic java_null), [||], (new interfaceCastProxy ((Obj.repr (anyType_arg))))))))
         end
 let () = java_register_static "InterfaceCastProxy.newInstance" (fun arguments -> Obj.repr (newInstance (Obj.obj arguments)))
 

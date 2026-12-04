@@ -28,9 +28,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class editValidationUserView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class editValidationUserView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit UserView.userView (transformInfoInterface) as super
+    inherit UserView.userView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -45,7 +45,7 @@ class editValidationUserView ((transformInfoInterface : TransformInfoInterface.t
         begin
         (try
             if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
-                (self#set_user) (((UserEntityFactory.getInstance ())#getUser (userName)));
+                (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
                 if ((self#user) == (Obj.magic 0)) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
@@ -53,7 +53,7 @@ class editValidationUserView ((transformInfoInterface : TransformInfoInterface.t
                 raise (Java_return (Obj.repr (false)))
             end;
             ((self#user)#isValid ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -72,24 +72,24 @@ class editValidationUserView ((transformInfoInterface : TransformInfoInterface.t
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("User Name is valid", (Obj.magic self), "validationInfo()"))
                 end;
-                (self#set_user) (((UserEntityFactory.getInstance ())#getUser (userName)));
+                (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
                 if ((self#user) == (Obj.magic 0)) then begin
-                    ignore (!stringBuffer#append ("User does not exist.<br />"));
-                    raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+                    ignore ((!stringBuffer)#append ("User does not exist.<br />"));
+                    raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
                 end
             end else begin
-                ignore (!stringBuffer#append ("User Name is not valid.<br />"));
-                raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+                ignore ((!stringBuffer)#append ("User Name is not valid.<br />"));
+                raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
             end;
             if ((Obj.repr ((self#user)#isValid ())) == (Obj.repr false)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("User exists but is invalid - Probably manually modified", (Obj.magic self), "validationInfo()"))
                 end;
-                ignore (!stringBuffer#append ("User data is not valid - Please call administrator.<br />"));
-                ignore (!stringBuffer#append (((self#user)#validationInfo ())))
+                ignore ((!stringBuffer)#append ("User data is not valid - Please call administrator.<br />"));
+                ignore ((!stringBuffer)#append (((self#user)#validationInfo ())))
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;

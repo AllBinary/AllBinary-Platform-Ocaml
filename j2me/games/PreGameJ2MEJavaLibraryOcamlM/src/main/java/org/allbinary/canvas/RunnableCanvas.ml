@@ -34,9 +34,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.TimeDelayHelper *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class runnableCanvas (commandListener, (childNameList : BasicArrayList.basicArrayList), (hasParam : bool)) =
+class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.basicArrayList), (hasParam : bool)) =
   object (self)
-    inherit MyCanvas.myCanvas ((CommonStrings.getInstance ())#uNKNOWN, childNameList)
+    inherit MyCanvas.myCanvas ((CommonStrings.getInstance ())#uNKNOWN, childNameList_arg)
     val mutable nullUtil : NullUtil.nullUtil = (Obj.magic 0)
     method nullUtil = nullUtil
     method set_nullUtil value' = nullUtil <- value'
@@ -147,15 +147,15 @@ class runnableCanvas (commandListener, (childNameList : BasicArrayList.basicArra
             raise (Java_return (Obj.repr (running)))
         end else begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (tHREAD));
+            ignore ((!stringBuffer)#append (tHREAD));
             if (thread != (Obj.magic 0)) then begin
-                ignore (!stringBuffer#append ((java_string_of (Obj.repr thread))))
+                ignore ((!stringBuffer)#append ((java_string_of (Obj.repr thread))))
             end;
-            ignore (!stringBuffer#append (nOT_EQUAL));
+            ignore ((!stringBuffer)#append (nOT_EQUAL));
             if (currentThread != (Obj.magic 0)) then begin
-                ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (currentThread))))
+                ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (currentThread))))
             end;
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), iS_RUNNING));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), iS_RUNNING));
             raise (Java_return (Obj.repr (false)))
         end
         end
@@ -198,7 +198,7 @@ class runnableCanvas (commandListener, (childNameList : BasicArrayList.basicArra
         begin
         (try
             (self#stopWaiting ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "showNotify", e))
         end)
         end [@@warning "-7"]
@@ -207,7 +207,7 @@ class runnableCanvas (commandListener, (childNameList : BasicArrayList.basicArra
         begin
         (try
             (self#stopWaiting ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "showNotify", e))
         end)
         end [@@warning "-7"]
@@ -260,14 +260,14 @@ class runnableCanvas (commandListener, (childNameList : BasicArrayList.basicArra
         if (self#isPaused ()) then begin
             let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if ((self#isRunning ()) && (not (self#isSingleThread ()))) then begin
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
                 let currentTimeMillis : int ref = ref ((systemWrapper#currentTimeMillis ())) in ();
-                ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((((!stringMaker#append (sTART_PAUSE))#appendlong (!currentTimeMillis))#append (pAUSE_SLEEP))#appendlong (pauseWait)))), (Obj.magic self), pROCESS_LOOP_SLEEP));
+                ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((((!stringMaker)#append (sTART_PAUSE))#appendlong (!currentTimeMillis))#append (pAUSE_SLEEP))#appendlong (pauseWait)))), (Obj.magic self), pROCESS_LOOP_SLEEP));
                 while (((self#isPaused ()) && (self#isRunning ())) && (not (self#isSingleThread ()))) do
                     (self#processSleep ());
                     if (not (self#isPausable ())) then begin
-                        ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append (eND_PAUSE))#appendlong (!currentTimeMillis)))), (Obj.magic self), pROCESS_LOOP_SLEEP));
+                        ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker)#append (eND_PAUSE))#appendlong (!currentTimeMillis)))), (Obj.magic self), pROCESS_LOOP_SLEEP));
                         raise (Java_return (Obj.repr (())))
                     end
                 done
@@ -334,8 +334,8 @@ class runnableCanvas (commandListener, (childNameList : BasicArrayList.basicArra
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("RunnableCanvas delay: "))#appendint (loopTimeHelper#delay)))), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         runnableCanvasRefreshHelper <- ((new RunnableCanvasRefreshHelper.runnableCanvasRefreshHelper ((Obj.magic self))) :> Processor.processor);
-        if (commandListener != (Obj.magic 0)) then begin
-            (self#initCommands (commandListener))
+        if (commandListener_arg != (Obj.magic 0)) then begin
+            (self#initCommands (commandListener_arg))
         end else if hasParam then begin
             ignore ((self#logUtil)#putF ("commandListener was null", (Obj.magic self), "initCommands"))
         end

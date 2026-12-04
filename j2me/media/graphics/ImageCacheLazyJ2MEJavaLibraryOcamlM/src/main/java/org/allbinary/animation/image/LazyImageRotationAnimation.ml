@@ -72,7 +72,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
             ignore (animationInterfaceFactoryInterface#setInitialScale (scaleProperties));
             animation <- (Obj.magic (animationInterfaceFactoryInterface#getInstance (instanceId)));
             ignore (animation#setState (!animation_arg))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), sET_REAL_ANIMATION, e))
         end)
         end [@@warning "-7"]
@@ -124,42 +124,42 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
     method nextRotation () : unit =
         begin
         let rotationAnimation : RotationAnimation.rotationAnimation ref = ref ((((Obj.magic animation)) :> RotationAnimation.rotationAnimation)) in ();
-        ignore (!rotationAnimation#nextRotation ())
+        ignore ((!rotationAnimation)#nextRotation ())
         end [@@warning "-7"]
     
 
     method previousRotation () : unit =
         begin
         let rotationAnimation : RotationAnimation.rotationAnimation ref = ref ((((Obj.magic animation)) :> RotationAnimation.rotationAnimation)) in ();
-        ignore (!rotationAnimation#previousRotation ())
+        ignore ((!rotationAnimation)#previousRotation ())
         end [@@warning "-7"]
     
 
     method nextRotationX () : unit =
         begin
         let rotationAnimation : RotationAnimation.rotationAnimation ref = ref ((((Obj.magic animation)) :> RotationAnimation.rotationAnimation)) in ();
-        ignore (!rotationAnimation#nextRotationX ())
+        ignore ((!rotationAnimation)#nextRotationX ())
         end [@@warning "-7"]
     
 
     method previousRotationX () : unit =
         begin
         let rotationAnimation : RotationAnimation.rotationAnimation ref = ref ((((Obj.magic animation)) :> RotationAnimation.rotationAnimation)) in ();
-        ignore (!rotationAnimation#previousRotationX ())
+        ignore ((!rotationAnimation)#previousRotationX ())
         end [@@warning "-7"]
     
 
     method nextRotationZ () : unit =
         begin
         let rotationAnimation : RotationAnimation.rotationAnimation ref = ref ((((Obj.magic animation)) :> RotationAnimation.rotationAnimation)) in ();
-        ignore (!rotationAnimation#nextRotationZ ())
+        ignore ((!rotationAnimation)#nextRotationZ ())
         end [@@warning "-7"]
     
 
     method previousRotationZ () : unit =
         begin
         let rotationAnimation : RotationAnimation.rotationAnimation ref = ref ((((Obj.magic animation)) :> RotationAnimation.rotationAnimation)) in ();
-        ignore (!rotationAnimation#previousRotationZ ())
+        ignore ((!rotationAnimation)#previousRotationZ ())
         end [@@warning "-7"]
     
 
@@ -283,7 +283,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         begin
         (try
             ignore (animation#paintXY ((Obj.magic graphics), x, y))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
@@ -294,7 +294,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         begin
         (try
             ignore (animation#paintThreedXYZ ((Obj.magic graphics), x, y, z))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
         end)
         end [@@warning "-7-20"]
@@ -304,7 +304,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         begin
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let image : Obj.t ref = ref ((Obj.repr (animationInterfaceFactoryInterface#getImage ()))) in ();
-        (java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append ((super#toString ())))#append (!commonSeps#sPACE))#append (((Obj.magic !image)#getName ())))#append (!commonSeps#sPACE))#appendint (((Obj.magic !image)#getWidth ())))#append (!commonSeps#sPACE))#appendint (((Obj.magic !image)#getHeight ())))))
+        (java_string_of (Obj.repr ((((((((new StringMaker.stringMaker ())#append ((super#toString ())))#append ((!commonSeps)#sPACE))#append (((Obj.magic (!image))#getName ())))#append ((!commonSeps)#sPACE))#appendint (((Obj.magic (!image))#getWidth ())))#append ((!commonSeps)#sPACE))#appendint (((Obj.magic (!image))#getHeight ())))))
         end [@@warning "-7"]
 
     initializer
@@ -322,11 +322,11 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         instanceId <- instanceId_arg;
         animationInterfaceFactoryInterface <- animationInterfaceFactoryInterface_arg;
         let imageCache : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ()))))) in ();
-        ignore ((Obj.magic !imageCache)#add ((Obj.magic self)));
+        ignore ((Obj.magic (!imageCache))#add ((Obj.magic self)));
         scaleProperties <- scaleProperties_arg;
         nULL_INDEX_ANIMATION <- (Obj.magic ((NullRotationAnimationFactory.getFactoryInstance ())#getInstance (0)));
         (* Java nested class ActualRotationAnimation: move it to its own module *) ();
-        animation <- ((new ActualRotationAnimation.actualRotationAnimation ((Obj.magic self))) :> IndexedAnimation.indexedAnimation)
+        animation <- ((new ActualRotationAnimation.actualRotationAnimation [("animationBehavior", Obj.repr (animationBehavior))] ((Obj.magic self))) :> IndexedAnimation.indexedAnimation)
       end
   end [@@warning "-20"]
 let () = java_register_constructor "LazyImageRotationAnimation" (fun arguments -> Obj.repr (new lazyImageRotationAnimation (Obj.obj arguments)))

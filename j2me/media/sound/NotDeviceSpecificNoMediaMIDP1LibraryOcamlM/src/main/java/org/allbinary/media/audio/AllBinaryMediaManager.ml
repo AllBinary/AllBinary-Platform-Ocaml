@@ -49,7 +49,7 @@ and init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF (!commonString#sTART, tHIS, !commonString#iNIT));
+        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, (!commonString)#iNIT));
         ignore ((ProgressCanvasFactory.getInstance ())#addNormalPortion (50, "Media Manager"));
         ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#init ())
         end [@@warning "-20"]
@@ -66,7 +66,7 @@ and createPlayerFromInputStream : 'any1 'return. 'any1 * string -> 'return = fun
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF (!commonString#sTART, tHIS, "creatPlayer(InputStream)"));
+        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, "creatPlayer(InputStream)"));
         (Obj.magic ((Obj.magic (NoPlayer.get_nO_PLAYER ()))))
         end [@@warning "-20"]
 
@@ -74,7 +74,7 @@ and createPlayer : 'return. string -> 'return = fun ((_locator : string)) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic !logUtil)#putF (!commonString#sTART, tHIS, "creatPlayer(locator)"));
+        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, "creatPlayer(locator)"));
         (Obj.magic ((Obj.magic (NoPlayer.get_nO_PLAYER ()))))
         end
 

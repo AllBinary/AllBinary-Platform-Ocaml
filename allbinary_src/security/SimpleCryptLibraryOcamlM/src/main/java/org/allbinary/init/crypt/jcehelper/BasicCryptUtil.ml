@@ -47,13 +47,13 @@ class basicCryptUtil () =
             if (!ch = (- 1)) then begin
                 raise Java_break
             end;
-            ignore (!buffer#write (!ch))
+            ignore ((!buffer)#write (!ch))
         done with Java_break -> ());
-        let decrypted : int array ref = ref (((Obj.magic cryptInterface)#decrypt ((!buffer#toByteArray ())))) in ();
+        let decrypted : int array ref = ref (((Obj.magic cryptInterface)#decrypt (((!buffer)#toByteArray ())))) in ();
         let decryptedString : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (!decrypted))))) in ();
-        let index : int ref = ref ((java_string_index_of !decryptedString (Obj.repr (xML_START)))) in ();
+        let index : int ref = ref ((java_string_index_of (!decryptedString) (Obj.repr (xML_START)))) in ();
         if (!index > 0) then begin
-            decryptedString := (String.sub !decryptedString (!index) (String.length !decryptedString - (!index)))
+            decryptedString := (String.sub (!decryptedString) (!index) (String.length (!decryptedString) - (!index)))
         end;
         (Obj.magic ((new java_byte_array_input_stream (((Obj.magic tsUtil)#getByteArray (!decryptedString))))))
         end [@@warning "-20"]

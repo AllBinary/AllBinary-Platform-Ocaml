@@ -68,7 +68,7 @@ class graphicItemFactory () =
         end;
         for index = 0 to !numberOfItems - 1 do
             let graphicItem : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "GraphicItemBuilder.getInstance" (Obj.repr ((Obj.magic ((Obj.magic graphicItemNodeList)#get (index))))))))) in ();
-            ignore (!graphicItemHashMap#put (((Obj.magic !graphicItem)#getTreeNode ()), (Obj.magic !graphicItem)))
+            ignore ((!graphicItemHashMap)#put (((Obj.magic (!graphicItem))#getTreeNode ()), (Obj.magic !graphicItem)))
         done;
         (!graphicItemHashMap :> java_hash_map)
         end [@@warning "-20"]

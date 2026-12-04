@@ -22,9 +22,9 @@ let getImageBufferPropertyHashMap : 'any1. 'any1 -> java_hash_map = fun (buffere
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let propertyStringArray : string array ref = ref (((Obj.magic bufferedImage)#getPropertyNames ())) in ();
         if (!propertyStringArray != (Obj.magic 0)) then begin
-            for index = 0 to (Array.length !propertyStringArray) - 1 do
+            for index = 0 to (Array.length (!propertyStringArray)) - 1 do
                 let propertyObject : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getProperty (!propertyStringArray.(index))))) in ();
-                ignore (!hashMap#put (!propertyStringArray.(index), (java_string_of (Obj.repr !propertyObject))))
+                ignore ((!hashMap)#put (!propertyStringArray.(index), (java_string_of (Obj.repr (!propertyObject)))))
             done
         end;
         (!hashMap :> java_hash_map)
@@ -52,12 +52,12 @@ class mediaUtil () =
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let hashMap : java_hash_map ref = ref (((self#getImageBufferPropertyHashMap ((Obj.magic !bufferedImage))) :> java_hash_map)) in ();
-            ignore ((Obj.magic logUtil)#putF (("Image Properties: " ^ (java_string_of (Obj.repr !hashMap))), (Obj.magic self), "saveImageFile()"))
+            ignore ((Obj.magic logUtil)#putF (("Image Properties: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "saveImageFile()"))
         end;
         let imageFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((category ^ newImageFileName))))))) in ();
-        ignore ((Obj.magic !imageFile)#createNewFile ());
+        ignore ((Obj.magic (!imageFile))#createNewFile ());
         let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
-        let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic !imageUtil)#createBufferedImageForSave ((Obj.magic !bufferedImage), newWidth, newHeight)))) in ();
+        let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageUtil))#createBufferedImageForSave ((Obj.magic !bufferedImage), newWidth, newHeight)))) in ();
         let isWritten : bool ref = ref ((Obj.magic (java_call_static "ImageIOUtil.write" (Obj.repr ((Obj.magic (Obj.magic !newBufferedImage)), ((Obj.magic mediaData)#getName ()), (Obj.magic !imageFile)))))) in ();
         if (not !isWritten) then begin
             raise (Failure ("Unable to write."))
@@ -65,23 +65,23 @@ class mediaUtil () =
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Get Path: "));
-            ignore (!stringBuffer#append (((Obj.magic originalImageFile)#getPath ())));
-            ignore (!stringBuffer#append ("\nNewImageFileName: "));
-            ignore (!stringBuffer#append (newImageFileName));
-            ignore (!stringBuffer#append ("\nCategory: "));
-            ignore (!stringBuffer#append (category));
-            ignore (!stringBuffer#append ("\nSave File Type: "));
-            ignore (!stringBuffer#append (((Obj.magic mediaData)#getName ())));
-            ignore ((!stringBuffer#append ("\nNew"))#append (!commonLabels#wIDTH_LABEL));
-            ignore (!stringBuffer#appendint (newWidth));
-            ignore ((!stringBuffer#append ("\nNew"))#append (!commonLabels#hEIGHT_LABEL));
-            ignore (!stringBuffer#appendint (newHeight));
-            ignore (!stringBuffer#append ("\nFile Length: "));
-            ignore (!stringBuffer#appendlong (((Obj.magic originalImageFile)#length ())));
-            ignore (!stringBuffer#append ("\nNew File Length: "));
-            ignore (!stringBuffer#appendlong (((Obj.magic !imageFile)#length ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "saveImageFile()"))
+            ignore ((!stringBuffer)#append ("Get Path: "));
+            ignore ((!stringBuffer)#append (((Obj.magic originalImageFile)#getPath ())));
+            ignore ((!stringBuffer)#append ("\nNewImageFileName: "));
+            ignore ((!stringBuffer)#append (newImageFileName));
+            ignore ((!stringBuffer)#append ("\nCategory: "));
+            ignore ((!stringBuffer)#append (category));
+            ignore ((!stringBuffer)#append ("\nSave File Type: "));
+            ignore ((!stringBuffer)#append (((Obj.magic mediaData)#getName ())));
+            ignore (((!stringBuffer)#append ("\nNew"))#append ((!commonLabels)#wIDTH_LABEL));
+            ignore ((!stringBuffer)#appendint (newWidth));
+            ignore (((!stringBuffer)#append ("\nNew"))#append ((!commonLabels)#hEIGHT_LABEL));
+            ignore ((!stringBuffer)#appendint (newHeight));
+            ignore ((!stringBuffer)#append ("\nFile Length: "));
+            ignore ((!stringBuffer)#appendlong (((Obj.magic originalImageFile)#length ())));
+            ignore ((!stringBuffer)#append ("\nNew File Length: "));
+            ignore ((!stringBuffer)#appendlong (((Obj.magic (!imageFile))#length ())));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "saveImageFile()"))
         end
         end [@@warning "-20"]
 

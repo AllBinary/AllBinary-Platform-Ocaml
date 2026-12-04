@@ -31,6 +31,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_categoryEntity : bool ref = ref false
 class categoryEntity () =
   object (self)
     inherit AbSqlBean.abSqlBean (((new InventoryDbInitInfo.inventoryDbInitInfo ()) : InventoryDbInitInfo.inventoryDbInitInfo :> DbConnectionInfo.dbConnectionInfo)) as super
@@ -50,13 +51,13 @@ class categoryEntity () =
         (try
             let categoryVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic category)#toVector ()) :> BasicArrayList.basicArrayList)) in ();
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            ignore (!values#add ((!categoryVector#get (0))));
-            ignore (!values#add ((!categoryVector#get (1))));
+            ignore ((!values)#add (((!categoryVector)#get (0))));
+            ignore ((!values)#add (((!categoryVector)#get (1))));
             ignore (super#insert (!values));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
             end
@@ -71,7 +72,7 @@ class categoryEntity () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
             end
@@ -82,17 +83,17 @@ class categoryEntity () =
     method createTableStatement () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((self#sqlStrings)#cREATE_TABLE));
-        ignore (!stringBuffer#append (tableName));
-        ignore (!stringBuffer#append ((self#sqlStrings)#sTART));
-        ignore (!stringBuffer#append ((CategoryData.getInstance ())#nAME));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
-        ignore (!stringBuffer#append ((CategoryData.getInstance ())#lEVEL));
-        ignore (!stringBuffer#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
-        ignore (!stringBuffer#append ((self#sqlStrings)#pRIMARY_KEY));
-        ignore (!stringBuffer#append ((CategoryData.getInstance ())#nAME));
-        ignore (!stringBuffer#append ((self#sqlStrings)#eND));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#cREATE_TABLE));
+        ignore ((!stringBuffer)#append (tableName));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#sTART));
+        ignore ((!stringBuffer)#append ((CategoryData.getInstance ())#nAME));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL));
+        ignore ((!stringBuffer)#append ((CategoryData.getInstance ())#lEVEL));
+        ignore ((!stringBuffer)#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#pRIMARY_KEY));
+        ignore ((!stringBuffer)#append ((CategoryData.getInstance ())#nAME));
+        ignore ((!stringBuffer)#append ((self#sqlStrings)#eND));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
 
@@ -128,14 +129,27 @@ class categoryEntity () =
 
     initializer
       begin
+        let jskip = !jskip_categoryEntity in jskip_categoryEntity := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         tableName <- "categories";
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_categoryEntity_1 (jself : Obj.t) ((_categoryFactoryInterface : CategoryFactoryInterface.categoryFactoryInterface)) : unit =
+  let self : categoryEntity = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        ignore (self#setTableName (self#tableName));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CategoryEntity" (fun arguments -> Obj.repr (new categoryEntity (Obj.obj arguments)))
+let new_categoryEntity_1 jarguments =
+  let self = new categoryEntity () in
+  jinit_categoryEntity_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "CategoryEntity:1" (fun arguments -> Obj.repr (new_categoryEntity_1 (Obj.obj arguments)))
 
 

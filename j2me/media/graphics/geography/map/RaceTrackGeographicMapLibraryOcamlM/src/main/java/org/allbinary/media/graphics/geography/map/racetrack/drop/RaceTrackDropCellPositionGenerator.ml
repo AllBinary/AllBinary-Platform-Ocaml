@@ -73,7 +73,7 @@ class raceTrackDropCellPositionGenerator () =
         begin
         let raceTrackGeographicMapCellType : RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ref = ref (((Obj.magic (raceTrackGeographicMap#getCellTypeAt ((Obj.magic geographicMapCellPosition)))) :> RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType)) in ();
         let raceTrackGeographicMapCellTypeFactory_arg : RaceTrackGeographicMapCellTypeFactory.raceTrackGeographicMapCellTypeFactory ref = ref (((Obj.magic raceTrackGeographicMapCellTypeFactory) :> RaceTrackGeographicMapCellTypeFactory.raceTrackGeographicMapCellTypeFactory)) in ();
-        if (((Obj.repr !raceTrackGeographicMapCellType) == (Obj.repr !raceTrackGeographicMapCellTypeFactory_arg#hORIZONTAL_STRAIGHT_ROAD_CELL_TYPE)) || ((Obj.repr !raceTrackGeographicMapCellType) == (Obj.repr !raceTrackGeographicMapCellTypeFactory_arg#vERTICAL_STRAIGHT_ROAD_CELL_TYPE))) then begin
+        if (((Obj.repr !raceTrackGeographicMapCellType) == (Obj.repr (!raceTrackGeographicMapCellTypeFactory_arg)#hORIZONTAL_STRAIGHT_ROAD_CELL_TYPE)) || ((Obj.repr !raceTrackGeographicMapCellType) == (Obj.repr (!raceTrackGeographicMapCellTypeFactory_arg)#vERTICAL_STRAIGHT_ROAD_CELL_TYPE))) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false
@@ -88,18 +88,18 @@ class raceTrackDropCellPositionGenerator () =
         (self#init ());
         let baseRaceTrackGeographicMap : BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap ref = ref (((Obj.magic (Obj.magic geographicMapInterface)) :> BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap)) in ();
         raceTrackGeographicMap <- (!baseRaceTrackGeographicMap :> RaceTrackGeographicMapInterface.raceTrackGeographicMapInterface);
-        raceTrackGeographicMapCellTypeFactory <- (Obj.magic (!baseRaceTrackGeographicMap#getGeographicMapCellTypeFactory ()));
+        raceTrackGeographicMapCellTypeFactory <- (Obj.magic ((!baseRaceTrackGeographicMap)#getGeographicMapCellTypeFactory ()));
         let roadGeographicMapCellHistory : GeographicMapCellHistory.geographicMapCellHistory ref = ref (((RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ()) :> GeographicMapCellHistory.geographicMapCellHistory)) in ();
-        let trackedList : BasicArrayList.basicArrayList ref = ref (((!roadGeographicMapCellHistory#getTracked ()) :> BasicArrayList.basicArrayList)) in ();
+        let trackedList : BasicArrayList.basicArrayList ref = ref ((((!roadGeographicMapCellHistory)#getTracked ()) :> BasicArrayList.basicArrayList)) in ();
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic 0) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        let lastIndex : int ref = ref (((!trackedList#size ()) - 1)) in ();
+        let lastIndex : int ref = ref ((((!trackedList)#size ()) - 1)) in ();
         let total : int ref = ref (0) in ();
         let ahead : int ref = ref (0) in ();
         for index = !lastIndex downto 0 + 1 do
-            geographicMapCellPosition := (Obj.magic (!trackedList#get (index)));
+            geographicMapCellPosition := (Obj.magic ((!trackedList)#get (index)));
             total := 0;
             ahead := index;
-            (try while (self#isDropAllowedAt ((Obj.magic (!trackedList#get (!ahead))))) do
+            (try while (self#isDropAllowedAt ((Obj.magic ((!trackedList)#get (!ahead))))) do
                 total := !total + 1;
                 if (!total > sTRAIGHTAWAY) then begin
                     ignore (list#add (!geographicMapCellPosition));

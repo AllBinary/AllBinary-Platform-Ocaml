@@ -39,6 +39,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_nameSpaceRequestParams : bool ref = ref false
 class nameSpaceRequestParams () =
   object (self)
     inherit RequestParams.requestParams ()
@@ -55,13 +56,13 @@ class nameSpaceRequestParams () =
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement (packageName)))) in ();
         let propertyKeySet : Obj.t ref = ref ((Obj.repr (packagePropertiesHashMap#keySet ()))) in ();
-        let propertyKeySetArray : Obj.t array ref = ref (((Obj.magic !propertyKeySet)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !propertyKeySetArray)) in ();
+        let propertyKeySetArray : Obj.t array ref = ref (((Obj.magic (!propertyKeySet))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!propertyKeySetArray))) in ();
         for index = 0 to !size - 1 do
             let propertyName : string ref = ref ((Obj.magic !propertyKeySetArray.(index))) in ();
             let propertyValue : string ref = ref ((Obj.magic (packagePropertiesHashMap#get (!propertyName)))) in ();
             let propertyNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createTextNode ((Obj.magic document), !propertyName, !propertyValue)))) in ();
-            ignore ((Obj.magic !node)#appendChild ((Obj.magic !propertyNode)))
+            ignore ((Obj.magic (!node))#appendChild ((Obj.magic !propertyNode)))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
@@ -76,7 +77,7 @@ class nameSpaceRequestParams () =
         let multiElementPackage : string ref = ref ((String.sub packageName (0) ((!beginIndex) - (0)))) in ();
         let selectedValue : string ref = ref (((Obj.magic nameSpaceRequestParam)#getValue ())) in ();
         let propertyValue : string ref = ref ((Obj.magic (packagePropertiesHashMap#get ((DomData.get_vALUE ()))))) in ();
-        if ((String.compare !propertyValue ((NameSpaceRequestParamData.get_vALUE ()))) != 0) then begin
+        if ((String.compare (!propertyValue) ((NameSpaceRequestParamData.get_vALUE ()))) != 0) then begin
             selectedValue := !propertyValue
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
@@ -84,7 +85,7 @@ class nameSpaceRequestParams () =
         end;
         let nextNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), !multiElementPackage, !selectedValue)))) in ();
         let indexNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createTextNode ((Obj.magic document), (DomData.get_iNDEX ()), !indexValue)))) in ();
-        ignore ((Obj.magic !nextNode)#appendChild ((Obj.magic !indexNode)));
+        ignore ((Obj.magic (!nextNode))#appendChild ((Obj.magic !indexNode)));
         (Obj.magic ((Obj.magic !nextNode)))
         end [@@warning "-7-20"]
     
@@ -122,8 +123,8 @@ class nameSpaceRequestParams () =
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("\nAdding Any New Properties: "))#append ((java_string_of (Obj.repr nextPackagePropertiesHashMap))))#append ("\nto node: "))#append (((Obj.magic node)#getNodeName ()))))), (Obj.magic self), "addNewProperties"))
         end;
         let propertyNameSet : Obj.t ref = ref ((Obj.repr (nextPackagePropertiesHashMap#keySet ()))) in ();
-        let propertyNameSetArray : Obj.t array ref = ref (((Obj.magic !propertyNameSet)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !propertyNameSetArray)) in ();
+        let propertyNameSetArray : Obj.t array ref = ref (((Obj.magic (!propertyNameSet))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!propertyNameSetArray))) in ();
         for index = 0 to !size - 1 do
             let nextPropertyName : string ref = ref ((Obj.magic !propertyNameSetArray.(index))) in ();
             let propertyValue : string ref = ref (((StringUtil.getInstance ())#getNonNull ((Obj.magic (nextPackagePropertiesHashMap#get (!nextPropertyName)))))) in ();
@@ -133,7 +134,7 @@ class nameSpaceRequestParams () =
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF ((((((((("\nIf property: \"" ^ !nextPropertyName) ^ " is the same as:\n") ^ "Node: ") ^ java_string_of (Obj.repr (((Obj.magic node)#getNodeName ())))) ^ " then: ") ^ !propertyValue) ^ "==") ^ !existingElementNodeTextNodeValue), (Obj.magic self), "addNewProperties"))
                 end;
-                if ((String.compare !propertyValue (!existingElementNodeTextNodeValue)) != 0) then begin
+                if ((String.compare (!propertyValue) (!existingElementNodeTextNodeValue)) != 0) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                         ignore ((Obj.magic logUtil)#putF ("At least one Property from NameSpaceRequest Package was different from Node", (Obj.magic self), "addNewProperties"))
                     end;
@@ -162,7 +163,7 @@ class nameSpaceRequestParams () =
         let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         if ((Obj.magic !valueNode) != (Obj.magic 0)) then begin
             let existingElementNodeTextNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode)))) in ();
-            if ((String.compare !propertyValue (!existingElementNodeTextNodeValue)) == 0) then begin
+            if ((String.compare (!propertyValue) (!existingElementNodeTextNodeValue)) == 0) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Value Node is the same", (Obj.magic self), "isElementValueTextNodeEqual"))
                 end;
@@ -202,32 +203,32 @@ class nameSpaceRequestParams () =
         begin
         let node : Obj.t ref = ref ((Obj.repr (Obj.magic rootNode))) in ();
         let packageVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic nameSpaceRequestParam)#getPackages ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!packageVector#size ())) in ();
+        let size : int ref = ref (((!packageVector)#size ())) in ();
         for index = 1 to !size - 1 do
-            let nextPackageName : string ref = ref ((Obj.magic (!packageVector#get (index)))) in ();
+            let nextPackageName : string ref = ref ((Obj.magic ((!packageVector)#get (index)))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("\nTrying to Add Child to Node: "))#append (((Obj.magic !node)#getNodeName ())))#append ("\nwith new PackageName: "))#append (!nextPackageName)))), (Obj.magic self), "addChildren"))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("\nTrying to Add Child to Node: "))#append (((Obj.magic (!node))#getNodeName ())))#append ("\nwith new PackageName: "))#append (!nextPackageName)))), (Obj.magic self), "addChildren"))
             end;
             let nextPackagePropertiesHashMap : java_hash_map ref = ref ((((Obj.magic nameSpaceRequestParam)#getPackageProperties (index)) :> java_hash_map)) in ();
-            let elementNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodesNoThrow (!nextPackageName, ((Obj.magic !node)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            let elementNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodesNoThrow (!nextPackageName, ((Obj.magic (!node))#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-                ignore ((Obj.magic logUtil)#putF ((("\nDocument Contains " ^ java_string_of (Obj.repr ((!elementNodeVector#size ())))) ^ " Node(s) With Same Name"), (Obj.magic self), "addChildren"))
+                ignore ((Obj.magic logUtil)#putF ((("\nDocument Contains " ^ java_string_of (Obj.repr (((!elementNodeVector)#size ())))) ^ " Node(s) With Same Name"), (Obj.magic self), "addChildren"))
             end;
             let isElementValueTextNodeUniqueIndex : int ref = ref ((self#isElementValueTextNodeUnique (!nextPackagePropertiesHashMap, !elementNodeVector))) in ();
-            if (((((!elementNodeVector#size ()) = 0) || (!isElementValueTextNodeUniqueIndex = (- 1)))) && (not (String.ends_with ~suffix:((CommonSeps.getInstance ())#bRACKET_CLOSE) !nextPackageName))) then begin
+            if ((((((!elementNodeVector)#size ()) = 0) || (!isElementValueTextNodeUniqueIndex = (- 1)))) && (not (String.ends_with ~suffix:((CommonSeps.getInstance ())#bRACKET_CLOSE) (!nextPackageName)))) then begin
                 let nextNode : Obj.t ref = ref ((Obj.repr (self#createPackageNode ((Obj.magic document), !nextPackageName, !nextPackagePropertiesHashMap)))) in ();
-                ignore ((Obj.magic !node)#appendChild ((Obj.magic !nextNode)));
+                ignore ((Obj.magic (!node))#appendChild ((Obj.magic !nextNode)));
                 node := Obj.repr ((Obj.magic !nextNode));
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("\nAppended Package: " ^ java_string_of (Obj.repr (((Obj.magic !node)#getNodeName ())))), (Obj.magic self), "addChildren"));
+                    ignore ((Obj.magic logUtil)#putF (("\nAppended Package: " ^ java_string_of (Obj.repr (((Obj.magic (!node))#getNodeName ())))), (Obj.magic self), "addChildren"));
                     ignore ((Obj.magic logUtil)#putF (("\nAppended Document Created: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), "addChildren"))
                 end
-            end else if (String.ends_with ~suffix:((CommonSeps.getInstance ())#bRACKET_CLOSE) !nextPackageName) then begin
+            end else if (String.ends_with ~suffix:((CommonSeps.getInstance ())#bRACKET_CLOSE) (!nextPackageName)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Package is MultiNode: just append", (Obj.magic self), "addChildren"))
                 end;
                 let nextNode : Obj.t ref = ref ((Obj.repr (self#createPackageMultiNode ((Obj.magic document), (Obj.magic nameSpaceRequestParam), !nextPackageName, !nextPackagePropertiesHashMap)))) in ();
-                ignore ((Obj.magic !node)#appendChild ((Obj.magic !nextNode)));
+                ignore ((Obj.magic (!node))#appendChild ((Obj.magic !nextNode)));
                 node := Obj.repr ((Obj.magic !nextNode));
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF (("\nAppended Multinode Element: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), "addChildren"))
@@ -236,7 +237,7 @@ class nameSpaceRequestParams () =
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Value Node already exists: Now compare (properties to leaf nodes)", (Obj.magic self), "addChildren"))
                 end;
-                let nodeNameDuplicateNode : Obj.t ref = ref ((Obj.repr (Obj.magic (!elementNodeVector#get (!isElementValueTextNodeUniqueIndex))))) in ();
+                let nodeNameDuplicateNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!elementNodeVector)#get (!isElementValueTextNodeUniqueIndex))))) in ();
                 node := Obj.repr ((self#addNewProperties ((Obj.magic document), (Obj.magic !nodeNameDuplicateNode), !nextPackagePropertiesHashMap)));
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF ("\nDuplicate Node Found: Moving to next child ^", (Obj.magic self), "addChildre"))
@@ -255,11 +256,11 @@ class nameSpaceRequestParams () =
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("NameSpace key: "))#append (key))#append (" Value: "))#append (value)))), (Obj.magic self), "addNameSpace"))
         end;
         let nameSpaceRequestParam : NameSpaceRequestParam.nameSpaceRequestParam ref = ref (((new NameSpaceRequestParam.nameSpaceRequestParam (key, value)) :> NameSpaceRequestParam.nameSpaceRequestParam)) in ();
-        let packageVector : BasicArrayList.basicArrayList ref = ref (((!nameSpaceRequestParam#getPackages ()) :> BasicArrayList.basicArrayList)) in ();
-        let size : int ref = ref ((!packageVector#size ())) in ();
+        let packageVector : BasicArrayList.basicArrayList ref = ref ((((!nameSpaceRequestParam)#getPackages ()) :> BasicArrayList.basicArrayList)) in ();
+        let size : int ref = ref (((!packageVector)#size ())) in ();
         for index = 0 to !size - 1 do
-            let packageName : string ref = ref ((Obj.magic (!packageVector#get (index)))) in ();
-            let packagePropertiesHashMap : java_hash_map ref = ref (((!nameSpaceRequestParam#getPackageProperties ((!packageVector#indexOf (!packageName)))) :> java_hash_map)) in ();
+            let packageName : string ref = ref ((Obj.magic ((!packageVector)#get (index)))) in ();
+            let packagePropertiesHashMap : java_hash_map ref = ref ((((!nameSpaceRequestParam)#getPackageProperties (((!packageVector)#indexOf (!packageName)))) :> java_hash_map)) in ();
             let rootNode : Obj.t ref = ref ((Obj.repr (self#getRootNode (!packageName, !packagePropertiesHashMap, (Obj.magic document))))) in ();
             if (index < (!size - 1)) then begin
                 raise (Java_return (Obj.repr ((self#addChildren ((Obj.magic document), (Obj.magic (Obj.magic !rootNode)), !nameSpaceRequestParam)))))
@@ -275,58 +276,75 @@ class nameSpaceRequestParams () =
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let keys : Obj.t ref = ref ((Obj.repr ((self#getMap ())#keySet ()))) in ();
-        let keyArray : Obj.t array ref = ref (((Obj.magic !keys)#toArray ())) in ();
-        let keySize : int ref = ref ((Array.length !keyArray)) in ();
+        let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
+        let keySize : int ref = ref ((Array.length (!keyArray))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-            ignore ((Obj.magic logUtil)#putF (("NameSpace Request Size: " ^ java_string_of (Obj.repr (((Obj.magic !keys)#size ())))), (Obj.magic self), "toHashMap"))
+            ignore ((Obj.magic logUtil)#putF (("NameSpace Request Size: " ^ java_string_of (Obj.repr (((Obj.magic (!keys))#size ())))), (Obj.magic self), "toHashMap"))
         end;
         for i = 0 to !keySize - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(i))) in ();
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getMap ())#get (!key)))) in ();
-            let className : string ref = ref ((Obj.magic (java_get_class (Obj.repr !anyType)))) in ();
+            let className : string ref = ref ((Obj.magic (java_get_class (Obj.repr (!anyType))))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Request Param Class: " ^ !className), (Obj.magic self), "toHashMap"))
             end;
             if (java_instanceof (Obj.repr ((self#getMap ())#get (!key))) "String") then begin
                 let value : string ref = ref ((Obj.magic ((self#getMap ())#get (!key)))) in ();
-                if ((java_string_index_of !key (Obj.repr ((NameSpaceRequestParamData.get_nAME ())))) < 0) then begin
+                if ((java_string_index_of (!key) (Obj.repr ((NameSpaceRequestParamData.get_nAME ())))) < 0) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                         ignore ((Obj.magic logUtil)#putF (((("Not NameSpace key: " ^ !key) ^ " Value: ") ^ !value), (Obj.magic self), "toHashMap()"))
                     end;
-                    ignore (!hashMap#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!value))))))
+                    ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!value))))))
                 end else begin
                     document := Obj.repr ((self#addNameSpace ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!value)))), (Obj.magic !document))))
                 end
             end else if (java_instanceof (Obj.repr ((self#getMap ())#get (!key))) "") then begin
                 let values : string array ref = ref ((Obj.magic ((self#getMap ())#get (!key)))) in ();
-                if ((java_string_index_of !key (Obj.repr ((NameSpaceRequestParamData.get_nAME ())))) < 0) then begin
+                if ((java_string_index_of (!key) (Obj.repr ((NameSpaceRequestParamData.get_nAME ())))) < 0) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-                        ignore ((Obj.magic logUtil)#putF (((("Not NameSpace key: " ^ !key) ^ " Value: ") ^ java_string_of (Obj.repr (!values.(0)))), (Obj.magic self), "toHashMap()"))
+                        ignore ((Obj.magic logUtil)#putF (((("Not NameSpace key: " ^ !key) ^ " Value: ") ^ !values.(0)), (Obj.magic self), "toHashMap()"))
                     end;
-                    ignore (!hashMap#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))
+                    ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))
                 end else begin
                     document := Obj.repr ((self#addNameSpace ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0))))), (Obj.magic !document))))
                 end
             end
         done;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-            ignore ((Obj.magic logUtil)#putF (((((("NameSpaceRequestParams: " ^ (java_string_of (Obj.repr (self#getMap ())))) ^ "\ntoHashMap(): ") ^ (java_string_of (Obj.repr !hashMap))) ^ "\nDocument Created: ") ^ (XmlDocumentHelper.toString ((Obj.magic !document)))), (Obj.magic self), "toHashMap()"))
+            ignore ((Obj.magic logUtil)#putF (((((("NameSpaceRequestParams: " ^ (java_string_of (Obj.repr (self#getMap ())))) ^ "\ntoHashMap(): ") ^ (java_string_of (Obj.repr (!hashMap)))) ^ "\nDocument Created: ") ^ (XmlDocumentHelper.toString ((Obj.magic !document)))), (Obj.magic self), "toHashMap()"))
         end;
-        ignore (!hashMap#put ((NameSpaceRequestParamData.get_dOCUMENT ()), (Obj.magic !document)));
+        ignore ((!hashMap)#put ((NameSpaceRequestParamData.get_dOCUMENT ()), (Obj.magic !document)));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
 
     initializer
       begin
+        let jskip = !jskip_nameSpaceRequestParams in jskip_nameSpaceRequestParams := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
             ignore ((Obj.magic logUtil)#putF ("Constructing empty", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_nameSpaceRequestParams_1_HttpServletRequest (jself : Obj.t) (httpServletRequest) : unit =
+  let self : nameSpaceRequestParams = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+            ignore ((Obj.magic self#logUtil)#putF ("Constructing from HttpServletRequest", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
+        end;
+  ignore self [@@warning "-26-27-32"]
+let jinit_nameSpaceRequestParams_1_PageContext (jself : Obj.t) (pageContext) : unit =
+  let self : nameSpaceRequestParams = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+            ignore ((Obj.magic self#logUtil)#putF ("Constructing from PageContext", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
+        end;
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "NameSpaceRequestParams" (fun arguments -> Obj.repr (new nameSpaceRequestParams (Obj.obj arguments)))
 
 

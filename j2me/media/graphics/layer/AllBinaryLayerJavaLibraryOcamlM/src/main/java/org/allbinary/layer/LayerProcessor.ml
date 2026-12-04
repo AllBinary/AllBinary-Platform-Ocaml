@@ -52,9 +52,9 @@ class layerProcessor ((layerManager_arg : LayerManager.layerManager)) =
         let allBinaryLayerManager = Obj.repr allBinaryLayerManager in
         begin
         let layerManager_arg : LayerManager.layerManager ref = ref (((self#getLayerManager ()) :> LayerManager.layerManager)) in ();
-        let size : int ref = ref ((!layerManager_arg#getSize ())) in ();
+        let size : int ref = ref (((!layerManager_arg)#getSize ())) in ();
         for index = 0 to !size - 1 do
-            (self#processAt ((Obj.magic allBinaryLayerManager), (Obj.magic (!layerManager_arg#getLayerAt (index))), index))
+            (self#processAt ((Obj.magic allBinaryLayerManager), (Obj.magic ((!layerManager_arg)#getLayerAt (index))), index))
         done
         end [@@warning "-20"]
 

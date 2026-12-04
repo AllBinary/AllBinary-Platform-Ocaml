@@ -72,7 +72,7 @@ class formInputProcessor (allBinaryGameCanvas_arg) =
             let input : Input.input ref = ref (((inputFactory#getInstanceById (keyCode)) :> Input.input)) in ();
             let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((gameKeyEventFactory#getInstanceForInput ((Obj.magic allBinaryGameCanvas), !input)) :> GameKeyEvent.gameKeyEvent)) in ();
             ignore (downKeyEventHandler#fireEventForGameKeyEvent (!gameKeyEvent))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#aDD_KEY_EVENT, e))
         end)
         end [@@warning "-7"]
@@ -91,7 +91,7 @@ class formInputProcessor (allBinaryGameCanvas_arg) =
                 ignore (upGameKeyEventHandler#fireEvent (!gameKeyEvent));
                 ignore ((upGameKeyEventHandler#getInstanceForDevice (deviceId))#fireEvent (!gameKeyEvent))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#aDD_KEY_EVENT, e))
         end)
         end [@@warning "-7-20"]

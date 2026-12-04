@@ -41,9 +41,9 @@ class enumerationUtil () =
         begin
         let basicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         while (self#hasMoreElements (enumeration)) do
-            ignore (!basicArrayList#add ((self#nextElement (enumeration))))
+            ignore ((!basicArrayList)#add ((self#nextElement (enumeration))))
         done;
-        (Obj.magic ((!basicArrayList#toArray ())))
+        (Obj.magic (((!basicArrayList)#toArray ())))
         end
 
     initializer

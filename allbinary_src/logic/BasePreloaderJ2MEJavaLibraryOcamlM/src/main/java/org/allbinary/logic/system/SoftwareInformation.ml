@@ -57,12 +57,12 @@ class softwareInformation ((name_arg : string), (version_arg : string), (shortNa
         let nAME : string ref = ref ("Name: ") in ();
         let vERSION : string ref = ref ("Version: ") in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (!nAME));
-        ignore (!stringBuffer#append ((self#getName ())));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append (!vERSION));
-        ignore (!stringBuffer#append ((self#getVersion ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (!nAME));
+        ignore ((!stringBuffer)#append ((self#getName ())));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append (!vERSION));
+        ignore ((!stringBuffer)#append ((self#getVersion ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

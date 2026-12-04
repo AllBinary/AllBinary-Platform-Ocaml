@@ -46,9 +46,9 @@ let () = java_register_static "InputMappingHelpPaintable.get_sEP" (fun _ -> Obj.
 let mORE_THAN_TWO_IN_LIST_AND : string = ", and "
 let get_mORE_THAN_TWO_IN_LIST_AND () = mORE_THAN_TWO_IN_LIST_AND
 let () = java_register_static "InputMappingHelpPaintable.get_mORE_THAN_TWO_IN_LIST_AND" (fun _ -> Obj.repr (get_mORE_THAN_TWO_IN_LIST_AND ()))
-class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.gameInputMapping array), (backgroundBasicColor : BasicColor.basicColor), (basicColor : BasicColor.basicColor)) =
+class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.gameInputMapping array), (backgroundBasicColor : BasicColor.basicColor), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
-    inherit HelpPaintable.helpPaintable ("Input Mapping", backgroundBasicColor, basicColor) as super
+    inherit HelpPaintable.helpPaintable ("Input Mapping", backgroundBasicColor, basicColor_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -96,16 +96,16 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         begin
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         let updateMyFontProperties_arg : UpdateMyFontProperties.updateMyFontProperties ref = ref (((new UpdateMyFontProperties.updateMyFontProperties ()) :> UpdateMyFontProperties.updateMyFontProperties)) in ();
-        !updateMyFontProperties_arg#set_charHeight (((Obj.magic !font)#getHeight ()));
+        (!updateMyFontProperties_arg)#set_charHeight (((Obj.magic (!font))#getHeight ()));
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let inputInfo : string array ref = ref ((self#inputInfo)) in ();
-        let size : int ref = ref ((Array.length !inputInfo)) in ();
-        !updateMyFontProperties_arg#set_actionStringArray ((Array.make (!size) (Obj.magic 0)));
-        !updateMyFontProperties_arg#set_keymappingBeginWidthArray ((Array.make (!size) 0));
-        !updateMyFontProperties_arg#set_actionStringDeltaXArray ((Array.make (!size) 0));
-        !updateMyFontProperties_arg#set_inputDeltaXArray ((Array.make_matrix (!size) (0) 0));
-        !updateMyFontProperties_arg#set_sepArray ((Array.make_matrix (!size) (0) (Obj.magic 0)));
-        !updateMyFontProperties_arg#set_sepWidthArray ((Array.make_matrix (!size) (0) 0));
+        let size : int ref = ref ((Array.length (!inputInfo))) in ();
+        (!updateMyFontProperties_arg)#set_actionStringArray ((Array.make (!size) (Obj.magic 0)));
+        (!updateMyFontProperties_arg)#set_keymappingBeginWidthArray ((Array.make (!size) 0));
+        (!updateMyFontProperties_arg)#set_actionStringDeltaXArray ((Array.make (!size) 0));
+        (!updateMyFontProperties_arg)#set_inputDeltaXArray ((Array.make_matrix (!size) (0) 0));
+        (!updateMyFontProperties_arg)#set_sepArray ((Array.make_matrix (!size) (0) (Obj.magic 0)));
+        (!updateMyFontProperties_arg)#set_sepWidthArray ((Array.make_matrix (!size) (0) 0));
         let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         let keyMappings : string ref = ref ("") in ();
         let actionString : string ref = ref ("") in ();
@@ -114,33 +114,33 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         for index = 0 to !size - 1 do
             list := keyMappingArray.(index);
             keyMappings := (self#get (!list));
-            ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-            actionString := (java_string_of (Obj.repr ((((!stringMaker#append (!inputInfo.(index)))#append (commonSeps#cOLON))#append (commonSeps#sPACE))#append (commonSeps#sPACE))));
-            !updateMyFontProperties_arg#actionStringArray.(index) <- !actionString;
-            ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-            !updateMyFontProperties_arg#keymappingBeginWidthArray.(index) <- ((((Obj.magic !font)#stringWidth ((java_string_of (Obj.repr ((!stringMaker#append (!updateMyFontProperties_arg#actionStringArray.(index)))#append (!keyMappings)))))) asr 1));
-            !updateMyFontProperties_arg#actionStringDeltaXArray.(index) <- ((Obj.magic !font)#stringWidth (!actionString));
-            size2 := (!list#size ());
-            !updateMyFontProperties_arg#inputDeltaXArray.(index) <- (Array.make (!size2) 0);
-            !updateMyFontProperties_arg#sepArray.(index) <- (Array.make (!size2) (Obj.magic 0));
-            !updateMyFontProperties_arg#sepWidthArray.(index) <- (Array.make (!size2) 0);
+            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+            actionString := (java_string_of (Obj.repr (((((!stringMaker)#append (!inputInfo.(index)))#append (commonSeps#cOLON))#append (commonSeps#sPACE))#append (commonSeps#sPACE))));
+            (!updateMyFontProperties_arg)#actionStringArray.(index) <- !actionString;
+            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+            (!updateMyFontProperties_arg)#keymappingBeginWidthArray.(index) <- ((((Obj.magic (!font))#stringWidth ((java_string_of (Obj.repr (((!stringMaker)#append ((!updateMyFontProperties_arg)#actionStringArray.(index)))#append (!keyMappings)))))) asr 1));
+            (!updateMyFontProperties_arg)#actionStringDeltaXArray.(index) <- ((Obj.magic (!font))#stringWidth (!actionString));
+            size2 := ((!list)#size ());
+            (!updateMyFontProperties_arg)#inputDeltaXArray.(index) <- (Array.make (!size2) 0);
+            (!updateMyFontProperties_arg)#sepArray.(index) <- (Array.make (!size2) (Obj.magic 0));
+            (!updateMyFontProperties_arg)#sepWidthArray.(index) <- (Array.make (!size2) 0);
             for index2 = 0 to !size2 - 1 do
-                input := (Obj.magic !list#objectArray.(index2));
-                !updateMyFontProperties_arg#inputDeltaXArray.(index).(index2) <- ((Obj.magic !font)#stringWidth ((!input#getName ())));
-                !updateMyFontProperties_arg#sepArray.(index).(index2) <- eMPTY_STRING;
-                if ((index2 + 1) < (!list#size ())) then begin
-                    if ((!list#size ()) = 2) then begin
-                        !updateMyFontProperties_arg#sepArray.(index).(index2) <- aND
+                input := (Obj.magic (!list)#objectArray.(index2));
+                (!updateMyFontProperties_arg)#inputDeltaXArray.(index).(index2) <- ((Obj.magic (!font))#stringWidth (((!input)#getName ())));
+                (!updateMyFontProperties_arg)#sepArray.(index).(index2) <- eMPTY_STRING;
+                if ((index2 + 1) < ((!list)#size ())) then begin
+                    if (((!list)#size ()) = 2) then begin
+                        (!updateMyFontProperties_arg)#sepArray.(index).(index2) <- aND
                     end else begin
-                        if ((index2 + 2) = (!list#size ())) then begin
-                            !updateMyFontProperties_arg#sepArray.(index).(index2) <- mORE_THAN_TWO_IN_LIST_AND
+                        if ((index2 + 2) = ((!list)#size ())) then begin
+                            (!updateMyFontProperties_arg)#sepArray.(index).(index2) <- mORE_THAN_TWO_IN_LIST_AND
                         end else begin
-                            !updateMyFontProperties_arg#sepArray.(index).(index2) <- sEP
+                            (!updateMyFontProperties_arg)#sepArray.(index).(index2) <- sEP
                         end
                     end
                 end;
-                if (!updateMyFontProperties_arg#sepArray.(index).(index2) != eMPTY_STRING) then begin
-                    !updateMyFontProperties_arg#sepWidthArray.(index).(index2) <- ((Obj.magic !font)#stringWidth (!updateMyFontProperties_arg#sepArray.(index).(index2)))
+                if ((!updateMyFontProperties_arg)#sepArray.(index).(index2) != eMPTY_STRING) then begin
+                    (!updateMyFontProperties_arg)#sepWidthArray.(index).(index2) <- ((Obj.magic (!font))#stringWidth ((!updateMyFontProperties_arg)#sepArray.(index).(index2)))
                 end
             done
         done;
@@ -154,7 +154,7 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         let selectedInput = Obj.repr selectedInput in
         begin
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((!stringMaker#append ((CommonLabels.getInstance ())#sTART_LABEL))#append ("selected GameKey: "))#append ((stringUtil#toString ((Obj.magic selectedGameKey)))))#append (" Input: "))#append ((stringUtil#toString ((Obj.magic selectedInput))))))), (Obj.magic self), commonStrings#uPDATE));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((!stringMaker)#append ((CommonLabels.getInstance ())#sTART_LABEL))#append ("selected GameKey: "))#append ((stringUtil#toString ((Obj.magic selectedGameKey)))))#append (" Input: "))#append ((stringUtil#toString ((Obj.magic selectedInput))))))), (Obj.magic self), commonStrings#uPDATE));
         let gameKeyMapping : PersistentInputMapping.persistentInputMapping ref = ref ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ()) :> PersistentInputMapping.persistentInputMapping)) in ();
         let size : int ref = ref ((Array.length gameInputMappingArray)) in ();
         let keyInfo : string array ref = ref ((Array.make (!size) (Obj.magic 0))) in ();
@@ -166,34 +166,34 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         for index = 0 to !size - 1 do
             gameInputMapping := gameInputMappingArray.(index);
-            gameKey := (!gameInputMapping#getGameKey ());
-            list := ((!gameKeyMapping#getInputMapping ())#getMappedInput (!gameKey));
-            let size2 : int ref = ref ((!list#size ())) in ();
+            gameKey := ((!gameInputMapping)#getGameKey ());
+            list := (((!gameKeyMapping)#getInputMapping ())#getMappedInput (!gameKey));
+            let size2 : int ref = ref (((!list)#size ())) in ();
             !inputBasicColorArray_arg.(index) <- (Array.make (!size2) (Obj.magic 0));
             for index2 = 0 to !size2 - 1 do
                 !inputBasicColorArray_arg.(index).(index2) <- (self#basicColor)
             done;
             if ((Obj.repr !gameKey) == (Obj.repr (Obj.magic selectedGameKey))) then begin
-                ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append ("Found: selected GameKey: "))#append ((stringUtil#toString ((Obj.magic selectedGameKey))))))), (Obj.magic self), commonStrings#uPDATE));
+                ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker)#append ("Found: selected GameKey: "))#append ((stringUtil#toString ((Obj.magic selectedGameKey))))))), (Obj.magic self), commonStrings#uPDATE));
                 !actionBasicColor_arg.(index) <- (selectedBasicColor :> BasicColor.basicColor);
-                let indexOfSelectedInput : int ref = ref ((!list#indexOf ((Obj.magic selectedInput)))) in ();
+                let indexOfSelectedInput : int ref = ref (((!list)#indexOf ((Obj.magic selectedInput)))) in ();
                 if (!indexOfSelectedInput >= 0) then begin
-                    ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker#append ("Found: selected Input: "))#append ((stringUtil#toString ((Obj.magic selectedInput))))))), (Obj.magic self), commonStrings#uPDATE));
+                    ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker)#append ("Found: selected Input: "))#append ((stringUtil#toString ((Obj.magic selectedInput))))))), (Obj.magic self), commonStrings#uPDATE));
                     !inputBasicColorArray_arg.(index).(!indexOfSelectedInput) <- selectedBasicColor
                 end
             end else begin
                 !actionBasicColor_arg.(index) <- ((self#basicColor) :> BasicColor.basicColor)
             end;
-            !keyInfo.(index) <- (!gameInputMapping#getName ());
+            !keyInfo.(index) <- ((!gameInputMapping)#getName ());
             !keyMappingArray_arg.(index) <- (!list :> BasicArrayList.basicArrayList)
         done;
         keyMappingArray <- !keyMappingArray_arg;
         actionBasicColor <- !actionBasicColor_arg;
         inputBasicColorArray <- !inputBasicColorArray_arg;
         ignore (super#setInputInfoP (!keyInfo));
-        (self#set_myFontProcessor) ((self#updateMyFontProcessor))
+        (self#set_myFontProcessor) (Obj.magic ((self#updateMyFontProcessor)))
         end [@@warning "-7-20"]
     
 
@@ -205,20 +205,20 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         let size : int ref = ref (((Obj.magic keyList)#size ())) in ();
         for index = 0 to !size - 1 do
             key := (Obj.magic (Obj.magic keyList)#objectArray.(index));
-            ignore (!stringBuffer#append ((!key#getName ())));
+            ignore ((!stringBuffer)#append (((!key)#getName ())));
             if ((index + 1) < ((Obj.magic keyList)#size ())) then begin
                 if (((Obj.magic keyList)#size ()) = 2) then begin
-                    ignore (!stringBuffer#append (aND))
+                    ignore ((!stringBuffer)#append (aND))
                 end else begin
                     if ((index + 2) = ((Obj.magic keyList)#size ())) then begin
-                        ignore (!stringBuffer#append (mORE_THAN_TWO_IN_LIST_AND))
+                        ignore ((!stringBuffer)#append (mORE_THAN_TWO_IN_LIST_AND))
                     end else begin
-                        ignore (!stringBuffer#append (sEP))
+                        ignore ((!stringBuffer)#append (sEP))
                     end
                 end
             end
         done;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7-20"]
     
 
@@ -230,7 +230,7 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         ignore ((Obj.magic graphics)#setColor (((self#basicColor)#intValue ())));
         ignore ((Obj.magic graphics)#drawString ((self#title), (!halfWidth - (self#titleBeginWidth)), updateMyFontProperties#charHeight, (self#anchor)));
         let inputInfo : string array ref = ref ((self#inputInfo)) in ();
-        let size : int ref = ref ((Array.length !inputInfo)) in ();
+        let size : int ref = ref ((Array.length (!inputInfo))) in ();
         let y : int ref = ref (0) in ();
         let deltaX : int ref = ref (0) in ();
         let size2 : int ref = ref (0) in ();
@@ -243,16 +243,16 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
             y := (((index + 3)) * updateMyFontProperties#charHeight);
             deltaX := 0;
             list := keyMappingArray.(index);
-            size2 := (!list#size ());
+            size2 := ((!list)#size ());
             beginWidth := updateMyFontProperties#keymappingBeginWidthArray.(index);
             ignore ((Obj.magic graphics)#setColor ((java_int_value (Obj.repr actionBasicColor.(index)))));
             actionString := updateMyFontProperties#actionStringArray.(index);
             ignore ((Obj.magic graphics)#drawString (!actionString, ((!halfWidth - !beginWidth) + !deltaX), !y, (self#anchor)));
             deltaX := (!deltaX + updateMyFontProperties#actionStringDeltaXArray.(index));
             for index2 = 0 to !size2 - 1 do
-                input := (Obj.magic !list#objectArray.(index2));
+                input := (Obj.magic (!list)#objectArray.(index2));
                 ignore ((Obj.magic graphics)#setColor ((java_int_value (Obj.repr inputBasicColorArray.(index).(index2)))));
-                ignore ((Obj.magic graphics)#drawString ((!input#getName ()), ((!halfWidth - !beginWidth) + !deltaX), !y, (self#anchor)));
+                ignore ((Obj.magic graphics)#drawString (((!input)#getName ()), ((!halfWidth - !beginWidth) + !deltaX), !y, (self#anchor)));
                 deltaX := (!deltaX + updateMyFontProperties#inputDeltaXArray.(index).(index2));
                 sep := updateMyFontProperties#sepArray.(index).(index2);
                 ignore ((Obj.magic graphics)#setColor (((self#basicColor)#intValue ())));
@@ -281,7 +281,7 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         (* super(...) is the inherit clause *) ();
         gameInputMappingArray <- gameInputMappingArray_arg;
         (self#update (nONE, nONE));
-        if (((Obj.repr backgroundBasicColor) == (Obj.repr basicColorFactory#wHITE)) || ((Obj.repr basicColor) == (Obj.repr basicColorFactory#wHITE))) then begin
+        if (((Obj.repr backgroundBasicColor) == (Obj.repr basicColorFactory#wHITE)) || ((Obj.repr basicColor_arg) == (Obj.repr basicColorFactory#wHITE))) then begin
             selectedBasicColor <- basicColorFactory#rED
         end else begin
             selectedBasicColor <- basicColorFactory#wHITE

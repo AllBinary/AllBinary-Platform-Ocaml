@@ -42,7 +42,7 @@ class httpFileUploadUtil () =
             if (java_instanceof (Obj.repr anyType) "FileItem") then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
-                raise (Failure (("Object Not Instance Of FileItem but is: " ^ java_string_of (Obj.repr ((ClassUtil.viewAll (anyType, (CommonSeps.getInstance ())#nEW_LINE)))))))
+                raise (Failure (("Object Not Instance Of FileItem but is: " ^ (ClassUtil.viewAll (anyType, (CommonSeps.getInstance ())#nEW_LINE)))))
             end
         end;
         false
@@ -73,21 +73,21 @@ and log : 'any1. 'any1 -> unit = fun (fileItem) ->
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        ignore (!stringBuffer#append ("FileItem Log:"));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Content Type:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getContentType ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Field Name:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getFieldName ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Name:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getName ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Size:"));
-        ignore (!stringBuffer#append (" Not Calculated Yet"));
+        ignore ((!stringBuffer)#append ("FileItem Log:"));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Content Type:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getContentType ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Field Name:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getFieldName ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Name:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getName ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Size:"));
+        ignore ((!stringBuffer)#append (" Not Calculated Yet"));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
-            ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr !stringBuffer)), (getInstance ()), "log()"))
+            ignore ((Obj.magic (!logUtil_arg))#putF ((java_string_of (Obj.repr (!stringBuffer))), (getInstance ()), "log()"))
         end
         end [@@warning "-20"]
 and log_j1_FileItemStream : 'any1. 'any1 -> unit = fun (fileItem) ->
@@ -96,21 +96,21 @@ and log_j1_FileItemStream : 'any1. 'any1 -> unit = fun (fileItem) ->
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        ignore (!stringBuffer#append ("FileItem Log:"));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Content Type:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getContentType ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Field Name:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getFieldName ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Name:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getName ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Size:"));
-        ignore (!stringBuffer#append (" Not Calculated Yet"));
+        ignore ((!stringBuffer)#append ("FileItem Log:"));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Content Type:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getContentType ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Field Name:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getFieldName ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Name:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getName ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Size:"));
+        ignore ((!stringBuffer)#append (" Not Calculated Yet"));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
-            ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr !stringBuffer)), (getInstance ()), "log()"))
+            ignore ((Obj.magic (!logUtil_arg))#putF ((java_string_of (Obj.repr (!stringBuffer))), (getInstance ()), "log()"))
         end
         end [@@warning "-20"]
 
@@ -120,21 +120,21 @@ and log_j1_FileItem : 'any1. 'any1 -> unit = fun (fileItem) ->
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        ignore (!stringBuffer#append ("FileItem Log:"));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Content Type:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getContentType ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Field Name:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getFieldName ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Name:"));
-        ignore (!stringBuffer#append (((Obj.magic fileItem)#getName ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append ("Size:"));
-        ignore (!stringBuffer#appendlong ((java_to_int (Obj.repr (((Obj.magic fileItem)#getSize ()))))));
+        ignore ((!stringBuffer)#append ("FileItem Log:"));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Content Type:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getContentType ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Field Name:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getFieldName ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Name:"));
+        ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getName ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append ("Size:"));
+        ignore ((!stringBuffer)#appendlong ((java_to_int (Obj.repr (((Obj.magic fileItem)#getSize ()))))));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-            ignore ((Obj.magic !logUtil_arg)#putF ((java_string_of (Obj.repr !stringBuffer)), (getInstance ()), "log()"))
+            ignore ((Obj.magic (!logUtil_arg))#putF ((java_string_of (Obj.repr (!stringBuffer))), (getInstance ()), "log()"))
         end
         end [@@warning "-20"]
 let () = java_register_static "HttpFileUploadUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

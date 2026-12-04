@@ -31,7 +31,7 @@ class techEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let techEventListenerInterface : TechEventListenerInterface.techEventListenerInterface ref = ref ((((Obj.magic (Obj.magic eventListenerInterface))) :> TechEventListenerInterface.techEventListenerInterface)) in ();
-        ignore (!techEventListenerInterface#onTechEvent ((Obj.magic eventObject)))
+        ignore ((!techEventListenerInterface)#onTechEvent ((Obj.magic eventObject)))
         end [@@warning "-7-20"]
 
     initializer

@@ -24,9 +24,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 (* import org.allbinary.util.ABHashtable *)
 
-class randomPatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class randomPatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit BasePatrolAI.basePatrolAI (hashtable, ownerLayerInterface, gameInput) as super
+    inherit BasePatrolAI.basePatrolAI (hashtable, ownerLayerInterface_arg, gameInput_arg) as super
     val mutable changedDirection : bool = false
     method changedDirection = changedDirection
     method set_changedDirection value' = changedDirection <- value'
@@ -35,7 +35,7 @@ class randomPatrolAI (hashtable, (ownerLayerInterface : AllBinaryLayer.allBinary
 
     method updateRandomDistance () : unit =
         begin
-        (self#set_currentDistance) (((MyRandomFactory.getInstance ())#getAbsoluteNextInt ((java_int_value (Obj.repr (self#maxDistance))))))
+        (self#set_currentDistance) (((MyRandomFactory.getInstance ())#getAbsoluteNextInt ((self#maxDistance))))
         end [@@warning "-7"]
     
 

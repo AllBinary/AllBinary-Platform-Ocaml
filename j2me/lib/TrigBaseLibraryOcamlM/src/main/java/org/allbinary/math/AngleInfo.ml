@@ -69,11 +69,11 @@ class angleInfo ((angleIncrementInfo_arg : AngleIncrementInfo.angleIncrementInfo
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (aNGLE));
-        ignore (!stringBuffer#appendshort (angle));
-        ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((self#getAngleIncrementInfo ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (aNGLE));
+        ignore ((!stringBuffer)#appendshort (angle));
+        ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((self#getAngleIncrementInfo ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

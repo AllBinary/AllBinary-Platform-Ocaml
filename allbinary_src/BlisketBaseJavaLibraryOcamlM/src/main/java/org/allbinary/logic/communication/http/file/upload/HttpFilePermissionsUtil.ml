@@ -28,8 +28,8 @@ class httpFilePermissionsUtil () =
         let path = Obj.repr path in
         begin
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((Obj.magic path))))))) in ();
-        if (not ((Obj.magic !file)#isFile ())) then begin
-            ignore ((Obj.magic !file)#createNewFile ())
+        if (not ((Obj.magic (!file))#isFile ())) then begin
+            ignore ((Obj.magic (!file))#createNewFile ())
         end
         end [@@warning "-20"]
 

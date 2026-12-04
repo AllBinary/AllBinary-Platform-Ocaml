@@ -90,21 +90,21 @@ class meteredGameObject (bufferedImage, (minX_arg : int), (maxX_arg : int), (y_a
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (rATIOS_LABEL));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (rATIOS_LABEL));
         for index = 0 to (Array.length (self#getRatios ())) - 1 do
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr (self#getRatios ()).(index)))));
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#getRatios ()).(index)))));
             if (index < ((Array.length (self#getRatios ())) - 1)) then begin
-                ignore (!stringBuffer#append (!commonSeps#cOMMA_SEP))
+                ignore ((!stringBuffer)#append ((!commonSeps)#cOMMA_SEP))
             end
         done;
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (iS_GOOD_LABEL));
-        ignore (!stringBuffer#appendboolean ((self#isGood ())));
-        ignore (!stringBuffer#append (!commonSeps#nEW_LINE));
-        ignore (!stringBuffer#append (iS_DROPPPING_LABEL));
-        ignore (!stringBuffer#appendboolean ((self#isDropping ())));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (iS_GOOD_LABEL));
+        ignore ((!stringBuffer)#appendboolean ((self#isGood ())));
+        ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
+        ignore ((!stringBuffer)#append (iS_DROPPPING_LABEL));
+        ignore ((!stringBuffer)#appendboolean ((self#isDropping ())));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 

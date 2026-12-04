@@ -46,7 +46,7 @@ class imageJ2SERotationUtil () =
         let bufferedImage = Obj.repr bufferedImage in
         begin
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create (((Obj.magic bufferedImage)#getWidth ((Obj.magic 0))), ((Obj.magic bufferedImage)#getHeight ((Obj.magic 0))))))) in ();
-        (Obj.magic ((self#drawRotatedImageRadians ((Obj.magic bufferedImage), (Obj.magic !newBufferedImage), ((Obj.magic !newBufferedImage)#createGraphics ()), radians))))
+        (Obj.magic ((self#drawRotatedImageRadians ((Obj.magic bufferedImage), (Obj.magic !newBufferedImage), ((Obj.magic (!newBufferedImage))#createGraphics ()), radians))))
         end [@@warning "-20"]
     
 
@@ -67,8 +67,8 @@ class imageJ2SERotationUtil () =
         let newBufferedImage = Obj.repr newBufferedImage in
         begin
         let g : Obj.t ref = ref ((Obj.repr ((Obj.magic newBufferedImage)#createGraphics ()))) in ();
-        ignore ((Obj.magic !g)#setBackground (imageJ2SEUtil#tRANSPARENT_COLOR));
-        ignore ((Obj.magic !g)#clearRect (0, 0, ((Obj.magic newBufferedImage)#getWidth ()), ((Obj.magic newBufferedImage)#getHeight ())));
+        ignore ((Obj.magic (!g))#setBackground (imageJ2SEUtil#tRANSPARENT_COLOR));
+        ignore ((Obj.magic (!g))#clearRect (0, 0, ((Obj.magic newBufferedImage)#getWidth ()), ((Obj.magic newBufferedImage)#getHeight ())));
         (Obj.magic ((self#drawRotatedImageRadians ((Obj.magic bufferedImage), (Obj.magic newBufferedImage), (Obj.magic !g), ((tWO_PIE *. (float_of_int (totalAngle))) /. 360.)))))
         end [@@warning "-20"]
     
@@ -87,7 +87,7 @@ class imageJ2SERotationUtil () =
         begin
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (numberOfFrames) (Obj.magic 0)))) in ();
         let arc : float ref = ref ((((tWO_PIE) *. (float_of_int (totalAngle))) /. 360.)) in ();
-        let size : int ref = ref ((Array.length (Obj.magic !bufferedImageArray))) in ();
+        let size : int ref = ref ((Array.length (Obj.magic (!bufferedImageArray)))) in ();
         for index = 0 to !size - 1 do
             let radians : float ref = ref ((((!arc /. (float_of_int (!size)))) *. (float_of_int (index)))) in ();
             (Obj.magic !bufferedImageArray).(index) <- (self#getRotatedImageRadians ((Obj.magic bufferedImage), !radians))
@@ -110,8 +110,8 @@ class imageJ2SERotationUtil () =
             rows := !rows + 1
         end;
         let firstBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic bufferedImageArray).(0))) in ();
-        let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create ((((Obj.magic !firstBufferedImage)#getWidth ((Obj.magic 0))) * !columns), (((Obj.magic !firstBufferedImage)#getHeight ((Obj.magic 0))) * !rows))))) in ();
-        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic !bufferedImage)#createGraphics ()))) in ();
+        let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#create ((((Obj.magic (!firstBufferedImage))#getWidth ((Obj.magic 0))) * !columns), (((Obj.magic (!firstBufferedImage))#getHeight ((Obj.magic 0))) * !rows))))) in ();
+        let g : Obj.t ref = ref ((Obj.repr ((Obj.magic (!bufferedImage))#createGraphics ()))) in ();
         let columnIndex : int ref = ref (0) in ();
         let rowIndex : int ref = ref (0) in ();
         let nextBufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
@@ -121,10 +121,10 @@ class imageJ2SERotationUtil () =
                 columnIndex := 0
             end;
             nextBufferedImage := Obj.repr ((Obj.magic bufferedImageArray).(index));
-            ignore ((Obj.magic !g)#drawImage ((Obj.magic !nextBufferedImage), (((Obj.magic !nextBufferedImage)#getWidth ((Obj.magic 0))) * !columnIndex), (((Obj.magic !nextBufferedImage)#getHeight ((Obj.magic 0))) * !rowIndex), ((Obj.magic !nextBufferedImage)#getWidth ((Obj.magic 0))), ((Obj.magic !nextBufferedImage)#getHeight ((Obj.magic 0))), (Obj.magic 0)));
+            ignore ((Obj.magic (!g))#drawImage ((Obj.magic !nextBufferedImage), (((Obj.magic (!nextBufferedImage))#getWidth ((Obj.magic 0))) * !columnIndex), (((Obj.magic (!nextBufferedImage))#getHeight ((Obj.magic 0))) * !rowIndex), ((Obj.magic (!nextBufferedImage))#getWidth ((Obj.magic 0))), ((Obj.magic (!nextBufferedImage))#getHeight ((Obj.magic 0))), (Obj.magic 0)));
             columnIndex := !columnIndex + 1
         done;
-        ignore ((Obj.magic !g)#dispose ());
+        ignore ((Obj.magic (!g))#dispose ());
         (Obj.magic ((Obj.magic !bufferedImage)))
         end [@@warning "-20"]
 

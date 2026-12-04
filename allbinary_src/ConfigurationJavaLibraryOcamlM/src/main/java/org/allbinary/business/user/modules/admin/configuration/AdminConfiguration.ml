@@ -30,6 +30,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.control.crypt.file.CryptFileWriter *)
 (* import org.allbinary.string.CommonStrings *)
 
+let jskip_adminConfiguration : bool ref = ref false
 class adminConfiguration () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -57,7 +58,7 @@ class adminConfiguration () =
         begin
         let contextConfigurationDomDocumentMapping : ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping ref = ref (((new ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping ((self#getContextConfigurationInterface ()))) :> ContextConfigurationDomDocumentMapping.contextConfigurationDomDocumentMapping)) in ();
         let cryptFileWriter : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CryptFileWriter" (Obj.repr ((ContextConfigurationData.getInstance ())#uNCRYPTED_EXTENSION, (ContextConfigurationData.getInstance ())#eNCRYPTED_EXTENSION)))))) in ();
-        ignore ((Obj.magic !cryptFileWriter)#write ((Obj.magic (java_call_static "ContextConfigurationPathUtil.getAbPath" (Obj.repr ((AdminConfigurationData.get_cONTEXTNAME ()))))), (!contextConfigurationDomDocumentMapping#toXmlDoc ())))
+        ignore ((Obj.magic (!cryptFileWriter))#write ((Obj.magic (java_call_static "ContextConfigurationPathUtil.getAbPath" (Obj.repr ((AdminConfigurationData.get_cONTEXTNAME ()))))), ((!contextConfigurationDomDocumentMapping)#toXmlDoc ())))
         end
     
 
@@ -75,15 +76,28 @@ class adminConfiguration () =
 
     initializer
       begin
+        let jskip = !jskip_adminConfiguration in jskip_adminConfiguration := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
         ();
+        if not jskip then begin ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         contextConfigurationInterface <- ((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ((AdminConfigurationData.get_cONTEXTNAME ())))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_adminConfiguration_1_HttpServletRequest (jself : Obj.t) (request) : unit =
+  let self : adminConfiguration = Obj.magic jself in
+        ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+        (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
+  ignore self [@@warning "-26-27-32"]
+let jinit_adminConfiguration_1_HashMap (jself : Obj.t) ((storeHashMap : java_hash_map)) : unit =
+  let self : adminConfiguration = Obj.magic jself in
+        ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+        (self#getFormData (storeHashMap));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "AdminConfiguration" (fun arguments -> Obj.repr (new adminConfiguration (Obj.obj arguments)))
 let new_adminConfiguration_1_HttpServletRequest (request) =
   let self = new adminConfiguration () in

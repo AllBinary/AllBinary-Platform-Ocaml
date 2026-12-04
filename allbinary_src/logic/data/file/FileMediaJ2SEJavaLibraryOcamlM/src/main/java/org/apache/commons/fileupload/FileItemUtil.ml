@@ -46,8 +46,8 @@ class fileItemUtil () =
         let inputStream : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let outputStream : java_byte_array_output_stream ref = ref ((Obj.magic 0)) in ();
         Fun.protect ~finally:(fun () -> 
-            ignore (!streamUtil#close (!outputStream));
-            ignore (!streamUtil#close ((Obj.magic !inputStream)))
+            ignore ((!streamUtil)#close (!outputStream));
+            ignore ((!streamUtil)#close ((Obj.magic !inputStream)))
         ) (fun () -> (try
             inputStream := Obj.repr (((Obj.magic fileItem)#openStream ()));
             outputStream := (new java_byte_array_output_stream ());
@@ -55,14 +55,14 @@ class fileItemUtil () =
                 ignore ((Obj.magic logUtil)#putF (("FileItemStream FieldName: " ^ java_string_of (Obj.repr (((Obj.magic fileItem)#getFieldName ())))), (Obj.magic self), "write()"))
             end else begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Uploaded File FieldName: "));
-                ignore (!stringBuffer#append (((Obj.magic fileItem)#getFieldName ())));
-                ignore (!stringBuffer#append (" name = "));
-                ignore (!stringBuffer#append (((Obj.magic fileItem)#getName ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "write()"))
+                ignore ((!stringBuffer)#append ("Uploaded File FieldName: "));
+                ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getFieldName ())));
+                ignore ((!stringBuffer)#append (" name = "));
+                ignore ((!stringBuffer)#append (((Obj.magic fileItem)#getName ())));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "write()"))
             end;
-            outputStream := (Obj.magic (!streamUtil#get ((Obj.magic !inputStream), !outputStream, (Array.make (16384) 0))));
-            (!outputStream#toByteArray ())
+            outputStream := (Obj.magic ((!streamUtil)#get ((Obj.magic !inputStream), !outputStream, (Array.make (16384) 0))));
+            ((!outputStream)#toByteArray ())
         with exception_value -> raise exception_value))
         end [@@warning "-20"]
     

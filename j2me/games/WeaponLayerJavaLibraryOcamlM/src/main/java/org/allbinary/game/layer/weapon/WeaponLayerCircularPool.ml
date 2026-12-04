@@ -34,8 +34,8 @@ class weaponLayerCircularPool () =
         let scoreable = Obj.repr scoreable in
         begin
         let weaponLayer : WeaponLayer.weaponLayer ref = ref (((Obj.magic (super#getNextInstance ())) :> WeaponLayer.weaponLayer)) in ();
-        ignore (!weaponLayer#initXYZ (x, y, z));
-        ignore (!weaponLayer#init ((Obj.magic sourceLayerInterface), angle, otherAngle, (Obj.magic weaponProperties), (Obj.magic scoreable)));
+        ignore ((!weaponLayer)#initXYZ (x, y, z));
+        ignore ((!weaponLayer)#init ((Obj.magic sourceLayerInterface), angle, otherAngle, (Obj.magic weaponProperties), (Obj.magic scoreable)));
         (Obj.magic (!weaponLayer))
         end [@@warning "-7-20"]
 

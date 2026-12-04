@@ -47,19 +47,19 @@ class geographicMapDirectionUtil () =
         let goRow : int ref = ref (((Obj.magic toGeographicMapCellPosition)#getRow ())) in ();
         let directionFactory : DirectionFactory.directionFactory ref = ref (((DirectionFactory.getInstance ()) :> DirectionFactory.directionFactory)) in ();
         if ((!fromColumn - 1) = !goColumn) then begin
-            raise (Java_return (Obj.repr (!directionFactory#lEFT)))
+            raise (Java_return (Obj.repr ((!directionFactory)#lEFT)))
         end else if ((!fromColumn + 1) = !goColumn) then begin
-            raise (Java_return (Obj.repr (!directionFactory#rIGHT)))
+            raise (Java_return (Obj.repr ((!directionFactory)#rIGHT)))
         end else if ((!fromRow - 1) = !goRow) then begin
-            raise (Java_return (Obj.repr (!directionFactory#uP)))
+            raise (Java_return (Obj.repr ((!directionFactory)#uP)))
         end else if ((!fromRow + 1) = !goRow) then begin
-            raise (Java_return (Obj.repr (!directionFactory#dOWN)))
+            raise (Java_return (Obj.repr ((!directionFactory)#dOWN)))
         end else if ((Obj.repr (Obj.magic fromGeographicMapCellPosition)) == (Obj.repr (Obj.magic toGeographicMapCellPosition))) then begin
-            raise (Java_return (Obj.repr (!directionFactory#nO_DIRECTION)))
+            raise (Java_return (Obj.repr ((!directionFactory)#nO_DIRECTION)))
         end else if ((!fromRow = !goRow) && (!fromColumn = !goColumn)) then begin
             raise (Failure (mESSAGE))
         end;
-        (Obj.magic (!directionFactory#nOT_BORDERED_WITH))
+        (Obj.magic ((!directionFactory)#nOT_BORDERED_WITH))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
@@ -76,34 +76,34 @@ class geographicMapDirectionUtil () =
         let directionFactory : DirectionFactory.directionFactory ref = ref (((DirectionFactory.getInstance ()) :> DirectionFactory.directionFactory)) in ();
         if (!fromRow = !goRow) then begin
             if ((!fromColumn - 1) = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#lEFT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#lEFT)))
             end else if ((!fromColumn + 1) = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#rIGHT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#rIGHT)))
             end
         end else if ((!fromRow - 1) = !goRow) then begin
             if (!fromColumn = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#uP)))
+                raise (Java_return (Obj.repr ((!directionFactory)#uP)))
             end;
             if ((!fromColumn - 1) = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#uP_LEFT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#uP_LEFT)))
             end else if ((!fromColumn + 1) = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#uP_RIGHT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#uP_RIGHT)))
             end
         end else if ((!fromRow + 1) = !goRow) then begin
             if (!fromColumn = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#dOWN)))
+                raise (Java_return (Obj.repr ((!directionFactory)#dOWN)))
             end;
             if ((!fromColumn - 1) = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#dOWN_LEFT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#dOWN_LEFT)))
             end else if ((!fromColumn + 1) = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#dOWN_RIGHT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#dOWN_RIGHT)))
             end
         end else if ((Obj.repr (Obj.magic fromGeographicMapCellPosition)) == (Obj.repr (Obj.magic toGeographicMapCellPosition))) then begin
-            raise (Java_return (Obj.repr (!directionFactory#nO_DIRECTION)))
+            raise (Java_return (Obj.repr ((!directionFactory)#nO_DIRECTION)))
         end else if ((!fromRow = !goRow) && (!fromColumn = !goColumn)) then begin
             raise (Failure (mESSAGE))
         end;
-        (Obj.magic (!directionFactory#nOT_BORDERED_WITH))
+        (Obj.magic ((!directionFactory)#nOT_BORDERED_WITH))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
@@ -119,18 +119,18 @@ class geographicMapDirectionUtil () =
         let goRow : int ref = ref (((Obj.magic toGeographicMapCellPosition)#getRow ())) in ();
         let directionFactory : DirectionFactory.directionFactory ref = ref (((DirectionFactory.getInstance ()) :> DirectionFactory.directionFactory)) in ();
         if (!fromColumn > !goColumn) then begin
-            raise (Java_return (Obj.repr (!directionFactory#lEFT)))
+            raise (Java_return (Obj.repr ((!directionFactory)#lEFT)))
         end else if (!fromColumn < !goColumn) then begin
-            raise (Java_return (Obj.repr (!directionFactory#rIGHT)))
+            raise (Java_return (Obj.repr ((!directionFactory)#rIGHT)))
         end else if (!fromRow > !goRow) then begin
-            raise (Java_return (Obj.repr (!directionFactory#uP)))
+            raise (Java_return (Obj.repr ((!directionFactory)#uP)))
         end else if (!fromRow < !goRow) then begin
-            raise (Java_return (Obj.repr (!directionFactory#dOWN)))
+            raise (Java_return (Obj.repr ((!directionFactory)#dOWN)))
         end;
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let string : string ref = ref ((java_string_of (Obj.repr (((!stringMaker#append ((CellPosition.toStringCellPosition ((Obj.magic fromGeographicMapCellPosition)))))#append (" == "))#append ((CellPosition.toStringCellPosition ((Obj.magic toGeographicMapCellPosition)))))))) in ();
-        ignore (!stringMaker#delete (0, (!stringMaker#length ())));
-        raise (Failure ((java_string_of (Obj.repr ((!stringMaker#append ("Error: "))#append (!string))))))
+        let string : string ref = ref ((java_string_of (Obj.repr ((((!stringMaker)#append ((CellPosition.toStringCellPosition ((Obj.magic fromGeographicMapCellPosition)))))#append (" == "))#append ((CellPosition.toStringCellPosition ((Obj.magic toGeographicMapCellPosition)))))))) in ();
+        ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+        raise (Failure ((java_string_of (Obj.repr (((!stringMaker)#append ("Error: "))#append (!string))))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
@@ -146,36 +146,36 @@ class geographicMapDirectionUtil () =
         let goRow : int ref = ref (((Obj.magic toGeographicMapCellPosition)#getRow ())) in ();
         let directionFactory : DirectionFactory.directionFactory ref = ref (((DirectionFactory.getInstance ()) :> DirectionFactory.directionFactory)) in ();
         if ((Obj.repr (Obj.magic fromGeographicMapCellPosition)) == (Obj.repr (Obj.magic toGeographicMapCellPosition))) then begin
-            raise (Java_return (Obj.repr (!directionFactory#nO_DIRECTION)))
+            raise (Java_return (Obj.repr ((!directionFactory)#nO_DIRECTION)))
         end else if (!fromRow = !goRow) then begin
             if (!fromColumn > !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#lEFT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#lEFT)))
             end else if (!fromColumn < !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#rIGHT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#rIGHT)))
             end
         end else if (!fromRow > !goRow) then begin
             if (!fromColumn > !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#uP_LEFT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#uP_LEFT)))
             end else if (!fromColumn < !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#uP_RIGHT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#uP_RIGHT)))
             end else if (!fromColumn = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#uP)))
+                raise (Java_return (Obj.repr ((!directionFactory)#uP)))
             end
         end else if (!fromRow < !goRow) then begin
             if (!fromColumn > !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#dOWN_LEFT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#dOWN_LEFT)))
             end else if (!fromColumn < !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#dOWN_RIGHT)))
+                raise (Java_return (Obj.repr ((!directionFactory)#dOWN_RIGHT)))
             end else if (!fromColumn = !goColumn) then begin
-                raise (Java_return (Obj.repr (!directionFactory#dOWN)))
+                raise (Java_return (Obj.repr ((!directionFactory)#dOWN)))
             end
         end;
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (eRROR));
-        ignore (!stringBuffer#append ((CellPosition.toStringCellPosition ((Obj.magic fromGeographicMapCellPosition)))));
-        ignore (!stringBuffer#append (eQUAL));
-        ignore (!stringBuffer#append ((CellPosition.toStringCellPosition ((Obj.magic toGeographicMapCellPosition)))));
-        raise (Failure ((java_string_of (Obj.repr !stringBuffer))))
+        ignore ((!stringBuffer)#append (eRROR));
+        ignore ((!stringBuffer)#append ((CellPosition.toStringCellPosition ((Obj.magic fromGeographicMapCellPosition)))));
+        ignore ((!stringBuffer)#append (eQUAL));
+        ignore ((!stringBuffer)#append ((CellPosition.toStringCellPosition ((Obj.magic toGeographicMapCellPosition)))));
+        raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 

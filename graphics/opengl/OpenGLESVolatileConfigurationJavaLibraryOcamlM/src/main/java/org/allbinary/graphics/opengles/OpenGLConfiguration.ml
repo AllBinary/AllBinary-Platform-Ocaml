@@ -70,23 +70,23 @@ class openGLConfiguration () =
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         if ((ChangedGameFeatureListener.getInstance ())#isChangedFeature ((MainFeatureFactory.getInstance ())#sTATIC)) then begin
             if (self#isOpenGL ()) then begin
-                if (not (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) then begin
+                if (not ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) then begin
                     ignore ((Obj.magic logUtil)#putF ("Turning on OpenGL", (Obj.magic self), commonStrings#iNIT));
-                    ignore (!features#addDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL));
+                    ignore ((!features)#addDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL));
                     ignore ((Obj.magic logUtil)#putF (("Using OpenGL Type Feature: " ^ java_string_of (Obj.repr ((self#getType ())))), (Obj.magic self), commonStrings#iNIT));
-                    ignore (!features#addDefault ((self#getType ())));
+                    ignore ((!features)#addDefault ((self#getType ())));
                     ignore ((Obj.magic logUtil)#putF (("Using OpenGL ImageColor Feature: " ^ java_string_of (Obj.repr ((self#getImageColor ())))), (Obj.magic self), commonStrings#iNIT));
-                    ignore (!features#addDefault ((self#getImageColor ())));
+                    ignore ((!features)#addDefault ((self#getImageColor ())));
                     ignore ((Obj.magic logUtil)#putF (("Using OpenGL Color Feature: " ^ java_string_of (Obj.repr ((self#getColor ())))), (Obj.magic self), commonStrings#iNIT));
-                    ignore (!features#addDefault ((self#getColor ())));
+                    ignore ((!features)#addDefault ((self#getColor ())));
                     ignore ((Obj.magic logUtil)#putF (("Using OpenGL Version Selector Feature: " ^ java_string_of (Obj.repr ((self#getVersionSelector ())))), (Obj.magic self), commonStrings#iNIT));
-                    ignore (!features#addDefault ((self#getVersionSelector ())))
+                    ignore ((!features)#addDefault ((self#getVersionSelector ())))
                 end
             end else begin
                 ignore ((Obj.magic logUtil)#putF ("OpenGL is Off", (Obj.magic self), commonStrings#iNIT))
             end
         end else begin
-            if ((self#isOpenGL ()) && (not (!features#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
+            if ((self#isOpenGL ()) && (not ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", (Obj.magic self), commonStrings#iNIT))))
             end
         end;
@@ -100,8 +100,8 @@ class openGLConfiguration () =
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let openGLFeatureFactory : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
         let modified : bool ref = ref (false) in ();
-        if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#oPENGL)) then begin
-            if (!features#isFeature ((Obj.magic gameFeature))) then begin
+        if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#oPENGL)) then begin
+            if ((!features)#isFeature ((Obj.magic gameFeature))) then begin
                 if (not (self#isOpenGL ())) then begin
                     (self#setOpenGL (true));
                     modified := true
@@ -113,41 +113,41 @@ class openGLConfiguration () =
                 end
             end
         end;
-        if (((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#oPENGL_AS_GAME_THREAD))) then begin
-            if (!features#isFeature ((Obj.magic gameFeature))) then begin
+        if (((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#oPENGL_AS_GAME_THREAD))) then begin
+            if ((!features)#isFeature ((Obj.magic gameFeature))) then begin
                 if ((Obj.repr (Obj.magic gameFeature)) != (Obj.repr (self#getType ()))) then begin
                     (self#setType ((Obj.magic (Obj.magic gameFeature))));
                     modified := true
                 end
             end
         end;
-        if ((((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444)) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#iMAGE_COLOR_DEPTH_565))) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#iMAGE_COLOR_DEPTH_8888))) then begin
-            if (!features#isFeature ((Obj.magic gameFeature))) then begin
+        if ((((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_4444)) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_565))) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_8888))) then begin
+            if ((!features)#isFeature ((Obj.magic gameFeature))) then begin
                 if ((Obj.repr (self#getImageColor ())) != (Obj.repr (Obj.magic gameFeature))) then begin
                     (self#setImageColor ((Obj.magic (Obj.magic gameFeature))));
                     if colorLocked then begin
-                        if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#iMAGE_COLOR_DEPTH_4444)) then begin
-                            (self#setColor (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_4444))
-                        end else if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#iMAGE_COLOR_DEPTH_565)) then begin
-                            (self#setColor (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_565))
-                        end else if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#iMAGE_COLOR_DEPTH_8888)) then begin
-                            (self#setColor (!openGLFeatureFactory#oPENGL_COLOR_DEPTH_8888))
+                        if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_4444)) then begin
+                            (self#setColor ((!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_4444))
+                        end else if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_565)) then begin
+                            (self#setColor ((!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_565))
+                        end else if ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_8888)) then begin
+                            (self#setColor ((!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_8888))
                         end
                     end;
                     modified := true
                 end
             end
         end;
-        if ((((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#oPENGL_COLOR_DEPTH_4444)) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#oPENGL_COLOR_DEPTH_565))) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#oPENGL_COLOR_DEPTH_8888))) then begin
-            if (!features#isFeature ((Obj.magic gameFeature))) then begin
+        if ((((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_4444)) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_565))) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_8888))) then begin
+            if ((!features)#isFeature ((Obj.magic gameFeature))) then begin
                 if ((Obj.repr (self#getColor ())) != (Obj.repr (Obj.magic gameFeature))) then begin
                     (self#setColor ((Obj.magic (Obj.magic gameFeature))));
                     modified := true
                 end
             end
         end;
-        if (((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#oPENGL_AUTO_SELECT)) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr !openGLFeatureFactory#oPENGL_MINIMUM))) then begin
-            if (!features#isFeature ((Obj.magic gameFeature))) then begin
+        if (((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#oPENGL_AUTO_SELECT)) || ((Obj.repr (Obj.magic gameFeature)) == (Obj.repr (!openGLFeatureFactory)#oPENGL_MINIMUM))) then begin
+            if ((!features)#isFeature ((Obj.magic gameFeature))) then begin
                 (self#setVersionSelector ((Obj.magic (Obj.magic gameFeature))))
             end;
             modified := true
@@ -223,17 +223,17 @@ class openGLConfiguration () =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        ignore (!stringBuffer#append (" isOpenGL: "));
-        ignore (!stringBuffer#appendboolean ((self#isOpenGL ())));
-        ignore (!stringBuffer#append (" VersionSelector: "));
-        ignore (!stringBuffer#append ((!stringUtil#toString ((self#getVersionSelector ())))));
-        ignore (!stringBuffer#append (" Type: "));
-        ignore (!stringBuffer#append ((!stringUtil#toString ((self#getType ())))));
-        ignore (!stringBuffer#append (" Image Color: "));
-        ignore (!stringBuffer#append ((!stringUtil#toString ((self#getImageColor ())))));
-        ignore (!stringBuffer#append (" Color: "));
-        ignore (!stringBuffer#append ((!stringUtil#toString ((self#getColor ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (" isOpenGL: "));
+        ignore ((!stringBuffer)#appendboolean ((self#isOpenGL ())));
+        ignore ((!stringBuffer)#append (" VersionSelector: "));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString ((self#getVersionSelector ())))));
+        ignore ((!stringBuffer)#append (" Type: "));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString ((self#getType ())))));
+        ignore ((!stringBuffer)#append (" Image Color: "));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString ((self#getImageColor ())))));
+        ignore ((!stringBuffer)#append (" Color: "));
+        ignore ((!stringBuffer)#append (((!stringUtil)#toString ((self#getColor ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

@@ -26,13 +26,13 @@ let getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (pageConte
         let pageContext = Obj.repr pageContext in
         let weblisketSession = Obj.repr weblisketSession in
         begin
-        (Obj.magic ((Obj.magic (new TransformStoreDocument.transformStoreDocument ((Obj.magic pageContext), (Obj.magic weblisketSession))))))
+        (Obj.magic ((Obj.magic (TransformStoreDocument.new_transformStoreDocument_2 ((Obj.magic pageContext), (Obj.magic weblisketSession))))))
         end [@@warning "-20"]
 and getInstance_j2 : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (pageContext, weblisketSession) ->
         let pageContext = Obj.repr pageContext in
         let weblisketSession = Obj.repr weblisketSession in
         begin
-        (Obj.magic ((Obj.magic (new TransformStoreDocument.transformStoreDocument ((Obj.magic pageContext), (Obj.magic weblisketSession))))))
+        (Obj.magic ((Obj.magic (TransformStoreDocument.new_transformStoreDocument_2 ((Obj.magic pageContext), (Obj.magic weblisketSession))))))
         end [@@warning "-20"]
 
 and getInstance_j1 : 'any1 'return. 'any1 -> 'return = fun (searchRequest) ->

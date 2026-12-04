@@ -94,17 +94,17 @@ class abPath ((aPath : string), (name : string)) =
         if (not (self#hasSchema ())) then begin
             tempPath := ((Obj.magic abPathUtil)#adjustStart (!tempPath))
         end else begin
-            let beginIndex : int ref = ref ((java_string_index_of !tempPath (Obj.repr (commonSeps#cOLON)))) in ();
+            let beginIndex : int ref = ref ((java_string_index_of (!tempPath) (Obj.repr (commonSeps#cOLON)))) in ();
             if (!beginIndex >= 0) then begin
                 beginIndex := !beginIndex + 1;
-                while (((String.get !tempPath (!beginIndex)) == (Obj.magic abPathData)#sEPARATORCHAR) || ((String.get !tempPath (!beginIndex)) == !filePathData#sEPARATORCHAR)) do
+                while (((String.get (!tempPath) (!beginIndex)) == (Obj.magic abPathData)#sEPARATORCHAR) || ((String.get (!tempPath) (!beginIndex)) == (!filePathData)#sEPARATORCHAR)) do
                     beginIndex := !beginIndex + 1;
                     numberOfSeps <- numberOfSeps + 1;
                     if (numberOfSeps > 2) then begin
                         raise (Failure ("Should Not Have More Than Two Seps"))
                     end
                 done;
-                tempPath := (String.sub !tempPath (!beginIndex) (((String.length !tempPath)) - (!beginIndex)))
+                tempPath := (String.sub (!tempPath) (!beginIndex) (((String.length (!tempPath))) - (!beginIndex)))
             end
         end;
         !tempPath
@@ -127,12 +127,12 @@ class abPath ((aPath : string), (name : string)) =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if (self#hasSchema ()) then begin
-            ignore (!stringBuffer#append (schema));
-            ignore (!stringBuffer#append (nETWORK_SEP))
+            ignore ((!stringBuffer)#append (schema));
+            ignore ((!stringBuffer)#append (nETWORK_SEP))
         end;
-        ignore (!stringBuffer#append ((self#getPath ())));
-        ignore (!stringBuffer#append (nameP));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((self#getPath ())));
+        ignore ((!stringBuffer)#append (nameP));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -142,14 +142,14 @@ class abPath ((aPath : string), (name : string)) =
         if (self#hasSchema ()) then begin
             let filePathData : FilePathData.filePathData ref = ref (((FilePathData.getInstance ()) :> FilePathData.filePathData)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (schema));
-            ignore (!stringBuffer#append (commonSeps#cOLON));
-            ignore (!stringBuffer#append (!filePathData#pATH_START));
-            ignore (!stringBuffer#append ((FilePathUtil.adjust ((self#getPath ())))));
-            ignore (!stringBuffer#append (nameP));
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+            ignore ((!stringBuffer)#append (schema));
+            ignore ((!stringBuffer)#append (commonSeps#cOLON));
+            ignore ((!stringBuffer)#append ((!filePathData)#pATH_START));
+            ignore ((!stringBuffer)#append ((FilePathUtil.adjust ((self#getPath ())))));
+            ignore ((!stringBuffer)#append (nameP));
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end else begin
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr ((FilePathUtil.adjust ((self#getPath ()))))) ^ nameP))))
+            raise (Java_return (Obj.repr (((FilePathUtil.adjust ((self#getPath ()))) ^ nameP))))
         end
         end
         with Java_return value -> Obj.obj value
@@ -179,13 +179,13 @@ class abPath ((aPath : string), (name : string)) =
         numberOfSeps <- 0;
         ();
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        if (not (!stringValidationUtil#isEmpty (aPath))) then begin
+        if (not ((!stringValidationUtil)#isEmpty (aPath))) then begin
             schema <- (self#getSchema (aPath));
             nameP <- name;
             path <- ((Obj.magic abPathUtil)#adjustEnd (((Obj.magic abPathUtil)#adjust ((self#getPathFromPath (aPath))))))
         end else begin
             (self#init ());
-            if (not (!stringValidationUtil#isEmpty (name))) then begin
+            if (not ((!stringValidationUtil)#isEmpty (name))) then begin
                 nameP <- name
             end
         end
@@ -198,7 +198,7 @@ let createAbPath : 'return. unit -> 'return = fun () ->
         (try
             let eMPTY_STRING_arg : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             (Obj.magic ((new abPath (!eMPTY_STRING_arg, !eMPTY_STRING_arg))))
-        with ex -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | ex -> begin
             raise (Failure ("RuntimeException"))
         end)
         end

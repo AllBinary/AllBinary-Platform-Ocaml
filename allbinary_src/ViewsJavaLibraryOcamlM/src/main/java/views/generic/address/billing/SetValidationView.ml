@@ -23,9 +23,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-class setValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class setValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object
-    inherit BillingAddressView.billingAddressView (transformInfoInterface) as super
+    inherit BillingAddressView.billingAddressView (transformInfoInterface_arg) as super
     
     
 

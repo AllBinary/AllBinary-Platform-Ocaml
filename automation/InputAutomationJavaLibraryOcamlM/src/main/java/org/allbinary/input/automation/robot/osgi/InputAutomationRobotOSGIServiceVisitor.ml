@@ -39,13 +39,13 @@ class inputAutomationRobotOSGIServiceVisitor () =
     method visit : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        (Obj.repr ((self#visit ((Obj.magic anyType)))))
+        (Obj.repr ((self#visit_j1_OSGIServiceInterface ((Obj.magic anyType)))))
         end
 
     method visit_j1_Object : 'any1. 'any1 -> Obj.t = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        (Obj.repr ((self#visit ((Obj.magic anyType)))))
+        (Obj.repr ((self#visit_j1_OSGIServiceInterface ((Obj.magic anyType)))))
         end
     
 
@@ -55,13 +55,13 @@ class inputAutomationRobotOSGIServiceVisitor () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "visit"));
             let inputAutomationRobotServiceInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic osgiServiceInterface)))) in ();
-            let inputRobotInterfaceArray : InputRobotInterface.inputRobotInterface array ref = ref (((Obj.magic !inputAutomationRobotServiceInterface)#getInputRobotInterfaceArray ())) in ();
-            for index = 0 to (Array.length !inputRobotInterfaceArray) - 1 do
+            let inputRobotInterfaceArray : InputRobotInterface.inputRobotInterface array ref = ref (((Obj.magic (!inputAutomationRobotServiceInterface))#getInputRobotInterfaceArray ())) in ();
+            for index = 0 to (Array.length (!inputRobotInterfaceArray)) - 1 do
                 ignore ((Obj.magic logUtil)#putF (("Adding: " ^ (!inputRobotInterfaceArray.(index)#getName ())), (Obj.magic self), "visit"));
                 ignore ((InputRobotFactory.getInstance ())#add (!inputRobotInterfaceArray.(index)))
             done;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "visit", e));
             false
         end)

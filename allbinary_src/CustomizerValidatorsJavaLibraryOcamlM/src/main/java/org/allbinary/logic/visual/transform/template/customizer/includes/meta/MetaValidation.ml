@@ -33,6 +33,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let jskip_metaValidation : bool ref = ref false
 class metaValidation (_document) =
   object (self)
     inherit Validation.validation ()
@@ -60,7 +61,7 @@ class metaValidation (_document) =
         (try
             let valid : bool ref = ref (true) in ();
             !valid
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -73,8 +74,8 @@ class metaValidation (_document) =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -99,10 +100,10 @@ class metaValidation (_document) =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let htmlMetaAttributeDataFactory : HtmlMetaAttributeDataFactory.htmlMetaAttributeDataFactory ref = ref (((HtmlMetaAttributeDataFactory.getInstance ()) :> HtmlMetaAttributeDataFactory.htmlMetaAttributeDataFactory)) in ();
-        ignore (!hashMap#put ((java_string_of (Obj.repr (HtmlMetaData.getInstance ())#lABEL)), label));
-        ignore (!hashMap#put ((java_string_of (Obj.repr !htmlMetaAttributeDataFactory#nAME)), name));
-        ignore (!hashMap#put ((java_string_of (Obj.repr !htmlMetaAttributeDataFactory#hTTP_EQUIV)), httpEquiv));
-        ignore (!hashMap#put ((java_string_of (Obj.repr !htmlMetaAttributeDataFactory#cONTENT)), content));
+        ignore ((!hashMap)#put ((java_string_of (Obj.repr (HtmlMetaData.getInstance ())#lABEL)), label));
+        ignore ((!hashMap)#put ((java_string_of (Obj.repr (!htmlMetaAttributeDataFactory)#nAME)), name));
+        ignore ((!hashMap)#put ((java_string_of (Obj.repr (!htmlMetaAttributeDataFactory)#hTTP_EQUIV)), httpEquiv));
+        ignore ((!hashMap)#put ((java_string_of (Obj.repr (!htmlMetaAttributeDataFactory)#cONTENT)), content));
         (!hashMap :> java_hash_map)
         end [@@warning "-7"]
     
@@ -116,16 +117,41 @@ class metaValidation (_document) =
 
     initializer
       begin
+        let jskip = !jskip_metaValidation in jskip_metaValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         name <- "";
         httpEquiv <- "";
         ();
         ();
+        if not jskip then begin ();
         raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_metaValidation_4 (jself : Obj.t) ((htmlMetaAttributeData : HtmlMetaAttributeData.htmlMetaAttributeData), (label_arg : string), (attributeValue : string), (contentValue : string)) : unit =
+  let self : metaValidation = Obj.magic jself in
+        self#set_label (label_arg);
+        if (htmlMetaAttributeData#equals ((HtmlMetaAttributeDataFactory.getInstance ())#hTTP_EQUIV)) then begin
+            self#set_httpEquiv (attributeValue)
+        end else if (htmlMetaAttributeData#equals ((HtmlMetaAttributeDataFactory.getInstance ())#nAME)) then begin
+            self#set_name (attributeValue)
+        end;
+        self#set_content (contentValue);
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "MetaValidation" (fun arguments -> Obj.repr (new metaValidation (Obj.obj arguments)))
+let new_metaValidation_4 ((htmlMetaAttributeData : HtmlMetaAttributeData.htmlMetaAttributeData), (label_arg : string), (attributeValue : string), (contentValue : string)) =
+  jskip_metaValidation := true;
+  let self = new metaValidation ((Obj.magic 0)) in
+        self#set_label (label_arg);
+        if (htmlMetaAttributeData#equals ((HtmlMetaAttributeDataFactory.getInstance ())#hTTP_EQUIV)) then begin
+            self#set_httpEquiv (attributeValue)
+        end else if (htmlMetaAttributeData#equals ((HtmlMetaAttributeDataFactory.getInstance ())#nAME)) then begin
+            self#set_name (attributeValue)
+        end;
+        self#set_content (contentValue);
+  self [@@warning "-26-27"]
+let () = java_register_constructor "MetaValidation:4" (fun arguments -> Obj.repr (new_metaValidation_4 (Obj.obj arguments)))
 
 

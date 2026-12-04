@@ -39,11 +39,11 @@ class transformInfoObjectConfigGeneratorFactory () =
         let type_ : string ref = ref ((Obj.magic (((Obj.magic transformInfoInterface)#getObjectConfigInterface ())#getOutputTypeName ()))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (("Generating Instance for type: " ^ !type_), (Obj.magic self), !commonStrings#gET_INSTANCE))
+            ignore ((Obj.magic logUtil)#putF (("Generating Instance for type: " ^ !type_), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;
-        if (((!type_ = (Obj.magic 0)) || ((String.compare !type_ ((InputOutputTypeData.getInstance ())#rESPONSE)) == 0)) || ((Obj.magic transformInfoInterface)#isChild ())) then begin
+        if (((!type_ = (Obj.magic 0)) || ((String.compare (!type_) ((InputOutputTypeData.getInstance ())#rESPONSE)) == 0)) || ((Obj.magic transformInfoInterface)#isChild ())) then begin
             raise (Java_return (Obj.repr ((new BasicGenerator.basicGenerator ()))))
-        end else if ((String.compare !type_ ((InputOutputTypeData.getInstance ())#fILE)) == 0) then begin
+        end else if ((String.compare (!type_) ((InputOutputTypeData.getInstance ())#fILE)) == 0) then begin
             raise (Java_return (Obj.repr ((new StoreFileGenerator.storeFileGenerator ((Obj.magic transformInfoInterface))))))
         end else begin
             raise (Failure ("No Such TransformInfoObjectConfigGenerator Type"))

@@ -17,9 +17,9 @@
 
 open Allbinary_java [@@warning "-33"]
 
-class htmlTextInput ((before : string), (name : string), (value : string), (after : string)) =
+class htmlTextInput ((before_arg : string), (name_arg : string), (value_arg : string), (after_arg : string)) =
   object (self)
-    inherit HtmlLengthInput.htmlLengthInput (before, (HtmlInputData.getInstance ())#tEXT, name, value, after)
+    inherit HtmlLengthInput.htmlLengthInput (before_arg, (HtmlInputData.getInstance ())#tEXT, name_arg, value_arg, after_arg)
     
 
     initializer

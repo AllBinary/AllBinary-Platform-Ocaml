@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 let nULL_BASIC_GEOGRAPHIC_MAP_ARRAY : Obj.t = (Obj.repr (Array.make (0) (Obj.magic 0)))
 let get_nULL_BASIC_GEOGRAPHIC_MAP_ARRAY () = Obj.magic nULL_BASIC_GEOGRAPHIC_MAP_ARRAY
 let () = java_register_static "BasicGeographicMap.get_nULL_BASIC_GEOGRAPHIC_MAP_ARRAY" (fun _ -> Obj.repr (get_nULL_BASIC_GEOGRAPHIC_MAP_ARRAY ()))
-class basicGeographicMap ((id : int), (name : string), (cellTypeIdToGeographicMapCellType : int array), (tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer), (foregroundBasicColor : BasicColor.basicColor), (backgroundBasicColor : BasicColor.basicColor), geographicMapCellPositionFactoryInterface_arg, geographicMapCellPositionBaseFactory, (geographicMapCellTypeFactory_arg : GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) =
+class basicGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeographicMapCellType_arg : int array), (tiledLayer_arg : AllBinaryTiledLayer.allBinaryTiledLayer), (foregroundBasicColor_arg : BasicColor.basicColor), (backgroundBasicColor_arg : BasicColor.basicColor), geographicMapCellPositionFactoryInterface_arg, geographicMapCellPositionBaseFactory, (geographicMapCellTypeFactory_arg : GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) =
   object (self)
-    inherit SimpleGeographicMap.simpleGeographicMap (id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor) as super
+    inherit SimpleGeographicMap.simpleGeographicMap (id_arg, name_arg, cellTypeIdToGeographicMapCellType_arg, tiledLayer_arg, foregroundBasicColor_arg, backgroundBasicColor_arg) as super
     val mutable mathUtil : MathUtil.mathUtil = (Obj.magic 0)
     method mathUtil = mathUtil
     method set_mathUtil value' = mathUtil <- value'
@@ -128,8 +128,8 @@ class basicGeographicMap ((id : int), (name : string), (cellTypeIdToGeographicMa
     method getCellPositionAtXY : 'return. int * int -> 'return = fun ((x : int), (y : int)) ->
         begin
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((self#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let i_column : int ref = ref ((mathUtil#abs ((x / (!allBinaryTiledLayer#getCellHeight ()))))) in ();
-        let i_row : int ref = ref ((mathUtil#abs ((y / (!allBinaryTiledLayer#getCellWidth ()))))) in ();
+        let i_column : int ref = ref ((mathUtil#abs ((x / ((!allBinaryTiledLayer)#getCellHeight ()))))) in ();
+        let i_row : int ref = ref ((mathUtil#abs ((y / ((!allBinaryTiledLayer)#getCellWidth ()))))) in ();
         (Obj.magic (((Obj.magic geographicMapCellPositionFactory)#getAt (!i_column, !i_row))))
         end [@@warning "-7"]
     
@@ -138,12 +138,12 @@ class basicGeographicMap ((id : int), (name : string), (cellTypeIdToGeographicMa
         try
         begin
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((self#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let i_column : int ref = ref ((mathUtil#abs ((x / (!allBinaryTiledLayer#getCellHeight ()))))) in ();
-        let i_row : int ref = ref ((mathUtil#abs ((y / (!allBinaryTiledLayer#getCellWidth ()))))) in ();
-        if (((!allBinaryTiledLayer#getColumns ()) > !i_column) && ((!allBinaryTiledLayer#getRows ()) > !i_row)) then begin
+        let i_column : int ref = ref ((mathUtil#abs ((x / ((!allBinaryTiledLayer)#getCellHeight ()))))) in ();
+        let i_row : int ref = ref ((mathUtil#abs ((y / ((!allBinaryTiledLayer)#getCellWidth ()))))) in ();
+        if ((((!allBinaryTiledLayer)#getColumns ()) > !i_column) && (((!allBinaryTiledLayer)#getRows ()) > !i_row)) then begin
             (try
                 raise (Java_return (Obj.repr (((Obj.magic geographicMapCellPositionFactory)#getAt (!i_column, !i_row)))))
-            with e -> begin
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 raise (Java_return (Obj.repr ((Obj.magic (java_call_static "SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION" (Obj.repr ()))))))
             end)
         end else begin
@@ -160,7 +160,7 @@ class basicGeographicMap ((id : int), (name : string), (cellTypeIdToGeographicMa
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((self#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let i_column : int ref = ref (((Obj.magic geographicMapCellPosition)#getColumn ())) in ();
         let i_row : int ref = ref (((Obj.magic geographicMapCellPosition)#getRow ())) in ();
-        if (((!allBinaryTiledLayer#getColumns ()) > !i_column) && ((!allBinaryTiledLayer#getRows ()) > !i_row)) then begin
+        if ((((!allBinaryTiledLayer)#getColumns ()) > !i_column) && (((!allBinaryTiledLayer)#getRows ()) > !i_row)) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -174,13 +174,13 @@ class basicGeographicMap ((id : int), (name : string), (cellTypeIdToGeographicMa
         begin
         ignore ((Obj.magic geographicMapCellPositionList)#clear ());
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((self#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let i_columnMin : int ref = ref ((mathUtil#abs ((x / (!allBinaryTiledLayer#getCellHeight ()))))) in ();
-        let i_rowMin : int ref = ref ((mathUtil#abs ((y / (!allBinaryTiledLayer#getCellWidth ()))))) in ();
-        let i_columnMax : int ref = ref (((mathUtil#abs ((x2 / (!allBinaryTiledLayer#getCellHeight ())))) + 1)) in ();
-        let i_rowMax : int ref = ref (((mathUtil#abs ((y2 / (!allBinaryTiledLayer#getCellWidth ())))) + 1)) in ();
+        let i_columnMin : int ref = ref ((mathUtil#abs ((x / ((!allBinaryTiledLayer)#getCellHeight ()))))) in ();
+        let i_rowMin : int ref = ref ((mathUtil#abs ((y / ((!allBinaryTiledLayer)#getCellWidth ()))))) in ();
+        let i_columnMax : int ref = ref (((mathUtil#abs ((x2 / ((!allBinaryTiledLayer)#getCellHeight ())))) + 1)) in ();
+        let i_rowMax : int ref = ref (((mathUtil#abs ((y2 / ((!allBinaryTiledLayer)#getCellWidth ())))) + 1)) in ();
         for columnIndex = !i_columnMin to !i_columnMax - 1 do
             for rowIndex = !i_rowMin to !i_rowMax - 1 do
-                if (((!allBinaryTiledLayer#getColumns ()) > columnIndex) && ((!allBinaryTiledLayer#getRows ()) > rowIndex)) then begin
+                if ((((!allBinaryTiledLayer)#getColumns ()) > columnIndex) && (((!allBinaryTiledLayer)#getRows ()) > rowIndex)) then begin
                     ignore ((Obj.magic geographicMapCellPositionList)#add (((Obj.magic geographicMapCellPositionFactory)#getAt (columnIndex, rowIndex))))
                 end
             done

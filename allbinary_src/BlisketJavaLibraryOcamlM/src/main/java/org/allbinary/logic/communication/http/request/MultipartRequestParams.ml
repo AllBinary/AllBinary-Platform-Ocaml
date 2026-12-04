@@ -30,7 +30,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class multipartRequestParams (request) =
+let jskip_multipartRequestParams : bool ref = ref false
+class multipartRequestParams () =
   object (self)
     inherit RequestParams.requestParams () as super
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -57,26 +58,26 @@ class multipartRequestParams (request) =
             let multipartRequestList : Obj.t ref = ref ((Obj.repr ((AbFileUploadFactory.getInstance ())#getFileItemStreamList ((Obj.magic request))))) in ();
             if ((Obj.magic !multipartRequestList) != (Obj.magic 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("FileItem List Size: " ^ java_string_of (Obj.repr (((Obj.magic !multipartRequestList)#size ())))), (Obj.magic self), "processMultipartRequest()"))
+                    ignore ((Obj.magic logUtil)#putF (("FileItem List Size: " ^ java_string_of (Obj.repr (((Obj.magic (!multipartRequestList))#size ())))), (Obj.magic self), "processMultipartRequest()"))
                 end;
-                let fileItemArray : Obj.t array ref = ref (((Obj.magic !multipartRequestList)#toArray ())) in ();
-                let size : int ref = ref ((Array.length !fileItemArray)) in ();
+                let fileItemArray : Obj.t array ref = ref (((Obj.magic (!multipartRequestList))#toArray ())) in ();
+                let size : int ref = ref ((Array.length (!fileItemArray))) in ();
                 for index = 0 to !size - 1 do
                     let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !fileItemArray.(index)))) in ();
-                    let name : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
+                    let name : string ref = ref (((Obj.magic (!fileItem))#getName ())) in ();
                     if ((StringValidationUtil.getInstance ())#isEmpty (!name)) then begin
-                        ignore (!specialRequest#put (((Obj.magic !fileItem)#getFieldName ()), ((Obj.magic !fileItem)#getString ())))
+                        ignore ((!specialRequest)#put (((Obj.magic (!fileItem))#getFieldName ()), ((Obj.magic (!fileItem))#getString ())))
                     end else begin
-                        ignore (!specialRequest#put (((Obj.magic !fileItem)#getFieldName ()), (Obj.magic !fileItem)))
+                        ignore ((!specialRequest)#put (((Obj.magic (!fileItem))#getFieldName ()), (Obj.magic !fileItem)))
                     end
                 done;
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
-                    ignore ((Obj.magic logUtil)#putF (("Special Request Data: " ^ (java_string_of (Obj.repr !specialRequest))), (Obj.magic self), "processMultipartRequest()"))
+                    ignore ((Obj.magic logUtil)#putF (("Special Request Data: " ^ (java_string_of (Obj.repr (!specialRequest)))), (Obj.magic self), "processMultipartRequest()"))
                 end;
                 (self#setSpecial ());
                 ignore (self#setMap (!specialRequest))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Using Normal RequestParams", (Obj.magic self), "processMultipartRequest()"))
             end;
@@ -98,14 +99,35 @@ class multipartRequestParams (request) =
 
     initializer
       begin
+        let jskip = !jskip_multipartRequestParams in jskip_multipartRequestParams := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         special <- false;
         ();
-        (* super(...) is the inherit clause *) ();
-        (self#processMultipartRequest (request))
+        if not jskip then begin ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_multipartRequestParams_1_HttpServletRequest (jself : Obj.t) (request) : unit =
+  let self : multipartRequestParams = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        (self#processMultipartRequest (request));
+  ignore self [@@warning "-26-27-32"]
+let jinit_multipartRequestParams_1_PageContext (jself : Obj.t) (pageContext) : unit =
+  let self : multipartRequestParams = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        (self#processMultipartRequest ((Obj.magic (pageContext#getRequest ()))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "MultipartRequestParams" (fun arguments -> Obj.repr (new multipartRequestParams (Obj.obj arguments)))
+let new_multipartRequestParams_1_HttpServletRequest (request) =
+  let self = new multipartRequestParams () in
+        (* super(...) is the inherit clause *) ();
+        (self#processMultipartRequest (request));
+  self [@@warning "-26-27"]
+let new_multipartRequestParams_1_PageContext (pageContext) =
+  let self = new multipartRequestParams () in
+        (* super(...) is the inherit clause *) ();
+        (self#processMultipartRequest ((Obj.magic (pageContext#getRequest ()))));
+  self [@@warning "-26-27"]
 
 

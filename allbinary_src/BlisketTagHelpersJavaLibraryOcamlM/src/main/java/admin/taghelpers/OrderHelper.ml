@@ -72,43 +72,43 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
             let requestPaymentGateway : string ref = ref ((Obj.magic ((Obj.magic request)#getParameter ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))))))) in ();
             if (not ((StringValidationUtil.getInstance ())#isEmpty (!requestPaymentGateway))) then begin
                 ignore (weblisketSession#setPaymentMethod (!requestPaymentGateway));
-                ignore (!orderInterface#setPaymentMethod (!requestPaymentGateway));
+                ignore ((!orderInterface)#setPaymentMethod (!requestPaymentGateway));
                 paymentGatewayBoolean := true
             end;
             let paymentGatewayEntityInterface : PaymentGatewayEntity.paymentGatewayEntity ref = ref (((Obj.magic (PaymentGatewayEntityFactory.getInstance ())) :> PaymentGatewayEntity.paymentGatewayEntity)) in ();
-            let paymentTypeVector : BasicArrayList.basicArrayList ref = ref (((!paymentGatewayEntityInterface#findPaymentTypeVectorByStore ((weblisketSession#getStoreName ()))) :> BasicArrayList.basicArrayList)) in ();
-            if ((!paymentTypeVector#size ()) = 1) then begin
-                let paymentType : BasicPaymentType.basicPaymentType ref = ref (((Obj.magic (!paymentTypeVector#get (0))) :> BasicPaymentType.basicPaymentType)) in ();
-                let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref (((Obj.magic (!paymentGatewayEntityInterface#getPaymentGatewayInterface ((weblisketSession#getStoreName ()), !paymentType))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
-                let paymentGateway : string ref = ref ((!paymentGatewayInterface#getName ())) in ();
+            let paymentTypeVector : BasicArrayList.basicArrayList ref = ref ((((!paymentGatewayEntityInterface)#findPaymentTypeVectorByStore ((weblisketSession#getStoreName ()))) :> BasicArrayList.basicArrayList)) in ();
+            if (((!paymentTypeVector)#size ()) = 1) then begin
+                let paymentType : BasicPaymentType.basicPaymentType ref = ref (((Obj.magic ((!paymentTypeVector)#get (0))) :> BasicPaymentType.basicPaymentType)) in ();
+                let paymentGatewayInterface : PaymentGatewayInterface.paymentGatewayInterface ref = ref (((Obj.magic ((!paymentGatewayEntityInterface)#getPaymentGatewayInterface ((weblisketSession#getStoreName ()), !paymentType))) :> PaymentGatewayInterface.paymentGatewayInterface)) in ();
+                let paymentGateway : string ref = ref (((!paymentGatewayInterface)#getName ())) in ();
                 ignore (weblisketSession#setPaymentMethod (!paymentGateway));
-                ignore (!orderInterface#setPaymentMethod (!paymentGateway));
+                ignore ((!orderInterface)#setPaymentMethod (!paymentGateway));
                 paymentGatewayBoolean := true
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Successfully set PaymentGateway Order: "));
-                ignore (!stringBuffer#append ((!orderInterface#getId ())));
-                ignore (!stringBuffer#append (" to: "));
-                ignore (!stringBuffer#append ((!orderInterface#getPaymentMethod ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "setPaymentGateway()"))
+                ignore ((!stringBuffer)#append ("Successfully set PaymentGateway Order: "));
+                ignore ((!stringBuffer)#append (((!orderInterface)#getId ())));
+                ignore ((!stringBuffer)#append (" to: "));
+                ignore ((!stringBuffer)#append (((!orderInterface)#getPaymentMethod ())));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "setPaymentGateway()"))
             end;
             !paymentGatewayBoolean
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("Failed to set PaymentGateway for Order: "));
+                ignore ((!stringBuffer)#append ("Failed to set PaymentGateway for Order: "));
                 (try
                     let orderInterface : OrderInterface.orderInterface ref = ref (((weblisketSession#getOrder ()) :> OrderInterface.orderInterface)) in ();
                     if (!orderInterface != (Obj.magic 0)) then begin
-                        ignore (!stringBuffer#append ((!orderInterface#getId ())));
-                        ignore (!stringBuffer#append (" to: "));
-                        ignore (!stringBuffer#append ((!orderInterface#getPaymentMethod ())))
+                        ignore ((!stringBuffer)#append (((!orderInterface)#getId ())));
+                        ignore ((!stringBuffer)#append (" to: "));
+                        ignore ((!stringBuffer)#append (((!orderInterface)#getPaymentMethod ())))
                     end
-                with ex -> begin
-                    ignore (!stringBuffer#append (" Exception Getting"))
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | ex -> begin
+                    ignore ((!stringBuffer)#append (" Exception Getting"))
                 end);
-                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "setPaymentGateway()", e))
+                ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "setPaymentGateway()", e))
             end;
             false
         end)
@@ -119,21 +119,21 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         begin
         (try
             let order : OrderInterface.orderInterface ref = ref (((weblisketSession#getOrder ()) :> OrderInterface.orderInterface)) in ();
-            ignore (!order#setStoreName ((storeFrontInterface#getName ())));
+            ignore ((!order)#setStoreName ((storeFrontInterface#getName ())));
             let result : string ref = ref (((OrderProcessorUtil.getInstance ())#process ((weblisketSession#getUserName ()), (Obj.magic !order)))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Successfully Processed Order: " ^ !result), (Obj.magic self), "processOrder()"))
             end;
             !result
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Failed to Process Order: "));
+            ignore ((!stringBuffer)#append ("Failed to Process Order: "));
             (try
-                ignore (!stringBuffer#append (((weblisketSession#getOrder ())#getId ())))
-            with ex -> begin
-                ignore (!stringBuffer#append (" Exception Getting Id"))
+                ignore ((!stringBuffer)#append (((weblisketSession#getOrder ())#getId ())))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | ex -> begin
+                ignore ((!stringBuffer)#append (" Exception Getting Id"))
             end);
-            let error : string ref = ref ((java_string_of (Obj.repr !stringBuffer))) in ();
+            let error : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
             end;
@@ -157,7 +157,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!storeName))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end;
-        weblisketSession <- (new WeblisketSession.weblisketSession (propertiesHashMap, (Obj.magic pageContext)))
+        weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (propertiesHashMap, (Obj.magic pageContext)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "OrderHelper" (fun arguments -> Obj.repr (new orderHelper (Obj.obj arguments)))

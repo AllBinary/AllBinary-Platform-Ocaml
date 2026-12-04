@@ -31,7 +31,7 @@ class textItemVisitor () =
         try
         begin
         let value : string ref = ref ((Obj.magic anyType)) in ();
-        if ((String.length !value) < 2) then begin
+        if ((String.length (!value)) < 2) then begin
             raise (Java_return (Obj.repr ((BooleanFactory.getInstance ())#tRUE)))
         end else begin
             raise (Java_return (Obj.repr ((BooleanFactory.getInstance ())#fALSE)))

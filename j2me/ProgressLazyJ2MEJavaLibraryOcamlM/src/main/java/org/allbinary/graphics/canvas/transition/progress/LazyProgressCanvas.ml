@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.paint.NullPaintable *)
 (* import org.allbinary.image.ImageCacheFactory *)
 
-class lazyProgressCanvas ((title : string), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+class lazyProgressCanvas ((title_arg : string), (backgroundBasicColor_arg : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit ProgressCanvas.progressCanvas (title, backgroundBasicColor, foregroundBasicColor) as super
+    inherit ProgressCanvas.progressCanvas (title_arg, backgroundBasicColor_arg, foregroundBasicColor) as super
     
     
 
@@ -40,10 +40,10 @@ class lazyProgressCanvas ((title : string), (backgroundBasicColor : BasicColor.b
         (try
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#eND_METHOD_NAME));
             ignore (self#endActual ());
-            (self#set_paintable) ((self#gAUGE_PAINTABLE));
+            (self#set_paintable) (Obj.magic ((self#gAUGE_PAINTABLE)));
             ignore ((ImageCacheFactory.getInstance ())#runTask ());
             ignore ((ImageCacheFactory.getInstance ())#progressEnded ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#putF ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#eND_METHOD_NAME))
         end)
         end [@@warning "-7"]
@@ -51,14 +51,14 @@ class lazyProgressCanvas ((title : string), (backgroundBasicColor : BasicColor.b
 
     method inGame () : unit =
         begin
-        (self#set_inGameProcessor) ((Processor.getInstance ()))
+        (self#set_inGameProcessor) (Obj.magic ((Processor.getInstance ())))
         end [@@warning "-7"]
     
 
     method endFromInitialLazyLoadingComplete () : unit =
         begin
         ignore (super#endFromInitialLazyLoadingComplete ());
-        (self#set_paintable) ((NullPaintable.getInstance ()))
+        (self#set_paintable) (Obj.magic ((NullPaintable.getInstance ())))
         end [@@warning "-7"]
     
 

@@ -70,8 +70,8 @@ class destroyedEventHandler () =
         while ((index := !index - 1; !index) >= 0) do
             (try
                 let collidableDestroyableDamageableLayer : Obj.t ref = ref ((Obj.repr (Obj.magic list#objectArray.(!index)))) in ();
-                ignore ((Obj.magic !collidableDestroyableDamageableLayer)#onDestroyed ((Obj.magic (Obj.magic eventObject))))
-            with e -> begin
+                ignore ((Obj.magic (!collidableDestroyableDamageableLayer))#onDestroyed ((Obj.magic (Obj.magic eventObject))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (EventStrings.getInstance ())#fIRE_EVENT, e))
             end)
         done;
@@ -84,7 +84,7 @@ class destroyedEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         let destroyedEventListenerInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic eventListenerInterface)))) in ();
-        ignore ((Obj.magic !destroyedEventListenerInterface)#onDestroyed ((Obj.magic (Obj.magic eventObject))))
+        ignore ((Obj.magic (!destroyedEventListenerInterface))#onDestroyed ((Obj.magic (Obj.magic eventObject))))
         end [@@warning "-7-20"]
 
     initializer

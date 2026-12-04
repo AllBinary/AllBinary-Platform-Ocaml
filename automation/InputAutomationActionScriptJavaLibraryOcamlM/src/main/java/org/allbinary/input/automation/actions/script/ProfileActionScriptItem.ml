@@ -61,6 +61,7 @@ let () = java_register_static "ProfileActionScriptItem.get_nEW_JOYSTICK_INPUT" (
 let nEW_IMAGE_OUTPUT : string = "Image"
 let get_nEW_IMAGE_OUTPUT () = nEW_IMAGE_OUTPUT
 let () = java_register_static "ProfileActionScriptItem.get_nEW_IMAGE_OUTPUT" (fun _ -> Obj.repr (get_nEW_IMAGE_OUTPUT ()))
+let jskip_profileActionScriptItem : bool ref = ref false
 class profileActionScriptItem ((label : string)) =
   object (self)
     inherit DefaultMutableTreeNode.defaultMutableTreeNode (label)
@@ -82,8 +83,8 @@ class profileActionScriptItem ((label : string)) =
         (self#setJPopupMenu ((new JPopupMenu.jPopupMenu ())));
         let jMenuItemEdit : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (eDIT)))) in ();
         let jMenuItemDelete : Obj.t ref = ref ((Obj.repr (new JMenuItem.jMenuItem (dELETE)))) in ();
-        ignore ((Obj.magic !jMenuItemEdit)#addActionListener ((Obj.magic self)));
-        ignore ((Obj.magic !jMenuItemDelete)#addActionListener ((Obj.magic self)));
+        ignore ((Obj.magic (!jMenuItemEdit))#addActionListener ((Obj.magic self)));
+        ignore ((Obj.magic (!jMenuItemDelete))#addActionListener ((Obj.magic self)));
         ignore ((self#getJPopupMenu ())#add ((Obj.magic !jMenuItemEdit)));
         ignore ((self#getJPopupMenu ())#add ((Obj.magic !jMenuItemDelete)))
         end [@@warning "-7"]
@@ -124,16 +125,33 @@ class profileActionScriptItem ((label : string)) =
 
     initializer
       begin
+        let jskip = !jskip_profileActionScriptItem in jskip_profileActionScriptItem := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         jPopupMenu <- (Obj.repr (Obj.magic 0));
         ();
+        if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         (self#init ());
         ignore ((Obj.magic logUtil)#putF (("Label: " ^ label), (Obj.magic self), commonStrings#cONSTRUCTOR))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_profileActionScriptItem_2 (jself : Obj.t) ((label : string), _node) : unit =
+  let self : profileActionScriptItem = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        (self#init ());
+        ignore ((Obj.magic self#logUtil)#putF (("Label: " ^ label), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "ProfileActionScriptItem" (fun arguments -> Obj.repr (new profileActionScriptItem (Obj.obj arguments)))
+let new_profileActionScriptItem_2 ((label : string), _node) =
+  jskip_profileActionScriptItem := true;
+  let self = new profileActionScriptItem ((Obj.magic label)) in
+        (* super(...) is the inherit clause *) ();
+        (self#init ());
+        ignore ((Obj.magic self#logUtil)#putF (("Label: " ^ label), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
+  self [@@warning "-26-27"]
+let () = java_register_constructor "ProfileActionScriptItem:2" (fun arguments -> Obj.repr (new_profileActionScriptItem_2 (Obj.obj arguments)))
 
 

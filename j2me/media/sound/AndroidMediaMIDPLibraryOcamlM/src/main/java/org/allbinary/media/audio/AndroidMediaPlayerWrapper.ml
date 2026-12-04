@@ -89,7 +89,7 @@ class androidMediaPlayerWrapper ((resource : string)) =
         (try
             ignore ((Obj.magic mediaPlayer)#release ());
             mediaPlayer <- Obj.repr ((NullAndroidCanvas.get_nULL_MEDIA_PLAYER ()))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cLOSE, e))
         end)
         end [@@warning "-7"]
@@ -104,7 +104,7 @@ class androidMediaPlayerWrapper ((resource : string)) =
             end;
             ignore ((Obj.magic mediaPlayer)#start ());
             ignore (super#start ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#sTART_METHOD_NAME, e))
         end)
         end [@@warning "-7"]
@@ -116,7 +116,7 @@ class androidMediaPlayerWrapper ((resource : string)) =
             ignore ((Obj.magic mediaPlayer)#stop ());
             ignore ((Obj.magic mediaPlayer)#prepare ());
             ignore (super#stop ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "stop", e))
         end)
         end [@@warning "-7"]
@@ -128,7 +128,7 @@ class androidMediaPlayerWrapper ((resource : string)) =
         let size : int ref = ref (((self#listenersList)#size ())) in ();
         for index = 0 to !size - 1 do
             let listener : Obj.t ref = ref ((Obj.repr (Obj.magic (self#listenersList)#objectArray.(index)))) in ();
-            ignore ((Obj.magic !listener)#playerUpdate ((Obj.magic self), event, (NullUtil.getInstance ())#nULL_OBJECT))
+            ignore ((Obj.magic (!listener))#playerUpdate ((Obj.magic self), event, (NullUtil.getInstance ())#nULL_OBJECT))
         done
         end [@@warning "-7"]
     
@@ -167,15 +167,15 @@ class androidMediaPlayerWrapper ((resource : string)) =
                 ()
             end else begin
                 let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
-                let mediaPlayer_arg : Obj.t ref = ref ((Obj.repr (MediaPlayer.create (((Obj.magic !resourceUtil)#getContext ()), (java_int_value (Obj.repr ((Obj.magic !resourceUtil)#getResourceId (resource)))))))) in ();
+                let mediaPlayer_arg : Obj.t ref = ref ((Obj.repr (MediaPlayer.create (((Obj.magic (!resourceUtil))#getContext ()), (java_int_value (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource)))))))) in ();
                 if ((Obj.magic !mediaPlayer_arg) == (Obj.magic 0)) then begin
-                    raise (Failure ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Failed to create media player for: "))#append (resource))#append (" with id: "))#append ((java_string_of (Obj.repr ((Obj.magic !resourceUtil)#getResourceId (resource))))))))))
+                    raise (Failure ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Failed to create media player for: "))#append (resource))#append (" with id: "))#append ((java_string_of (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource))))))))))
                 end;
                 (self#setMediaPlayer ((Obj.magic !mediaPlayer_arg)));
                 ignore ((Obj.magic mediaPlayer)#setLooping (false))
             end
-        with e -> begin
-            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr ((self#commonStrings)#eXCEPTION_LABEL)) ^ resource), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e));
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+            ignore ((Obj.magic logUtil)#put (((self#commonStrings)#eXCEPTION_LABEL ^ resource), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e));
             raise e
         end)
       end
@@ -186,7 +186,7 @@ let createPlayerWrapper : 'return. unit -> 'return = fun () ->
         begin
         (try
             (Obj.magic ((new androidMediaPlayerWrapper ((StringUtil.getInstance ())#eMPTY_STRING))))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise (Failure ("RuntimeException"))
         end)
         end

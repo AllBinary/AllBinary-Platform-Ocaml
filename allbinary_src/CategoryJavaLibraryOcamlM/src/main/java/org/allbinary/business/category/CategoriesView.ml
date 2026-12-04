@@ -34,11 +34,11 @@ class categoriesView ((categoryInterface_arg : CategoryInterface.categoryInterfa
         begin
         let node : Obj.t ref = ref ((Obj.repr ((new CategoryView.categoryView (categoryInterface))#toXmlNode ((Obj.magic document))))) in ();
         let childArray : Obj.t array ref = ref (((categoryInterface#getChildNodes ())#toArray ())) in ();
-        let size : int ref = ref ((Array.length !childArray)) in ();
+        let size : int ref = ref ((Array.length (!childArray))) in ();
         for i = 0 to !size - 1 do
             let childCategoryInterface : CategoryInterface.categoryInterface ref = ref (((Obj.magic !childArray.(i)) :> CategoryInterface.categoryInterface)) in ();
             let childCategoryNode : Obj.t ref = ref ((Obj.repr ((new categoriesView (!childCategoryInterface))#toXmlNode ((Obj.magic document))))) in ();
-            ignore ((Obj.magic !node)#appendChild ((Obj.magic !childCategoryNode)))
+            ignore ((Obj.magic (!node))#appendChild ((Obj.magic !childCategoryNode)))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]

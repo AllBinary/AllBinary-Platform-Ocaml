@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-class adminEmailInfo ((subject : string), (textBody : string)) =
+class adminEmailInfo ((subject_arg : string), (textBody_arg : string)) =
   object (self)
-    inherit BasicEmailInfo.basicEmailInfo (subject, textBody)
+    inherit BasicEmailInfo.basicEmailInfo (subject_arg, textBody_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -38,8 +38,8 @@ class adminEmailInfo ((subject : string), (textBody : string)) =
     method init () : unit =
         begin
         let adminConfigurationInterface : AdminConfigurationInterface.adminConfigurationInterface ref = ref (((Obj.magic (new AdminConfiguration.adminConfiguration ())) :> AdminConfigurationInterface.adminConfigurationInterface)) in ();
-        let contextConfigurationInterface : ContextConfigurationInterface.contextConfigurationInterface ref = ref (((!adminConfigurationInterface#getContextConfigurationInterface ()) :> ContextConfigurationInterface.contextConfigurationInterface)) in ();
-        let emailServerConfigurationInterface : EmailServerConfigurationInterface.emailServerConfigurationInterface ref = ref (((!contextConfigurationInterface#getEmailServerConfigurationInterface ()) :> EmailServerConfigurationInterface.emailServerConfigurationInterface)) in ();
+        let contextConfigurationInterface : ContextConfigurationInterface.contextConfigurationInterface ref = ref ((((!adminConfigurationInterface)#getContextConfigurationInterface ()) :> ContextConfigurationInterface.contextConfigurationInterface)) in ();
+        let emailServerConfigurationInterface : EmailServerConfigurationInterface.emailServerConfigurationInterface ref = ref ((((!contextConfigurationInterface)#getEmailServerConfigurationInterface ()) :> EmailServerConfigurationInterface.emailServerConfigurationInterface)) in ();
         ignore (self#setEmailServerConfigurationInterface (!emailServerConfigurationInterface))
         end [@@warning "-7"]
 
@@ -50,7 +50,7 @@ class adminEmailInfo ((subject : string), (textBody : string)) =
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end;
         (self#init ())
       end

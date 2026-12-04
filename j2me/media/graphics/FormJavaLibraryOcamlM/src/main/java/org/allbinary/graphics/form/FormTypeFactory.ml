@@ -43,7 +43,7 @@ class formTypeFactory () =
         begin
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let formType : FormType.formType ref = ref (((Obj.magic 0) :> FormType.formType)) in ();
-        if (!displayInfo#isPortrait ()) then begin
+        if ((!displayInfo)#isPortrait ()) then begin
             formType := vERTICAL_CENTER_FORM
         end else begin
             formType := hORIZONTAL_FORM

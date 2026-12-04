@@ -77,7 +77,7 @@ class directoryDataModel (file) =
         for index = 0 to !size - 1 do
             nextFile := Obj.repr ((Obj.magic (fileBasicArrayList#get (index))));
             fileNode := Obj.repr (((new FileDomDataModel.fileDomDataModel ((Obj.magic !nextFile)))#toXmlNode ((Obj.magic document))));
-            ignore ((Obj.magic !dirNode)#appendChild ((Obj.magic !fileNode)))
+            ignore ((Obj.magic (!dirNode))#appendChild ((Obj.magic !fileNode)))
         done;
         (Obj.magic ((Obj.magic !dirNode)))
         end [@@warning "-20"]

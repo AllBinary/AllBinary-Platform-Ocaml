@@ -23,6 +23,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringValidationUtil *)
 (* import org.allbinary.string.CommonPhoneStrings *)
 
+let jskip_money : bool ref = ref false
 class money () =
   object (self)
     val mutable units : int = (Obj.magic 0)
@@ -75,12 +76,12 @@ class money () =
 
     method multiply ((multiplier : float)) : unit =
         begin
-        units <- (Obj.obj (java_new "Long" (Obj.repr ((java_int_value (Obj.repr (units * multiplier)))))))
+        units <- (Obj.obj (java_new "Long" (Obj.repr ((int_of_float ((float_of_int (units)) *. multiplier))))))
         end
 
     method multiply_j1_Float ((multiplier : float)) : unit =
         begin
-        units <- (Obj.obj (java_new "Long" (Obj.repr ((java_int_value (Obj.repr (units * multiplier)))))))
+        units <- (Obj.obj (java_new "Long" (Obj.repr ((int_of_float ((float_of_int (units)) *. multiplier))))))
         end
     
 
@@ -96,14 +97,14 @@ class money () =
         if ((String.compare currency (dEFAULT_CURRENCY)) == 0) then begin
             let dollar : int ref = ref ((units / 100)) in ();
             let cents : int ref = ref ((units - ((!dollar * 100)))) in ();
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!dollar))))))));
-            ignore (!stringBuffer#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
+            ignore ((!stringBuffer)#append ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (!dollar)))))));
+            ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
             if (!cents < 10) then begin
-                ignore (!stringBuffer#append ((CommonPhoneStrings.getInstance ())#zERO))
+                ignore ((!stringBuffer)#append ((CommonPhoneStrings.getInstance ())#zERO))
             end;
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!cents))))))))
+            ignore ((!stringBuffer)#append ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (!cents)))))))
         end;
-        (java_string_of (Obj.repr !stringBuffer))
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
     
 
@@ -112,8 +113,8 @@ class money () =
         let localUnit : int ref = ref (0) in ();
         let index : int ref = ref ((java_string_index_of usDollarStr (Obj.repr ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP)))) in ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        let dollarStr : string ref = ref (!stringUtil#eMPTY_STRING) in ();
-        let centsStr : string ref = ref (!stringUtil#eMPTY_STRING) in ();
+        let dollarStr : string ref = ref ((!stringUtil)#eMPTY_STRING) in ();
+        let centsStr : string ref = ref ((!stringUtil)#eMPTY_STRING) in ();
         if (!index < 1) then begin
             dollarStr := (Obj.obj (java_new "String" (Obj.repr (usDollarStr))));
             centsStr := "00"
@@ -121,8 +122,8 @@ class money () =
             dollarStr := (Obj.obj (java_new "String" (Obj.repr ((String.sub usDollarStr (0) ((!index) - (0)))))));
             centsStr := (Obj.obj (java_new "String" (Obj.repr ((String.sub usDollarStr ((!index + 1)) (String.length usDollarStr - ((!index + 1))))))))
         end;
-        localUnit := (java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (((java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!dollarStr)))))) * 100)))))));
-        localUnit := (!localUnit + (java_int_value (Obj.repr (Obj.obj (java_new "Long" (Obj.repr (!centsStr)))))));
+        localUnit := (Obj.obj (java_new "Long" (Obj.repr (((Obj.obj (java_new "Long" (Obj.repr (!dollarStr)))) * 100)))));
+        localUnit := (!localUnit + (Obj.obj (java_new "Long" (Obj.repr (!centsStr)))));
         !localUnit
         end
     
@@ -146,13 +147,30 @@ class money () =
 
     initializer
       begin
+        let jskip = !jskip_money in jskip_money := false;
         ();
         dEFAULT_CURRENCY <- "USD";
         ();
+        if not jskip then begin ();
         units <- (Obj.obj (java_new "Long" (Obj.repr (0))))
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_money_1_Money (jself : Obj.t) (money) : unit =
+  let self : money = Obj.magic jself in
+        self#set_units ((Obj.obj (java_new "Long" (Obj.repr ((money#getUnits ()))))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_money_1_String (jself : Obj.t) ((usDollarStr : string)) : unit =
+  let self : money = Obj.magic jself in
+        if ((usDollarStr <> (Obj.magic 0)) && ((StringValidationUtil.getInstance ())#isNumber (usDollarStr))) then begin
+            self#set_units ((Obj.obj (java_new "Long" (Obj.repr ((self#convertUsdToUnits (usDollarStr)))))))
+        end;
+  ignore self [@@warning "-26-27-32"]
+let jinit_money_1_long (jself : Obj.t) ((units_arg : int)) : unit =
+  let self : money = Obj.magic jself in
+        self#set_units ((Obj.obj (java_new "Long" (Obj.repr (units_arg)))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "Money" (fun arguments -> Obj.repr (new money (Obj.obj arguments)))
 let new_money_1_Money (money) =
   let self = new money () in

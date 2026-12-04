@@ -27,7 +27,8 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonSeps *)
 
-class abeHttpRequestInfo ((hashMap : java_hash_map)) =
+let jskip_abeHttpRequestInfo : bool ref = ref false
+class abeHttpRequestInfo () =
   object
     val mutable nAME : string = ""
     method nAME = nAME
@@ -63,12 +64,12 @@ class abeHttpRequestInfo ((hashMap : java_hash_map)) =
     method toHashMap () : java_hash_map =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!hashMap#put (abeHttpRequestInfoData#hTTP_USER_AGENT, httpUserAgent));
-        ignore (!hashMap#put (abeHttpRequestInfoData#rEMOTE_ADDRESS, remoteAddress));
-        ignore (!hashMap#put (abeHttpRequestInfoData#rEMOTE_HOST, remoteHost));
-        ignore (!hashMap#put (abeHttpRequestInfoData#rEMOTE_HOST_BY_ADDRESS, remoteHostByAddr));
-        ignore (!hashMap#put (abeHttpRequestInfoData#rEMOTE_PORT, remotePort));
-        ignore (!hashMap#put (abeHttpRequestInfoData#rEQUEST_FILE_PATH, requestedFilePath));
+        ignore ((!hashMap)#put (abeHttpRequestInfoData#hTTP_USER_AGENT, httpUserAgent));
+        ignore ((!hashMap)#put (abeHttpRequestInfoData#rEMOTE_ADDRESS, remoteAddress));
+        ignore ((!hashMap)#put (abeHttpRequestInfoData#rEMOTE_HOST, remoteHost));
+        ignore ((!hashMap)#put (abeHttpRequestInfoData#rEMOTE_HOST_BY_ADDRESS, remoteHostByAddr));
+        ignore ((!hashMap)#put (abeHttpRequestInfoData#rEMOTE_PORT, remotePort));
+        ignore ((!hashMap)#put (abeHttpRequestInfoData#rEQUEST_FILE_PATH, requestedFilePath));
         (!hashMap :> java_hash_map)
         end
     
@@ -76,12 +77,12 @@ class abeHttpRequestInfo ((hashMap : java_hash_map)) =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!vector#add (httpUserAgent));
-        ignore (!vector#add (remoteAddress));
-        ignore (!vector#add (remoteHost));
-        ignore (!vector#add (remoteHostByAddr));
-        ignore (!vector#add (remotePort));
-        ignore (!vector#add (requestedFilePath));
+        ignore ((!vector)#add (httpUserAgent));
+        ignore ((!vector)#add (remoteAddress));
+        ignore ((!vector)#add (remoteHost));
+        ignore ((!vector)#add (remoteHostByAddr));
+        ignore ((!vector)#add (remotePort));
+        ignore ((!vector)#add (requestedFilePath));
         (Obj.magic (!vector))
         end
     
@@ -93,6 +94,7 @@ class abeHttpRequestInfo ((hashMap : java_hash_map)) =
 
     initializer
       begin
+        let jskip = !jskip_abeHttpRequestInfo in jskip_abeHttpRequestInfo := false;
         nAME <- "AbeHttpRequestInfo";
         abeHttpRequestInfoData <- ((AbeHttpRequestInfoData.getInstance ()) :> AbeHttpRequestInfoData.abeHttpRequestInfoData);
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
@@ -103,16 +105,67 @@ class abeHttpRequestInfo ((hashMap : java_hash_map)) =
         ();
         ();
         ();
-        let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        httpUserAgent <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get (abeHttpRequestInfoData#hTTP_USER_AGENT)))));
-        remoteAddress <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get (abeHttpRequestInfoData#rEMOTE_ADDRESS)))));
-        remoteHost <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get (abeHttpRequestInfoData#rEMOTE_HOST)))));
-        remoteHostByAddr <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get (abeHttpRequestInfoData#rEMOTE_HOST_BY_ADDRESS)))));
-        remotePort <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get (abeHttpRequestInfoData#rEMOTE_PORT)))));
-        requestedFilePath <- (!stringUtil#getNonNull ((Obj.magic (hashMap#get (abeHttpRequestInfoData#rEQUEST_FILE_PATH)))))
+        if not jskip then begin ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_abeHttpRequestInfo_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
+  let self : abeHttpRequestInfo = Obj.magic jself in
+        let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
+        self#set_httpUserAgent (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#hTTP_USER_AGENT))))));
+        self#set_remoteAddress (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEMOTE_ADDRESS))))));
+        self#set_remoteHost (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEMOTE_HOST))))));
+        self#set_remoteHostByAddr (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEMOTE_HOST_BY_ADDRESS))))));
+        self#set_remotePort (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEMOTE_PORT))))));
+        self#set_requestedFilePath (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEQUEST_FILE_PATH))))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_abeHttpRequestInfo_1_HttpServletRequest (jself : Obj.t) (httpServletRequest) : unit =
+  let self : abeHttpRequestInfo = Obj.magic jself in
+        let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
+        self#set_httpUserAgent ((!stringUtil)#eMPTY_STRING);
+        let enumuration : java_enumeration ref = ref (((httpServletRequest#getHeaderNames ()) :> java_enumeration)) in ();
+        while ((!enumuration)#hasMoreElements ()) do
+            let key : string ref = ref ((Obj.magic ((!enumuration)#nextElement ()))) in ();
+            let value : string ref = ref ((httpServletRequest#getHeader (!key))) in ();
+            if ((java_string_index_of (!key) (Obj.repr ("user"))) >= 0) then begin
+                self#set_httpUserAgent (((("key: " ^ !key) ^ " value: ") ^ !value))
+            end
+        done;
+        self#set_remoteHostByAddr ((!stringUtil)#eMPTY_STRING);
+        self#set_remoteAddress ((httpServletRequest#getRemoteAddr ()));
+        self#set_remoteHost ((httpServletRequest#getRemoteHost ()));
+        self#set_requestedFilePath ((httpServletRequest#getServletPath ()));
+        self#set_remotePort ((string_of_int ((httpServletRequest#getRemotePort ()))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "AbeHttpRequestInfo" (fun arguments -> Obj.repr (new abeHttpRequestInfo (Obj.obj arguments)))
+let new_abeHttpRequestInfo_1_HashMap ((hashMap : java_hash_map)) =
+  let self = new abeHttpRequestInfo () in
+        let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
+        self#set_httpUserAgent (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#hTTP_USER_AGENT))))));
+        self#set_remoteAddress (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEMOTE_ADDRESS))))));
+        self#set_remoteHost (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEMOTE_HOST))))));
+        self#set_remoteHostByAddr (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEMOTE_HOST_BY_ADDRESS))))));
+        self#set_remotePort (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEMOTE_PORT))))));
+        self#set_requestedFilePath (((!stringUtil)#getNonNull ((Obj.magic (hashMap#get (self#abeHttpRequestInfoData#rEQUEST_FILE_PATH))))));
+  self [@@warning "-26-27"]
+let new_abeHttpRequestInfo_1_HttpServletRequest (httpServletRequest) =
+  let self = new abeHttpRequestInfo () in
+        let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
+        self#set_httpUserAgent ((!stringUtil)#eMPTY_STRING);
+        let enumuration : java_enumeration ref = ref (((httpServletRequest#getHeaderNames ()) :> java_enumeration)) in ();
+        while ((!enumuration)#hasMoreElements ()) do
+            let key : string ref = ref ((Obj.magic ((!enumuration)#nextElement ()))) in ();
+            let value : string ref = ref ((httpServletRequest#getHeader (!key))) in ();
+            if ((java_string_index_of (!key) (Obj.repr ("user"))) >= 0) then begin
+                self#set_httpUserAgent (((("key: " ^ !key) ^ " value: ") ^ !value))
+            end
+        done;
+        self#set_remoteHostByAddr ((!stringUtil)#eMPTY_STRING);
+        self#set_remoteAddress ((httpServletRequest#getRemoteAddr ()));
+        self#set_remoteHost ((httpServletRequest#getRemoteHost ()));
+        self#set_requestedFilePath ((httpServletRequest#getServletPath ()));
+        self#set_remotePort ((string_of_int ((httpServletRequest#getRemotePort ()))));
+  self [@@warning "-26-27"]
 
 

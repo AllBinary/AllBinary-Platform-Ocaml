@@ -16,7 +16,9 @@
 (* package org.allbinary.business.init *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
+let jskip_initException : bool ref = ref false
 class initException () =
   object
     inherit java_throwable (Obj.repr ())
@@ -25,11 +27,17 @@ class initException () =
 
     initializer
       begin
+        let jskip = !jskip_initException in jskip_initException := false;
         ();
+        if not jskip then begin ();
         ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_initException_1 (jself : Obj.t) ((msg : string)) : unit =
+  let self : initException = Obj.magic jself in
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "InitException" (fun arguments -> Obj.repr (new initException (Obj.obj arguments)))
 
 

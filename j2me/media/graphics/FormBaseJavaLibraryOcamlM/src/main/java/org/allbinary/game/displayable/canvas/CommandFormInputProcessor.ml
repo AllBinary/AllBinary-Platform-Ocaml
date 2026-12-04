@@ -40,9 +40,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.TimeDelayHelper *)
 (* import org.allbinary.util.BasicArrayList *)
 
-class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayList), (playerInputId : int), (gameCanvas : MyCanvas.myCanvas), (form_arg : ScrollSelectionForm.scrollSelectionForm)) =
+class commandFormInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (playerInputId_arg : int), (gameCanvas : MyCanvas.myCanvas), (form_arg : ScrollSelectionForm.scrollSelectionForm)) =
   object (self)
-    inherit BasicMenuInputProcessor.basicMenuInputProcessor (gameKeyEventList, playerInputId, gameCanvas)
+    inherit BasicMenuInputProcessor.basicMenuInputProcessor (gameKeyEventList_arg, playerInputId_arg, gameCanvas)
     val mutable mOTION_GESTURE_SOURCE_ID : int = 0
     method mOTION_GESTURE_SOURCE_ID = mOTION_GESTURE_SOURCE_ID
     method set_mOTION_GESTURE_SOURCE_ID value' = mOTION_GESTURE_SOURCE_ID <- value'
@@ -96,11 +96,11 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
         try
         begin
         let commandCurrentSelectionForm : CommandCurrentSelectionForm.commandCurrentSelectionForm ref = ref (((Obj.magic form) :> CommandCurrentSelectionForm.commandCurrentSelectionForm)) in ();
-        let command : Obj.t ref = ref ((Obj.repr (!commandCurrentSelectionForm#getSelectedCommand ()))) in ();
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (Obj.magic !command))), (Obj.magic self), pROCESS_COMMAND));
+        let command : Obj.t ref = ref ((Obj.repr ((!commandCurrentSelectionForm)#getSelectedCommand ()))) in ();
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (Obj.magic (!command)))), (Obj.magic self), pROCESS_COMMAND));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let openGLFeatureFactory : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
-        if (((SWTUtil.get_isSWT ()) && (!features#isFeature (!openGLFeatureFactory#oPENGL))) && ((Obj.repr (Obj.magic !command)) != (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_COMMAND))) then begin
+        if (((SWTUtil.get_isSWT ()) && ((!features)#isFeature ((!openGLFeatureFactory)#oPENGL))) && ((Obj.repr (Obj.magic !command)) != (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_COMMAND))) then begin
             ignore ((Obj.obj (java_new "CommandRunnable" (Obj.repr ((Obj.magic self), (Obj.magic !command)))))#run ())
         end else begin
             ignore ((PrimaryThreadPool.getInstance ())#runTask ((Obj.obj (java_new "CommandRunnable" (Obj.repr ((Obj.magic self), (Obj.magic !command)))))))
@@ -120,13 +120,13 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
         (try
             let motionInputsIndex : int ref = ref ((self#processMotionInputs ())) in ();
             let list : BasicArrayList.basicArrayList ref = ref (((self#getGameKeyEventList ()) :> BasicArrayList.basicArrayList)) in ();
-            let size : int ref = ref ((!list#size ())) in ();
+            let size : int ref = ref (((!list)#size ())) in ();
             let key : int ref = ref (0) in ();
             let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
             (try for index = 0 to !size - 1 do
-                gameKeyEvent := (Obj.magic !list#objectArray.(index));
-                key := (!gameKeyEvent#getKey ());
-                if ((!gameKeyEvent#getSourceId ()) <> mOTION_GESTURE_SOURCE_ID) then begin
+                gameKeyEvent := (Obj.magic (!list)#objectArray.(index));
+                key := ((!gameKeyEvent)#getKey ());
+                if (((!gameKeyEvent)#getSourceId ()) <> mOTION_GESTURE_SOURCE_ID) then begin
                     if ((self#processInput (!key)) = 1) then begin
                         raise Java_break
                     end
@@ -138,7 +138,7 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
             end else begin
                 raise (Java_return (Obj.repr ((- 1))))
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#gameInputStrings)#pROCESS_INPUT, e));
             (- 1)
         end)
@@ -163,7 +163,7 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
         begin
         let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
         let motionGestureInput : MotionGestureInput.motionGestureInput ref = ref ((((Obj.magic motionGestureEvent)#getMotionGesture ()) :> MotionGestureInput.motionGestureInput)) in ();
-        if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic !touchMotionGestureFactory))#rELEASED)) then begin
+        if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic (!touchMotionGestureFactory)))#rELEASED)) then begin
             let point : GPoint.gPoint ref = ref ((((Obj.magic motionGestureEvent)#getCurrentPoint ()) :> GPoint.gPoint)) in ();
             if (form#isInForm (!point)) then begin
                 let index : int ref = ref ((form#getSelectedIndexForPoint (!point))) in ();
@@ -189,7 +189,7 @@ class commandFormInputProcessor ((gameKeyEventList : BasicArrayList.basicArrayLi
                 ignore (doubleClickTimeHelper#setStartTimeTNT ())
             end;
             hasPressed <- false
-        end else if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic !touchMotionGestureFactory))#pRESSED)) then begin
+        end else if ((Obj.repr !motionGestureInput) == (Obj.repr (Obj.magic (Obj.magic (!touchMotionGestureFactory)))#pRESSED)) then begin
             doubleClickTimeHelper#set_delay (0);
             hasPressed <- true
         end

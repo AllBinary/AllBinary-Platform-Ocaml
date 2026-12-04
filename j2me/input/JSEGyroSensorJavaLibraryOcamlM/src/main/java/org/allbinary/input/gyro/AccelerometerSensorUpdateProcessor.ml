@@ -32,11 +32,11 @@ class accelerometerSensorUpdateProcessor () =
     method process () : unit =
         begin
         let sensorFeatureFactory : SensorFeatureFactory.sensorFeatureFactory ref = ref (((SensorFeatureFactory.getInstance ()) :> SensorFeatureFactory.sensorFeatureFactory)) in ();
-        if ((Features.getInstance ())#isFeature (!sensorFeatureFactory#oRIENTATION_SENSORS)) then begin
+        if ((Features.getInstance ())#isFeature ((!sensorFeatureFactory)#oRIENTATION_SENSORS)) then begin
             ignore ((Obj.magic (java_call_static "AccelerometerSensorFactory.getInstance" (Obj.repr ())))#setCompleteMotionGestureInputEventListener ((new SingleKeyPressGameKeyFromMotionGestureEventListener.singleKeyPressGameKeyFromMotionGestureEventListener ())))
-        end else if ((Features.getInstance ())#isFeature (!sensorFeatureFactory#sIMULATED_ORIENTATION_SENSORS)) then begin
+        end else if ((Features.getInstance ())#isFeature ((!sensorFeatureFactory)#sIMULATED_ORIENTATION_SENSORS)) then begin
             ignore ((Obj.magic (java_call_static "AccelerometerSensorFactory.getInstance" (Obj.repr ())))#setCompleteMotionGestureInputEventListener ((new SingleKeyPressGameKeyFromMotionGestureEventListener.singleKeyPressGameKeyFromMotionGestureEventListener ())))
-        end else if ((Features.getInstance ())#isFeature (!sensorFeatureFactory#nO_ORIENTATION)) then begin
+        end else if ((Features.getInstance ())#isFeature ((!sensorFeatureFactory)#nO_ORIENTATION)) then begin
             ignore ((Obj.magic (java_call_static "AccelerometerSensorFactory.getInstance" (Obj.repr ())))#setCompleteMotionGestureInputEventListener ((Obj.magic (java_call_static "NoCompleteMotionGestureInputEventListener.getInstance" (Obj.repr ())))))
         end else begin
             raise (Failure ("Sensor Feature Not Set"))

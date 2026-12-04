@@ -50,12 +50,12 @@ class idGeneratorEntity () =
     method get ((name : string)) : int =
         begin
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!keysAndValues#put (nAME, name));
+        ignore ((!keysAndValues)#put (nAME, name));
         let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
-        if ((((Obj.magic (!hashMap#get (nAME))))#compareTo (name)) != 0) then begin
+        if ((((Obj.magic ((!hashMap)#get (nAME))))#compareTo (name)) != 0) then begin
             raise (Failure ("results do not match"))
         end;
-        let value : string ref = ref ((Obj.magic (!hashMap#get (vALUE)))) in ();
+        let value : string ref = ref ((Obj.magic ((!hashMap)#get (vALUE)))) in ();
         (int_of_string (!value))
         end [@@warning "-7"]
     
@@ -66,7 +66,7 @@ class idGeneratorEntity () =
         (try
             ignore (super#insert ((Obj.magic values)));
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), iNSERT))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), iNSERT, e))
         end)
         end [@@warning "-7-20"]
@@ -77,7 +77,7 @@ class idGeneratorEntity () =
         (try
             ignore (super#deleteWhere_j2 (nAME, value));
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), (self#commonStrings)#delete))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#delete, e))
         end)
         end [@@warning "-7"]
@@ -86,8 +86,8 @@ class idGeneratorEntity () =
     method update_j2 ((name : string), (value : int)) : unit =
         begin
         let map : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!map#put (nAME, name));
-        ignore (!map#put (vALUE, (string_of_int value)));
+        ignore ((!map)#put (nAME, name));
+        ignore ((!map)#put (vALUE, (string_of_int value)));
         (self#update_j1 (!map))
         end [@@warning "-7"]
     

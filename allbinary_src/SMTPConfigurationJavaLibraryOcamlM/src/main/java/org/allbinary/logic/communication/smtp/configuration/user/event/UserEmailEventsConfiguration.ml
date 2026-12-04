@@ -87,6 +87,10 @@ class userEmailEventsConfiguration () =
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_userEmailEventsConfiguration_1 (jself : Obj.t) ((_hashMap : java_hash_map)) : unit =
+  let self : userEmailEventsConfiguration = Obj.magic jself in
+        (self#init ());
+  ignore self [@@warning "-26-27"]
 let () = java_register_constructor "UserEmailEventsConfiguration" (fun arguments -> Obj.repr (new userEmailEventsConfiguration (Obj.obj arguments)))
 let rec new_userEmailEventsConfiguration_1 ((_hashMap : java_hash_map)) =
   let self = new userEmailEventsConfiguration () in

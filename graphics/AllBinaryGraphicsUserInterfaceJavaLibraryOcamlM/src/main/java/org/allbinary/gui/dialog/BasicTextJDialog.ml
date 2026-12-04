@@ -29,6 +29,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.swing.JLabel *)
 (* import javax.swing.WindowConstants *)
 
+let jskip_basicTextJDialog : bool ref = ref false
 class basicTextJDialog ((text : string)) =
   object (self)
     inherit JDialog.jDialog ()
@@ -77,8 +78,8 @@ class basicTextJDialog ((text : string)) =
         ignore ((Obj.magic textJLabel)#setText ("No Text Set"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((self#getContentPane ()))))) in ();
         ignore ((self#getContentPane ())#setLayout ((Obj.magic !layout)));
-        ignore ((Obj.magic !layout)#setHorizontalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addGroup (((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addGap (80, 80, 80))#addComponent ((Obj.magic jButton1)))))#addGroup (((((Obj.magic !layout)#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic textJLabel), (GroupLayout.get_dEFAULT_SIZE ()), 184, 32767))))))#addContainerGap ())))));
-        ignore ((Obj.magic !layout)#setVerticalGroup ((((Obj.magic !layout)#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((Obj.magic !layout)#createSequentialGroup ())#addGap (20, 20, 20))#addComponent ((Obj.magic textJLabel), (GroupLayout.get_pREFERRED_SIZE ()), 20, (GroupLayout.get_pREFERRED_SIZE ())))#addGap (30, 30, 30))#addComponent ((Obj.magic jButton1)))))));
+        ignore ((Obj.magic (!layout))#setHorizontalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!layout))#createSequentialGroup ())#addGroup (((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!layout))#createSequentialGroup ())#addGap (80, 80, 80))#addComponent ((Obj.magic jButton1)))))#addGroup (((((Obj.magic (!layout))#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic textJLabel), (GroupLayout.get_dEFAULT_SIZE ()), 184, 32767))))))#addContainerGap ())))));
+        ignore ((Obj.magic (!layout))#setVerticalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((Obj.magic (!layout))#createSequentialGroup ())#addGap (20, 20, 20))#addComponent ((Obj.magic textJLabel), (GroupLayout.get_pREFERRED_SIZE ()), 20, (GroupLayout.get_pREFERRED_SIZE ())))#addGap (30, 30, 30))#addComponent ((Obj.magic jButton1)))))));
         ignore (self#pack ())
         end [@@warning "-7"]
     
@@ -93,16 +94,33 @@ class basicTextJDialog ((text : string)) =
 
     initializer
       begin
+        let jskip = !jskip_basicTextJDialog in jskip_basicTextJDialog := false;
         closeListenerInterface <- ((Obj.magic 0) :> CloseJDialogListenerInterface.closeJDialogListenerInterface);
         jButton1 <- (Obj.repr (Obj.magic 0));
         textJLabel <- (Obj.repr (Obj.magic 0));
         ();
+        if not jskip then begin ();
         (self#initComponents ());
         ignore ((Obj.magic textJLabel)#setText (text))
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_basicTextJDialog_3 (jself : Obj.t) (parent, (modal : bool), (text : string)) : unit =
+  let self : basicTextJDialog = Obj.magic jself in
+        (* super(...) is the inherit clause *) ();
+        (self#initComponents ());
+        (self#setText (text));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "BasicTextJDialog" (fun arguments -> Obj.repr (new basicTextJDialog (Obj.obj arguments)))
+let new_basicTextJDialog_3 (parent, (modal : bool), (text : string)) =
+  jskip_basicTextJDialog := true;
+  let self = new basicTextJDialog ((Obj.magic text)) in
+        (* super(...) is the inherit clause *) ();
+        (self#initComponents ());
+        (self#setText (text));
+  self [@@warning "-26-27"]
+let () = java_register_constructor "BasicTextJDialog:3" (fun arguments -> Obj.repr (new_basicTextJDialog_3 (Obj.obj arguments)))
 
 let main ((_args : string array)) : unit =
         begin
@@ -112,7 +130,7 @@ let main ((_args : string array)) : unit =
 
             method run () : unit =
                 begin
-                ignore ((new basicTextJDialog ((new JFrame.jFrame ()), true, "Test"))#setVisible (true))
+                ignore ((new_basicTextJDialog_3 ((new JFrame.jFrame ()), true, "Test"))#setVisible (true))
                 end
         end)))
         end

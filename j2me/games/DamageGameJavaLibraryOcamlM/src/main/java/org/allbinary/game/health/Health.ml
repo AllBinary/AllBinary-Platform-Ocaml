@@ -78,11 +78,11 @@ class health ((maxHealth_arg : int)) =
         begin
         if (ahealth < 0) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("******* Trying to heal when damaging. Damage: "));
-            ignore (!stringBuffer#appendint (ahealth));
-            ignore (!stringBuffer#append ((CommonSeps.getInstance ())#sPACE));
-            ignore (!stringBuffer#append ((java_string_of (Obj.repr self))));
-            ignore (ForcedLogUtil.log ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self)));
+            ignore ((!stringBuffer)#append ("******* Trying to heal when damaging. Damage: "));
+            ignore ((!stringBuffer)#appendint (ahealth));
+            ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
+            ignore ((!stringBuffer)#append ((java_string_of (Obj.repr self))));
+            ignore (ForcedLogUtil.log ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self)));
             raise (Java_return (Obj.repr (())))
         end;
         let health_arg : int ref = ref (((self#getHealth ()) - ahealth)) in ();
@@ -146,11 +146,11 @@ class health ((maxHealth_arg : int)) =
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (hEALTH_LABEL));
-        ignore (!stringBuffer#appendint (health));
-        ignore (!stringBuffer#append (mAX_HEALTH_LABEL));
-        ignore (!stringBuffer#appendint (maxHealth));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append (hEALTH_LABEL));
+        ignore ((!stringBuffer)#appendint (health));
+        ignore ((!stringBuffer)#append (mAX_HEALTH_LABEL));
+        ignore ((!stringBuffer)#appendint (maxHealth));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end
 
     initializer

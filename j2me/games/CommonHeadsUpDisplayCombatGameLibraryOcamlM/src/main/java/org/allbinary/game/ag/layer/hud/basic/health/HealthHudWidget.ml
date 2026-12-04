@@ -29,9 +29,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.time.NoTimeDelayHelper *)
 (* import org.allbinary.time.TimeDelayHelper *)
 
-class healthHudWidget ((animationInterface_arg : Animation.animation), (healthInterface_arg : Health.health), (location : int), (direction : int)) =
+class healthHudWidget ((animationInterface_arg : Animation.animation), (healthInterface_arg : Health.health), (location_arg : int), (direction_arg : int)) =
   object (self)
-    inherit BasicHud.basicHud (location, direction, 2, (BasicColorFactory.getInstance ())#wHITE) as super
+    inherit BasicHud.basicHud (location_arg, direction_arg, 2, (BasicColorFactory.getInstance ())#wHITE) as super
     val mutable healthScale : int = 0
     method healthScale = healthScale
     method set_healthScale value' = healthScale <- value'

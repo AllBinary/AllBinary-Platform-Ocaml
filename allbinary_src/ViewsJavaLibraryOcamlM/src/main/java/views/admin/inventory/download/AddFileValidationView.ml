@@ -51,9 +51,9 @@ let () = java_register_static "AddFileValidationView.get_aDDPRODUCT" (fun _ -> O
 let aDDANOTHERDOWNLOADABLE : string = "Add Another"
 let get_aDDANOTHERDOWNLOADABLE () = aDDANOTHERDOWNLOADABLE
 let () = java_register_static "AddFileValidationView.get_aDDANOTHERDOWNLOADABLE" (fun _ -> Obj.repr (get_aDDANOTHERDOWNLOADABLE ()))
-class addFileValidationView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit DownloadableInventoryItemView.downloadableInventoryItemView (transformInfoInterface) as super
+    inherit DownloadableInventoryItemView.downloadableInventoryItemView (transformInfoInterface_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -68,7 +68,7 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
         begin
         (try
             let command : string ref = ref ((Obj.magic ((self#getRequestHashMap ())#get ((GLOBALS2.get_aDMINCOMMAND ()))))) in ();
-            if (((StringValidationUtil.getInstance ())#isEmpty (!command)) || ((((String.compare !command (aDDPRODUCT)) != 0) && ((String.compare !command (aDDANOTHERDOWNLOADABLE)) != 0)))) then begin
+            if (((StringValidationUtil.getInstance ())#isEmpty (!command)) || ((((String.compare (!command) (aDDPRODUCT)) != 0) && ((String.compare (!command) (aDDANOTHERDOWNLOADABLE)) != 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF (("Invalid AdminCommand=" ^ !command), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -76,8 +76,8 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
             end;
             (try
                 let inventoryEntity : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
-                (self#set_itemInterface) ((!inventoryEntity#getItem ((self#id))))
-            with e -> begin
+                (self#set_itemInterface) (Obj.magic (((!inventoryEntity)#getItem ((self#id)))))
+            with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#put ("Existing Item With MoneyException", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
                 end
@@ -95,9 +95,9 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
                 raise (Java_return (Obj.repr (false)))
             end;
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-            let fullCategory : string ref = ref ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((URLGLOBALS.getWebappPath ())))#append ((!storeFrontInterface#getCurrentHostNamePath ())))#append (((self#itemInterface)#getCategory ())))))) in ();
+            let fullCategory : string ref = ref ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((URLGLOBALS.getWebappPath ())))#append (((!storeFrontInterface)#getCurrentHostNamePath ())))#append (((self#itemInterface)#getCategory ())))))) in ();
             let categoryFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!fullCategory)))))) in ();
-            if (not ((Obj.magic !categoryFile)#isDirectory ())) then begin
+            if (not ((Obj.magic (!categoryFile))#isDirectory ())) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF (("Category Does Not Exist: " ^ !fullCategory), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -106,8 +106,8 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
             let downloadableFileObject : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((DownloadItemData.get_fILE ()))))) in ();
             if ((HttpFileUploadUtil.getInstance ())#isValid (!downloadableFileObject)) then begin
                 let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !downloadableFileObject))) in ();
-                let fileName : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
-                let size : int ref = ref (((Obj.magic !fileItem)#getSize ())) in ();
+                let fileName : string ref = ref (((Obj.magic (!fileItem))#getName ())) in ();
+                let size : int ref = ref (((Obj.magic (!fileItem))#getSize ())) in ();
                 ignore (HttpFileUploadUtil.log_j1_FileItem ((Obj.magic !fileItem)));
                 if ((Obj.repr (self#isValid_j2 (!fileName, !size))) == (Obj.repr false)) then begin
                     raise (Java_return (Obj.repr (false)))
@@ -121,8 +121,8 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
             let licenseFileObject : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((DownloadItemData.get_lICENSE_FILE ()))))) in ();
             if ((HttpFileUploadUtil.getInstance ())#isValid (!licenseFileObject)) then begin
                 let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !licenseFileObject))) in ();
-                let fileName : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
-                let size : int ref = ref (((Obj.magic !fileItem)#getSize ())) in ();
+                let fileName : string ref = ref (((Obj.magic (!fileItem))#getName ())) in ();
+                let size : int ref = ref (((Obj.magic (!fileItem))#getSize ())) in ();
                 ignore (HttpFileUploadUtil.log_j1_FileItem ((Obj.magic !fileItem)));
                 if ((Obj.repr (self#isValid_j2 (!fileName, !size))) == (Obj.repr false)) then begin
                     ()
@@ -135,8 +135,8 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
             let extraFilesObject : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((DownloadItemData.get_eXTRA_FILES ()))))) in ();
             if ((HttpFileUploadUtil.getInstance ())#isValid (!extraFilesObject)) then begin
                 let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !extraFilesObject))) in ();
-                let fileName : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
-                let size : int ref = ref (((Obj.magic !fileItem)#getSize ())) in ();
+                let fileName : string ref = ref (((Obj.magic (!fileItem))#getName ())) in ();
+                let size : int ref = ref (((Obj.magic (!fileItem))#getSize ())) in ();
                 ignore (HttpFileUploadUtil.log_j1_FileItem ((Obj.magic !fileItem)));
                 if ((Obj.repr (self#isValid_j2 (!fileName, !size))) == (Obj.repr false)) then begin
                     ()
@@ -148,29 +148,29 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
                 ignore ((self#getRequestHashMap ())#remove ((DownloadItemData.get_eXTRA_FILES ())))
             end;
             let hashMap : java_hash_map ref = ref (((self#getRequestHashMap ()) :> java_hash_map)) in ();
-            ignore (!hashMap#put (basicItemData#iD, ((self#itemInterface)#getId ())));
-            let licenseObject : Obj.t ref = ref ((Obj.repr (!hashMap#get ((DownloadItemData.get_lICENSE_FILE ()))))) in ();
+            ignore ((!hashMap)#put (basicItemData#iD, ((self#itemInterface)#getId ())));
+            let licenseObject : Obj.t ref = ref ((Obj.repr ((!hashMap)#get ((DownloadItemData.get_lICENSE_FILE ()))))) in ();
             if (!licenseObject != (Obj.magic 0)) then begin
-                ignore (!hashMap#put ((DownloadItemData.get_lICENSE_FILE ()), (((Obj.magic !licenseObject))#getName ())))
+                ignore ((!hashMap)#put ((DownloadItemData.get_lICENSE_FILE ()), (((Obj.magic !licenseObject))#getName ())))
             end else begin
-                ignore (!hashMap#put ((DownloadItemData.get_lICENSE_FILE ()), (StringUtil.getInstance ())#eMPTY_STRING))
+                ignore ((!hashMap)#put ((DownloadItemData.get_lICENSE_FILE ()), (StringUtil.getInstance ())#eMPTY_STRING))
             end;
-            let fileObject : Obj.t ref = ref ((Obj.repr (!hashMap#get ((DownloadItemData.get_fILE ()))))) in ();
+            let fileObject : Obj.t ref = ref ((Obj.repr ((!hashMap)#get ((DownloadItemData.get_fILE ()))))) in ();
             if (!fileObject != (Obj.magic 0)) then begin
-                ignore (!hashMap#put ((DownloadItemData.get_fILE ()), (((Obj.magic !fileObject))#getName ())))
+                ignore ((!hashMap)#put ((DownloadItemData.get_fILE ()), (((Obj.magic !fileObject))#getName ())))
             end else begin
-                ignore (!hashMap#put ((DownloadItemData.get_fILE ()), (StringUtil.getInstance ())#eMPTY_STRING))
+                ignore ((!hashMap)#put ((DownloadItemData.get_fILE ()), (StringUtil.getInstance ())#eMPTY_STRING))
             end;
-            (self#set_downloadableItem) ((new DownloadableItem.downloadableItem (!hashMap)));
+            (self#set_downloadableItem) (Obj.magic ((DownloadableItem.new_downloadableItem_1_HashMap (!hashMap))));
             let downloadableItemValidation : DownloadableItemValidation.downloadableItemValidation ref = ref (((new DownloadableItemValidation.downloadableItemValidation ((self#downloadableItem))) :> DownloadableItemValidation.downloadableItemValidation)) in ();
-            if ((Obj.repr (!downloadableItemValidation#isValid ())) == (Obj.repr false)) then begin
+            if ((Obj.repr ((!downloadableItemValidation)#isValid ())) == (Obj.repr false)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("DownloadableItem is not valid", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
             true
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Exception in validation", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
@@ -198,7 +198,7 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let command : string ref = ref ((Obj.magic ((self#getRequestHashMap ())#get ((GLOBALS2.get_aDMINCOMMAND ()))))) in ();
-            if (((StringValidationUtil.getInstance ())#isEmpty (!command)) || ((((String.compare !command (aDDPRODUCT)) != 0) && ((String.compare !command (aDDANOTHERDOWNLOADABLE)) != 0)))) then begin
+            if (((StringValidationUtil.getInstance ())#isEmpty (!command)) || ((((String.compare (!command) (aDDPRODUCT)) != 0) && ((String.compare (!command) (aDDANOTHERDOWNLOADABLE)) != 0)))) then begin
                 raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
             end;
             if ((self#itemInterface) == (Obj.magic 0)) then begin
@@ -209,37 +209,37 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
                 raise (Java_return (Obj.repr (!iTEM_NOT_FOUND)))
             end;
             let basicItemValidation : BasicItemValidation.basicItemValidation ref = ref (((new BasicItemValidation.basicItemValidation ((self#itemInterface))) :> BasicItemValidation.basicItemValidation)) in ();
-            if ((Obj.repr (!basicItemValidation#isValid ())) == (Obj.repr false)) then begin
-                ignore (!stringBuffer#append ((!basicItemValidation#validationInfo ())));
-                ignore (!stringBuffer#append ("<br/>"))
+            if ((Obj.repr ((!basicItemValidation)#isValid ())) == (Obj.repr false)) then begin
+                ignore ((!stringBuffer)#append (((!basicItemValidation)#validationInfo ())));
+                ignore ((!stringBuffer)#append ("<br/>"))
             end;
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-            let fullCategory : string ref = ref ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((URLGLOBALS.getWebappPath ())))#append ((!storeFrontInterface#getCurrentHostNamePath ())))#append (((self#itemInterface)#getCategory ())))))) in ();
+            let fullCategory : string ref = ref ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((URLGLOBALS.getWebappPath ())))#append (((!storeFrontInterface)#getCurrentHostNamePath ())))#append (((self#itemInterface)#getCategory ())))))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Category: " ^ !fullCategory), (Obj.magic self), "validationInfo()"))
             end;
             let categoryFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!fullCategory)))))) in ();
-            if (not ((Obj.magic !categoryFile)#isDirectory ())) then begin
-                ignore (!stringBuffer#append ("Category "));
-                ignore (!stringBuffer#append (((self#itemInterface)#getCategory ())));
-                ignore (!stringBuffer#append (" does not exist."));
-                ignore (!stringBuffer#append ("<br />"))
+            if (not ((Obj.magic (!categoryFile))#isDirectory ())) then begin
+                ignore ((!stringBuffer)#append ("Category "));
+                ignore ((!stringBuffer)#append (((self#itemInterface)#getCategory ())));
+                ignore ((!stringBuffer)#append (" does not exist."));
+                ignore ((!stringBuffer)#append ("<br />"))
             end;
             let downloadableFileObject : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((DownloadItemData.get_fILE ()))))) in ();
             if ((HttpFileUploadUtil.getInstance ())#isValid (!downloadableFileObject)) then begin
                 let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !downloadableFileObject))) in ();
-                let fileName : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
-                let size : int ref = ref (((Obj.magic !fileItem)#getSize ())) in ();
+                let fileName : string ref = ref (((Obj.magic (!fileItem))#getName ())) in ();
+                let size : int ref = ref (((Obj.magic (!fileItem))#getSize ())) in ();
                 ignore (self#validationInfo_j3 (!stringBuffer, !fileName, !size))
             end else begin
-                ignore (!stringBuffer#append ("Download File Missing"));
-                ignore (!stringBuffer#append ("<br/>"))
+                ignore ((!stringBuffer)#append ("Download File Missing"));
+                ignore ((!stringBuffer)#append ("<br/>"))
             end;
             let licenseFileObject : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((DownloadItemData.get_lICENSE_FILE ()))))) in ();
             if ((HttpFileUploadUtil.getInstance ())#isValid (!licenseFileObject)) then begin
                 let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !licenseFileObject))) in ();
-                let fileName : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
-                let size : int ref = ref (((Obj.magic !fileItem)#getSize ())) in ();
+                let fileName : string ref = ref (((Obj.magic (!fileItem))#getName ())) in ();
+                let size : int ref = ref (((Obj.magic (!fileItem))#getSize ())) in ();
                 ignore (self#validationInfo_j3 (!stringBuffer, !fileName, !size))
             end else begin
                 ()
@@ -247,25 +247,25 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
             let extraFilesObject : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((DownloadItemData.get_eXTRA_FILES ()))))) in ();
             if ((HttpFileUploadUtil.getInstance ())#isValid (!extraFilesObject)) then begin
                 let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !extraFilesObject))) in ();
-                let fileName : string ref = ref (((Obj.magic !fileItem)#getName ())) in ();
-                let size : int ref = ref (((Obj.magic !fileItem)#getSize ())) in ();
+                let fileName : string ref = ref (((Obj.magic (!fileItem))#getName ())) in ();
+                let size : int ref = ref (((Obj.magic (!fileItem))#getSize ())) in ();
                 ignore (self#validationInfo_j3 (!stringBuffer, !fileName, !size))
             end else begin
                 ()
             end;
             if ((self#downloadableItem) != (Obj.magic 0)) then begin
                 let downloadableItemValidation : DownloadableItemValidation.downloadableItemValidation ref = ref (((new DownloadableItemValidation.downloadableItemValidation ((self#downloadableItem))) :> DownloadableItemValidation.downloadableItemValidation)) in ();
-                if ((Obj.repr (!downloadableItemValidation#isValid ())) == (Obj.repr false)) then begin
-                    let log : string ref = ref ((!downloadableItemValidation#validationInfo ())) in ();
+                if ((Obj.repr ((!downloadableItemValidation)#isValid ())) == (Obj.repr false)) then begin
+                    let log : string ref = ref (((!downloadableItemValidation)#validationInfo ())) in ();
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                         ignore ((Obj.magic logUtil)#putF (!log, (Obj.magic self), (self#commonStrings)#iS_VALID))
                     end;
-                    ignore (!stringBuffer#append (!log));
-                    ignore (!stringBuffer#append ("<br/>"))
+                    ignore ((!stringBuffer)#append (!log));
+                    ignore ((!stringBuffer)#append ("<br/>"))
                 end
             end;
-            (java_string_of (Obj.repr !stringBuffer))
-        with e -> begin
+            (java_string_of (Obj.repr (!stringBuffer)))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
@@ -279,14 +279,14 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
         try
         begin
         let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
-        if (size > !fileData#mINDOWNLOADABLEFILESIZE) then begin
-            if (size < !fileData#mAXDOWNLOADABLEFILESIZE) then begin
-                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, !fileData#mINLEN, !fileData#mAXLEN))) then begin
+        if (size > (!fileData)#mINDOWNLOADABLEFILESIZE) then begin
+            if (size < (!fileData)#mAXDOWNLOADABLEFILESIZE) then begin
+                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, (!fileData)#mINLEN, (!fileData)#mAXLEN))) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                        ignore (!stringBuffer#append ("File name is not valid: "));
-                        ignore (!stringBuffer#append (fileName));
-                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                        ignore ((!stringBuffer)#append ("File name is not valid: "));
+                        ignore ((!stringBuffer)#append (fileName));
+                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID))
                     end;
                     raise (Java_return (Obj.repr (false)))
                 end else begin
@@ -295,22 +295,22 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append ("File Size To Large: "));
-                    ignore (!stringBuffer#appendlong (size));
-                    ignore (!stringBuffer#append (">"));
-                    ignore (!stringBuffer#appendint (!fileData#mAXDOWNLOADABLEFILESIZE));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                    ignore ((!stringBuffer)#append ("File Size To Large: "));
+                    ignore ((!stringBuffer)#appendlong (size));
+                    ignore ((!stringBuffer)#append (">"));
+                    ignore ((!stringBuffer)#appendint ((!fileData)#mAXDOWNLOADABLEFILESIZE));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end
         end else begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("File Size To Small: "));
-                ignore (!stringBuffer#appendlong (size));
-                ignore (!stringBuffer#append (">"));
-                ignore (!stringBuffer#appendint (!fileData#mINDOWNLOADABLEFILESIZE));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                ignore ((!stringBuffer)#append ("File Size To Small: "));
+                ignore ((!stringBuffer)#appendlong (size));
+                ignore ((!stringBuffer)#append (">"));
+                ignore ((!stringBuffer)#appendint ((!fileData)#mINDOWNLOADABLEFILESIZE));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             raise (Java_return (Obj.repr (false)))
         end;
@@ -322,14 +322,14 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
         try
         begin
         let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
-        if (size > !fileData#mINDOWNLOADABLEFILESIZE) then begin
-            if (size < !fileData#mAXDOWNLOADABLEFILESIZE) then begin
-                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, !fileData#mINLEN, !fileData#mAXLEN))) then begin
+        if (size > (!fileData)#mINDOWNLOADABLEFILESIZE) then begin
+            if (size < (!fileData)#mAXDOWNLOADABLEFILESIZE) then begin
+                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, (!fileData)#mINLEN, (!fileData)#mAXLEN))) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                        ignore (!stringBuffer#append ("File name is not valid: "));
-                        ignore (!stringBuffer#append (fileName));
-                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                        ignore ((!stringBuffer)#append ("File name is not valid: "));
+                        ignore ((!stringBuffer)#append (fileName));
+                        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID))
                     end;
                     raise (Java_return (Obj.repr (false)))
                 end else begin
@@ -338,22 +338,22 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    ignore (!stringBuffer#append ("File Size To Large: "));
-                    ignore (!stringBuffer#appendlong (size));
-                    ignore (!stringBuffer#append (">"));
-                    ignore (!stringBuffer#appendint (!fileData#mAXDOWNLOADABLEFILESIZE));
-                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                    ignore ((!stringBuffer)#append ("File Size To Large: "));
+                    ignore ((!stringBuffer)#appendlong (size));
+                    ignore ((!stringBuffer)#append (">"));
+                    ignore ((!stringBuffer)#appendint ((!fileData)#mAXDOWNLOADABLEFILESIZE));
+                    ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end
         end else begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                ignore (!stringBuffer#append ("File Size To Small: "));
-                ignore (!stringBuffer#appendlong (size));
-                ignore (!stringBuffer#append (">"));
-                ignore (!stringBuffer#appendint (!fileData#mINDOWNLOADABLEFILESIZE));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#iS_VALID))
+                ignore ((!stringBuffer)#append ("File Size To Small: "));
+                ignore ((!stringBuffer)#appendlong (size));
+                ignore ((!stringBuffer)#append (">"));
+                ignore ((!stringBuffer)#appendint ((!fileData)#mINDOWNLOADABLEFILESIZE));
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             raise (Java_return (Obj.repr (false)))
         end;
@@ -366,13 +366,13 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
         let stringBuffer = Obj.repr stringBuffer in
         begin
         let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
-        if (size > !fileData#mINDOWNLOADABLEFILESIZE) then begin
-            if (size < !fileData#mAXDOWNLOADABLEFILESIZE) then begin
-                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, !fileData#mINLEN, !fileData#mAXLEN))) then begin
+        if (size > (!fileData)#mINDOWNLOADABLEFILESIZE) then begin
+            if (size < (!fileData)#mAXDOWNLOADABLEFILESIZE) then begin
+                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, (!fileData)#mINLEN, (!fileData)#mAXLEN))) then begin
                     ignore ((Obj.magic stringBuffer)#append ("File Name must be more than "));
-                    ignore ((Obj.magic stringBuffer)#appendint (!fileData#mINLEN));
+                    ignore ((Obj.magic stringBuffer)#appendint ((!fileData)#mINLEN));
                     ignore ((Obj.magic stringBuffer)#append (" and less than "));
-                    ignore ((Obj.magic stringBuffer)#appendint (!fileData#mAXLEN));
+                    ignore ((Obj.magic stringBuffer)#appendint ((!fileData)#mAXLEN));
                     ignore ((Obj.magic stringBuffer)#append (" characters in length: "));
                     ignore ((Obj.magic stringBuffer)#append (fileName));
                     ignore ((Obj.magic stringBuffer)#append ("<br/>"))
@@ -381,9 +381,9 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
                 end
             end else begin
                 ignore ((Obj.magic stringBuffer)#append ("File Is Not The Right Size. "));
-                ignore ((Obj.magic stringBuffer)#appendint (!fileData#mINDOWNLOADABLEFILESIZE));
+                ignore ((Obj.magic stringBuffer)#appendint ((!fileData)#mINDOWNLOADABLEFILESIZE));
                 ignore ((Obj.magic stringBuffer)#append ("< >"));
-                ignore ((Obj.magic stringBuffer)#appendint (!fileData#mAXDOWNLOADABLEFILESIZE));
+                ignore ((Obj.magic stringBuffer)#appendint ((!fileData)#mAXDOWNLOADABLEFILESIZE));
                 ignore ((Obj.magic stringBuffer)#append ("<br/>"))
             end
         end
@@ -393,13 +393,13 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
         let stringBuffer = Obj.repr stringBuffer in
         begin
         let fileData : FileData.fileData ref = ref (((FileData.getInstance ()) :> FileData.fileData)) in ();
-        if (size > !fileData#mINDOWNLOADABLEFILESIZE) then begin
-            if (size < !fileData#mAXDOWNLOADABLEFILESIZE) then begin
-                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, !fileData#mINLEN, !fileData#mAXLEN))) then begin
+        if (size > (!fileData)#mINDOWNLOADABLEFILESIZE) then begin
+            if (size < (!fileData)#mAXDOWNLOADABLEFILESIZE) then begin
+                if (not ((StringValidationUtil.getInstance ())#isValidRequired (fileName, (!fileData)#mINLEN, (!fileData)#mAXLEN))) then begin
                     ignore ((Obj.magic stringBuffer)#append ("File Name must be more than "));
-                    ignore ((Obj.magic stringBuffer)#appendint (!fileData#mINLEN));
+                    ignore ((Obj.magic stringBuffer)#appendint ((!fileData)#mINLEN));
                     ignore ((Obj.magic stringBuffer)#append (" and less than "));
-                    ignore ((Obj.magic stringBuffer)#appendint (!fileData#mAXLEN));
+                    ignore ((Obj.magic stringBuffer)#appendint ((!fileData)#mAXLEN));
                     ignore ((Obj.magic stringBuffer)#append (" characters in length: "));
                     ignore ((Obj.magic stringBuffer)#append (fileName));
                     ignore ((Obj.magic stringBuffer)#append ("<br/>"))
@@ -408,9 +408,9 @@ class addFileValidationView ((transformInfoInterface : TransformInfoInterface.tr
                 end
             end else begin
                 ignore ((Obj.magic stringBuffer)#append ("File Is Not The Right Size. "));
-                ignore ((Obj.magic stringBuffer)#appendint (!fileData#mINDOWNLOADABLEFILESIZE));
+                ignore ((Obj.magic stringBuffer)#appendint ((!fileData)#mINDOWNLOADABLEFILESIZE));
                 ignore ((Obj.magic stringBuffer)#append ("< >"));
-                ignore ((Obj.magic stringBuffer)#appendint (!fileData#mAXDOWNLOADABLEFILESIZE));
+                ignore ((Obj.magic stringBuffer)#appendint ((!fileData)#mAXDOWNLOADABLEFILESIZE));
                 ignore ((Obj.magic stringBuffer)#append ("<br/>"))
             end
         end

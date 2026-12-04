@@ -19,6 +19,7 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import javax.swing.tree.MutableTreeNode *)
 
+let jskip_myCanvasEventSource : bool ref = ref false
 class myCanvasEventSource ((command_arg : string), treeNode_arg) =
   object
     val mutable command : string = ""
@@ -59,15 +60,32 @@ class myCanvasEventSource ((command_arg : string), treeNode_arg) =
 
     initializer
       begin
+        let jskip = !jskip_myCanvasEventSource in jskip_myCanvasEventSource := false;
         ();
         ();
         angle <- 0.;
         ();
+        if not jskip then begin ();
         command <- command_arg;
         treeNode <- Obj.repr (treeNode_arg)
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_myCanvasEventSource_3 (jself : Obj.t) ((command_arg : string), (angle_arg : float), treeNode_arg) : unit =
+  let self : myCanvasEventSource = Obj.magic jself in
+        self#set_command (command_arg);
+        self#set_treeNode (treeNode_arg);
+        (self#setAngle (angle_arg));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "MyCanvasEventSource" (fun arguments -> Obj.repr (new myCanvasEventSource (Obj.obj arguments)))
+let new_myCanvasEventSource_3 ((command_arg : string), (angle_arg : float), treeNode_arg) =
+  jskip_myCanvasEventSource := true;
+  let self = new myCanvasEventSource ((Obj.magic command_arg), (Obj.magic treeNode_arg)) in
+        self#set_command (command_arg);
+        self#set_treeNode (treeNode_arg);
+        (self#setAngle (angle_arg));
+  self [@@warning "-26-27"]
+let () = java_register_constructor "MyCanvasEventSource:3" (fun arguments -> Obj.repr (new_myCanvasEventSource_3 (Obj.obj arguments)))
 
 

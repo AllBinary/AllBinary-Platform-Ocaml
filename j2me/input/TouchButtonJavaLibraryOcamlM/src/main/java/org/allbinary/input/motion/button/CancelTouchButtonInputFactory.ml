@@ -45,12 +45,12 @@ class cancelTouchButtonInputFactory () =
         ();
         let basicTouchInputFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ()))))) in ();
         for index = ((Array.length cancelInputArray) - 1) downto 0 do
-            cancelInputArray.(index) <- ((Obj.magic (Obj.magic !basicTouchInputFactory))#nONE :> TouchButtonInput.touchButtonInput)
+            cancelInputArray.(index) <- ((Obj.magic (Obj.magic (!basicTouchInputFactory)))#nONE :> TouchButtonInput.touchButtonInput)
         done;
-        cancelInputArray.(((Obj.magic (Obj.magic !basicTouchInputFactory))#uP#getSourceId ())) <- ((Obj.magic (Obj.magic !basicTouchInputFactory))#dOWN :> TouchButtonInput.touchButtonInput);
-        cancelInputArray.(((Obj.magic (Obj.magic !basicTouchInputFactory))#dOWN#getSourceId ())) <- ((Obj.magic (Obj.magic !basicTouchInputFactory))#uP :> TouchButtonInput.touchButtonInput);
-        cancelInputArray.(((Obj.magic (Obj.magic !basicTouchInputFactory))#lEFT#getSourceId ())) <- ((Obj.magic (Obj.magic !basicTouchInputFactory))#rIGHT :> TouchButtonInput.touchButtonInput);
-        cancelInputArray.(((Obj.magic (Obj.magic !basicTouchInputFactory))#rIGHT#getSourceId ())) <- ((Obj.magic (Obj.magic !basicTouchInputFactory))#lEFT :> TouchButtonInput.touchButtonInput)
+        cancelInputArray.(((Obj.magic (Obj.magic (!basicTouchInputFactory)))#uP#getSourceId ())) <- ((Obj.magic (Obj.magic (!basicTouchInputFactory)))#dOWN :> TouchButtonInput.touchButtonInput);
+        cancelInputArray.(((Obj.magic (Obj.magic (!basicTouchInputFactory)))#dOWN#getSourceId ())) <- ((Obj.magic (Obj.magic (!basicTouchInputFactory)))#uP :> TouchButtonInput.touchButtonInput);
+        cancelInputArray.(((Obj.magic (Obj.magic (!basicTouchInputFactory)))#lEFT#getSourceId ())) <- ((Obj.magic (Obj.magic (!basicTouchInputFactory)))#rIGHT :> TouchButtonInput.touchButtonInput);
+        cancelInputArray.(((Obj.magic (Obj.magic (!basicTouchInputFactory)))#rIGHT#getSourceId ())) <- ((Obj.magic (Obj.magic (!basicTouchInputFactory)))#lEFT :> TouchButtonInput.touchButtonInput)
       end
   end
 let () = java_register_constructor "CancelTouchButtonInputFactory" (fun arguments -> Obj.repr (new cancelTouchButtonInputFactory (Obj.obj arguments)))

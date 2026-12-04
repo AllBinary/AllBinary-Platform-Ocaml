@@ -19,9 +19,9 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Image *)
 (* import org.allbinary.animation.AnimationBehaviorFactory *)
 
-class allBinaryPlatformImageRotationAnimationFactory (image, (width : int), (height : int), (angleIncrement : int), (animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory), (resizeCanvasForRotation : bool)) =
+class allBinaryPlatformImageRotationAnimationFactory (image_arg, (width : int), (height : int), (angleIncrement : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory), (resizeCanvasForRotation_arg : bool)) =
   object
-    inherit AllBinaryJ2SEImageRotationAnimationFactory.allBinaryJ2SEImageRotationAnimationFactory (image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+    inherit AllBinaryJ2SEImageRotationAnimationFactory.allBinaryJ2SEImageRotationAnimationFactory (image_arg, width, height, angleIncrement, animationBehaviorFactory_arg, resizeCanvasForRotation_arg)
     
 
     initializer

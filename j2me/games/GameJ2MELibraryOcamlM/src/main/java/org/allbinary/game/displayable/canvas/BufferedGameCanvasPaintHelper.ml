@@ -57,7 +57,7 @@ class bufferedGameCanvasPaintHelper ((_gameCanvas_arg : AllBinaryGameCanvas.allB
     method process () : unit =
         begin
         let myCanvas : MyCanvas.myCanvas ref = ref ((((Obj.magic (Obj.magic gameCanvas))) :> MyCanvas.myCanvas)) in ();
-        ignore (!myCanvas#draw (((Obj.magic offScreenImage).((circularIndexUtil#getIndex ()))#getGraphics ())));
+        ignore ((!myCanvas)#draw (((Obj.magic offScreenImage).((circularIndexUtil#getIndex ()))#getGraphics ())));
         ignore (circularIndexUtil#next ());
         ignore (drawCircularIndexUtil#next ())
         end [@@warning "-7"]

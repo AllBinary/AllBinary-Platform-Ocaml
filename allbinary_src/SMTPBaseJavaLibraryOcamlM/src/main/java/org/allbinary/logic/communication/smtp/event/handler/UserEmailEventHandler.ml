@@ -86,7 +86,7 @@ class userEmailEventHandler () =
         let size : int ref = ref ((emailVector#size ())) in ();
         for index = 0 to !size - 1 do
             let emailEventListenerInterface : UserEmailEventListenerInterface.userEmailEventListenerInterface ref = ref (((Obj.magic (emailVector#get (index))) :> UserEmailEventListenerInterface.userEmailEventListenerInterface)) in ();
-            ignore (!emailEventListenerInterface#onEmailSendRequest (!emailEvent))
+            ignore ((!emailEventListenerInterface)#onEmailSendRequest (!emailEvent))
         done
         end
 

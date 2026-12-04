@@ -54,7 +54,7 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
         let inputAutomationModuleInterface : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface ref = ref ((((Obj.magic inputAutomationModuleConfiguration)#getInputAutomationModuleInterface ()) :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface)) in ();
         ignore (hashMap#put (((Obj.magic inputAutomationModuleConfiguration)#getName ()), !inputAutomationModuleInterface));
         ignore (defaultListModelHelper#add (((Obj.magic inputAutomationModuleConfiguration)#getName ())));
-        let helpSet : Obj.t ref = ref ((Obj.repr (!inputAutomationModuleInterface#getHelpSet ()))) in ();
+        let helpSet : Obj.t ref = ref ((Obj.repr ((!inputAutomationModuleInterface)#getHelpSet ()))) in ();
         if (not (JavaHelpSetNotifier.isNotified ((Obj.magic !helpSet)))) then begin
             let helpSetEvent : Obj.t ref = ref ((Obj.repr (new HelpSetEvent.helpSetEvent ((Obj.magic self), (Obj.magic !helpSet), (HelpSetEvent.get_hELPSET_ADDED ()))))) in ();
             ignore ((Obj.magic helpSetListenerInterface)#helpSetAdded ((Obj.magic !helpSetEvent)))
@@ -71,10 +71,10 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
     method getInstance : 'return. string -> 'return = fun ((moduleName : string)) ->
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF (("Getting Module: " ^ moduleName), (Obj.magic self), !commonStrings#gET_INSTANCE));
+        ignore ((Obj.magic logUtil)#putF (("Getting Module: " ^ moduleName), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
         let inputAutomationModuleFactoryInterface : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface ref = ref (((Obj.magic (hashMap#get (moduleName))) :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface)) in ();
         if (!inputAutomationModuleFactoryInterface == (Obj.magic 0)) then begin
-            ignore ((Obj.magic logUtil)#putF ((("Module: " ^ moduleName) ^ " was null"), (Obj.magic self), !commonStrings#gET_INSTANCE))
+            ignore ((Obj.magic logUtil)#putF ((("Module: " ^ moduleName) ^ " was null"), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;
         (Obj.magic (!inputAutomationModuleFactoryInterface))
         end
@@ -90,10 +90,10 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
         defaultListModelHelper <- (new DefaultListModelHelper.defaultListModelHelper ());
         hashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         let collection : Obj.t ref = ref ((Obj.repr ((inputAutomationModuleConfigurations#getHashMap ())#values ()))) in ();
-        let iterator : Obj.t ref = ref ((Obj.repr ((Obj.magic !collection)#iterator ()))) in ();
+        let iterator : Obj.t ref = ref ((Obj.repr ((Obj.magic (!collection))#iterator ()))) in ();
         let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
-        while ((Obj.magic !iterator)#hasNext ()) do
-            inputAutomationModuleConfiguration := (Obj.magic ((Obj.magic !iterator)#next ()));
+        while ((Obj.magic (!iterator))#hasNext ()) do
+            inputAutomationModuleConfiguration := (Obj.magic ((Obj.magic (!iterator))#next ()));
             (self#add (!inputAutomationModuleConfiguration))
         done;
         ignore (defaultListModelHelper#initDefaultModelList ());

@@ -66,12 +66,12 @@ class genericProfiles ((fileName_arg : string)) =
         let node = Obj.repr node in
         begin
         let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
-        for index = 0 to ((Obj.magic !nodeList)#getLength ()) - 1 do
-            let profileNameNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !nodeList)#item (index)))) in ();
-            if ((((Obj.magic !profileNameNode)#getNodeName ())#compareTo ((GenericProfileData.get_nAME ()))) == 0) then begin
+        for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
+            let profileNameNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
+            if ((((Obj.magic (!profileNameNode))#getNodeName ())#compareTo ((GenericProfileData.get_nAME ()))) == 0) then begin
                 let genericProfile : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "GenericProfile" (Obj.repr ((Obj.magic !profileNameNode))))))) in ();
-                ignore (hashMap#put (((Obj.magic !genericProfile)#getName ()), (Obj.magic !genericProfile)));
-                ignore ((self#getDefaultListModelHelper ())#add (((Obj.magic !genericProfile)#getName ())))
+                ignore (hashMap#put (((Obj.magic (!genericProfile))#getName ()), (Obj.magic !genericProfile)));
+                ignore ((self#getDefaultListModelHelper ())#add (((Obj.magic (!genericProfile))#getName ())))
             end
         done
         end [@@warning "-20"]
@@ -88,7 +88,7 @@ class genericProfiles ((fileName_arg : string)) =
         let genericProfile : Obj.t ref = ref ((Obj.repr (Obj.magic (hashMap#get (name))))) in ();
         if ((Obj.magic !genericProfile) == (Obj.magic 0)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic logUtil)#putF (((("No Generic Profile Named: " ^ name) ^ " availability was: ") ^ java_string_of (Obj.repr (hashMap))), (Obj.magic self), !commonStrings#gET))
+            ignore ((Obj.magic logUtil)#putF (((("No Generic Profile Named: " ^ name) ^ " availability was: ") ^ java_string_of (Obj.repr (hashMap))), (Obj.magic self), (!commonStrings)#gET))
         end;
         (Obj.magic ((Obj.magic !genericProfile)))
         end
@@ -117,11 +117,11 @@ class genericProfiles ((fileName_arg : string)) =
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((GenericProfilesData.get_nAME ()))))) in ();
         let set : Obj.t ref = ref ((Obj.repr (hashMap#keySet ()))) in ();
-        let nameArray : Obj.t array ref = ref (((Obj.magic !set)#toArray ())) in ();
-        let size : int ref = ref ((Array.length !nameArray)) in ();
+        let nameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
+        let size : int ref = ref ((Array.length (!nameArray))) in ();
         for index = 0 to !size - 1 do
             let genericProfile : Obj.t ref = ref ((Obj.repr (Obj.magic (hashMap#get ((Obj.magic !nameArray.(index))))))) in ();
-            ignore ((Obj.magic !node)#appendChild (((Obj.magic !genericProfile)#toXmlNode ((Obj.magic document)))))
+            ignore ((Obj.magic (!node))#appendChild (((Obj.magic (!genericProfile))#toXmlNode ((Obj.magic document)))))
         done;
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-20"]
@@ -131,7 +131,7 @@ class genericProfiles ((fileName_arg : string)) =
         begin
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
         let node : Obj.t ref = ref ((Obj.repr (self#toXmlNode ((Obj.magic !document))))) in ();
-        ignore ((Obj.magic !document)#appendChild ((Obj.magic !node)));
+        ignore ((Obj.magic (!document))#appendChild ((Obj.magic !node)));
         (Obj.magic ((Obj.magic !document)))
         end
     
@@ -141,7 +141,7 @@ class genericProfiles ((fileName_arg : string)) =
         let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (fileName))) :> java_file_output_stream)) in ();
         let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
         let documentString : string ref = ref ((XmlDocumentHelper.toString ((self#toXmlDoc ())))) in ();
-        ignore (!idOutData#writeBytes (!documentString))
+        ignore ((!idOutData)#writeBytes (!documentString))
         end
 
     initializer
@@ -157,14 +157,14 @@ class genericProfiles ((fileName_arg : string)) =
         if ((new java_file (Obj.repr (fileName_arg)))#isFile ()) then begin
             let bytes : int array ref = ref ((Array.make (100000) 0)) in ();
             let idFile : java_file_input_stream ref = ref (((new java_file_input_stream (Obj.repr (fileName_arg))) :> java_file_input_stream)) in ();
-            let length : int ref = ref ((!idFile#read (!bytes))) in ();
+            let length : int ref = ref (((!idFile)#read (!bytes))) in ();
             let data : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (!bytes))))) in ();
-            let endIndex : int ref = ref ((java_string_last_index_of !data (Obj.repr ('>')))) in ();
-            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String ((String.sub !data (0) (((!endIndex + 1)) - (0))))))) in ();
-            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#getElementsByTagName ((GenericProfilesData.get_nAME ()))))) in ();
-            ignore ((Obj.magic logUtil)#putF (("Number Of Profiles Specified: " ^ java_string_of (Obj.repr (((Obj.magic !nodeList)#getLength ())))), (Obj.magic self), "Contructor"));
+            let endIndex : int ref = ref ((java_string_last_index_of (!data) (Obj.repr ('>')))) in ();
+            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String ((String.sub (!data) (0) (((!endIndex + 1)) - (0))))))) in ();
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!document))#getElementsByTagName ((GenericProfilesData.get_nAME ()))))) in ();
+            ignore ((Obj.magic logUtil)#putF (("Number Of Profiles Specified: " ^ java_string_of (Obj.repr (((Obj.magic (!nodeList))#getLength ())))), (Obj.magic self), "Contructor"));
             if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
-                (self#initProfiles (((Obj.magic !nodeList)#item (0))))
+                (self#initProfiles (((Obj.magic (!nodeList))#item (0))))
             end else begin
                 raise (Failure (((GenericProfileActionData.get_nAME ()) ^ " Name Node Node Children")))
             end;

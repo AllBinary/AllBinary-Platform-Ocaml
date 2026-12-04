@@ -32,7 +32,7 @@ class stupidTimer () =
         let visitorInterface = Obj.repr visitorInterface in
         begin
         let result : bool ref = ref ((Obj.magic ((Obj.magic visitorInterface)#visit (nullUtil#nULL_OBJECT)))) in ();
-        let result2 : bool ref = ref (!result) in ();
+        let result2 : bool ref = ref ((!result)) in ();
         !result2
         end [@@warning "-20"]
     

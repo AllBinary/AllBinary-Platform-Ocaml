@@ -22,9 +22,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayer *)
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 
-class numberLayersSequenceAI ((numberOfEnemiesLeft : int), (artificialIntelligenceInterface : ArtificialIntelligenceInterface.artificialIntelligenceInterface array), (ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (gameInput : GameInput.gameInput)) =
+class numberLayersSequenceAI ((numberOfEnemiesLeft : int), (artificialIntelligenceInterface : ArtificialIntelligenceInterface.artificialIntelligenceInterface array), (ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameInput_arg : GameInput.gameInput)) =
   object (self)
-    inherit SequenceAI.sequenceAI (artificialIntelligenceInterface, ownerLayerInterface, gameInput) as super
+    inherit SequenceAI.sequenceAI (artificialIntelligenceInterface, ownerLayerInterface_arg, gameInput_arg) as super
     val mutable numberOfLayersLeft : int = 0
     method numberOfLayersLeft = numberOfLayersLeft
     method set_numberOfLayersLeft value' = numberOfLayersLeft <- value'

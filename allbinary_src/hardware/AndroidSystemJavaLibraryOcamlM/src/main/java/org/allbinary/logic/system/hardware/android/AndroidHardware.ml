@@ -61,11 +61,11 @@ class androidHardware () =
         let lineNumberReader : Obj.t ref = ref ((Obj.repr (NullCloseable.get_nULL_CLOSEABLE ()))) in ();
         Fun.protect ~finally:(fun () -> 
             if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
-                ignore ((Obj.magic !lineNumberReader)#close ())
+                ignore ((Obj.magic (!lineNumberReader))#close ())
             end
         ) (fun () -> (try
             lineNumberReader := Obj.repr ((self#get (filePath)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (("Hardware Data: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), commonStrings#iNIT, e));
             raise e
         end))
@@ -78,9 +78,9 @@ class androidHardware () =
         let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
         let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader (!pciFile)))) in ();
         ignore ((Obj.magic logUtil)#putF ("File Found", (Obj.magic self), commonStrings#cONSTRUCTOR));
-        let nextLine : string ref = ref (((Obj.magic !lineNumberReader)#readLine ())) in ();
+        let nextLine : string ref = ref (((Obj.magic (!lineNumberReader))#readLine ())) in ();
         while (!nextLine <> (Obj.magic 0)) do
-            nextLine := ((Obj.magic !lineNumberReader)#readLine ());
+            nextLine := ((Obj.magic (!lineNumberReader))#readLine ());
             ignore (componentInterfaceVector#add ((new UnknownHardware.unknownHardware (!nextLine))))
         done;
         (Obj.magic ((Obj.magic !lineNumberReader)))
@@ -99,10 +99,10 @@ class androidHardware () =
         let size : int ref = ref ((componentInterfaceVector#size ())) in ();
         for index = 0 to !size - 1 do
             let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref (((Obj.magic (componentInterfaceVector#get (index))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
-            ignore (!stringBuilder#append ((java_string_of (Obj.repr !componentInterface))));
-            ignore (!stringBuilder#append ((CommonSeps.getInstance ())#nEW_LINE))
+            ignore ((!stringBuilder)#append ((java_string_of (Obj.repr (!componentInterface)))));
+            ignore ((!stringBuilder)#append ((CommonSeps.getInstance ())#nEW_LINE))
         done;
-        (java_string_of (Obj.repr !stringBuilder))
+        (java_string_of (Obj.repr (!stringBuilder)))
         end
     
 

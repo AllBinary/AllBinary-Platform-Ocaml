@@ -105,12 +105,12 @@ class imageCopyUtil () =
             end
         end;
         let image : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-        if ((Obj.magic !originalImage2)#isMutable ()) then begin
+        if ((Obj.magic (!originalImage2))#isMutable ()) then begin
             let originalMutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-            image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr ((Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1" (Obj.repr (((Obj.magic (Obj.magic !originalMutableImage))#image#getImageData ()))))))))))
+            image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr ((Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1" (Obj.repr (((Obj.magic (Obj.magic (!originalMutableImage)))#image#getImageData ()))))))))))
         end else begin
             let originalImmutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-            image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr ((Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1" (Obj.repr (((Obj.magic (Obj.magic !originalImmutableImage))#image#getImageData ()))))))))))
+            image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr ((Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1" (Obj.repr (((Obj.magic (Obj.magic (!originalImmutableImage)))#image#getImageData ()))))))))))
         end;
         image := Obj.repr ((SwtOpenGLESImageBridge.addImage ((Obj.magic openGLUtil), (Obj.magic !image))));
         (Obj.magic ((Obj.magic !image)))
@@ -137,28 +137,28 @@ class imageCopyUtil () =
             end
         end;
         let image : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-        if (((Obj.magic !originalImage2)#isMutable ()) && mutable_) then begin
+        if (((Obj.magic (!originalImage2))#isMutable ()) && mutable_) then begin
             let originalMutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-            if (((Obj.magic !originalMutableImage)#getImage ()) != (Obj.magic 0)) then begin
-                let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic !originalMutableImage))#image#getImageData ()))) in ();
-                let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic !imageData2)#scaledTo (width, height)))) in ();
+            if (((Obj.magic (!originalMutableImage))#getImage ()) != (Obj.magic 0)) then begin
+                let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic (!originalMutableImage)))#image#getImageData ()))) in ();
+                let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageData2))#scaledTo (width, height)))) in ();
                 image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr ((Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1_ImageData" (Obj.repr ((Obj.magic !imageData))))))))))
             end else begin
-                image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr (((Obj.magic !originalMutableImage)#getName ()), (new PostLoadSwtMutableImageProcessor.postLoadSwtMutableImageProcessor ((Obj.magic !originalMutableImage))))))))
+                image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr (((Obj.magic (!originalMutableImage))#getName ()), (new PostLoadSwtMutableImageProcessor.postLoadSwtMutableImageProcessor ((Obj.magic !originalMutableImage))))))))
             end
         end else begin
             let originalImmutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-            if (((Obj.magic !originalImmutableImage)#getImage ()) != (Obj.magic 0)) then begin
-                let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic !originalImmutableImage))#image#getImageData ()))) in ();
+            if (((Obj.magic (!originalImmutableImage))#getImage ()) != (Obj.magic 0)) then begin
+                let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic (!originalImmutableImage)))#image#getImageData ()))) in ();
                 if ((width > 0) && (height > 0)) then begin
-                    let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic !imageData2)#scaledTo (width, height)))) in ();
+                    let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageData2))#scaledTo (width, height)))) in ();
                     image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic originalImage)#getName ()), (Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1_ImageData" (Obj.repr ((Obj.magic !imageData))))))))))
                 end else begin
                     ignore ((Obj.magic logUtil)#putF (uNABLE, (Obj.magic self), commonStrings#cONSTRUCTOR));
-                    image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic !originalImmutableImage)#getName ()), (new PostLoadSwtImmutableImageProcessor.postLoadSwtImmutableImageProcessor ((Obj.magic !originalImmutableImage))))))))
+                    image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic (!originalImmutableImage))#getName ()), (new PostLoadSwtImmutableImageProcessor.postLoadSwtImmutableImageProcessor ((Obj.magic !originalImmutableImage))))))))
                 end
             end else begin
-                image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic !originalImmutableImage)#getName ()), (new PostLoadSwtImmutableImageProcessor.postLoadSwtImmutableImageProcessor ((Obj.magic !originalImmutableImage))))))))
+                image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic (!originalImmutableImage))#getName ()), (new PostLoadSwtImmutableImageProcessor.postLoadSwtImmutableImageProcessor ((Obj.magic !originalImmutableImage))))))))
             end
         end;
         image := Obj.repr ((SwtOpenGLESImageBridge.addImage ((Obj.magic openGLUtil), (Obj.magic !image))));
@@ -181,70 +181,70 @@ class imageCopyUtil () =
             let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
             if (((Obj.magic originalImage)#getType ()) >= (Obj.magic (java_call_static "OpenGLESImage.get_tYPE" (Obj.repr ())))) then begin
                 let openGLESImage : Obj.t ref = ref ((Obj.repr (SwtOpenGLESImageBridge.getOpenGLESImage ((Obj.magic originalImage))))) in ();
-                let openGLESImageProperties : OpenGLESImageProperties.openGLESImageProperties ref = ref (((Obj.magic (Obj.magic !openGLESImage))#openGLESImageProperties :> OpenGLESImageProperties.openGLESImageProperties)) in ();
-                let openGLWidth : int ref = ref (((Obj.magic (Obj.magic !openGLESImage))#openGLBitmap#getWidth ())) in ();
-                let openGLHeight : int ref = ref (((Obj.magic (Obj.magic !openGLESImage))#openGLBitmap#getHeight ())) in ();
-                !openGLESImageProperties#set_scaleX2 (((((float_of_int (width))) /. (float_of_int (!openGLWidth)))));
-                !openGLESImageProperties#set_scaleX (!openGLESImageProperties#scaleX2);
-                !openGLESImageProperties#set_scaleY2 (((((float_of_int (height))) /. (float_of_int (!openGLHeight)))));
-                !openGLESImageProperties#set_scaleY (!openGLESImageProperties#scaleY2);
-                !openGLESImageProperties#set_scaleX ((!openGLESImageProperties#scaleX *. 0.75));
-                !openGLESImageProperties#set_scaleY ((!openGLESImageProperties#scaleY *. 0.75));
+                let openGLESImageProperties : OpenGLESImageProperties.openGLESImageProperties ref = ref (((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties :> OpenGLESImageProperties.openGLESImageProperties)) in ();
+                let openGLWidth : int ref = ref (((Obj.magic (Obj.magic (!openGLESImage)))#openGLBitmap#getWidth ())) in ();
+                let openGLHeight : int ref = ref (((Obj.magic (Obj.magic (!openGLESImage)))#openGLBitmap#getHeight ())) in ();
+                (!openGLESImageProperties)#set_scaleX2 (((((float_of_int (width))) /. (float_of_int (!openGLWidth)))));
+                (!openGLESImageProperties)#set_scaleX ((!openGLESImageProperties)#scaleX2);
+                (!openGLESImageProperties)#set_scaleY2 (((((float_of_int (height))) /. (float_of_int (!openGLHeight)))));
+                (!openGLESImageProperties)#set_scaleY ((!openGLESImageProperties)#scaleY2);
+                (!openGLESImageProperties)#set_scaleX (((!openGLESImageProperties)#scaleX *. 0.75));
+                (!openGLESImageProperties)#set_scaleY (((!openGLESImageProperties)#scaleY *. 0.75));
                 if ((((Obj.magic originalImage)#getHeight ()) mod 2) <> 0) then begin
-                    !openGLESImageProperties#set_scaleX2 ((!openGLESImageProperties#scaleX2 +. (1.0 /. (float_of_int (!openGLWidth)))));
-                    !openGLESImageProperties#set_scaleY2 ((!openGLESImageProperties#scaleY2 +. (1.0 /. (float_of_int (!openGLHeight)))))
+                    (!openGLESImageProperties)#set_scaleX2 (((!openGLESImageProperties)#scaleX2 +. (1.0 /. (float_of_int (!openGLWidth)))));
+                    (!openGLESImageProperties)#set_scaleY2 (((!openGLESImageProperties)#scaleY2 +. (1.0 /. (float_of_int (!openGLHeight)))))
                 end;
                 image := Obj.repr ((SwtOpenGLESImageBridge.asImage ((Obj.magic !openGLESImage))))
             end else begin
                 image := Obj.repr ((Obj.magic originalImage));
                 let openGLESImage : Obj.t ref = ref ((Obj.repr (SwtOpenGLESImageBridge.getOpenGLESImage ((SwtOpenGLESImageBridge.addImage ((Obj.magic openGLUtil), (Obj.magic !image))))))) in ();
-                let openGLESImageProperties : OpenGLESImageProperties.openGLESImageProperties ref = ref (((Obj.magic (Obj.magic !openGLESImage))#openGLESImageProperties :> OpenGLESImageProperties.openGLESImageProperties)) in ();
-                !openGLESImageProperties#set_scaleX2 (((((float_of_int (width))) /. ((Obj.magic !openGLESImage)#getWidth ()))));
-                !openGLESImageProperties#set_scaleX (!openGLESImageProperties#scaleX2);
-                !openGLESImageProperties#set_scaleY2 (((((float_of_int (height))) /. ((Obj.magic !openGLESImage)#getHeight ()))));
-                !openGLESImageProperties#set_scaleY (!openGLESImageProperties#scaleY2);
-                if (String.starts_with ~prefix:(iNFORMATION) ((Obj.magic !image)#getName ())) then begin
-                    ignore ((Obj.magic (Obj.magic !openGLESImage))#set_openGLESImageTranslate ((new OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ())));
-                    let openGLESDeviceImageTranslate : OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ref = ref (((Obj.magic (Obj.magic (Obj.magic !openGLESImage))#openGLESImageTranslate) :> OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate)) in ();
-                    !openGLESDeviceImageTranslate#set_translateX ((((float_of_int ((!displayInfoSingleton#getLastWidth ()))) /. 1.4) /. !openGLESImageProperties#scaleX));
-                    !openGLESDeviceImageTranslate#set_translateY (((float_of_int (((!displayInfoSingleton#getLastHeight ()) / 4))) /. !openGLESImageProperties#scaleY));
-                    !openGLESImageProperties#set_scaleX ((!openGLESImageProperties#scaleX *. 0.25));
-                    !openGLESImageProperties#set_scaleY ((!openGLESImageProperties#scaleY *. 0.25))
+                let openGLESImageProperties : OpenGLESImageProperties.openGLESImageProperties ref = ref (((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties :> OpenGLESImageProperties.openGLESImageProperties)) in ();
+                (!openGLESImageProperties)#set_scaleX2 (((((float_of_int (width))) /. ((Obj.magic (!openGLESImage))#getWidth ()))));
+                (!openGLESImageProperties)#set_scaleX ((!openGLESImageProperties)#scaleX2);
+                (!openGLESImageProperties)#set_scaleY2 (((((float_of_int (height))) /. ((Obj.magic (!openGLESImage))#getHeight ()))));
+                (!openGLESImageProperties)#set_scaleY ((!openGLESImageProperties)#scaleY2);
+                if (String.starts_with ~prefix:(iNFORMATION) ((Obj.magic (!image))#getName ())) then begin
+                    ignore ((Obj.magic (Obj.magic (!openGLESImage)))#set_openGLESImageTranslate ((new OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ())));
+                    let openGLESDeviceImageTranslate : OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ref = ref (((Obj.magic (Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageTranslate) :> OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate)) in ();
+                    (!openGLESDeviceImageTranslate)#set_translateX ((((float_of_int (((!displayInfoSingleton)#getLastWidth ()))) /. 1.4) /. (!openGLESImageProperties)#scaleX));
+                    (!openGLESDeviceImageTranslate)#set_translateY (((float_of_int ((((!displayInfoSingleton)#getLastHeight ()) / 4))) /. (!openGLESImageProperties)#scaleY));
+                    (!openGLESImageProperties)#set_scaleX (((!openGLESImageProperties)#scaleX *. 0.25));
+                    (!openGLESImageProperties)#set_scaleY (((!openGLESImageProperties)#scaleY *. 0.25))
                 end else begin
-                    !openGLESImageProperties#set_scaleX ((!openGLESImageProperties#scaleX *. 0.75));
-                    !openGLESImageProperties#set_scaleY ((!openGLESImageProperties#scaleY *. 0.75));
-                    if (String.starts_with ~prefix:(lEADERBOARD) ((Obj.magic !image)#getName ())) then begin
-                        ignore ((Obj.magic (Obj.magic !openGLESImage))#set_openGLESImageTranslate ((new OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ())));
-                        let openGLESDeviceImageTranslate : OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ref = ref (((Obj.magic (Obj.magic (Obj.magic !openGLESImage))#openGLESImageTranslate) :> OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate)) in ();
-                        !openGLESDeviceImageTranslate#set_translateX (((float_of_int (((- (!displayInfoSingleton#getLastWidth ())) / 40))) /. !openGLESImageProperties#scaleX))
+                    (!openGLESImageProperties)#set_scaleX (((!openGLESImageProperties)#scaleX *. 0.75));
+                    (!openGLESImageProperties)#set_scaleY (((!openGLESImageProperties)#scaleY *. 0.75));
+                    if (String.starts_with ~prefix:(lEADERBOARD) ((Obj.magic (!image))#getName ())) then begin
+                        ignore ((Obj.magic (Obj.magic (!openGLESImage)))#set_openGLESImageTranslate ((new OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ())));
+                        let openGLESDeviceImageTranslate : OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ref = ref (((Obj.magic (Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageTranslate) :> OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate)) in ();
+                        (!openGLESDeviceImageTranslate)#set_translateX (((float_of_int (((- ((!displayInfoSingleton)#getLastWidth ())) / 40))) /. (!openGLESImageProperties)#scaleX))
                     end;
-                    if (String.starts_with ~prefix:(lEADERBOARD) ((Obj.magic !image)#getName ())) then begin
+                    if (String.starts_with ~prefix:(lEADERBOARD) ((Obj.magic (!image))#getName ())) then begin
                         ()
                     end else begin
-                        !openGLESImageProperties#set_scaleX (1.0);
-                        !openGLESImageProperties#set_scaleY (1.0)
+                        (!openGLESImageProperties)#set_scaleX (1.0);
+                        (!openGLESImageProperties)#set_scaleY (1.0)
                     end
                 end;
                 image := Obj.repr ((SwtOpenGLESImageBridge.asImage ((Obj.magic !openGLESImage))))
             end
         end else begin
-            if (((Obj.magic !originalImage2)#isMutable ()) && mutable_) then begin
+            if (((Obj.magic (!originalImage2))#isMutable ()) && mutable_) then begin
                 let originalMutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-                if (((Obj.magic !originalMutableImage)#getImage ()) != (Obj.magic 0)) then begin
-                    let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic !originalMutableImage))#image#getImageData ()))) in ();
-                    let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic !imageData2)#scaledTo (width, height)))) in ();
+                if (((Obj.magic (!originalMutableImage))#getImage ()) != (Obj.magic 0)) then begin
+                    let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic (!originalMutableImage)))#image#getImageData ()))) in ();
+                    let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageData2))#scaledTo (width, height)))) in ();
                     image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr ((Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1_ImageData" (Obj.repr ((Obj.magic !imageData))))))))))
                 end else begin
-                    image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr (((Obj.magic !originalMutableImage)#getName ()), (new PostLoadSwtMutableImageProcessor.postLoadSwtMutableImageProcessor ((Obj.magic !originalMutableImage))))))))
+                    image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr (((Obj.magic (!originalMutableImage))#getName ()), (new PostLoadSwtMutableImageProcessor.postLoadSwtMutableImageProcessor ((Obj.magic !originalMutableImage))))))))
                 end
             end else begin
                 let originalImmutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-                if (((Obj.magic !originalImmutableImage)#getImage ()) != (Obj.magic 0)) then begin
-                    let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic !originalImmutableImage))#image#getImageData ()))) in ();
-                    let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic !imageData2)#scaledTo (width, height)))) in ();
+                if (((Obj.magic (!originalImmutableImage))#getImage ()) != (Obj.magic 0)) then begin
+                    let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic (!originalImmutableImage)))#image#getImageData ()))) in ();
+                    let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageData2))#scaledTo (width, height)))) in ();
                     image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic originalImage)#getName ()), (Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1_ImageData" (Obj.repr ((Obj.magic !imageData))))))))))
                 end else begin
-                    image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic !originalImmutableImage)#getName ()), (new PostLoadSwtImmutableImageProcessor.postLoadSwtImmutableImageProcessor ((Obj.magic !originalImmutableImage))))))))
+                    image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic (!originalImmutableImage))#getName ()), (new PostLoadSwtImmutableImageProcessor.postLoadSwtImmutableImageProcessor ((Obj.magic !originalImmutableImage))))))))
                 end
             end;
             image := Obj.repr ((SwtOpenGLESImageBridge.addImage ((Obj.magic openGLUtil), (Obj.magic !image))))
@@ -273,24 +273,24 @@ class imageCopyUtil () =
             end
         end;
         let image : Obj.t ref = ref ((Obj.repr (self#createImageWH ((Obj.magic originalImage), !newWidth, !newHeight, true)))) in ();
-        if ((Obj.magic !image)#isMutable ()) then begin
+        if ((Obj.magic (!image))#isMutable ()) then begin
             let originalImageData : Obj.t ref = ref ((Obj.repr (((Obj.magic ((Obj.magic originalImage)#getImage ())))#getImageData ()))) in ();
             let mutableImage2 : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !image)))) in ();
             let halfWidthDelta : int ref = ref ((((!newWidth - ((Obj.magic originalImage)#getWidth ()))) / 2)) in ();
             let halfHeightDelta : int ref = ref ((((!newHeight - ((Obj.magic originalImage)#getHeight ()))) / 2)) in ();
             let originalPixelArray : int array ref = ref ((Array.make ((((Obj.magic originalImage)#getWidth ()) * ((Obj.magic originalImage)#getHeight ()))) 0)) in ();
-            let newPixelArray : int array ref = ref ((Array.make ((((Obj.magic !image)#getWidth ()) * ((Obj.magic !image)#getHeight ()))) 0)) in ();
+            let newPixelArray : int array ref = ref ((Array.make ((((Obj.magic (!image))#getWidth ()) * ((Obj.magic (!image))#getHeight ()))) 0)) in ();
             let width : int ref = ref (((Obj.magic originalImage)#getWidth ())) in ();
             let height : int ref = ref (((Obj.magic originalImage)#getHeight ())) in ();
             for i = 0 to !height - 1 do
-                ignore ((Obj.magic !originalImageData)#getPixels_j5_int_int_int_intArr_int (0, i, !width, !originalPixelArray, ((i * !width))))
+                ignore ((Obj.magic (!originalImageData))#getPixels_j5_int_int_int_intArr_int (0, i, !width, !originalPixelArray, ((i * !width))))
             done;
             for index = !halfWidthDelta to !width - 1 do
                 for index2 = !halfHeightDelta to !height - 1 do
                     !newPixelArray.((index + ((index2 * !width)))) <- !originalPixelArray.((((index - !halfWidthDelta)) + ((((index2 - !halfHeightDelta)) * !width))))
                 done
             done;
-            ignore ((((Obj.magic ((Obj.magic !mutableImage2)#getImage ())))#getImageData ())#setPixels (0, 0, ((Obj.magic !image)#getWidth ()), !newPixelArray, 0));
+            ignore ((((Obj.magic ((Obj.magic (!mutableImage2))#getImage ())))#getImageData ())#setPixels (0, 0, ((Obj.magic (!image))#getWidth ()), !newPixelArray, 0));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
             let originalImmutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !image)))) in ();
@@ -298,18 +298,18 @@ class imageCopyUtil () =
             let halfWidthDelta : int ref = ref ((((!newWidth - ((Obj.magic originalImage)#getWidth ()))) / 2)) in ();
             let halfHeightDelta : int ref = ref ((((!newHeight - ((Obj.magic originalImage)#getHeight ()))) / 2)) in ();
             let originalPixelArray : int array ref = ref ((Array.make ((((Obj.magic originalImage)#getWidth ()) * ((Obj.magic originalImage)#getHeight ()))) 0)) in ();
-            let newPixelArray : int array ref = ref ((Array.make ((((Obj.magic !image)#getWidth ()) * ((Obj.magic !image)#getHeight ()))) 0)) in ();
+            let newPixelArray : int array ref = ref ((Array.make ((((Obj.magic (!image))#getWidth ()) * ((Obj.magic (!image))#getHeight ()))) 0)) in ();
             let width : int ref = ref (((Obj.magic originalImage)#getWidth ())) in ();
             let height : int ref = ref (((Obj.magic originalImage)#getHeight ())) in ();
             for i = 0 to !height - 1 do
-                ignore ((Obj.magic !originalImageData)#getPixels_j5_int_int_int_intArr_int (0, i, !width, !originalPixelArray, ((i * !width))))
+                ignore ((Obj.magic (!originalImageData))#getPixels_j5_int_int_int_intArr_int (0, i, !width, !originalPixelArray, ((i * !width))))
             done;
             for index = !halfWidthDelta to !width - 1 do
                 for index2 = !halfHeightDelta to !height - 1 do
                     !newPixelArray.((index + ((index2 * !width)))) <- !originalPixelArray.((((index - !halfWidthDelta)) + ((((index2 - !halfHeightDelta)) * !width))))
                 done
             done;
-            ignore ((((Obj.magic ((Obj.magic !originalImmutableImage)#getImage ())))#getImageData ())#setPixels (0, 0, ((Obj.magic !image)#getWidth ()), !newPixelArray, 0));
+            ignore ((((Obj.magic ((Obj.magic (!originalImmutableImage))#getImage ())))#getImageData ())#setPixels (0, 0, ((Obj.magic (!image))#getWidth ()), !newPixelArray, 0));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end
         end

@@ -100,26 +100,26 @@ class features () =
             let inputFeatureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "InputFeatureFactory.getInstance" (Obj.repr ()))))) in ();
             let sensorFeatureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "SensorFeatureFactory.getInstance" (Obj.repr ()))))) in ();
             let touchFeatureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchFeatureFactory.getInstance" (Obj.repr ()))))) in ();
-            (self#addDefault ((Obj.magic (Obj.magic !gameFeatureFactory))#aRTIFICIAL_INTELLEGENCE_PROCESSOR));
-            (self#addDefault ((Obj.magic (Obj.magic !gameFeatureFactory))#cOLLIDABLE_INTERFACE_LAYER_PROCESSOR));
-            (self#addDefault ((Obj.magic (Obj.magic !gameFeatureFactory))#gAME_INPUT_LAYER_PROCESSOR));
-            (self#addDefault ((Obj.magic (Obj.magic !gameFeatureFactory))#tICKABLE_LAYER_PROCESSOR));
-            (self#addDefault ((Obj.magic (Obj.magic !inputFeatureFactory))#mULTI_KEY_PRESS));
-            (self#addDefault ((Obj.magic (Obj.magic !inputFeatureFactory))#rEMOVE_DUPLICATE_KEY_PRESSES));
-            (self#addDefault ((Obj.magic (Obj.magic !gameFeatureFactory))#sCREEN_SHAKE));
-            (self#addDefault ((Obj.magic (Obj.magic !gameFeatureFactory))#pOST_IMAGE_LOADING_MODIFICATION));
+            (self#addDefault ((Obj.magic (Obj.magic (!gameFeatureFactory)))#aRTIFICIAL_INTELLEGENCE_PROCESSOR));
+            (self#addDefault ((Obj.magic (Obj.magic (!gameFeatureFactory)))#cOLLIDABLE_INTERFACE_LAYER_PROCESSOR));
+            (self#addDefault ((Obj.magic (Obj.magic (!gameFeatureFactory)))#gAME_INPUT_LAYER_PROCESSOR));
+            (self#addDefault ((Obj.magic (Obj.magic (!gameFeatureFactory)))#tICKABLE_LAYER_PROCESSOR));
+            (self#addDefault ((Obj.magic (Obj.magic (!inputFeatureFactory)))#mULTI_KEY_PRESS));
+            (self#addDefault ((Obj.magic (Obj.magic (!inputFeatureFactory)))#rEMOVE_DUPLICATE_KEY_PRESSES));
+            (self#addDefault ((Obj.magic (Obj.magic (!gameFeatureFactory)))#sCREEN_SHAKE));
+            (self#addDefault ((Obj.magic (Obj.magic (!gameFeatureFactory)))#pOST_IMAGE_LOADING_MODIFICATION));
             let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
-            if (!operatingSystemInterface#isOverScan ()) then begin
-                (self#addDefault ((Obj.magic (Obj.magic !sensorFeatureFactory))#nO_ORIENTATION));
-                (self#addDefault ((Obj.magic (Obj.magic !touchFeatureFactory))#hIDE_SCREEN_BUTTONS))
+            if ((!operatingSystemInterface)#isOverScan ()) then begin
+                (self#addDefault ((Obj.magic (Obj.magic (!sensorFeatureFactory)))#nO_ORIENTATION));
+                (self#addDefault ((Obj.magic (Obj.magic (!touchFeatureFactory)))#hIDE_SCREEN_BUTTONS))
             end else begin
-                (self#addDefault ((Obj.magic (Obj.magic !sensorFeatureFactory))#oRIENTATION_SENSORS));
-                (self#addDefault ((Obj.magic (Obj.magic !touchFeatureFactory))#aUTO_HIDE_SHOW_SCREEN_BUTTONS))
+                (self#addDefault ((Obj.magic (Obj.magic (!sensorFeatureFactory)))#oRIENTATION_SENSORS));
+                (self#addDefault ((Obj.magic (Obj.magic (!touchFeatureFactory)))#aUTO_HIDE_SHOW_SCREEN_BUTTONS))
             end;
-            (self#addDefault ((Obj.magic (Obj.magic !touchFeatureFactory))#tOUCH_ENABLED));
+            (self#addDefault ((Obj.magic (Obj.magic (!touchFeatureFactory)))#tOUCH_ENABLED));
             (self#addDefault ((Obj.magic (java_call_static "MainFeatureFactory.getInstance" (Obj.repr ())))#fULL_SCREEN));
             (self#addDefault ((Obj.magic (java_call_static "MainFeatureFactory.getInstance" (Obj.repr ())))#lOAD_ONDEMAND))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e))))
         end)
         end

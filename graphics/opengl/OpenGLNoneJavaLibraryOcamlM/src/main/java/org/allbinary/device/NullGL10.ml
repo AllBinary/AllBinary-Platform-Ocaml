@@ -32,7 +32,7 @@ class nullGL10 () =
         end
     
 
-    method glAlphaFunc ((_func : int), (_ref_ : float)) : unit =
+    method glAlphaFunc ((_func : int), (_ref__l : float)) : unit =
         begin
         ()
         end
@@ -527,7 +527,7 @@ class nullGL10 () =
         end
     
 
-    method glStencilFunc ((_func : int), (_ref_ : int), (_mask : int)) : unit =
+    method glStencilFunc ((_func : int), (_ref__l : int), (_mask : int)) : unit =
         begin
         ()
         end

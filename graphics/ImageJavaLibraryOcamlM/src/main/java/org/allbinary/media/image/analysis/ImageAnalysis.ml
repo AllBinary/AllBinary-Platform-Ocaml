@@ -78,7 +78,7 @@ class imageAnalysis () =
         let colorRangeInterface = Obj.repr colorRangeInterface in
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ (java_string_of (Obj.repr (Obj.magic colorRangeInterface)))), (Obj.magic self), !commonStrings#pROCESS));
+        ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ (java_string_of (Obj.repr (Obj.magic colorRangeInterface)))), (Obj.magic self), (!commonStrings)#pROCESS));
         let imageAnalysisResultsArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic bufferedImageArray))) (Obj.magic 0)))) in ();
         for index = 0 to (Array.length (Obj.magic bufferedImageArray)) - 1 do
             (Obj.magic !imageAnalysisResultsArray).(index) <- (Obj.magic (java_call_static "ImageAnalysis.process" (Obj.repr ((Obj.magic bufferedImageArray).(index), (Obj.magic colorRangeInterface)))))
@@ -116,19 +116,19 @@ and process : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (bufferedImage
             for indexX = 0 to ((Obj.magic bufferedImage)#getWidth ()) - 1 do
                 let keyInteger : int ref = ref ((((Obj.magic bufferedImage)#getRGB (indexX, indexY)))) in ();
                 let colorCacheable : ColorCacheable.colorCacheable ref = ref (((Obj.magic ((ColorCacheFactory.getInstance ())#get (!keyInteger))) :> ColorCacheable.colorCacheable)) in ();
-                let color : Obj.t ref = ref ((Obj.repr (!colorCacheable#getColor ()))) in ();
+                let color : Obj.t ref = ref ((Obj.repr ((!colorCacheable)#getColor ()))) in ();
                 ignore (processColorRangeResults ((Obj.magic !imageAnalysisResults), (Obj.magic colorRangeInterface), (Obj.magic !color)));
-                ignore (processImageColorResults (((Obj.magic !imageAnalysisResults)#getImageColorResults ()), (Obj.magic colorRangeInterface), (Obj.magic !color)));
-                redTotal := (!redTotal + ((Obj.magic !color)#getRed ()));
-                greenTotal := (!greenTotal + ((Obj.magic !color)#getGreen ()));
-                blueTotal := (!blueTotal + ((Obj.magic !color)#getBlue ()))
+                ignore (processImageColorResults (((Obj.magic (!imageAnalysisResults))#getImageColorResults ()), (Obj.magic colorRangeInterface), (Obj.magic !color)));
+                redTotal := (!redTotal + ((Obj.magic (!color))#getRed ()));
+                greenTotal := (!greenTotal + ((Obj.magic (!color))#getGreen ()));
+                blueTotal := (!blueTotal + ((Obj.magic (!color))#getBlue ()))
             done
         done;
-        let totalPixels : int ref = ref ((((Obj.magic !imageAnalysisResults)#getImageColorRangeResults ())#getTotalPixelsChecked ())) in ();
-        let colorAverage : Obj.t ref = ref ((Obj.repr (((Obj.magic !imageAnalysisResults)#getImageColorResults ())#getColorAverage ()))) in ();
-        ignore ((Obj.magic !colorAverage)#setAvgRed (((float_of_int (!redTotal)) /. (float_of_int (!totalPixels)))));
-        ignore ((Obj.magic !colorAverage)#setAvgGreen (((float_of_int (!greenTotal)) /. (float_of_int (!totalPixels)))));
-        ignore ((Obj.magic !colorAverage)#setAvgBlue (((float_of_int (!blueTotal)) /. (float_of_int (!totalPixels)))));
+        let totalPixels : int ref = ref ((((Obj.magic (!imageAnalysisResults))#getImageColorRangeResults ())#getTotalPixelsChecked ())) in ();
+        let colorAverage : Obj.t ref = ref ((Obj.repr (((Obj.magic (!imageAnalysisResults))#getImageColorResults ())#getColorAverage ()))) in ();
+        ignore ((Obj.magic (!colorAverage))#setAvgRed (((float_of_int (!redTotal)) /. (float_of_int (!totalPixels)))));
+        ignore ((Obj.magic (!colorAverage))#setAvgGreen (((float_of_int (!greenTotal)) /. (float_of_int (!totalPixels)))));
+        ignore ((Obj.magic (!colorAverage))#setAvgBlue (((float_of_int (!blueTotal)) /. (float_of_int (!totalPixels)))));
         (Obj.magic ((Obj.magic !imageAnalysisResults)))
         end [@@warning "-20"]
 let () = java_register_static "ImageAnalysis.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

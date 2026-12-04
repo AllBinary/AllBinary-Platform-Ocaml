@@ -46,19 +46,19 @@ class authenticationHelperUtil () =
             ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ filePath), (Obj.magic self), "isAuthorized()"))
         end;
         let endIndex : int ref = ref (((HttpRequestUtil.getInstance ())#getLastSeparatorIndex (filePath))) in ();
-        let fullPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr ((URLGLOBALS.getWebappPath ()))) ^ (String.sub filePath (0) ((!endIndex) - (0)))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+        let fullPath : AbPath.abPath ref = ref (((new AbPath.abPath (((URLGLOBALS.getWebappPath ()) ^ (String.sub filePath (0) ((!endIndex) - (0)))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         let downloadFilePermissions : HttpFilePermissions.httpFilePermissions ref = ref (((new HttpFilePermissions.httpFilePermissions (!fullPath)) :> HttpFilePermissions.httpFilePermissions)) in ();
-        let userRoles : BasicArrayList.basicArrayList ref = ref (((!downloadFilePermissions#getUserRoles ()) :> BasicArrayList.basicArrayList)) in ();
+        let userRoles : BasicArrayList.basicArrayList ref = ref ((((!downloadFilePermissions)#getUserRoles ()) :> BasicArrayList.basicArrayList)) in ();
         let userRole : UserRole.userRole ref = ref ((((Obj.magic authenticationHelper)#getRole ()) :> UserRole.userRole)) in ();
-        let basicUserRole : BasicUserRole.basicUserRole ref = ref (((!userRole#getBasicUserRole ()) :> BasicUserRole.basicUserRole)) in ();
-        if (!userRoles#contains (!basicUserRole)) then begin
+        let basicUserRole : BasicUserRole.basicUserRole ref = ref ((((!userRole)#getBasicUserRole ()) :> BasicUserRole.basicUserRole)) in ();
+        if ((!userRoles)#contains (!basicUserRole)) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Authorized", (Obj.magic self), "isAuthorized()"))
             end;
             raise (Java_return (Obj.repr (true)))
         end else begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Not Authorized: " ^ (java_string_of (Obj.repr !basicUserRole))), (Obj.magic self), "isAuthorized()"))
+                ignore ((Obj.magic logUtil)#putF (("Not Authorized: " ^ (java_string_of (Obj.repr (!basicUserRole)))), (Obj.magic self), "isAuthorized()"))
             end;
             raise (Java_return (Obj.repr (false)))
         end

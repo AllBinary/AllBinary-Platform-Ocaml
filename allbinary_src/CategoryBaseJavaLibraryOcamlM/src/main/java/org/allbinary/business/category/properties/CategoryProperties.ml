@@ -40,7 +40,8 @@ open Allbinary_java [@@warning "-33"]
 let mAXDEPTH : int = 100
 let get_mAXDEPTH () = mAXDEPTH
 let () = java_register_static "CategoryProperties.get_mAXDEPTH" (fun _ -> Obj.repr (get_mAXDEPTH ()))
-class categoryProperties ((name : string)) =
+let jskip_categoryProperties : bool ref = ref false
+class categoryProperties () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
@@ -84,39 +85,39 @@ class categoryProperties ((name : string)) =
         let pathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let nextParentCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((Obj.magic categoryHierarchyInterface)#getParent ()) :> CategoryInterface.categoryInterface)) in ();
-        if ((Obj.repr (Obj.magic self)) != (Obj.repr (!nextParentCategoryInterface#getProperties ()))) then begin
+        if ((Obj.repr (Obj.magic self)) != (Obj.repr ((!nextParentCategoryInterface)#getProperties ()))) then begin
             let depthIndex : int ref = ref (0) in ();
             (try while (!nextParentCategoryInterface != (Obj.magic 0)) do
-                if ((!nextParentCategoryInterface#getProperties ())#isRealRoot ()) then begin
+                if (((!nextParentCategoryInterface)#getProperties ())#isRealRoot ()) then begin
                     raise Java_break
                 end;
-                if ((!nextParentCategoryInterface#getProperties ())#isRoot ()) then begin
-                    ignore (!list#addAt (0, (java_string_of (Obj.repr (!nextParentCategoryInterface#getPath ())))))
+                if (((!nextParentCategoryInterface)#getProperties ())#isRoot ()) then begin
+                    ignore ((!list)#addAt (0, (java_string_of (Obj.repr ((!nextParentCategoryInterface)#getPath ())))))
                 end else begin
-                    ignore (!pathStringBuffer#delete (0, (!pathStringBuffer#length ())));
-                    ignore (!list#addAt (0, (java_string_of (Obj.repr ((!pathStringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR))#append (((!nextParentCategoryInterface#getProperties ())#getValue ())))))))
+                    ignore ((!pathStringBuffer)#delete (0, ((!pathStringBuffer)#length ())));
+                    ignore ((!list)#addAt (0, (java_string_of (Obj.repr (((!pathStringBuffer)#append ((Obj.magic (Obj.magic (!abPathData)))#sEPARATOR))#append ((((!nextParentCategoryInterface)#getProperties ())#getValue ())))))))
                 end;
-                if ((Obj.repr !nextParentCategoryInterface) == (Obj.repr ((!nextParentCategoryInterface#getHierarchy ())#getParent ()))) then begin
+                if ((Obj.repr !nextParentCategoryInterface) == (Obj.repr (((!nextParentCategoryInterface)#getHierarchy ())#getParent ()))) then begin
                     raise Java_break
                 end;
-                nextParentCategoryInterface := ((!nextParentCategoryInterface#getHierarchy ())#getParent ());
+                nextParentCategoryInterface := (((!nextParentCategoryInterface)#getHierarchy ())#getParent ());
                 depthIndex := !depthIndex + 1;
                 if (!depthIndex > mAXDEPTH) then begin
                     raise (Failure ("Probably Major Error"))
                 end
             done with Java_break -> ())
         end;
-        ignore (!pathStringBuffer#delete (0, (!pathStringBuffer#length ())));
-        ignore ((!pathStringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR))#append ((self#getValue ())));
-        let size : int ref = ref ((!list#size ())) in ();
+        ignore ((!pathStringBuffer)#delete (0, ((!pathStringBuffer)#length ())));
+        ignore (((!pathStringBuffer)#append ((Obj.magic (Obj.magic (!abPathData)))#sEPARATOR))#append ((self#getValue ())));
+        let size : int ref = ref (((!list)#size ())) in ();
         for index = 0 to !size - 1 do
-            ignore (!pathStringBuffer#append ((Obj.magic (!list#get (index)))))
+            ignore ((!pathStringBuffer)#append ((Obj.magic ((!list)#get (index)))))
         done;
-        ignore (!pathStringBuffer#append ((Obj.magic (Obj.magic !abPathData))#sEPARATOR));
+        ignore ((!pathStringBuffer)#append ((Obj.magic (Obj.magic (!abPathData)))#sEPARATOR));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
-            ignore ((Obj.magic logUtil)#putF (("path = " ^ (java_string_of (Obj.repr !pathStringBuffer))), (Obj.magic self), "getPath"))
+            ignore ((Obj.magic logUtil)#putF (("path = " ^ (java_string_of (Obj.repr (!pathStringBuffer)))), (Obj.magic self), "getPath"))
         end;
-        (Obj.magic ((new AbPath.abPath ((java_string_of (Obj.repr !pathStringBuffer)), (StringUtil.getInstance ())#eMPTY_STRING))))
+        (Obj.magic ((new AbPath.abPath ((java_string_of (Obj.repr (!pathStringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING))))
         end [@@warning "-20"]
     
 
@@ -151,7 +152,7 @@ class categoryProperties ((name : string)) =
     method toHashMap () : java_hash_map =
         begin
         let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        ignore (!categoryHashMap#put ((CategoryData.getInstance ())#nAME, category));
+        ignore ((!categoryHashMap)#put ((CategoryData.getInstance ())#nAME, category));
         (!categoryHashMap :> java_hash_map)
         end
     
@@ -159,7 +160,7 @@ class categoryProperties ((name : string)) =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let categoryVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore (!categoryVector#add (category));
+        ignore ((!categoryVector)#add (category));
         (Obj.magic (!categoryVector))
         end
     
@@ -183,13 +184,39 @@ class categoryProperties ((name : string)) =
 
     initializer
       begin
+        let jskip = !jskip_categoryProperties in jskip_categoryProperties := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         ();
-        category <- name
+        if not jskip then begin ()
+        end
       end
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_categoryProperties_1_String (jself : Obj.t) ((name : string)) : unit =
+  let self : categoryProperties = Obj.magic jself in
+        self#set_category (name);
+  ignore self [@@warning "-26-27-32"]
+let jinit_categoryProperties_1_Node (jself : Obj.t) (node) : unit =
+  let self : categoryProperties = Obj.magic jself in
+        self#set_category ((CategoryUtil.getNameFromNode (node)));
+  ignore self [@@warning "-26-27-32"]
+let jinit_categoryProperties_1_HashMap (jself : Obj.t) ((categoryPropertiesHashMap : java_hash_map)) : unit =
+  let self : categoryProperties = Obj.magic jself in
+        self#set_category ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME))))))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CategoryProperties" (fun arguments -> Obj.repr (new categoryProperties (Obj.obj arguments)))
+let new_categoryProperties_1_String ((name : string)) =
+  let self = new categoryProperties () in
+        self#set_category (name);
+  self [@@warning "-26-27"]
+let new_categoryProperties_1_Node (node) =
+  let self = new categoryProperties () in
+        self#set_category ((CategoryUtil.getNameFromNode (node)));
+  self [@@warning "-26-27"]
+let new_categoryProperties_1_HashMap ((categoryPropertiesHashMap : java_hash_map)) =
+  let self = new categoryProperties () in
+        self#set_category ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME))))))));
+  self [@@warning "-26-27"]
 
 

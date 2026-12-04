@@ -84,7 +84,7 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         ();
         ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((self#logUtil)#putF (!commonStrings#sTART, (Obj.magic self), !commonStrings#iNIT));
+        ignore ((self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#iNIT));
         maxTileId <- maxTileId_arg;
         ignore (new GeographicMapCellType.geographicMapCellType (0, 0));
         let bLOCK_CELL_TYPE_arg : BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType ref = ref (((BasicPlatormGeographicMapCellType.createType (1)) :> BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType)) in ();
@@ -99,16 +99,16 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         let basicPlatormGeographicMapCellType : BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType ref = ref (((Obj.magic 0) :> BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType)) in ();
         while (enumerationUtil#hasMoreElements (!enumeration)) do
             key := (Obj.magic (enumerationUtil#nextElement (!enumeration)));
-            ignore ((self#logUtil)#putF (!key, (Obj.magic self), !commonStrings#iNIT));
+            ignore ((self#logUtil)#putF (!key, (Obj.magic self), (!commonStrings)#iNIT));
             idsWithTypeList := (Obj.magic (tileTypeToTileIdsMap#get (!key)));
             basicPlatormGeographicMapCellType := (new BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType (!idsWithTypeList));
-            if (!key = !pLATFORM) then begin
+            if ((!key) = !pLATFORM) then begin
                 bLOCK_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
             end;
-            if (!key = !jUMP_TRHU) then begin
+            if ((!key) = !jUMP_TRHU) then begin
                 jUMP_THRU_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
             end;
-            if (!key = !lADDER) then begin
+            if ((!key) = !lADDER) then begin
                 lADDER_CELL_TYPE_arg := !basicPlatormGeographicMapCellType
             end
         done;

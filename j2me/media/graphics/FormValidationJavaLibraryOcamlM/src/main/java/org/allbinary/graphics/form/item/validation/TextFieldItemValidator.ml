@@ -45,16 +45,16 @@ class textFieldItemValidator (textFieldItem_arg, (min_arg : int), (max_arg : int
     method isValid () : bool =
         begin
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
-        let result : bool ref = ref (!booleanFactory#tRUE) in ();
+        let result : bool ref = ref ((!booleanFactory)#tRUE) in ();
         let string : string ref = ref (((Obj.magic textFieldItem)#getString ())) in ();
-        let textLength : int ref = ref ((String.length !string)) in ();
+        let textLength : int ref = ref ((String.length (!string))) in ();
         if ((((!textLength = 0) && allowOnEmpty)) || ((!textLength > min) && (!textLength < max))) then begin
             ()
         end else begin
             if (!textLength < min) then begin
-                result := !booleanFactory#fALSE
+                result := (!booleanFactory)#fALSE
             end else if (!textLength > max) then begin
-                result := !booleanFactory#fALSE
+                result := (!booleanFactory)#fALSE
             end
         end;
         !result
@@ -65,16 +65,16 @@ class textFieldItemValidator (textFieldItem_arg, (min_arg : int), (max_arg : int
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let string : string ref = ref (((Obj.magic textFieldItem)#getString ())) in ();
-        let textLength : int ref = ref ((String.length !string)) in ();
+        let textLength : int ref = ref ((String.length (!string))) in ();
         if ((!textLength > min) && (!textLength < max)) then begin
             ()
         end else begin
             let label : string ref = ref (((Obj.magic textFieldItem)#getLabel ())) in ();
-            let name : string ref = ref ((String.sub !label (0) ((((String.length !label) - 2)) - (0)))) in ();
+            let name : string ref = ref ((String.sub (!label) (0) ((((String.length (!label)) - 2)) - (0)))) in ();
             if (!textLength < min) then begin
-                ignore (!list#add ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!name))#append (" is to short"))))))
+                ignore ((!list)#add ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!name))#append (" is to short"))))))
             end else if (!textLength > max) then begin
-                ignore (!list#add ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!name))#append (" is to long"))))))
+                ignore ((!list)#add ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!name))#append (" is to long"))))))
             end
         end;
         (Obj.magic (!list))

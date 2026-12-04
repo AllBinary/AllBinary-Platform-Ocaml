@@ -80,16 +80,16 @@ class imageScaleUtil () =
         try
         begin
         let originalAndroidImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic originalImage)))) in ();
-        let originalBitmap : Obj.t ref = ref ((Obj.repr ((Obj.magic !originalAndroidImage)#getBitmap ()))) in ();
-        let width : int ref = ref ((int_of_float (((((Obj.magic !originalBitmap)#getWidth ()) *. scaleX))))) in ();
-        let height : int ref = ref ((int_of_float (((((Obj.magic !originalBitmap)#getHeight ()) *. scaleY))))) in ();
+        let originalBitmap : Obj.t ref = ref ((Obj.repr ((Obj.magic (!originalAndroidImage))#getBitmap ()))) in ();
+        let width : int ref = ref ((int_of_float (((((Obj.magic (!originalBitmap))#getWidth ()) *. scaleX))))) in ();
+        let height : int ref = ref ((int_of_float (((((Obj.magic (!originalBitmap))#getHeight ()) *. scaleY))))) in ();
         let index : int ref = ref ((imageBasicArrayList#indexOf ((Obj.magic originalImage)))) in ();
         let alreadyAvailable : bool ref = ref (false) in ();
         if (!index >= 0) then begin
             let scaleX2Float : float ref = ref ((Obj.magic (scaleXBasicArrayList#get (!index)))) in ();
-            let scaleX2 : float ref = ref (!scaleX2Float) in ();
+            let scaleX2 : float ref = ref ((!scaleX2Float)) in ();
             let scaleY2Float : float ref = ref ((Obj.magic (scaleYBasicArrayList#get (!index)))) in ();
-            let scaleY2 : float ref = ref (!scaleY2Float) in ();
+            let scaleY2 : float ref = ref ((!scaleY2Float)) in ();
             if ((!scaleX2 = scaleX) && (!scaleY2 = scaleY)) then begin
                 alreadyAvailable := true
             end
@@ -119,10 +119,10 @@ class imageScaleUtil () =
         end else begin
             image := Obj.repr (((Obj.magic imageCache)#get (commonStrings#cREATE_IMAGE, width, height)))
         end;
-        if ((Obj.magic !image)#isMutable ()) then begin
+        if ((Obj.magic (!image))#isMutable ()) then begin
             let matrix : Obj.t ref = ref ((Obj.repr (new Matrix.matrix ()))) in ();
             (self#scale ((Obj.magic !image), (Obj.magic !matrix), scaleX, scaleY));
-            ignore (((Obj.magic !image)#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
+            ignore (((Obj.magic (!image))#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
             raise (Failure ("Not Mutable"))
@@ -137,7 +137,7 @@ class imageScaleUtil () =
         begin
         ignore ((Obj.magic matrix)#setScale (scaleX, scaleY));
         let canvas : Obj.t ref = ref ((Obj.repr (((Obj.magic (Obj.magic image)))#getCanvas ()))) in ();
-        ignore ((Obj.magic !canvas)#concat ((Obj.magic matrix)))
+        ignore ((Obj.magic (!canvas))#concat ((Obj.magic matrix)))
         end [@@warning "-20"]
 
     initializer

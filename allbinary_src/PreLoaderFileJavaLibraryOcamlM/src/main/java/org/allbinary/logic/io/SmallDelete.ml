@@ -54,11 +54,11 @@ class smallDelete ((fileName_arg : string)) =
                 let text : string ref = ref ((String.sub string (!endIndex) (((String.length string)) - (!endIndex)))) in ();
                 let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (fileName))) :> java_file_output_stream)) in ();
                 let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
-                ignore (!idOutData#writeBytes (!text));
+                ignore ((!idOutData)#writeBytes (!text));
                 raise (Java_return (Obj.repr (true)))
             end;
             false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "deleteAtStart", e))
             end;
@@ -81,11 +81,11 @@ class smallDelete ((fileName_arg : string)) =
                 let text : string ref = ref ((String.sub string ((!endIndex + (String.length end_))) (((String.length string)) - ((!endIndex + (String.length end_)))))) in ();
                 let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (fileName))) :> java_file_output_stream)) in ();
                 let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
-                ignore (!idOutData#writeBytes (((!newStart ^ newText) ^ !text)));
+                ignore ((!idOutData)#writeBytes (((!newStart ^ newText) ^ !text)));
                 raise (Java_return (Obj.repr (true)))
             end;
             false
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "deleteAtStart", e))
             end;

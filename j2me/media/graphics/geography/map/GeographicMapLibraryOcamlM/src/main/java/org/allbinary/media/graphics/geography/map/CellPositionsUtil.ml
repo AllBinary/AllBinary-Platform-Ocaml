@@ -46,7 +46,7 @@ class cellPositionsUtil () =
         end;
         for rowIndex = 0 to rows - 1 do
             for columnIndex = 0 to columns - 1 do
-                let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt ((((Obj.magic topRightGeographicMapCellPosition)#getColumn ()) + columnIndex), (((Obj.magic topRightGeographicMapCellPosition)#getRow ()) + rowIndex))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+                let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt ((((Obj.magic topRightGeographicMapCellPosition)#getColumn ()) + columnIndex), (((Obj.magic topRightGeographicMapCellPosition)#getRow ()) + rowIndex))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                 ignore ((Obj.magic reusableList)#add (!geographicMapCellPosition))
             done
         done;
@@ -64,8 +64,8 @@ class cellPositionsUtil () =
         for index = (((Obj.magic occupyList)#size ()) - 1) downto 0 do
             let layerGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((Obj.magic occupyList)#get (index))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             let surroundingGeographicMapCellPositionList : BasicArrayList.basicArrayList ref = ref (((self#getAllSurroundingAt ((Obj.magic geographicMapInterface), !layerGeographicMapCellPosition, reusableSingleThreadedSurroundingList)) :> BasicArrayList.basicArrayList)) in ();
-            for index2 = ((!surroundingGeographicMapCellPositionList#size ()) - 1) downto 0 do
-                let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic (!surroundingGeographicMapCellPositionList#get (index2))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            for index2 = (((!surroundingGeographicMapCellPositionList)#size ()) - 1) downto 0 do
+                let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((!surroundingGeographicMapCellPositionList)#get (index2))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                 if ((not ((Obj.magic reusableList)#contains (!geographicMapCellPosition))) && (not ((Obj.magic occupyList)#contains (!geographicMapCellPosition)))) then begin
                     ignore ((Obj.magic reusableList)#add (!geographicMapCellPosition))
                 end
@@ -88,8 +88,8 @@ class cellPositionsUtil () =
         for index = 0 to 8 - 1 do
             column := (((Obj.magic layerGeographicMapCellPosition)#getColumn ()) + surroundArray.(index).(0));
             row := (((Obj.magic layerGeographicMapCellPosition)#getRow ()) + surroundArray.(index).(1));
-            if (!tiledLayer#isOnTileLayer (!column, !row)) then begin
-                let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((!geographicMapCellPositionFactory#getAt (!column, !row)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+            if ((!tiledLayer)#isOnTileLayer (!column, !row)) then begin
+                let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapCellPositionFactory)#getAt (!column, !row)) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                 ignore ((Obj.magic reusableSurroundingList)#add (!geographicMapCellPosition))
             end
         done;

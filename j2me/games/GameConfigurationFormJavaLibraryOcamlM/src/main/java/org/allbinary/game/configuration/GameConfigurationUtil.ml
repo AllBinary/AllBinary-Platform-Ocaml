@@ -56,7 +56,7 @@ class gameConfigurationUtil () =
         begin
         (self#update ((Obj.magic gauge)));
         let gameConfigurationSingleton : GameConfigurationSingleton.gameConfigurationSingleton ref = ref (((GameConfigurationSingleton.getInstance ()) :> GameConfigurationSingleton.gameConfigurationSingleton)) in ();
-        let gameConfiguration : GameConfiguration.gameConfiguration ref = ref (((!gameConfigurationSingleton#getInstanceByName (((Obj.magic gauge)#getLabel ()))) :> GameConfiguration.gameConfiguration)) in ();
+        let gameConfiguration : GameConfiguration.gameConfiguration ref = ref ((((!gameConfigurationSingleton)#getInstanceByName (((Obj.magic gauge)#getLabel ()))) :> GameConfiguration.gameConfiguration)) in ();
         (self#updateChallange ((Obj.magic gameOptionsForm), !gameConfiguration))
         end [@@warning "-20"]
     
@@ -65,18 +65,18 @@ class gameConfigurationUtil () =
         let gauge = Obj.repr gauge in
         begin
         let gameConfigurationSingleton : GameConfigurationSingleton.gameConfigurationSingleton ref = ref (((GameConfigurationSingleton.getInstance ()) :> GameConfigurationSingleton.gameConfigurationSingleton)) in ();
-        let gameConfiguration : GameConfiguration.gameConfiguration ref = ref (((!gameConfigurationSingleton#getInstanceByName (((Obj.magic gauge)#getLabel ()))) :> GameConfiguration.gameConfiguration)) in ();
+        let gameConfiguration : GameConfiguration.gameConfiguration ref = ref ((((!gameConfigurationSingleton)#getInstanceByName (((Obj.magic gauge)#getLabel ()))) :> GameConfiguration.gameConfiguration)) in ();
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
-        let value : int ref = ref ((!smallIntegerSingletonFactory#getAt ((((Obj.magic gauge)#getValue ()) + (java_int_value (Obj.repr (!gameConfiguration#getMinValue ()))))))) in ();
+        let value : int ref = ref (((!smallIntegerSingletonFactory)#getAt ((((Obj.magic gauge)#getValue ()) + (java_int_value (Obj.repr ((!gameConfiguration)#getMinValue ()))))))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append (gAUGE_UPDATE));
-        ignore (!stringBuffer#append ((!gameConfiguration#getName ())));
-        ignore (!stringBuffer#append (fROM));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (!gameConfiguration#getValue ()))))))));
-        ignore (!stringBuffer#append (tO));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr (!value)))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), commonStrings#uPDATE));
-        ignore (!gameConfiguration#setValue (!value))
+        ignore ((!stringBuffer)#append (gAUGE_UPDATE));
+        ignore ((!stringBuffer)#append (((!gameConfiguration)#getName ())));
+        ignore ((!stringBuffer)#append (fROM));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr ((!gameConfiguration)#getValue ())))));
+        ignore ((!stringBuffer)#append (tO));
+        ignore ((!stringBuffer)#appendint ((!value)));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#uPDATE));
+        ignore ((!gameConfiguration)#setValue (!value))
         end [@@warning "-20"]
     
 
@@ -84,15 +84,15 @@ class gameConfigurationUtil () =
         let gauge = Obj.repr gauge in
         begin
         let gameConfigurationSingleton : GameConfigurationSingleton.gameConfigurationSingleton ref = ref (((GameConfigurationSingleton.getInstance ()) :> GameConfigurationSingleton.gameConfigurationSingleton)) in ();
-        let gameConfiguration : GameConfiguration.gameConfiguration ref = ref (((!gameConfigurationSingleton#getInstanceByName (((Obj.magic gauge)#getLabel ()))) :> GameConfiguration.gameConfiguration)) in ();
+        let gameConfiguration : GameConfiguration.gameConfiguration ref = ref ((((!gameConfigurationSingleton)#getInstanceByName (((Obj.magic gauge)#getLabel ()))) :> GameConfiguration.gameConfiguration)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Gauge Default: "));
-        ignore (!stringBuffer#append ((!gameConfiguration#getName ())));
-        ignore (!stringBuffer#append (tO));
-        ignore (!stringBuffer#appendint ((java_to_int (Obj.repr ((java_int_value (Obj.repr (!gameConfiguration#getDefaultValue ()))))))));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "setDefault"));
-        ignore ((Obj.magic gauge)#setValue (((java_int_value (Obj.repr (!gameConfiguration#getDefaultValue ()))) - (java_int_value (Obj.repr (!gameConfiguration#getMinValue ()))))));
-        ignore (!gameConfiguration#setValue ((!gameConfiguration#getDefaultValue ())))
+        ignore ((!stringBuffer)#append ("Gauge Default: "));
+        ignore ((!stringBuffer)#append (((!gameConfiguration)#getName ())));
+        ignore ((!stringBuffer)#append (tO));
+        ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr ((!gameConfiguration)#getDefaultValue ())))));
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "setDefault"));
+        ignore ((Obj.magic gauge)#setValue (((java_int_value (Obj.repr ((!gameConfiguration)#getDefaultValue ()))) - (java_int_value (Obj.repr ((!gameConfiguration)#getMinValue ()))))));
+        ignore ((!gameConfiguration)#setValue (((!gameConfiguration)#getDefaultValue ())))
         end [@@warning "-20"]
     
 
@@ -102,27 +102,27 @@ class gameConfigurationUtil () =
         begin
         let gameConfigurationSingleton : GameConfigurationSingleton.gameConfigurationSingleton ref = ref (((GameConfigurationSingleton.getInstance ()) :> GameConfigurationSingleton.gameConfigurationSingleton)) in ();
         let gameConfigurationCentral : GameConfigurationCentral.gameConfigurationCentral ref = ref (((GameConfigurationCentral.getInstance ()) :> GameConfigurationCentral.gameConfigurationCentral)) in ();
-        if ((Obj.repr (Obj.magic gameConfiguration)) == (Obj.repr !gameConfigurationCentral#cHALLENGE_LEVEL)) then begin
+        if ((Obj.repr (Obj.magic gameConfiguration)) == (Obj.repr (!gameConfigurationCentral)#cHALLENGE_LEVEL)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "updateChallange"));
-            ignore (!gameConfigurationCentral#cOLLIDE_DAMAGE#setValue (((Obj.magic gameConfiguration)#getValue ())));
-            ignore (!gameConfigurationCentral#aTTACK_CHALLENGE_LEVEL#setValue (((Obj.magic gameConfiguration)#getValue ())));
-            ignore (!gameConfigurationCentral#dURABILITY_CHALLENGE_LEVEL#setValue (((Obj.magic gameConfiguration)#getValue ())));
-            ignore (!gameConfigurationCentral#sPEED_CHALLENGE_LEVEL#setValue (((Obj.magic gameConfiguration)#getValue ())));
+            ignore ((!gameConfigurationCentral)#cOLLIDE_DAMAGE#setValue (((Obj.magic gameConfiguration)#getValue ())));
+            ignore ((!gameConfigurationCentral)#aTTACK_CHALLENGE_LEVEL#setValue (((Obj.magic gameConfiguration)#getValue ())));
+            ignore ((!gameConfigurationCentral)#dURABILITY_CHALLENGE_LEVEL#setValue (((Obj.magic gameConfiguration)#getValue ())));
+            ignore ((!gameConfigurationCentral)#sPEED_CHALLENGE_LEVEL#setValue (((Obj.magic gameConfiguration)#getValue ())));
             let size : int ref = ref (((Obj.magic gameOptionsForm)#size ())) in ();
             for index = 0 to !size - 1 do
                 let item : Obj.t ref = ref ((Obj.repr ((Obj.magic gameOptionsForm)#get (index)))) in ();
                 if (java_instanceof (Obj.repr (Obj.magic !item)) "GameConfigurationGauge") then begin
                     let gauge : GameConfigurationGauge.gameConfigurationGauge ref = ref (((Obj.magic (Obj.magic !item)) :> GameConfigurationGauge.gameConfigurationGauge)) in ();
-                    let name : string ref = ref (((Obj.magic !item)#getLabel ())) in ();
-                    let nextGameConfiguration : GameConfiguration.gameConfiguration ref = ref (((!gameConfigurationSingleton#getInstanceByName (!name)) :> GameConfiguration.gameConfiguration)) in ();
-                    if ((Obj.repr !nextGameConfiguration) == (Obj.repr !gameConfigurationCentral#cOLLIDE_DAMAGE)) then begin
-                        ignore (!gauge#setValue (((java_int_value (Obj.repr (!gameConfigurationCentral#cOLLIDE_DAMAGE#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ()))))))
-                    end else if ((Obj.repr !nextGameConfiguration) == (Obj.repr !gameConfigurationCentral#dURABILITY_CHALLENGE_LEVEL)) then begin
-                        ignore (!gauge#setValue (((java_int_value (Obj.repr (!gameConfigurationCentral#dURABILITY_CHALLENGE_LEVEL#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ()))))))
-                    end else if ((Obj.repr !nextGameConfiguration) == (Obj.repr !gameConfigurationCentral#aTTACK_CHALLENGE_LEVEL)) then begin
-                        ignore (!gauge#setValue (((java_int_value (Obj.repr (!gameConfigurationCentral#aTTACK_CHALLENGE_LEVEL#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ()))))))
-                    end else if ((Obj.repr !nextGameConfiguration) == (Obj.repr !gameConfigurationCentral#sPEED_CHALLENGE_LEVEL)) then begin
-                        ignore (!gauge#setValue (((java_int_value (Obj.repr (!gameConfigurationCentral#sPEED_CHALLENGE_LEVEL#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ()))))))
+                    let name : string ref = ref (((Obj.magic (!item))#getLabel ())) in ();
+                    let nextGameConfiguration : GameConfiguration.gameConfiguration ref = ref ((((!gameConfigurationSingleton)#getInstanceByName (!name)) :> GameConfiguration.gameConfiguration)) in ();
+                    if ((Obj.repr !nextGameConfiguration) == (Obj.repr (!gameConfigurationCentral)#cOLLIDE_DAMAGE)) then begin
+                        ignore ((!gauge)#setValue (((java_int_value (Obj.repr ((!gameConfigurationCentral)#cOLLIDE_DAMAGE#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ()))))))
+                    end else if ((Obj.repr !nextGameConfiguration) == (Obj.repr (!gameConfigurationCentral)#dURABILITY_CHALLENGE_LEVEL)) then begin
+                        ignore ((!gauge)#setValue (((java_int_value (Obj.repr ((!gameConfigurationCentral)#dURABILITY_CHALLENGE_LEVEL#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ()))))))
+                    end else if ((Obj.repr !nextGameConfiguration) == (Obj.repr (!gameConfigurationCentral)#aTTACK_CHALLENGE_LEVEL)) then begin
+                        ignore ((!gauge)#setValue (((java_int_value (Obj.repr ((!gameConfigurationCentral)#aTTACK_CHALLENGE_LEVEL#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ()))))))
+                    end else if ((Obj.repr !nextGameConfiguration) == (Obj.repr (!gameConfigurationCentral)#sPEED_CHALLENGE_LEVEL)) then begin
+                        ignore ((!gauge)#setValue (((java_int_value (Obj.repr ((!gameConfigurationCentral)#sPEED_CHALLENGE_LEVEL#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ()))))))
                     end
                 end
             done
@@ -134,7 +134,7 @@ class gameConfigurationUtil () =
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "updateCompetitionValue"));
         let gameConfigurationCentral : GameConfigurationCentral.gameConfigurationCentral ref = ref (((GameConfigurationCentral.getInstance ()) :> GameConfigurationCentral.gameConfigurationCentral)) in ();
-        cOMPETITION_VALUE <- ((((java_int_value (Obj.repr (!gameConfigurationCentral#cOLLIDE_DAMAGE#getValue ()))) + (java_int_value (Obj.repr (!gameConfigurationCentral#aTTACK_CHALLENGE_LEVEL#getValue ())))) + (java_int_value (Obj.repr (!gameConfigurationCentral#dURABILITY_CHALLENGE_LEVEL#getValue ())))) + (java_int_value (Obj.repr (!gameConfigurationCentral#sPEED_CHALLENGE_LEVEL#getValue ()))));
+        cOMPETITION_VALUE <- ((((java_int_value (Obj.repr ((!gameConfigurationCentral)#cOLLIDE_DAMAGE#getValue ()))) + (java_int_value (Obj.repr ((!gameConfigurationCentral)#aTTACK_CHALLENGE_LEVEL#getValue ())))) + (java_int_value (Obj.repr ((!gameConfigurationCentral)#dURABILITY_CHALLENGE_LEVEL#getValue ())))) + (java_int_value (Obj.repr ((!gameConfigurationCentral)#sPEED_CHALLENGE_LEVEL#getValue ()))));
         cOMPETITION_VALUE <- ((cOMPETITION_VALUE asr 2))
         end
     

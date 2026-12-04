@@ -24,17 +24,17 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.Rectangle *)
 (* import org.allbinary.game.multiplayer.layer.RemoteInfo *)
 
-class visualWaypointLayer (remoteInfo, (parentLayer : PathFindingLayerInterface.pathFindingLayerInterface), (groupInterface : Group.group array), (rootName : string), (name : string), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x : int), (y : int)) =
+class visualWaypointLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), (groupInterface_arg : Group.group array), (rootName_arg : string), (name_arg : string), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (x_arg : int), (y_arg : int)) =
   object (self)
-    inherit WaypointLayer.waypointLayer (remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+    inherit WaypointLayer.waypointLayer (remoteInfo, parentLayer_arg, groupInterface_arg, rootName_arg, name_arg, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x_arg, y_arg)
     
     
 
     method createHudPaintable : 'return. unit -> 'return = fun () ->
         begin
         let rtsLayerHudPaintable : WaypointInfoHudPaintable.waypointInfoHudPaintable ref = ref (((WaypointInfoHudPaintableSingleton.getInstance ()) :> WaypointInfoHudPaintable.waypointInfoHudPaintable)) in ();
-        ignore (!rtsLayerHudPaintable#setBasicColorP (((self#allBinaryGameLayerManagerP)#getForegroundBasicColor ())));
-        ignore (!rtsLayerHudPaintable#setRtsLayer ((Obj.magic self)));
+        ignore ((!rtsLayerHudPaintable)#setBasicColorP (((self#allBinaryGameLayerManagerP)#getForegroundBasicColor ())));
+        ignore ((!rtsLayerHudPaintable)#setRtsLayer ((Obj.magic self)));
         (Obj.magic (!rtsLayerHudPaintable))
         end [@@warning "-7"]
     

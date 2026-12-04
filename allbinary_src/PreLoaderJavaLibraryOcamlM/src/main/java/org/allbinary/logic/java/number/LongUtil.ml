@@ -23,15 +23,15 @@ open Allbinary_java [@@warning "-33"]
 let fillIn ((end_ : string)) : string =
         begin
         let frameStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        if ((!frameStringBuffer#length ()) < (LongData.get_mAX_LONG_LENGTH ())) then begin
+        if (((!frameStringBuffer)#length ()) < (LongData.get_mAX_LONG_LENGTH ())) then begin
             let commonPhoneStrings : CommonPhoneStrings.commonPhoneStrings ref = ref (((CommonPhoneStrings.getInstance ()) :> CommonPhoneStrings.commonPhoneStrings)) in ();
-            let size : int ref = ref (((LongData.get_mAX_LONG_LENGTH ()) - (!frameStringBuffer#length ()))) in ();
+            let size : int ref = ref (((LongData.get_mAX_LONG_LENGTH ()) - ((!frameStringBuffer)#length ()))) in ();
             for _index = 0 to !size - 1 do
-                ignore (!frameStringBuffer#append (!commonPhoneStrings#zERO))
+                ignore ((!frameStringBuffer)#append ((!commonPhoneStrings)#zERO))
             done
         end;
-        ignore (!frameStringBuffer#append (end_));
-        (java_string_of (Obj.repr !frameStringBuffer))
+        ignore ((!frameStringBuffer)#append (end_));
+        (java_string_of (Obj.repr (!frameStringBuffer)))
         end
 
 let () = java_register_static "LongUtil.fillIn" (fun arguments -> Obj.repr (fillIn (Obj.obj arguments)))

@@ -49,9 +49,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-class diveAndDirectionalTrackingAI ((ownerLayerInterface : AllBinaryLayer.allBinaryLayer), (artificialIntelligenceInterface_arg : ArtificialIntelligenceInterface.artificialIntelligenceInterface), (gameInput : GameInput.gameInput), (visitor : Visitor.visitor)) =
+class diveAndDirectionalTrackingAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (artificialIntelligenceInterface_arg : ArtificialIntelligenceInterface.artificialIntelligenceInterface), (gameInput_arg : GameInput.gameInput), (visitor : Visitor.visitor)) =
   object (self)
-    inherit BasicAI.basicAI (ownerLayerInterface, gameInput) as super
+    inherit BasicAI.basicAI (ownerLayerInterface_arg, gameInput_arg) as super
     val mutable mathUtil : MathUtil.mathUtil = (Obj.magic 0)
     method mathUtil = mathUtil
     method set_mathUtil value' = mathUtil <- value'
@@ -136,39 +136,39 @@ class diveAndDirectionalTrackingAI ((ownerLayerInterface : AllBinaryLayer.allBin
             raise (Java_return (Obj.repr (())))
         end;
         let lastTrackingEvent : TrackingEvent.trackingEvent ref = ref (((Obj.magic (list#removeAt (0))) :> TrackingEvent.trackingEvent)) in ();
-        lastTrackingLayerInterface <- (!lastTrackingEvent#getLayerInterface ());
+        lastTrackingLayerInterface <- ((!lastTrackingEvent)#getLayerInterface ());
         let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref ((lastTrackingLayerInterface :> AllBinaryLayer.allBinaryLayer)) in ();
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        let groupArray : Group.group array ref = ref ((!layerInterface#getGroupInterface ())) in ();
-        let ownerGroupArray : Group.group array ref = ref ((!ownerLayerInterface#getGroupInterface ())) in ();
+        let groupArray : Group.group array ref = ref (((!layerInterface)#getGroupInterface ())) in ();
+        let ownerGroupArray : Group.group array ref = ref (((!ownerLayerInterface)#getGroupInterface ())) in ();
         if ((Obj.repr !groupArray) == (Obj.repr !ownerGroupArray)) then begin
             raise (Java_return (Obj.repr (())))
         end;
         let x : int ref = ref ((lastTrackingLayerInterface#getXP ())) in ();
         let y : int ref = ref ((lastTrackingLayerInterface#getYP ())) in ();
-        let yDistance : int ref = ref ((((!ownerLayerInterface#getYP ()) - !y) - (!ownerLayerInterface#getHeight ()))) in ();
-        let xDistance : int ref = ref ((((!ownerLayerInterface#getXP ()) - !x) - (!ownerLayerInterface#getWidth ()))) in ();
+        let yDistance : int ref = ref (((((!ownerLayerInterface)#getYP ()) - !y) - ((!ownerLayerInterface)#getHeight ()))) in ();
+        let xDistance : int ref = ref (((((!ownerLayerInterface)#getXP ()) - !x) - ((!ownerLayerInterface)#getWidth ()))) in ();
         let directionFactory_arg : DirectionFactory.directionFactory ref = ref (((DirectionFactory.getInstance ()) :> DirectionFactory.directionFactory)) in ();
         if ((mathUtil#abs (!yDistance)) > (mathUtil#abs (!xDistance))) then begin
             if (!yDistance > mIN_DISTANCE) then begin
-                directionOfTarget <- !directionFactory_arg#uP
+                directionOfTarget <- (!directionFactory_arg)#uP
             end else if (!yDistance < (- mIN_DISTANCE)) then begin
-                directionOfTarget <- !directionFactory_arg#dOWN
+                directionOfTarget <- (!directionFactory_arg)#dOWN
             end
         end else begin
             if (!xDistance > mIN_DISTANCE) then begin
-                directionOfTarget <- !directionFactory_arg#lEFT
+                directionOfTarget <- (!directionFactory_arg)#lEFT
             end else if (!xDistance < (- mIN_DISTANCE)) then begin
-                directionOfTarget <- !directionFactory_arg#rIGHT
+                directionOfTarget <- (!directionFactory_arg)#rIGHT
             end
         end;
-        if ((not initialDropped) && ((Obj.repr directionOfTarget) != (Obj.repr !directionFactory_arg#nOT_BORDERED_WITH))) then begin
+        if ((not initialDropped) && ((Obj.repr directionOfTarget) != (Obj.repr (!directionFactory_arg)#nOT_BORDERED_WITH))) then begin
             (self#drop ())
         end;
         if initialDropped then begin
-            if (((Obj.repr directionOfTarget) == (Obj.repr !directionFactory_arg#uP)) || ((Obj.repr directionOfTarget) == (Obj.repr !directionFactory_arg#dOWN))) then begin
+            if (((Obj.repr directionOfTarget) == (Obj.repr (!directionFactory_arg)#uP)) || ((Obj.repr directionOfTarget) == (Obj.repr (!directionFactory_arg)#dOWN))) then begin
                 (self#verticalTargeting (!x))
-            end else if (((Obj.repr directionOfTarget) == (Obj.repr !directionFactory_arg#lEFT)) || ((Obj.repr directionOfTarget) == (Obj.repr !directionFactory_arg#rIGHT))) then begin
+            end else if (((Obj.repr directionOfTarget) == (Obj.repr (!directionFactory_arg)#lEFT)) || ((Obj.repr directionOfTarget) == (Obj.repr (!directionFactory_arg)#rIGHT))) then begin
                 (self#horizontalTargeting (!y))
             end else begin
                 ignore (artificialIntelligenceInterface#processAI ((Obj.magic allBinaryLayerManager)))
@@ -181,13 +181,13 @@ class diveAndDirectionalTrackingAI ((ownerLayerInterface : AllBinaryLayer.allBin
     method verticalTargeting ((x : int)) : unit =
         begin
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        if ((!ownerLayerInterface#getXP ()) < x) then begin
+        if (((!ownerLayerInterface)#getXP ()) < x) then begin
             (self#moveRight ())
         end;
-        if ((!ownerLayerInterface#getXP ()) > x) then begin
+        if (((!ownerLayerInterface)#getXP ()) > x) then begin
             (self#moveLeft ())
         end;
-        if (((!ownerLayerInterface#getXP ()) > (x - 3)) && ((!ownerLayerInterface#getXP ()) < (x + 3))) then begin
+        if ((((!ownerLayerInterface)#getXP ()) > (x - 3)) && (((!ownerLayerInterface)#getXP ()) < (x + 3))) then begin
             (self#setDive ())
         end
         end [@@warning "-7"]
@@ -196,13 +196,13 @@ class diveAndDirectionalTrackingAI ((ownerLayerInterface : AllBinaryLayer.allBin
     method horizontalTargeting ((y : int)) : unit =
         begin
         let ownerLayerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((self#getOwnerLayerInterface ()) :> AllBinaryLayer.allBinaryLayer)) in ();
-        if ((!ownerLayerInterface#getYP ()) < y) then begin
+        if (((!ownerLayerInterface)#getYP ()) < y) then begin
             (self#moveDown ())
         end;
-        if ((!ownerLayerInterface#getYP ()) > y) then begin
+        if (((!ownerLayerInterface)#getYP ()) > y) then begin
             (self#moveUp ())
         end;
-        if (((!ownerLayerInterface#getYP ()) > (y - 3)) && ((!ownerLayerInterface#getYP ()) < (y + 3))) then begin
+        if ((((!ownerLayerInterface)#getYP ()) > (y - 3)) && (((!ownerLayerInterface)#getYP ()) < (y + 3))) then begin
             (self#setDive ())
         end
         end [@@warning "-7"]
@@ -362,10 +362,10 @@ class diveAndDirectionalTrackingAI ((ownerLayerInterface : AllBinaryLayer.allBin
     method toString () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ((super#toString ())));
-        ignore (!stringBuffer#append (" LastDirection: "));
-        ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString ((self#getLastDirection ())))));
-        (java_string_of (Obj.repr !stringBuffer))
+        ignore ((!stringBuffer)#append ((super#toString ())));
+        ignore ((!stringBuffer)#append (" LastDirection: "));
+        ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((self#getLastDirection ())))));
+        (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
 
     initializer
@@ -391,9 +391,9 @@ class diveAndDirectionalTrackingAI ((ownerLayerInterface : AllBinaryLayer.allBin
         aiVistor <- visitor;
         artificialIntelligenceInterface <- artificialIntelligenceInterface_arg;
         let directionalCompositeInterface : DirectionalCompositeInterface.directionalCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> DirectionalCompositeInterface.directionalCompositeInterface)) in ();
-        directionalInterface <- (!directionalCompositeInterface#getDirectionalInterface ());
+        directionalInterface <- ((!directionalCompositeInterface)#getDirectionalInterface ());
         let velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface)) in ();
-        velocityInterface <- (!velocityInterfaceCompositeInterface#getVelocityProperties ());
+        velocityInterface <- ((!velocityInterfaceCompositeInterface)#getVelocityProperties ());
         ignore ((DestroyedEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)));
         (self#init ())
       end

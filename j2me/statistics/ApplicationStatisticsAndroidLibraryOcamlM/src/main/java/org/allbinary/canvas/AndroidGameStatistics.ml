@@ -68,7 +68,7 @@ class androidGameStatistics () =
     method toStringArray () : string array =
         begin
         let stringArray : string array ref = ref ((super#toStringArray ())) in ();
-        for index = 0 to (Array.length !stringArray) - 1 do
+        for index = 0 to (Array.length (!stringArray)) - 1 do
             aNDROID_STRING_ARRAY.(index) <- !stringArray.(index)
         done;
         let totalTime : int ref = ref (((self#getTimeDelayHelper ())#getElapsed ((self#gameTickTimeDelayHelper)#startTime))) in ();
@@ -88,15 +88,15 @@ class androidGameStatistics () =
         totalTime := ((!totalTime / 1000));
         if (!totalTime > 0) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ((super#toStringAt (!totalTime))));
+            ignore ((!stringBuffer)#append ((super#toStringAt (!totalTime))));
             if (totalOnDraws > 0) then begin
-                ignore (!stringBuffer#append (tOTAL_ONDRAWS));
-                ignore (!stringBuffer#append ((string_of_int (totalOnDraws))));
-                ignore (!stringBuffer#append (oNDRAWS_RATE));
+                ignore ((!stringBuffer)#append (tOTAL_ONDRAWS));
+                ignore ((!stringBuffer)#append ((string_of_int (totalOnDraws))));
+                ignore ((!stringBuffer)#append (oNDRAWS_RATE));
                 let drawsOverTime : string ref = ref ((string_of_int ((totalOnDraws / !totalTime)))) in ();
-                ignore (!stringBuffer#append (!drawsOverTime))
+                ignore ((!stringBuffer)#append (!drawsOverTime))
             end;
-            raise (Java_return (Obj.repr ((java_string_of (Obj.repr !stringBuffer)))))
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end else begin
             raise (Java_return (Obj.repr ((self#nOT))))
         end
@@ -113,7 +113,7 @@ class androidGameStatistics () =
         ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         for index = 0 to (Array.length aNDROID_STRING_ARRAY) - 1 do
-            aNDROID_STRING_ARRAY.(index) <- !stringUtil#eMPTY_STRING
+            aNDROID_STRING_ARRAY.(index) <- (!stringUtil)#eMPTY_STRING
         done
       end
   end

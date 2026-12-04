@@ -124,11 +124,11 @@ class gameMotionGestureListener ((signed_arg : CompleteMotionGestureListenerInte
             ignore (touchGestureCollection#add (((Obj.magic ev)#getMotionGesture ())));
             ignore (signed#onMotionGestureCompleted (touchGestureCollection));
             ignore (touchGestureCollection#clear ())
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (commonStrings#eXCEPTION_LABEL));
-            ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (((Obj.magic ev)#getMotionGesture ())))));
-            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "release", e))
+            ignore ((!stringBuffer)#append (commonStrings#eXCEPTION_LABEL));
+            ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (((Obj.magic ev)#getMotionGesture ())))));
+            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "release", e))
         end)
         end [@@warning "-20"]
     
@@ -154,11 +154,11 @@ class gameMotionGestureListener ((signed_arg : CompleteMotionGestureListenerInte
                 ignore (motionGestureCollection#clear ());
                 ignore (touchGestureCollection#clear ())
             end
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append (commonStrings#eXCEPTION_LABEL));
-            ignore (!stringBuffer#append (((StringUtil.getInstance ())#toString (((Obj.magic ev)#getMotionGesture ())))));
-            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "onMotionGestureEvent", e))
+            ignore ((!stringBuffer)#append (commonStrings#eXCEPTION_LABEL));
+            ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (((Obj.magic ev)#getMotionGesture ())))));
+            ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "onMotionGestureEvent", e))
         end)
         end [@@warning "-20"]
 

@@ -37,9 +37,9 @@ open Allbinary_java [@@warning "-33"]
 let nAME : string = "None"
 let get_nAME () = nAME
 let () = java_register_static "TitleBodyCustomizerView.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
-class titleBodyCustomizerView ((transformInfoInterface : TransformInfoInterface.transformInfoInterface)) =
+class titleBodyCustomizerView ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   object (self)
-    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface)
+    inherit HttpStoreComponentView.httpStoreComponentView (transformInfoInterface_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -73,7 +73,7 @@ class titleBodyCustomizerView ((transformInfoInterface : TransformInfoInterface.
             let success : string ref = ref ((XmlDocumentHelper.toString ((self#getDoc ())))) in ();
             let result : string ref = ref (((new StoreTransformer.storeTransformer ((self#abeClientInformation), (self#getTransformInfoInterface ())))#translate (!success))) in ();
             (StringEscapeUtils.unescapeHtml3 (!result))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;

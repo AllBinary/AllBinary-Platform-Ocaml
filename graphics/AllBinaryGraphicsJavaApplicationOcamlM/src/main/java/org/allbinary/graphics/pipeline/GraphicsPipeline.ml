@@ -34,12 +34,12 @@ class graphicsPipeline ((points : BasicArrayList.basicArrayList)) =
         let size : int ref = ref (((self#pointBasicArrayList)#size ())) in ();
         for index = 0 to !size - 1 do
             let secondPoint : GPoint.gPoint ref = ref (((Obj.magic ((Obj.magic pointBasicArrayList)#get (index))) :> GPoint.gPoint)) in ();
-            let secondX : float ref = ref (((((!secondPoint#getX ()) * (Float.cos (aTheta)))) - (((!secondPoint#getY ()) * (Float.sin (aTheta)))))) in ();
-            let secondY : float ref = ref (((((!secondPoint#getX ()) * (Float.sin (aTheta)))) + (((!secondPoint#getY ()) * (Float.cos (aTheta)))))) in ();
+            let secondX : float ref = ref (((((float_of_int (((!secondPoint)#getX ()))) *. (Float.cos (aTheta)))) -. (((float_of_int (((!secondPoint)#getY ()))) *. (Float.sin (aTheta)))))) in ();
+            let secondY : float ref = ref (((((float_of_int (((!secondPoint)#getX ()))) *. (Float.sin (aTheta)))) +. (((float_of_int (((!secondPoint)#getY ()))) *. (Float.cos (aTheta)))))) in ();
             let point : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (((int_of_float (!secondX))), ((int_of_float (!secondY))))) :> GPoint.gPoint)) in ();
-            ignore (!newVector#add (!point))
+            ignore ((!newVector)#add (!point))
         done;
-        (self#set_pointBasicArrayList) (!newVector)
+        (self#set_pointBasicArrayList) (Obj.magic (!newVector))
         end [@@warning "-7"]
 
     initializer

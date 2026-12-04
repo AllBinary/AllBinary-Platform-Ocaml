@@ -26,9 +26,9 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.os.OperatingSystemFactory *)
 (* import org.allbinary.string.CommonStrings *)
 
-class abeClientInformation ((name : string), (version : string), (specialName : string), (shortName : string)) =
+class abeClientInformation ((name_arg : string), (version_arg : string), (specialName_arg : string), (shortName_arg : string)) =
   object (self)
-    inherit ClientInformation.clientInformation (name, version, specialName, shortName)
+    inherit ClientInformation.clientInformation (name_arg, version_arg, specialName_arg, shortName_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -40,19 +40,19 @@ class abeClientInformation ((name : string), (version : string), (specialName : 
         (try
             ignore (self#setOperatingSystemInterface (((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())));
             let licenseInitInfo : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#read ()))) in ();
-            ignore (self#setLicenseId (((Obj.magic !licenseInitInfo)#getLicenseId ())));
-            ignore (self#setLicenseServers (((Obj.magic !licenseInitInfo)#getServerList ())));
+            ignore (self#setLicenseId (((Obj.magic (!licenseInitInfo))#getLicenseId ())));
+            ignore (self#setLicenseServers (((Obj.magic (!licenseInitInfo))#getServerList ())));
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (!stringValidationUtil#isEmpty ((self#getLicenseId ()))) then begin
+            if ((!stringValidationUtil)#isEmpty ((self#getLicenseId ()))) then begin
                 let nONE : string ref = ref ("No License Id") in ();
                 ignore (self#setLicenseId (!nONE))
             end;
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Special Name: "))#append ((self#getSpecialName ()))))), (Obj.magic self), !commonStrings#cONSTRUCTOR))))
-        with e -> begin
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Special Name: "))#append ((self#getSpecialName ()))))), (Obj.magic self), (!commonStrings)#cONSTRUCTOR))))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            ignore ((Obj.magic !logUtil_arg)#put (!commonStrings#eXCEPTION, (Obj.magic self), !commonStrings#cONSTRUCTOR, e))
+            ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
         end [@@warning "-7"]
 

@@ -44,7 +44,7 @@ class drawStringUtil () =
         let width : int ref = ref ((((((Obj.magic graphics)#getFont ())#substringWidth (string, offset, length)) asr 1))) in ();
         (try
             ignore ((Obj.magic graphics)#drawSubstring (string, offset, length, (x - !width), y, anchor))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Exception: stringLength: "))#appendint ((String.length string)))#append (" offset: "))#appendint (offset))#append (" currentLength: "))#appendint (length)))), (Obj.magic self), "drawCenterString"))))
         end)
         end [@@warning "-20"]
@@ -62,10 +62,10 @@ class drawStringUtil () =
                 if (!width > maxWidth) then begin
                     minTotalLines := (((!width / maxWidth)) + 1)
                 end;
-                let linePortion : int ref = ref (((String.length !string) / !minTotalLines)) in ();
+                let linePortion : int ref = ref (((String.length (!string)) / !minTotalLines)) in ();
                 let offset : int ref = ref (0) in ();
                 let currentLength : int ref = ref (!linePortion) in ();
-                let size : int ref = ref ((String.length !string)) in ();
+                let size : int ref = ref ((String.length (!string))) in ();
                 while (!offset < !size) do
                     if ((!offset + !currentLength) > !size) then begin
                         currentLength := (!size - !offset)

@@ -50,16 +50,16 @@ class abstractInputRobot (helpSet_arg) =
         let rectangle = Obj.repr rectangle in
         begin
         let point : Obj.t ref = ref ((Obj.repr (PointHelper.getCenterPoint ((Obj.magic rectangle))))) in ();
-        (self#mouseMove_j2 (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
-        ignore ((Obj.magic logUtil)#putF (((((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic !point)#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic !point)#y))) ^ " in the middle of: ") ^ java_string_of (Obj.repr ((Obj.magic rectangle)))), (Obj.magic self), "moveMouseToTarget"))
+        (self#mouseMove_j2 (((Obj.magic (!point))#x + x), ((Obj.magic (!point))#y + y)));
+        ignore ((Obj.magic logUtil)#putF (((((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic (!point))#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic (!point))#y))) ^ " in the middle of: ") ^ java_string_of (Obj.repr ((Obj.magic rectangle)))), (Obj.magic self), "moveMouseToTarget"))
         end [@@warning "-20"]
 
     method mouseMoveToTarget_j3 : 'any1. 'any1 * int * int -> unit = fun (rectangle, (x : int), (y : int)) ->
         let rectangle = Obj.repr rectangle in
         begin
         let point : Obj.t ref = ref ((Obj.repr (PointHelper.getCenterPoint ((Obj.magic rectangle))))) in ();
-        (self#mouseMove_j2 (((Obj.magic !point)#x + x), ((Obj.magic !point)#y + y)));
-        ignore ((Obj.magic logUtil)#putF (((((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic !point)#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic !point)#y))) ^ " in the middle of: ") ^ java_string_of (Obj.repr ((Obj.magic rectangle)))), (Obj.magic self), "moveMouseToTarget"))
+        (self#mouseMove_j2 (((Obj.magic (!point))#x + x), ((Obj.magic (!point))#y + y)));
+        ignore ((Obj.magic logUtil)#putF (((((("Moved Mouse To: x: " ^ java_string_of (Obj.repr ((Obj.magic (!point))#x))) ^ " y: ") ^ java_string_of (Obj.repr ((Obj.magic (!point))#y))) ^ " in the middle of: ") ^ java_string_of (Obj.repr ((Obj.magic rectangle)))), (Obj.magic self), "moveMouseToTarget"))
         end [@@warning "-20"]
     
 

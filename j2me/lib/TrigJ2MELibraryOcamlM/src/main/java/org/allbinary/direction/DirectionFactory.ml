@@ -86,13 +86,13 @@ class directionFactory () =
         ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
-        uP_LEFT <- (new Direction.direction ("UP LEFT", (java_string_of (Obj.repr (((!stringBuffer#append ((uP#getOtherName ())))#append (!commonSeps#sPACE))#append ((lEFT#getOtherName ()))))), 4, 0));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        uP_RIGHT <- (new Direction.direction ("UP RIGHT", (java_string_of (Obj.repr (((!stringBuffer#append ((uP#getOtherName ())))#append (!commonSeps#sPACE))#append ((rIGHT#getOtherName ()))))), 5, 0));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        dOWN_LEFT <- (new Direction.direction ("DOWN LEFT", (java_string_of (Obj.repr (((!stringBuffer#append ((dOWN#getOtherName ())))#append (!commonSeps#sPACE))#append ((lEFT#getOtherName ()))))), 6, 0));
-        ignore (!stringBuffer#delete (0, (!stringBuffer#length ())));
-        dOWN_RIGHT <- (new Direction.direction ("DOWN RIGHT", (java_string_of (Obj.repr (((!stringBuffer#append ((dOWN#getOtherName ())))#append (!commonSeps#sPACE))#append ((rIGHT#getOtherName ()))))), 7, 0))
+        uP_LEFT <- (new Direction.direction ("UP LEFT", (java_string_of (Obj.repr ((((!stringBuffer)#append ((uP#getOtherName ())))#append ((!commonSeps)#sPACE))#append ((lEFT#getOtherName ()))))), 4, 0));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        uP_RIGHT <- (new Direction.direction ("UP RIGHT", (java_string_of (Obj.repr ((((!stringBuffer)#append ((uP#getOtherName ())))#append ((!commonSeps)#sPACE))#append ((rIGHT#getOtherName ()))))), 5, 0));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        dOWN_LEFT <- (new Direction.direction ("DOWN LEFT", (java_string_of (Obj.repr ((((!stringBuffer)#append ((dOWN#getOtherName ())))#append ((!commonSeps)#sPACE))#append ((lEFT#getOtherName ()))))), 6, 0));
+        ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
+        dOWN_RIGHT <- (new Direction.direction ("DOWN RIGHT", (java_string_of (Obj.repr ((((!stringBuffer)#append ((dOWN#getOtherName ())))#append ((!commonSeps)#sPACE))#append ((rIGHT#getOtherName ()))))), 7, 0))
       end
   end
 let () = java_register_constructor "DirectionFactory" (fun arguments -> Obj.repr (new directionFactory (Obj.obj arguments)))

@@ -66,7 +66,7 @@ class basicPersitance ((recordId_arg : string)) =
         let size : int ref = ref ((idList#size ())) in ();
         for index = 0 to !size - 1 do
             let integer : int ref = ref ((Obj.magic idList#objectArray.(index))) in ();
-            (self#delete ((Obj.magic abeClientInformation), !integer))
+            (self#delete ((Obj.magic abeClientInformation), (!integer)))
         done;
         (self#clear ())
         end [@@warning "-20"]
@@ -79,13 +79,13 @@ class basicPersitance ((recordId_arg : string)) =
         Fun.protect ~finally:(fun () -> 
             if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (persistanceStrings#cLOSING_RECORDSTORE, (Obj.magic self), commonStrings#delete))));
-                ignore ((Obj.magic !recordStore)#closeRecordStore ())
+                ignore ((Obj.magic (!recordStore))#closeRecordStore ())
             end
         ) (fun () -> (try
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (persistanceStrings#dELETING_WITH_ID))#appendint (deleteId)))), (Obj.magic self), commonStrings#delete));
             recordStore := Obj.repr ((Obj.magic (java_call_static "RecordStore.openRecordStore" (Obj.repr ((self#getRecordId ((Obj.magic abeClientInformation))), true)))));
-            ignore ((Obj.magic !recordStore)#deleteRecord (deleteId))
-        with e -> begin
+            ignore ((Obj.magic (!recordStore))#deleteRecord (deleteId))
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end))
         end [@@warning "-20"]

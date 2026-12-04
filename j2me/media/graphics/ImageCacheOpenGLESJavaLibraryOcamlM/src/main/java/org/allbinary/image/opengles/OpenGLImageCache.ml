@@ -69,7 +69,7 @@ class openGLImageCache () =
             for index = ((list#size ()) - 1) downto 0 do
                 let openGLESImage : Obj.t ref = ref ((Obj.repr ((Obj.magic list#objectArray.(index))))) in ();
                 if ((Obj.repr (Obj.magic !openGLESImage)) != (Obj.repr (Obj.magic (java_call_static "OpenGLESImage.get_nULL_OPENGL_IMAGE" (Obj.repr ()))))) then begin
-                    ignore ((Obj.magic !openGLESImage)#set ((Obj.magic gl_arg)))
+                    ignore ((Obj.magic (!openGLESImage))#set ((Obj.magic gl_arg)))
                 end
             done
         end
@@ -131,7 +131,7 @@ class openGLImageCache () =
                 ignore (list#add ((Obj.magic image)))
             end;
             ignore (renderer#add ((Obj.magic image)))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#iNIT, e))
         end)
         end [@@warning "-7-20"]

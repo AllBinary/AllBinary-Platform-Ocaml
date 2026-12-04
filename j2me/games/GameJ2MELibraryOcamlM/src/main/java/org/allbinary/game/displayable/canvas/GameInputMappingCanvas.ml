@@ -52,9 +52,9 @@ let get_dEFAULT : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !dEFAULT_
 let set_dEFAULT value' = dEFAULT_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GameInputMappingCanvas.get_dEFAULT" (fun _ -> Obj.repr (get_dEFAULT ()))
 let () = java_register_static "GameInputMappingCanvas.set_dEFAULT" (fun value' -> set_dEFAULT value'; Obj.repr ())
-class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), commandListener, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (helpPaintable_arg : HelpPaintable.helpPaintable)) =
+class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), commandListener_arg, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (helpPaintable_arg : HelpPaintable.helpPaintable)) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (commandListener, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
+    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
     val mutable paintable : ProcessPaintable.processPaintable = (Obj.magic 0)
     method paintable = paintable
     method set_paintable value' = paintable <- value'
@@ -138,7 +138,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
             let gameKey : GameKey.gameKey ref = ref ((((self#inputToGameKeyMapping)#getInstanceForCanvas ((Obj.magic self), keyCode)) :> GameKey.gameKey)) in ();
             let input : Input.input ref = ref (((inputFactory#getInstanceById (keyCode)) :> Input.input)) in ();
             (self#processInputMapping (!gameKey, !input))
-        with e -> begin
+        with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ("Key Event Error", (Obj.magic self), (self#gameInputStrings)#aDD_KEY_EVENT, e))
         end)
         end [@@warning "-7"]
@@ -149,11 +149,11 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         let input = Obj.repr input in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Start Passed GameKey: "));
-        ignore (!stringBuffer#append (((self#stringUtil)#toString ((Obj.magic gameKey)))));
-        ignore (!stringBuffer#append (" Input: "));
-        ignore (!stringBuffer#append (((self#stringUtil)#toString ((Obj.magic input)))));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), (self#commonStrings)#pROCESS));
+        ignore ((!stringBuffer)#append ("Start Passed GameKey: "));
+        ignore ((!stringBuffer)#append (((self#stringUtil)#toString ((Obj.magic gameKey)))));
+        ignore ((!stringBuffer)#append (" Input: "));
+        ignore ((!stringBuffer)#append (((self#stringUtil)#toString ((Obj.magic input)))));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#commonStrings)#pROCESS));
         if ((Obj.repr selectedGameKey) != (Obj.repr nONE)) then begin
             (self#gameActionCrud ((Obj.magic gameKey), (Obj.magic input)))
         end else begin
@@ -178,14 +178,14 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         let input = Obj.repr input in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore (!stringBuffer#append ("Start GameKey: "));
-        ignore (!stringBuffer#append (((self#stringUtil)#toString (selectedGameKey))));
-        ignore (!stringBuffer#append (" Input: "));
-        ignore (!stringBuffer#append (((self#stringUtil)#toString (selectedInput))));
-        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), "gameActionCrud"));
+        ignore ((!stringBuffer)#append ("Start GameKey: "));
+        ignore ((!stringBuffer)#append (((self#stringUtil)#toString (selectedGameKey))));
+        ignore ((!stringBuffer)#append (" Input: "));
+        ignore ((!stringBuffer)#append (((self#stringUtil)#toString (selectedInput))));
+        ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "gameActionCrud"));
         if ((Obj.repr selectedInput) == (Obj.repr nONE)) then begin
             let list : BasicArrayList.basicArrayList ref = ref ((((inputMapping#getInputMapping ())#getMappedInput (selectedGameKey)) :> BasicArrayList.basicArrayList)) in ();
-            let isInputAlreadyMappedToSelectedAction : bool ref = ref ((!list#contains ((Obj.magic input)))) in ();
+            let isInputAlreadyMappedToSelectedAction : bool ref = ref (((!list)#contains ((Obj.magic input)))) in ();
             if !isInputAlreadyMappedToSelectedAction then begin
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Already Mapped Input: "))#append (((self#stringUtil)#toString ((Obj.magic input))))))), (Obj.magic self), "gameActionCrud"));
                 selectedInput <- (Obj.magic input);
@@ -211,11 +211,11 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         let isInputAlreadyMapped : bool ref = ref (((inputMapping#getInputMapping ())#isMapped ((Obj.magic input)))) in ();
         if ((not !isInputAlreadyMapped) && (not (inputMapping#isSystemInput ((Obj.magic input))))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Add Key Mapping : GameKey: "));
-            ignore (!stringBuffer#append (((self#stringUtil)#toString (selectedGameKey))));
-            ignore (!stringBuffer#append (" Input: "));
-            ignore (!stringBuffer#append (((self#stringUtil)#toString (selectedInput))));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME));
+            ignore ((!stringBuffer)#append ("Add Key Mapping : GameKey: "));
+            ignore ((!stringBuffer)#append (((self#stringUtil)#toString (selectedGameKey))));
+            ignore ((!stringBuffer)#append (" Input: "));
+            ignore ((!stringBuffer)#append (((self#stringUtil)#toString (selectedInput))));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
             ignore ((inputMapping#getInputMapping ())#add (selectedGameKey, (Obj.magic input)));
             selectedInput <- (Obj.magic input);
             (self#update ())
@@ -230,14 +230,14 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         begin
         let mETHOD_NAME : string ref = ref ("deleteCurrentMapping") in ();
         let list : BasicArrayList.basicArrayList ref = ref ((((inputMapping#getInputMapping ())#getMappedInput (selectedGameKey)) :> BasicArrayList.basicArrayList)) in ();
-        if ((!list#size ()) > 1) then begin
+        if (((!list)#size ()) > 1) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            ignore (!stringBuffer#append ("Start GameKey: "));
-            ignore (!stringBuffer#append ("Remove Key Mapping: GameKey: "));
-            ignore (!stringBuffer#append (((self#stringUtil)#toString (selectedGameKey))));
-            ignore (!stringBuffer#append (" Input: "));
-            ignore (!stringBuffer#append (((self#stringUtil)#toString (selectedInput))));
-            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr !stringBuffer)), (Obj.magic self), !mETHOD_NAME));
+            ignore ((!stringBuffer)#append ("Start GameKey: "));
+            ignore ((!stringBuffer)#append ("Remove Key Mapping: GameKey: "));
+            ignore ((!stringBuffer)#append (((self#stringUtil)#toString (selectedGameKey))));
+            ignore ((!stringBuffer)#append (" Input: "));
+            ignore ((!stringBuffer)#append (((self#stringUtil)#toString (selectedInput))));
+            ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
             ignore ((inputMapping#getInputMapping ())#remove (selectedGameKey, selectedInput));
             selectedInput <- (nONE :> Input.input);
             (self#update ())
@@ -298,8 +298,8 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
   end
 let () = java_register_constructor "GameInputMappingCanvas" (fun arguments -> Obj.repr (new gameInputMappingCanvas (Obj.obj arguments)))
 
-let () = dISPLAY_cell := lazy (Obj.repr ((Obj.obj (java_new "Command" (Obj.repr ("Controls", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2))))))
+let () = dISPLAY_cell := lazy (Obj.repr ((Obj.obj (java_new "Command:4" (Obj.repr ("Controls", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2))))))
 
-let () = dEFAULT_cell := lazy (Obj.repr ((Obj.obj (java_new "Command" (Obj.repr ("Default", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2))))))
+let () = dEFAULT_cell := lazy (Obj.repr ((Obj.obj (java_new "Command:4" (Obj.repr ("Default", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 2))))))
 
 

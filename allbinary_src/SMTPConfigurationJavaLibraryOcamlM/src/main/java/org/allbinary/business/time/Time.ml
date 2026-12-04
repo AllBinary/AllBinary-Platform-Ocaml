@@ -18,7 +18,8 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
-class time ((time : string)) =
+let jskip_time : bool ref = ref false
+class time () =
   object (self)
     val mutable timeLong : int = (Obj.magic 0)
     method timeLong = timeLong
@@ -46,12 +47,30 @@ class time ((time : string)) =
 
     initializer
       begin
+        let jskip = !jskip_time in jskip_time := false;
         ();
         ();
-        timeLong <- (Obj.obj (java_new "Long" (Obj.repr (time))))
+        if not jskip then begin ()
+        end
       end
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
+let jinit_time_1_String (jself : Obj.t) ((time : string)) : unit =
+  let self : time = Obj.magic jself in
+        self#set_timeLong ((Obj.obj (java_new "Long" (Obj.repr (time)))));
+  ignore self [@@warning "-26-27-32"]
+let jinit_time_1_long (jself : Obj.t) ((time : int)) : unit =
+  let self : time = Obj.magic jself in
+        self#set_timeLong ((Obj.obj (java_new "Long" (Obj.repr (time)))));
+  ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "Time" (fun arguments -> Obj.repr (new time (Obj.obj arguments)))
+let new_time_1_String ((time : string)) =
+  let self = new time () in
+        self#set_timeLong ((Obj.obj (java_new "Long" (Obj.repr (time)))));
+  self [@@warning "-26-27"]
+let new_time_1_long ((time : int)) =
+  let self = new time () in
+        self#set_timeLong ((Obj.obj (java_new "Long" (Obj.repr (time)))));
+  self [@@warning "-26-27"]
 
 
