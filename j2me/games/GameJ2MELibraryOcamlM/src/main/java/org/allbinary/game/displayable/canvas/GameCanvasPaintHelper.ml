@@ -38,7 +38,7 @@ class gameCanvasPaintHelper ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGame
     method paint : 'any1. 'any1 -> unit = fun (graphics) ->
         let graphics = Obj.repr graphics in
         begin
-        ignore (gameCanvas#draw_j1_Graphics ((Obj.magic graphics)))
+        ignore (gameCanvas#draw ((Obj.magic graphics)))
         end [@@warning "-7-20"]
 
     initializer

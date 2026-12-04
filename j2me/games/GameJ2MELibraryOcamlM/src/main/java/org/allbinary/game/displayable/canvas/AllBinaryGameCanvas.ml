@@ -1178,7 +1178,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         end [@@warning "-7-20"]
     
 
-    method draw_j1_Graphics : 'any1. 'any1 -> unit = fun (graphics) ->
+    method draw : 'any1. 'any1 -> unit = fun (graphics) ->
         let graphics = Obj.repr graphics in
         begin
         ignore (colorFillPaintable#paint ((Obj.magic graphics)));
@@ -1199,7 +1199,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         begin
         ignore (myFontProcessor#process ((Obj.magic graphics)));
         ignore (baseGameStatistics#nextRefresh ());
-        (self#draw_j1_Graphics ((Obj.magic graphics)));
+        (self#draw ((Obj.magic graphics)));
         ignore (menuPaintable#paint ((Obj.magic graphics)));
         ignore (progressPaintable#paint ((Obj.magic graphics)))
         end [@@warning "-7-20"]

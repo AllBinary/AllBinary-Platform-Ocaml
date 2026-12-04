@@ -193,7 +193,7 @@ class myCanvas ((name_arg : string), (childNameList_arg : BasicArrayList.basicAr
         end [@@warning "-7-20"]
     
 
-    method draw_j1_Graphics : 'any1. 'any1 -> unit = fun (_graphics) ->
+    method draw : 'any1. 'any1 -> unit = fun (_graphics) ->
         begin
         ()
         end [@@warning "-7-20"]

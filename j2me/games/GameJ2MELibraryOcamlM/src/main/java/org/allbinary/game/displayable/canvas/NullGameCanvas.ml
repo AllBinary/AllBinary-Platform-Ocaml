@@ -91,7 +91,7 @@ class nullGameCanvas ((gameLayerManager_arg : AllBinaryGameLayerManager.allBinar
         end [@@warning "-7"]
     
 
-    method draw_j1_Graphics : 'any1. 'any1 -> unit = fun (_graphics) ->
+    method draw : 'any1. 'any1 -> unit = fun (_graphics) ->
         begin
         ()
         end [@@warning "-7-20"]
