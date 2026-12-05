@@ -63,11 +63,11 @@ class animationFactoryImageScaleUtil () =
     method processAdjust : 'any1. 'any1 -> unit = fun (baseImageAnimationFactory) ->
         let baseImageAnimationFactory = Obj.repr baseImageAnimationFactory in
         begin
-        let scaleProperties : ScaleProperties.scaleProperties ref = ref ((((Obj.magic baseImageAnimationFactory)#getScalePropertiesP ()) :> ScaleProperties.scaleProperties)) in ();
-        if (((!scaleProperties)#scaleWidth <> 0) && ((!scaleProperties)#scaleHeight <> 0)) then begin
+        let scaleProperties : Obj.t ref = ref ((Obj.repr ((Obj.magic baseImageAnimationFactory)#getScalePropertiesP ()))) in ();
+        if (((Obj.magic (Obj.magic (!scaleProperties)))#scaleWidth <> 0) && ((Obj.magic (Obj.magic (!scaleProperties)))#scaleHeight <> 0)) then begin
             let animationFactoryInitializationVisitor : AnimationFactoryInitializationVisitor.animationFactoryInitializationVisitor ref = ref ((((Obj.magic baseImageAnimationFactory)#getAnimationFactoryInitializationVisitorP ()) :> AnimationFactoryInitializationVisitor.animationFactoryInitializationVisitor)) in ();
-            let scaleX : float ref = ref ((((float_of_int ((!scaleProperties)#scaleWidth))) /. ((float_of_int ((!animationFactoryInitializationVisitor)#width))))) in ();
-            let scaleY : float ref = ref ((((float_of_int ((!scaleProperties)#scaleHeight))) /. ((float_of_int ((!animationFactoryInitializationVisitor)#height))))) in ();
+            let scaleX : float ref = ref ((((float_of_int ((Obj.magic (Obj.magic (!scaleProperties)))#scaleWidth))) /. ((float_of_int ((!animationFactoryInitializationVisitor)#width))))) in ();
+            let scaleY : float ref = ref ((((float_of_int ((Obj.magic (Obj.magic (!scaleProperties)))#scaleHeight))) /. ((float_of_int ((!animationFactoryInitializationVisitor)#height))))) in ();
             if ((((!scaleX = 1.0) && (!scaleY = 1.0))) || (((!scaleX = 0.0) || (!scaleY = 0.0)))) then begin
                 ()
             end else begin

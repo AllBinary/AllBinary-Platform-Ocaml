@@ -40,9 +40,9 @@ let () = java_register_static "SaveGameForm.getInstance" (fun arguments -> Obj.r
 class saveGameForm (commandListener, (title_arg : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
     inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor)
-    val mutable meUtil : MIDPUtil.mIDPUtil = (Obj.magic 0)
-    method meUtil = meUtil
-    method set_meUtil value' = meUtil <- value'
+    val mutable meUtil : Obj.t = Obj.repr 0
+    method meUtil : 'r. 'r = Obj.magic meUtil
+    method set_meUtil : 'v. 'v -> unit = fun value' -> meUtil <- Obj.repr value'
     
     
 
@@ -58,15 +58,15 @@ class saveGameForm (commandListener, (title_arg : string), (backgrounBasicColor 
 
     initializer
       begin
-        meUtil <- ((MIDPUtil.getInstance ()) :> MIDPUtil.mIDPUtil);
+        meUtil <- (Obj.repr (Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         let timeString : string ref = ref ((string_of_int (((ABSystemWrapper.getInstance ())#currentTimeMillis ())))) in ();
-        ignore (meUtil#appendItem ((Obj.magic self), (Obj.obj (java_new "TextField" (Obj.repr ("Name: ", !timeString, 30, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ())))))))));
+        ignore ((Obj.magic meUtil)#appendItem ((Obj.magic self), (Obj.obj (java_new "TextField" (Obj.repr ("Name: ", !timeString, 30, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ())))))))));
         (self#initCommands (commandListener))
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "SaveGameForm" (fun arguments -> Obj.repr (new saveGameForm (Obj.obj arguments)))
 
 let createForm : 'any1 'any3 'any4 'return. 'any1 * string * 'any3 * 'any4 -> 'return = fun (commandListener, (title : string), backgrounBasicColor, foregroundBasicColor) ->

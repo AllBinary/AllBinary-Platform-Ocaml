@@ -54,7 +54,7 @@ let () = java_register_static "GameInputMappingCanvas.get_dEFAULT" (fun _ -> Obj
 let () = java_register_static "GameInputMappingCanvas.set_dEFAULT" (fun value' -> set_dEFAULT value'; Obj.repr ())
 class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), commandListener_arg, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (helpPaintable_arg : HelpPaintable.helpPaintable)) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
+    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, ((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), ((Obj.magic allBinaryGameLayerManager)#getForegroundBasicColor ())) as super
     val mutable paintable : ProcessPaintable.processPaintable = (Obj.magic 0)
     method paintable = paintable
     method set_paintable value' = paintable <- value'
@@ -293,7 +293,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         helpPaintable <- (Obj.magic helpPaintable_arg);
         inputMapping <- ((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ());
         paintable <- (new ProcessPaintable.processPaintable ());
-        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance ((allBinaryGameLayerManager#getBackgroundBasicColor ()), false))
+        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
       end
   end
 let () = java_register_constructor "GameInputMappingCanvas" (fun arguments -> Obj.repr (new gameInputMappingCanvas (Obj.obj arguments)))

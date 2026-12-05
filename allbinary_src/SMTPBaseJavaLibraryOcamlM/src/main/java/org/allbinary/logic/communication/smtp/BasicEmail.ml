@@ -78,8 +78,8 @@ class basicEmail ((emailInfo : EmailInfo.emailInfo), (to_ : string)) =
       begin
         ();
         ();
-        let basicEmailInfo : BasicEmailInfo.basicEmailInfo ref = ref (((emailInfo#getBasicEmailInfo ()) :> BasicEmailInfo.basicEmailInfo)) in ();
-        email <- (new AbEmail.abEmail ((((!basicEmailInfo)#getEmailServerConfigurationInterface ())#getSmtpServer ()), (((!basicEmailInfo)#getEmailServerConfigurationInterface ())#getAccountName ()), to_, ((!basicEmailInfo)#getSubject ()), ((!basicEmailInfo)#getTextBody ()), (emailInfo#getHtmlAttachment ()), (emailInfo#getContentBase ())))
+        let basicEmailInfo : BasicEmailInfo.basicEmailInfo ref = ref ((((Obj.magic emailInfo)#getBasicEmailInfo ()) :> BasicEmailInfo.basicEmailInfo)) in ();
+        email <- (new AbEmail.abEmail ((((!basicEmailInfo)#getEmailServerConfigurationInterface ())#getSmtpServer ()), (((!basicEmailInfo)#getEmailServerConfigurationInterface ())#getAccountName ()), to_, ((!basicEmailInfo)#getSubject ()), ((!basicEmailInfo)#getTextBody ()), ((Obj.magic emailInfo)#getHtmlAttachment ()), ((Obj.magic emailInfo)#getContentBase ())))
       end
   end
 let () = java_register_constructor "BasicEmail" (fun arguments -> Obj.repr (new basicEmail (Obj.obj arguments)))

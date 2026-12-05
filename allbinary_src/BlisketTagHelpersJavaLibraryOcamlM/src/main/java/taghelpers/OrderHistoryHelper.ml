@@ -136,7 +136,7 @@ class orderHistoryHelper ((propertiesHashMap_arg : java_hash_map), pageContext_a
         ();
         propertiesHashMap <- propertiesHashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);
-        request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (propertiesHashMap_arg#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         newStatus <- (Obj.magic (propertiesHashMap_arg#get ((OrderHistoryData.get_sTATUS ()))));
         if (!storeName <> (Obj.magic 0)) then begin

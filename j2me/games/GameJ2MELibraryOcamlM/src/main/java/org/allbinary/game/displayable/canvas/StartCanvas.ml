@@ -243,7 +243,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
         try
         begin
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
-        if (J2MEUtil.isHTML ()) then begin
+        if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             let commandArray : Obj.t array ref = ref ([| (!gameCommandsFactory)#sTART_COMMAND; (HighScoreCommands.getInstance ())#dISPLAY; (GameInputMappingCanvas.get_dISPLAY ()); (!gameCommandsFactory)#dISPLAY_ABOUT |]) in ();
             raise (Java_return (Obj.repr (!commandArray)))
         end else begin
@@ -259,7 +259,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
             ignore ((!commandList)#add ((HighScoreCommands.getInstance ())#dISPLAY));
             (try
                 let isOverScan : bool ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ())) in ();
-                if (SWTUtil.get_isSWT ()) then begin
+                if (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))) then begin
                     ignore ((!commandList)#add ((GameInputMappingCanvas.get_dISPLAY ())))
                 end else if (not !isOverScan) then begin
                     ignore ((!commandList)#add ((!gameCommandsFactory)#dISPLAY_OPTIONS));
@@ -600,7 +600,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART_RUNNABLE, (Obj.magic self), (self#commonStrings)#rUN));
         (try
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((!progressCanvas)#addNormalPortion (50, "Demo Thread"));
             ignore (self#setCurrentThread ());
             (self#setRunning (true));
@@ -616,7 +616,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
             if (features#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) then begin
                 ignore ((Obj.magic (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ())))#onResume ())
             end;
-            if ((features#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) || (J2MEUtil.isHTML ())) then begin
+            if ((features#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
                 ()
             end else begin
                 while (self#isRunning ()) do
@@ -637,7 +637,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
         begin
         ignore (super#setRunning (running));
         (try
-            if ((((features#isDefault (openGLFeatureFactory#oPENGL)) || (J2MEUtil.isHTML ()))) && (not running)) then begin
+            if ((((features#isDefault (openGLFeatureFactory#oPENGL)) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))))) && (not running)) then begin
                 let currentDisplayableFactory : CurrentDisplayableFactory.currentDisplayableFactory ref = ref (((CurrentDisplayableFactory.getInstance ()) :> CurrentDisplayableFactory.currentDisplayableFactory)) in ();
                 ignore ((!currentDisplayableFactory)#clearRunnable ());
                 (self#end_ ())
@@ -650,7 +650,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
 
     method end_ () : unit =
         begin
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         ignore (baseGameStatistics#add ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (bOT_GAME_STATS))#append ((java_string_of (Obj.repr baseGameStatistics))))#append ((CommonSeps.getInstance ())#nEW_LINE))))));
         ignore (baseGameStatistics#init ());
         if (features#isFeature ((MainFeatureFactory.getInstance ())#lOAD_ONDEMAND)) then begin
@@ -810,7 +810,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
 
     method isSingleThread () : bool =
         begin
-        (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) || (SWTUtil.get_isSWT ()))
+        (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))))
         end [@@warning "-7"]
     
 
@@ -881,7 +881,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
         tempWait <- (NullWaitGameRunnable.getInstance ())#wAIT;
         inputToGameKeyMapping <- ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
         gameRunnable <- ((NullWaitGameRunnable.getInstance ()) :> GameRunnable.gameRunnable);
-        progressPaintable <- ((ProgressCanvasFactory.getLazyInstance ()) :> PaintableInterface.paintableInterface);
+        progressPaintable <- ((Obj.magic (java_call_static "ProgressCanvasFactory.getLazyInstance" (Obj.repr ()))) :> PaintableInterface.paintableInterface);
         isSingleKeyRepeatableProcessing <- (features#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_REPEAT_PRESS));
         nONE <- ((GameKeyFactory.getInstance ())#nONE :> GameKey.gameKey);
         gameKeyEventFactory <- ((GameKeyEventFactory.getInstance ()) :> GameKeyEventFactory.gameKeyEventFactory);

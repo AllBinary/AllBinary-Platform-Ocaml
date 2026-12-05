@@ -85,7 +85,7 @@ class smallLongFactory () =
         if ((index + nEGATIVE_MAX) > ((Array.length iNTEGER_ARRAY) - 1)) then begin
             raise (Java_return (Obj.repr (iNTEGER_ARRAY.(((- 1) + nEGATIVE_MAX)))))
         end;
-        iNTEGER_ARRAY.(((index) + nEGATIVE_MAX))
+        iNTEGER_ARRAY.((((java_int32 (index))) + nEGATIVE_MAX))
         end
         with Java_return value -> Obj.obj value
     

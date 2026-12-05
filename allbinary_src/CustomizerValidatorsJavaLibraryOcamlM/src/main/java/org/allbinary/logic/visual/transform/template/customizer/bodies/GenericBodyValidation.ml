@@ -132,7 +132,7 @@ class genericBodyValidation () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericBodyValidation_1_Document (jself : Obj.t) (document) : unit =
   let self : genericBodyValidation = Obj.magic jself in
-        let nodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let aBodyNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             let aBodyValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!aBodyNode))#getChildNodes ()))))) in ();
@@ -146,7 +146,7 @@ let jinit_genericBodyValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_
 let () = java_register_constructor "GenericBodyValidation" (fun arguments -> Obj.repr (new genericBodyValidation (Obj.obj arguments)))
 let new_genericBodyValidation_1_Document (document) =
   let self = new genericBodyValidation () in
-        let nodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let aBodyNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             let aBodyValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!aBodyNode))#getChildNodes ()))))) in ();

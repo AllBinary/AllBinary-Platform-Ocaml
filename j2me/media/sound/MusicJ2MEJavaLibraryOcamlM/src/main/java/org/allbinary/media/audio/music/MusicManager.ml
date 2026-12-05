@@ -138,7 +138,7 @@ class musicManager ((_musicServiceClass : string), (songList_arg : BasicArrayLis
                 end;
                 let startingCurrentSongSound : Sound.sound ref = ref ((currentSongSound :> Sound.sound)) in ();
                 let duration : int ref = ref ((currentSongSound#getDuration ())) in ();
-                timeDelayHelper#set_delay (!duration);
+                timeDelayHelper#set_delay ((java_int32 (!duration)));
                 if (!duration <= 0) then begin
                     let nO_DURATION_FOR : string ref = ref ("No Duration for: ") in ();
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (!nO_DURATION_FOR))#append ((currentSongSound#getResource ()))))), (Obj.magic self), commonStrings#pROCESS))));

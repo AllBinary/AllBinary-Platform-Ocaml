@@ -67,7 +67,7 @@ class touchButtonsPaintable ((basicColor : BasicColor.basicColor)) =
         touchButtonFactory <- ((TouchButtonFactory.getInstance ()) :> TouchButtonFactory.touchButtonFactory);
         ();
         foregroundBasicColor <- basicColor;
-        foregroundColor <- (basicColor#intValue ())
+        foregroundColor <- ((Obj.magic basicColor)#intValue ())
       end
   end
 let () = java_register_constructor "TouchButtonsPaintable" (fun arguments -> Obj.repr (new touchButtonsPaintable (Obj.obj arguments)))

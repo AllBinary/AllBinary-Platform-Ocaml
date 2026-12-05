@@ -270,7 +270,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
 
     method destroyAppInRunnable ((unconditional : bool), (isProgress : bool)) : unit =
         begin
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         if isProgress then begin
             ignore ((!progressCanvas)#start ());
             (self#commandAction (myCommandsFactory#sET_DISPLAYABLE, !progressCanvas))
@@ -450,7 +450,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
                 ignore ((!menuListener)#close ());
                 (self#commandAction ((GameInputMappingCanvas.get_dISPLAY ()), (Obj.magic (java_call_static "NullCanvas.get_nULL_CANVAS" (Obj.repr ())))))
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (GameInputMappingCanvas.get_dISPLAY ()))) then begin
-                if (J2MEUtil.isHTML ()) then begin
+                if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
                     (self#pauseAppBackground (false))
                 end;
                 (self#commandAction ((!gameCommandsFactory)#sET_MENU_DISPLAYABLE, (self#getInputMappingCanvas ())))
@@ -462,7 +462,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
                 end
             end else if ((Obj.repr (Obj.magic command)) == (Obj.repr (InGameOptionsForm.get_dISPLAY ()))) then begin
                 (self#pauseAppBackground (false));
-                let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+                let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
                 ignore ((!progressCanvas)#addNormalPortion (50, "In Game Options"));
                 let layerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager ref = ref (((self#createGameLayerManager ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager)) in ();
                 let inGameOptionsFormFactory : InGameOptionsFormFactory.inGameOptionsFormFactory ref = ref (((InGameOptionsFormFactory.getInstance ()) :> InGameOptionsFormFactory.inGameOptionsFormFactory)) in ();
@@ -631,7 +631,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), gameStrings#sTOP_GAME_CANVAS_RUNNABLE_INTERFACE));
         ignore ((GameNotificationEventHandler.getInstance ())#removeAllListeners ());
         ignore ((ColorChangeEventHandler.getInstance ())#removeAllListeners ());
-        ignore (GameEventHandlerUtil.removeAllListeners ());
+        ignore (Obj.magic (java_call_static "GameEventHandlerUtil.removeAllListeners" (Obj.repr ())));
         let gameCanvasRunnableInterface : GameCanvasRunnableInterface.gameCanvasRunnableInterface ref = ref ((allbinaryGameCanvasRunnableInterface :> GameCanvasRunnableInterface.gameCanvasRunnableInterface)) in ();
         if ((Obj.repr !gameCanvasRunnableInterface) != (Obj.repr (NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ()))) then begin
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Set Running False: "))#append ((java_string_of (Obj.repr (!gameCanvasRunnableInterface))))))), (Obj.magic self), gameStrings#sTOP_GAME_CANVAS_RUNNABLE_INTERFACE));
@@ -640,7 +640,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
             ignore ((self#logUtil)#putF ("StopGame - Could Not Stop", (Obj.magic self), gameStrings#sTOP_GAME_CANVAS_RUNNABLE_INTERFACE))
         end;
         ignore ((ThreadUtil.getInstance ())#join (thread));
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         if (features#isFeature ((MainFeatureFactory.getInstance ())#lOAD_ALL)) then begin
             ignore ((!progressCanvas)#addNormalPortion (50, "Stopped Game Runnable"))
         end else begin
@@ -769,7 +769,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         fullScreenUtil <- (Obj.repr (Obj.magic (java_call_static "FullScreenUtil.getInstance" (Obj.repr ()))));
         ();
         allbinaryGameCanvasRunnableInterface <- ((NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ()) :> GameCanvasRunnableInterface.gameCanvasRunnableInterface);
-        thread <- ((NullThread.get_nULL_THREAD ()) :> java_thread);
+        thread <- ((Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ()))) :> java_thread);
         ();
         isFullScreen <- false;
         resized <- false;
@@ -778,7 +778,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         (* super(...) is the inherit clause *) ();
         ignore ((SmallIntegerSingletonFactory.getInstance ())#initWithRange (0x291, 6));
         loadGameForm <- Obj.repr ((Obj.magic (java_call_static "CommandForm.getNullCommandForm" (Obj.repr ()))));
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         ignore ((!progressCanvas)#init ((Obj.magic self)));
         ignore ((GameFeatureEventHandler.getInstance ())#addListenerInterface ((ChangedGameFeatureListener.getInstance ())));
         ignore ((GamePersistanceSingleton.getInstance ())#clear ());

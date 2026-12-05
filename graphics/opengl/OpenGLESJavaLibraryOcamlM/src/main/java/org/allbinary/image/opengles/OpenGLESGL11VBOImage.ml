@@ -29,7 +29,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.platform.graphics.PlatformBitmapBaseFactory *)
 (* import org.allbinary.platform.opengles.PlatformTextureBaseFactory *)
 
-class openGLESGL11VBOImage (image, (bitmapFactory : PlatformBitmapBaseFactory.platformBitmapBaseFactory), (textureFactory_arg : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
+class openGLESGL11VBOImage (image, bitmapFactory, (textureFactory_arg : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
   object (self)
     inherit OpenGLESImage.openGLESImage (image, bitmapFactory, textureFactory_arg) as super
     val mutable glUtil : GLUtil.gLUtil = (Obj.magic 0)
@@ -90,12 +90,12 @@ class openGLESGL11VBOImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
         regionRectangleFloatArray.(6) <- (float_of_int (x));
         regionRectangleFloatArray.(9) <- regionRectangleFloatArray.(3);
         regionRectangleFloatArray.(10) <- regionRectangleFloatArray.(7);
-        regionTextureRectangleFloatArray.(0) <- (x_src /. (self#getWidth ()));
-        regionTextureRectangleFloatArray.(1) <- (((y_src +. height)) /. (self#getHeight ()));
-        regionTextureRectangleFloatArray.(2) <- (((x_src +. width)) /. (self#getWidth ()));
+        regionTextureRectangleFloatArray.(0) <- (x_src /. (float_of_int ((self#getWidth ()))));
+        regionTextureRectangleFloatArray.(1) <- (((y_src +. height)) /. (float_of_int ((self#getHeight ()))));
+        regionTextureRectangleFloatArray.(2) <- (((x_src +. width)) /. (float_of_int ((self#getWidth ()))));
         regionTextureRectangleFloatArray.(3) <- regionTextureRectangleFloatArray.(1);
         regionTextureRectangleFloatArray.(4) <- regionTextureRectangleFloatArray.(0);
-        regionTextureRectangleFloatArray.(5) <- (y_src /. (self#getHeight ()));
+        regionTextureRectangleFloatArray.(5) <- (y_src /. (float_of_int ((self#getHeight ()))));
         regionTextureRectangleFloatArray.(6) <- regionTextureRectangleFloatArray.(2);
         regionTextureRectangleFloatArray.(7) <- regionTextureRectangleFloatArray.(5);
         ignore (glUtil#position ((Obj.magic regionRectangleVertexFloatBuffer), 0));
@@ -118,7 +118,7 @@ class openGLESGL11VBOImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
         begin
         regionRectangleFloatArray.(0) <- (float_of_int (x));
         regionRectangleFloatArray.(7) <- (java_to_float (Obj.repr (((((DisplayInfoSingleton.getInstance ())#getLastHeight ()) - y)))));
-        regionRectangleFloatArray.(1) <- (regionRectangleFloatArray.(7) -. (self#getHeight ()));
+        regionRectangleFloatArray.(1) <- (regionRectangleFloatArray.(7) -. (float_of_int ((self#getHeight ()))));
         regionRectangleFloatArray.(3) <- (float_of_int (((x + (self#getWidth ())))));
         regionRectangleFloatArray.(4) <- regionRectangleFloatArray.(1);
         regionRectangleFloatArray.(6) <- (float_of_int (x));

@@ -30,7 +30,7 @@ class screenRepaintProcessorFactory () =
         let displayable = Obj.repr displayable in
         try
         begin
-        if (not (J2MEUtil.isJ2ME ())) then begin
+        if (not (Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ())))) then begin
             raise (Java_return (Obj.repr ((new ScreenRepaintProcessor.screenRepaintProcessor ((Obj.magic displayable))))))
         end else begin
             raise (Java_return (Obj.repr ((Processor.getInstance ()))))

@@ -87,9 +87,9 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
         let isOpenGL : bool ref = ref (((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) in ();
         ignore (drawStringUtil#updateMeasurement ((Obj.magic graphics), label));
         let bORDER_arg : int ref = ref (0) in ();
-        if ((J2MEUtil.isHTML ()) || !isOpenGL) then begin
+        if ((Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) || !isOpenGL) then begin
             bORDER_arg := ((MyFontProcessor.defaultCharWidth ((Obj.magic !font))) / 2)
-        end else if (((Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) || (J2MEUtil.isJ2SE ())) || (SWTUtil.get_isSWT ())) then begin
+        end else if (((Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) || (Obj.magic (java_call_static "J2MEUtil.isJ2SE" (Obj.repr ())))) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ())))) then begin
             bORDER_arg := (MyFontProcessor.defaultCharWidth ((Obj.magic !font)))
         end else begin
             bORDER_arg := ((MyFontProcessor.defaultCharWidth ((Obj.magic !font))) * 2)
@@ -115,7 +115,7 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
         rectangle <- (Obj.magic rectangle_arg);
         let width : int ref = ref ((rectangle#getWidth ())) in ();
         let height : int ref = ref ((rectangle#getHeight ())) in ();
-        if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
+        if ((Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
             ()
         end else begin
             let rectangleFilledAnimation : RectangleFilledAnimation.rectangleFilledAnimation ref = ref (((Obj.magic animationInterface) :> RectangleFilledAnimation.rectangleFilledAnimation)) in ();
@@ -156,7 +156,7 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
         foregroundBasicColor <- foregroundBasicColor_arg;
         label <- nAME;
         rectangle <- rectangle_arg;
-        if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
+        if ((Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
             animationInterface <- ((NullAnimationFactory.getFactoryInstance ())#getInstance (0))
         end else begin
             animationInterface <- ((new RectangleFilledAnimation.rectangleFilledAnimation ((rectangle#getWidth ()), (rectangle#getHeight ()), (BasicColorFactory.getInstance ())#tRANSPARENT_GREY)) :> Animation.animation)

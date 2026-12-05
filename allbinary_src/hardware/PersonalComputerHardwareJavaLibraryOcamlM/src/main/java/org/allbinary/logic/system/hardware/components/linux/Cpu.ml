@@ -80,7 +80,7 @@ class cpu () =
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!fileReader)));
             cpuHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
             if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
-                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu File BasicArrayList Size: "))#appendint (((!fileVector)#size ()))))), (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
@@ -141,7 +141,7 @@ class cpu () =
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!fileReader)));
             cpuHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
             if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
-                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu File BasicArrayList Size: "))#appendint (((!fileVector)#size ()))))), (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;

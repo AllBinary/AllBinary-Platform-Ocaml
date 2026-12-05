@@ -31,7 +31,7 @@ let () = java_register_static "VirtualKeyboardFactory.set_virtualKeyboard" (fun 
 let init : 'any1. 'any1 -> unit = fun (activity) ->
         let activity = Obj.repr activity in
         begin
-        let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();
+        let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
         if (!sDK_VERSION <= 2) then begin
             virtualKeyboard := ((new VirtualKeyboardAPI1.virtualKeyboardAPI1 ((Obj.magic activity))) :> VirtualKeyboard.virtualKeyboard)
         end else begin

@@ -96,7 +96,7 @@ class logUtil () =
 
     initializer
       begin
-        logger <- (Obj.repr (Logger.getLogger ("LogUtil")));
+        logger <- (Obj.repr (Obj.magic (java_call_static "Logger.getLogger" (Obj.repr ("LogUtil")))));
         logFormatUtil <- (Obj.repr (Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))));
         ();
         ()

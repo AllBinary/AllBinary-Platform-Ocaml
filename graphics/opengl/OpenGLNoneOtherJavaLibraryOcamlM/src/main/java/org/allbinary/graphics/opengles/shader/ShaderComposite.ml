@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.opengles.OpenGLProcessor *)
 (* import org.allbinary.logic.string.StringUtil *)
 
-class shaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : Shader.shader array), compositeShaderUpdater_arg, (shaderInitializer_arg : ShaderInitializer.shaderInitializer), (modelViewProjection_arg : ModelViewProjection.modelViewProjection), (colorOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (vertexOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (disableProgramShaderOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor)) =
+class shaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : Shader.shader array), compositeShaderUpdater_arg, (shaderInitializer_arg : ShaderInitializer.shaderInitializer), modelViewProjection_arg, (colorOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (vertexOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (disableProgramShaderOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor)) =
   object
     val mutable disableProgramShaderOpenGLProcessor : OpenGLProcessor.openGLProcessor = (Obj.magic 0)
     method disableProgramShaderOpenGLProcessor = disableProgramShaderOpenGLProcessor
@@ -39,9 +39,9 @@ class shaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : 
     val mutable compositeShaderUpdater : Obj.t = Obj.repr 0
     method compositeShaderUpdater : 'r. 'r = Obj.magic compositeShaderUpdater
     method set_compositeShaderUpdater : 'v. 'v -> unit = fun value' -> compositeShaderUpdater <- Obj.repr value'
-    val mutable modelViewProjection : ModelViewProjection.modelViewProjection = (Obj.magic 0)
-    method modelViewProjection = modelViewProjection
-    method set_modelViewProjection value' = modelViewProjection <- value'
+    val mutable modelViewProjection : Obj.t = Obj.repr 0
+    method modelViewProjection : 'r. 'r = Obj.magic modelViewProjection
+    method set_modelViewProjection : 'v. 'v -> unit = fun value' -> modelViewProjection <- Obj.repr value'
     val mutable colorOpenGLProcessor : OpenGLProcessor.openGLProcessor = (Obj.magic 0)
     method colorOpenGLProcessor = colorOpenGLProcessor
     method set_colorOpenGLProcessor value' = colorOpenGLProcessor <- value'
@@ -132,7 +132,7 @@ class shaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : 
         shaderArray <- shaderArray_arg;
         shaderInitializer <- shaderInitializer_arg;
         compositeShaderUpdater <- Obj.repr (compositeShaderUpdater_arg);
-        modelViewProjection <- modelViewProjection_arg;
+        modelViewProjection <- Obj.repr (modelViewProjection_arg);
         colorOpenGLProcessor <- colorOpenGLProcessor_arg;
         vertexOpenGLProcessor <- vertexOpenGLProcessor_arg;
         disableProgramShaderOpenGLProcessor <- disableProgramShaderOpenGLProcessor_arg

@@ -93,14 +93,14 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         let pLATFORM : string ref = ref ("Platform") in ();
         let jUMP_TRHU : string ref = ref ("JumpThru") in ();
         let lADDER : string ref = ref ("Ladder") in ();
-        let enumeration : java_enumeration ref = ref (((tileTypeToTileIdsMap#keys ()) :> java_enumeration)) in ();
+        let enumeration : java_enumeration ref = ref ((((Obj.magic tileTypeToTileIdsMap)#keys ()) :> java_enumeration)) in ();
         let idsWithTypeList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         let key : string ref = ref ("") in ();
         let basicPlatormGeographicMapCellType : BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType ref = ref (((Obj.magic 0) :> BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType)) in ();
         while (enumerationUtil#hasMoreElements (!enumeration)) do
             key := (Obj.magic (enumerationUtil#nextElement (!enumeration)));
             ignore ((self#logUtil)#putF (!key, (Obj.magic self), (!commonStrings)#iNIT));
-            idsWithTypeList := (Obj.magic (tileTypeToTileIdsMap#get (!key)));
+            idsWithTypeList := (Obj.magic ((Obj.magic tileTypeToTileIdsMap)#get (!key)));
             basicPlatormGeographicMapCellType := (new BasicPlatormGeographicMapCellType.basicPlatormGeographicMapCellType (!idsWithTypeList));
             if ((!key) = !pLATFORM) then begin
                 bLOCK_CELL_TYPE_arg := !basicPlatormGeographicMapCellType

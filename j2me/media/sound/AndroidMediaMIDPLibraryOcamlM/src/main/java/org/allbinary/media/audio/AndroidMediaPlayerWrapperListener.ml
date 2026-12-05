@@ -48,7 +48,7 @@ class androidMediaPlayerWrapperListener ((androidMediaPlayerWrapper_arg : Androi
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
             androidMediaPlayerWrapper <- androidMediaPlayerWrapper_arg;
-            let mediaPlayer : Obj.t ref = ref ((Obj.repr (androidMediaPlayerWrapper_arg#getMediaPlayer ()))) in ();
+            let mediaPlayer : Obj.t ref = ref ((Obj.repr ((Obj.magic androidMediaPlayerWrapper_arg)#getMediaPlayer ()))) in ();
             ignore ((Obj.magic (!mediaPlayer))#setOnCompletionListener ((Obj.magic mOnCompletionListener)));
             ignore ((Obj.magic (!mediaPlayer))#setOnBufferingUpdateListener ((Obj.magic mOnBufferingUpdateListener)));
             ignore ((Obj.magic (!mediaPlayer))#setOnPreparedListener ((Obj.magic mOnPreparedListener)));

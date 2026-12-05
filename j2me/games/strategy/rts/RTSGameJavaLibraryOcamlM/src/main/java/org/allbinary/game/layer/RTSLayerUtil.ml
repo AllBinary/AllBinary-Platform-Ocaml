@@ -107,7 +107,7 @@ class rTSLayerUtil () =
         begin
         let cost : int ref = ref ((((((Obj.magic weaponProperties)#getDamage ()) + ((Obj.magic weaponProperties)#getRange ())) + ((((mAX_RELOAD_TIME / ((Obj.magic weaponProperties)#getReloadTime ()))) asr 1))))) in ();
         cost := (self#getCostExponential (!cost));
-        !cost
+        (java_int32 (!cost))
         end [@@warning "-20"]
     
 

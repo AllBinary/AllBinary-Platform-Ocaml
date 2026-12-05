@@ -181,48 +181,48 @@ class imageCopyUtil () =
             let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
             if (((Obj.magic originalImage)#getType ()) >= (Obj.magic (java_call_static "OpenGLESImage.get_tYPE" (Obj.repr ())))) then begin
                 let openGLESImage : Obj.t ref = ref ((Obj.repr (SwtOpenGLESImageBridge.getOpenGLESImage ((Obj.magic originalImage))))) in ();
-                let openGLESImageProperties : OpenGLESImageProperties.openGLESImageProperties ref = ref (((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties :> OpenGLESImageProperties.openGLESImageProperties)) in ();
+                let openGLESImageProperties : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties)) in ();
                 let openGLWidth : int ref = ref (((Obj.magic (Obj.magic (!openGLESImage)))#openGLBitmap#getWidth ())) in ();
                 let openGLHeight : int ref = ref (((Obj.magic (Obj.magic (!openGLESImage)))#openGLBitmap#getHeight ())) in ();
-                (!openGLESImageProperties)#set_scaleX2 (((((float_of_int (width))) /. (float_of_int (!openGLWidth)))));
-                (!openGLESImageProperties)#set_scaleX ((!openGLESImageProperties)#scaleX2);
-                (!openGLESImageProperties)#set_scaleY2 (((((float_of_int (height))) /. (float_of_int (!openGLHeight)))));
-                (!openGLESImageProperties)#set_scaleY ((!openGLESImageProperties)#scaleY2);
-                (!openGLESImageProperties)#set_scaleX (((!openGLESImageProperties)#scaleX *. 0.75));
-                (!openGLESImageProperties)#set_scaleY (((!openGLESImageProperties)#scaleY *. 0.75));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX2 (((((float_of_int (width))) /. (float_of_int (!openGLWidth))))));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX ((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleX2));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY2 (((((float_of_int (height))) /. (float_of_int (!openGLHeight))))));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY ((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleY2));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX (((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleX *. 0.75)));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY (((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleY *. 0.75)));
                 if ((((Obj.magic originalImage)#getHeight ()) mod 2) <> 0) then begin
-                    (!openGLESImageProperties)#set_scaleX2 (((!openGLESImageProperties)#scaleX2 +. (1.0 /. (float_of_int (!openGLWidth)))));
-                    (!openGLESImageProperties)#set_scaleY2 (((!openGLESImageProperties)#scaleY2 +. (1.0 /. (float_of_int (!openGLHeight)))))
+                    ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX2 (((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleX2 +. (1.0 /. (float_of_int (!openGLWidth))))));
+                    ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY2 (((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleY2 +. (1.0 /. (float_of_int (!openGLHeight))))))
                 end;
                 image := Obj.repr ((SwtOpenGLESImageBridge.asImage ((Obj.magic !openGLESImage))))
             end else begin
                 image := Obj.repr ((Obj.magic originalImage));
                 let openGLESImage : Obj.t ref = ref ((Obj.repr (SwtOpenGLESImageBridge.getOpenGLESImage ((SwtOpenGLESImageBridge.addImage ((Obj.magic openGLUtil), (Obj.magic !image))))))) in ();
-                let openGLESImageProperties : OpenGLESImageProperties.openGLESImageProperties ref = ref (((Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties :> OpenGLESImageProperties.openGLESImageProperties)) in ();
-                (!openGLESImageProperties)#set_scaleX2 (((((float_of_int (width))) /. ((Obj.magic (!openGLESImage))#getWidth ()))));
-                (!openGLESImageProperties)#set_scaleX ((!openGLESImageProperties)#scaleX2);
-                (!openGLESImageProperties)#set_scaleY2 (((((float_of_int (height))) /. ((Obj.magic (!openGLESImage))#getHeight ()))));
-                (!openGLESImageProperties)#set_scaleY ((!openGLESImageProperties)#scaleY2);
+                let openGLESImageProperties : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageProperties)) in ();
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX2 (((((float_of_int (width))) /. ((Obj.magic (!openGLESImage))#getWidth ())))));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX ((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleX2));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY2 (((((float_of_int (height))) /. ((Obj.magic (!openGLESImage))#getHeight ())))));
+                ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY ((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleY2));
                 if (String.starts_with ~prefix:(iNFORMATION) ((Obj.magic (!image))#getName ())) then begin
-                    ignore ((Obj.magic (Obj.magic (!openGLESImage)))#set_openGLESImageTranslate ((new OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ())));
-                    let openGLESDeviceImageTranslate : OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ref = ref (((Obj.magic (Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageTranslate) :> OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate)) in ();
-                    (!openGLESDeviceImageTranslate)#set_translateX ((((float_of_int (((!displayInfoSingleton)#getLastWidth ()))) /. 1.4) /. (!openGLESImageProperties)#scaleX));
-                    (!openGLESDeviceImageTranslate)#set_translateY (((float_of_int ((((!displayInfoSingleton)#getLastHeight ()) / 4))) /. (!openGLESImageProperties)#scaleY));
-                    (!openGLESImageProperties)#set_scaleX (((!openGLESImageProperties)#scaleX *. 0.25));
-                    (!openGLESImageProperties)#set_scaleY (((!openGLESImageProperties)#scaleY *. 0.25))
+                    ignore ((Obj.magic (Obj.magic (!openGLESImage)))#set_openGLESImageTranslate ((Obj.obj (java_new "OpenGLESDeviceImageTranslate" (Obj.repr ())))));
+                    let openGLESDeviceImageTranslate : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageTranslate))) in ();
+                    ignore ((Obj.magic (Obj.magic (!openGLESDeviceImageTranslate)))#set_translateX ((((float_of_int (((!displayInfoSingleton)#getLastWidth ()))) /. 1.4) /. (Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleX)));
+                    ignore ((Obj.magic (Obj.magic (!openGLESDeviceImageTranslate)))#set_translateY (((float_of_int ((((!displayInfoSingleton)#getLastHeight ()) / 4))) /. (Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleY)));
+                    ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX (((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleX *. 0.25)));
+                    ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY (((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleY *. 0.25)))
                 end else begin
-                    (!openGLESImageProperties)#set_scaleX (((!openGLESImageProperties)#scaleX *. 0.75));
-                    (!openGLESImageProperties)#set_scaleY (((!openGLESImageProperties)#scaleY *. 0.75));
+                    ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX (((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleX *. 0.75)));
+                    ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY (((Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleY *. 0.75)));
                     if (String.starts_with ~prefix:(lEADERBOARD) ((Obj.magic (!image))#getName ())) then begin
-                        ignore ((Obj.magic (Obj.magic (!openGLESImage)))#set_openGLESImageTranslate ((new OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ())));
-                        let openGLESDeviceImageTranslate : OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate ref = ref (((Obj.magic (Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageTranslate) :> OpenGLESDeviceImageTranslate.openGLESDeviceImageTranslate)) in ();
-                        (!openGLESDeviceImageTranslate)#set_translateX (((float_of_int (((- ((!displayInfoSingleton)#getLastWidth ())) / 40))) /. (!openGLESImageProperties)#scaleX))
+                        ignore ((Obj.magic (Obj.magic (!openGLESImage)))#set_openGLESImageTranslate ((Obj.obj (java_new "OpenGLESDeviceImageTranslate" (Obj.repr ())))));
+                        let openGLESDeviceImageTranslate : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic (Obj.magic (!openGLESImage)))#openGLESImageTranslate))) in ();
+                        ignore ((Obj.magic (Obj.magic (!openGLESDeviceImageTranslate)))#set_translateX (((float_of_int (((- ((!displayInfoSingleton)#getLastWidth ())) / 40))) /. (Obj.magic (Obj.magic (!openGLESImageProperties)))#scaleX)))
                     end;
                     if (String.starts_with ~prefix:(lEADERBOARD) ((Obj.magic (!image))#getName ())) then begin
                         ()
                     end else begin
-                        (!openGLESImageProperties)#set_scaleX (1.0);
-                        (!openGLESImageProperties)#set_scaleY (1.0)
+                        ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleX (1.0));
+                        ignore ((Obj.magic (Obj.magic (!openGLESImageProperties)))#set_scaleY (1.0))
                     end
                 end;
                 image := Obj.repr ((SwtOpenGLESImageBridge.asImage ((Obj.magic !openGLESImage))))

@@ -109,11 +109,11 @@ class imageCache () =
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic !resourceInputStream))))))), (Obj.magic self), commonStrings#gET));
                 ignore ((Obj.magic tsUtil)#gc ());
                 ignore ((Obj.magic tsUtil)#gc ());
-                ignore ((self#logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
+                ignore ((self#logUtil)#putF ((Obj.magic (java_call_static "Memory.getInfo" (Obj.repr ()))), (Obj.magic self), commonStrings#gET));
                 ignore (Unix.sleepf (Float.of_int (100) /. 1000.0));
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !resourceInputStream))))
             end);
-            if (J2MEUtil.isHTML ()) then begin
+            if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
                 ()
             end else begin
                 ignore ((Obj.magic (!resourceInputStream))#close ())

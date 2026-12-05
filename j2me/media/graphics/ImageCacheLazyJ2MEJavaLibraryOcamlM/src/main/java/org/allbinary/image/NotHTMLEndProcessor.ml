@@ -16,6 +16,7 @@
 (* package org.allbinary.image *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import java.io.InputStream *)
 (* import javax.microedition.lcdui.Image *)
 (* import javax.microedition.lcdui.NullImage *)
@@ -51,7 +52,7 @@ class notHTMLEndProcessor (jouter : Obj.t) () =
 
     method process () : unit =
         begin
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         ignore ((!progressCanvas)#endIfPaintedSinceStart ())
         end [@@warning "-7"]
 

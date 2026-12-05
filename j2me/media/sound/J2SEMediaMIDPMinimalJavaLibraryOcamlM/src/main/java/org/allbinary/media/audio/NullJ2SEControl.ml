@@ -16,11 +16,11 @@
 (* package org.allbinary.media.audio *)
 
 open Allbinary_java [@@warning "-33"]
-(* import javax.sound.sampled.Control *)
+(* import javax.sound.sampled.SampledControl *)
 
-class nullJ2SEControl ((type_ : Type.type)) =
+class nullJ2SEControl (type_) =
   object
-    inherit Control.control (type_)
+    inherit SampledControl.sampledControl (type_)
     
 
     initializer

@@ -127,7 +127,7 @@ class timeIntervalActionScriptCondition () =
 let jinit_timeIntervalActionScriptCondition_1 (jself : Obj.t) (node) : unit =
   let self : timeIntervalActionScriptCondition = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
-        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TimeIntervalActionScriptConditionData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TimeIntervalActionScriptConditionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionNode))#getChildNodes ()))) in ();
             for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do

@@ -16,6 +16,7 @@
 (* package org.allbinary.android.input.motion *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.android.AndroidInfoFactory *)
 (* import org.allbinary.android.input.motion.api1.GameInputMotionEventProcessorAPI1 *)
 (* import org.allbinary.android.input.motion.api5.GameInputMotionEventProcessorAPI5 *)
@@ -24,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 let getInstance : 'return. unit -> 'return = fun () ->
         try
         begin
-        let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();
+        let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
         if (!sDK_VERSION <= 4) then begin
             raise (Java_return (Obj.repr ((GameInputMotionEventProcessorAPI1.getInstance ()))))
         end else begin

@@ -91,12 +91,12 @@ let jinit_cssProperty_1_String (jself : Obj.t) ((name : string)) : unit =
   ignore self [@@warning "-26-27-32"]
 let jinit_cssProperty_1_Node (jself : Obj.t) (node) : unit =
   let self : cssProperty = Obj.magic jself in
-        let propertyNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), (node#getChildNodes ()))))) in ();
+        let propertyNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_propertyName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !propertyNode))));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Name: " ^ (self#getName ())), (Obj.magic self), "CssProperty()"))
         end;
-        let propertyValuesNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CssPropertyData.getInstance ())#vALUES, (node#getChildNodes ()))))) in ();
+        let propertyValuesNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CssPropertyData.getInstance ())#vALUES, ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_cssPropertyValues ((CssPropertyValues.new_cssPropertyValues_1 ((Obj.magic !propertyValuesNode))));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CssProperty" (fun arguments -> Obj.repr (new cssProperty (Obj.obj arguments)))
@@ -107,12 +107,12 @@ let new_cssProperty_1_String ((name : string)) =
   self [@@warning "-26-27"]
 let new_cssProperty_1_Node (node) =
   let self = new cssProperty () in
-        let propertyNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), (node#getChildNodes ()))))) in ();
+        let propertyNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_propertyName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !propertyNode))));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Name: " ^ (self#getName ())), (Obj.magic self), "CssProperty()"))
         end;
-        let propertyValuesNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CssPropertyData.getInstance ())#vALUES, (node#getChildNodes ()))))) in ();
+        let propertyValuesNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CssPropertyData.getInstance ())#vALUES, ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_cssPropertyValues ((CssPropertyValues.new_cssPropertyValues_1 ((Obj.magic !propertyValuesNode))));
   self [@@warning "-26-27"]
 

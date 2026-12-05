@@ -38,7 +38,7 @@ let get_hashTable () = Obj.magic hashTable
 let () = java_register_static "RemoteHighScores.get_hashTable" (fun _ -> Obj.repr (get_hashTable ()))
 class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (softwareInformation_arg : SoftwareInformation.softwareInformation), (gameInfo : GameInfo.gameInfo), (heading_arg : string), (columnTwoHeading_arg : string), (ascending_arg : bool), (preload : bool)) =
   object (self)
-    inherit HighScores.highScores ((java_string_of (Obj.repr gameInfo)), heading_arg, columnTwoHeading_arg)
+    inherit HighScores.highScores ((java_string_of (Obj.repr (Obj.magic gameInfo))), heading_arg, columnTwoHeading_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'

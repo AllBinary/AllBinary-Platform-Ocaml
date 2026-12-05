@@ -90,7 +90,7 @@ class preGameSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.
                 if ((!selectedIndex < lockedIndex) || (not ((Obj.magic (java_call_static "LockedUtil.getInstance" (Obj.repr ())))#isLocked ()))) then begin
                     if (not (abRunnable#isRunning ())) then begin
                         ignore (abRunnable#setRunning (true));
-                        ignore ((ThreadObjectUtil.getInstance ())#processThread (abRunnable))
+                        ignore ((Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ())))#processThread (abRunnable))
                     end;
                     raise Java_break
                 end else begin

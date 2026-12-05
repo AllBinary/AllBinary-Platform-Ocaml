@@ -88,7 +88,7 @@ class touchButtonsMappingPaintable ((basicColor : BasicColor.basicColor)) =
         paintableTable <- (Array.make_matrix (0) (0) (Obj.magic 0));
         touchButtonLocationHelper <- ((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper);
         ();
-        foregroundColor <- (basicColor#intValue ());
+        foregroundColor <- ((Obj.magic basicColor)#intValue ());
         (self#init ())
       end
   end [@@warning "-20"]

@@ -28,7 +28,7 @@ open Allbinary_java [@@warning "-33"]
 
 class hackRotationSpriteIndexedAnimation (sprite_arg, image_arg, (angleInfo_arg : AngleInfo.angleInfo), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((360 / ((angleInfo_arg#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior)
+    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((360 / (((Obj.magic angleInfo_arg)#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior)
     val mutable sprite : Obj.t = Obj.repr 0
     method sprite : 'r. 'r = Obj.magic sprite
     method set_sprite : 'v. 'v -> unit = fun value' -> sprite <- Obj.repr value'

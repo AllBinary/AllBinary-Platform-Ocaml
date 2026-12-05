@@ -26,9 +26,9 @@ class normalRaceTrackGeographicMapCellTypeFactory () =
     initializer
       begin
         ();
-        (self#set_eMPTY_CELL_TYPE) ((EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance ())#eMPTY_CELL_TYPE);
-        (self#set_eASY_CELL_TYPE) ((self#eMPTY_CELL_TYPE));
-        (self#set_fINISH_LINE_ROAD_CELL_TYPE) ((self#dEFAULT_FINISH_LINE_ROAD_CELL_TYPE))
+        (self#set_eMPTY_CELL_TYPE) (Obj.magic ((EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance ())#eMPTY_CELL_TYPE));
+        (self#set_eASY_CELL_TYPE) (Obj.magic ((self#eMPTY_CELL_TYPE)));
+        (self#set_fINISH_LINE_ROAD_CELL_TYPE) (Obj.magic ((self#dEFAULT_FINISH_LINE_ROAD_CELL_TYPE)))
       end
   end
 let () = java_register_constructor "NormalRaceTrackGeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new normalRaceTrackGeographicMapCellTypeFactory (Obj.obj arguments)))

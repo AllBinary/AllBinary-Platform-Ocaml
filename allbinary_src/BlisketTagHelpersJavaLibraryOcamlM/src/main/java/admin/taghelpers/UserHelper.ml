@@ -220,7 +220,7 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         ();
         hashMap <- hashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);
-        request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         path <- ((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH)));
         portion <- (new Portion.portion (hashMap_arg))
       end

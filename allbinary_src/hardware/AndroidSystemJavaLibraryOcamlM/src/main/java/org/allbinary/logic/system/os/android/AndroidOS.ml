@@ -85,7 +85,7 @@ class androidOS () =
         lINE_1_NUMBER <- "Line1Number";
         oUYA <- "ouya";
         ();
-        let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();
+        let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
         if (!sDK_VERSION > 10) then begin
             (self#set_scalable) (true)
         end;

@@ -215,20 +215,20 @@ class searchParams (request) =
         endPage <- "";
         ();
         columnsAndSearchValues <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
-        (self#setLength ((request#getParameter ((SearchData.get_lENGTH ())))));
-        (self#setOrder ((request#getParameter ((SearchData.get_oRDER ())))));
-        let page : string ref = ref ((request#getParameter ((SearchData.get_pAGE ())))) in ();
+        (self#setLength (((Obj.magic request)#getParameter ((SearchData.get_lENGTH ())))));
+        (self#setOrder (((Obj.magic request)#getParameter ((SearchData.get_oRDER ())))));
+        let page : string ref = ref (((Obj.magic request)#getParameter ((SearchData.get_pAGE ())))) in ();
         (self#setStartPage (!page));
         (self#setEndPage (!page));
-        (self#setSortBy ((request#getParameter ((SearchData.get_sORTBY ())))));
+        (self#setSortBy (((Obj.magic request)#getParameter ((SearchData.get_sORTBY ())))));
         let index : int ref = ref (0) in ();
-        let columnName : string ref = ref ((request#getParameter (((SearchData.get_cOLUMNNAME ()) ^ "[0]")))) in ();
-        let columnValue : string ref = ref ((request#getParameter (((SearchData.get_cOLUMNVALUE ()) ^ "[0]")))) in ();
+        let columnName : string ref = ref (((Obj.magic request)#getParameter (((SearchData.get_cOLUMNNAME ()) ^ "[0]")))) in ();
+        let columnValue : string ref = ref (((Obj.magic request)#getParameter (((SearchData.get_cOLUMNVALUE ()) ^ "[0]")))) in ();
         while (!columnName <> (Obj.magic 0)) do
             (self#add (!columnName, !columnValue));
             index := !index + 1;
-            columnName := (request#getParameter (((((SearchData.get_cOLUMNNAME ()) ^ "[") ^ java_string_of (Obj.repr (!index))) ^ "]")));
-            columnValue := (request#getParameter (((((SearchData.get_cOLUMNVALUE ()) ^ "[") ^ java_string_of (Obj.repr (!index))) ^ "]")))
+            columnName := ((Obj.magic request)#getParameter (((((SearchData.get_cOLUMNNAME ()) ^ "[") ^ java_string_of (Obj.repr (!index))) ^ "]")));
+            columnValue := ((Obj.magic request)#getParameter (((((SearchData.get_cOLUMNVALUE ()) ^ "[") ^ java_string_of (Obj.repr (!index))) ^ "]")))
         done
       end
   end

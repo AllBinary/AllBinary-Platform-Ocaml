@@ -116,7 +116,7 @@ class genericCssStyleValidation () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericCssStyleValidation_1_Document (jself : Obj.t) (document) : unit =
   let self : genericCssStyleValidation = Obj.magic jself in
-        let nodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((StylesData.getInstance ())#nAME)))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((StylesData.getInstance ())#nAME)))) in ();
   ignore self [@@warning "-26-27-32"]
 let jinit_genericCssStyleValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
   let self : genericCssStyleValidation = Obj.magic jself in
@@ -125,7 +125,7 @@ let jinit_genericCssStyleValidation_1_HashMap (jself : Obj.t) ((hashMap : java_h
 let () = java_register_constructor "GenericCssStyleValidation" (fun arguments -> Obj.repr (new genericCssStyleValidation (Obj.obj arguments)))
 let new_genericCssStyleValidation_1_Document (document) =
   let self = new genericCssStyleValidation () in
-        let nodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((StylesData.getInstance ())#nAME)))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((StylesData.getInstance ())#nAME)))) in ();
   self [@@warning "-26-27"]
 let new_genericCssStyleValidation_1_HashMap ((hashMap : java_hash_map)) =
   let self = new genericCssStyleValidation () in

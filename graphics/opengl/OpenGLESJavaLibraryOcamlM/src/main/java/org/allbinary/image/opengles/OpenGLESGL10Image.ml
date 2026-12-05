@@ -29,7 +29,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.platform.graphics.PlatformBitmapBaseFactory *)
 (* import org.allbinary.platform.opengles.PlatformTextureBaseFactory *)
 
-class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platformBitmapBaseFactory), (textureFactory_arg : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
+class openGLESGL10Image (image, bitmapFactory, (textureFactory_arg : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
   object (self)
     inherit OpenGLESImage.openGLESImage (image, bitmapFactory, textureFactory_arg) as super
     val mutable textureVertexFloatBuffer : Obj.t = Obj.repr 0
@@ -110,9 +110,9 @@ class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platf
         val mutable regionRectangleVertexFloatBuffer : Obj.t = Obj.repr 0
         method regionRectangleVertexFloatBuffer : 'r. 'r = Obj.magic regionRectangleVertexFloatBuffer
         method set_regionRectangleVertexFloatBuffer : 'v. 'v -> unit = fun value' -> regionRectangleVertexFloatBuffer <- Obj.repr value'
-        val mutable openGLESImageProperties : OpenGLESImageProperties.openGLESImageProperties = (Obj.magic 0)
-        method openGLESImageProperties = openGLESImageProperties
-        method set_openGLESImageProperties value' = openGLESImageProperties <- value'
+        val mutable openGLESImageProperties : Obj.t = Obj.repr 0
+        method openGLESImageProperties : 'r. 'r = Obj.magic openGLESImageProperties
+        method set_openGLESImageProperties : 'v. 'v -> unit = fun value' -> openGLESImageProperties <- Obj.repr value'
         
 
         method drawRegion : 'any1. 'any1 * int * float * float * float * float * int * int * int -> unit = fun (gl, (viewHeight : int), (x_src : float), (y_src : float), (width : float), (height : float), (x : int), (y : int), (_z : int)) ->
@@ -120,28 +120,28 @@ class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platf
             begin
             let imageWidth : int ref = ref ((outer_self#getWidth ())) in ();
             let imageHeight : int ref = ref ((outer_self#getHeight ())) in ();
-            (self#regionRectangleFloatArray).(7) <- (java_to_float (Obj.repr (viewHeight)));
-            (self#regionRectangleFloatArray).(1) <- ((self#regionRectangleFloatArray).(7) - height);
+            (self#regionRectangleFloatArray).(7) <- (float_of_int (viewHeight));
+            (self#regionRectangleFloatArray).(1) <- ((self#regionRectangleFloatArray).(7) -. height);
             (self#regionRectangleFloatArray).(3) <- width;
             (self#regionRectangleFloatArray).(4) <- (self#regionRectangleFloatArray).(1);
             (self#regionRectangleFloatArray).(9) <- (self#regionRectangleFloatArray).(3);
             (self#regionRectangleFloatArray).(10) <- (self#regionRectangleFloatArray).(7);
-            (self#regionTextureRectangleFloatArray).(0) <- (x_src / !imageWidth);
-            (self#regionTextureRectangleFloatArray).(1) <- (((y_src + height)) / !imageHeight);
-            (self#regionTextureRectangleFloatArray).(2) <- (((x_src + width)) / !imageWidth);
+            (self#regionTextureRectangleFloatArray).(0) <- (x_src /. (float_of_int (!imageWidth)));
+            (self#regionTextureRectangleFloatArray).(1) <- (((y_src +. height)) /. (float_of_int (!imageHeight)));
+            (self#regionTextureRectangleFloatArray).(2) <- (((x_src +. width)) /. (float_of_int (!imageWidth)));
             (self#regionTextureRectangleFloatArray).(3) <- (self#regionTextureRectangleFloatArray).(1);
             (self#regionTextureRectangleFloatArray).(4) <- (self#regionTextureRectangleFloatArray).(0);
-            (self#regionTextureRectangleFloatArray).(5) <- (y_src / !imageHeight);
+            (self#regionTextureRectangleFloatArray).(5) <- (y_src /. (float_of_int (!imageHeight)));
             (self#regionTextureRectangleFloatArray).(6) <- (self#regionTextureRectangleFloatArray).(2);
             (self#regionTextureRectangleFloatArray).(7) <- (self#regionTextureRectangleFloatArray).(5);
-            let u_center : float ref = ref (((((self#regionTextureRectangleFloatArray).(0) + (self#regionTextureRectangleFloatArray).(2))) /. 2.0)) in ();
-            let v_center : float ref = ref (((((self#regionTextureRectangleFloatArray).(5) + (self#regionTextureRectangleFloatArray).(1))) /. 2.0)) in ();
+            let u_center : float ref = ref (((((self#regionTextureRectangleFloatArray).(0) +. (self#regionTextureRectangleFloatArray).(2))) /. 2.0)) in ();
+            let v_center : float ref = ref (((((self#regionTextureRectangleFloatArray).(5) +. (self#regionTextureRectangleFloatArray).(1))) /. 2.0)) in ();
             ignore ((self#glUtil)#rotateUVs ((self#regionTextureRectangleFloatArray), (float_of_int ((- (self#openGLESImageProperties)#angle))), !u_center, !v_center));
             ignore ((Obj.magic gl)#glPushMatrix ());
-            let imageProcessor : OpenGLESImageProcessor.openGLESImageProcessor ref = ref (((outer_self#imageProcessor) :> OpenGLESImageProcessor.openGLESImageProcessor)) in ();
-            ignore ((outer_self#openGLESImageTranslate)#translate ((Obj.magic gl), (Obj.magic outer_self), (java_to_float (Obj.repr (x))), (java_to_float (Obj.repr ((- y))))));
-            ignore ((!imageProcessor)#scale ((Obj.magic gl), (self#openGLESImageProperties)#scaleX, (self#openGLESImageProperties)#scaleY));
-            ignore ((!imageProcessor)#colorMask ((Obj.magic gl), (self#openGLESImageProperties)#redf, (self#openGLESImageProperties)#greenf, (self#openGLESImageProperties)#bluef, (self#openGLESImageProperties)#alphaf));
+            let imageProcessor : Obj.t ref = ref ((Obj.repr (outer_self#imageProcessor))) in ();
+            ignore ((outer_self#openGLESImageTranslate)#translate ((Obj.magic gl), (Obj.magic outer_self), (float_of_int (x)), (float_of_int ((- y)))));
+            ignore ((Obj.magic (!imageProcessor))#scale ((Obj.magic gl), (self#openGLESImageProperties)#scaleX, (self#openGLESImageProperties)#scaleY));
+            ignore ((Obj.magic (!imageProcessor))#colorMask ((Obj.magic gl), (self#openGLESImageProperties)#redf, (self#openGLESImageProperties)#greenf, (self#openGLESImageProperties)#bluef, (self#openGLESImageProperties)#alphaf));
             ignore ((outer_self#openGLESImageTranslate)#translate2 ((Obj.magic gl), (Obj.magic outer_self)));
             ignore ((self#regionRectangleVertexFloatBuffer)#put ((self#regionRectangleFloatArray)));
             ignore ((self#glUtil)#position ((self#regionRectangleVertexFloatBuffer), 0));
@@ -167,7 +167,7 @@ class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platf
             let width : int ref = ref ((outer_self#getWidth ())) in ();
             let height : int ref = ref ((outer_self#getHeight ())) in ();
             (self#regionRectangleFloatArray).(7) <- (float_of_int (((self#displayInfoSingleton)#getLastHeight ())));
-            (self#regionRectangleFloatArray).(1) <- ((self#regionRectangleFloatArray).(7) - !height);
+            (self#regionRectangleFloatArray).(1) <- ((self#regionRectangleFloatArray).(7) -. (float_of_int (!height)));
             (self#regionRectangleFloatArray).(3) <- (float_of_int (!width));
             (self#regionRectangleFloatArray).(4) <- (self#regionRectangleFloatArray).(1);
             (self#regionRectangleFloatArray).(9) <- (self#regionRectangleFloatArray).(3);
@@ -181,10 +181,10 @@ class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platf
             (self#regionTextureRectangleFloatArray).(6) <- 1.;
             (self#regionTextureRectangleFloatArray).(7) <- 0.;
             ignore ((Obj.magic gl)#glPushMatrix ());
-            ignore ((outer_self#openGLESImageTranslate)#translate ((Obj.magic gl), (Obj.magic outer_self), (java_to_float (Obj.repr (x))), (java_to_float (Obj.repr ((- y))))));
-            let imageProcessor : OpenGLESImageProcessor.openGLESImageProcessor ref = ref (((outer_self#imageProcessor) :> OpenGLESImageProcessor.openGLESImageProcessor)) in ();
-            ignore ((!imageProcessor)#scale ((Obj.magic gl), (self#openGLESImageProperties)#scaleX, (self#openGLESImageProperties)#scaleY));
-            ignore ((!imageProcessor)#colorMask ((Obj.magic gl), (self#openGLESImageProperties)#redf, (self#openGLESImageProperties)#greenf, (self#openGLESImageProperties)#bluef, (self#openGLESImageProperties)#alphaf));
+            ignore ((outer_self#openGLESImageTranslate)#translate ((Obj.magic gl), (Obj.magic outer_self), (float_of_int (x)), (float_of_int ((- y)))));
+            let imageProcessor : Obj.t ref = ref ((Obj.repr (outer_self#imageProcessor))) in ();
+            ignore ((Obj.magic (!imageProcessor))#scale ((Obj.magic gl), (self#openGLESImageProperties)#scaleX, (self#openGLESImageProperties)#scaleY));
+            ignore ((Obj.magic (!imageProcessor))#colorMask ((Obj.magic gl), (self#openGLESImageProperties)#redf, (self#openGLESImageProperties)#greenf, (self#openGLESImageProperties)#bluef, (self#openGLESImageProperties)#alphaf));
             ignore ((outer_self#openGLESImageTranslate)#translate2 ((Obj.magic gl), (Obj.magic outer_self)));
             ignore ((self#regionRectangleVertexFloatBuffer)#put ((self#regionRectangleFloatArray)));
             ignore ((self#glUtil)#position ((self#regionRectangleVertexFloatBuffer), 0));
@@ -204,7 +204,7 @@ class openGLESGL10Image (image, (bitmapFactory : PlatformBitmapBaseFactory.platf
             ignore ((Obj.magic gl)#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
             ignore ((Obj.magic gl)#glPopMatrix ())
             end [@@warning "-20"]
-        initializer begin glUtil <- ((GLUtil.getInstance ()) :> GLUtil.gLUtil); displayInfoSingleton <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton); textureVertexFloatBuffer <- (Obj.repr (Obj.magic textureVertexFloatBuffer)); regionTextureRectangleFloatArray <- (Array.make (8) 0.0); regionTextureVertexFloatBuffer <- (Obj.repr (((ByteBuffer.allocateDirect (((4 * 4) * 2)))#order ((ByteOrder.nativeOrder ())))#asFloatBuffer ())); regionRectangleFloatArray <- [| 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0. |]; regionRectangleVertexFloatBuffer <- (Obj.repr (((ByteBuffer.allocateDirect (((4 * 4) * 3)))#order ((ByteOrder.nativeOrder ())))#asFloatBuffer ())); openGLESImageProperties <- ((outer_self#openGLESImageProperties) :> OpenGLESImageProperties.openGLESImageProperties); () end
+        initializer begin glUtil <- ((GLUtil.getInstance ()) :> GLUtil.gLUtil); displayInfoSingleton <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton); textureVertexFloatBuffer <- (Obj.repr (Obj.magic textureVertexFloatBuffer)); regionTextureRectangleFloatArray <- (Array.make (8) 0.0); regionTextureVertexFloatBuffer <- (Obj.repr (((ByteBuffer.allocateDirect (((4 * 4) * 2)))#order ((ByteOrder.nativeOrder ())))#asFloatBuffer ())); regionRectangleFloatArray <- [| 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0.; 0. |]; regionRectangleVertexFloatBuffer <- (Obj.repr (((ByteBuffer.allocateDirect (((4 * 4) * 3)))#order ((ByteOrder.nativeOrder ())))#asFloatBuffer ())); openGLESImageProperties <- (Obj.repr (outer_self#openGLESImageProperties)); () end
     end) :> OpenGLESImageDraw.openGLESImageDraw);
         openGLESImageDraw <- ((OpenGLESImageDraw.getInstance ()) :> OpenGLESImageDraw.openGLESImageDraw);
         ();

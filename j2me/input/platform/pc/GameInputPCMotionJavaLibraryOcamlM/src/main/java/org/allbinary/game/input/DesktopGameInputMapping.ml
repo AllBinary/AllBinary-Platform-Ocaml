@@ -26,7 +26,7 @@ class desktopGameInputMapping () =
 
     method getDefault : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (((new DesktopDefaultGameInputMapping.desktopDefaultGameInputMapping ())#getInputMapping ())))
+        (Obj.magic (((Obj.obj (java_new "DesktopDefaultGameInputMapping" (Obj.repr ())))#getInputMapping ())))
         end [@@warning "-7"]
 
     initializer

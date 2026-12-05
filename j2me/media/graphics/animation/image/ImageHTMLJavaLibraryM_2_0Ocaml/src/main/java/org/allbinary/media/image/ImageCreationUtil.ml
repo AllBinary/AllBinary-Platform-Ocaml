@@ -27,14 +27,14 @@ class imageCreationUtil () =
 
     method createImageWH : 'return. int * int -> 'return = fun ((width : int), (height : int)) ->
         begin
-        let image : Obj.t ref = ref ((Obj.repr ((GameFeatureImageCacheFactory.getInstance ())#get ((java_get_class (Obj.repr self)), width, height)))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ())))#get ((java_get_class (Obj.repr self)), width, height)))) in ();
         (Obj.magic ((Obj.magic !image)))
         end
     
 
     method createImage : 'return. int * int * float * float -> 'return = fun ((width : int), (height : int), (maxScaleX : float), (maxScaleY : float)) ->
         begin
-        let image : Obj.t ref = ref ((Obj.repr ((GameFeatureImageCacheFactory.getInstance ())#get ((java_get_class (Obj.repr self)), ((int_of_float ((((float_of_int (width)) *. maxScaleX)))) + 1), ((int_of_float ((((float_of_int (height)) *. maxScaleY)))) + 1))))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ())))#get ((java_get_class (Obj.repr self)), ((int_of_float ((((float_of_int (width)) *. maxScaleX)))) + 1), ((int_of_float ((((float_of_int (height)) *. maxScaleY)))) + 1))))) in ();
         (Obj.magic ((Obj.magic !image)))
         end
 

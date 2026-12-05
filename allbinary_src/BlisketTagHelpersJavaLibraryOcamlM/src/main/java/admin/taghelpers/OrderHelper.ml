@@ -152,7 +152,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         ();
         propertiesHashMap <- propertiesHashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);
-        request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (propertiesHashMap_arg#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!storeName))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))

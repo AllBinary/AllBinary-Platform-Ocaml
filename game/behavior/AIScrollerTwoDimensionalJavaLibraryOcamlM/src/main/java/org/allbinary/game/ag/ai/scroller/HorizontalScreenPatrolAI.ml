@@ -113,7 +113,7 @@ class horizontalScreenPatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryL
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        sound <- (Obj.magic (hashtable#get (sOUND)));
+        sound <- (Obj.magic ((Obj.magic hashtable)#get (sOUND)));
         if (sound == (Obj.magic 0)) then begin
             raise (Failure ("No Sound Provided!!"))
         end

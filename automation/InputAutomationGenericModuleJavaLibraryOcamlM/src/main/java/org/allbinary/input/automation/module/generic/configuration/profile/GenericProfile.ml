@@ -123,7 +123,7 @@ let jinit_genericProfile_1_Node (jself : Obj.t) (node) : unit =
   let self : genericProfile = Obj.magic jself in
         (self#setName ((DomNodeHelper.getTextNodeValue_j1 (node))));
         self#set_vector (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList));
-        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         ignore ((Obj.magic self#logUtil)#putF (((("Name: " ^ (self#getName ())) ^ " Child Nodes: ") ^ java_string_of (Obj.repr (((Obj.magic (!nodeList))#getLength ())))), (Obj.magic self), "Contructor"));
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let profileNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
@@ -144,7 +144,7 @@ let new_genericProfile_1_Node (node) =
   let self = new genericProfile () in
         (self#setName ((DomNodeHelper.getTextNodeValue_j1 (node))));
         self#set_vector (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList));
-        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         ignore ((Obj.magic self#logUtil)#putF (((("Name: " ^ (self#getName ())) ^ " Child Nodes: ") ^ java_string_of (Obj.repr (((Obj.magic (!nodeList))#getLength ())))), (Obj.magic self), "Contructor"));
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let profileNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();

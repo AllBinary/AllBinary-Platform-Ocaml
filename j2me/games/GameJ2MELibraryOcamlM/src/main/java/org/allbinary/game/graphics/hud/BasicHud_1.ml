@@ -339,7 +339,7 @@ class basicHud_1 ((location_arg : int), (direction_arg : int), (bufferZone_arg :
         (self#setBufferZone (bufferZone_arg));
         (self#onDisplayChangeEvent ((DisplayInfoSingleton.getInstance ())#displayChangeEvent));
         (self#setBasicColorP (basicColor_arg));
-        color <- (basicColor_arg#intValue ())
+        color <- ((Obj.magic basicColor_arg)#intValue ())
       end
   end [@@warning "-20"]
 let () = java_register_constructor "BasicHud_1" (fun arguments -> Obj.repr (new basicHud_1 (Obj.obj arguments)))

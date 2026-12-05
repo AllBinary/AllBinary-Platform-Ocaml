@@ -19,21 +19,21 @@ class androidAPI9KeyFactory () =
     initializer
       begin
         ();
-        (self#set_kEYCODE_BUTTON_L1) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_L1 ()), "BUTTON L1")));
-        (self#set_kEYCODE_BUTTON_R1) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_R1 ()), "BUTTON R1")));
-        (self#set_kEYCODE_BUTTON_THUMBR) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_THUMBR ()), "BUTTON THUMBR")));
-        (self#set_kEYCODE_BUTTON_THUMBL) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_THUMBL ()), "BUTTON THUMBL")));
-        (self#set_kEYCODE_BUTTON_START) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_START ()), "BUTTON START")));
-        (self#set_kEYCODE_BUTTON_MODE) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_MODE ()), "BUTTON MODE")));
-        (self#set_kEYCODE_BUTTON_B) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_B ()), "BUTTON B")));
-        (self#set_kEYCODE_BUTTON_A) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_A ()), "BUTTON A")));
-        (self#set_kEYCODE_BUTTON_X) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_X ()), "BUTTON X")));
-        (self#set_kEYCODE_BUTTON_Y) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_Y ()), "BUTTON Y")));
-        (self#set_kEYCODE_BUTTON_L2) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_L2 ()), "BUTTON L2")));
-        (self#set_kEYCODE_BUTTON_R2) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_R2 ()), "BUTTON R2")));
-        (self#set_kEYCODE_BUTTON_SELECT) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_SELECT ()), "BUTTON SELECT")));
-        (self#set_kEYCODE_BUTTON_C) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_C ()), "BUTTON C")));
-        (self#set_kEYCODE_BUTTON_Z) ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_Z ()), "BUTTON Z")))
+        (self#set_kEYCODE_BUTTON_L1) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_L1 ()), "BUTTON L1"))));
+        (self#set_kEYCODE_BUTTON_R1) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_R1 ()), "BUTTON R1"))));
+        (self#set_kEYCODE_BUTTON_THUMBR) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_THUMBR ()), "BUTTON THUMBR"))));
+        (self#set_kEYCODE_BUTTON_THUMBL) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_THUMBL ()), "BUTTON THUMBL"))));
+        (self#set_kEYCODE_BUTTON_START) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_START ()), "BUTTON START"))));
+        (self#set_kEYCODE_BUTTON_MODE) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_MODE ()), "BUTTON MODE"))));
+        (self#set_kEYCODE_BUTTON_B) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_B ()), "BUTTON B"))));
+        (self#set_kEYCODE_BUTTON_A) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_A ()), "BUTTON A"))));
+        (self#set_kEYCODE_BUTTON_X) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_X ()), "BUTTON X"))));
+        (self#set_kEYCODE_BUTTON_Y) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_Y ()), "BUTTON Y"))));
+        (self#set_kEYCODE_BUTTON_L2) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_L2 ()), "BUTTON L2"))));
+        (self#set_kEYCODE_BUTTON_R2) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_R2 ()), "BUTTON R2"))));
+        (self#set_kEYCODE_BUTTON_SELECT) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_SELECT ()), "BUTTON SELECT"))));
+        (self#set_kEYCODE_BUTTON_C) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_C ()), "BUTTON C"))));
+        (self#set_kEYCODE_BUTTON_Z) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_Z ()), "BUTTON Z"))))
       end
   end
 let () = java_register_constructor "AndroidAPI9KeyFactory" (fun arguments -> Obj.repr (new androidAPI9KeyFactory (Obj.obj arguments)))

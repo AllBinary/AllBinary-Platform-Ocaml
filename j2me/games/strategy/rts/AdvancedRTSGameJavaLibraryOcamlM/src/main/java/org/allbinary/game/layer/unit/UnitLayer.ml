@@ -264,7 +264,7 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
         ignore ((Obj.magic (!hashtable))#put ((AllBinaryGameLayerManager.get_iD ()), (self#allBinaryGameLayerManagerP)));
         ignore (self#setWaypointBehavior ((Obj.obj (java_new "UnitWaypointBehavior2" (Obj.repr ((Obj.magic self), (Obj.magic (waypointLayerInterfaceFactoryInterface#getNextInstance ((Obj.magic !hashtable), (self#x), (self#y), (self#z))))))))));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        let waypoint : WaypointBase.waypointBase ref = ref (((if (J2MEUtil.isHTML ()) then (Obj.obj (java_new "MultipassNoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ()))))) else (Obj.obj (java_new "NoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ())))))) :> WaypointBase.waypointBase)) in ();
+        let waypoint : WaypointBase.waypointBase ref = ref (((if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then (Obj.obj (java_new "MultipassNoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ()))))) else (Obj.obj (java_new "NoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ())))))) :> WaypointBase.waypointBase)) in ();
         ignore ((self#getWaypointBehavior ())#setWaypoint (!waypoint));
         ignore (super#updateWaypointBehavior ((Obj.magic geographicMapInterface)));
         (self#initRangeHack ())
@@ -429,7 +429,7 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
         let sensorRange : int ref = ref ((weaponRange * sENSOR_RANGE_MULTIPLIER)) in ();
         (self#set_initSensorRangeAnimation) (Obj.magic ((AdjustedCircleAnimation.createW (!sensorRange, !sensorRange, (self#getWidth ()), basicColorFactory#rED))));
         ignore ((self#getUnitWaypointBehavior ())#initRange (weaponRange));
-        (self#fireTimeHelper)#set_delay ((((!weaponProperties)#getReloadTime ())))
+        (self#fireTimeHelper)#set_delay (((java_int32 (((!weaponProperties)#getReloadTime ())))))
         end [@@warning "-7"]
     
 
@@ -765,13 +765,13 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
                 ignore ((self#getUnitWaypointBehavior ())#setMoving (true));
                 let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
                 let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-                ignore (layerPartialCellPositionsUtil#getAllDXY (!geographicMapInterface, (Obj.magic self), !velocityXScaled, !velocityYScaled, (getPartialpositionlist ())));
+                ignore (layerPartialCellPositionsUtil#getAllDXY (!geographicMapInterface, (Obj.magic self), (java_int32 (!velocityXScaled)), (java_int32 (!velocityYScaled)), (getPartialpositionlist ())));
                 let cellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((DropCellPositionHistory.getInstance ())#getCellPositionWithDrop ((getPartialpositionlist ())))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                 if ((Obj.repr !cellPosition) == (Obj.repr cellPositionFactory#nONE)) then begin
                     let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
                     let tiledLayerUtil : TiledLayerUtil.tiledLayerUtil ref = ref (((TiledLayerUtil.getInstance ()) :> TiledLayerUtil.tiledLayerUtil)) in ();
-                    let x : int ref = ref (((self#x) + !velocityXScaled)) in ();
-                    let y : int ref = ref (((self#y) + !velocityYScaled)) in ();
+                    let x : int ref = ref (((self#x) + (java_int32 (!velocityXScaled)))) in ();
+                    let y : int ref = ref (((self#y) + (java_int32 (!velocityYScaled)))) in ();
                     x := ((!tiledLayerUtil)#keepOnMapX (!tiledLayer, !x, (self#getWidth ())));
                     y := ((!tiledLayerUtil)#keepOnMapY (!tiledLayer, !y, (self#getHeight ())));
                     ignore (self#setPosition (!x, !y, (self#z)))
@@ -1022,8 +1022,8 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
         end else begin
             healthBar <- (NullPaintable.getInstance ())
         end;
-        decalAnimation <- (Obj.magic (decalAnimationInterfaceFactoryInterface#getInstance (0)));
-        initResourceAnimation <- (Obj.magic (resourceAnimationInterfaceFactoryInterface#getInstance (0)));
+        decalAnimation <- (Obj.magic ((Obj.magic decalAnimationInterfaceFactoryInterface)#getInstance (0)));
+        initResourceAnimation <- (Obj.magic ((Obj.magic resourceAnimationInterfaceFactoryInterface)#getInstance (0)));
         ignore (initResourceAnimation#setFrameByDirection (direction));
         ignore (decalAnimation#setFrameByDirection (direction));
         rotationAnimationInterfaceP <- (Obj.magic (self#indexedButShouldBeRotationAnimationInterface));

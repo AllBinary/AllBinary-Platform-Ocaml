@@ -166,8 +166,8 @@ class startIntermissionPaintable ((gameCanvas_arg : AllBinaryGameCanvas.allBinar
         stringArray <- stringArray_arg;
         lastWidth <- (Array.make ((Array.length stringArray)) 0);
         (self#setBasicColorP (basicColor_arg));
-        color <- (basicColor_arg#intValue ());
-        fontSize <- (font_arg#getSize ());
+        color <- ((Obj.magic basicColor_arg)#intValue ());
+        fontSize <- ((Obj.magic font_arg)#getSize ());
         font <- Obj.repr (font_arg)
       end
   end [@@warning "-20"]

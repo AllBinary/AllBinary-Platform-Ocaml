@@ -33,9 +33,9 @@ open Allbinary_java [@@warning "-33"]
 class gameDifficultyOptions (commandListener, (title_arg : string), (list_arg : BasicArrayList.basicArrayList), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
     inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor) as super
-    val mutable meUtil : MIDPUtil.mIDPUtil = (Obj.magic 0)
-    method meUtil = meUtil
-    method set_meUtil value' = meUtil <- value'
+    val mutable meUtil : Obj.t = Obj.repr 0
+    method meUtil : 'r. 'r = Obj.magic meUtil
+    method set_meUtil : 'v. 'v -> unit = fun value' -> meUtil <- Obj.repr value'
     val mutable list : BasicArrayList.basicArrayList = (Obj.magic 0)
     method list = list
     method set_list value' = list <- value'
@@ -87,7 +87,7 @@ class gameDifficultyOptions (commandListener, (title_arg : string), (list_arg : 
         if (((Obj.magic list_arg)#size ()) > 0) then begin
             ignore ((Obj.magic (!choiceGroup))#setSelectedIndex (0, true))
         end;
-        ignore (meUtil#appendItem ((Obj.magic self), (Obj.magic !choiceGroup)))
+        ignore ((Obj.magic meUtil)#appendItem ((Obj.magic self), (Obj.magic !choiceGroup)))
         end [@@warning "-7-20"]
     
 
@@ -131,7 +131,7 @@ class gameDifficultyOptions (commandListener, (title_arg : string), (list_arg : 
 
     initializer
       begin
-        meUtil <- ((MIDPUtil.getInstance ()) :> MIDPUtil.mIDPUtil);
+        meUtil <- (Obj.repr (Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ()))));
         ();
         ();
         (* super(...) is the inherit clause *) ();
@@ -142,7 +142,7 @@ class gameDifficultyOptions (commandListener, (title_arg : string), (list_arg : 
         let gameDifficultyFactory : GameDifficultyFactory.gameDifficultyFactory ref = ref (((GameDifficultyFactory.getInstance ()) :> GameDifficultyFactory.gameDifficultyFactory)) in ();
         (self#setSelectedId (((!gameDifficultyFactory)#getLevel ())))
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "GameDifficultyOptions" (fun arguments -> Obj.repr (new gameDifficultyOptions (Obj.obj arguments)))
 
 

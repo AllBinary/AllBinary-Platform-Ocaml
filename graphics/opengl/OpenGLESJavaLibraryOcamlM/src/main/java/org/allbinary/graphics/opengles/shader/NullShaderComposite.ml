@@ -27,7 +27,7 @@ let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanc
 let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "NullShaderComposite.get_instance" (fun _ -> Obj.repr (get_instance ()))
 let () = java_register_static "NullShaderComposite.set_instance" (fun value' -> set_instance value'; Obj.repr ())
-class nullShaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : Shader.shader array), compositeShaderUpdater_arg, (shaderInitializer_arg : ShaderInitializer.shaderInitializer), (modelViewProjection_arg : ModelViewProjection.modelViewProjection), (colorOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (vertexOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (disableProgramShaderOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor)) =
+class nullShaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : Shader.shader array), compositeShaderUpdater_arg, (shaderInitializer_arg : ShaderInitializer.shaderInitializer), modelViewProjection_arg, (colorOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (vertexOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (disableProgramShaderOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor)) =
   object (self)
     inherit ShaderComposite.shaderComposite (requiresOpenGLVersion_arg, shaderArray_arg, compositeShaderUpdater_arg, shaderInitializer_arg, modelViewProjection_arg, colorOpenGLProcessor_arg, vertexOpenGLProcessor_arg, disableProgramShaderOpenGLProcessor_arg)
     
@@ -48,7 +48,7 @@ let getInstance : 'return. unit -> 'return = fun () ->
 let () = java_register_static "NullShaderComposite.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
 let () = instance_cell := lazy (Obj.repr ((object (self)
-        inherit nullShaderComposite ((Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ())))#vERSION_2_0, [| (new Shader.shader ()); (new Shader.shader ()) |], (Obj.magic (java_call_static "CompositeShaderUpdater.getInstance" (Obj.repr ()))), (ShaderInitializer.getInstance ()), (ModelViewProjection.getInstance ()), (NullOpenGLProcessorFactory.getInstance ()), (NullOpenGLProcessorFactory.getInstance ()), (NullOpenGLProcessorFactory.getInstance ())) as super
+        inherit nullShaderComposite ((Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ())))#vERSION_2_0, [| (new Shader.shader ()); (new Shader.shader ()) |], (Obj.magic (java_call_static "CompositeShaderUpdater.getInstance" (Obj.repr ()))), (ShaderInitializer.getInstance ()), (Obj.magic (java_call_static "ModelViewProjection.getInstance" (Obj.repr ()))), (NullOpenGLProcessorFactory.getInstance ()), (NullOpenGLProcessorFactory.getInstance ()), (NullOpenGLProcessorFactory.getInstance ())) as super
         
 
         method init : 'any1. 'any1 -> unit = fun (_gl) ->

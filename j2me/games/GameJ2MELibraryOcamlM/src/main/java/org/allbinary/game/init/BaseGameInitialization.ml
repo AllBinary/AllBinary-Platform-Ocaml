@@ -79,7 +79,7 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
         begin
         if ((ChangedGameFeatureListener.getInstance ())#isChangedFeature ((InputFeatureFactory.getInstance ())#iNPUT_MAPPING)) then begin
             ignore (((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#init ((Obj.magic abeClientInformation)));
-            ignore ((ProgressCanvasFactory.getInstance ())#addNormalPortion (50, "Game Keys"));
+            ignore ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#addNormalPortion (50, "Game Keys"));
             ignore ((ChangedGameFeatureListener.getInstance ())#remove ((InputFeatureFactory.getInstance ())#iNPUT_MAPPING))
         end
         end [@@warning "-20"]
@@ -98,14 +98,14 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
             (self#initKey ((self#getPortion ())));
             (self#initKeyMapping ((Obj.magic abeClientInformation), (self#getPortion ())));
             ignore ((GameKeyEventFactory.getInstance ())#init ());
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((!progressCanvas)#addNormalPortion (!localPortion, "Game Key Events"));
             ignore ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#init ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ())));
-            ignore (CancelTouchButtonInputFactory.getInstance ());
+            ignore (Obj.magic (java_call_static "CancelTouchButtonInputFactory.getInstance" (Obj.repr ())));
             ignore ((!progressCanvas)#addNormalPortion (!localPortion, "Touch Input"));
             ignore ((Obj.magic (java_call_static "CompleteMotionGestureInputToGameMotionGestureInput.getInstance" (Obj.repr ())))#init ());
             ignore ((!progressCanvas)#addNormalPortion (!localPortion, "Motion Input"));
-            ignore (GameFeatureImageCacheFactory.init ());
+            ignore (Obj.magic (java_call_static "GameFeatureImageCacheFactory.init" (Obj.repr ())));
             ignore ((!progressCanvas)#addNormalPortion (!localPortion, "Image Cache"));
             ignore (resourceInitializationArray.(eARLY_RESOURCES)#init ())
         end
@@ -151,7 +151,7 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
     method clearResources () : unit =
         begin
         allLoaded <- false;
-        ignore (GameFeatureImageCacheFactory.releaseAll ());
+        ignore (Obj.magic (java_call_static "GameFeatureImageCacheFactory.releaseAll" (Obj.repr ())));
         let featuredAnimationInterfaceFactoryInterfaceFactory : FeaturedAnimationInterfaceFactoryInterfaceFactory.featuredAnimationInterfaceFactoryInterfaceFactory ref = ref (((FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance ()) :> FeaturedAnimationInterfaceFactoryInterfaceFactory.featuredAnimationInterfaceFactoryInterfaceFactory)) in ();
         ignore ((!featuredAnimationInterfaceFactoryInterfaceFactory)#clear ());
         ignore ((FeaturedResourceRelativeRelationshipFactory.getInstance ())#clear ())

@@ -425,7 +425,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
 
     method setCurrentThread () : unit =
         begin
-        if (J2MEUtil.isHTML ()) then begin
+        if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             ignore (super#setCurrentThreadFake ())
         end else begin
             ignore (super#setCurrentThread ())
@@ -726,7 +726,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
     method initConfigurable : 'any1. 'any1 -> unit = fun (abeClientInformation) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         begin
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         ignore ((!progressCanvas)#addNormalPortion (50, "Setting Configurables"));
         ignore ((GameInitializationUtil.getInstance ())#initGame ((Obj.magic abeClientInformation), (Obj.magic self), gameInitializationInterfaceFactoryInterface));
         let gameFeatureFactory : GameFeatureFactory.gameFeatureFactory ref = ref (((GameFeatureFactory.getInstance ()) :> GameFeatureFactory.gameFeatureFactory)) in ();
@@ -801,7 +801,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
 
     method postInitTouch () : unit =
         begin
-        (self#setTouchButtonsPaintable ((TouchButtonsPaintableFactory.getInstance ((gameLayerManager#getForegroundBasicColor ())))));
+        (self#setTouchButtonsPaintable ((Obj.magic (java_call_static "TouchButtonsPaintableFactory.getInstance" (Obj.repr ((gameLayerManager#getForegroundBasicColor ())))))));
         (self#updateScreenButtonPaintable ())
         end [@@warning "-7"]
     
@@ -826,9 +826,9 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         ignore (self#addCommand ((!myCommandsFactory)#pAUSE_COMMAND));
         ignore (self#addCommand ((!gameCommandsFactory)#qUIT_COMMAND));
         let isOverScan : bool ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ())) in ();
-        if (J2MEUtil.isHTML ()) then begin
+        if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             ()
-        end else if (SWTUtil.get_isSWT ()) then begin
+        end else if (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))) then begin
             ()
         end else if (not !isOverScan) then begin
             if (((Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ())))#isTouch ()) && ((new InGameFeatures.inGameFeatures ())#isAny ())) then begin
@@ -1030,7 +1030,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
     method cleanupGame () : unit =
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cLEANUP));
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         ignore ((!progressCanvas)#addNormalPortion (10, "Cleaning Up"));
         ignore (primaryPlayerQueue#clear ());
         ignore (secondaryPlayerQueue#clear ());
@@ -1066,7 +1066,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         begin
         ignore (screenCapture#endRecording ());
         ignore (screenCapture#startRecording ());
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         ignore ((!progressCanvas)#addNormalPortion (portion, "Generic Build"));
         (self#removeAllGameKeyInputListenersOnBuild ());
@@ -1282,7 +1282,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         let portion : int ref = ref (30) in ();
         if (isProgress && (self#isMainCanvas ())) then begin
             let myCommandsFactory : MyCommandsFactory.myCommandsFactory ref = ref (((MyCommandsFactory.getInstance ()) :> MyCommandsFactory.myCommandsFactory)) in ();
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((!progressCanvas)#start ());
             ignore ((self#getCustomCommandListener ())#commandAction ((!myCommandsFactory)#sET_DISPLAYABLE, !progressCanvas));
             portion := 4
@@ -1352,7 +1352,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         begin
         (try
             ignore ((self#logUtil)#putF ((self#commonStrings)#sTART_RUNNABLE, (Obj.magic self), (self#commonStrings)#rUN));
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((!progressCanvas)#addNormalPortion (50, "Game Thread"));
             (self#setCurrentThread ());
             (self#setRunning (true));
@@ -1379,11 +1379,11 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
     method run2 () : unit =
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        if (((!features)#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) || (J2MEUtil.isHTML ())) then begin
+        if (((!features)#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
             if ((!features)#isDefault (openGLFeatureFactory#oPENGL_AS_GAME_THREAD)) then begin
                 ignore ((self#logUtil)#putF ((openGLFeatureFactory#oPENGL_AS_GAME_THREAD#getName ()), (Obj.magic self), (self#commonStrings)#rUN))
             end;
-            if (J2MEUtil.isHTML ()) then begin
+            if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
                 ignore ((self#logUtil)#putF ((GraphicsStrings.getInstance ())#hTML, (Obj.magic self), (self#commonStrings)#rUN))
             end;
             let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
@@ -1424,7 +1424,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
             if running then begin
                 ()
             end else begin
-                if (((!features)#isDefault (openGLFeatureFactory#oPENGL)) || (SWTUtil.get_isSWT ())) then begin
+                if (((!features)#isDefault (openGLFeatureFactory#oPENGL)) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ())))) then begin
                     if ((Obj.repr ((gameLayerManager#getGameInfo ())#getGameType ())) != (Obj.repr gameTypeFactory#bOT)) then begin
                         let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
                         ignore ((Obj.magic (!currentDisplayableFactory))#clearRunnable ())
@@ -1852,7 +1852,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
 
     method isSingleThread () : bool =
         begin
-        (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) || (SWTUtil.get_isSWT ()))
+        (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))))
         end [@@warning "-7"]
     
 
@@ -1961,7 +1961,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         gameKeyEventHandler <- ((GameKeyEventHandler.getInstance ()) :> GameKeyEventHandler.gameKeyEventHandler);
         gameBehavior <- (Obj.repr (Obj.magic 0));
         menuBehavior <- (Obj.repr (Obj.magic 0));
-        progressPaintable <- ((ProgressCanvasFactory.getLazyInstance ()) :> PaintableInterface.paintableInterface);
+        progressPaintable <- ((Obj.magic (java_call_static "ProgressCanvasFactory.getLazyInstance" (Obj.repr ()))) :> PaintableInterface.paintableInterface);
         fontHeightP <- 0;
         gameCanvasStartListener <- ((NullDemoPaintable.get_nULL_DEMO_PAINTABLE ()) :> DemoPaintableInterface.demoPaintableInterface);
         rawGameInputProcessor <- ((Obj.obj (java_new "GameCanvasInputProcessor" (Obj.repr ((Obj.magic self))))) :> InputProcessor.inputProcessor);
@@ -1970,7 +1970,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         yIELD_SLEEP <- 100;
         ();
         (* super(...) is the inherit clause *) ();
-        highScoresHelper <- (highScoresFactoryInterface_arg#createHighScoresHelper ());
+        highScoresHelper <- ((Obj.magic highScoresFactoryInterface_arg)#createHighScoresHelper ());
         gameInitializationInterfaceFactoryInterface <- gameInitializationInterfaceFactoryInterface_arg;
         (self#init (gameLayerManager_arg, buffered));
         highScoresFactoryInterface <- highScoresFactoryInterface_arg;

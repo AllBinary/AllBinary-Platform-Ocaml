@@ -39,9 +39,9 @@ class simpleTransform ((xsltFilePath_arg : AbPath.abPath), (dataFilePath_arg : A
 
     method transform () : string =
         begin
-        let inputStream : AbFileLocalInputStream.abFileLocalInputStream ref = ref (((new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (xsltFilePath)))))) :> AbFileLocalInputStream.abFileLocalInputStream)) in ();
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_InputStream ((new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (dataFilePath)))))))))) in ();
-        let result : string ref = ref (((XslHelper.getInstance ())#translate ((new StreamSource.streamSource (!inputStream)), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic !document)))))))))) in ();
+        let inputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (xsltFilePath)))))))))) in ();
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_InputStream ((Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (dataFilePath)))))))))))) in ();
+        let result : string ref = ref (((XslHelper.getInstance ())#translate ((new StreamSource.streamSource ((Obj.magic !inputStream))), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic !document)))))))))) in ();
         !result
         end
 

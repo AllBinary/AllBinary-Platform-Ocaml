@@ -52,9 +52,9 @@ class highScoreNamePersistanceSingleton () =
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
     method commonStrings = commonStrings
     method set_commonStrings value' = commonStrings <- value'
-    val mutable platformRecordIdUtil : PlatformRecordIdUtil.platformRecordIdUtil = (Obj.magic 0)
-    method platformRecordIdUtil = platformRecordIdUtil
-    method set_platformRecordIdUtil value' = platformRecordIdUtil <- value'
+    val mutable platformRecordIdUtil : Obj.t = Obj.repr 0
+    method platformRecordIdUtil : 'r. 'r = Obj.magic platformRecordIdUtil
+    method set_platformRecordIdUtil : 'v. 'v -> unit = fun value' -> platformRecordIdUtil <- Obj.repr value'
     val mutable rECORD_ID : string = ""
     method rECORD_ID = rECORD_ID
     method set_rECORD_ID value' = rECORD_ID <- value'
@@ -88,7 +88,7 @@ class highScoreNamePersistanceSingleton () =
     method getRecordId : 'any1. 'any1 -> string = fun (abeClientInformation) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         begin
-        (platformRecordIdUtil#getRecordId ((Obj.magic abeClientInformation), rECORD_ID))
+        ((Obj.magic platformRecordIdUtil)#getRecordId ((Obj.magic abeClientInformation), rECORD_ID))
         end [@@warning "-20"]
     
 
@@ -192,7 +192,7 @@ class highScoreNamePersistanceSingleton () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         tsUtil <- (Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        platformRecordIdUtil <- ((PlatformRecordIdUtil.getInstance ()) :> PlatformRecordIdUtil.platformRecordIdUtil);
+        platformRecordIdUtil <- (Obj.repr (Obj.magic (java_call_static "PlatformRecordIdUtil.getInstance" (Obj.repr ()))));
         rECORD_ID <- "_SN";
         name <- (StringUtil.getInstance ())#eMPTY_STRING;
         nameBasicArrayList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);

@@ -86,13 +86,13 @@ class commandCurrentSelectionForm ((title : string), items, (border_arg : int), 
         let offset : int ref = ref ((- (((self#halfBorder) + !adjustedBorder)))) in ();
         let rectWidth : int ref = ref (((!width + (self#border)) - !adjustedBorder)) in ();
         let rectHeight : int ref = ref (((!height + (self#border)) - !adjustedBorder)) in ();
-        if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
+        if ((Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
             selectedAnimationArray.(index) <- ((new RectangleAdjustedAnimation.rectangleAdjustedAnimation (!rectWidth, !rectHeight, !offset, !offset, !selectedButtonColor)) :> Animation.animation)
         end else begin
             selectedAnimationArray.(index) <- ((new RectangleFilledAdjustedAnimation.rectangleFilledAdjustedAnimation (!rectWidth, !rectHeight, !offset, !offset, !selectedButtonColor)) :> Animation.animation)
         end;
         adjustedBorder := 4;
-        if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
+        if ((Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
             unSelectedAnimationArray.(index) <- ((new RectangleAdjustedAnimation.rectangleAdjustedAnimation (!rectWidth, !rectHeight, !offset, !offset, !buttonColor)) :> Animation.animation)
         end else begin
             unSelectedAnimationArray.(index) <- ((new RectangleFilledAdjustedAnimation.rectangleFilledAdjustedAnimation (!rectWidth, !rectHeight, !offset, !offset, !buttonColor)) :> Animation.animation)
@@ -124,7 +124,7 @@ class commandCurrentSelectionForm ((title : string), items, (border_arg : int), 
         let offset : int ref = ref ((- (((self#halfBorder) + !adjustedBorder)))) in ();
         let rectWidth : int ref = ref (((!width + (self#border)) - !adjustedBorder)) in ();
         let rectHeight : int ref = ref (((!height + (self#border)) - !adjustedBorder)) in ();
-        if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
+        if ((Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
             let rectangleAdjustedAnimation : RectangleAdjustedAnimation.rectangleAdjustedAnimation ref = ref (((Obj.magic selectedAnimationArray.(index)) :> RectangleAdjustedAnimation.rectangleAdjustedAnimation)) in ();
             ignore ((!rectangleAdjustedAnimation)#setWidth (!rectWidth));
             ignore ((!rectangleAdjustedAnimation)#setHeight (!rectHeight));
@@ -140,7 +140,7 @@ class commandCurrentSelectionForm ((title : string), items, (border_arg : int), 
             ignore ((!rectangleAdjustedAnimation)#setBasicColorP (!selectedButtonColor))
         end;
         adjustedBorder := 4;
-        if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
+        if ((Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
             let rectangleAdjustedAnimation : RectangleAdjustedAnimation.rectangleAdjustedAnimation ref = ref (((Obj.magic unSelectedAnimationArray.(index)) :> RectangleAdjustedAnimation.rectangleAdjustedAnimation)) in ();
             ignore ((!rectangleAdjustedAnimation)#setWidth (!rectWidth));
             ignore ((!rectangleAdjustedAnimation)#setHeight (!rectHeight));

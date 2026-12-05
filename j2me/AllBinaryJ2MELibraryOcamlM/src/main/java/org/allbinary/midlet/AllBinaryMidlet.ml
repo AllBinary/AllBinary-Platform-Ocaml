@@ -132,7 +132,7 @@ class allBinaryMidlet () =
         let mETHOD_NAME : string ref = ref ("AllBinaryMidlet::destroyApp") in ();
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), !mETHOD_NAME));
-            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((Memory.getInfo ()), (Obj.magic self), !mETHOD_NAME))));
+            ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((Obj.magic (java_call_static "Memory.getInfo" (Obj.repr ()))), (Obj.magic self), !mETHOD_NAME))));
             (self#setDestroyed (true))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), !mETHOD_NAME, e))

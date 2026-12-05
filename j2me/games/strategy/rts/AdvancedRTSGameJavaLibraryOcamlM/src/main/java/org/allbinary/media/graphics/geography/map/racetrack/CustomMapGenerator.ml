@@ -90,7 +90,7 @@ class customMapGenerator ((raceTrackGeographicMap_arg : RaceTrackGeographicMap.r
         ();
         raceTrackGeographicMap <- raceTrackGeographicMap_arg;
         geographicMapCellTypeFactory <- (raceTrackGeographicMap#getGeographicMapCellTypeFactory ());
-        let mapArray : int array array ref = ref (((raceTrackGeographicMap_arg#getRaceTrackData ())#getMapArray ())) in ();
+        let mapArray : int array array ref = ref ((((Obj.magic raceTrackGeographicMap_arg)#getRaceTrackData ())#getMapArray ())) in ();
         let size2 : int ref = ref ((Array.length !mapArray.(0))) in ();
         customMapArray <- (Array.make_matrix ((Array.length (!mapArray))) (!size2) 0);
         if (((Array.length (!mapArray)) <> (Array.length customMapArray)) || ((Array.length !mapArray.(0)) <> (Array.length customMapArray.(0)))) then begin

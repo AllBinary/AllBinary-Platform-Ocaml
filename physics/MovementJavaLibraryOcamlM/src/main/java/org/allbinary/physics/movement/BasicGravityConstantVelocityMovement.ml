@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 
 class basicGravityConstantVelocityMovement ((speedBasicDecimal_arg : BasicDecimal.basicDecimal)) =
   object (self)
-    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (speedBasicDecimal_arg, ((new VelocityProperties.velocityProperties ((speedBasicDecimal_arg#getUnscaled ()), (speedBasicDecimal_arg#getUnscaled ()))) : VelocityProperties.velocityProperties :> BasicVelocityProperties.basicVelocityProperties)) as super
+    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (speedBasicDecimal_arg, ((new VelocityProperties.velocityProperties ((java_int32 (((Obj.magic speedBasicDecimal_arg)#getUnscaled ()))), (java_int32 (((Obj.magic speedBasicDecimal_arg)#getUnscaled ()))))) : VelocityProperties.velocityProperties :> BasicVelocityProperties.basicVelocityProperties)) as super
     val mutable gravityUtil : GravityUtil.gravityUtil = (Obj.magic 0)
     method gravityUtil = gravityUtil
     method set_gravityUtil value' = gravityUtil <- value'

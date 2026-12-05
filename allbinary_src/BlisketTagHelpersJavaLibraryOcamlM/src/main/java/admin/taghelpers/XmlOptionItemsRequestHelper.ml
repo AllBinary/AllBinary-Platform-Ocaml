@@ -163,7 +163,7 @@ class xmlOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         timeEntered <- "";
         lastModified <- "";
         ();
-        request <- Obj.repr ((Obj.magic (pageContext#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         (self#getFormData ())
       end
   end [@@warning "-20"]

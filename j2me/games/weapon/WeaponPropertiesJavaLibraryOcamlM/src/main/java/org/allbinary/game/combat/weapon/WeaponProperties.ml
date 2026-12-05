@@ -149,7 +149,7 @@ class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (spee
             let unscaledDamage : int ref = ref (((speed#getUnscaled ()) * damage_arg)) in ();
             let scaledDissipation : int ref = ref ((dissipation_arg * (speed#getScaledFactorValue ()))) in ();
             let value : int ref = ref (((!unscaledDamage / !scaledDissipation))) in ();
-            ignore (self#setRange ((((!value * 9)) / 10)))
+            ignore (self#setRange (((java_int32 (((!value * 9)))) / 10)))
         end
       end
   end

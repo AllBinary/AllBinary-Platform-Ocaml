@@ -102,7 +102,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
         if ((!stringValidationUtil)#isEmpty (!fileName)) then begin
             let transformInfoHttpStoreInterface : TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface)) in ();
-            fileName := (String.sub (transformInfoInterface#getName ()) (((String.length ((!transformInfoHttpStoreInterface)#getStoreName ())) + 1)) (String.length (transformInfoInterface#getName ()) - (((String.length ((!transformInfoHttpStoreInterface)#getStoreName ())) + 1))));
+            fileName := (String.sub ((Obj.magic transformInfoInterface)#getName ()) (((String.length ((!transformInfoHttpStoreInterface)#getStoreName ())) + 1)) (String.length ((Obj.magic transformInfoInterface)#getName ()) - (((String.length ((!transformInfoHttpStoreInterface)#getStoreName ())) + 1))));
             let outputMappingHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!outputMappingHashMap)#put ((TransformInfosData.getInstance ())#pREVIEW, "Preview"));
             ignore ((!outputMappingHashMap)#put ((TransformInfosData.getInstance ())#sMALL_PREVIEW, "SmallPreview"));

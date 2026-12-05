@@ -90,9 +90,9 @@ class healthBarAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (loc
         if ((location <> (!basicHudFactory)#tOPLEFT) && (location <> (!basicHudFactory)#bOTTOMLEFT)) then begin
             raise (Failure ("Location Not Valid"))
         end;
-        if ((layerInterface#getWidth ()) > 40) then begin
+        if (((Obj.magic layerInterface)#getWidth ()) > 40) then begin
             thickness <- 3
-        end else if ((layerInterface#getWidth ()) > 20) then begin
+        end else if (((Obj.magic layerInterface)#getWidth ()) > 20) then begin
             thickness <- 2
         end else begin
             thickness <- 1

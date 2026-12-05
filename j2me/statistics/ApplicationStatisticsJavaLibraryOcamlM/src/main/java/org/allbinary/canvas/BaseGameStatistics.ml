@@ -130,7 +130,7 @@ class baseGameStatistics () =
         let totalTime : int ref = ref ((timeDelayHelper#getElapsed (gameTickTimeDelayHelper#startTime))) in ();
         totalTime := ((!totalTime asr dEFAULT_SCALE_FACTOR));
         if ((!totalTime > 0) && (updateDelayHelper#isTime (gameTickTimeDelayHelper#startTime))) then begin
-            let framesPerSec : int ref = ref (((totalFrames / !totalTime))) in ();
+            let framesPerSec : int ref = ref ((java_int32 (((totalFrames / !totalTime))))) in ();
             if (!framesPerSec < 10) then begin
                 cHAR_ARRAY.(1).(0) <- sPACE_CHAR;
                 cHAR_ARRAY.(1).(1) <- primitiveLongSingleton#nUMBER_CHAR_ARRAY.(!framesPerSec)
@@ -143,7 +143,7 @@ class baseGameStatistics () =
                 cHAR_ARRAY.(1).(0) <- pLUS_CHAR;
                 cHAR_ARRAY.(1).(1) <- pLUS_CHAR
             end;
-            let refreshesPerSec : int ref = ref (((totalRefreshes / !totalTime))) in ();
+            let refreshesPerSec : int ref = ref ((java_int32 (((totalRefreshes / !totalTime))))) in ();
             if (!refreshesPerSec < 10) then begin
                 cHAR_ARRAY.(3).(0) <- x_CHAR;
                 cHAR_ARRAY.(3).(1) <- primitiveLongSingleton#nUMBER_CHAR_ARRAY.(!refreshesPerSec)

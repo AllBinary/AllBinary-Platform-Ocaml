@@ -81,7 +81,7 @@ class imageTypes () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_imageTypes_1 (jself : Obj.t) (node) : unit =
   let self : imageTypes = Obj.magic jself in
-        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPE ()))) == 0) then begin
@@ -95,7 +95,7 @@ let jinit_imageTypes_1 (jself : Obj.t) (node) : unit =
 let () = java_register_constructor "ImageTypes" (fun arguments -> Obj.repr (new imageTypes (Obj.obj arguments)))
 let rec new_imageTypes_1 (node) =
   let self = new imageTypes () in
-        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPE ()))) == 0) then begin

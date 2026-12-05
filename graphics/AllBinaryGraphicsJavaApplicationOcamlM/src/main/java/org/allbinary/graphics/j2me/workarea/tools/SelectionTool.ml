@@ -175,10 +175,10 @@ class selectionTool (canvasJPanel_arg) =
             let item : Obj.t ref = ref ((Obj.repr (Obj.magic ((!hashMap)#get (!graphicItemArray.(index)))))) in ();
             if (((Obj.magic (!item))#getName ()) = (Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ())))) then begin
                 if (RectangleCollisionPointUtil.allPointsInsideCell (!xRect, !yRect, !xRect2, !yRect2, (((Obj.magic (!item))#getPointsInterface ())#getPoints ()), ((Obj.magic canvasJPanel)#getXPixelsPerWorkAreaPixel ()), ((Obj.magic canvasJPanel)#getYPixelsPerWorkAreaPixel ()))) then begin
-                    ignore ((Obj.magic (!item))#setColor ((Color.get_yELLOW ())));
+                    ignore ((Obj.magic (!item))#setColor ((Obj.magic (java_call_static "Color.get_yELLOW" (Obj.repr ())))));
                     ignore ((Obj.magic (!item))#activate ())
                 end else if (not controlIdDown) then begin
-                    ignore ((Obj.magic (!item))#setColor ((Color.get_wHITE ())));
+                    ignore ((Obj.magic (!item))#setColor ((Obj.magic (java_call_static "Color.get_wHITE" (Obj.repr ())))));
                     ignore ((Obj.magic (!item))#deactivate ())
                 end
             end
@@ -330,7 +330,7 @@ class selectionTool (canvasJPanel_arg) =
         ();
         active <- true;
         controlIdDown <- false;
-        rectColor <- (Obj.repr (new Color.color ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED)))));
+        rectColor <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED)))))));
         startPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         endPoint <- (startPoint :> GPoint.gPoint);
         ();

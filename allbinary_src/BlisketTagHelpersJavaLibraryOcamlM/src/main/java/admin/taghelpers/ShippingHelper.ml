@@ -93,7 +93,7 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
         shippingType <- "";
         ();
         pageContext <- Obj.repr (pageContext_arg);
-        request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         if (!storeName <> (Obj.magic 0)) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))

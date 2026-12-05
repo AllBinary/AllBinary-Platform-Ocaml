@@ -364,10 +364,10 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "AuthenticationHelper" (fun arguments -> Obj.repr (new authenticationHelper (Obj.obj arguments)))
 let new_authenticationHelper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) =
-  let self = new authenticationHelper (Obj.magic (hashMap, (Obj.magic (pageContext#getRequest ())))) in
+  let self = new authenticationHelper (Obj.magic (hashMap, (Obj.magic ((Obj.magic pageContext)#getRequest ())))) in
   self [@@warning "-26-27"]
 let () = java_register_constructor "AuthenticationHelper:2_HashMap_PageContext" (fun arguments -> Obj.repr (new_authenticationHelper_2_HashMap_PageContext (Obj.obj arguments)))
-let jsuper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) = (hashMap, (Obj.magic (pageContext#getRequest ()))) [@@warning "-27-32"]
+let jsuper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) = (hashMap, (Obj.magic ((Obj.magic pageContext)#getRequest ()))) [@@warning "-27-32"]
 let jinit_authenticationHelper_2_HashMap_PageContext (jself : Obj.t) ((hashMap : java_hash_map), pageContext) : unit =
   let self : authenticationHelper = Obj.magic jself in
   ignore self [@@warning "-26-27-32"]

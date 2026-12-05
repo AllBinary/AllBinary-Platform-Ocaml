@@ -144,7 +144,7 @@ class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaint
         fontHeight <- 0;
         ();
         (* super(...) is the inherit clause *) ();
-        if ((J2MEUtil.isJ2ME ()) || (J2MEUtil.isHTML ())) then begin
+        if ((Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
             ()
         end else begin
             rectPaintable <- ((Obj.obj (java_new "MultipleScrollSelectionFormRectPaintable" (Obj.repr ((Obj.magic self))))) :> Paintable.paintable)

@@ -293,7 +293,7 @@ class basicGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeog
         ();
         (* super(...) is the inherit clause *) ();
         geographicMapCellPositionFactoryInterface <- Obj.repr (geographicMapCellPositionFactoryInterface_arg);
-        geographicMapCellPositionFactory <- Obj.repr ((geographicMapCellPositionBaseFactory#getInstance ((Obj.magic self))));
+        geographicMapCellPositionFactory <- Obj.repr (((Obj.magic geographicMapCellPositionBaseFactory)#getInstance ((Obj.magic self))));
         geographicMapCellTypeFactory <- geographicMapCellTypeFactory_arg
       end
   end [@@warning "-20"]

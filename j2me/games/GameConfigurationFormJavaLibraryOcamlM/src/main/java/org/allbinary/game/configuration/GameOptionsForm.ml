@@ -45,9 +45,9 @@ open Allbinary_java [@@warning "-33"]
 class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
     inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor) as super
-    val mutable meUtil : MIDPUtil.mIDPUtil = (Obj.magic 0)
-    method meUtil = meUtil
-    method set_meUtil value' = meUtil <- value'
+    val mutable meUtil : Obj.t = Obj.repr 0
+    method meUtil : 'r. 'r = Obj.magic meUtil
+    method set_meUtil : 'v. 'v -> unit = fun value' -> meUtil <- Obj.repr value'
     
     
 
@@ -85,7 +85,7 @@ class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicCol
         for index = 0 to !size - 1 do
             gameConfigurationTextInput := (Obj.magic ((Obj.magic (!hashtable))#get ((Obj.magic !objectArray.(index)))));
             textField := Obj.repr ((Obj.obj (java_new "TextField" (Obj.repr (((!gameConfigurationTextInput)#getLabel ()), ((!gameConfigurationTextInput)#getText ()), 30, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ()))))))));
-            ignore (meUtil#appendItem ((Obj.magic self), (Obj.magic !textField)))
+            ignore ((Obj.magic meUtil)#appendItem ((Obj.magic self), (Obj.magic !textField)))
         done
         end [@@warning "-7"]
     
@@ -107,7 +107,7 @@ class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicCol
             gauge := (new GameConfigurationGauge.gameConfigurationGauge (!gameConfiguration));
             ignore ((!gauge)#setDefaultCommand ((Obj.magic !gAUGE_CHANGE)));
             ignore ((!gauge)#setItemCommandListener ((Obj.obj (java_new "GameFeatureItemCommandListener" (Obj.repr ((Obj.magic self)))))));
-            ignore (meUtil#appendItem ((Obj.magic self), !gauge))
+            ignore ((Obj.magic meUtil)#appendItem ((Obj.magic self), !gauge))
         done
         end [@@warning "-7"]
     
@@ -155,7 +155,7 @@ class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicCol
 
     initializer
       begin
-        meUtil <- ((MIDPUtil.getInstance ()) :> MIDPUtil.mIDPUtil);
+        meUtil <- (Obj.repr (Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
@@ -167,7 +167,7 @@ class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicCol
         ignore (self#setItemStateListener ((Obj.obj (java_new "GameFeatureItemStateListener" (Obj.repr ((Obj.magic self)))))));
         (self#addTextFieldsIfSimulated ())
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "GameOptionsForm" (fun arguments -> Obj.repr (new gameOptionsForm (Obj.obj arguments)))
 
 

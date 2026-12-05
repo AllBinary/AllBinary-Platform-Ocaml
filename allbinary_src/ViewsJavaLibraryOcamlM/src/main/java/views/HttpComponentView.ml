@@ -146,7 +146,7 @@ class httpComponentView ((transformInfoInterface_arg : TransformInfoInterface.tr
         ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface_arg#getName ())), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
         domNodeInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         (self#setTransformDocumentInterface ((TransformHttpRequestDocumentFactory.getInstance ((self#getPageContext ()), (self#getWeblisketSession ())))))

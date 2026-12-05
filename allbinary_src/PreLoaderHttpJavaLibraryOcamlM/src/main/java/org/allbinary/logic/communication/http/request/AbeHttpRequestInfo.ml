@@ -124,19 +124,19 @@ let jinit_abeHttpRequestInfo_1_HttpServletRequest (jself : Obj.t) (httpServletRe
   let self : abeHttpRequestInfo = Obj.magic jself in
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         self#set_httpUserAgent ((!stringUtil)#eMPTY_STRING);
-        let enumuration : java_enumeration ref = ref (((httpServletRequest#getHeaderNames ()) :> java_enumeration)) in ();
+        let enumuration : java_enumeration ref = ref ((((Obj.magic httpServletRequest)#getHeaderNames ()) :> java_enumeration)) in ();
         while ((!enumuration)#hasMoreElements ()) do
             let key : string ref = ref ((Obj.magic ((!enumuration)#nextElement ()))) in ();
-            let value : string ref = ref ((httpServletRequest#getHeader (!key))) in ();
+            let value : string ref = ref (((Obj.magic httpServletRequest)#getHeader (!key))) in ();
             if ((java_string_index_of (!key) (Obj.repr ("user"))) >= 0) then begin
                 self#set_httpUserAgent (((("key: " ^ !key) ^ " value: ") ^ !value))
             end
         done;
         self#set_remoteHostByAddr ((!stringUtil)#eMPTY_STRING);
-        self#set_remoteAddress ((httpServletRequest#getRemoteAddr ()));
-        self#set_remoteHost ((httpServletRequest#getRemoteHost ()));
-        self#set_requestedFilePath ((httpServletRequest#getServletPath ()));
-        self#set_remotePort ((string_of_int ((httpServletRequest#getRemotePort ()))));
+        self#set_remoteAddress (((Obj.magic httpServletRequest)#getRemoteAddr ()));
+        self#set_remoteHost (((Obj.magic httpServletRequest)#getRemoteHost ()));
+        self#set_requestedFilePath (((Obj.magic httpServletRequest)#getServletPath ()));
+        self#set_remotePort ((string_of_int (((Obj.magic httpServletRequest)#getRemotePort ()))));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "AbeHttpRequestInfo" (fun arguments -> Obj.repr (new abeHttpRequestInfo (Obj.obj arguments)))
 let new_abeHttpRequestInfo_1_HashMap ((hashMap : java_hash_map)) =
@@ -153,19 +153,19 @@ let new_abeHttpRequestInfo_1_HttpServletRequest (httpServletRequest) =
   let self = new abeHttpRequestInfo () in
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         self#set_httpUserAgent ((!stringUtil)#eMPTY_STRING);
-        let enumuration : java_enumeration ref = ref (((httpServletRequest#getHeaderNames ()) :> java_enumeration)) in ();
+        let enumuration : java_enumeration ref = ref ((((Obj.magic httpServletRequest)#getHeaderNames ()) :> java_enumeration)) in ();
         while ((!enumuration)#hasMoreElements ()) do
             let key : string ref = ref ((Obj.magic ((!enumuration)#nextElement ()))) in ();
-            let value : string ref = ref ((httpServletRequest#getHeader (!key))) in ();
+            let value : string ref = ref (((Obj.magic httpServletRequest)#getHeader (!key))) in ();
             if ((java_string_index_of (!key) (Obj.repr ("user"))) >= 0) then begin
                 self#set_httpUserAgent (((("key: " ^ !key) ^ " value: ") ^ !value))
             end
         done;
         self#set_remoteHostByAddr ((!stringUtil)#eMPTY_STRING);
-        self#set_remoteAddress ((httpServletRequest#getRemoteAddr ()));
-        self#set_remoteHost ((httpServletRequest#getRemoteHost ()));
-        self#set_requestedFilePath ((httpServletRequest#getServletPath ()));
-        self#set_remotePort ((string_of_int ((httpServletRequest#getRemotePort ()))));
+        self#set_remoteAddress (((Obj.magic httpServletRequest)#getRemoteAddr ()));
+        self#set_remoteHost (((Obj.magic httpServletRequest)#getRemoteHost ()));
+        self#set_requestedFilePath (((Obj.magic httpServletRequest)#getServletPath ()));
+        self#set_remotePort ((string_of_int (((Obj.magic httpServletRequest)#getRemotePort ()))));
   self [@@warning "-26-27"]
 
 

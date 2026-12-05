@@ -98,7 +98,7 @@ class androidBasicTitleProgressBar ((title_arg : string), (backgroundBasicColor_
         (try
             if (!background <> 0) then begin
                 ignore ((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#addResource (rESOURCE, (Obj.obj (java_new "Integer" (Obj.repr (!background))))));
-                ignore (GameFeatureImageCacheFactory.init ());
+                ignore (Obj.magic (java_call_static "GameFeatureImageCacheFactory.init" (Obj.repr ())));
                 image <- Obj.repr (((ImageCacheFactory.getInstance ())#getWithKey (rESOURCE)))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -299,7 +299,7 @@ class androidBasicTitleProgressBar ((title_arg : string), (backgroundBasicColor_
     method initOpenGL : 'any1. 'any1 -> unit = fun (_graphics) ->
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#iNIT));
-        image <- Obj.repr (((GameFeatureImageCacheFactory.getInstance ())#getWithKey (rESOURCE)));
+        image <- Obj.repr (((Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ())))#getWithKey (rESOURCE)));
         let preResourceImageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PreResourceImageUtil.getInstance" (Obj.repr ()))))) in ();
         let size : int ref = ref ((Array.length (Obj.magic iMAGE))) in ();
         for index = 0 to !size - 1 do
@@ -316,7 +316,7 @@ class androidBasicTitleProgressBar ((title_arg : string), (backgroundBasicColor_
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#uPDATE));
         (self#initOpenGL ((Obj.magic graphics)));
-        image <- Obj.repr (((GameFeatureImageCacheFactory.getInstance ())#getWithKey (rESOURCE)));
+        image <- Obj.repr (((Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ())))#getWithKey (rESOURCE)));
         let preResourceImageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PreResourceImageUtil.getInstance" (Obj.repr ()))))) in ();
         let size : int ref = ref ((Array.length (Obj.magic iMAGE))) in ();
         for index = 0 to !size - 1 do

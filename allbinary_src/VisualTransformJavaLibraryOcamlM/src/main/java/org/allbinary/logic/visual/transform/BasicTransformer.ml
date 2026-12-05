@@ -65,7 +65,7 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
             outputStream := (new java_byte_array_output_stream ());
             inputStream := Obj.repr ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic file))))));
             outputStream := (Obj.magic (streamUtil#get ((Obj.magic !inputStream), !outputStream, (Array.make (16384) 0))));
-            let abCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbCrypt" (Obj.repr ((KeySpecFactory.get_dESEDE ()), ((AbKeys.getInstance ())#getKey (abeClientInformation, ((Obj.magic file)#getAbsolutePath ()))))))))) in ();
+            let abCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbCrypt" (Obj.repr ((Obj.magic (java_call_static "KeySpecFactory.get_dESEDE" (Obj.repr ()))), ((AbKeys.getInstance ())#getKey (abeClientInformation, ((Obj.magic file)#getAbsolutePath ()))))))))) in ();
             let decrypted : int array ref = ref (((Obj.magic (!abCrypt))#decrypt (((!outputStream)#toByteArray ())))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Decrypted Template: \n" ^ (Obj.obj (java_new "String" (Obj.repr (!decrypted))))), (Obj.magic self), "setEncryptedTemplateFileAsInputStream(file)"))
@@ -97,7 +97,7 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
             outputStream := (new java_byte_array_output_stream ());
             inputStream := (new java_byte_array_input_stream ((((self#getTransformInfoInterface ())#getTemplate ())#getBytes ())));
             outputStream := (Obj.magic (streamUtil#get (!inputStream, !outputStream, (Array.make (16384) 0))));
-            let abCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbCrypt" (Obj.repr ((KeySpecFactory.get_dESEDE ()), ((AbKeys.getInstance ())#getKey (abeClientInformation, ((self#getTransformInfoInterface ())#getName ()))))))))) in ();
+            let abCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbCrypt" (Obj.repr ((Obj.magic (java_call_static "KeySpecFactory.get_dESEDE" (Obj.repr ()))), ((AbKeys.getInstance ())#getKey (abeClientInformation, ((self#getTransformInfoInterface ())#getName ()))))))))) in ();
             let decrypted : int array ref = ref (((Obj.magic (!abCrypt))#decrypt (((!outputStream)#toByteArray ())))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Decrypted Template: \n" ^ (java_string_of (Obj.repr (!decrypted)))), (Obj.magic self), "setEncryptedTemplateAsInputStream()"))

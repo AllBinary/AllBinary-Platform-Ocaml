@@ -65,7 +65,7 @@ class progressMidlet ((clientInformationFactory : ClientInformationFactory.clien
         ();
         ();
         (self#preInit ());
-        abeClientInformation <- (clientInformationFactory#getInstance ())
+        abeClientInformation <- ((Obj.magic clientInformationFactory)#getInstance ())
       end
   end [@@warning "-20"]
 let () = java_register_constructor "ProgressMidlet" (fun arguments -> Obj.repr (new progressMidlet (Obj.obj arguments)))

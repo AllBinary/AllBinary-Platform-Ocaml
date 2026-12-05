@@ -100,14 +100,14 @@ class imageCache () =
         if ((Obj.repr (Obj.magic !image)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
             let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!resourceUtil))#getResourceAsStream ((Obj.magic key))))) in ();
             (try
-                ignore ((self#logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
+                ignore ((self#logUtil)#putF ((Obj.magic (java_call_static "Memory.getInfo" (Obj.repr ()))), (Obj.magic self), commonStrings#gET));
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !inputStream))))
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 ignore ((self#logUtil)#put ("Exception: Trying Again After GC", (Obj.magic self), commonStrings#gET, e));
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic !inputStream))))))), (Obj.magic self), commonStrings#gET));
                 ignore ((Obj.magic tsUtil)#gc ());
                 ignore ((Obj.magic tsUtil)#gc ());
-                ignore ((self#logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
+                ignore ((self#logUtil)#putF ((Obj.magic (java_call_static "Memory.getInfo" (Obj.repr ()))), (Obj.magic self), commonStrings#gET));
                 ignore (Unix.sleepf (Float.of_int (100) /. 1000.0));
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !inputStream))))
             end);

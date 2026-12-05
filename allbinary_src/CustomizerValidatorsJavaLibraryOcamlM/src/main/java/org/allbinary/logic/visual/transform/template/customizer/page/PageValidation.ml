@@ -126,7 +126,7 @@ class pageValidation () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_pageValidation_1_Document (jself : Obj.t) (document) : unit =
   let self : pageValidation = Obj.magic jself in
-        let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, (document#getElementsByTagName ((PageData.getInstance ())#nAME)))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, ((Obj.magic document)#getElementsByTagName ((PageData.getInstance ())#nAME)))))) in ();
         self#set_title ((TitleValidation.new_titleValidation_1_Node ((Obj.magic !node))));
   ignore self [@@warning "-26-27-32"]
 let jinit_pageValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
@@ -136,7 +136,7 @@ let jinit_pageValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) :
 let () = java_register_constructor "PageValidation" (fun arguments -> Obj.repr (new pageValidation (Obj.obj arguments)))
 let new_pageValidation_1_Document (document) =
   let self = new pageValidation () in
-        let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, (document#getElementsByTagName ((PageData.getInstance ())#nAME)))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, ((Obj.magic document)#getElementsByTagName ((PageData.getInstance ())#nAME)))))) in ();
         self#set_title ((TitleValidation.new_titleValidation_1_Node ((Obj.magic !node))));
   self [@@warning "-26-27"]
 let new_pageValidation_1_HashMap ((hashMap : java_hash_map)) =

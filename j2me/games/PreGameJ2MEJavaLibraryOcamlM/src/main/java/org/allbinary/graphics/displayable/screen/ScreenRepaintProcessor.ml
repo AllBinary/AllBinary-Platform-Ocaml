@@ -31,7 +31,7 @@ class screenRepaintProcessor (displayable_arg) =
 
     method process () : unit =
         begin
-        ignore (ScreenRepaintUtil.repaint ((Obj.magic displayable)))
+        ignore (Obj.magic (java_call_static "ScreenRepaintUtil.repaint" (Obj.repr ((Obj.magic displayable)))))
         end [@@warning "-7"]
 
     initializer

@@ -153,7 +153,7 @@ class basicDecimal ((units_arg : int)) =
 
     method updateScaled () : unit =
         begin
-        scaled <- ((units / factorValue))
+        scaled <- (java_int32 (((units / factorValue))))
         end
     
 

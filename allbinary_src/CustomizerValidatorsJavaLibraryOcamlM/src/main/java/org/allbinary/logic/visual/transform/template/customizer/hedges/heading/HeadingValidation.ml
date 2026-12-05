@@ -157,7 +157,7 @@ class headingValidation () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_headingValidation_1_Document (jself : Obj.t) (document) : unit =
   let self : headingValidation = Obj.magic jself in
-        let headingNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((HeadingData.get_nAME ()))))) in ();
+        let headingNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((HeadingData.get_nAME ()))))) in ();
         let titleNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, (((Obj.magic (!headingNodeList))#item (0))#getChildNodes ()))))) in ();
         let logoNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((LogoData.getInstance ())#nAME, (((Obj.magic (!headingNodeList))#item (0))#getChildNodes ()))))) in ();
         self#set_title ((TitleValidation.new_titleValidation_1_Node ((Obj.magic !titleNode))));
@@ -170,7 +170,7 @@ let jinit_headingValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)
 let () = java_register_constructor "HeadingValidation" (fun arguments -> Obj.repr (new headingValidation (Obj.obj arguments)))
 let new_headingValidation_1_Document (document) =
   let self = new headingValidation () in
-        let headingNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((HeadingData.get_nAME ()))))) in ();
+        let headingNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((HeadingData.get_nAME ()))))) in ();
         let titleNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#nAME, (((Obj.magic (!headingNodeList))#item (0))#getChildNodes ()))))) in ();
         let logoNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((LogoData.getInstance ())#nAME, (((Obj.magic (!headingNodeList))#item (0))#getChildNodes ()))))) in ();
         self#set_title ((TitleValidation.new_titleValidation_1_Node ((Obj.magic !titleNode))));

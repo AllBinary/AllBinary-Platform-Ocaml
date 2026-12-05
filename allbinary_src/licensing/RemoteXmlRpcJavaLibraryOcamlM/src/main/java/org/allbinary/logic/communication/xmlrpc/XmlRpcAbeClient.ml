@@ -231,10 +231,10 @@ class xmlRpcAbeClient ((clientInfo_arg : AbeClientInformationInterface.abeClient
         ();
         remoteMethod <- remoteMethod_arg;
         clientInfo <- clientInfo_arg;
-        if ((clientInfo_arg#getNumberOfLicenseServers ()) > 1) then begin
-            maxServers <- ((clientInfo_arg#getNumberOfLicenseServers ()) - 2);
+        if (((Obj.magic clientInfo_arg)#getNumberOfLicenseServers ()) > 1) then begin
+            maxServers <- (((Obj.magic clientInfo_arg)#getNumberOfLicenseServers ()) - 2);
             start <- ((myRandomFactory#getAbsoluteNextInt (maxServers)) + 1)
-        end else if ((clientInfo_arg#getNumberOfLicenseServers ()) = 1) then begin
+        end else if (((Obj.magic clientInfo_arg)#getNumberOfLicenseServers ()) = 1) then begin
             maxServers <- 0;
             start <- 0
         end;
@@ -244,7 +244,7 @@ class xmlRpcAbeClient ((clientInfo_arg : AbeClientInformationInterface.abeClient
         ignore ((!stringBuffer)#append (sTART_SERVER));
         ignore ((!stringBuffer)#appendint ((self#getServer ())));
         ignore ((!stringBuffer)#append (sEP));
-        ignore ((!stringBuffer)#append ((clientInfo_arg#getLicenseServer ((self#getServer ())))));
+        ignore ((!stringBuffer)#append (((Obj.magic clientInfo_arg)#getLicenseServer ((self#getServer ())))));
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#cONSTRUCTOR))
       end
   end [@@warning "-20"]

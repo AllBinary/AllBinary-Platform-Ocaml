@@ -188,7 +188,7 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
     method getCost () : int =
         begin
         let total : int ref = ref (((RTSLayerUtil.getInstance ())#getCostExponential ((((self#getLevel ()) * (self#getBuildingLevelCost ())))))) in ();
-        !total
+        (java_int32 (!total))
         end [@@warning "-7"]
     
 
@@ -196,14 +196,14 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         begin
         let downgradeCost : int ref = ref (((RTSLayerUtil.getInstance ())#getCostExponential ((java_to_int (Obj.repr ((((((self#getLevel ()) - 1)) * (self#getBuildingLevelCost ()))))))))) in ();
         ignore ((self#logUtil)#putF (("Cost: " ^ java_string_of (Obj.repr (!downgradeCost))), (Obj.magic self), "getDowngradeCost"));
-        ((!downgradeCost * 9) / 10)
+        (((java_int32 (!downgradeCost)) * 9) / 10)
         end [@@warning "-7"]
     
 
     method getUpgradeCost () : int =
         begin
         let upgradeCost : int ref = ref (((RTSLayerUtil.getInstance ())#getCostExponential ((((((self#getLevel ()) + 1)) * (self#getBuildingLevelCost ())))))) in ();
-        !upgradeCost
+        (java_int32 (!upgradeCost))
         end [@@warning "-7"]
     
 
@@ -432,17 +432,17 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         (* super(...) is the inherit clause *) ();
         ignore (self#setCollidableInferface ((new CollidableRTSBehavior.collidableRTSBehavior (true))));
         ignore ((self#getWaypointBehavior ())#setWaypoint ((Obj.obj (java_new "Waypoint" (Obj.repr ((Obj.magic self), (SelectSound.getInstance ())))))));
-        damageFloaters <- (buildingPropertiesFactory#getDamageFloaters ((Obj.magic self)));
-        damageFloatersPaintableInterface <- (Obj.magic buildingPropertiesFactory)#damageFloatersPaintableInterface;
-        healthBar <- (buildingPropertiesFactory#getHealthBar ((Obj.magic self)));
-        pathsHashtable <- Obj.repr ((buildingPropertiesFactory#getHashtable ()));
+        damageFloaters <- ((Obj.magic buildingPropertiesFactory)#getDamageFloaters ((Obj.magic self)));
+        damageFloatersPaintableInterface <- (Obj.magic (Obj.magic buildingPropertiesFactory))#damageFloatersPaintableInterface;
+        healthBar <- ((Obj.magic buildingPropertiesFactory)#getHealthBar ((Obj.magic self)));
+        pathsHashtable <- Obj.repr (((Obj.magic buildingPropertiesFactory)#getHashtable ()));
         ignore (self#setMaxLevel (30));
         (self#setProductivity (1));
         (self#setEfficiency ((self#calculateEfficiency ())));
-        efficiencyPerLevel <- (buildingPropertiesFactory#getEfficiencyPerLevel ((Obj.magic self)));
+        efficiencyPerLevel <- ((Obj.magic buildingPropertiesFactory)#getEfficiencyPerLevel ((Obj.magic self)));
         efficiency <- efficiencyPerLevel;
         (self#generateMoveOutOfBuildAreaPaths ());
-        trackingEvent <- (buildingPropertiesFactory#getTrackingEvent ((Obj.magic self)))
+        trackingEvent <- ((Obj.magic buildingPropertiesFactory)#getTrackingEvent ((Obj.magic self)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "BuildingLayer" (fun arguments -> Obj.repr (new buildingLayer (Obj.obj arguments)))

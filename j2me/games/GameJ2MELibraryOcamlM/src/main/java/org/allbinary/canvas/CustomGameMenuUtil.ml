@@ -29,7 +29,7 @@ let add : 'any1. 'any1 -> unit = fun (canvas) ->
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
         if (Obj.magic (java_call_static "AppletUtil.isAppletLoader" (Obj.repr ((Obj.magic canvas))))) then begin
             ()
-        end else if (J2MEUtil.isHTML ()) then begin
+        end else if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             ()
         end else begin
             ignore ((Obj.magic canvas)#addCommand ((!gameCommandsFactory)#eXIT_COMMAND))

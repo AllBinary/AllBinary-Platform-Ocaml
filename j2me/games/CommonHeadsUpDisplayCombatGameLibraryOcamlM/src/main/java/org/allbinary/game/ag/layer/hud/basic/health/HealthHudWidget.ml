@@ -135,7 +135,7 @@ class healthHudWidget ((animationInterface_arg : Animation.animation), (healthIn
         ignore (healthInterface#addListener ((Obj.magic self)));
         healthScale <- ((((healthInterface#getMaxHealth ()) / 6)) + 1);
         (self#onHealthChange ());
-        (self#set_updateMaxWidth) (((healthInterface_arg#getMaxHealth ()) * 16));
+        (self#set_updateMaxWidth) ((((Obj.magic healthInterface_arg)#getMaxHealth ()) * 16));
         (self#set_updateMaxHeight) (16);
         xArray <- (Array.make (30) 0);
         (self#update ())

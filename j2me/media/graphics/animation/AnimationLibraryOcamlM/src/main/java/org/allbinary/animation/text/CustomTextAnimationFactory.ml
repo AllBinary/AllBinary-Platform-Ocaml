@@ -52,9 +52,9 @@ class customTextAnimationFactory ((text_arg : string), (fontSize : int), (animat
     val mutable font : Obj.t = Obj.repr 0
     method font : 'r. 'r = Obj.magic font
     method set_font : 'v. 'v -> unit = fun value' -> font <- Obj.repr value'
-    val mutable scaleProperties : ScaleProperties.scaleProperties = (Obj.magic 0)
-    method scaleProperties = scaleProperties
-    method set_scaleProperties value' = scaleProperties <- value'
+    val mutable scaleProperties : Obj.t = Obj.repr 0
+    method scaleProperties : 'r. 'r = Obj.magic scaleProperties
+    method set_scaleProperties : 'v. 'v -> unit = fun value' -> scaleProperties <- Obj.repr value'
     
     
 
@@ -62,9 +62,9 @@ class customTextAnimationFactory ((text_arg : string), (fontSize : int), (animat
         begin
         let customTextAnimation : CustomTextAnimation.customTextAnimation ref = ref (((Obj.magic 0) :> CustomTextAnimation.customTextAnimation)) in ();
         if ((dx <> 0) || (dy <> 0)) then begin
-            customTextAnimation := ((new AdjustCustomTextAnimation.adjustCustomTextAnimation (text, scaleProperties#scaleHeight, dx, dy, (animationBehaviorFactory#getOrCreateInstance ()))) :> CustomTextAnimation.customTextAnimation)
+            customTextAnimation := ((new AdjustCustomTextAnimation.adjustCustomTextAnimation (text, (Obj.magic scaleProperties)#scaleHeight, dx, dy, (animationBehaviorFactory#getOrCreateInstance ()))) :> CustomTextAnimation.customTextAnimation)
         end else begin
-            customTextAnimation := (new CustomTextAnimation.customTextAnimation (text, scaleProperties#scaleHeight, (animationBehaviorFactory#getOrCreateInstance ())))
+            customTextAnimation := (new CustomTextAnimation.customTextAnimation (text, (Obj.magic scaleProperties)#scaleHeight, (animationBehaviorFactory#getOrCreateInstance ())))
         end;
         ignore ((!customTextAnimation)#setBasicColorP (basicColor));
         (Obj.magic (!customTextAnimation))
@@ -100,10 +100,10 @@ class customTextAnimationFactory ((text_arg : string), (fontSize : int), (animat
         ();
         ();
         ();
-        scaleProperties <- (new ScaleProperties.scaleProperties ());
+        scaleProperties <- Obj.repr ((Obj.obj (java_new "ScaleProperties" (Obj.repr ()))));
         text <- text_arg;
-        scaleProperties#set_scaleHeight ((fontSize - ((fontSize / 4))));
-        initScaleHeight <- scaleProperties#scaleHeight;
+        ignore ((Obj.magic scaleProperties)#set_scaleHeight ((fontSize - ((fontSize / 4)))));
+        initScaleHeight <- (Obj.magic scaleProperties)#scaleHeight;
         animationBehaviorFactory <- animationBehaviorFactory_arg;
         font <- Obj.repr ((Obj.magic (java_call_static "Font.getFont" (Obj.repr ((Obj.magic (java_call_static "Font.get_fACE_SYSTEM" (Obj.repr ()))), (Obj.magic (java_call_static "Font.get_sTYLE_PLAIN" (Obj.repr ()))), initScaleHeight)))))
       end

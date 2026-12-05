@@ -311,41 +311,41 @@ let jinit_streetAddress_6 (jself : Obj.t) ((name_arg : string), (street_arg : st
   ignore self [@@warning "-26-27"]
 let jinit_streetAddress_1_Node (jself : Obj.t) (node) : unit =
   let self : streetAddress = Obj.magic jself in
-        let nameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let nameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !nameNode))));
-        let streetNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTREET ()), (node#getChildNodes ()))))) in ();
+        let streetNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTREET ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_street ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !streetNode))));
-        let cityNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cITY ()), (node#getChildNodes ()))))) in ();
+        let cityNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cITY ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_city ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !cityNode))));
-        let stateNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTATE ()), (node#getChildNodes ()))))) in ();
+        let stateNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTATE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_state ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !stateNode))));
-        let codeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cODE ()), (node#getChildNodes ()))))) in ();
+        let codeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cODE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_code ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !codeNode))));
-        let countryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cOUNTRY ()), (node#getChildNodes ()))))) in ();
+        let countryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cOUNTRY ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_country ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !countryNode))));
         (self#log ());
   ignore self [@@warning "-26-27-32"]
 let jinit_streetAddress_1_StreetAddress (jself : Obj.t) (streetAddress) : unit =
   let self : streetAddress = Obj.magic jself in
-        self#set_id ((streetAddress#getId ()));
-        self#set_name ((streetAddress#getName ()));
-        self#set_street ((streetAddress#getStreet ()));
-        self#set_city ((streetAddress#getCity ()));
-        self#set_state ((streetAddress#getState ()));
-        self#set_code ((streetAddress#getCode ()));
-        self#set_country ((streetAddress#getCountry ()));
-        self#set_isDefault ((streetAddress#isDefault ()));
+        self#set_id (((Obj.magic streetAddress)#getId ()));
+        self#set_name (((Obj.magic streetAddress)#getName ()));
+        self#set_street (((Obj.magic streetAddress)#getStreet ()));
+        self#set_city (((Obj.magic streetAddress)#getCity ()));
+        self#set_state (((Obj.magic streetAddress)#getState ()));
+        self#set_code (((Obj.magic streetAddress)#getCode ()));
+        self#set_country (((Obj.magic streetAddress)#getCountry ()));
+        self#set_isDefault (((Obj.magic streetAddress)#isDefault ()));
         (self#log ());
   ignore self [@@warning "-26-27-32"]
 let jinit_streetAddress_1_HttpServletRequest (jself : Obj.t) (request) : unit =
   let self : streetAddress = Obj.magic jself in
-        (self#setId ((request#getParameter ((StreetAddressData.get_iD ())))));
-        (self#setName ((request#getParameter ((StreetAddressData.get_nAME ())))));
-        (self#setStreet ((request#getParameter ((StreetAddressData.get_sTREET ())))));
-        (self#setCity ((request#getParameter ((StreetAddressData.get_cITY ())))));
-        (self#setState ((request#getParameter ((StreetAddressData.get_sTATE ())))));
-        (self#setCode ((request#getParameter ((StreetAddressData.get_cODE ())))));
-        (self#setCountry ((request#getParameter ((StreetAddressData.get_cOUNTRY ())))));
+        (self#setId (((Obj.magic request)#getParameter ((StreetAddressData.get_iD ())))));
+        (self#setName (((Obj.magic request)#getParameter ((StreetAddressData.get_nAME ())))));
+        (self#setStreet (((Obj.magic request)#getParameter ((StreetAddressData.get_sTREET ())))));
+        (self#setCity (((Obj.magic request)#getParameter ((StreetAddressData.get_cITY ())))));
+        (self#setState (((Obj.magic request)#getParameter ((StreetAddressData.get_sTATE ())))));
+        (self#setCode (((Obj.magic request)#getParameter ((StreetAddressData.get_cODE ())))));
+        (self#setCountry (((Obj.magic request)#getParameter ((StreetAddressData.get_cOUNTRY ())))));
         (self#log ());
   ignore self [@@warning "-26-27-32"]
 let jinit_streetAddress_1_HashMap (jself : Obj.t) ((address : java_hash_map)) : unit =
@@ -379,41 +379,41 @@ let rec new_streetAddress_6 ((name_arg : string), (street_arg : string), (city_a
 let () = java_register_constructor "StreetAddress:6" (fun arguments -> Obj.repr (new_streetAddress_6 (Obj.obj arguments)))
 let new_streetAddress_1_Node (node) =
   let self = new streetAddress () in
-        let nameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let nameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !nameNode))));
-        let streetNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTREET ()), (node#getChildNodes ()))))) in ();
+        let streetNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTREET ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_street ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !streetNode))));
-        let cityNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cITY ()), (node#getChildNodes ()))))) in ();
+        let cityNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cITY ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_city ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !cityNode))));
-        let stateNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTATE ()), (node#getChildNodes ()))))) in ();
+        let stateNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_sTATE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_state ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !stateNode))));
-        let codeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cODE ()), (node#getChildNodes ()))))) in ();
+        let codeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cODE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_code ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !codeNode))));
-        let countryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cOUNTRY ()), (node#getChildNodes ()))))) in ();
+        let countryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_cOUNTRY ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_country ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !countryNode))));
         (self#log ());
   self [@@warning "-26-27"]
 let new_streetAddress_1_StreetAddress (streetAddress) =
   let self = new streetAddress () in
-        self#set_id ((streetAddress#getId ()));
-        self#set_name ((streetAddress#getName ()));
-        self#set_street ((streetAddress#getStreet ()));
-        self#set_city ((streetAddress#getCity ()));
-        self#set_state ((streetAddress#getState ()));
-        self#set_code ((streetAddress#getCode ()));
-        self#set_country ((streetAddress#getCountry ()));
-        self#set_isDefault ((streetAddress#isDefault ()));
+        self#set_id (((Obj.magic streetAddress)#getId ()));
+        self#set_name (((Obj.magic streetAddress)#getName ()));
+        self#set_street (((Obj.magic streetAddress)#getStreet ()));
+        self#set_city (((Obj.magic streetAddress)#getCity ()));
+        self#set_state (((Obj.magic streetAddress)#getState ()));
+        self#set_code (((Obj.magic streetAddress)#getCode ()));
+        self#set_country (((Obj.magic streetAddress)#getCountry ()));
+        self#set_isDefault (((Obj.magic streetAddress)#isDefault ()));
         (self#log ());
   self [@@warning "-26-27"]
 let new_streetAddress_1_HttpServletRequest (request) =
   let self = new streetAddress () in
-        (self#setId ((request#getParameter ((StreetAddressData.get_iD ())))));
-        (self#setName ((request#getParameter ((StreetAddressData.get_nAME ())))));
-        (self#setStreet ((request#getParameter ((StreetAddressData.get_sTREET ())))));
-        (self#setCity ((request#getParameter ((StreetAddressData.get_cITY ())))));
-        (self#setState ((request#getParameter ((StreetAddressData.get_sTATE ())))));
-        (self#setCode ((request#getParameter ((StreetAddressData.get_cODE ())))));
-        (self#setCountry ((request#getParameter ((StreetAddressData.get_cOUNTRY ())))));
+        (self#setId (((Obj.magic request)#getParameter ((StreetAddressData.get_iD ())))));
+        (self#setName (((Obj.magic request)#getParameter ((StreetAddressData.get_nAME ())))));
+        (self#setStreet (((Obj.magic request)#getParameter ((StreetAddressData.get_sTREET ())))));
+        (self#setCity (((Obj.magic request)#getParameter ((StreetAddressData.get_cITY ())))));
+        (self#setState (((Obj.magic request)#getParameter ((StreetAddressData.get_sTATE ())))));
+        (self#setCode (((Obj.magic request)#getParameter ((StreetAddressData.get_cODE ())))));
+        (self#setCountry (((Obj.magic request)#getParameter ((StreetAddressData.get_cOUNTRY ())))));
         (self#log ());
   self [@@warning "-26-27"]
 let new_streetAddress_1_HashMap ((address : java_hash_map)) =

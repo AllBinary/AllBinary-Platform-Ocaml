@@ -27,7 +27,7 @@ class imageJ2SEUtil () =
 
     initializer
       begin
-        tRANSPARENT_COLOR <- (Obj.repr (new Color.color (0, 0, 0, 0)));
+        tRANSPARENT_COLOR <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (0, 0, 0, 0)))));
         ()
       end
   end [@@warning "-20"]

@@ -133,9 +133,9 @@ class metaValidation (_document) =
 let jinit_metaValidation_4 (jself : Obj.t) ((htmlMetaAttributeData : HtmlMetaAttributeData.htmlMetaAttributeData), (label_arg : string), (attributeValue : string), (contentValue : string)) : unit =
   let self : metaValidation = Obj.magic jself in
         self#set_label (label_arg);
-        if (htmlMetaAttributeData#equals ((HtmlMetaAttributeDataFactory.getInstance ())#hTTP_EQUIV)) then begin
+        if ((Obj.magic htmlMetaAttributeData)#equals ((HtmlMetaAttributeDataFactory.getInstance ())#hTTP_EQUIV)) then begin
             self#set_httpEquiv (attributeValue)
-        end else if (htmlMetaAttributeData#equals ((HtmlMetaAttributeDataFactory.getInstance ())#nAME)) then begin
+        end else if ((Obj.magic htmlMetaAttributeData)#equals ((HtmlMetaAttributeDataFactory.getInstance ())#nAME)) then begin
             self#set_name (attributeValue)
         end;
         self#set_content (contentValue);
@@ -145,9 +145,9 @@ let new_metaValidation_4 ((htmlMetaAttributeData : HtmlMetaAttributeData.htmlMet
   jskip_metaValidation := true;
   let self = new metaValidation ((Obj.magic 0)) in
         self#set_label (label_arg);
-        if (htmlMetaAttributeData#equals ((HtmlMetaAttributeDataFactory.getInstance ())#hTTP_EQUIV)) then begin
+        if ((Obj.magic htmlMetaAttributeData)#equals ((HtmlMetaAttributeDataFactory.getInstance ())#hTTP_EQUIV)) then begin
             self#set_httpEquiv (attributeValue)
-        end else if (htmlMetaAttributeData#equals ((HtmlMetaAttributeDataFactory.getInstance ())#nAME)) then begin
+        end else if ((Obj.magic htmlMetaAttributeData)#equals ((HtmlMetaAttributeDataFactory.getInstance ())#nAME)) then begin
             self#set_name (attributeValue)
         end;
         self#set_content (contentValue);

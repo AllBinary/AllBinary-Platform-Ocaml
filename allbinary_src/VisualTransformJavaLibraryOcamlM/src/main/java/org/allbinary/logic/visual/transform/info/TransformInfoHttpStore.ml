@@ -117,7 +117,7 @@ let jinit_transformInfoHttpStore_3_StoreFrontInterface_HashMap_PageContext (jsel
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr propertiesHashMap))), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
-        (self#setStoreName ((storeFrontInterface#getName ())));
+        (self#setStoreName (((Obj.magic storeFrontInterface)#getName ())));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "TransformInfoHttpStore" (fun arguments -> Obj.repr (new transformInfoHttpStore (Obj.obj arguments)))
 let new_transformInfoHttpStore_3_HashMap_HashMap_PageContext jarguments =

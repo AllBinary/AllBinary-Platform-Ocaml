@@ -27,11 +27,11 @@ let adjust ((path : string)) : string =
         begin
         let abPathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
         let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-        let filePathData : FilePathData.filePathData ref = ref (((FilePathData.getInstance ()) :> FilePathData.filePathData)) in ();
+        let filePathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ()))))) in ();
         if ((!stringValidationUtil)#isEmpty (!path)) then begin
-            raise (Java_return (Obj.repr ((!filePathData)#pATH_START)))
+            raise (Java_return (Obj.repr ((Obj.magic (Obj.magic (!filePathData)))#pATH_START)))
         end;
-        path := (java_string_replace (!path) (Obj.repr ((Obj.magic (Obj.magic (!abPathData)))#sEPARATORCHAR)) (Obj.repr ((!filePathData)#sEPARATORCHAR)));
+        path := (java_string_replace (!path) (Obj.repr ((Obj.magic (Obj.magic (!abPathData)))#sEPARATORCHAR)) (Obj.repr ((Obj.magic (Obj.magic (!filePathData)))#sEPARATORCHAR)));
         !path
         end
         with Java_return value -> Obj.obj value

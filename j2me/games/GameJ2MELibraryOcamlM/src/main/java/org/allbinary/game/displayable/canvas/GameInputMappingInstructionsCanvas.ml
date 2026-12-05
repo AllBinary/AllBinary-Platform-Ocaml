@@ -42,7 +42,7 @@ let get_nAME () = nAME
 let () = java_register_static "GameInputMappingInstructionsCanvas.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
 class gameInputMappingInstructionsCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager)) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
+    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, ((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), ((Obj.magic allBinaryGameLayerManager)#getForegroundBasicColor ())) as super
     val mutable drawStringUtil : DrawStringUtil.drawStringUtil = (Obj.magic 0)
     method drawStringUtil = drawStringUtil
     method set_drawStringUtil value' = drawStringUtil <- value'
@@ -93,7 +93,7 @@ class gameInputMappingInstructionsCanvas (commandListener_arg, (allBinaryGameLay
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
-        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance ((allBinaryGameLayerManager#getBackgroundBasicColor ()), false))
+        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
       end
   end
 let () = java_register_constructor "GameInputMappingInstructionsCanvas" (fun arguments -> Obj.repr (new gameInputMappingInstructionsCanvas (Obj.obj arguments)))

@@ -47,7 +47,7 @@ class sounds ((soundsFactoryInterface_arg : SoundsFactoryInterface.soundsFactory
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#iNIT));
         let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         ignore (soundsFactoryInterface#init ());
         let soundInterfaceArray : Sound.sound array ref = ref ((soundsFactoryInterface#getSoundInterfaceArray ())) in ();
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
@@ -78,7 +78,7 @@ class sounds ((soundsFactoryInterface_arg : SoundsFactoryInterface.soundsFactory
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), soundStrings#sTOP_ALL));
         let soundInterfaceArray : Sound.sound array ref = ref ((soundsFactoryInterface#getSoundInterfaceArray ())) in ();
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         let player : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to (Array.length (!soundInterfaceArray)) - 1 do
             if (!soundInterfaceArray.(index) != (Obj.magic 0)) then begin
@@ -96,7 +96,7 @@ class sounds ((soundsFactoryInterface_arg : SoundsFactoryInterface.soundsFactory
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), soundStrings#cLOSE_ALL));
         let soundInterfaceArray : Sound.sound array ref = ref ((soundsFactoryInterface#getSoundInterfaceArray ())) in ();
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         let player : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to (Array.length (!soundInterfaceArray)) - 1 do
             if (!soundInterfaceArray.(index) != (Obj.magic 0)) then begin

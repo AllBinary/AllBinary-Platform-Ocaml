@@ -58,7 +58,7 @@ class threadFactoryUtil () =
     method getInstanceType ((runnable : java_runnable), (type_ : int)) : java_thread =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        if (J2MEUtil.isHTML ()) then begin
+        if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             if ((type_ = (Obj.magic (java_call_static "DemoCanvas.get_tYPE" (Obj.repr ())))) || (type_ = (Obj.magic (java_call_static "AllBinaryGameCanvas.get_tYPE" (Obj.repr ()))))) then begin
                 let demoGameSingleThreadStartRunnable : RunnableCanvasSingleThreadStartRunnable.runnableCanvasSingleThreadStartRunnable ref = ref (((new RunnableCanvasSingleThreadStartRunnable.runnableCanvasSingleThreadStartRunnable ((Obj.magic runnable))) :> RunnableCanvasSingleThreadStartRunnable.runnableCanvasSingleThreadStartRunnable)) in ();
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: "))#append (((StringUtil.getInstance ())#toString (runnable)))))), (Obj.magic self), (!commonStrings)#cONSTRUCTOR))));

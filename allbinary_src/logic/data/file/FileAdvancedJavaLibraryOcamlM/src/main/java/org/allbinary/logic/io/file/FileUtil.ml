@@ -46,8 +46,8 @@ let getNewDirectory : 'any1. 'any1 -> string = fun (fromFile) ->
         let fromFile = Obj.repr fromFile in
         begin
         let newDirectory : string ref = ref (((Obj.magic fromFile)#getPath ())) in ();
-        let separatorChar : string ref = ref ((FilePathData.getInstance ())#pATH_START) in ();
-        if ((AbIOSystem.getInstance ())#isType ("com.vobject.appengine.java.io")) then begin
+        let separatorChar : string ref = ref ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START) in ();
+        if ((Obj.magic (java_call_static "AbIOSystem.getInstance" (Obj.repr ())))#isType ("com.vobject.appengine.java.io")) then begin
             separatorChar := (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR
         end;
         let lastIndex : int ref = ref ((java_string_last_index_of (!newDirectory) (Obj.repr (!separatorChar)))) in ();
@@ -233,7 +233,7 @@ class fileUtil () =
                 end
             end;
             let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
-            let fileInputStream : Obj.t ref = ref ((Obj.repr (new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic file))))) in ();
+            let fileInputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic file))))))) in ();
             ignore (self#copy_j2_AbFileInputStream_AbDataOutputStream ((Obj.magic !fileInputStream), !dataOutputStream))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
@@ -271,7 +271,7 @@ class fileUtil () =
                 end
             end;
             let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
-            let fileInputStream : Obj.t ref = ref ((Obj.repr (new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic file))))) in ();
+            let fileInputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic file))))))) in ();
             ignore (self#copy_j2_AbFileInputStream_AbDataOutputStream ((Obj.magic !fileInputStream), !dataOutputStream))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
@@ -316,7 +316,7 @@ class fileUtil () =
                 end
             end;
             let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
-            let fileInputStream : Obj.t ref = ref ((Obj.repr (new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic file))))) in ();
+            let fileInputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic file))))))) in ();
             ignore (self#copy_j2_AbFileInputStream_AbDataOutputStream ((Obj.magic !fileInputStream), !dataOutputStream))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin

@@ -89,7 +89,7 @@ class abPath ((aPath : string), (name : string)) =
 
     method getPathFromPath ((aPath : string)) : string =
         begin
-        let filePathData : FilePathData.filePathData ref = ref (((FilePathData.getInstance ()) :> FilePathData.filePathData)) in ();
+        let filePathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ()))))) in ();
         let tempPath : string ref = ref (aPath) in ();
         if (not (self#hasSchema ())) then begin
             tempPath := ((Obj.magic abPathUtil)#adjustStart (!tempPath))
@@ -97,7 +97,7 @@ class abPath ((aPath : string), (name : string)) =
             let beginIndex : int ref = ref ((java_string_index_of (!tempPath) (Obj.repr (commonSeps#cOLON)))) in ();
             if (!beginIndex >= 0) then begin
                 beginIndex := !beginIndex + 1;
-                while (((String.get (!tempPath) (!beginIndex)) == (Obj.magic abPathData)#sEPARATORCHAR) || ((String.get (!tempPath) (!beginIndex)) == (!filePathData)#sEPARATORCHAR)) do
+                while (((String.get (!tempPath) (!beginIndex)) == (Obj.magic abPathData)#sEPARATORCHAR) || ((String.get (!tempPath) (!beginIndex)) == (Obj.magic (Obj.magic (!filePathData)))#sEPARATORCHAR)) do
                     beginIndex := !beginIndex + 1;
                     numberOfSeps <- numberOfSeps + 1;
                     if (numberOfSeps > 2) then begin
@@ -140,11 +140,11 @@ class abPath ((aPath : string), (name : string)) =
         try
         begin
         if (self#hasSchema ()) then begin
-            let filePathData : FilePathData.filePathData ref = ref (((FilePathData.getInstance ()) :> FilePathData.filePathData)) in ();
+            let filePathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ()))))) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append (schema));
             ignore ((!stringBuffer)#append (commonSeps#cOLON));
-            ignore ((!stringBuffer)#append ((!filePathData)#pATH_START));
+            ignore ((!stringBuffer)#append ((Obj.magic (Obj.magic (!filePathData)))#pATH_START));
             ignore ((!stringBuffer)#append ((FilePathUtil.adjust ((self#getPath ())))));
             ignore ((!stringBuffer)#append (nameP));
             raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))

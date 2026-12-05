@@ -38,9 +38,9 @@ class abPathUtilOld () =
     val mutable abPathData : Obj.t = Obj.repr 0
     method abPathData : 'r. 'r = Obj.magic abPathData
     method set_abPathData : 'v. 'v -> unit = fun value' -> abPathData <- Obj.repr value'
-    val mutable filePathData : FilePathData.filePathData = (Obj.magic 0)
-    method filePathData = filePathData
-    method set_filePathData value' = filePathData <- value'
+    val mutable filePathData : Obj.t = Obj.repr 0
+    method filePathData : 'r. 'r = Obj.magic filePathData
+    method set_filePathData : 'v. 'v -> unit = fun value' -> filePathData <- Obj.repr value'
     
     
 
@@ -206,7 +206,7 @@ class abPathUtilOld () =
         begin
         let endIndex : int ref = ref ((java_string_last_index_of categoryPath (Obj.repr ((Obj.magic abPathData)#sEPARATOR)))) in ();
         if (!endIndex < 0) then begin
-            endIndex := (java_string_last_index_of categoryPath (Obj.repr (filePathData#sEPARATORCHAR)))
+            endIndex := (java_string_last_index_of categoryPath (Obj.repr ((Obj.magic filePathData)#sEPARATORCHAR)))
         end;
         if (!endIndex < 0) then begin
             raise (Java_return (Obj.repr (categoryPath)))
@@ -227,7 +227,7 @@ class abPathUtilOld () =
         begin
         let endIndex : int ref = ref ((java_string_last_index_of categoryPath (Obj.repr ((Obj.magic abPathData)#sEPARATOR)))) in ();
         if (!endIndex < 0) then begin
-            endIndex := (java_string_last_index_of categoryPath (Obj.repr (filePathData#sEPARATORCHAR)))
+            endIndex := (java_string_last_index_of categoryPath (Obj.repr ((Obj.magic filePathData)#sEPARATORCHAR)))
         end;
         if (!endIndex < 0) then begin
             raise (Java_return (Obj.repr ((AbPath.createAbPath ()))))
@@ -245,7 +245,7 @@ class abPathUtilOld () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abPathData <- (Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))));
-        filePathData <- ((FilePathData.getInstance ()) :> FilePathData.filePathData);
+        filePathData <- (Obj.repr (Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ()))));
         ();
         ()
       end

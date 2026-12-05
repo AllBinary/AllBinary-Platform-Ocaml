@@ -93,7 +93,7 @@ class transformHttpRequestDocument ((searchRequest : SearchRequest.searchRequest
         ();
         if not jskip then begin ();
         (try
-            let contentType : string ref = ref ((searchRequest#getContentType ())) in ();
+            let contentType : string ref = ref (((Obj.magic searchRequest)#getContentType ())) in ();
             document <- Obj.repr ((DomDocumentHelper.create_j0 ()));
             let contentTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement (!contentType)))) in ();
             let languageTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement (language)))) in ();
@@ -115,7 +115,7 @@ class transformHttpRequestDocument ((searchRequest : SearchRequest.searchRequest
 let jinit_transformHttpRequestDocument_2 (jself : Obj.t) (pageContext, (_weblisketSession : WeblisketSession.weblisketSession)) : unit =
   let self : transformHttpRequestDocument = Obj.magic jself in
         (try
-            let contentType : string ref = ref (((AcceptableResponseGenerator.getInstance ())#get ((Obj.magic (pageContext#getRequest ()))))) in ();
+            let contentType : string ref = ref (((AcceptableResponseGenerator.getInstance ())#get ((Obj.magic ((Obj.magic pageContext)#getRequest ()))))) in ();
             self#set_document ((DomDocumentHelper.create_j0 ()));
             let contentTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic self#document)#createElement (!contentType)))) in ();
             let languageTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic self#document)#createElement (language)))) in ();
@@ -139,7 +139,7 @@ let new_transformHttpRequestDocument_2 (pageContext, (_weblisketSession : Weblis
   jskip_transformHttpRequestDocument := true;
   let self = new transformHttpRequestDocument ((Obj.magic 0)) in
         (try
-            let contentType : string ref = ref (((AcceptableResponseGenerator.getInstance ())#get ((Obj.magic (pageContext#getRequest ()))))) in ();
+            let contentType : string ref = ref (((AcceptableResponseGenerator.getInstance ())#get ((Obj.magic ((Obj.magic pageContext)#getRequest ()))))) in ();
             self#set_document ((DomDocumentHelper.create_j0 ()));
             let contentTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic self#document)#createElement (!contentType)))) in ();
             let languageTypeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic self#document)#createElement (language)))) in ();

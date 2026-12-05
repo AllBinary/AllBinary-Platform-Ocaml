@@ -54,10 +54,10 @@ class hTMLEndProcessor (jouter : Obj.t) () =
         begin
         let size : int ref = ref (((Obj.magic jouter) #gdResources)#currentLayoutRequiredTotal) in ();
         if (!size = 0) then begin
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((!progressCanvas)#endIfPaintedSinceStart ())
         end else if (((Obj.magic jouter) #totalLoaded) > (!size / 12)) then begin
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((!progressCanvas)#endIfPaintedSinceStart ());
             (Obj.magic jouter) #set_endProcessor ((new NotHTMLEndProcessor.notHTMLEndProcessor jouter ()))
         end

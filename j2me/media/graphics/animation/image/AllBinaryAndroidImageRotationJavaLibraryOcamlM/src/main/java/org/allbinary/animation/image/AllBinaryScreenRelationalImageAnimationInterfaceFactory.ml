@@ -51,7 +51,7 @@ class allBinaryScreenRelationalImageAnimationInterfaceFactory (image_arg, (anima
             ignore (((Obj.magic (!androidImageInterface))#getBitmap ())#recycle ())
         end;
         let scale : float ref = ref (((ScreenRelationalUtil.getInstance ())#getScaleImage (image_arg))) in ();
-        lastImage <- Obj.repr (((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage ((GameFeatureImageCacheFactory.getInstance ()), (self#getImage ()), !scale, !scale, false)))
+        lastImage <- Obj.repr (((Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ())))#createImage ((Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ()))), (self#getImage ()), !scale, !scale, false)))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryScreenRelationalImageAnimationInterfaceFactory" (fun arguments -> Obj.repr (new allBinaryScreenRelationalImageAnimationInterfaceFactory (Obj.obj arguments)))

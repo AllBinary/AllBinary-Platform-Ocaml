@@ -63,7 +63,7 @@ class contextConfigurationView () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_contextConfigurationView_1_Node (jself : Obj.t) (node) : unit =
   let self : contextConfigurationView = Obj.magic jself in
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         self#set_contextConfigurationInterface (((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface));
         let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EmailServerConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
         let emailServerConfigurationView : EmailServerConfigurationView.emailServerConfigurationView ref = ref (((EmailServerConfigurationView.new_emailServerConfigurationView_1_Node ((Obj.magic !emailConfigurationNode))) :> EmailServerConfigurationView.emailServerConfigurationView)) in ();
@@ -76,7 +76,7 @@ let jinit_contextConfigurationView_1_ContextConfigurationInterface (jself : Obj.
 let () = java_register_constructor "ContextConfigurationView" (fun arguments -> Obj.repr (new contextConfigurationView (Obj.obj arguments)))
 let new_contextConfigurationView_1_Node (node) =
   let self = new contextConfigurationView () in
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         self#set_contextConfigurationInterface (((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface));
         let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EmailServerConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
         let emailServerConfigurationView : EmailServerConfigurationView.emailServerConfigurationView ref = ref (((EmailServerConfigurationView.new_emailServerConfigurationView_1_Node ((Obj.magic !emailConfigurationNode))) :> EmailServerConfigurationView.emailServerConfigurationView)) in ();

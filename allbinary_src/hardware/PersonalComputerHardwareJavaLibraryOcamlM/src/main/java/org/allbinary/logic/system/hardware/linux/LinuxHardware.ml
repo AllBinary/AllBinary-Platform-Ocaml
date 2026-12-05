@@ -142,7 +142,7 @@ class linuxHardware () =
             let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
             if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
-                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
                 if (not ((!fileVector)#isEmpty ())) then begin
                     let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((!fileVector)#get (0))))) in ();
                     lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
@@ -217,7 +217,7 @@ class linuxHardware () =
             let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
             if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
-                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((FilePathData.getInstance ())#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
                 if (not ((!fileVector)#isEmpty ())) then begin
                     let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((!fileVector)#get (0))))) in ();
                     lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))

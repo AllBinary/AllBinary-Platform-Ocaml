@@ -168,7 +168,7 @@ let jinit_colorAtActionScriptCondition_1 (jself : Obj.t) (node) : unit =
   let self : colorAtActionScriptCondition = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
         self#set_point ((new Point.point (0, 0)));
-        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ColorAtActionScriptConditionData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ColorAtActionScriptConditionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionNode))#getChildNodes ()))) in ();
             for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do

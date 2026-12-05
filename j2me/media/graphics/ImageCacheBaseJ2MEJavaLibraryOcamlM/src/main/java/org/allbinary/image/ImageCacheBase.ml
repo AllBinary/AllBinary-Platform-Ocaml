@@ -34,9 +34,9 @@ class imageCacheBase () =
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
-    val mutable imageFactory : ImageFactory.imageFactory = (Obj.magic 0)
-    method imageFactory = imageFactory
-    method set_imageFactory value' = imageFactory <- value'
+    val mutable imageFactory : Obj.t = Obj.repr 0
+    method imageFactory : 'r. 'r = Obj.magic imageFactory
+    method set_imageFactory : 'v. 'v -> unit = fun value' -> imageFactory <- Obj.repr value'
     val mutable hashtable : Obj.t = Obj.repr 0
     method hashtable : 'r. 'r = Obj.magic hashtable
     method set_hashtable : 'v. 'v -> unit = fun value' -> hashtable <- Obj.repr value'
@@ -131,7 +131,7 @@ class imageCacheBase () =
 
     method createImage : 'return. string * int * int -> 'return = fun ((caller : string), (width : int), (height : int)) ->
         begin
-        (Obj.magic ((imageFactory#createImage (caller, width, height))))
+        (Obj.magic (((Obj.magic imageFactory)#createImage (caller, width, height))))
         end
     
 
@@ -139,7 +139,7 @@ class imageCacheBase () =
         let key = Obj.repr key in
         let inputStream = Obj.repr inputStream in
         begin
-        (Obj.magic ((imageFactory#createImageFromInputStream_j2 (key, (Obj.magic inputStream)))))
+        (Obj.magic (((Obj.magic imageFactory)#createImageFromInputStream_j2 (key, (Obj.magic inputStream)))))
         end [@@warning "-20"]
     
 
@@ -185,7 +185,7 @@ class imageCacheBase () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        imageFactory <- ((ImageFactory.getInstance ()) :> ImageFactory.imageFactory);
+        imageFactory <- (Obj.repr (Obj.magic (java_call_static "ImageFactory.getInstance" (Obj.repr ()))));
         hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
         sIZE <- 128;
         widths <- (Array.make (sIZE) 0);

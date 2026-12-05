@@ -273,7 +273,7 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         transformInfoInterface <- ((Obj.magic 0) :> TransformInfoInterface.transformInfoInterface);
         ();
         (try
-            request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
+            request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
             pageContext <- Obj.repr (pageContext_arg);
             hashMap <- hashMap_arg;
             (self#getXmlData ())

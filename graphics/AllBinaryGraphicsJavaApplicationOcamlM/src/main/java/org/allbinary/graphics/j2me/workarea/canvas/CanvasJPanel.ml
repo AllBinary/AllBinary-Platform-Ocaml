@@ -65,12 +65,16 @@ let get_frame () = !frame
 let set_frame value' = frame := value'
 let () = java_register_static "CanvasJPanel.get_frame" (fun _ -> Obj.repr (get_frame ()))
 let () = java_register_static "CanvasJPanel.set_frame" (fun value' -> set_frame (Obj.obj value'); Obj.repr ())
-let gridColor : Obj.t = (Obj.repr (new Color.color ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE)))))
-let get_gridColor () = Obj.magic gridColor
+let gridColor_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_gridColor : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !gridColor_cell with Lazy.Undefined -> java_null)
+let set_gridColor value' = gridColor_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "CanvasJPanel.get_gridColor" (fun _ -> Obj.repr (get_gridColor ()))
-let backgroundColor : Obj.t = (Obj.repr (new Color.color ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#cLEAR_COLOR)))))
-let get_backgroundColor () = Obj.magic backgroundColor
+let () = java_register_static "CanvasJPanel.set_gridColor" (fun value' -> set_gridColor value'; Obj.repr ())
+let backgroundColor_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_backgroundColor : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !backgroundColor_cell with Lazy.Undefined -> java_null)
+let set_backgroundColor value' = backgroundColor_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "CanvasJPanel.get_backgroundColor" (fun _ -> Obj.repr (get_backgroundColor ()))
+let () = java_register_static "CanvasJPanel.set_backgroundColor" (fun value' -> set_backgroundColor value'; Obj.repr ())
 let jskip_canvasJPanel : bool ref = ref false
 class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTreeJPanel), dimension, canvasDom) =
   object (self)
@@ -401,7 +405,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         let yUpper : int ref = ref (!yAdjust) in ();
         let xRight : int ref = ref (((self#getWidth ()) - !xAdjust)) in ();
         let yLower : int ref = ref (((self#getHeight ()) - !yAdjust)) in ();
-        ignore ((Obj.magic graphics)#setColor ((Obj.magic gridColor)));
+        ignore ((Obj.magic graphics)#setColor ((Obj.magic (get_gridColor ()))));
         let value : int ref = ref (!yAdjust) in ();
         while (!value <= ((self#getHeight ()) - !yAdjust)) do
             ignore ((Obj.magic graphics)#drawLine (!xLeft, !value, !xRight, !value));
@@ -420,7 +424,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         (try
             if (self#getGrid ())#isChanged then begin
-                ignore ((Obj.magic graphics)#setColor ((Obj.magic backgroundColor)));
+                ignore ((Obj.magic graphics)#setColor ((Obj.magic (get_backgroundColor ()))));
                 ignore ((Obj.magic graphics)#fillRect (0, 0, (self#getWidth ()), (self#getHeight ())));
                 if (((((self#getGrid ())#getZoom ()) > 2) && (self#getGrid ())#isGridOn) && (self#getGrid ())#isGridPossible) then begin
                     (self#setDefaultGrid ());
@@ -627,7 +631,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         let graphicItemInterface : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get (((Obj.magic evt)#getTreeNode ())))))) in ();
         if ((Obj.magic !graphicItemInterface) != (Obj.magic 0)) then begin
-            ignore ((Obj.magic (!graphicItemInterface))#setColor ((Color.get_wHITE ())));
+            ignore ((Obj.magic (!graphicItemInterface))#setColor ((Obj.magic (java_call_static "Color.get_wHITE" (Obj.repr ())))));
             ignore ((Obj.magic (!graphicItemInterface))#deactivate ());
             ignore (workAreaJTreeJPanel#repaint ())
         end
@@ -639,7 +643,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         let graphicItemInterface : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get (((Obj.magic evt)#getTreeNode ())))))) in ();
         if ((Obj.magic !graphicItemInterface) != (Obj.magic 0)) then begin
-            ignore ((Obj.magic (!graphicItemInterface))#setColor ((Color.get_yELLOW ())));
+            ignore ((Obj.magic (!graphicItemInterface))#setColor ((Obj.magic (java_call_static "Color.get_yELLOW" (Obj.repr ())))));
             ignore ((Obj.magic (!graphicItemInterface))#activate ());
             ignore (workAreaJTreeJPanel#repaint ())
         end
@@ -730,14 +734,14 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         ();
         ();
         if not jskip then begin ();
-        grid <- Obj.repr ((Grid.new_grid_1 ((canvasDom#getGrid ()))));
+        grid <- Obj.repr ((Grid.new_grid_1 (((Obj.magic canvasDom)#getGrid ()))));
         (try
             workAreaJTreeJPanel <- workAreaJTreeJPanel_arg;
             (self#initComponents ());
             (self#initMyComponents ());
             ignore (self#setSize (dimension));
-            (self#setCanvasSize (((canvasDom#getDimension ())#getWidth ()), ((canvasDom#getDimension ())#getHeight ())));
-            graphicItemHashMap <- (canvasDom#getGraphicItemHashMap ());
+            (self#setCanvasSize ((((Obj.magic canvasDom)#getDimension ())#getWidth ()), (((Obj.magic canvasDom)#getDimension ())#getHeight ())));
+            graphicItemHashMap <- ((Obj.magic canvasDom)#getGraphicItemHashMap ());
             let graphicItemArray : Obj.t array ref = ref (((graphicItemHashMap#keySet ())#toArray ())) in ();
             let size : int ref = ref ((Array.length (!graphicItemArray))) in ();
             for index = 0 to !size - 1 do
@@ -745,7 +749,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
                 ignore ((Obj.magic canvasTreeNode)#add ((Obj.magic !graphicItemTreeNode)))
             done;
             (self#repaint ());
-            (self#setAngle ((canvasDom#getAngle ())));
+            (self#setAngle (((Obj.magic canvasDom)#getAngle ())));
             ignore (workAreaJTreeJPanel#updateTree ());
             ignore (workAreaJTreeJPanel#expand_j0 ());
             ignore (workAreaJTreeJPanel#repaint ())
@@ -791,5 +795,9 @@ let new_canvasJPanel_4 ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJ
         end);
   self [@@warning "-26-27"]
 let () = java_register_constructor "CanvasJPanel:4" (fun arguments -> Obj.repr (new_canvasJPanel_4 (Obj.obj arguments)))
+
+let () = gridColor_cell := lazy (Obj.repr ((Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE))))))))
+
+let () = backgroundColor_cell := lazy (Obj.repr ((Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#cLEAR_COLOR))))))))
 
 

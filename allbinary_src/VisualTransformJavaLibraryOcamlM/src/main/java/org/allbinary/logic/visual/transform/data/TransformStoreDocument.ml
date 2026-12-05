@@ -45,8 +45,8 @@ class transformStoreDocument ((searchRequest : SearchRequest.searchRequest)) =
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         (try
-            ignore ((self#getBaseNode ())#appendChild (((StoreFrontViewFactory.getInstance (((searchRequest#getStoreFront ())#getName ())))#toXmlNode ((self#getDoc ())))));
-            ignore ((self#getBaseNode ())#appendChild (((searchRequest#getParams ())#getParamsNode ((self#getDoc ())))))
+            ignore ((self#getBaseNode ())#appendChild (((StoreFrontViewFactory.getInstance ((((Obj.magic searchRequest)#getStoreFront ())#getName ())))#toXmlNode ((self#getDoc ())))));
+            ignore ((self#getBaseNode ())#appendChild ((((Obj.magic searchRequest)#getParams ())#getParamsNode ((self#getDoc ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))
@@ -61,12 +61,12 @@ let jinit_transformStoreDocument_2 (jself : Obj.t) (pageContext, (weblisketSessi
   let self : transformStoreDocument = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
         (try
-            let storeName : string ref = ref ((weblisketSession#getStoreName ())) in ();
+            let storeName : string ref = ref (((Obj.magic weblisketSession)#getStoreName ())) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF (("Using Session StoreName: " ^ !storeName), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
             end;
             ignore ((self#getBaseNode ())#appendChild (((StoreFrontViewFactory.getInstance (!storeName))#toXmlNode ((self#getDoc ())))));
-            ignore ((self#getBaseNode ())#appendChild (((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic (pageContext#getRequest ()))))#toXmlNode ((self#getDoc ())))))
+            ignore ((self#getBaseNode ())#appendChild (((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic ((Obj.magic pageContext)#getRequest ()))))#toXmlNode ((self#getDoc ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))
@@ -80,12 +80,12 @@ let new_transformStoreDocument_2 (pageContext, (weblisketSession : WeblisketSess
   let self = new transformStoreDocument ((Obj.magic 0)) in
         (* super(...) is the inherit clause *) ();
         (try
-            let storeName : string ref = ref ((weblisketSession#getStoreName ())) in ();
+            let storeName : string ref = ref (((Obj.magic weblisketSession)#getStoreName ())) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF (("Using Session StoreName: " ^ !storeName), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
             end;
             ignore ((self#getBaseNode ())#appendChild (((StoreFrontViewFactory.getInstance (!storeName))#toXmlNode ((self#getDoc ())))));
-            ignore ((self#getBaseNode ())#appendChild (((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic (pageContext#getRequest ()))))#toXmlNode ((self#getDoc ())))))
+            ignore ((self#getBaseNode ())#appendChild (((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic ((Obj.magic pageContext)#getRequest ()))))#toXmlNode ((self#getDoc ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))

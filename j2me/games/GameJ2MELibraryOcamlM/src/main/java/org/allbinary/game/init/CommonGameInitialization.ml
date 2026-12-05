@@ -45,7 +45,7 @@ class commonGameInitialization ((resourceInitializationArray_arg : ResourceIniti
         let resourceLoadingLevelFactory : ResourceLoadingLevelFactory.resourceLoadingLevelFactory ref = ref (((ResourceLoadingLevelFactory.getInstance ()) :> ResourceLoadingLevelFactory.resourceLoadingLevelFactory)) in ();
         if ((not (self#isGameInitialized ())) && (level = ((!resourceLoadingLevelFactory)#lOAD_ALL#getLevel ()))) then begin
             ignore (self#setGameInitialized (true));
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((SmallIntegerSingletonFactory.getInstance ())#init ());
             ignore ((!progressCanvas)#addNormalPortion (50, "Integers"));
             ignore ((PointFactory.getInstance ())#init ());

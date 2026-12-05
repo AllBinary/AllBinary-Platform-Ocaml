@@ -71,7 +71,7 @@ class userConfigurationView () =
 let jinit_userConfigurationView_1_Node (jself : Obj.t) (node) : unit =
   let self : userConfigurationView = Obj.magic jself in
         self#set_userConfigurationInterface ((Obj.magic (new UserConfiguration.userConfiguration ())));
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((UserEmailConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
         let userEmailConfigurationView : UserEmailConfigurationView.userEmailConfigurationView ref = ref (((UserEmailConfigurationView.new_userEmailConfigurationView_1_Node ((Obj.magic !emailConfigurationNode))) :> UserEmailConfigurationView.userEmailConfigurationView)) in ();
         let userEmailConfigurationInterface : UserEmailConfigurationInterface.userEmailConfigurationInterface ref = ref (((Obj.magic ((!userEmailConfigurationView)#getEmailConfigurationInterface ())) :> UserEmailConfigurationInterface.userEmailConfigurationInterface)) in ();
@@ -91,7 +91,7 @@ let () = java_register_constructor "UserConfigurationView" (fun arguments -> Obj
 let new_userConfigurationView_1_Node (node) =
   let self = new userConfigurationView () in
         self#set_userConfigurationInterface ((Obj.magic (new UserConfiguration.userConfiguration ())));
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let emailConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((UserEmailConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
         let userEmailConfigurationView : UserEmailConfigurationView.userEmailConfigurationView ref = ref (((UserEmailConfigurationView.new_userEmailConfigurationView_1_Node ((Obj.magic !emailConfigurationNode))) :> UserEmailConfigurationView.userEmailConfigurationView)) in ();
         let userEmailConfigurationInterface : UserEmailConfigurationInterface.userEmailConfigurationInterface ref = ref (((Obj.magic ((!userEmailConfigurationView)#getEmailConfigurationInterface ())) :> UserEmailConfigurationInterface.userEmailConfigurationInterface)) in ();

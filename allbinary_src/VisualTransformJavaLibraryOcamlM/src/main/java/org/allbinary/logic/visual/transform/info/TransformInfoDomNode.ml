@@ -86,13 +86,13 @@ class transformInfoDomNode () =
 let jinit_transformInfoDomNode_1_Node (jself : Obj.t) (node) : unit =
   let self : transformInfoDomNode = Obj.magic jself in
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic self#logUtil)#putF (("Constructing TransformInfo From TransformInfoDomNode: " ^ java_string_of (Obj.repr ((node#getNodeName ())))), (Obj.magic self), "TransformInfoDomNode(Node node)"))
+            ignore ((Obj.magic self#logUtil)#putF (("Constructing TransformInfo From TransformInfoDomNode: " ^ java_string_of (Obj.repr (((Obj.magic node)#getNodeName ())))), (Obj.magic self), "TransformInfoDomNode(Node node)"))
         end;
         let transformInfoData : TransformInfoData.transformInfoData ref = ref (((TransformInfoData.getInstance ()) :> TransformInfoData.transformInfoData)) in ();
-        let attributes : Obj.t ref = ref ((Obj.repr (node#getAttributes ()))) in ();
+        let attributes : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getAttributes ()))) in ();
         let attrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!attributes))#getNamedItem ((!transformInfoData)#nAME))))) in ();
         let name : string ref = ref (((Obj.magic (!attrNode))#getValue ())) in ();
-        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         if (((Obj.magic (!nodeList))#getLength ()) > 1) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -134,7 +134,7 @@ let jinit_transformInfoDomNode_1_Node (jself : Obj.t) (node) : unit =
 let jinit_transformInfoDomNode_1_TransformInfoInterface (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) : unit =
   let self : transformInfoDomNode = Obj.magic jself in
         self#set_transformInfoInterface (transformInfoInterface_arg);
-        self#set_mappedName ((transformInfoInterface_arg#getName ()));
+        self#set_mappedName (((Obj.magic transformInfoInterface_arg)#getName ()));
   ignore self [@@warning "-26-27-32"]
 let jinit_transformInfoDomNode_2_TransformInfoInterface_String (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (mappedName_arg : string)) : unit =
   let self : transformInfoDomNode = Obj.magic jself in
@@ -150,13 +150,13 @@ let () = java_register_constructor "TransformInfoDomNode" (fun arguments -> Obj.
 let new_transformInfoDomNode_1_Node (node) =
   let self = new transformInfoDomNode () in
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic self#logUtil)#putF (("Constructing TransformInfo From TransformInfoDomNode: " ^ java_string_of (Obj.repr ((node#getNodeName ())))), (Obj.magic self), "TransformInfoDomNode(Node node)"))
+            ignore ((Obj.magic self#logUtil)#putF (("Constructing TransformInfo From TransformInfoDomNode: " ^ java_string_of (Obj.repr (((Obj.magic node)#getNodeName ())))), (Obj.magic self), "TransformInfoDomNode(Node node)"))
         end;
         let transformInfoData : TransformInfoData.transformInfoData ref = ref (((TransformInfoData.getInstance ()) :> TransformInfoData.transformInfoData)) in ();
-        let attributes : Obj.t ref = ref ((Obj.repr (node#getAttributes ()))) in ();
+        let attributes : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getAttributes ()))) in ();
         let attrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!attributes))#getNamedItem ((!transformInfoData)#nAME))))) in ();
         let name : string ref = ref (((Obj.magic (!attrNode))#getValue ())) in ();
-        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         if (((Obj.magic (!nodeList))#getLength ()) > 1) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -198,7 +198,7 @@ let new_transformInfoDomNode_1_Node (node) =
 let new_transformInfoDomNode_1_TransformInfoInterface ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   let self = new transformInfoDomNode () in
         self#set_transformInfoInterface (transformInfoInterface_arg);
-        self#set_mappedName ((transformInfoInterface_arg#getName ()));
+        self#set_mappedName (((Obj.magic transformInfoInterface_arg)#getName ()));
   self [@@warning "-26-27"]
 let new_transformInfoDomNode_2_TransformInfoInterface_String ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (mappedName_arg : string)) =
   let self = new transformInfoDomNode () in

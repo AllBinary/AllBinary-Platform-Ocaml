@@ -55,7 +55,7 @@ class saveHighScoreRunnable ((isLast_arg : bool), (textBox_arg : HighScoreTextBo
 
     initializer
       begin
-        progressCanvas <- ((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas);
+        progressCanvas <- ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas);
         ();
         ();
         ();

@@ -155,7 +155,7 @@ let jinit_titleBodyValidation_1_Document (jself : Obj.t) (document) : unit =
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#cONSTRUCTOR, (Obj.magic self), "Constructor(document)"))
         end;
-        let nodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let aBodyNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             let aBodyValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!aBodyNode))#getChildNodes ()))))) in ();
@@ -182,7 +182,7 @@ let new_titleBodyValidation_1_Document (document) =
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#cONSTRUCTOR, (Obj.magic self), "Constructor(document)"))
         end;
-        let nodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((BodyData.getInstance ())#nAME)))) in ();
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let aBodyNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             let aBodyValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!aBodyNode))#getChildNodes ()))))) in ();

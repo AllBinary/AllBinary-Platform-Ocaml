@@ -43,7 +43,7 @@ open Allbinary_java [@@warning "-33"]
 
 class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographicMap), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (new Rectangle.rectangle (((PointFactory.getInstance ())#createXY (0, (viewPosition_arg#getY ()))), ((geographicMapInterface#getAllBinaryTiledLayer ())#getWidth ()), ((geographicMapInterface#getAllBinaryTiledLayer ())#getHeight ()))), viewPosition_arg)
+    inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (new Rectangle.rectangle (((PointFactory.getInstance ())#createXY (0, ((Obj.magic viewPosition_arg)#getY ()))), (((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ())#getWidth ()), (((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ())#getHeight ()))), viewPosition_arg)
     val mutable allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer = (Obj.magic 0)
     method allBinaryTiledLayer = allBinaryTiledLayer
     method set_allBinaryTiledLayer value' = allBinaryTiledLayer <- value'
@@ -154,8 +154,8 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        allBinaryTiledLayer <- (geographicMapInterface#getAllBinaryTiledLayer ());
-        geographicMapCellPositionFactory <- (geographicMapInterface#getGeographicMapCellPositionFactory ());
+        allBinaryTiledLayer <- ((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ());
+        geographicMapCellPositionFactory <- ((Obj.magic geographicMapInterface)#getGeographicMapCellPositionFactory ());
         animationInterface <- (new CircleFilledAnimation.circleFilledAnimation ((allBinaryTiledLayer#getCellWidth ()), (allBinaryTiledLayer#getCellHeight ()), (BasicColorFactory.getInstance ())#wHITE));
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         basicColorList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);

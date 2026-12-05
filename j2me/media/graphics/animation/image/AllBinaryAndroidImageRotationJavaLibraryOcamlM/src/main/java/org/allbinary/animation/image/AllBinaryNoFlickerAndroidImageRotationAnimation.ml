@@ -167,8 +167,8 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image_
         ();
         (* super(...) is the inherit clause *) ();
         originalImage <- Obj.repr (originalImage_arg);
-        halfWidth <- (((image_arg#getWidth ()) asr 1));
-        halfHeight <- (((image_arg#getHeight ()) asr 1));
+        halfWidth <- ((((Obj.magic image_arg)#getWidth ()) asr 1));
+        halfHeight <- ((((Obj.magic image_arg)#getHeight ()) asr 1));
         increment <- (java_to_int (Obj.repr (((((self#angleInfo)#getAngleIncrementInfo ())#getAngleIncrement ())))));
         imageToShow <- Obj.repr (image_arg);
         (Obj.magic twoImages).(0) <- image_arg;

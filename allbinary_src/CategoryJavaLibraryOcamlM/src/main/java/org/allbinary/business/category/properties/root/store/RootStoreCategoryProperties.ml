@@ -228,7 +228,7 @@ let jinit_rootStoreCategoryProperties_2_TransformInfoInterface_AbPath (jself : O
   let self : rootStoreCategoryProperties = Obj.magic jself in
         self#set_transformInfoInterface (transformInfoInterface_arg);
         self#set_abPath (categoryAbPath);
-        self#set_category (((Obj.magic self#pathData)#getNameFromPath ((java_string_of (Obj.repr categoryAbPath)))));
+        self#set_category (((Obj.magic self#pathData)#getNameFromPath ((java_string_of (Obj.repr (Obj.magic categoryAbPath))))));
         if ((StringValidationUtil.getInstance ())#isEmpty (self#category)) then begin
             self#set_isRealRoot (true);
             self#set_category ((CategoryData.getInstance ())#rOOTCATEGORY)

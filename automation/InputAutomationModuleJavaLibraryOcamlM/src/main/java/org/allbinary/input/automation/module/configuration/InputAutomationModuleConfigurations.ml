@@ -85,10 +85,10 @@ class inputAutomationModuleConfigurations () =
 let jinit_inputAutomationModuleConfigurations_1 (jself : Obj.t) (inputAutomationModuleConfigurationList) : unit =
   let self : inputAutomationModuleConfigurations = Obj.magic jself in
         (self#setHashMap ((new java_hash_map ())));
-        let size : int ref = ref ((inputAutomationModuleConfigurationList#size ())) in ();
+        let size : int ref = ref (((Obj.magic inputAutomationModuleConfigurationList)#size ())) in ();
         let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
         for index = 0 to !size - 1 do
-            inputAutomationModuleConfiguration := (inputAutomationModuleConfigurationList#get (index));
+            inputAutomationModuleConfiguration := ((Obj.magic inputAutomationModuleConfigurationList)#get (index));
             (self#add (!inputAutomationModuleConfiguration))
         done;
   ignore self [@@warning "-26-27"]
@@ -114,7 +114,7 @@ let jinit_inputAutomationModuleConfigurations_2_AbeClientInformationInterface_Fi
 let jinit_inputAutomationModuleConfigurations_2_AbeClientInformationInterface_Document (jself : Obj.t) ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), document) : unit =
   let self : inputAutomationModuleConfigurations = Obj.magic jself in
         (self#setHashMap ((new java_hash_map ())));
-        let nameNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((InputAutomationModuleData.get_nAME ()))))) in ();
+        let nameNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((InputAutomationModuleData.get_nAME ()))))) in ();
         ignore ((Obj.magic self#logUtil)#putF (("Number Of Module(s) Specified: " ^ java_string_of (Obj.repr (((Obj.magic (!nameNodeList))#getLength ())))), (Obj.magic self), "Contructor"));
         for index = 0 to ((Obj.magic (!nameNodeList))#getLength ()) - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nameNodeList))#item (index)))) in ();
@@ -125,10 +125,10 @@ let () = java_register_constructor "InputAutomationModuleConfigurations" (fun ar
 let rec new_inputAutomationModuleConfigurations_1 (inputAutomationModuleConfigurationList) =
   let self = new inputAutomationModuleConfigurations () in
         (self#setHashMap ((new java_hash_map ())));
-        let size : int ref = ref ((inputAutomationModuleConfigurationList#size ())) in ();
+        let size : int ref = ref (((Obj.magic inputAutomationModuleConfigurationList)#size ())) in ();
         let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
         for index = 0 to !size - 1 do
-            inputAutomationModuleConfiguration := (inputAutomationModuleConfigurationList#get (index));
+            inputAutomationModuleConfiguration := ((Obj.magic inputAutomationModuleConfigurationList)#get (index));
             (self#add (!inputAutomationModuleConfiguration))
         done;
   self
@@ -155,7 +155,7 @@ let new_inputAutomationModuleConfigurations_2_AbeClientInformationInterface_File
 let new_inputAutomationModuleConfigurations_2_AbeClientInformationInterface_Document ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), document) =
   let self = new inputAutomationModuleConfigurations () in
         (self#setHashMap ((new java_hash_map ())));
-        let nameNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName ((InputAutomationModuleData.get_nAME ()))))) in ();
+        let nameNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName ((InputAutomationModuleData.get_nAME ()))))) in ();
         ignore ((Obj.magic self#logUtil)#putF (("Number Of Module(s) Specified: " ^ java_string_of (Obj.repr (((Obj.magic (!nameNodeList))#getLength ())))), (Obj.magic self), "Contructor"));
         for index = 0 to ((Obj.magic (!nameNodeList))#getLength ()) - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nameNodeList))#item (index)))) in ();

@@ -38,7 +38,7 @@ open Allbinary_java [@@warning "-33"]
 let sET_REAL_ANIMATION : string = "setRealAnimation"
 let get_sET_REAL_ANIMATION () = sET_REAL_ANIMATION
 let () = java_register_static "LazyImageRotationAnimation.get_sET_REAL_ANIMATION" (fun _ -> Obj.repr (get_sET_REAL_ANIMATION ()))
-class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int), (scaleProperties_arg : ScaleProperties.scaleProperties), (animationInterfaceFactoryInterface_arg : BaseImageAnimationFactory.baseImageAnimationFactory), (animationBehavior : AnimationBehavior.animationBehavior)) =
+class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int), scaleProperties_arg, (animationInterfaceFactoryInterface_arg : BaseImageAnimationFactory.baseImageAnimationFactory), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
     inherit RotationAnimation.rotationAnimation ((AngleInfo.getInstance ((AngleFactory.getInstance ())#qUARTER_TOTAL_ANGLE)), (CircularIndexUtil.createInstance (4)), animationBehavior) as super
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -59,9 +59,9 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
     val mutable animation : IndexedAnimation.indexedAnimation = (Obj.magic 0)
     method animation = animation
     method set_animation value' = animation <- value'
-    val mutable scaleProperties : ScaleProperties.scaleProperties = (Obj.magic 0)
-    method scaleProperties = scaleProperties
-    method set_scaleProperties value' = scaleProperties <- value'
+    val mutable scaleProperties : Obj.t = Obj.repr 0
+    method scaleProperties : 'r. 'r = Obj.magic scaleProperties
+    method set_scaleProperties : 'v. 'v -> unit = fun value' -> scaleProperties <- Obj.repr value'
     
     
 
@@ -69,7 +69,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         begin
         (try
             let animation_arg : IndexedAnimation.indexedAnimation ref = ref ((animation :> IndexedAnimation.indexedAnimation)) in ();
-            ignore (animationInterfaceFactoryInterface#setInitialScale (scaleProperties));
+            ignore (animationInterfaceFactoryInterface#setInitialScale ((Obj.magic scaleProperties)));
             animation <- (Obj.magic (animationInterfaceFactoryInterface#getInstance (instanceId)));
             ignore (animation#setState (!animation_arg))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -315,7 +315,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         ();
         ();
         ();
-        scaleProperties <- ((ScaleProperties.get_instance ()) :> ScaleProperties.scaleProperties);
+        scaleProperties <- (Obj.repr (Obj.magic (java_call_static "ScaleProperties.get_instance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
         layoutIndex <- layoutIndex_arg;
@@ -323,7 +323,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         animationInterfaceFactoryInterface <- animationInterfaceFactoryInterface_arg;
         let imageCache : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ()))))) in ();
         ignore ((Obj.magic (!imageCache))#add ((Obj.magic self)));
-        scaleProperties <- scaleProperties_arg;
+        scaleProperties <- Obj.repr (scaleProperties_arg);
         nULL_INDEX_ANIMATION <- (Obj.magic ((NullRotationAnimationFactory.getFactoryInstance ())#getInstance (0)));
         (* Java nested class ActualRotationAnimation: move it to its own module *) ();
         animation <- ((new ActualRotationAnimation.actualRotationAnimation [("animationBehavior", Obj.repr (animationBehavior))] ((Obj.magic self))) :> IndexedAnimation.indexedAnimation)

@@ -84,7 +84,7 @@ class shippingMethodsFactory ((abeClientInformation : AbeClientInformationInterf
         let sep : string ref = ref ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) in ();
         ignore ((!stringBuffer)#append ((URLGLOBALS.getMainPath ())));
         ignore ((!stringBuffer)#append ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH));
-        ignore ((!stringBuffer)#append ((storeFrontInterface#getName ())));
+        ignore ((!stringBuffer)#append (((Obj.magic storeFrontInterface)#getName ())));
         ignore ((!stringBuffer)#append (!sep));
         ignore ((!stringBuffer)#append (!sHIPPINGMETHODSFILEPATHSTRING));
         let abPath : AbPath.abPath ref = ref (((Obj.magic (new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), sHIPPINGMETHODSFILENAME))) :> AbPath.abPath)) in ();

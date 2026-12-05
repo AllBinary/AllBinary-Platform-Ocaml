@@ -180,7 +180,7 @@ class basicWeblisketSession (pageContext_arg) =
         ();
         ();
         pageContext <- Obj.repr (pageContext_arg);
-        let request : Obj.t ref = ref ((Obj.repr (Obj.magic (pageContext_arg#getRequest ())))) in ();
+        let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic pageContext_arg)#getRequest ())))) in ();
         session <- Obj.repr (((Obj.magic (!request))#getSession (true)))
       end
   end [@@warning "-20"]

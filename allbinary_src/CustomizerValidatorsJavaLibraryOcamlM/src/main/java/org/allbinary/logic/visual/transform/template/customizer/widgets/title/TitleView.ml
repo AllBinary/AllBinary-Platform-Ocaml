@@ -100,7 +100,7 @@ class titleView () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_titleView_1_Node (jself : Obj.t) (node) : unit =
   let self : titleView = Obj.magic jself in
-        let titleTextNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#tEXT, (node#getChildNodes ()))))) in ();
+        let titleTextNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#tEXT, ((Obj.magic node)#getChildNodes ()))))) in ();
         let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!titleTextNode))#getChildNodes ()))))) in ();
         self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
         if ((StringValidationUtil.getInstance ())#isEmpty (self#title)) then begin
@@ -120,7 +120,7 @@ let jinit_titleView_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit
 let () = java_register_constructor "TitleView" (fun arguments -> Obj.repr (new titleView (Obj.obj arguments)))
 let new_titleView_1_Node (node) =
   let self = new titleView () in
-        let titleTextNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#tEXT, (node#getChildNodes ()))))) in ();
+        let titleTextNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TitleData.getInstance ())#tEXT, ((Obj.magic node)#getChildNodes ()))))) in ();
         let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!titleTextNode))#getChildNodes ()))))) in ();
         self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
         if ((StringValidationUtil.getInstance ())#isEmpty (self#title)) then begin

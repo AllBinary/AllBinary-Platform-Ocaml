@@ -54,40 +54,6 @@ and update () : bool =
         true
         end
 
-and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
-        let soundsFactoryInterface = Obj.repr soundsFactoryInterface in
-        begin
-        let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-        let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, "shutdown"));
-        if ((Obj.magic soundsFactoryInterface)#isInitialized ()) then begin
-            ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#stopAll ());
-            let soundInterfaceArray : Sound.sound array ref = ref (((Obj.magic soundsFactoryInterface)#getSoundInterfaceArray ())) in ();
-            let player : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-            let player2 : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
-            let androidMediaPlayerWrapper : AndroidMediaPlayerWrapper.androidMediaPlayerWrapper ref = ref (((Obj.magic 0) :> AndroidMediaPlayerWrapper.androidMediaPlayerWrapper)) in ();
-            for i = 0 to (Array.length (!soundInterfaceArray)) - 1 do
-                if (!soundInterfaceArray.(i) != (Obj.magic 0)) then begin
-                    player := Obj.repr ((!soundInterfaceArray.(i)#getPlayerP ()));
-                    if ((Obj.magic !player) != (Obj.magic 0)) then begin
-                        player2 := Obj.repr ((((Obj.magic (Obj.magic !player)))#getPlayerP ()));
-                        if (java_instanceof (Obj.repr (Obj.magic !player2)) "AndroidMediaPlayerWrapper") then begin
-                            androidMediaPlayerWrapper := (Obj.magic (Obj.magic !player2));
-                            ignore ((MediaPlayerUtil.getInstance ())#waitForMediaPlayer (((!androidMediaPlayerWrapper)#getMediaPlayer ())))
-                        end else begin
-                            raise (Failure (("Unknown Property Player: " ^ (java_get_class (Obj.repr (Obj.magic (!player)))))))
-                        end
-                    end
-                end
-            done;
-            ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#closeAll ());
-            ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ());
-            ignore ((Obj.magic soundsFactoryInterface)#setInitialized (false));
-            mostUsedTotal := 0
-        end;
-        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, "shutdown"))
-        end [@@warning "-20"]
-
 and createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
         try
         begin
@@ -114,7 +80,6 @@ and isInitialized () : bool =
 let () = java_register_static "AllBinaryMediaManager.isMuted" (fun arguments -> Obj.repr (isMuted (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.setMuted" (fun arguments -> Obj.repr (setMuted (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.update" (fun arguments -> Obj.repr (update (Obj.obj arguments)))
-let () = java_register_static "AllBinaryMediaManager.shutdown" (fun arguments -> Obj.repr (shutdown (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.createPlayer" (fun arguments -> Obj.repr (createPlayer (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.isInitialized" (fun arguments -> Obj.repr (isInitialized (Obj.obj arguments)))
 class allBinaryMediaManager () =
@@ -129,17 +94,51 @@ class allBinaryMediaManager () =
   end
 let () = java_register_constructor "AllBinaryMediaManager" (fun arguments -> Obj.repr (new allBinaryMediaManager (Obj.obj arguments)))
 
-let init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
+let rec init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         let soundsFactoryInterface = Obj.repr soundsFactoryInterface in
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, (!commonString)#iNIT));
         ignore (shutdown ((Obj.magic soundsFactoryInterface)));
-        ignore ((ProgressCanvasFactory.getInstance ())#addNormalPortion (50, "Media Manager"));
+        ignore ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#addNormalPortion (50, "Media Manager"));
         ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ());
-        ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#init ());
+        ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#init ());
         ignore ((Obj.magic (!logUtil))#putF ((!commonString)#eND, tHIS, (!commonString)#iNIT))
+        end [@@warning "-20"]
+
+and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
+        let soundsFactoryInterface = Obj.repr soundsFactoryInterface in
+        begin
+        let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+        let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, "shutdown"));
+        if ((Obj.magic soundsFactoryInterface)#isInitialized ()) then begin
+            ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#stopAll ());
+            let soundInterfaceArray : Sound.sound array ref = ref (((Obj.magic soundsFactoryInterface)#getSoundInterfaceArray ())) in ();
+            let player : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+            let player2 : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+            let androidMediaPlayerWrapper : AndroidMediaPlayerWrapper.androidMediaPlayerWrapper ref = ref (((Obj.magic 0) :> AndroidMediaPlayerWrapper.androidMediaPlayerWrapper)) in ();
+            for i = 0 to (Array.length (!soundInterfaceArray)) - 1 do
+                if (!soundInterfaceArray.(i) != (Obj.magic 0)) then begin
+                    player := Obj.repr ((!soundInterfaceArray.(i)#getPlayerP ()));
+                    if ((Obj.magic !player) != (Obj.magic 0)) then begin
+                        player2 := Obj.repr ((((Obj.magic (Obj.magic !player)))#getPlayerP ()));
+                        if (java_instanceof (Obj.repr (Obj.magic !player2)) "AndroidMediaPlayerWrapper") then begin
+                            androidMediaPlayerWrapper := (Obj.magic (Obj.magic !player2));
+                            ignore ((MediaPlayerUtil.getInstance ())#waitForMediaPlayer (((!androidMediaPlayerWrapper)#getMediaPlayer ())))
+                        end else begin
+                            raise (Failure (("Unknown Property Player: " ^ (java_get_class (Obj.repr (Obj.magic (!player)))))))
+                        end
+                    end
+                end
+            done;
+            ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#closeAll ());
+            ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ());
+            ignore ((Obj.magic soundsFactoryInterface)#setInitialized (false));
+            mostUsedTotal := 0
+        end;
+        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, "shutdown"))
         end [@@warning "-20"]
 
 and createPlayerFromInputStream : 'any1 'return. 'any1 * string -> 'return = fun (_stream, (_type_ : string)) ->
@@ -152,6 +151,7 @@ and playTone ((_frequency : int), (_time : int), (_volume : int)) : unit =
         raise (Obj.magic ((Obj.obj (java_new "MediaException" (Obj.repr ("No Tone Player"))))) : exn)
         end
 let () = java_register_static "AllBinaryMediaManager.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
+let () = java_register_static "AllBinaryMediaManager.shutdown" (fun arguments -> Obj.repr (shutdown (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.createPlayerFromInputStream" (fun arguments -> Obj.repr (createPlayerFromInputStream (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.playTone" (fun arguments -> Obj.repr (playTone (Obj.obj arguments)))
 

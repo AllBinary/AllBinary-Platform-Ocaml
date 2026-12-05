@@ -156,7 +156,7 @@ class staticPagesRequestHelper ((propertiesHashMap_arg : java_hash_map), pageCon
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         xslFile <- (Obj.magic (propertiesHashMap_arg#get ((TransformInfoData.getInstance ())#tEMPLATEFILENAME)));
         (self#getFormData ())
       end

@@ -95,8 +95,8 @@ class installerInfo () =
         (try
             let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
             if ((Obj.magic (!file))#isFile ()) then begin
-                let iFile : AbFileLocalInputStream.abFileLocalInputStream ref = ref (((new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic !file))) :> AbFileLocalInputStream.abFileLocalInputStream)) in ();
-                let iData : AbDataInputStream.abDataInputStream ref = ref (((new AbDataInputStream.abDataInputStream (!iFile)) :> AbDataInputStream.abDataInputStream)) in ();
+                let iFile : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic !file))))))) in ();
+                let iData : AbDataInputStream.abDataInputStream ref = ref (((new AbDataInputStream.abDataInputStream ((Obj.magic !iFile))) :> AbDataInputStream.abDataInputStream)) in ();
                 let decryptedUserName : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
                 let decryptedPassword : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((DatabaseEncoder.decode (((!iData)#readUTF ())))))))) in ();
                 (self#setUserName (((new WeakCrypt.weakCrypt (1))#decrypt (!decryptedUserName))));

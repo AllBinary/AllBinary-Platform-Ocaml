@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 
 class oscillateVelocityMovement ((speedBasicDecimal_arg : BasicDecimal.basicDecimal), (oscillateMin_arg : int), (oscillateMax_arg : int)) =
   object (self)
-    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (speedBasicDecimal_arg, ((new VelocityProperties.velocityProperties ((speedBasicDecimal_arg#getUnscaled ()), (speedBasicDecimal_arg#getUnscaled ()))) : VelocityProperties.velocityProperties :> BasicVelocityProperties.basicVelocityProperties)) as super
+    inherit BasicConstantVelocityMovement.basicConstantVelocityMovement (speedBasicDecimal_arg, ((new VelocityProperties.velocityProperties ((java_int32 (((Obj.magic speedBasicDecimal_arg)#getUnscaled ()))), (java_int32 (((Obj.magic speedBasicDecimal_arg)#getUnscaled ()))))) : VelocityProperties.velocityProperties :> BasicVelocityProperties.basicVelocityProperties)) as super
     val mutable oscillateMin : int = 0
     method oscillateMin = oscillateMin
     method set_oscillateMin value' = oscillateMin <- value'

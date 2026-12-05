@@ -114,7 +114,7 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
         storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
         ();
         ();
-        let request : Obj.t ref = ref ((Obj.repr (Obj.magic (pageContext#getRequest ())))) in ();
+        let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic pageContext)#getRequest ())))) in ();
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
         quoteRequest <- (QuoteRequest.new_quoteRequest_2 ((weblisketSession#getUserName ()), (Obj.magic !request)));
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();

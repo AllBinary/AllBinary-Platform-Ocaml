@@ -270,7 +270,7 @@ let jinit_keyboardActionScriptInput_1 (jself : Obj.t) (node) : unit =
   let self : keyboardActionScriptInput = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
-        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((KeyboardActionScriptInputData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((KeyboardActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionNode))#getChildNodes ()))) in ();
             let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();

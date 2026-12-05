@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 
 class raceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackInfo), (raceTrackData_arg : RaceTrackData.raceTrackData), (tiledLayerFactoryInterface : AllBinaryTiledLayerFactoryInterface.allBinaryTiledLayerFactoryInterface), (geographicMapCellPositionFactoryInterface_arg : GeographicMapCellPositionFactoryInterface.geographicMapCellPositionFactoryInterface), (geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory), (geographicMapCellTypeFactory_arg : GeographicMapCellTypeFactory.geographicMapCellTypeFactory), customMapGeneratorBaseFactory) =
   object (self)
-    inherit BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap (raceTrackInfo_arg, raceTrackData_arg, (tiledLayerFactoryInterface#getInstance (raceTrackInfo_arg, raceTrackData_arg)), ((new BasicGeographicMapFactory.basicGeographicMapFactory ())#getInstance (raceTrackInfo_arg, raceTrackData_arg, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface_arg, geographicMapCellTypeFactory_arg)), geographicMapCellPositionFactoryInterface_arg, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory_arg)
+    inherit BaseRaceTrackGeographicMap.baseRaceTrackGeographicMap (raceTrackInfo_arg, raceTrackData_arg, ((Obj.magic tiledLayerFactoryInterface)#getInstance (raceTrackInfo_arg, raceTrackData_arg)), ((new BasicGeographicMapFactory.basicGeographicMapFactory ())#getInstance (raceTrackInfo_arg, raceTrackData_arg, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface_arg, geographicMapCellTypeFactory_arg)), geographicMapCellPositionFactoryInterface_arg, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory_arg)
     val mutable customMapGenerator : CustomMapGeneratorBase.customMapGeneratorBase = (Obj.magic 0)
     method customMapGenerator = customMapGenerator
     method set_customMapGenerator value' = customMapGenerator <- value'
@@ -77,7 +77,7 @@ class raceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackInfo),
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        customMapGenerator <- (customMapGeneratorBaseFactory#create ((Obj.magic self)))
+        customMapGenerator <- ((Obj.magic customMapGeneratorBaseFactory)#create ((Obj.magic self)))
       end
   end
 let () = java_register_constructor "RaceTrackGeographicMap" (fun arguments -> Obj.repr (new raceTrackGeographicMap (Obj.obj arguments)))

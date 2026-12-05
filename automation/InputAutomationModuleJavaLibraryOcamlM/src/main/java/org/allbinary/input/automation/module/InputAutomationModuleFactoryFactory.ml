@@ -89,7 +89,7 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
         helpSetListenerInterface <- Obj.repr (helpSetListenerInterface_arg);
         defaultListModelHelper <- (new DefaultListModelHelper.defaultListModelHelper ());
         hashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
-        let collection : Obj.t ref = ref ((Obj.repr ((inputAutomationModuleConfigurations#getHashMap ())#values ()))) in ();
+        let collection : Obj.t ref = ref ((Obj.repr (((Obj.magic inputAutomationModuleConfigurations)#getHashMap ())#values ()))) in ();
         let iterator : Obj.t ref = ref ((Obj.repr ((Obj.magic (!collection))#iterator ()))) in ();
         let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
         while ((Obj.magic (!iterator))#hasNext ()) do

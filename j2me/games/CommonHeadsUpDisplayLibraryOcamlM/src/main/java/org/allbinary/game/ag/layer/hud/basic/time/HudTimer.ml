@@ -80,7 +80,7 @@ class hudTimer ((maxTime_arg : int)) =
                 hundrethsString <- mAX
             end
         end else if (!lastLowerTime <> hundredthTime) then begin
-            hundrethsString <- (primitiveLongUtil#getCharArray (hundredthTime));
+            hundrethsString <- (primitiveLongUtil#getCharArray ((java_int32 (hundredthTime))));
             totalDigits <- (primitiveLongUtil#getCurrentTotalDigits ())
         end
         end

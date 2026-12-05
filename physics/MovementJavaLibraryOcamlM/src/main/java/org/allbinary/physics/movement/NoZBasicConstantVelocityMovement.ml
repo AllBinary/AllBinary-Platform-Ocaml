@@ -53,8 +53,8 @@ class noZBasicConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecima
         let layer = Obj.repr layer in
         begin
         let scaleFactorValue : int ref = ref ((speedBasicDecimal#getScaledFactorValue ())) in ();
-        let xVector : int ref = ref ((((axisMathVectorUtil#calculateX (radius, angle)) / !scaleFactorValue))) in ();
-        let yVector : int ref = ref ((((axisMathVectorUtil#calculateY (radius, angle)) / !scaleFactorValue))) in ();
+        let xVector : int ref = ref ((java_int32 ((((axisMathVectorUtil#calculateX (radius, angle)) / !scaleFactorValue))))) in ();
+        let yVector : int ref = ref ((java_int32 ((((axisMathVectorUtil#calculateY (radius, angle)) / !scaleFactorValue))))) in ();
         ignore ((Obj.magic layer)#moveDXYZ (!xVector, !yVector, 0))
         end [@@warning "-7-20"]
     

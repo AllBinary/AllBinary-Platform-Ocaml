@@ -54,7 +54,7 @@ class drawVerticalStringUtil () =
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         charHeight <- ((Obj.magic (!font))#getHeight ());
         offsetY <- 0;
-        if (J2MEUtil.isHTML ()) then begin
+        if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             charHeight <- (charHeight + 1)
         end else if ((Obj.magic (!openGLFeatureUtil))#isAnyThreed ()) then begin
             charHeight <- (charHeight + 2);

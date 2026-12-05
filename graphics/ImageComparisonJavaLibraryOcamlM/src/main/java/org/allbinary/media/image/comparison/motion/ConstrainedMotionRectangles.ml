@@ -29,7 +29,7 @@ let get_nAME () = nAME
 let () = java_register_static "ConstrainedMotionRectangles.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
 class constrainedMotionRectangles ((motionRectangleConstraintsInterface_arg : MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface), (motionRectangles : MotionRectangles.motionRectangles)) =
   object (self)
-    inherit MotionRectangles.motionRectangles (nAME, (motionRectangles#getImageComparisonResult ()))
+    inherit MotionRectangles.motionRectangles (nAME, ((Obj.magic motionRectangles)#getImageComparisonResult ()))
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'

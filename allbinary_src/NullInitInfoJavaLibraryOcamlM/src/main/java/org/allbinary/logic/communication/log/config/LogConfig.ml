@@ -122,15 +122,15 @@ class logConfig (node) =
         ();
         ();
         if not jskip then begin ();
-        let enabledValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#eNABLE, (node#getChildNodes ()))))) in ();
+        let enabledValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#eNABLE, ((Obj.magic node)#getChildNodes ()))))) in ();
         let isEnabledString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !enabledValueNode)))) in ();
         isEnabled <- ((BooleanUtil.getInstance ())#getFromString (!isEnabledString));
         let logConfigData : LogConfigData.logConfigData ref = ref (((LogConfigData.getInstance ()) :> LogConfigData.logConfigData)) in ();
-        let nameValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#nAME, (node#getChildNodes ()))))) in ();
+        let nameValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#nAME, ((Obj.magic node)#getChildNodes ()))))) in ();
         name <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !nameValueNode)));
-        let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#dESCRIPTION, (node#getChildNodes ()))))) in ();
+        let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#dESCRIPTION, ((Obj.magic node)#getChildNodes ()))))) in ();
         description <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode)));
-        let fileValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#fILE, (node#getChildNodes ()))))) in ();
+        let fileValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!logConfigData)#fILE, ((Obj.magic node)#getChildNodes ()))))) in ();
         fileName <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !fileValueNode)))
         end
       end

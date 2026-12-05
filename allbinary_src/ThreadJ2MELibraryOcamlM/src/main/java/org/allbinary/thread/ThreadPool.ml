@@ -44,9 +44,9 @@ class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg
     val mutable threadPoolStrings : ThreadPoolStrings.threadPoolStrings = (Obj.magic 0)
     method threadPoolStrings = threadPoolStrings
     method set_threadPoolStrings value' = threadPoolStrings <- value'
-    val mutable threadObjectUtil : ThreadObjectUtil.threadObjectUtil = (Obj.magic 0)
-    method threadObjectUtil = threadObjectUtil
-    method set_threadObjectUtil value' = threadObjectUtil <- value'
+    val mutable threadObjectUtil : Obj.t = Obj.repr 0
+    method threadObjectUtil : 'r. 'r = Obj.magic threadObjectUtil
+    method set_threadObjectUtil : 'v. 'v -> unit = fun value' -> threadObjectUtil <- Obj.repr value'
     val mutable poolName : string = ""
     method poolName = poolName
     method set_poolName value' = poolName <- value'
@@ -102,7 +102,7 @@ class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg
             if ((Obj.magic task) != (Obj.magic 0)) then begin
                 let size : int ref = ref ((taskQueue#size ())) in ();
                 let runnable : PriorityRunnable.priorityRunnable ref = ref (((Obj.magic 0) :> PriorityRunnable.priorityRunnable)) in ();
-                let lowerPriorityRunnable : PriorityRunnable.priorityRunnable ref = ref ((threadObjectUtil#nULL_PRIORITY_RUNNABLE :> PriorityRunnable.priorityRunnable)) in ();
+                let lowerPriorityRunnable : PriorityRunnable.priorityRunnable ref = ref (((Obj.magic threadObjectUtil)#nULL_PRIORITY_RUNNABLE :> PriorityRunnable.priorityRunnable)) in ();
                 (try for index = 0 to !size - 1 do
                     runnable := (Obj.magic (taskQueue#get (index)));
                     if (((!runnable)#getPriority ()) > ((Obj.magic task)#getPriority ())) then begin
@@ -110,7 +110,7 @@ class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg
                         raise Java_break
                     end
                 done with Java_break -> ());
-                if ((Obj.repr !lowerPriorityRunnable) == (Obj.repr threadObjectUtil#nULL_PRIORITY_RUNNABLE)) then begin
+                if ((Obj.repr !lowerPriorityRunnable) == (Obj.repr (Obj.magic threadObjectUtil)#nULL_PRIORITY_RUNNABLE)) then begin
                     ignore (taskQueue#add ((Obj.magic task)))
                 end else begin
                     let index : int ref = ref ((taskQueue#indexOf (!lowerPriorityRunnable))) in ();
@@ -239,7 +239,7 @@ class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         nULL_RUNNABLE <- ((NullRunnable.getInstance ()) :> NullRunnable.nullRunnable);
         threadPoolStrings <- ((ThreadPoolStrings.getInstance ()) :> ThreadPoolStrings.threadPoolStrings);
-        threadObjectUtil <- ((ThreadObjectUtil.getInstance ()) :> ThreadObjectUtil.threadObjectUtil);
+        threadObjectUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))));
         ();
         ();
         isAlive <- false;

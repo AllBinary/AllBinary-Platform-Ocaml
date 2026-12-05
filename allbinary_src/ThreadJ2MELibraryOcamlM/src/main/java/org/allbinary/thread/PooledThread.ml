@@ -24,16 +24,16 @@ open Allbinary_java [@@warning "-33"]
 
 class pooledThread (threadPool_arg) =
   object (self)
-    inherit java_thread (Obj.magic ((threadPool_arg#createName ())))
+    inherit java_thread (Obj.magic (((Obj.magic threadPool_arg)#createName ())))
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
     method commonStrings = commonStrings
     method set_commonStrings value' = commonStrings <- value'
-    val mutable threadObjectUtil : ThreadObjectUtil.threadObjectUtil = (Obj.magic 0)
-    method threadObjectUtil = threadObjectUtil
-    method set_threadObjectUtil value' = threadObjectUtil <- value'
+    val mutable threadObjectUtil : Obj.t = Obj.repr 0
+    method threadObjectUtil : 'r. 'r = Obj.magic threadObjectUtil
+    method set_threadObjectUtil : 'v. 'v -> unit = fun value' -> threadObjectUtil <- Obj.repr value'
     val mutable threadPool : Obj.t = Obj.repr 0
     method threadPool : 'r. 'r = Obj.magic threadPool
     method set_threadPool : 'v. 'v -> unit = fun value' -> threadPool <- Obj.repr value'
@@ -47,7 +47,7 @@ class pooledThread (threadPool_arg) =
         begin
         ignore ((Obj.magic threadPool)#threadStarted ());
         (try while true do
-            let task2 : java_runnable ref = ref ((threadObjectUtil#nULL_PRIORITY_RUNNABLE :> java_runnable)) in ();
+            let task2 : java_runnable ref = ref (((Obj.magic threadObjectUtil)#nULL_PRIORITY_RUNNABLE :> java_runnable)) in ();
             (try
                 task2 := ((Obj.magic threadPool)#getTask ());
                 ignore ((Obj.magic threadPool)#set_runningTask (true));
@@ -57,7 +57,7 @@ class pooledThread (threadPool_arg) =
                 ignore ((Obj.magic (!logUtil_arg))#putF (iNTERRUPT_EXCEPTION, (Obj.magic self), commonStrings#rUN));
                 raise Java_break
             end);
-            if ((Obj.repr !task2) == (Obj.repr threadObjectUtil#nULL_PRIORITY_RUNNABLE)) then begin
+            if ((Obj.repr !task2) == (Obj.repr (Obj.magic threadObjectUtil)#nULL_PRIORITY_RUNNABLE)) then begin
                 raise Java_break
             end;
             (try
@@ -76,7 +76,7 @@ class pooledThread (threadPool_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        threadObjectUtil <- ((ThreadObjectUtil.getInstance ()) :> ThreadObjectUtil.threadObjectUtil);
+        threadObjectUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))));
         ();
         iNTERRUPT_EXCEPTION <- "Exit InterruptedException";
         ();

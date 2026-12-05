@@ -148,22 +148,22 @@ class abeClientLicense (hashtable_arg) =
         ();
         hashtable <- Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
         let abeClientInformationData : AbeClientInformationData.abeClientInformationData ref = ref (((AbeClientInformationData.getInstance ()) :> AbeClientInformationData.abeClientInformationData)) in ();
-        let keyValue : Obj.t ref = ref ((Obj.repr (hashtable_arg#get ((!abeClientInformationData)#kEY)))) in ();
+        let keyValue : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable_arg)#get ((!abeClientInformationData)#kEY)))) in ();
         if (!keyValue != (Obj.magic 0)) then begin
             if (java_instanceof (Obj.repr !keyValue) "String") then begin
                 ignore ((Obj.magic hashtable)#put ((!abeClientInformationData)#kEY, !keyValue))
             end
         end;
-        id <- (Obj.magic (hashtable_arg#get ((!abeClientInformationData)#lICENSEID)));
-        let vector : BasicArrayList.basicArrayList ref = ref (((Obj.magic (hashtable_arg#get ((!abeClientInformationData)#lICENSESERVERS))) :> BasicArrayList.basicArrayList)) in ();
+        id <- (Obj.magic ((Obj.magic hashtable_arg)#get ((!abeClientInformationData)#lICENSEID)));
+        let vector : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((Obj.magic hashtable_arg)#get ((!abeClientInformationData)#lICENSESERVERS))) :> BasicArrayList.basicArrayList)) in ();
         servers <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
             ignore (servers#add (((!vector)#get (index))))
         done;
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        (self#setSpecial (((!stringUtil)#getNonNull ((Obj.magic (hashtable_arg#get ((!abeClientInformationData)#sPECIAL)))))));
-        let licenseTypeString : string ref = ref (((!stringUtil)#getNonNull ((Obj.magic (hashtable_arg#get ((!abeClientInformationData)#lICENSE_TYPE)))))) in ();
+        (self#setSpecial (((!stringUtil)#getNonNull ((Obj.magic ((Obj.magic hashtable_arg)#get ((!abeClientInformationData)#sPECIAL)))))));
+        let licenseTypeString : string ref = ref (((!stringUtil)#getNonNull ((Obj.magic ((Obj.magic hashtable_arg)#get ((!abeClientInformationData)#lICENSE_TYPE)))))) in ();
         licenseType <- ((LicenseTypeFactory.getInstance ())#getInstance (!licenseTypeString))
       end
   end [@@warning "-20"]

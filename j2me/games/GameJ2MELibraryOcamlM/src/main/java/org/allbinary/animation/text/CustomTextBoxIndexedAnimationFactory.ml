@@ -34,9 +34,9 @@ class customTextBoxIndexedAnimationFactory ((fontSize : int), (maxLength_arg : i
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
-    val mutable scaleProperties : ScaleProperties.scaleProperties = (Obj.magic 0)
-    method scaleProperties = scaleProperties
-    method set_scaleProperties value' = scaleProperties <- value'
+    val mutable scaleProperties : Obj.t = Obj.repr 0
+    method scaleProperties : 'r. 'r = Obj.magic scaleProperties
+    method set_scaleProperties : 'v. 'v -> unit = fun value' -> scaleProperties <- Obj.repr value'
     val mutable maxLength : int = 0
     method maxLength = maxLength
     method set_maxLength value' = maxLength <- value'
@@ -47,7 +47,7 @@ class customTextBoxIndexedAnimationFactory ((fontSize : int), (maxLength_arg : i
         begin
         let abToGBUtil : ABToGBUtil.aBToGBUtil ref = ref (((ABToGBUtil.getInstance ()) :> ABToGBUtil.aBToGBUtil)) in ();
         let abCanvas : AllBinaryGameCanvas.allBinaryGameCanvas ref = ref (((Obj.magic (!abToGBUtil)#abCanvas) :> AllBinaryGameCanvas.allBinaryGameCanvas)) in ();
-        let font : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Font.getFont" (Obj.repr ((Obj.magic (java_call_static "Font.get_fACE_SYSTEM" (Obj.repr ()))), (Obj.magic (java_call_static "Font.get_sTYLE_PLAIN" (Obj.repr ()))), scaleProperties#scaleHeight)))))) in ();
+        let font : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Font.getFont" (Obj.repr ((Obj.magic (java_call_static "Font.get_fACE_SYSTEM" (Obj.repr ()))), (Obj.magic (java_call_static "Font.get_sTYLE_PLAIN" (Obj.repr ()))), (Obj.magic scaleProperties)#scaleHeight)))))) in ();
         let customTextBox : CustomTextBox.customTextBox ref = ref (((new CustomTextBox2.customTextBox2 (((!abCanvas)#getCustomCommandListener ()), (StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING, maxLength, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ()))), (Obj.magic !font), (((!abCanvas)#getLayerManager ())#getBackgroundBasicColor ()), (((!abCanvas)#getLayerManager ())#getForegroundBasicColor ()))) :> CustomTextBox.customTextBox)) in ();
         (Obj.magic ((new CustomTextBoxIndexedAnimation.customTextBoxIndexedAnimation (!customTextBox))))
         end
@@ -56,10 +56,10 @@ class customTextBoxIndexedAnimationFactory ((fontSize : int), (maxLength_arg : i
     method setInitialScale : 'any1. 'any1 -> unit = fun (scaleProperties_arg) ->
         let scaleProperties_arg = Obj.repr scaleProperties_arg in
         begin
-        let fontSize : int ref = ref (scaleProperties#scaleHeight) in ();
-        scaleProperties <- (Obj.magic scaleProperties_arg);
-        if (scaleProperties#scaleHeight < 6) then begin
-            scaleProperties#set_scaleHeight (!fontSize)
+        let fontSize : int ref = ref ((Obj.magic scaleProperties)#scaleHeight) in ();
+        scaleProperties <- Obj.repr ((Obj.magic scaleProperties_arg));
+        if ((Obj.magic scaleProperties)#scaleHeight < 6) then begin
+            ignore ((Obj.magic scaleProperties)#set_scaleHeight (!fontSize))
         end
         end [@@warning "-20"]
 
@@ -69,8 +69,8 @@ class customTextBoxIndexedAnimationFactory ((fontSize : int), (maxLength_arg : i
         ();
         ();
         ();
-        scaleProperties <- (new ScaleProperties.scaleProperties ());
-        scaleProperties#set_scaleHeight (fontSize);
+        scaleProperties <- Obj.repr ((Obj.obj (java_new "ScaleProperties" (Obj.repr ()))));
+        ignore ((Obj.magic scaleProperties)#set_scaleHeight (fontSize));
         maxLength <- maxLength_arg
       end
   end [@@warning "-20"]

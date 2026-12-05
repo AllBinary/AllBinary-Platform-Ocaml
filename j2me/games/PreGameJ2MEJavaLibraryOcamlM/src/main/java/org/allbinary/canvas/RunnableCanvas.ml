@@ -67,9 +67,9 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
     val mutable commonLabels : CommonLabels.commonLabels = (Obj.magic 0)
     method commonLabels = commonLabels
     method set_commonLabels value' = commonLabels <- value'
-    val mutable threadObjectUtil : ThreadObjectUtil.threadObjectUtil = (Obj.magic 0)
-    method threadObjectUtil = threadObjectUtil
-    method set_threadObjectUtil value' = threadObjectUtil <- value'
+    val mutable threadObjectUtil : Obj.t = Obj.repr 0
+    method threadObjectUtil : 'r. 'r = Obj.magic threadObjectUtil
+    method set_threadObjectUtil : 'v. 'v -> unit = fun value' -> threadObjectUtil <- Obj.repr value'
     val mutable sET_RUNNING : string = ""
     method sET_RUNNING = sET_RUNNING
     method set_sET_RUNNING value' = sET_RUNNING <- value'
@@ -131,9 +131,9 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
         begin
         running <- running_arg;
         if (not running) then begin
-            thread <- (NullThread.get_nULL_THREAD ());
+            thread <- (Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ())));
             begin (* synchronized *)
-                ignore (threadObjectUtil#notifyObject ((Obj.magic self)))
+                ignore ((Obj.magic threadObjectUtil)#notifyObject ((Obj.magic self)))
             end
         end;
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (iS_RUNNING))#appendboolean (running)))), (Obj.magic self), sET_RUNNING))
@@ -208,7 +208,7 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
         begin
         notified <- true;
         begin (* synchronized *)
-            ignore (threadObjectUtil#notifyObject ((Obj.magic self)))
+            ignore ((Obj.magic threadObjectUtil)#notifyObject ((Obj.magic self)))
         end;
         ignore (self#repaint ())
         end [@@warning "-7"]
@@ -218,9 +218,9 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
         begin
         if (not notified) then begin
             if (wait > 0) then begin
-                ignore (threadObjectUtil#waitObjectFor ((Obj.magic self), wait))
+                ignore ((Obj.magic threadObjectUtil)#waitObjectFor ((Obj.magic self), wait))
             end else begin
-                ignore (threadObjectUtil#waitObject ((Obj.magic self)))
+                ignore ((Obj.magic threadObjectUtil)#waitObject ((Obj.magic self)))
             end
         end
         end [@@warning "-7"]
@@ -304,13 +304,13 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
         stdUtil <- (Obj.repr (Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ()))));
         systemWrapper <- ((ABSystemWrapper.getInstance ()) :> ABSystemWrapper.aBSystemWrapper);
         tsUtil <- (Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))));
-        thread <- ((NullThread.get_nULL_THREAD ()) :> java_thread);
-        currentThread <- ((NullThread.get_nULL_THREAD ()) :> java_thread);
+        thread <- ((Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ()))) :> java_thread);
+        currentThread <- ((Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ()))) :> java_thread);
         running <- false;
         loopTimeHelper <- ((new TimeDelayHelper.timeDelayHelper ((NullWaitGameRunnable.getInstance ())#wAIT)) :> TimeDelayHelper.timeDelayHelper);
         runnableCanvasRefreshHelper <- ((Processor.getInstance ()) :> Processor.processor);
         commonLabels <- ((CommonLabels.getInstance ()) :> CommonLabels.commonLabels);
-        threadObjectUtil <- ((ThreadObjectUtil.getInstance ()) :> ThreadObjectUtil.threadObjectUtil);
+        threadObjectUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))));
         sET_RUNNING <- "setRunning";
         iS_RUNNING <- "isRunning";
         tHREAD <- "Thread: ";

@@ -38,7 +38,7 @@ let get_tYPE () = tYPE
 let () = java_register_static "AllBinaryLayer.get_tYPE" (fun _ -> Obj.repr (get_tYPE ()))
 class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
-    inherit Layer.layer ((rectangle#getWidth ()), (rectangle#getHeight ())) as super
+    inherit Layer.layer (((Obj.magic rectangle)#getWidth ()), ((Obj.magic rectangle)#getHeight ())) as super
     val mutable viewPositionEvent : ViewPositionEvent.viewPositionEvent = (Obj.magic 0)
     method viewPositionEvent = viewPositionEvent
     method set_viewPositionEvent value' = viewPositionEvent <- value'
@@ -292,7 +292,7 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
         let localName : string ref = ref ("") in ();
         localName := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (name_arg))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))));
         name <- !localName;
-        let point : GPoint.gPoint ref = ref (((rectangle#getPoint ()) :> GPoint.gPoint)) in ();
+        let point : GPoint.gPoint ref = ref ((((Obj.magic rectangle)#getPoint ()) :> GPoint.gPoint)) in ();
         (self#setPosition (((!point)#getX ()), ((!point)#getY ()), ((!point)#getZ ())));
         (self#setHalfWidth ((((self#getWidth ()) asr 1))));
         (self#setHalfHeight ((((self#getHeight ()) asr 1))));

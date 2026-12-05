@@ -104,7 +104,7 @@ class customTextBox (cmdListener, (label : string), (text : string), (maxSize : 
         ignore ((Obj.magic graphics)#setColor ((self#backgroundColor)));
         ignore ((Obj.magic graphics)#fillRect (0, 0, ((self#displayInfo)#getLastWidth ()), ((self#displayInfo)#getLastHeight ())));
         ignore ((Obj.magic graphics)#setColor ((self#foregroundColor)));
-        if (not (J2MEUtil.isJ2ME ())) then begin
+        if (not (Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ())))) then begin
             ignore ((Obj.magic graphics)#drawString ((self#getTitle ()), 8, 1, 0))
         end;
         (self#paintXY ((Obj.magic graphics), 8, ((((Obj.magic graphics)#getFont ())#getHeight ()) + 2)));

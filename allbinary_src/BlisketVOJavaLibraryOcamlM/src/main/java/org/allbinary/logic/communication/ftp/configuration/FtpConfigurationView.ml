@@ -70,7 +70,7 @@ class ftpConfigurationView () =
 let jinit_ftpConfigurationView_1_Node (jself : Obj.t) (node) : unit =
   let self : ftpConfigurationView = Obj.magic jself in
         (self#setFtpConfigurationInterface ((Obj.magic (new FtpConfiguration.ftpConfiguration ()))));
-        let chileNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let chileNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let server : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_sERVER ()), (Obj.magic !chileNodeList)))) in ();
         ignore ((self#getFtpConfigurationInterface ())#setServer (!server));
         let userName : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_uSERNAME ()), (Obj.magic !chileNodeList)))) in ();
@@ -88,7 +88,7 @@ let () = java_register_constructor "FtpConfigurationView" (fun arguments -> Obj.
 let new_ftpConfigurationView_1_Node (node) =
   let self = new ftpConfigurationView () in
         (self#setFtpConfigurationInterface ((Obj.magic (new FtpConfiguration.ftpConfiguration ()))));
-        let chileNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let chileNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let server : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_sERVER ()), (Obj.magic !chileNodeList)))) in ();
         ignore ((self#getFtpConfigurationInterface ())#setServer (!server));
         let userName : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((FtpConfigurationData.get_uSERNAME ()), (Obj.magic !chileNodeList)))) in ();

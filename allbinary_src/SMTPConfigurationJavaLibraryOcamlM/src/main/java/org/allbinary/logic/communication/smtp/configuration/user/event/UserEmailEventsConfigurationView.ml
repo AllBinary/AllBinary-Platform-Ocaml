@@ -89,7 +89,7 @@ class userEmailEventsConfigurationView () =
 let jinit_userEmailEventsConfigurationView_1_Node (jself : Obj.t) (node) : unit =
   let self : userEmailEventsConfigurationView = Obj.magic jself in
         self#set_userEmailEventsConfigurationInterface ((Obj.magic (new UserEmailEventsConfiguration.userEmailEventsConfiguration ())));
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let emailEventConfigurationNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodesNoThrow ((UserEmailEventConfigurationData.get_nAME ()), (Obj.magic !childNodeList))) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref (((!emailEventConfigurationNodeVector)#size ())) in ();
         for index = 0 to !size - 1 do
@@ -106,7 +106,7 @@ let () = java_register_constructor "UserEmailEventsConfigurationView" (fun argum
 let new_userEmailEventsConfigurationView_1_Node (node) =
   let self = new userEmailEventsConfigurationView () in
         self#set_userEmailEventsConfigurationInterface ((Obj.magic (new UserEmailEventsConfiguration.userEmailEventsConfiguration ())));
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let emailEventConfigurationNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodesNoThrow ((UserEmailEventConfigurationData.get_nAME ()), (Obj.magic !childNodeList))) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref (((!emailEventConfigurationNodeVector)#size ())) in ();
         for index = 0 to !size - 1 do

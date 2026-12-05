@@ -108,7 +108,7 @@ class newTitleBodyValidationView ((transformInfoInterface_arg : TransformInfoInt
         ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface_arg#getName ())), (Obj.magic self), "NewTitleBodyValidationView()"))
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), "NewTitleBodyValidationView()"))
         end;
         (self#set_titleBody) (Obj.magic ((new TitleBodyValidation.titleBodyValidation ())))
       end

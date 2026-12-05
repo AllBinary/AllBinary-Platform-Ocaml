@@ -32,9 +32,9 @@ class lazyImageRotationAnimationFactory ((layoutIndex_arg : int), (_associatedLa
     val mutable animationInterfaceFactoryInterface : BaseImageAnimationFactory.baseImageAnimationFactory = (Obj.magic 0)
     method animationInterfaceFactoryInterface = animationInterfaceFactoryInterface
     method set_animationInterfaceFactoryInterface value' = animationInterfaceFactoryInterface <- value'
-    val mutable scaleProperties : ScaleProperties.scaleProperties = (Obj.magic 0)
-    method scaleProperties = scaleProperties
-    method set_scaleProperties value' = scaleProperties <- value'
+    val mutable scaleProperties : Obj.t = Obj.repr 0
+    method scaleProperties : 'r. 'r = Obj.magic scaleProperties
+    method set_scaleProperties : 'v. 'v -> unit = fun value' -> scaleProperties <- Obj.repr value'
     
     
 
@@ -42,10 +42,10 @@ class lazyImageRotationAnimationFactory ((layoutIndex_arg : int), (_associatedLa
         try
         begin
         if ((animationInterfaceFactoryInterface#getImage ())#isReady ()) then begin
-            ignore (animationInterfaceFactoryInterface#setInitialScale (scaleProperties));
+            ignore (animationInterfaceFactoryInterface#setInitialScale ((Obj.magic scaleProperties)));
             raise (Java_return (Obj.repr ((animationInterfaceFactoryInterface#getInstance (instanceId)))))
         end else begin
-            raise (Java_return (Obj.repr ((new LazyImageRotationAnimation.lazyImageRotationAnimation (layoutIndex, instanceId, scaleProperties, animationInterfaceFactoryInterface, (animationInterfaceFactoryInterface#animationBehaviorFactory#getOrCreateInstance ()))))))
+            raise (Java_return (Obj.repr ((new LazyImageRotationAnimation.lazyImageRotationAnimation (layoutIndex, instanceId, (Obj.magic scaleProperties), animationInterfaceFactoryInterface, (animationInterfaceFactoryInterface#animationBehaviorFactory#getOrCreateInstance ()))))))
         end
         end
         with Java_return value -> Obj.obj value
@@ -54,14 +54,14 @@ class lazyImageRotationAnimationFactory ((layoutIndex_arg : int), (_associatedLa
     method setInitialScale : 'any1. 'any1 -> unit = fun (scaleProperties_arg) ->
         let scaleProperties_arg = Obj.repr scaleProperties_arg in
         begin
-        scaleProperties <- (Obj.magic scaleProperties_arg)
+        scaleProperties <- Obj.repr ((Obj.magic scaleProperties_arg))
         end [@@warning "-20"]
 
     initializer
       begin
         ();
         ();
-        scaleProperties <- ((ScaleProperties.get_instance ()) :> ScaleProperties.scaleProperties);
+        scaleProperties <- (Obj.repr (Obj.magic (java_call_static "ScaleProperties.get_instance" (Obj.repr ()))));
         ();
         layoutIndex <- layoutIndex_arg;
         animationInterfaceFactoryInterface <- animationInterfaceFactoryInterface_arg;
@@ -70,7 +70,7 @@ class lazyImageRotationAnimationFactory ((layoutIndex_arg : int), (_associatedLa
             ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", (Obj.magic self)))
         end
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "LazyImageRotationAnimationFactory" (fun arguments -> Obj.repr (new lazyImageRotationAnimationFactory (Obj.obj arguments)))
 
 

@@ -100,7 +100,7 @@ class commandFormInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArr
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (Obj.magic (!command)))), (Obj.magic self), pROCESS_COMMAND));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let openGLFeatureFactory : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
-        if (((SWTUtil.get_isSWT ()) && ((!features)#isFeature ((!openGLFeatureFactory)#oPENGL))) && ((Obj.repr (Obj.magic !command)) != (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_COMMAND))) then begin
+        if (((Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))) && ((!features)#isFeature ((!openGLFeatureFactory)#oPENGL))) && ((Obj.repr (Obj.magic !command)) != (Obj.repr (GameCommandsFactory.getInstance ())#eXIT_COMMAND))) then begin
             ignore ((Obj.obj (java_new "CommandRunnable" (Obj.repr ((Obj.magic self), (Obj.magic !command)))))#run ())
         end else begin
             ignore ((PrimaryThreadPool.getInstance ())#runTask ((Obj.obj (java_new "CommandRunnable" (Obj.repr ((Obj.magic self), (Obj.magic !command)))))))

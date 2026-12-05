@@ -31,7 +31,7 @@ open Allbinary_java [@@warning "-33"]
 
 class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo_arg : AngleInfo.angleInfo), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((360 / ((angleInfo_arg#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior) as super
+    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((360 / (((Obj.magic angleInfo_arg)#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior) as super
     val mutable imageModifierUtil : Obj.t = Obj.repr 0
     method imageModifierUtil : 'r. 'r = Obj.magic imageModifierUtil
     method set_imageModifierUtil : 'v. 'v -> unit = fun value' -> imageModifierUtil <- Obj.repr value'

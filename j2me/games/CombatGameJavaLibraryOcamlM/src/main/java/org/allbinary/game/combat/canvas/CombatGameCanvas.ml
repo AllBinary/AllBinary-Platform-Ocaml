@@ -47,7 +47,7 @@ class combatGameCanvas (cmdListener, (gameLayerManager_arg : AllBinaryGameLayerM
     method combatGameCanvas_init () : unit =
         begin
         ignore ((DestroyEventCircularStaticPool.getInstance ())#init ((Obj.magic self)));
-        ignore ((ProgressCanvasFactory.getInstance ())#addNormalPortion (50, "Destroy Events"))
+        ignore ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#addNormalPortion (50, "Destroy Events"))
         end [@@warning "-7"]
     
 
@@ -62,7 +62,7 @@ class combatGameCanvas (cmdListener, (gameLayerManager_arg : AllBinaryGameLayerM
     method initConfigurablePortion ((portion : int)) : unit =
         begin
         ignore (DestroyedLayerProcessor.init ());
-        ignore ((ProgressCanvasFactory.getInstance ())#addNormalPortion (portion, "Basic Processors"));
+        ignore ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#addNormalPortion (portion, "Basic Processors"));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let gameFeatureFactory : GameFeatureFactory.gameFeatureFactory ref = ref (((GameFeatureFactory.getInstance ()) :> GameFeatureFactory.gameFeatureFactory)) in ();
         if (((!features)#isFeature ((!gameFeatureFactory)#dROPPED_ITEMS)) && ((!features)#isFeature ((!gameFeatureFactory)#dROPPED_ITEMS_FROM_DEATH))) then begin

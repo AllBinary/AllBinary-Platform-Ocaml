@@ -214,7 +214,7 @@ class paymentHelper ((hashMap : java_hash_map), pageContext) =
         value <- "";
         ();
         ();
-        request <- Obj.repr ((Obj.magic (pageContext#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
         portion <- (new Portion.portion (hashMap));
         (self#getFormData ())

@@ -31,9 +31,9 @@ class pathUtil () =
     val mutable abPathData : Obj.t = Obj.repr 0
     method abPathData : 'r. 'r = Obj.magic abPathData
     method set_abPathData : 'v. 'v -> unit = fun value' -> abPathData <- Obj.repr value'
-    val mutable filePathData : FilePathData.filePathData = (Obj.magic 0)
-    method filePathData = filePathData
-    method set_filePathData value' = filePathData <- value'
+    val mutable filePathData : Obj.t = Obj.repr 0
+    method filePathData : 'r. 'r = Obj.magic filePathData
+    method set_filePathData : 'v. 'v -> unit = fun value' -> filePathData <- Obj.repr value'
     
     
 
@@ -158,7 +158,7 @@ class pathUtil () =
         begin
         let endIndex : int ref = ref ((java_string_last_index_of path (Obj.repr ((Obj.magic abPathData)#sEPARATOR)))) in ();
         if (!endIndex < 0) then begin
-            endIndex := (java_string_last_index_of path (Obj.repr (filePathData#sEPARATORCHAR)))
+            endIndex := (java_string_last_index_of path (Obj.repr ((Obj.magic filePathData)#sEPARATORCHAR)))
         end;
         if (!endIndex < 0) then begin
             raise (Java_return (Obj.repr ((Obj.magic (java_call_static "AbPath.createAbPath" (Obj.repr ()))))))
@@ -175,7 +175,7 @@ class pathUtil () =
     initializer
       begin
         abPathData <- (Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))));
-        filePathData <- ((FilePathData.getInstance ()) :> FilePathData.filePathData);
+        filePathData <- (Obj.repr (Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ()))));
         ();
         ()
       end

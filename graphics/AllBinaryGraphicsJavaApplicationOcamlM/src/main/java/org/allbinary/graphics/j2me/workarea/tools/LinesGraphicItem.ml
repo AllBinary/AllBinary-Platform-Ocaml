@@ -456,7 +456,7 @@ class linesGraphicItem () =
         fulcrumPoint <- ((Obj.magic 0) :> GPoint.gPoint);
         active <- false;
         theta <- 0.;
-        color <- (Obj.repr (new Color.color ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE)))));
+        color <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE)))))));
         ();
         ();
         points <- Obj.repr ((new Points.points ()));
@@ -474,7 +474,7 @@ let jinit_linesGraphicItem_1 (jself : Obj.t) (linesNode) : unit =
         self#set_points ((new Points.points ()));
         (self#init ());
         self#set_active (false);
-        let lineNodes : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getWithoutTextNodes ((linesNode#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+        let lineNodes : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getWithoutTextNodes (((Obj.magic linesNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
         let numberOfLines : int ref = ref (((!lineNodes)#size ())) in ();
         for index = 0 to !numberOfLines - 1 do
             let lineNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!lineNodes)#get (index))))) in ();
@@ -496,7 +496,7 @@ let rec new_linesGraphicItem_1 (linesNode) =
         self#set_points ((new Points.points ()));
         (self#init ());
         self#set_active (false);
-        let lineNodes : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getWithoutTextNodes ((linesNode#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+        let lineNodes : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getWithoutTextNodes (((Obj.magic linesNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
         let numberOfLines : int ref = ref (((!lineNodes)#size ())) in ();
         for index = 0 to !numberOfLines - 1 do
             let lineNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!lineNodes)#get (index))))) in ();

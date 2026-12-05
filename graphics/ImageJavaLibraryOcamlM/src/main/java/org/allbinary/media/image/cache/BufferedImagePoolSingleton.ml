@@ -56,7 +56,7 @@ let () =
         let instance : string ref = ref ("BufferedImagePoolSingleton") in ();
         (try
             ignore ((Obj.magic (!logUtil))#putF ((!commonStrings)#sTART, !instance, !sTATIC_BLOCK));
-            poolInterface := (PoolInterfaceFactory.getInstance ((new BufferedImageCacheableFactory.bufferedImageCacheableFactory ()), (Obj.magic (java_call_static "PoolTypeFactory.getInstance" (Obj.repr ())))#vECTOR_POOL, (CachePolicyFactory.getInstance ())#mAX_TIME_THOUSAND_MAX));
+            poolInterface := (Obj.magic (java_call_static "PoolInterfaceFactory.getInstance" (Obj.repr ((new BufferedImageCacheableFactory.bufferedImageCacheableFactory ()), (Obj.magic (java_call_static "PoolTypeFactory.getInstance" (Obj.repr ())))#vECTOR_POOL, (CachePolicyFactory.getInstance ())#mAX_TIME_THOUSAND_MAX))));
             ignore ((Obj.magic (!logUtil))#putF ((!commonStrings)#eND, !instance, !sTATIC_BLOCK))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, !instance, !sTATIC_BLOCK, e))

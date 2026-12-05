@@ -130,8 +130,8 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
         id <- "";
         searchRequest <- ((Obj.magic 0) :> SearchRequest.searchRequest);
         ();
-        response <- Obj.repr ((Obj.magic (pageContext#getResponse ())));
-        request <- Obj.repr ((Obj.magic (pageContext#getRequest ())));
+        response <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getResponse ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (propertiesHashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         let xslFile : string ref = ref ((Obj.magic (propertiesHashMap#get ((TransformInfoData.getInstance ())#tEMPLATEFILENAME)))) in ();
         if (!storeName <> (Obj.magic 0)) then begin

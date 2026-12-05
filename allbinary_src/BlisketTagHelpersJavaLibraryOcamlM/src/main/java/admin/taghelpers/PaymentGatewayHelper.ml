@@ -210,7 +210,7 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
         ();
         (try
             weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
-            httpServletRequest <- Obj.repr ((Obj.magic (pageContext#getRequest ())));
+            httpServletRequest <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
             portion <- (new Portion.portion (hashMap))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin

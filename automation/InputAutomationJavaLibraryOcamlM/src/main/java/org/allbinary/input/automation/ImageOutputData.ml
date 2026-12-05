@@ -16,10 +16,11 @@
 (* package org.allbinary.input.automation *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.io.file.FilePathData *)
 (* import org.allbinary.logic.string.StringMaker *)
 
-let sAVE_PATH : string = (java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((java_system_get_property ("user.dir"))))#appendchar ((FilePathData.getInstance ())#sEPARATORCHAR))#append ("saves"))#appendchar ((FilePathData.getInstance ())#sEPARATORCHAR))))
+let sAVE_PATH : string = (java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((java_system_get_property ("user.dir"))))#appendchar ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#sEPARATORCHAR))#append ("saves"))#appendchar ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#sEPARATORCHAR))))
 let get_sAVE_PATH () = sAVE_PATH
 let () = java_register_static "ImageOutputData.get_sAVE_PATH" (fun _ -> Obj.repr (get_sAVE_PATH ()))
 class imageOutputData () =

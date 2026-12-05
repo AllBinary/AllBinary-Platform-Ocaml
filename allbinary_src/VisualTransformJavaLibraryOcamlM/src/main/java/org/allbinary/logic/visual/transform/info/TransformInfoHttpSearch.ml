@@ -61,15 +61,15 @@ class transformInfoHttpSearch ((searchRequest : SearchRequest.searchRequest)) =
 
     initializer
       begin
-        ignore (TransformInfoHttp.jinit_transformInfoHttp_2 (Obj.repr self) (Obj.magic ((searchRequest#getPropertiesHashMap ()), (searchRequest#getPageContext ()))));
+        ignore (TransformInfoHttp.jinit_transformInfoHttp_2 (Obj.repr self) (Obj.magic (((Obj.magic searchRequest)#getPropertiesHashMap ()), ((Obj.magic searchRequest)#getPageContext ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        if (((searchRequest#getStoreFront ())#getName ()) <> (Obj.magic 0)) then begin
-            ignore (self#setStoreName (((searchRequest#getStoreFront ())#getName ())))
+        if ((((Obj.magic searchRequest)#getStoreFront ())#getName ()) <> (Obj.magic 0)) then begin
+            ignore (self#setStoreName ((((Obj.magic searchRequest)#getStoreFront ())#getName ())))
         end else begin
             ignore (self#setStoreName ((StringUtil.getInstance ())#eMPTY_STRING))
         end;
-        let dataFileName : string ref = ref ((searchRequest#getXslFile ())) in ();
+        let dataFileName : string ref = ref (((Obj.magic searchRequest)#getXslFile ())) in ();
         ignore (self#setTemplateFile (!dataFileName))
       end
   end

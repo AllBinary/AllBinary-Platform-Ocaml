@@ -132,23 +132,23 @@ class requestParams () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_requestParams_1_HttpServletRequest (jself : Obj.t) (request) : unit =
   let self : requestParams = Obj.magic jself in
-        self#set_map ((request#getParameterMap ()));
+        self#set_map (((Obj.magic request)#getParameterMap ()));
         ignore ((Obj.magic self#logUtil)#putF (("RequestParams Size: " ^ java_string_of (Obj.repr ((((self#getMap ())#keySet ())#size ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
   ignore self [@@warning "-26-27-32"]
 let jinit_requestParams_1_PageContext (jself : Obj.t) (pageContext) : unit =
   let self : requestParams = Obj.magic jself in
-        self#set_map (((pageContext#getRequest ())#getParameterMap ()));
+        self#set_map ((((Obj.magic pageContext)#getRequest ())#getParameterMap ()));
         ignore ((Obj.magic self#logUtil)#putF (("Request Params Size: " ^ java_string_of (Obj.repr ((((self#getMap ())#keySet ())#size ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "RequestParams" (fun arguments -> Obj.repr (new requestParams (Obj.obj arguments)))
 let new_requestParams_1_HttpServletRequest (request) =
   let self = new requestParams () in
-        self#set_map ((request#getParameterMap ()));
+        self#set_map (((Obj.magic request)#getParameterMap ()));
         ignore ((Obj.magic self#logUtil)#putF (("RequestParams Size: " ^ java_string_of (Obj.repr ((((self#getMap ())#keySet ())#size ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
   self [@@warning "-26-27"]
 let new_requestParams_1_PageContext (pageContext) =
   let self = new requestParams () in
-        self#set_map (((pageContext#getRequest ())#getParameterMap ()));
+        self#set_map ((((Obj.magic pageContext)#getRequest ())#getParameterMap ()));
         ignore ((Obj.magic self#logUtil)#putF (("Request Params Size: " ^ java_string_of (Obj.repr ((((self#getMap ())#keySet ())#size ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR));
   self [@@warning "-26-27"]
 

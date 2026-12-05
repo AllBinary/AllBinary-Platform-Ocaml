@@ -2,13 +2,14 @@
 (* package org.allbinary.game.input *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.android.AndroidInfoFactory *)
 
 
 let getInstance : 'return. unit -> 'return = fun () ->
         try
         begin
-        let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();
+        let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
         if (!sDK_VERSION <= 8) then begin
             raise (Java_return (Obj.repr ((AndroidAPI1KeyFactory.getInstance ()))))
         end else if (!sDK_VERSION <= 11) then begin

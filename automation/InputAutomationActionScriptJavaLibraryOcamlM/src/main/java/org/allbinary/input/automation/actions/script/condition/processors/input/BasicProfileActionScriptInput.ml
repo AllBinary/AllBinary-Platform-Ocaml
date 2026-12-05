@@ -133,9 +133,9 @@ let jinit_basicProfileActionScriptInput_2 (jself : Obj.t) ((label : string), nod
   let self : basicProfileActionScriptInput = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic self#logUtil)#putF (((self#commonStrings)#sTART ^ label), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
-        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_tYPE ()), (node#getChildNodes ()))))) in ();
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_tYPE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         let inputTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNode)))) in ();
-        let timeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((GenericProfileActionScriptInputData.get_dELAY ()), (node#getChildNodes ()))))) in ();
+        let timeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((GenericProfileActionScriptInputData.get_dELAY ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         if ((Obj.magic !timeNode) != (Obj.magic 0)) then begin
             let delayString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !timeNode)))) in ();
             (self#setTime ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!delayString)))))))
@@ -150,9 +150,9 @@ let new_basicProfileActionScriptInput_2 ((label : string), node) =
   let self = new basicProfileActionScriptInput ((Obj.magic label)) in
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic self#logUtil)#putF (((self#commonStrings)#sTART ^ label), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
-        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_tYPE ()), (node#getChildNodes ()))))) in ();
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_tYPE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         let inputTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNode)))) in ();
-        let timeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((GenericProfileActionScriptInputData.get_dELAY ()), (node#getChildNodes ()))))) in ();
+        let timeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((GenericProfileActionScriptInputData.get_dELAY ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         if ((Obj.magic !timeNode) != (Obj.magic 0)) then begin
             let delayString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !timeNode)))) in ();
             (self#setTime ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!delayString)))))))

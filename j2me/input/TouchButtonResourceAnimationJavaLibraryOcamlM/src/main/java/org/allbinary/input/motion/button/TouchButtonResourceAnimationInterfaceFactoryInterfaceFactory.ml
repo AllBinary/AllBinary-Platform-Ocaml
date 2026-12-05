@@ -56,7 +56,7 @@ class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : 
         let portion : int ref = ref (140) in ();
         let loadingString : string ref = ref ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((java_string_of (Obj.repr self))))#append (" Loading: "))))) in ();
         let index : int ref = ref (0) in ();
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         ignore ((!progressCanvas)#addPortion (!portion, !loadingString, (let value = !index in index := !index + 1; value)));
         let touchButtonBlankResource : TouchButtonResource.touchButtonResource ref = ref (((TouchButtonBlankResource.getInstance ()) :> TouchButtonResource.touchButtonResource)) in ();
         let touchButtonGenericActionResource : TouchButtonResource.touchButtonResource ref = ref (((TouchButtonGenericActionResource.getInstance ()) :> TouchButtonResource.touchButtonResource)) in ();

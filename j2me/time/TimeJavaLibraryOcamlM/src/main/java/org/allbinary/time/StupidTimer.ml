@@ -23,9 +23,9 @@ class stupidTimer () =
     val mutable nullUtil : NullUtil.nullUtil = (Obj.magic 0)
     method nullUtil = nullUtil
     method set_nullUtil value' = nullUtil <- value'
-    val mutable threadObjectUtil : ThreadObjectUtil.threadObjectUtil = (Obj.magic 0)
-    method threadObjectUtil = threadObjectUtil
-    method set_threadObjectUtil value' = threadObjectUtil <- value'
+    val mutable threadObjectUtil : Obj.t = Obj.repr 0
+    method threadObjectUtil : 'r. 'r = Obj.magic threadObjectUtil
+    method set_threadObjectUtil : 'v. 'v -> unit = fun value' -> threadObjectUtil <- Obj.repr value'
     
 
     method visitBool : 'any1. 'any1 -> bool = fun (visitorInterface) ->
@@ -51,7 +51,7 @@ class stupidTimer () =
             end;
             index := !index + 1;
             begin (* synchronized *)
-                ignore (threadObjectUtil#waitObjectFor ((Obj.magic self), 1800))
+                ignore ((Obj.magic threadObjectUtil)#waitObjectFor ((Obj.magic self), 1800))
             end;
             if ((Obj.magic timeDelayHelper)#isTimeTNT ()) then begin
                 tookTooLong := true;
@@ -69,7 +69,7 @@ class stupidTimer () =
     method stopWaiting () : unit =
         begin
         begin (* synchronized *)
-            ignore (threadObjectUtil#notifyObject ((Obj.magic self)))
+            ignore ((Obj.magic threadObjectUtil)#notifyObject ((Obj.magic self)))
         end
         end
 
@@ -78,7 +78,7 @@ class stupidTimer () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         nullUtil <- ((NullUtil.getInstance ()) :> NullUtil.nullUtil);
-        threadObjectUtil <- ((ThreadObjectUtil.getInstance ()) :> ThreadObjectUtil.threadObjectUtil);
+        threadObjectUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))));
         ()
       end
   end [@@warning "-20"]

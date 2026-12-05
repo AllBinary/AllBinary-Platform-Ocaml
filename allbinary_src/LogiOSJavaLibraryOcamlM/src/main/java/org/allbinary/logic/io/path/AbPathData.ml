@@ -78,7 +78,7 @@ class abPathData () =
         begin
         let endIndex : int ref = ref ((java_string_last_index_of path (Obj.repr (sEPARATORCHAR)))) in ();
         if (!endIndex < 0) then begin
-            endIndex := (java_string_last_index_of path (Obj.repr ((FilePathData.getInstance ())#sEPARATORCHAR)))
+            endIndex := (java_string_last_index_of path (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#sEPARATORCHAR)))
         end;
         if (!endIndex < 0) then begin
             raise (Java_return (Obj.repr (path)))
@@ -99,7 +99,7 @@ class abPathData () =
         begin
         let endIndex : int ref = ref ((java_string_last_index_of path (Obj.repr (sEPARATORCHAR)))) in ();
         if (!endIndex < 0) then begin
-            endIndex := (java_string_last_index_of path (Obj.repr ((FilePathData.getInstance ())#sEPARATORCHAR)))
+            endIndex := (java_string_last_index_of path (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#sEPARATORCHAR)))
         end;
         if (!endIndex < 0) then begin
             raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))

@@ -42,9 +42,9 @@ class animationFactorySpriteScaleUtil () =
     val mutable openGLUtil : Obj.t = Obj.repr 0
     method openGLUtil : 'r. 'r = Obj.magic openGLUtil
     method set_openGLUtil : 'v. 'v -> unit = fun value' -> openGLUtil <- Obj.repr value'
-    val mutable j2seMath : J2SEMath.j2SEMath = (Obj.magic 0)
-    method j2seMath = j2seMath
-    method set_j2seMath value' = j2seMath <- value'
+    val mutable j2seMath : Obj.t = Obj.repr 0
+    method j2seMath : 'r. 'r = Obj.magic j2seMath
+    method set_j2seMath : 'v. 'v -> unit = fun value' -> j2seMath <- Obj.repr value'
     val mutable openGLESImageExclusionUtil : Obj.t = Obj.repr 0
     method openGLESImageExclusionUtil : 'r. 'r = Obj.magic openGLESImageExclusionUtil
     method set_openGLESImageExclusionUtil : 'v. 'v -> unit = fun value' -> openGLESImageExclusionUtil <- Obj.repr value'
@@ -53,7 +53,7 @@ class animationFactorySpriteScaleUtil () =
     method createImage : 'any1 'return. 'any1 * int * int * int * int -> 'return = fun (image, (width : int), (height : int), (scaleWidth : int), (scaleHeight : int)) ->
         let image = Obj.repr image in
         begin
-        let spriteFactory : SpriteFactory.spriteFactory ref = ref (((SpriteFactory.getInstance ()) :> SpriteFactory.spriteFactory)) in ();
+        let spriteFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "SpriteFactory.getInstance" (Obj.repr ()))))) in ();
         let sprite : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let scaledImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if ((scaleWidth <> 0) && (scaleHeight <> 0)) then begin
@@ -61,11 +61,11 @@ class animationFactorySpriteScaleUtil () =
             let scaleY : float ref = ref ((((float_of_int (scaleHeight))) /. ((float_of_int (height))))) in ();
             if ((((!scaleX = 1.0) && (!scaleY = 1.0))) || (((!scaleX = 0.0) || (!scaleY = 0.0)))) then begin
                 scaledImage := Obj.repr (((Obj.magic openGLUtil)#addImage ((Obj.magic image))));
-                sprite := Obj.repr (((!spriteFactory)#createSprite ((Obj.magic !scaledImage), width, height)))
+                sprite := Obj.repr (((Obj.magic (!spriteFactory))#createSprite ((Obj.magic !scaledImage), width, height)))
             end else begin
                 if ((Obj.magic openGLESImageExclusionUtil)#isCustomScaling ((Obj.magic image))) then begin
-                    let width2 : int ref = ref ((j2seMath#round (((float_of_int ((scaleWidth))) -. 0.5)))) in ();
-                    let height2 : int ref = ref ((j2seMath#round (((float_of_int ((scaleHeight))) -. 0.5)))) in ();
+                    let width2 : int ref = ref (((Obj.magic j2seMath)#round (((float_of_int ((scaleWidth))) -. 0.5)))) in ();
+                    let height2 : int ref = ref (((Obj.magic j2seMath)#round (((float_of_int ((scaleHeight))) -. 0.5)))) in ();
                     let multiplesOf16Width : int ref = ref ((!width2 / 16)) in ();
                     let by16Width : int ref = ref ((!multiplesOf16Width * 16)) in ();
                     scaleX := (((float_of_int (!by16Width))) /. (float_of_int (width)));
@@ -80,11 +80,11 @@ class animationFactorySpriteScaleUtil () =
                     end
                 end;
                 scaledImage := Obj.repr (((Obj.magic imageScaleUtil)#createImage2 ((Obj.magic imageCache), (Obj.magic image), !scaleX, 1.0, !scaleY, 1.0, true)));
-                sprite := Obj.repr (((!spriteFactory)#createSprite ((Obj.magic !scaledImage), (int_of_float ((((float_of_int (width)) *. !scaleX)))), (int_of_float ((((float_of_int (height)) *. !scaleY)))))))
+                sprite := Obj.repr (((Obj.magic (!spriteFactory))#createSprite ((Obj.magic !scaledImage), (int_of_float ((((float_of_int (width)) *. !scaleX)))), (int_of_float ((((float_of_int (height)) *. !scaleY)))))))
             end
         end else begin
             scaledImage := Obj.repr (((Obj.magic openGLUtil)#addImage ((Obj.magic image))));
-            sprite := Obj.repr (((!spriteFactory)#createSprite ((Obj.magic !scaledImage), width, height)))
+            sprite := Obj.repr (((Obj.magic (!spriteFactory))#createSprite ((Obj.magic !scaledImage), width, height)))
         end;
         (Obj.magic ((Obj.magic !sprite)))
         end [@@warning "-20"]
@@ -94,7 +94,7 @@ class animationFactorySpriteScaleUtil () =
         imageCache <- (Obj.repr (ImageCacheFactory.getInstance ()));
         imageScaleUtil <- (Obj.repr (Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ()))));
         openGLUtil <- (Obj.repr (Obj.magic (java_call_static "OpenGLUtil.getInstance" (Obj.repr ()))));
-        j2seMath <- ((J2SEMath.getInstance ()) :> J2SEMath.j2SEMath);
+        j2seMath <- (Obj.repr (Obj.magic (java_call_static "J2SEMath.getInstance" (Obj.repr ()))));
         openGLESImageExclusionUtil <- (Obj.repr (Obj.magic (java_call_static "OpenGLESImageExclusionUtil.getInstance" (Obj.repr ()))));
         ()
       end

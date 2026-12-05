@@ -46,9 +46,9 @@ class baseImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (wi
     val mutable animationFactoryInitializationVisitor : AnimationFactoryInitializationVisitor.animationFactoryInitializationVisitor = (Obj.magic 0)
     method animationFactoryInitializationVisitor = animationFactoryInitializationVisitor
     method set_animationFactoryInitializationVisitor value' = animationFactoryInitializationVisitor <- value'
-    val mutable scaleProperties : ScaleProperties.scaleProperties = (Obj.magic 0)
-    method scaleProperties = scaleProperties
-    method set_scaleProperties value' = scaleProperties <- value'
+    val mutable scaleProperties : Obj.t = Obj.repr 0
+    method scaleProperties : 'r. 'r = Obj.magic scaleProperties
+    method set_scaleProperties : 'v. 'v -> unit = fun value' -> scaleProperties <- Obj.repr value'
     
     
 
@@ -73,10 +73,10 @@ class baseImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (wi
     method setInitialScale : 'any1. 'any1 -> unit = fun (scaleProperties_arg) ->
         let scaleProperties_arg = Obj.repr scaleProperties_arg in
         begin
-        scaleProperties <- (Obj.magic scaleProperties_arg);
-        if scaleProperties#shouldScale then begin
-            scaleProperties#set_scaleWidth ((int_of_float ((((float_of_int (animationFactoryInitializationVisitor#width)) *. scaleProperties#scaleX)))));
-            scaleProperties#set_scaleHeight ((int_of_float ((((float_of_int (animationFactoryInitializationVisitor#height)) *. scaleProperties#scaleY)))))
+        scaleProperties <- Obj.repr ((Obj.magic scaleProperties_arg));
+        if (Obj.magic scaleProperties)#shouldScale then begin
+            ignore ((Obj.magic scaleProperties)#set_scaleWidth ((int_of_float ((((float_of_int (animationFactoryInitializationVisitor#width)) *. (Obj.magic scaleProperties)#scaleX))))));
+            ignore ((Obj.magic scaleProperties)#set_scaleHeight ((int_of_float ((((float_of_int (animationFactoryInitializationVisitor#height)) *. (Obj.magic scaleProperties)#scaleY))))))
         end else begin
             ()
         end
@@ -91,7 +91,7 @@ class baseImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (wi
 
     method getScalePropertiesP : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (scaleProperties))
+        (Obj.magic ((Obj.magic scaleProperties)))
         end
     
 
@@ -115,7 +115,7 @@ class baseImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (wi
         ();
         ();
         ();
-        scaleProperties <- ((ScaleProperties.get_instance ()) :> ScaleProperties.scaleProperties);
+        scaleProperties <- (Obj.repr (Obj.magic (java_call_static "ScaleProperties.get_instance" (Obj.repr ()))));
         ();
         animationFactoryInitializationVisitor <- (new AnimationFactoryInitializationVisitor.animationFactoryInitializationVisitor ());
         image <- Obj.repr (image_arg);

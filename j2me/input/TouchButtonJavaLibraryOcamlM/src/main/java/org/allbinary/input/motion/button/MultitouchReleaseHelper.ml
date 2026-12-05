@@ -28,7 +28,7 @@ class multitouchReleaseHelper (touchButtonRecognizer_arg) =
     method release : 'any1. 'any1 * int -> unit = fun (touchButtonInput, (deviceId : int)) ->
         let touchButtonInput = Obj.repr touchButtonInput in
         begin
-        let cancelTouchButtonInput : TouchButtonInput.touchButtonInput ref = ref ((((CancelTouchButtonInputFactory.getInstance ())#getCancel ((Obj.magic touchButtonInput))) :> TouchButtonInput.touchButtonInput)) in ();
+        let cancelTouchButtonInput : TouchButtonInput.touchButtonInput ref = ref ((((Obj.magic (java_call_static "CancelTouchButtonInputFactory.getInstance" (Obj.repr ())))#getCancel ((Obj.magic touchButtonInput))) :> TouchButtonInput.touchButtonInput)) in ();
         let nextTouchButtonInput : TouchButtonInput.touchButtonInput ref = ref (((Obj.magic 0) :> TouchButtonInput.touchButtonInput)) in ();
         let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
         for index = (((self#touchButtonRecognizer)#currentlyPressedTouchButtonSingleton#size ()) - 1) downto 0 do

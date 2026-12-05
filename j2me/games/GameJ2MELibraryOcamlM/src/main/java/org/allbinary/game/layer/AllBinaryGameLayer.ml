@@ -42,7 +42,7 @@ open Allbinary_java [@@warning "-33"]
 let createPaintable : 'return. unit -> 'return = fun () ->
         try
         begin
-        if (SWTUtil.get_isSWT ()) then begin
+        if (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))) then begin
             raise (Java_return (Obj.repr ((new SWTBlackPaintable.sWTBlackPaintable ()))))
         end;
         (Obj.magic ((NullPaintable.getInstance ())))

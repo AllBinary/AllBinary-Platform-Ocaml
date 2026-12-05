@@ -41,9 +41,9 @@ class gameFeatureFormUtil () =
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
-    val mutable meUtil : MIDPUtil.mIDPUtil = (Obj.magic 0)
-    method meUtil = meUtil
-    method set_meUtil value' = meUtil <- value'
+    val mutable meUtil : Obj.t = Obj.repr 0
+    method meUtil : 'r. 'r = Obj.magic meUtil
+    method set_meUtil : 'v. 'v -> unit = fun value' -> meUtil <- Obj.repr value'
     
 
     method getChoiceGroup : 'any1 'return. 'any1 * string * int -> 'return = fun (hashtable, (name : string), (option : int)) ->
@@ -83,7 +83,7 @@ class gameFeatureFormUtil () =
             name := (Obj.magic !objectArray.(index));
             ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((!stringMaker)#append (!aDDING_CHOICE_GROUP))#append (!name)))), (Obj.magic self), !aDD_CHOICE_GROUP));
-            ignore (meUtil#appendItem ((Obj.magic form), (self#getChoiceGroup ((Obj.magic hashtable), !name, option))))
+            ignore ((Obj.magic meUtil)#appendItem ((Obj.magic form), (self#getChoiceGroup ((Obj.magic hashtable), !name, option))))
         done
         end [@@warning "-20"]
     
@@ -105,7 +105,7 @@ class gameFeatureFormUtil () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        meUtil <- ((MIDPUtil.getInstance ()) :> MIDPUtil.mIDPUtil);
+        meUtil <- (Obj.repr (Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ()))));
         ()
       end
   end [@@warning "-20"]

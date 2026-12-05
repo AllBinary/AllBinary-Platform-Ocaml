@@ -93,8 +93,8 @@ class inputPersistance ((name : string)) =
                         ignore ((!inputStream)#readUTF ());
                         value := (int_of_string (((!inputStream)#readUTF ())));
                         inputId := !value;
-                        gameActionInput := ((!gameKeyFactory)#getGameKey (!gameActionInputId));
-                        input := ((!inputFactory)#getInstanceById (!inputId));
+                        gameActionInput := ((!gameKeyFactory)#getGameKey ((java_int32 (!gameActionInputId))));
+                        input := ((!inputFactory)#getInstanceById ((java_int32 (!inputId))));
                         if (((Obj.repr !input) == (Obj.repr (!inputFactory)#nO_INPUT)) || (!gameActionInput == (Obj.magic 0))) then begin
                             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                             if ((Obj.repr !input) == (Obj.repr (!inputFactory)#nO_INPUT)) then begin

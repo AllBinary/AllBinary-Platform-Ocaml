@@ -115,7 +115,7 @@ class basePatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBina
         keyDirection <- (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())));
         ();
         (* super(...) is the inherit clause *) ();
-        maxDistance <- (Obj.magic (hashtable#get (mAX_DISTANCE)));
+        maxDistance <- (Obj.magic ((Obj.magic hashtable)#get (mAX_DISTANCE)));
         currentDistance <- maxDistance
       end
   end

@@ -27,7 +27,7 @@ class openGLBitmapFactory () =
     method decodeStream : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
         let inputStream = Obj.repr inputStream in
         begin
-        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr (((ImageFactory.getInstance ())#createImageFromInputStream ((Obj.magic inputStream)))))))))))
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr (((Obj.magic (java_call_static "ImageFactory.getInstance" (Obj.repr ())))#createImageFromInputStream ((Obj.magic inputStream)))))))))))
         end [@@warning "-7-20"]
     
 

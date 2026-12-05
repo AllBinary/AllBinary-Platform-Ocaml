@@ -47,7 +47,7 @@ class cloudStreamUtil () =
     method getFileAnyWhere : 'any1 'return. 'any1 -> 'return = fun (file) ->
         let file = Obj.repr file in
         begin
-        let inputStream : Obj.t ref = ref ((Obj.repr (new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic file))))) in ();
+        let inputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic file))))))) in ();
         let available : int ref = ref (((Obj.magic (!inputStream))#available ())) in ();
         if (!available > 0) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
@@ -69,7 +69,7 @@ class cloudStreamUtil () =
     method getFileLocal : 'any1 'return. 'any1 -> 'return = fun (file) ->
         let file = Obj.repr file in
         begin
-        let inputStream : Obj.t ref = ref ((Obj.repr (new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic file))))) in ();
+        let inputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic file))))))) in ();
         let available : int ref = ref (((Obj.magic (!inputStream))#available ())) in ();
         if (!available > 0) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin

@@ -277,11 +277,11 @@ let jinit_quoteRequest_2 (jself : Obj.t) ((userName_arg : string), request) : un
         let quoteRequestData : QuoteRequestData.quoteRequestData ref = ref (((QuoteRequestData.getInstance ()) :> QuoteRequestData.quoteRequestData)) in ();
         self#set_id (((new QuoteRequestIdGenerator.quoteRequestIdGenerator ())#getNext ()));
         (self#setUserName (userName_arg));
-        (self#setProjectInfo ((Obj.magic (request#getParameter ((!quoteRequestData)#pROJECT_INFO)))));
-        (self#setUserComments ((Obj.magic (request#getParameter ((!quoteRequestData)#cUSTOMER_COMMENTS)))));
-        (self#setBudget ((Obj.magic (request#getParameter ((!quoteRequestData)#bUDGET)))));
-        (self#setTimeFrame ((Obj.magic (request#getParameter ((!quoteRequestData)#tIMEFRAME)))));
-        (self#setComments ((Obj.magic (request#getParameter ((!quoteRequestData)#cOMMENTS)))));
+        (self#setProjectInfo ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#pROJECT_INFO)))));
+        (self#setUserComments ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#cUSTOMER_COMMENTS)))));
+        (self#setBudget ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#bUDGET)))));
+        (self#setTimeFrame ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#tIMEFRAME)))));
+        (self#setComments ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#cOMMENTS)))));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Created with: " ^ java_string_of (Obj.repr ((self#toHashMap ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
@@ -293,11 +293,11 @@ let new_quoteRequest_2 ((userName_arg : string), request) =
         let quoteRequestData : QuoteRequestData.quoteRequestData ref = ref (((QuoteRequestData.getInstance ()) :> QuoteRequestData.quoteRequestData)) in ();
         self#set_id (((new QuoteRequestIdGenerator.quoteRequestIdGenerator ())#getNext ()));
         (self#setUserName (userName_arg));
-        (self#setProjectInfo ((Obj.magic (request#getParameter ((!quoteRequestData)#pROJECT_INFO)))));
-        (self#setUserComments ((Obj.magic (request#getParameter ((!quoteRequestData)#cUSTOMER_COMMENTS)))));
-        (self#setBudget ((Obj.magic (request#getParameter ((!quoteRequestData)#bUDGET)))));
-        (self#setTimeFrame ((Obj.magic (request#getParameter ((!quoteRequestData)#tIMEFRAME)))));
-        (self#setComments ((Obj.magic (request#getParameter ((!quoteRequestData)#cOMMENTS)))));
+        (self#setProjectInfo ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#pROJECT_INFO)))));
+        (self#setUserComments ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#cUSTOMER_COMMENTS)))));
+        (self#setBudget ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#bUDGET)))));
+        (self#setTimeFrame ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#tIMEFRAME)))));
+        (self#setComments ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#cOMMENTS)))));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Created with: " ^ java_string_of (Obj.repr ((self#toHashMap ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;

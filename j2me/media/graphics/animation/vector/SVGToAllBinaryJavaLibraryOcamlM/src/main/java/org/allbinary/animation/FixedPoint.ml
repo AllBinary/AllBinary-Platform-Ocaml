@@ -30,13 +30,13 @@ class fixedPoint () =
 
     method mul ((a : int), (b : int)) : int =
         begin
-        ((((a * b)) asr 16))
+        (java_int32 (((((a * b)) asr 16))))
         end
     
 
     method div ((a : int), (b : int)) : int =
         begin
-        (((((a) lsl 16)) / b))
+        (java_int32 ((((((a) lsl 16)) / b))))
         end
     
 

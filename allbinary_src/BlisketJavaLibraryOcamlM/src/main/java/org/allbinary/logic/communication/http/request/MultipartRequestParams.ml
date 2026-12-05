@@ -116,7 +116,7 @@ let jinit_multipartRequestParams_1_HttpServletRequest (jself : Obj.t) (request) 
 let jinit_multipartRequestParams_1_PageContext (jself : Obj.t) (pageContext) : unit =
   let self : multipartRequestParams = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
-        (self#processMultipartRequest ((Obj.magic (pageContext#getRequest ()))));
+        (self#processMultipartRequest ((Obj.magic ((Obj.magic pageContext)#getRequest ()))));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "MultipartRequestParams" (fun arguments -> Obj.repr (new multipartRequestParams (Obj.obj arguments)))
 let new_multipartRequestParams_1_HttpServletRequest (request) =
@@ -127,7 +127,7 @@ let new_multipartRequestParams_1_HttpServletRequest (request) =
 let new_multipartRequestParams_1_PageContext (pageContext) =
   let self = new multipartRequestParams () in
         (* super(...) is the inherit clause *) ();
-        (self#processMultipartRequest ((Obj.magic (pageContext#getRequest ()))));
+        (self#processMultipartRequest ((Obj.magic ((Obj.magic pageContext)#getRequest ()))));
   self [@@warning "-26-27"]
 
 

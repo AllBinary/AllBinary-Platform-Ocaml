@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 
 class securedNativeLibraryHelperWrapper ((securedNativeLibraryInterface_arg : SecuredNativeLibraryInterface.securedNativeLibraryInterface)) =
   object
-    inherit NativeLibraryHelperWrapper.nativeLibraryHelperWrapper ((securedNativeLibraryInterface_arg#getLibraryName ()))
+    inherit NativeLibraryHelperWrapper.nativeLibraryHelperWrapper (((Obj.magic securedNativeLibraryInterface_arg)#getLibraryName ()))
     val mutable securedNativeLibraryInterface : SecuredNativeLibraryInterface.securedNativeLibraryInterface = (Obj.magic 0)
     method securedNativeLibraryInterface = securedNativeLibraryInterface
     method set_securedNativeLibraryInterface value' = securedNativeLibraryInterface <- value'

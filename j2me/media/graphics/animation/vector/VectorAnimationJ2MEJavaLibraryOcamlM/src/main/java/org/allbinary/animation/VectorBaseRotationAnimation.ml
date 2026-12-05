@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 
 class vectorBaseRotationAnimation ((angleInfo_arg : AngleInfo.angleInfo), (currentPoints_arg : int array array array), (basicColor_arg : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((360 / ((angleInfo_arg#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior) as super
+    inherit RotationAnimation.rotationAnimation (angleInfo_arg, (CircularIndexUtil.createInstance ((360 / (((Obj.magic angleInfo_arg)#getAngleIncrementInfo ())#getAngleIncrement ())))), animationBehavior) as super
     val mutable currentPoints : int array array array = (Obj.magic 0)
     method currentPoints = currentPoints
     method set_currentPoints value' = currentPoints <- value'

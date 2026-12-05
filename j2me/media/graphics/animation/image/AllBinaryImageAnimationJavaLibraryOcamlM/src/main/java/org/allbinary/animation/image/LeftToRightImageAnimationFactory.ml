@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 
 class leftToRightImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (dx : int), (dy : int), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, sequenceArray_arg, (image_arg#getWidth ()), (image_arg#getHeight ()), dx, dy, animationBehaviorFactory_arg)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, sequenceArray_arg, ((Obj.magic image_arg)#getWidth ()), ((Obj.magic image_arg)#getHeight ()), dx, dy, animationBehaviorFactory_arg)
     
     
 

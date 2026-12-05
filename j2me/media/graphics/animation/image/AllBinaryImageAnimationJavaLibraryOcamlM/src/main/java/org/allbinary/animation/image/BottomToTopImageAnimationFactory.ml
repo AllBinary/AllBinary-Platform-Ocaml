@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 
 class bottomToTopImageAnimationFactory (image_arg, (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), (image_arg#getWidth ()), (image_arg#getHeight ()), 0, 0, animationBehaviorFactory_arg)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (image_arg, (PrimitiveIntUtil.getArrayInstance ()), ((Obj.magic image_arg)#getWidth ()), ((Obj.magic image_arg)#getHeight ()), 0, 0, animationBehaviorFactory_arg)
     
     
 

@@ -274,7 +274,7 @@ class geographicMapCellHistory () =
         try
         begin
         let size : int ref = ref ((self#getSize ())) in ();
-        let numberRequired : int ref = ref ((((!size lsl ((Obj.magic basicDecimal)#getScaledFactor ()))) / ((Obj.magic basicDecimal)#getUnscaled ()))) in ();
+        let numberRequired : int ref = ref ((((!size lsl ((Obj.magic basicDecimal)#getScaledFactor ()))) / (java_int32 (((Obj.magic basicDecimal)#getUnscaled ()))))) in ();
         let numberNotVisited : int ref = ref ((((self#getSize ()) - 1) - totalVisited)) in ();
         if ((!size - !numberNotVisited) > !numberRequired) then begin
             raise (Java_return (Obj.repr (true)))

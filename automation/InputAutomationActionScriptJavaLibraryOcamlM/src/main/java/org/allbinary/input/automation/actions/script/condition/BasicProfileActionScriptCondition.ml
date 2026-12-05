@@ -294,7 +294,7 @@ let jinit_basicProfileActionScriptCondition_2 (jself : Obj.t) ((label : string),
   let self : basicProfileActionScriptCondition = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
         (self#init ());
-        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let actionItemNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             if ((Obj.repr ((Obj.magic (!actionItemNode))#getNodeType ())) == (Obj.repr (Node.get_eLEMENT_NODE ()))) then begin
@@ -314,7 +314,7 @@ let new_basicProfileActionScriptCondition_2 ((label : string), node) =
   let self = new basicProfileActionScriptCondition ((Obj.magic label)) in
         (* super(...) is the inherit clause *) ();
         (self#init ());
-        let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let actionItemNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             if ((Obj.repr ((Obj.magic (!actionItemNode))#getNodeType ())) == (Obj.repr (Node.get_eLEMENT_NODE ()))) then begin

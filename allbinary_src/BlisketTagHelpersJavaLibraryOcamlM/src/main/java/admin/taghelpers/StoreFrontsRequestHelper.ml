@@ -203,7 +203,7 @@ class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
         ();
         ();
         pageContext <- Obj.repr (pageContext_arg);
-        request <- Obj.repr ((Obj.magic (pageContext_arg#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext_arg));
         portion <- (new Portion.portion (hashMap));
         (self#getFormData ())

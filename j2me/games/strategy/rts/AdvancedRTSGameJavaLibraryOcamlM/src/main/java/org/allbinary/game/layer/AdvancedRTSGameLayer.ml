@@ -321,9 +321,9 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         (* super(...) is the inherit clause *) ();
         ignore (self#setVisible (false));
         (self#setWaypointBehavior ((new WaypointBehaviorBase.waypointBehaviorBase ())));
-        shakeListener <- (Obj.magic advancedRTSProperties)#shakeListener;
-        vibration <- (Obj.magic advancedRTSProperties)#vibration;
-        duration <- (Obj.magic advancedRTSProperties)#duration;
+        shakeListener <- (Obj.magic (Obj.magic advancedRTSProperties))#shakeListener;
+        vibration <- (Obj.magic (Obj.magic advancedRTSProperties))#vibration;
+        duration <- (Obj.magic (Obj.magic advancedRTSProperties))#duration;
         (self#setParentLayer (parentLayer_arg))
       end
   end

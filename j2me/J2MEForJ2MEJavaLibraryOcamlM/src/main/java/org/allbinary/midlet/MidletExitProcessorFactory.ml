@@ -30,10 +30,10 @@ class midletExitProcessorFactory () =
         let midlet = Obj.repr midlet in
         try
         begin
-        if ((Obj.magic (java_call_static "AppletUtil.isAppletLoader" (Obj.repr ((Obj.magic midlet))))) || (J2MEUtil.isJ2ME ())) then begin
+        if ((Obj.magic (java_call_static "AppletUtil.isAppletLoader" (Obj.repr ((Obj.magic midlet))))) || (Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ())))) then begin
             raise (Java_return (Obj.repr ((Processor.getInstance ()))))
         end else begin
-            raise (Java_return (Obj.repr ((new MidletExitProcessor.midletExitProcessor ((Obj.magic midlet))))))
+            raise (Java_return (Obj.repr ((Obj.obj (java_new "MidletExitProcessor" (Obj.repr ((Obj.magic midlet))))))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

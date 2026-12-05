@@ -225,14 +225,14 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
         self#set_grid ((new Grid.grid ()));
         self#grid#set_grid (((PointFactory.getInstance ())#createXY (0, 0)));
         self#set_dimension ((new IntegerDimension.integerDimension (0, 0)));
-        let name : string ref = ref ((canvasNode#getNodeName ())) in ();
+        let name : string ref = ref (((Obj.magic canvasNode)#getNodeName ())) in ();
         if ((String.compare (!name) (fRAME)) == 0) then begin
             self#set_graphicItemHashMap (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()));
-            let angleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (rOTATE, (canvasNode#getChildNodes ()))))) in ();
+            let angleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (rOTATE, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let angleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!angleNode))#getFirstChild ()))) in ();
             let angle_arg : float ref = ref (((Obj.magic (!angleTextNode))#getNodeValue ())) in ();
             (self#setAngle (!angle_arg));
-            let sizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, (canvasNode#getChildNodes ()))))) in ();
+            let sizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let xNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (x, ((Obj.magic (!sizeNode))#getChildNodes ()))))) in ();
             let xTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!xNode))#getFirstChild ()))) in ();
             let x : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!xTextNode))#getNodeValue ())))))) in ();
@@ -240,10 +240,10 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
             let yTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!yNode))#getFirstChild ()))) in ();
             let y : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!yTextNode))#getNodeValue ())))))) in ();
             (self#setWorkArea (!x, !y));
-            let zoomNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (zOOM, (canvasNode#getChildNodes ()))))) in ();
+            let zoomNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (zOOM, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let zoomTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!zoomNode))#getFirstChild ()))) in ();
             ignore (self#grid#setZoom ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!zoomTextNode))#getNodeValue ())))))));
-            let gridNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (gRID, (canvasNode#getChildNodes ()))))) in ();
+            let gridNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (gRID, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let gridSizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let gridXNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (x, ((Obj.magic (!gridSizeNode))#getChildNodes ()))))) in ();
             let gridXTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!gridXNode))#getFirstChild ()))) in ();
@@ -258,7 +258,7 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
             let possibleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (pOSSIBLE, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let possibleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!possibleNode))#getFirstChild ()))) in ();
             self#grid#set_isGridPossible ((Obj.obj (java_new "Boolean" (Obj.repr (((Obj.magic (!possibleTextNode))#getNodeValue ()))))));
-            let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, (canvasNode#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, ((Obj.magic canvasNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if (!graphicItemNodeList != (Obj.magic 0)) then begin
                 self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
             end
@@ -268,11 +268,11 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
   ignore self [@@warning "-26-27-32"]
 let jinit_canvasDom_1_CanvasJPanel (jself : Obj.t) (canvasJPanel) : unit =
   let self : canvasDom = Obj.magic jself in
-        self#set_angle ((canvasJPanel#getAngle ()));
-        self#set_graphicItemHashMap ((canvasJPanel#getGraphicItemHashMap ()));
-        self#set_dimension ((canvasJPanel#getCanvasDimension ()));
-        self#set_grid ((Grid.new_grid_1 ((canvasJPanel#getGrid ()))));
-        self#set_angle ((canvasJPanel#getAngle ()));
+        self#set_angle (((Obj.magic canvasJPanel)#getAngle ()));
+        self#set_graphicItemHashMap (((Obj.magic canvasJPanel)#getGraphicItemHashMap ()));
+        self#set_dimension (((Obj.magic canvasJPanel)#getCanvasDimension ()));
+        self#set_grid ((Grid.new_grid_1 (((Obj.magic canvasJPanel)#getGrid ()))));
+        self#set_angle (((Obj.magic canvasJPanel)#getAngle ()));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CanvasDom" (fun arguments -> Obj.repr (new canvasDom (Obj.obj arguments)))
 let new_canvasDom_1_Node (canvasNode) =
@@ -280,14 +280,14 @@ let new_canvasDom_1_Node (canvasNode) =
         self#set_grid ((new Grid.grid ()));
         self#grid#set_grid (((PointFactory.getInstance ())#createXY (0, 0)));
         self#set_dimension ((new IntegerDimension.integerDimension (0, 0)));
-        let name : string ref = ref ((canvasNode#getNodeName ())) in ();
+        let name : string ref = ref (((Obj.magic canvasNode)#getNodeName ())) in ();
         if ((String.compare (!name) (fRAME)) == 0) then begin
             self#set_graphicItemHashMap (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()));
-            let angleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (rOTATE, (canvasNode#getChildNodes ()))))) in ();
+            let angleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (rOTATE, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let angleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!angleNode))#getFirstChild ()))) in ();
             let angle_arg : float ref = ref (((Obj.magic (!angleTextNode))#getNodeValue ())) in ();
             (self#setAngle (!angle_arg));
-            let sizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, (canvasNode#getChildNodes ()))))) in ();
+            let sizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let xNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (x, ((Obj.magic (!sizeNode))#getChildNodes ()))))) in ();
             let xTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!xNode))#getFirstChild ()))) in ();
             let x : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!xTextNode))#getNodeValue ())))))) in ();
@@ -295,10 +295,10 @@ let new_canvasDom_1_Node (canvasNode) =
             let yTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!yNode))#getFirstChild ()))) in ();
             let y : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!yTextNode))#getNodeValue ())))))) in ();
             (self#setWorkArea (!x, !y));
-            let zoomNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (zOOM, (canvasNode#getChildNodes ()))))) in ();
+            let zoomNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (zOOM, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let zoomTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!zoomNode))#getFirstChild ()))) in ();
             ignore (self#grid#setZoom ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!zoomTextNode))#getNodeValue ())))))));
-            let gridNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (gRID, (canvasNode#getChildNodes ()))))) in ();
+            let gridNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (gRID, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let gridSizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let gridXNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (x, ((Obj.magic (!gridSizeNode))#getChildNodes ()))))) in ();
             let gridXTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!gridXNode))#getFirstChild ()))) in ();
@@ -313,7 +313,7 @@ let new_canvasDom_1_Node (canvasNode) =
             let possibleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (pOSSIBLE, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let possibleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!possibleNode))#getFirstChild ()))) in ();
             self#grid#set_isGridPossible ((Obj.obj (java_new "Boolean" (Obj.repr (((Obj.magic (!possibleTextNode))#getNodeValue ()))))));
-            let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, (canvasNode#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, ((Obj.magic canvasNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if (!graphicItemNodeList != (Obj.magic 0)) then begin
                 self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
             end
@@ -323,11 +323,11 @@ let new_canvasDom_1_Node (canvasNode) =
   self [@@warning "-26-27"]
 let new_canvasDom_1_CanvasJPanel (canvasJPanel) =
   let self = new canvasDom () in
-        self#set_angle ((canvasJPanel#getAngle ()));
-        self#set_graphicItemHashMap ((canvasJPanel#getGraphicItemHashMap ()));
-        self#set_dimension ((canvasJPanel#getCanvasDimension ()));
-        self#set_grid ((Grid.new_grid_1 ((canvasJPanel#getGrid ()))));
-        self#set_angle ((canvasJPanel#getAngle ()));
+        self#set_angle (((Obj.magic canvasJPanel)#getAngle ()));
+        self#set_graphicItemHashMap (((Obj.magic canvasJPanel)#getGraphicItemHashMap ()));
+        self#set_dimension (((Obj.magic canvasJPanel)#getCanvasDimension ()));
+        self#set_grid ((Grid.new_grid_1 (((Obj.magic canvasJPanel)#getGrid ()))));
+        self#set_angle (((Obj.magic canvasJPanel)#getAngle ()));
   self [@@warning "-26-27"]
 
 

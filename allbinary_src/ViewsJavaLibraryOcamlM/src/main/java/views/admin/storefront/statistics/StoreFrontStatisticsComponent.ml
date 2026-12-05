@@ -69,7 +69,7 @@ class storeFrontStatisticsComponent ((transformInfoInterface_arg : TransformInfo
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        newStoreFrontInterface <- (Obj.magic (StoreFrontFactory.getInstance ((transformInfoInterface_arg#getStoreName ()))));
+        newStoreFrontInterface <- (Obj.magic (StoreFrontFactory.getInstance (((Obj.magic transformInfoInterface_arg)#getStoreName ()))));
         domNodeInterface <- ((new RealTimeStoreFrontStatisticsView.realTimeStoreFrontStatisticsView (((new RealTimeStoreFrontStatistics.realTimeStoreFrontStatistics (newStoreFrontInterface)) : RealTimeStoreFrontStatistics.realTimeStoreFrontStatistics :> StoreFrontStatisticsInterface.storeFrontStatisticsInterface), ((self#getWeblisketSession ())#getRole ()))) :> DomNodeInterface.domNodeInterface)
       end
   end [@@warning "-20"]

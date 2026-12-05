@@ -113,7 +113,7 @@ class motionRectanglesImageInputOutput () =
             let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic ((!rectangelList)#get (index2))))) in ();
             let rectangle : Obj.t ref = ref ((Obj.repr ((Obj.magic (!motionRectangle))#getRectangle ()))) in ();
             for index = 0 to nUMBER_OF_IMAGES - 1 do
-                ignore ((Obj.magic !bufferedImageGraphicsArray).(index)#setColor ((Color.get_oRANGE ())));
+                ignore ((Obj.magic !bufferedImageGraphicsArray).(index)#setColor ((Obj.magic (java_call_static "Color.get_oRANGE" (Obj.repr ())))));
                 ignore ((Obj.magic !bufferedImageGraphicsArray).(index)#drawRect ((Obj.magic (Obj.magic (!rectangle)))#x, (Obj.magic (Obj.magic (!rectangle)))#y, (Obj.magic (Obj.magic (!rectangle)))#width, (Obj.magic (Obj.magic (!rectangle)))#height))
             done
         done;
@@ -173,7 +173,7 @@ class motionRectanglesImageInputOutput () =
             let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic ((!rectangelList)#get (index2))))) in ();
             let rectangle : Obj.t ref = ref ((Obj.repr ((Obj.magic (!motionRectangle))#getRectangle ()))) in ();
             for index = 0 to nUMBER_OF_IMAGES - 1 do
-                ignore ((Obj.magic !bufferedImageGraphicsArray).(index)#setColor ((Color.get_oRANGE ())));
+                ignore ((Obj.magic !bufferedImageGraphicsArray).(index)#setColor ((Obj.magic (java_call_static "Color.get_oRANGE" (Obj.repr ())))));
                 ignore ((Obj.magic !bufferedImageGraphicsArray).(index)#drawRect ((Obj.magic (Obj.magic (!rectangle)))#x, (Obj.magic (Obj.magic (!rectangle)))#y, (Obj.magic (Obj.magic (!rectangle)))#width, (Obj.magic (Obj.magic (!rectangle)))#height))
             done
         done;

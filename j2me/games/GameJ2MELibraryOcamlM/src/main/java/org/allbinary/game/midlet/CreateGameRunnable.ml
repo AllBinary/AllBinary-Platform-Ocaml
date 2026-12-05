@@ -48,7 +48,7 @@ class createGameRunnable (demoGameMidlet_arg, hashtable_arg) =
         begin
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART_RUNNABLE, (Obj.magic self), commonStrings#rUN));
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             ignore ((Obj.magic demoGameMidlet)#commandAction ((MyCommandsFactory.getInstance ())#sET_DISPLAYABLE, !progressCanvas));
             ignore ((Obj.magic demoGameMidlet)#stopGameCanvasRunnableInterface ());
             ignore ((Obj.magic demoGameMidlet)#setGameCanvasRunnableInterface (((Obj.magic demoGameMidlet)#createGameCanvasRunnableInterface ())));

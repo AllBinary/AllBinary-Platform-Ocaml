@@ -38,9 +38,9 @@ class basicPersitance ((recordId_arg : string)) =
     val mutable persistanceStrings : PersistanceStrings.persistanceStrings = (Obj.magic 0)
     method persistanceStrings = persistanceStrings
     method set_persistanceStrings value' = persistanceStrings <- value'
-    val mutable platformRecordIdUtil : PlatformRecordIdUtil.platformRecordIdUtil = (Obj.magic 0)
-    method platformRecordIdUtil = platformRecordIdUtil
-    method set_platformRecordIdUtil value' = platformRecordIdUtil <- value'
+    val mutable platformRecordIdUtil : Obj.t = Obj.repr 0
+    method platformRecordIdUtil : 'r. 'r = Obj.magic platformRecordIdUtil
+    method set_platformRecordIdUtil : 'v. 'v -> unit = fun value' -> platformRecordIdUtil <- Obj.repr value'
     val mutable recordId : string = ""
     method recordId = recordId
     method set_recordId value' = recordId <- value'
@@ -94,7 +94,7 @@ class basicPersitance ((recordId_arg : string)) =
     method getRecordId : 'any1. 'any1 -> string = fun (abeClientInformation) ->
         let abeClientInformation = Obj.repr abeClientInformation in
         begin
-        (platformRecordIdUtil#getRecordId ((Obj.magic abeClientInformation), recordId))
+        ((Obj.magic platformRecordIdUtil)#getRecordId ((Obj.magic abeClientInformation), recordId))
         end [@@warning "-20"]
     
 
@@ -121,7 +121,7 @@ class basicPersitance ((recordId_arg : string)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         persistanceStrings <- ((PersistanceStrings.getInstance ()) :> PersistanceStrings.persistanceStrings);
-        platformRecordIdUtil <- ((PlatformRecordIdUtil.getInstance ()) :> PlatformRecordIdUtil.platformRecordIdUtil);
+        platformRecordIdUtil <- (Obj.repr (Obj.magic (java_call_static "PlatformRecordIdUtil.getInstance" (Obj.repr ()))));
         ();
         valueList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         idList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);

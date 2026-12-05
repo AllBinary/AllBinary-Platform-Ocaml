@@ -297,15 +297,15 @@ let jinit_themeValidation_2_TransformInfoInterface_HashMap (jself : Obj.t) ((tra
   ignore self [@@warning "-26-27-32"]
 let jinit_themeValidation_2_StoreThemeCategoryInterface_Node (jself : Obj.t) (storeThemeCategoryInterface, node) : unit =
   let self : themeValidation = Obj.magic jself in
-        self#set_transformInfoInterface ((storeThemeCategoryInterface#getTransformInfoInterface ()));
-        self#set_categoryAbPath ((storeThemeCategoryInterface#getPath ()));
-        let themeNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ThemeData.getInstance ())#nAME, (node#getChildNodes ()))))) in ();
+        self#set_transformInfoInterface (((Obj.magic storeThemeCategoryInterface)#getTransformInfoInterface ()));
+        self#set_categoryAbPath (((Obj.magic storeThemeCategoryInterface)#getPath ()));
+        let themeNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ThemeData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))))) in ();
         let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!themeNameNode))#getChildNodes ()))))) in ();
         self#set_themeName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
-        let previewImageNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ThemeData.getInstance ())#pREVIEW_IMAGE_NAME, (node#getChildNodes ()))))) in ();
+        let previewImageNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ThemeData.getInstance ())#pREVIEW_IMAGE_NAME, ((Obj.magic node)#getChildNodes ()))))) in ();
         let previewImageNameValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!previewImageNameNode))#getChildNodes ()))))) in ();
         self#set_themePreviewImageName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !previewImageNameValueNode))));
-        self#set_webAppAbPath ((storeThemeCategoryInterface#getWebAppPath ()));
+        self#set_webAppAbPath (((Obj.magic storeThemeCategoryInterface)#getWebAppPath ()));
         (self#init_j1 (storeThemeCategoryInterface));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "ThemeValidation" (fun arguments -> Obj.repr (new themeValidation (Obj.obj arguments)))
@@ -342,15 +342,15 @@ let new_themeValidation_2_TransformInfoInterface_HashMap ((transformInfoInterfac
   self [@@warning "-26-27"]
 let new_themeValidation_2_StoreThemeCategoryInterface_Node (storeThemeCategoryInterface, node) =
   let self = new themeValidation () in
-        self#set_transformInfoInterface ((storeThemeCategoryInterface#getTransformInfoInterface ()));
-        self#set_categoryAbPath ((storeThemeCategoryInterface#getPath ()));
-        let themeNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ThemeData.getInstance ())#nAME, (node#getChildNodes ()))))) in ();
+        self#set_transformInfoInterface (((Obj.magic storeThemeCategoryInterface)#getTransformInfoInterface ()));
+        self#set_categoryAbPath (((Obj.magic storeThemeCategoryInterface)#getPath ()));
+        let themeNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ThemeData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))))) in ();
         let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!themeNameNode))#getChildNodes ()))))) in ();
         self#set_themeName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
-        let previewImageNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ThemeData.getInstance ())#pREVIEW_IMAGE_NAME, (node#getChildNodes ()))))) in ();
+        let previewImageNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ThemeData.getInstance ())#pREVIEW_IMAGE_NAME, ((Obj.magic node)#getChildNodes ()))))) in ();
         let previewImageNameValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic (!previewImageNameNode))#getChildNodes ()))))) in ();
         self#set_themePreviewImageName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !previewImageNameValueNode))));
-        self#set_webAppAbPath ((storeThemeCategoryInterface#getWebAppPath ()));
+        self#set_webAppAbPath (((Obj.magic storeThemeCategoryInterface)#getWebAppPath ()));
         (self#init_j1 (storeThemeCategoryInterface));
   self [@@warning "-26-27"]
 

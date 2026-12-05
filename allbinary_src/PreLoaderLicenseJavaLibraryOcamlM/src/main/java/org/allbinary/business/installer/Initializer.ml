@@ -496,12 +496,12 @@ let jinit_initializer_1_Map (jself : Obj.t) (map) : unit =
   let self : initializer = Obj.magic jself in
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        let keys : Obj.t ref = ref ((Obj.repr (map#keySet ()))) in ();
+        let keys : Obj.t ref = ref ((Obj.repr ((Obj.magic map)#keySet ()))) in ();
         let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
         let size : int ref = ref ((Array.length (!keyArray))) in ();
         for index = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
-            let values : string array ref = ref ((Obj.magic (map#get (!key)))) in ();
+            let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
             ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
             ignore ((!stringBuffer)#append ("key: "));
@@ -521,12 +521,12 @@ let new_initializer_1_Map (map) =
   let self = new initializer () in
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
-        let keys : Obj.t ref = ref ((Obj.repr (map#keySet ()))) in ();
+        let keys : Obj.t ref = ref ((Obj.repr ((Obj.magic map)#keySet ()))) in ();
         let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
         let size : int ref = ref ((Array.length (!keyArray))) in ();
         for index = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
-            let values : string array ref = ref ((Obj.magic (map#get (!key)))) in ();
+            let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
             ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
             ignore ((!stringBuffer)#append ("key: "));

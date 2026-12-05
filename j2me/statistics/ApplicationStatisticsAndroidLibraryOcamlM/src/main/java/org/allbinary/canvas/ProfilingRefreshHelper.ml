@@ -53,10 +53,10 @@ class profilingRefreshHelper () =
         frameProcessingTimeElapsed <- ((Float.to_int (Unix.gettimeofday () *. 1000.0)) - frameProcessingTimeElapsed);
         if (firstTime <> true) then begin
             if (frameProcessingTimeElapsed > worstFrameProcessingTime) then begin
-                worstFrameProcessingTime <- frameProcessingTimeElapsed
+                worstFrameProcessingTime <- (java_int32 (frameProcessingTimeElapsed))
             end;
             if (frameProcessingTimeElapsed < bestFrameProcessingTime) then begin
-                bestFrameProcessingTime <- frameProcessingTimeElapsed
+                bestFrameProcessingTime <- (java_int32 (frameProcessingTimeElapsed))
             end
         end else begin
             firstTime <- false

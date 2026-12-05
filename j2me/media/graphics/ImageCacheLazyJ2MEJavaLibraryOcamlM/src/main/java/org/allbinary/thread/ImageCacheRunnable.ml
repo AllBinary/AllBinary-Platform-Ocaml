@@ -41,7 +41,7 @@ class imageCacheRunnable (jouter : Obj.t) (imageCache_arg) =
             ignore ((Obj.magic imageCache)#loadImages ());
             ignore ((Obj.magic imageCache)#loadRemainingAnimations ());
             ignore (self#setRunning (false));
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             if (not (!progressCanvas)#inProgress) then begin
                 ignore ((!progressCanvas)#endFromInitialLazyLoadingComplete ())
             end

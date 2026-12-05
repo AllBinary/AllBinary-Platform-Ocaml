@@ -93,7 +93,7 @@ class basicGraphicsPipeline ((points : BasicArrayList.basicArrayList)) =
                 y := (((!secondPoint)#getY ()) * !sin);
                 secondX := (((((!secondPoint)#getX ()) * !cos)) - !y);
                 secondY := (((((!secondPoint)#getX ()) * !sin)) + ((((!secondPoint)#getY ()) * !cos)));
-                point := ((!pointFactory)#createXY ((!secondX / 10000), (!secondY / 10000)));
+                point := ((!pointFactory)#createXY (((java_int32 (!secondX)) / 10000), ((java_int32 (!secondY)) / 10000)));
                 ignore ((!newBasicArrayList)#add (!point))
             end else begin
                 ignore ((!newBasicArrayList)#add (!secondPoint))

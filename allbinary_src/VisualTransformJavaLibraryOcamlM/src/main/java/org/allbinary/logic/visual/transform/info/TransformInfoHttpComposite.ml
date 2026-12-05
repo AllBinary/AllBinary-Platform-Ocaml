@@ -69,7 +69,7 @@ class transformInfoHttpComposite ((transformInfoInterface_arg : TransformInfoInt
         ();
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface_arg#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         transformInfoInterface <- (Obj.magic transformInfoInterface_arg)
       end

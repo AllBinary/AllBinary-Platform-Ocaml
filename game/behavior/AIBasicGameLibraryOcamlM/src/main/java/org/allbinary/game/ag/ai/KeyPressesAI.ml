@@ -85,11 +85,11 @@ class keyPressesAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBina
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        keys <- (Array.make ((hashtable#size ())) (Obj.magic 0));
+        keys <- (Array.make (((Obj.magic hashtable)#size ())) (Obj.magic 0));
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray (hashtable))) in ();
         let size : int ref = ref ((Array.length (!objectArray))) in ();
         for index = 0 to !size - 1 do
-            keys.(index) <- (Obj.magic (hashtable#get ((Obj.magic !objectArray.(index)))))
+            keys.(index) <- (Obj.magic ((Obj.magic hashtable)#get ((Obj.magic !objectArray.(index)))))
         done
       end
   end

@@ -95,7 +95,7 @@ class collidableCompositeLayer ((name_arg : string), (layerInfo : Rectangle.rect
         ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.repr collidableBaseBehaviorFactory) != (Obj.repr (Obj.magic (java_call_static "CollidableNeverCollideBehaviorFactory.getInstance" (Obj.repr ()))))) then begin
-            (self#setCollidableInferface ((collidableBaseBehaviorFactory#createBehavior ())))
+            (self#setCollidableInferface (((Obj.magic collidableBaseBehaviorFactory)#createBehavior ())))
         end
       end
   end [@@warning "-20"]

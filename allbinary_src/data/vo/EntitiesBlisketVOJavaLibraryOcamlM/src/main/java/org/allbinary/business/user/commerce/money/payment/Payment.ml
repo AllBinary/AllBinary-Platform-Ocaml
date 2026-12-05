@@ -421,20 +421,20 @@ let jinit_payment_1_HashMap (jself : Obj.t) ((payment : java_hash_map)) : unit =
   ignore self [@@warning "-26-27-32"]
 let jinit_payment_1_ServletRequest (jself : Obj.t) (request) : unit =
   let self : payment = Obj.magic jself in
-        self#set_name ((request#getParameter ((PaymentData.get_nAME ()))));
-        self#set_type_ ((request#getParameter ((PaymentData.get_tYPE ()))));
-        self#set_expiration ((request#getParameter ((PaymentData.get_eXPIRATION ()))));
-        self#set_number ((request#getParameter ((PaymentData.get_nUMBER ()))));
-        self#set_tenderType ((request#getParameter ((PaymentData.get_tENDERTYPE ()))));
-        self#set_transactionType ((request#getParameter ((PaymentData.get_tRANSACTIONTYPE ()))));
-        self#set_aba ((request#getParameter ((PaymentData.get_aBA ()))));
-        self#set_account ((request#getParameter ((PaymentData.get_aCCOUNT ()))));
-        self#set_accountType ((request#getParameter ((PaymentData.get_aCCOUNTTYPE ()))));
-        self#set_authorizationCode ((request#getParameter ((PaymentData.get_aUTHORIZATIONCODE ()))));
-        self#set_checkNumber ((request#getParameter ((PaymentData.get_cHECKNUMBER ()))));
-        self#set_checkType ((request#getParameter ((PaymentData.get_cHECKTYPE ()))));
-        self#set_driversLicense ((request#getParameter ((PaymentData.get_dRIVERSLICENSE ()))));
-        self#set_magneticInkCheckReader ((request#getParameter ((PaymentData.get_mAGNETICINKCHECKREADER ()))));
+        self#set_name (((Obj.magic request)#getParameter ((PaymentData.get_nAME ()))));
+        self#set_type_ (((Obj.magic request)#getParameter ((PaymentData.get_tYPE ()))));
+        self#set_expiration (((Obj.magic request)#getParameter ((PaymentData.get_eXPIRATION ()))));
+        self#set_number (((Obj.magic request)#getParameter ((PaymentData.get_nUMBER ()))));
+        self#set_tenderType (((Obj.magic request)#getParameter ((PaymentData.get_tENDERTYPE ()))));
+        self#set_transactionType (((Obj.magic request)#getParameter ((PaymentData.get_tRANSACTIONTYPE ()))));
+        self#set_aba (((Obj.magic request)#getParameter ((PaymentData.get_aBA ()))));
+        self#set_account (((Obj.magic request)#getParameter ((PaymentData.get_aCCOUNT ()))));
+        self#set_accountType (((Obj.magic request)#getParameter ((PaymentData.get_aCCOUNTTYPE ()))));
+        self#set_authorizationCode (((Obj.magic request)#getParameter ((PaymentData.get_aUTHORIZATIONCODE ()))));
+        self#set_checkNumber (((Obj.magic request)#getParameter ((PaymentData.get_cHECKNUMBER ()))));
+        self#set_checkType (((Obj.magic request)#getParameter ((PaymentData.get_cHECKTYPE ()))));
+        self#set_driversLicense (((Obj.magic request)#getParameter ((PaymentData.get_dRIVERSLICENSE ()))));
+        self#set_magneticInkCheckReader (((Obj.magic request)#getParameter ((PaymentData.get_mAGNETICINKCHECKREADER ()))));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "Payment" (fun arguments -> Obj.repr (new payment (Obj.obj arguments)))
 let new_payment_1_HashMap ((payment : java_hash_map)) =
@@ -464,20 +464,20 @@ let new_payment_1_HashMap ((payment : java_hash_map)) =
   self [@@warning "-26-27"]
 let new_payment_1_ServletRequest (request) =
   let self = new payment () in
-        self#set_name ((request#getParameter ((PaymentData.get_nAME ()))));
-        self#set_type_ ((request#getParameter ((PaymentData.get_tYPE ()))));
-        self#set_expiration ((request#getParameter ((PaymentData.get_eXPIRATION ()))));
-        self#set_number ((request#getParameter ((PaymentData.get_nUMBER ()))));
-        self#set_tenderType ((request#getParameter ((PaymentData.get_tENDERTYPE ()))));
-        self#set_transactionType ((request#getParameter ((PaymentData.get_tRANSACTIONTYPE ()))));
-        self#set_aba ((request#getParameter ((PaymentData.get_aBA ()))));
-        self#set_account ((request#getParameter ((PaymentData.get_aCCOUNT ()))));
-        self#set_accountType ((request#getParameter ((PaymentData.get_aCCOUNTTYPE ()))));
-        self#set_authorizationCode ((request#getParameter ((PaymentData.get_aUTHORIZATIONCODE ()))));
-        self#set_checkNumber ((request#getParameter ((PaymentData.get_cHECKNUMBER ()))));
-        self#set_checkType ((request#getParameter ((PaymentData.get_cHECKTYPE ()))));
-        self#set_driversLicense ((request#getParameter ((PaymentData.get_dRIVERSLICENSE ()))));
-        self#set_magneticInkCheckReader ((request#getParameter ((PaymentData.get_mAGNETICINKCHECKREADER ()))));
+        self#set_name (((Obj.magic request)#getParameter ((PaymentData.get_nAME ()))));
+        self#set_type_ (((Obj.magic request)#getParameter ((PaymentData.get_tYPE ()))));
+        self#set_expiration (((Obj.magic request)#getParameter ((PaymentData.get_eXPIRATION ()))));
+        self#set_number (((Obj.magic request)#getParameter ((PaymentData.get_nUMBER ()))));
+        self#set_tenderType (((Obj.magic request)#getParameter ((PaymentData.get_tENDERTYPE ()))));
+        self#set_transactionType (((Obj.magic request)#getParameter ((PaymentData.get_tRANSACTIONTYPE ()))));
+        self#set_aba (((Obj.magic request)#getParameter ((PaymentData.get_aBA ()))));
+        self#set_account (((Obj.magic request)#getParameter ((PaymentData.get_aCCOUNT ()))));
+        self#set_accountType (((Obj.magic request)#getParameter ((PaymentData.get_aCCOUNTTYPE ()))));
+        self#set_authorizationCode (((Obj.magic request)#getParameter ((PaymentData.get_aUTHORIZATIONCODE ()))));
+        self#set_checkNumber (((Obj.magic request)#getParameter ((PaymentData.get_cHECKNUMBER ()))));
+        self#set_checkType (((Obj.magic request)#getParameter ((PaymentData.get_cHECKTYPE ()))));
+        self#set_driversLicense (((Obj.magic request)#getParameter ((PaymentData.get_dRIVERSLICENSE ()))));
+        self#set_magneticInkCheckReader (((Obj.magic request)#getParameter ((PaymentData.get_mAGNETICINKCHECKREADER ()))));
   self [@@warning "-26-27"]
 
 

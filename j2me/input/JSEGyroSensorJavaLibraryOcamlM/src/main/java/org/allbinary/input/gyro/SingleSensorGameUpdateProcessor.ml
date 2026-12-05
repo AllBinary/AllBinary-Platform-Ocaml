@@ -44,7 +44,7 @@ class singleSensorGameUpdateProcessor () =
     initializer
       begin
         accelerometerSensorUpdateProcessor <- ((new AccelerometerSensorUpdateProcessor.accelerometerSensorUpdateProcessor ()) :> Processor.processor);
-        gyroSensorUpdateProcessor <- ((new GyroSensorUpdateProcessor.gyroSensorUpdateProcessor ()) :> Processor.processor);
+        gyroSensorUpdateProcessor <- ((Obj.obj (java_new "GyroSensorUpdateProcessor" (Obj.repr ()))) :> Processor.processor);
         ()
       end
   end

@@ -337,7 +337,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         (self#initInputProcessors ());
         rtsPlayerLayerInterface <- rtsPlayerLayerInterface_arg;
         list <- list_arg;
-        selectRTSLayerVisitorInterface <- (selectRTSLayerVisitorFactoryInterface#create ((Obj.magic self)));
+        selectRTSLayerVisitorInterface <- ((Obj.magic selectRTSLayerVisitorFactoryInterface)#create ((Obj.magic self)));
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
         upgradeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#uPGRADE, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE));

@@ -18,7 +18,7 @@
 open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.khronos.opengles.GL10 *)
 
-class uniformCameraPositionOpenGLProcessor ((_shaderComposite : ShaderComposite.shaderComposite), (_handleIndex : int)) =
+class uniformCameraPositionOpenGLProcessor (_shaderComposite, (_handleIndex : int)) =
   object
     inherit OpenGLObject3dProcessor.openGLObject3dProcessor ()
     

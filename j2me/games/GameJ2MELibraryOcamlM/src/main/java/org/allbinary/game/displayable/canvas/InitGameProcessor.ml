@@ -33,7 +33,7 @@ class initGameProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCanv
 
     method process () : unit =
         begin
-        if ((ProgressCanvasFactory.getInstance ())#isInGame ()) then begin
+        if ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#isInGame ()) then begin
             ignore (gameCanvas#setProcessGameProcessorInit ())
         end
         end [@@warning "-7"]

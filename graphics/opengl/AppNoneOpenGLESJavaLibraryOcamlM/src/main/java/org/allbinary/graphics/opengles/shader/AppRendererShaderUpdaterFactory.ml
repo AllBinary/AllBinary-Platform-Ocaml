@@ -21,12 +21,12 @@ open Allbinary_java [@@warning "-33"]
 class appRendererShaderUpdaterFactory () =
   object
     inherit ShaderUpdater.shaderUpdater ()
-    val mutable nULL_SHADER_COMPOSITE_ARRAY : ShaderComposite.shaderComposite array = (Obj.magic 0)
-    method nULL_SHADER_COMPOSITE_ARRAY = nULL_SHADER_COMPOSITE_ARRAY
-    method set_nULL_SHADER_COMPOSITE_ARRAY value' = nULL_SHADER_COMPOSITE_ARRAY <- value'
-    val mutable shaderCompositeArray : ShaderComposite.shaderComposite array = (Obj.magic 0)
-    method shaderCompositeArray = shaderCompositeArray
-    method set_shaderCompositeArray value' = shaderCompositeArray <- value'
+    val mutable nULL_SHADER_COMPOSITE_ARRAY : Obj.t = Obj.repr 0
+    method nULL_SHADER_COMPOSITE_ARRAY : 'r. 'r = Obj.magic nULL_SHADER_COMPOSITE_ARRAY
+    method set_nULL_SHADER_COMPOSITE_ARRAY : 'v. 'v -> unit = fun value' -> nULL_SHADER_COMPOSITE_ARRAY <- Obj.repr value'
+    val mutable shaderCompositeArray : Obj.t = Obj.repr 0
+    method shaderCompositeArray : 'r. 'r = Obj.magic shaderCompositeArray
+    method set_shaderCompositeArray : 'v. 'v -> unit = fun value' -> shaderCompositeArray <- Obj.repr value'
     val mutable shaderOpenGLProcessorArray : ShaderOpenGLProcessor.shaderOpenGLProcessor array = (Obj.magic 0)
     method shaderOpenGLProcessorArray = shaderOpenGLProcessorArray
     method set_shaderOpenGLProcessorArray value' = shaderOpenGLProcessorArray <- value'
@@ -45,12 +45,12 @@ class appRendererShaderUpdaterFactory () =
 
     initializer
       begin
-        nULL_SHADER_COMPOSITE_ARRAY <- (Array.make (0) (Obj.magic 0));
-        shaderCompositeArray <- nULL_SHADER_COMPOSITE_ARRAY;
+        nULL_SHADER_COMPOSITE_ARRAY <- (Obj.repr (Array.make (0) (Obj.magic 0)));
+        shaderCompositeArray <- (Obj.repr (Obj.magic nULL_SHADER_COMPOSITE_ARRAY));
         shaderOpenGLProcessorArray <- (Array.make (0) (Obj.magic 0));
         ()
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "AppRendererShaderUpdaterFactory" (fun arguments -> Obj.repr (new appRendererShaderUpdaterFactory (Obj.obj arguments)))
 
 let instanceC = (new appRendererShaderUpdaterFactory ())

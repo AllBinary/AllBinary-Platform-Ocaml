@@ -74,9 +74,9 @@ class relativeRelationship ((point : GPoint.gPoint), (typesAllowedList_arg : Bas
         ();
         ();
         ();
-        x <- (point#getX ());
-        y <- (point#getY ());
-        z <- (point#getZ ());
+        x <- ((Obj.magic point)#getX ());
+        y <- ((Obj.magic point)#getY ());
+        z <- ((Obj.magic point)#getZ ());
         typesAllowedList <- typesAllowedList_arg
       end
   end

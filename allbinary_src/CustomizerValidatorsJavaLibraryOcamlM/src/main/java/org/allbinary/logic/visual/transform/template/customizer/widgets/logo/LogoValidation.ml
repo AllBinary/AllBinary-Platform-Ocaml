@@ -207,8 +207,8 @@ class logoValidation () =
 let jinit_logoValidation_1_Node (jself : Obj.t) (node) : unit =
   let self : logoValidation = Obj.magic jself in
         self#set_isFile (false);
-        self#set_logoAbPath ((new AbPath.abPath (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEPATH, (node#getChildNodes ())))#getNodeValue ()), (StringUtil.getInstance ())#eMPTY_STRING)));
-        self#set_logoFile (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEFILENAME, (node#getChildNodes ())))#getNodeValue ()));
+        self#set_logoAbPath ((new AbPath.abPath (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEPATH, ((Obj.magic node)#getChildNodes ())))#getNodeValue ()), (StringUtil.getInstance ())#eMPTY_STRING)));
+        self#set_logoFile (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEFILENAME, ((Obj.magic node)#getChildNodes ())))#getNodeValue ()));
   ignore self [@@warning "-26-27-32"]
 let jinit_logoValidation_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
   let self : logoValidation = Obj.magic jself in
@@ -219,8 +219,8 @@ let () = java_register_constructor "LogoValidation" (fun arguments -> Obj.repr (
 let new_logoValidation_1_Node (node) =
   let self = new logoValidation () in
         self#set_isFile (false);
-        self#set_logoAbPath ((new AbPath.abPath (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEPATH, (node#getChildNodes ())))#getNodeValue ()), (StringUtil.getInstance ())#eMPTY_STRING)));
-        self#set_logoFile (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEFILENAME, (node#getChildNodes ())))#getNodeValue ()));
+        self#set_logoAbPath ((new AbPath.abPath (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEPATH, ((Obj.magic node)#getChildNodes ())))#getNodeValue ()), (StringUtil.getInstance ())#eMPTY_STRING)));
+        self#set_logoFile (((DomSearchHelper.getNode ((LogoData.getInstance ())#iMAGEFILENAME, ((Obj.magic node)#getChildNodes ())))#getNodeValue ()));
   self [@@warning "-26-27"]
 let new_logoValidation_1_HashMap ((hashMap : java_hash_map)) =
   let self = new logoValidation () in

@@ -30,7 +30,7 @@ class specialMessageUtil () =
     method get () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        ignore ((!stringBuffer)#append ((Memory.getInfo ())));
+        ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "Memory.getInfo" (Obj.repr ())))));
         ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
         ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic (java_call_static "GameStatisticsFactory.getInstance" (Obj.repr ())))))));
         ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));

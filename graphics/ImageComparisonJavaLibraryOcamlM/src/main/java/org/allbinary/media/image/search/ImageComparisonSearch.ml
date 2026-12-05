@@ -138,20 +138,20 @@ class imageComparisonSearch (bufferedImage, bufferedImage2, (_tolerance_arg : in
         (self#setBufferedImages ((Array.make (2) (Obj.magic 0))));
         (self#getBufferedImages ()).(0) <- bufferedImage;
         (self#getBufferedImages ()).(1) <- bufferedImage2;
-        imageHeight <- (bufferedImage#getHeight ());
-        imageWidth <- (bufferedImage#getWidth ());
-        if ((Obj.repr (bufferedImage#getHeight ())) != (Obj.repr (bufferedImage2#getHeight ()))) then begin
+        imageHeight <- ((Obj.magic bufferedImage)#getHeight ());
+        imageWidth <- ((Obj.magic bufferedImage)#getWidth ());
+        if ((Obj.repr ((Obj.magic bufferedImage)#getHeight ())) != (Obj.repr ((Obj.magic bufferedImage2)#getHeight ()))) then begin
             isSameHeight <- false;
-            if (imageHeight > (bufferedImage2#getHeight ())) then begin
-                imageHeight <- (bufferedImage2#getHeight ())
+            if (imageHeight > ((Obj.magic bufferedImage2)#getHeight ())) then begin
+                imageHeight <- ((Obj.magic bufferedImage2)#getHeight ())
             end
         end else begin
             isSameHeight <- true
         end;
-        if ((Obj.repr (bufferedImage#getWidth ())) != (Obj.repr (bufferedImage2#getWidth ()))) then begin
+        if ((Obj.repr ((Obj.magic bufferedImage)#getWidth ())) != (Obj.repr ((Obj.magic bufferedImage2)#getWidth ()))) then begin
             isSameWidth <- false;
-            if (imageWidth > (bufferedImage2#getWidth ())) then begin
-                imageWidth <- (bufferedImage2#getWidth ())
+            if (imageWidth > ((Obj.magic bufferedImage2)#getWidth ())) then begin
+                imageWidth <- ((Obj.magic bufferedImage2)#getWidth ())
             end
         end else begin
             isSameWidth <- true

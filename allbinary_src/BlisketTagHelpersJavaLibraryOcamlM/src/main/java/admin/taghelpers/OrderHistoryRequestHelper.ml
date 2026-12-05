@@ -150,7 +150,7 @@ class orderHistoryRequestHelper ((_hashMap : java_hash_map), pageContext) =
         groupId <- "";
         status <- "";
         ();
-        request <- Obj.repr ((Obj.magic (pageContext#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         (self#getFormData ())
       end
   end [@@warning "-20"]

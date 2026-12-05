@@ -124,7 +124,7 @@ class transformInfoHttp (parentViewOfThisTransformInfoInterface) =
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
-        abContext <- (new AbContext.abContext ((parentViewOfThisTransformInfoInterface#getPropertiesHashMap ()), (parentViewOfThisTransformInfoInterface#getPageContext ())))
+        abContext <- (new AbContext.abContext (((Obj.magic parentViewOfThisTransformInfoInterface)#getPropertiesHashMap ()), ((Obj.magic parentViewOfThisTransformInfoInterface)#getPageContext ())))
         end
       end
   end [@@warning "-20"]

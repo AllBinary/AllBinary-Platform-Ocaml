@@ -44,24 +44,6 @@ and update () : bool =
         true
         end
 
-and init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
-        let soundsFactoryInterface = Obj.repr soundsFactoryInterface in
-        begin
-        let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-        let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, (!commonString)#iNIT));
-        ignore ((ProgressCanvasFactory.getInstance ())#addNormalPortion (50, "Media Manager"));
-        ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#init ())
-        end [@@warning "-20"]
-
-and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
-        let soundsFactoryInterface = Obj.repr soundsFactoryInterface in
-        begin
-        ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#stopAll ());
-        ignore ((new Sounds.sounds ((Obj.magic soundsFactoryInterface)))#closeAll ());
-        ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ())
-        end [@@warning "-20"]
-
 and createPlayerFromInputStream : 'any1 'return. 'any1 * string -> 'return = fun (_stream, (_type_ : string)) ->
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
@@ -96,8 +78,6 @@ and getSupportedProtocols ((_content_type : string)) : string array =
 let () = java_register_static "AllBinaryMediaManager.isMuted" (fun arguments -> Obj.repr (isMuted (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.setMuted" (fun arguments -> Obj.repr (setMuted (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.update" (fun arguments -> Obj.repr (update (Obj.obj arguments)))
-let () = java_register_static "AllBinaryMediaManager.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
-let () = java_register_static "AllBinaryMediaManager.shutdown" (fun arguments -> Obj.repr (shutdown (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.createPlayerFromInputStream" (fun arguments -> Obj.repr (createPlayerFromInputStream (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.createPlayer" (fun arguments -> Obj.repr (createPlayer (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.playTone" (fun arguments -> Obj.repr (playTone (Obj.obj arguments)))
@@ -114,5 +94,25 @@ class allBinaryMediaManager () =
       end
   end
 let () = java_register_constructor "AllBinaryMediaManager" (fun arguments -> Obj.repr (new allBinaryMediaManager (Obj.obj arguments)))
+
+let init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
+        let soundsFactoryInterface = Obj.repr soundsFactoryInterface in
+        begin
+        let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+        let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
+        ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, (!commonString)#iNIT));
+        ignore ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#addNormalPortion (50, "Media Manager"));
+        ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#init ())
+        end [@@warning "-20"]
+
+and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
+        let soundsFactoryInterface = Obj.repr soundsFactoryInterface in
+        begin
+        ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#stopAll ());
+        ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#closeAll ());
+        ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ())
+        end [@@warning "-20"]
+let () = java_register_static "AllBinaryMediaManager.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
+let () = java_register_static "AllBinaryMediaManager.shutdown" (fun arguments -> Obj.repr (shutdown (Obj.obj arguments)))
 
 

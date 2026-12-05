@@ -16,11 +16,12 @@
 (* package org.allbinary.game.configuration *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import javax.microedition.lcdui.Gauge *)
 
 class gameConfigurationGauge ((gameConfiguration : GameConfiguration.gameConfiguration)) =
   object
-    inherit Gauge.gauge ((gameConfiguration#getName ()), (java_boolean_value (Obj.repr (gameConfiguration#isModifiable ()))), ((java_int_value (Obj.repr (gameConfiguration#getMaxValue ()))) - (java_int_value (Obj.repr (gameConfiguration#getMinValue ())))), ((java_int_value (Obj.repr (gameConfiguration#getValue ()))) - (java_int_value (Obj.repr (gameConfiguration#getMinValue ())))))
+    inherit Gauge.gauge (((Obj.magic gameConfiguration)#getName ()), (java_boolean_value (Obj.repr ((Obj.magic gameConfiguration)#isModifiable ()))), ((java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMaxValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ())))), ((java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ())))))
     
 
     initializer

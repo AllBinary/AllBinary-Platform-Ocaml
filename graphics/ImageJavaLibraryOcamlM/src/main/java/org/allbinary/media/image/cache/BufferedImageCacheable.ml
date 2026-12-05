@@ -66,7 +66,7 @@ class bufferedImageCacheable ((key_arg : BufferedImageInfo.bufferedImageInfo)) =
         bufferedImage <- (Obj.repr (Obj.magic 0));
         ();
         key <- key_arg;
-        (self#setBufferedImage ((new BufferedImage.bufferedImage ((key_arg#getWidth ()), (key_arg#getHeight ()), (key_arg#getType ())))))
+        (self#setBufferedImage ((new BufferedImage.bufferedImage (((Obj.magic key_arg)#getWidth ()), ((Obj.magic key_arg)#getHeight ()), ((Obj.magic key_arg)#getType ())))))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "BufferedImageCacheable" (fun arguments -> Obj.repr (new bufferedImageCacheable (Obj.obj arguments)))

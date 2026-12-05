@@ -167,7 +167,7 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
             end;
             let duration : int ref = ref ((currentSongSound#getDuration ())) in ();
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (pLAY))#append ((currentSongSound#getResource ())))#append (fOR))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
-            timeDelayHelper#set_delay (!duration);
+            timeDelayHelper#set_delay ((java_int32 (!duration)));
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#sONG_EXTRA, (java_int_value (Obj.repr ((Obj.magic resourceUtil)#getResourceId ((currentSongSound#getResource ())))))));
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#lEFT_VOLUME, leftVolume));
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#rIGHT_VOLUME, rightVolume));

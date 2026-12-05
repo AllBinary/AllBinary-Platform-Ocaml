@@ -394,8 +394,8 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
         isDropped <- false;
         ();
         (* super(...) is the inherit clause *) ();
-        initWidth <- (layerInfo#getWidth ());
-        initHeight <- (layerInfo#getHeight ());
+        initWidth <- ((Obj.magic layerInfo)#getWidth ());
+        initHeight <- ((Obj.magic layerInfo)#getHeight ());
         groupInterface <- groupInterface_arg;
         pickupBehavior <- Obj.repr ((Obj.magic (java_call_static "PickupBehavior.getNullInstance" (Obj.repr ()))))
       end

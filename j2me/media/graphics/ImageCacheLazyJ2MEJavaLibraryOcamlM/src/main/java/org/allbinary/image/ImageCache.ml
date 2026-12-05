@@ -115,7 +115,7 @@ class imageCache () =
     method firstProcess () : unit =
         begin
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-        let isHTML : bool ref = ref ((J2MEUtil.isHTML ())) in ();
+        let isHTML : bool ref = ref ((Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) in ();
         if !isHTML then begin
             processor <- (Processor.getInstance ());
             endProcessor <- ((new HTMLEndProcessor.hTMLEndProcessor (Obj.repr self) ()) :> Processor.processor)
@@ -196,8 +196,8 @@ class imageCache () =
                     end
                 end
             end;
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
-            let isHTML : bool ref = ref ((J2MEUtil.isHTML ())) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
+            let isHTML : bool ref = ref ((Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) in ();
             if ((loadNowList#isEmpty ()) && (((not !isHTML) || firstTime))) then begin
                 ignore ((!progressCanvas)#endFromInitialLazyLoadingComplete ())
             end else begin
@@ -316,7 +316,7 @@ class imageCache () =
     method creatImage : 'return. string -> 'return = fun ((key : string)) ->
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic resourceUtil)#getResourceAsStream (key)))) in ();
-        let image : Obj.t ref = ref ((Obj.repr ((ImageFactory.getInstance ())#createImageFromInputStream ((Obj.magic !inputStream))))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageFactory.getInstance" (Obj.repr ())))#createImageFromInputStream ((Obj.magic !inputStream))))) in ();
         ignore ((Obj.magic (!image))#setName (key));
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-7"]
@@ -360,7 +360,7 @@ class imageCache () =
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("InputStream: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic !inputStream))))))), (Obj.magic self), commonStrings#gET));
                 ignore ((Obj.magic tsUtil)#gc ());
                 ignore ((Obj.magic tsUtil)#gc ());
-                ignore ((self#logUtil)#putF ((Memory.getInfo ()), (Obj.magic self), commonStrings#gET));
+                ignore ((self#logUtil)#putF ((Obj.magic (java_call_static "Memory.getInfo" (Obj.repr ()))), (Obj.magic self), commonStrings#gET));
                 ignore (Unix.sleepf (Float.of_int (100) /. 1000.0));
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !inputStream))))
             end);

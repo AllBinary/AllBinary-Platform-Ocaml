@@ -48,7 +48,7 @@ class advancedRTSLayerFormFactory ((label : string), (itemArrayFactoryInterface 
         ();
         let scrollSelectionForm_arg : ScrollSelectionForm.scrollSelectionForm ref = ref (((ScrollSelectionForm.getNullScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
         (try
-            let items : Obj.t ref = ref ((Obj.repr (itemArrayFactoryInterface#getItems ()))) in ();
+            let items : Obj.t ref = ref ((Obj.repr ((Obj.magic itemArrayFactoryInterface)#getItems ()))) in ();
             scrollSelectionForm_arg := (RTSScrollSelectionFormFactory.getInstance (label, (Obj.magic !items)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();

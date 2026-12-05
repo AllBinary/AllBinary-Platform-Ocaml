@@ -157,10 +157,10 @@ class currentDisplayableFactory () =
             let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
             let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringMaker)#append ((stringUtil#toString ((Obj.magic openGlReadydisplayable)))));
-            if ((SWTUtil.get_isSWT ()) && (not ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
-                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((((!stringMaker)#append ((!commonSeps)#sPACE))#append ((SWTUtil.get_sWT ())))#append ((!commonSeps)#sPACE))#append (rUNNABLE))#append ((stringUtil#toString ((NullRunnable.getInstance ()))))))), (Obj.magic self), commonStrings#uPDATE))));
+            if ((Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))) && (not ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
+                ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((((!stringMaker)#append ((!commonSeps)#sPACE))#append ((Obj.magic (java_call_static "SWTUtil.get_sWT" (Obj.repr ())))))#append ((!commonSeps)#sPACE))#append (rUNNABLE))#append ((stringUtil#toString ((NullRunnable.getInstance ()))))))), (Obj.magic self), commonStrings#uPDATE))));
                 (self#setUsedRunnable ((NullWaitGameRunnable.getInstance ())))
-            end else if (J2MEUtil.isHTML ()) then begin
+            end else if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((((!stringMaker)#append ((!commonSeps)#sPACE))#append ((GraphicsStrings.getInstance ())#hTML))#append ((!commonSeps)#sPACE))#append (rUNNABLE))#append ((stringUtil#toString (runnable)))))), (Obj.magic self), commonStrings#uPDATE))));
                 (self#setUsedRunnable (runnable))
             end else if (((java_instanceof (Obj.repr (Obj.magic openGlReadydisplayable)) "DemoCanvas") || (java_instanceof (Obj.repr (Obj.magic openGlReadydisplayable)) "AllBinaryGameCanvas")) || ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) then begin

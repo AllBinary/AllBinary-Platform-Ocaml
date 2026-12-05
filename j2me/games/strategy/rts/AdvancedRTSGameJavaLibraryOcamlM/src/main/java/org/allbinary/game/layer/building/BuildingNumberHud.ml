@@ -33,7 +33,7 @@ open Allbinary_java [@@warning "-33"]
 
 class buildingNumberHud ((label : string), (maximum : int), (basicHudFactory : BasicHudFactory.basicHudFactory), (basicColor_arg : BasicColor.basicColor), (baseTextX_arg : int), (baseY_arg : int), (row_arg : int), (prefixLength_arg : int), (positionBeforeMeasurement_arg : bool)) =
   object (self)
-    inherit NumberStringHud.numberStringHud (label, maximum, (Obj.magic basicHudFactory)#aBSOLUTE, (Obj.magic basicHudFactory)#hORIZONTAL, 0, basicColor_arg) as super
+    inherit NumberStringHud.numberStringHud (label, maximum, (Obj.magic (Obj.magic basicHudFactory))#aBSOLUTE, (Obj.magic (Obj.magic basicHudFactory))#hORIZONTAL, 0, basicColor_arg) as super
     val mutable baseTextX : int = 0
     method baseTextX = baseTextX
     method set_baseTextX value' = baseTextX <- value'

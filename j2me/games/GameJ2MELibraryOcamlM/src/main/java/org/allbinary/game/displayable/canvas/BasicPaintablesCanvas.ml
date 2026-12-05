@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 
 class basicPaintablesCanvas (cmdListener, (name_arg : string), (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (paintableArray_arg : Paintable.paintable array)) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (cmdListener, name_arg, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
+    inherit GameCommandCanvas.gameCommandCanvas (cmdListener, name_arg, ((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), ((Obj.magic allBinaryGameLayerManager)#getForegroundBasicColor ())) as super
     val mutable paintableArray : Paintable.paintable array = (Obj.magic 0)
     method paintableArray = paintableArray
     method set_paintableArray value' = paintableArray <- value'
@@ -54,7 +54,7 @@ class basicPaintablesCanvas (cmdListener, (name_arg : string), (allBinaryGameLay
         ();
         (* super(...) is the inherit clause *) ();
         paintableArray <- paintableArray_arg;
-        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance ((allBinaryGameLayerManager#getBackgroundBasicColor ()), false))
+        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
       end
   end
 let () = java_register_constructor "BasicPaintablesCanvas" (fun arguments -> Obj.repr (new basicPaintablesCanvas (Obj.obj arguments)))

@@ -159,20 +159,20 @@ class imageComparisonResult ((name_arg : string), bufferedImage, bufferedImage2,
         frameOne <- frameOne_arg;
         frameTwo <- frameTwo_arg;
         (self#setTolerance (0));
-        let imageHeight_arg : int ref = ref ((bufferedImage#getHeight ())) in ();
-        let imageWidth_arg : int ref = ref ((bufferedImage#getWidth ())) in ();
-        if ((Obj.repr (bufferedImage#getHeight ())) != (Obj.repr (bufferedImage2#getHeight ()))) then begin
+        let imageHeight_arg : int ref = ref (((Obj.magic bufferedImage)#getHeight ())) in ();
+        let imageWidth_arg : int ref = ref (((Obj.magic bufferedImage)#getWidth ())) in ();
+        if ((Obj.repr ((Obj.magic bufferedImage)#getHeight ())) != (Obj.repr ((Obj.magic bufferedImage2)#getHeight ()))) then begin
             isSameHeight <- false;
-            if (!imageHeight_arg > (bufferedImage2#getHeight ())) then begin
-                imageHeight_arg := (bufferedImage2#getHeight ())
+            if (!imageHeight_arg > ((Obj.magic bufferedImage2)#getHeight ())) then begin
+                imageHeight_arg := ((Obj.magic bufferedImage2)#getHeight ())
             end
         end else begin
             isSameHeight <- true
         end;
-        if ((Obj.repr (bufferedImage#getWidth ())) != (Obj.repr (bufferedImage2#getWidth ()))) then begin
+        if ((Obj.repr ((Obj.magic bufferedImage)#getWidth ())) != (Obj.repr ((Obj.magic bufferedImage2)#getWidth ()))) then begin
             isSameWidth <- false;
-            if (!imageWidth_arg > (bufferedImage2#getWidth ())) then begin
-                imageWidth_arg := (bufferedImage2#getWidth ())
+            if (!imageWidth_arg > ((Obj.magic bufferedImage2)#getWidth ())) then begin
+                imageWidth_arg := ((Obj.magic bufferedImage2)#getWidth ())
             end
         end else begin
             isSameWidth <- true

@@ -279,7 +279,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         try
         begin
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
-        if (J2MEUtil.isHTML ()) then begin
+        if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             let commandArray : Obj.t array ref = ref ([| (!gameCommandsFactory)#sTART_COMMAND; (HighScoreCommands.getInstance ())#dISPLAY; (GameInputMappingCanvas.get_dISPLAY ()); (!gameCommandsFactory)#dISPLAY_ABOUT |]) in ();
             raise (Java_return (Obj.repr (!commandArray)))
         end else begin
@@ -295,7 +295,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
             ignore ((!commandList)#add ((HighScoreCommands.getInstance ())#dISPLAY));
             (try
                 let isOverScan : bool ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ())) in ();
-                if (SWTUtil.get_isSWT ()) then begin
+                if (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))) then begin
                     ignore ((!commandList)#add ((GameInputMappingCanvas.get_dISPLAY ())))
                 end else if (not !isOverScan) then begin
                     ignore ((!commandList)#add ((!gameCommandsFactory)#dISPLAY_OPTIONS));
@@ -699,8 +699,8 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         begin
         let mETHOD_NAME : string ref = ref ("showGamePaintable") in ();
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((self#commonStrings)#sTART, (Obj.magic self), !mETHOD_NAME))));
-        let isDefault : bool ref = ref ((J2MEUtil.isHTML ())) in ();
-        if ((((Obj.repr (Obj.magic gameCanvas)) != (Obj.repr (Obj.magic (java_call_static "NullGameCanvas.getInstance" (Obj.repr ()))))) && (((((Obj.magic gameCanvas)#isRunning ()) || !isDefault) || (SWTUtil.get_isSWT ())))) && (not ((((Obj.magic gameCanvas)#getType ()) = (Obj.magic (java_call_static "NullGameCanvas.get_tYPE" (Obj.repr ()))))))) then begin
+        let isDefault : bool ref = ref ((Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) in ();
+        if ((((Obj.repr (Obj.magic gameCanvas)) != (Obj.repr (Obj.magic (java_call_static "NullGameCanvas.getInstance" (Obj.repr ()))))) && (((((Obj.magic gameCanvas)#isRunning ()) || !isDefault) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ())))))) && (not ((((Obj.magic gameCanvas)#getType ()) = (Obj.magic (java_call_static "NullGameCanvas.get_tYPE" (Obj.repr ()))))))) then begin
             gameRunnable <- (Obj.magic gameCanvas)#gameRunnable;
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Showing Game", (Obj.magic self), !mETHOD_NAME))));
             (self#setPaintableInterface ((Obj.magic gameCanvas)))
@@ -736,7 +736,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART_RUNNABLE, (Obj.magic self), (self#commonStrings)#rUN));
         (try
-            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+            let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
             let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
             let openGLFeatureFactory : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
             ignore ((!progressCanvas)#addNormalPortion (50, "Demo Thread"));
@@ -763,7 +763,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
                 ignore ((Obj.magic (!currentDisplayableFactory))#setMyCanvas ((Obj.magic self)));
                 ignore ((Obj.magic (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ())))#onResume ())
             end;
-            if (((!features)#isDefault ((!openGLFeatureFactory)#oPENGL_AS_GAME_THREAD)) || (J2MEUtil.isHTML ())) then begin
+            if (((!features)#isDefault ((!openGLFeatureFactory)#oPENGL_AS_GAME_THREAD)) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
                 let demoGameRunnable_arg : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "DemoGameRunnable" (Obj.repr ((Obj.magic self))))))) in ();
                 let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
                 ignore ((Obj.magic (!currentDisplayableFactory))#setRunnable ((Obj.magic !demoGameRunnable_arg)));
@@ -798,7 +798,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
             if running then begin
                 ()
             end else begin
-                if (((((!features)#isDefault ((!openGLFeatureFactory)#oPENGL)) || (J2MEUtil.isHTML ()))) || (SWTUtil.get_isSWT ())) then begin
+                if (((((!features)#isDefault ((!openGLFeatureFactory)#oPENGL)) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))))) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ())))) then begin
                     let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
                     ignore ((Obj.magic (!currentDisplayableFactory))#clearRunnable ());
                     (self#end_ ())
@@ -812,7 +812,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
 
     method end_ () : unit =
         begin
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         ignore (baseGameStatistics#add ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (bOT_GAME_STATS))#append ((java_string_of (Obj.repr baseGameStatistics))))#append ((CommonSeps.getInstance ())#nEW_LINE))))));
         ignore (baseGameStatistics#init ());
@@ -994,7 +994,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
 
     method isSingleThread () : bool =
         begin
-        (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) || (SWTUtil.get_isSWT ()))
+        (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))))
         end [@@warning "-7"]
     
 
@@ -1044,7 +1044,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         gameStateFactory <- ((GameStateFactory.getInstance ()) :> GameStateFactory.gameStateFactory);
         threadFactoryUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadFactoryUtil.getInstance" (Obj.repr ()))));
         formUtil <- ((FormUtil.getInstance ()) :> FormUtil.formUtil);
-        fullscreenPaintable <- ((FullScreenPaintableFactory.getInstance ())#paintable :> Paintable.paintable);
+        fullscreenPaintable <- ((Obj.magic (java_call_static "FullScreenPaintableFactory.getInstance" (Obj.repr ())))#paintable :> Paintable.paintable);
         basicGameDemoPaintable <- ((StatePaintableFactory.getInstance ()) :> StatePaintable.statePaintable);
         specialAnimationInterface <- ((SpecialAnimation.getInstance ()) :> SpecialAnimation.specialAnimation);
         paintedSpecialAnimationInterface <- ((SpecialAnimation.getInstance ()) :> Animation.animation);
@@ -1054,7 +1054,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         realHighScoresPaintable <- ((new HighScoresPaintable.highScoresPaintable ()) :> HighScoresPaintable.highScoresPaintable);
         highScoresPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         state <- 0;
-        canvasThread <- ((NullThread.get_nULL_THREAD ()) :> java_thread);
+        canvasThread <- ((Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ()))) :> java_thread);
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (6000)) :> TimeDelayHelper.timeDelayHelper);
         basicColor <- (basicColorFactory#rED :> BasicColor.basicColor);
         ();
@@ -1067,7 +1067,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         defaultPaintableInterface <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         paintableInterface <- ((NullPaintable.getInstance ()) :> PaintableInterface.paintableInterface);
         ();
-        progressPaintable <- ((ProgressCanvasFactory.getLazyInstance ()) :> PaintableInterface.paintableInterface);
+        progressPaintable <- ((Obj.magic (java_call_static "ProgressCanvasFactory.getLazyInstance" (Obj.repr ()))) :> PaintableInterface.paintableInterface);
         tempWait <- (NullWaitGameRunnable.getInstance ())#wAIT;
         inputToGameKeyMapping <- ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
         gameRunnable <- ((NullWaitGameRunnable.getInstance ()) :> GameRunnable.gameRunnable);

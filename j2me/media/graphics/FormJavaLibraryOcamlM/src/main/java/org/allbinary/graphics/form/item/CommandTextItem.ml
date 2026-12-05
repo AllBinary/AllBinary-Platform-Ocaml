@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 
 class commandTextItem (command_arg, (layout : int), (altText : string), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object
-    inherit ABTextItem.aBTextItem ((command_arg#getLabel ()), layout, altText, backgroundBasicColor, foregroundBasicColor)
+    inherit ABTextItem.aBTextItem (((Obj.magic command_arg)#getLabel ()), layout, altText, backgroundBasicColor, foregroundBasicColor)
     val mutable command : Obj.t = Obj.repr 0
     method command : 'r. 'r = Obj.magic command
     method set_command : 'v. 'v -> unit = fun value' -> command <- Obj.repr value'

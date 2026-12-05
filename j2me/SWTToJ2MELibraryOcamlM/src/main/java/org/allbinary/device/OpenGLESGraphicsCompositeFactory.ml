@@ -20,29 +20,29 @@ open Allbinary_java [@@warning "-33"]
 
 class openGLESGraphicsCompositeFactory () =
   object
-    val mutable openGLESGraphicsFactory : OpenGLESGraphicsFactory.openGLESGraphicsFactory = (Obj.magic 0)
-    method openGLESGraphicsFactory = openGLESGraphicsFactory
-    method set_openGLESGraphicsFactory value' = openGLESGraphicsFactory <- value'
+    val mutable openGLESGraphicsFactory : Obj.t = Obj.repr 0
+    method openGLESGraphicsFactory : 'r. 'r = Obj.magic openGLESGraphicsFactory
+    method set_openGLESGraphicsFactory : 'v. 'v -> unit = fun value' -> openGLESGraphicsFactory <- Obj.repr value'
     
 
     method set : 'any1. 'any1 -> unit = fun (openGLESGraphicsFactory_arg) ->
         let openGLESGraphicsFactory_arg = Obj.repr openGLESGraphicsFactory_arg in
         begin
-        openGLESGraphicsFactory <- (Obj.magic openGLESGraphicsFactory_arg)
+        openGLESGraphicsFactory <- Obj.repr ((Obj.magic openGLESGraphicsFactory_arg))
         end [@@warning "-20"]
     
 
     method get : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (openGLESGraphicsFactory))
+        (Obj.magic ((Obj.magic openGLESGraphicsFactory)))
         end
 
     initializer
       begin
-        openGLESGraphicsFactory <- ((new OpenGLESGraphicsFactory.openGLESGraphicsFactory ()) :> OpenGLESGraphicsFactory.openGLESGraphicsFactory);
+        openGLESGraphicsFactory <- (Obj.repr (Obj.obj (java_new "OpenGLESGraphicsFactory" (Obj.repr ()))));
         ()
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "OpenGLESGraphicsCompositeFactory" (fun arguments -> Obj.repr (new openGLESGraphicsCompositeFactory (Obj.obj arguments)))
 
 let instance = (new openGLESGraphicsCompositeFactory ())

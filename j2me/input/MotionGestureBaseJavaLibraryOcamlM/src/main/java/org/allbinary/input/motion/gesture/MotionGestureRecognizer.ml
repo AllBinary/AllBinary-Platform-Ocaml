@@ -37,9 +37,9 @@ class motionGestureRecognizer ((id : int)) =
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
-    val mutable j2seMath : J2SEMath.j2SEMath = (Obj.magic 0)
-    method j2seMath = j2seMath
-    method set_j2seMath value' = j2seMath <- value'
+    val mutable j2seMath : Obj.t = Obj.repr 0
+    method j2seMath : 'r. 'r = Obj.magic j2seMath
+    method set_j2seMath : 'v. 'v -> unit = fun value' -> j2seMath <- Obj.repr value'
     val mutable origin : GPoint.gPoint = (Obj.magic 0)
     method origin = origin
     method set_origin value' = origin <- value'
@@ -103,12 +103,12 @@ class motionGestureRecognizer ((id : int)) =
         ignore (line#setP1 (previous));
         ignore (line#setP2 ((Obj.magic current)));
         let minimumMotionGesture : int ref = ref (((MotionGestureConfigurationFactory.getInstance ())#getMinimumMotionGesture ())) in ();
-        if (((j2seMath#abs ((line#getDeltaX ()))) < (float_of_int (!minimumMotionGesture))) && ((j2seMath#abs ((line#getDeltaY ()))) < (float_of_int (!minimumMotionGesture)))) then begin
+        if ((((Obj.magic j2seMath)#abs ((line#getDeltaX ()))) < (float_of_int (!minimumMotionGesture))) && (((Obj.magic j2seMath)#abs ((line#getDeltaY ()))) < (float_of_int (!minimumMotionGesture)))) then begin
             intermediate <- (Obj.magic current);
             raise (Java_return (Obj.repr (())))
         end;
         let gradient : float ref = ref ((line#getGradient ())) in ();
-        let absGradient : float ref = ref ((j2seMath#abs (!gradient))) in ();
+        let absGradient : float ref = ref (((Obj.magic j2seMath)#abs (!gradient))) in ();
         let conf : MotionGestureConfiguration.motionGestureConfiguration ref = ref (((MotionGestureConfigurationFactory.getInstance ()) :> MotionGestureConfiguration.motionGestureConfiguration)) in ();
         let touchMotionGestureFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))))) in ();
         let newMotionGesture : MotionGestureInput.motionGestureInput ref = ref (((Obj.magic (Obj.magic (!touchMotionGestureFactory)))#nO_MOTION :> MotionGestureInput.motionGestureInput)) in ();
@@ -195,7 +195,7 @@ class motionGestureRecognizer ((id : int)) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        j2seMath <- ((J2SEMath.getInstance ()) :> J2SEMath.j2SEMath);
+        j2seMath <- (Obj.repr (Obj.magic (java_call_static "J2SEMath.getInstance" (Obj.repr ()))));
         origin <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         previous <- (origin :> GPoint.gPoint);
         intermediate <- (origin :> GPoint.gPoint);

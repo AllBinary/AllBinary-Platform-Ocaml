@@ -332,7 +332,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), "Category(CategoryPropertiesFactoryInterface)"))
         end;
-        categoryPropertiesInterface <- (categoryPropertiesFactoryInterface#getInstance ());
+        categoryPropertiesInterface <- ((Obj.magic categoryPropertiesFactoryInterface)#getInstance ());
         categoryHierarchyInterface <- (Obj.magic (new CategoryHierarchy.categoryHierarchy ((Obj.magic self), (Obj.magic self))));
         (self#log ())
         end
@@ -341,13 +341,13 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_category_2 (jself : Obj.t) ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface), (level : int)) : unit =
   let self : category = Obj.magic jself in
-        self#set_categoryPropertiesInterface ((categoryPropertiesFactoryInterface#getInstance ()));
+        self#set_categoryPropertiesInterface (((Obj.magic categoryPropertiesFactoryInterface)#getInstance ()));
         self#set_categoryHierarchyInterface ((Obj.magic (CategoryHierarchy.new_categoryHierarchy_3_CategoryInterface_CategoryInterface_int (Obj.magic ((Obj.magic self), (Obj.magic self), level)))));
         (self#log ());
   ignore self [@@warning "-26-27-32"]
 let jinit_category_3 (jself : Obj.t) ((rootCategoryInterface : CategoryInterface.categoryInterface), (parentCategoryInterface : CategoryInterface.categoryInterface), (categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) : unit =
   let self : category = Obj.magic jself in
-        self#set_categoryPropertiesInterface ((Obj.magic (categoryPropertiesFactoryInterface#getInstance ())));
+        self#set_categoryPropertiesInterface ((Obj.magic ((Obj.magic categoryPropertiesFactoryInterface)#getInstance ())));
         self#set_categoryHierarchyInterface ((Obj.magic (new CategoryHierarchy.categoryHierarchy (rootCategoryInterface, parentCategoryInterface))));
         (self#log ());
   ignore self [@@warning "-26-27-32"]
@@ -355,7 +355,7 @@ let () = java_register_constructor "Category" (fun arguments -> Obj.repr (new ca
 let new_category_2 ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface), (level : int)) =
   jskip_category := true;
   let self = new category ((Obj.magic categoryPropertiesFactoryInterface)) in
-        self#set_categoryPropertiesInterface ((categoryPropertiesFactoryInterface#getInstance ()));
+        self#set_categoryPropertiesInterface (((Obj.magic categoryPropertiesFactoryInterface)#getInstance ()));
         self#set_categoryHierarchyInterface ((Obj.magic (CategoryHierarchy.new_categoryHierarchy_3_CategoryInterface_CategoryInterface_int (Obj.magic ((Obj.magic self), (Obj.magic self), level)))));
         (self#log ());
   self [@@warning "-26-27"]
@@ -363,7 +363,7 @@ let () = java_register_constructor "Category:2" (fun arguments -> Obj.repr (new_
 let new_category_3 ((rootCategoryInterface : CategoryInterface.categoryInterface), (parentCategoryInterface : CategoryInterface.categoryInterface), (categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) =
   jskip_category := true;
   let self = new category ((Obj.magic categoryPropertiesFactoryInterface)) in
-        self#set_categoryPropertiesInterface ((Obj.magic (categoryPropertiesFactoryInterface#getInstance ())));
+        self#set_categoryPropertiesInterface ((Obj.magic ((Obj.magic categoryPropertiesFactoryInterface)#getInstance ())));
         self#set_categoryHierarchyInterface ((Obj.magic (new CategoryHierarchy.categoryHierarchy (rootCategoryInterface, parentCategoryInterface))));
         (self#log ());
   self [@@warning "-26-27"]

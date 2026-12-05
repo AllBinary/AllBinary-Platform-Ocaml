@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory *)
 (* import org.allbinary.graphics.opengles.OpenGLProcessor *)
 
-class platformShaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : Shader.shader array), compositeShaderUpdater_arg, (shaderInitializer_arg : ShaderInitializer.shaderInitializer), (modelViewProjection_arg : ModelViewProjection.modelViewProjection), (colorOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (vertexOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor)) =
+class platformShaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : Shader.shader array), compositeShaderUpdater_arg, (shaderInitializer_arg : ShaderInitializer.shaderInitializer), modelViewProjection_arg, (colorOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor), (vertexOpenGLProcessor_arg : OpenGLProcessor.openGLProcessor)) =
   object
     inherit ShaderComposite.shaderComposite (requiresOpenGLVersion_arg, shaderArray_arg, compositeShaderUpdater_arg, shaderInitializer_arg, modelViewProjection_arg, colorOpenGLProcessor_arg, vertexOpenGLProcessor_arg, (NullOpenGLProcessorFactory.getInstance ()))
     

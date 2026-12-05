@@ -327,23 +327,23 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
 let jinit_orderHistory_2_BasketInterface_OrderHistory (jself : Obj.t) ((basketInterface : BasketInterface.basketInterface), orderHistory) : unit =
   let self : orderHistory = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
-        self#set_userName ((orderHistory#getUserName ()));
-        self#set_shippingAddress ((orderHistory#getShippingAddress ()));
-        self#set_billingAddress ((orderHistory#getBillingAddress ()));
-        self#set_payment ((orderHistory#getPaymentInfo ()));
-        self#set_shipDate ((orderHistory#getShipDate ()));
-        self#set_orderDate ((orderHistory#getOrderDate ()));
-        self#set_transDate ((orderHistory#getTransDate ()));
-        self#set_cancelDate ((orderHistory#getCancelDate ()));
-        self#set_status ((orderHistory#getStatus ()));
-        self#set_subTotal ((orderHistory#getSubTotal ()));
-        self#set_shippingCost ((orderHistory#getShippingCost ()));
-        self#set_taxes ((orderHistory#getTaxes ()));
-        self#set_total ((orderHistory#getTotal ()));
-        ignore (self#setUserComments ((Obj.magic (orderHistory#getUserComments ()))));
-        ignore (self#setUserCancelComments ((Obj.magic (orderHistory#getUserCancelComments ()))));
-        ignore (self#setStoreComments ((Obj.magic (orderHistory#getStoreComments ()))));
-        ignore (self#setStoreCancelComments ((Obj.magic (orderHistory#getStoreCancelComments ()))));
+        self#set_userName (((Obj.magic orderHistory)#getUserName ()));
+        self#set_shippingAddress (((Obj.magic orderHistory)#getShippingAddress ()));
+        self#set_billingAddress (((Obj.magic orderHistory)#getBillingAddress ()));
+        self#set_payment (((Obj.magic orderHistory)#getPaymentInfo ()));
+        self#set_shipDate (((Obj.magic orderHistory)#getShipDate ()));
+        self#set_orderDate (((Obj.magic orderHistory)#getOrderDate ()));
+        self#set_transDate (((Obj.magic orderHistory)#getTransDate ()));
+        self#set_cancelDate (((Obj.magic orderHistory)#getCancelDate ()));
+        self#set_status (((Obj.magic orderHistory)#getStatus ()));
+        self#set_subTotal (((Obj.magic orderHistory)#getSubTotal ()));
+        self#set_shippingCost (((Obj.magic orderHistory)#getShippingCost ()));
+        self#set_taxes (((Obj.magic orderHistory)#getTaxes ()));
+        self#set_total (((Obj.magic orderHistory)#getTotal ()));
+        ignore (self#setUserComments ((Obj.magic ((Obj.magic orderHistory)#getUserComments ()))));
+        ignore (self#setUserCancelComments ((Obj.magic ((Obj.magic orderHistory)#getUserCancelComments ()))));
+        ignore (self#setStoreComments ((Obj.magic ((Obj.magic orderHistory)#getStoreComments ()))));
+        ignore (self#setStoreCancelComments ((Obj.magic ((Obj.magic orderHistory)#getStoreCancelComments ()))));
   ignore self [@@warning "-26-27-32"]
 let jinit_orderHistory_2_BasketInterface_HashMap (jself : Obj.t) ((basketInterface : BasketInterface.basketInterface), (orderHistoryHashMap : java_hash_map)) : unit =
   let self : orderHistory = Obj.magic jself in

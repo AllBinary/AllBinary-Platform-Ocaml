@@ -50,7 +50,7 @@ class notificationUtil () =
         let intent : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "CommandUriAction.getInstance" (Obj.repr ())))#getIntent ((Obj.magic command))))) in ();
         let integer : int ref = ref (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceId (resource))) in ();
         let fLAG_IMMUTABLE : int ref = ref ((1 lsl 26)) in ();
-        let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();
+        let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
         let pendingIntent : Obj.t ref = ref ((Obj.repr (PendingIntent.getActivity ((Obj.magic !context), 0, (Obj.magic !intent), (if (!sDK_VERSION > 22) then !fLAG_IMMUTABLE else 0))))) in ();
         if (notificationBuilder == (Obj.magic 0)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
@@ -67,7 +67,7 @@ class notificationUtil () =
         notificationManager <- (Obj.repr (Obj.magic (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#getSystemService ((Context.get_nOTIFICATION_SERVICE ())))));
         notificationBuilder <- ((Obj.magic 0) :> NotificationBuilder.notificationBuilder);
         ();
-        let sDK_VERSION : int ref = ref (((AndroidInfoFactory.getInstance ())#getVersion ())) in ();
+        let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
         if (!sDK_VERSION > 22) then begin
             notificationBuilder <- ((new NotificationBuilderAPI23.notificationBuilderAPI23 ()) :> NotificationBuilder.notificationBuilder)
         end else begin

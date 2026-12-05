@@ -35,9 +35,9 @@ open Allbinary_java [@@warning "-33"]
 class loadGameForm (commandListener, (title_arg : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
     inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor) as super
-    val mutable meUtil : MIDPUtil.mIDPUtil = (Obj.magic 0)
-    method meUtil = meUtil
-    method set_meUtil value' = meUtil <- value'
+    val mutable meUtil : Obj.t = Obj.repr 0
+    method meUtil : 'r. 'r = Obj.magic meUtil
+    method set_meUtil : 'v. 'v -> unit = fun value' -> meUtil <- Obj.repr value'
     val mutable areChoices : bool = false
     method areChoices = areChoices
     method set_areChoices value' = areChoices <- value'
@@ -64,7 +64,7 @@ class loadGameForm (commandListener, (title_arg : string), (backgrounBasicColor 
             (self#add (!list, "Select A Saved Game", (Obj.magic (java_call_static "Choice.get_eXCLUSIVE" (Obj.repr ())))));
             areChoices <- true
         end else begin
-            ignore (meUtil#appendItem ((Obj.magic self), (Obj.obj (java_new "StringItem" (Obj.repr ("No Saved Games", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Item.get_pLAIN" (Obj.repr ())))))))));
+            ignore ((Obj.magic meUtil)#appendItem ((Obj.magic self), (Obj.obj (java_new "StringItem" (Obj.repr ("No Saved Games", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Item.get_pLAIN" (Obj.repr ())))))))));
             areChoices <- false
         end;
         ignore (super#update ())
@@ -78,7 +78,7 @@ class loadGameForm (commandListener, (title_arg : string), (backgrounBasicColor 
         if (((Obj.magic list)#size ()) > 0) then begin
             ignore ((Obj.magic (!choiceGroup))#setSelectedIndex (0, true))
         end;
-        ignore (meUtil#appendItem ((Obj.magic self), (Obj.magic !choiceGroup)))
+        ignore ((Obj.magic meUtil)#appendItem ((Obj.magic self), (Obj.magic !choiceGroup)))
         end [@@warning "-7-20"]
     
 
@@ -126,7 +126,7 @@ class loadGameForm (commandListener, (title_arg : string), (backgrounBasicColor 
 
     initializer
       begin
-        meUtil <- ((MIDPUtil.getInstance ()) :> MIDPUtil.mIDPUtil);
+        meUtil <- (Obj.repr (Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ()))));
         areChoices <- false;
         ();
         (* super(...) is the inherit clause *) ();
@@ -134,7 +134,7 @@ class loadGameForm (commandListener, (title_arg : string), (backgrounBasicColor 
         (self#update ());
         (self#initCommands (commandListener))
       end
-  end
+  end [@@warning "-20"]
 let () = java_register_constructor "LoadGameForm" (fun arguments -> Obj.repr (new loadGameForm (Obj.obj arguments)))
 
 

@@ -28,7 +28,7 @@ let get_nAME () = nAME
 let () = java_register_static "ConsolidateMotionRectangles.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
 class consolidateMotionRectangles (motionRectangles) =
   object (self)
-    inherit MotionRectangles.motionRectangles (nAME, (motionRectangles#getImageComparisonResult ()))
+    inherit MotionRectangles.motionRectangles (nAME, ((Obj.magic motionRectangles)#getImageComparisonResult ()))
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'
@@ -75,7 +75,7 @@ class consolidateMotionRectangles (motionRectangles) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        let vector : BasicArrayList.basicArrayList ref = ref (((motionRectangles#getVector ()) :> BasicArrayList.basicArrayList)) in ();
+        let vector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic motionRectangles)#getVector ()) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
             let motionRectangle : Obj.t ref = ref ((Obj.repr (Obj.magic ((!vector)#get (index))))) in ();

@@ -62,7 +62,7 @@ class emailServerConfigurationView () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_emailServerConfigurationView_1_Node (jself : Obj.t) (node) : unit =
   let self : emailServerConfigurationView = Obj.magic jself in
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let server : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_sERVER ()), (Obj.magic !childNodeList)))) in ();
         let accountName : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_aCCOUNT ()), (Obj.magic !childNodeList)))) in ();
         let password : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_pASSWORD ()), (Obj.magic !childNodeList)))) in ();
@@ -75,7 +75,7 @@ let jinit_emailServerConfigurationView_1_EmailServerConfigurationInterface (jsel
 let () = java_register_constructor "EmailServerConfigurationView" (fun arguments -> Obj.repr (new emailServerConfigurationView (Obj.obj arguments)))
 let new_emailServerConfigurationView_1_Node (node) =
   let self = new emailServerConfigurationView () in
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let server : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_sERVER ()), (Obj.magic !childNodeList)))) in ();
         let accountName : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_aCCOUNT ()), (Obj.magic !childNodeList)))) in ();
         let password : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((EmailServerConfigurationData.get_pASSWORD ()), (Obj.magic !childNodeList)))) in ();

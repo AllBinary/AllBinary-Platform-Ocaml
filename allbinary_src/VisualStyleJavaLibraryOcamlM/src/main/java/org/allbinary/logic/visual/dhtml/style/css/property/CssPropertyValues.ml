@@ -92,7 +92,7 @@ let jinit_cssPropertyValues_1 (jself : Obj.t) (node) : unit =
   let self : cssPropertyValues = Obj.magic jself in
         let indexPropertyValueHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         self#set_propertyValueVector (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList));
-        let cssPropertyNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssPropertyValueData.getInstance ())#nAME, (node#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+        let cssPropertyNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssPropertyValueData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Number Of Properties: " ^ java_string_of (Obj.repr (((!cssPropertyNodeVector)#size ())))), (Obj.magic self), "CssProperties()"))
         end;
@@ -120,7 +120,7 @@ let rec new_cssPropertyValues_1 (node) =
   let self = new cssPropertyValues () in
         let indexPropertyValueHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         self#set_propertyValueVector (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList));
-        let cssPropertyNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssPropertyValueData.getInstance ())#nAME, (node#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+        let cssPropertyNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssPropertyValueData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Number Of Properties: " ^ java_string_of (Obj.repr (((!cssPropertyNodeVector)#size ())))), (Obj.magic self), "CssProperties()"))
         end;

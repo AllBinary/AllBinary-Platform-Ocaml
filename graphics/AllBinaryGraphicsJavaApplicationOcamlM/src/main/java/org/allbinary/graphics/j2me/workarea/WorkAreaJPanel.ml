@@ -559,9 +559,9 @@ class workAreaJPanel (workAreaDom, dimension) =
         if not jskip then begin ();
         (try
             (self#initComponents ());
-            name <- (workAreaDom#getName ());
+            name <- ((Obj.magic workAreaDom)#getName ());
             (self#initMyComponents (dimension));
-            let canvasNodeList : BasicArrayList.basicArrayList ref = ref (((workAreaDom#getCanvasNodes ()) :> BasicArrayList.basicArrayList)) in ();
+            let canvasNodeList : BasicArrayList.basicArrayList ref = ref ((((Obj.magic workAreaDom)#getCanvasNodes ()) :> BasicArrayList.basicArrayList)) in ();
             let numberOfFrames : int ref = ref (((!canvasNodeList)#size ())) in ();
             for index = 0 to !numberOfFrames - 1 do
                 let node : Obj.t ref = ref ((Obj.repr (Obj.magic ((!canvasNodeList)#get (index))))) in ();

@@ -54,12 +54,12 @@ class basicPlatormGeographicMapCellType ((types_arg : BasicArrayList.basicArrayL
       begin
         ();
         ();
-        let size : int ref = ref ((types_arg#size ())) in ();
+        let size : int ref = ref (((Obj.magic types_arg)#size ())) in ();
         let typeArray : int array ref = ref ((Array.make (!size) 0)) in ();
         let typeAsInteger : int ref = ref ((Obj.magic 0)) in ();
         let type_ : int ref = ref (0) in ();
         for index = 0 to !size - 1 do
-            typeAsInteger := ((Obj.magic (types_arg#get (index))));
+            typeAsInteger := ((Obj.magic ((Obj.magic types_arg)#get (index))));
             type_ := (!typeAsInteger);
             ignore (new GeographicMapCellType.geographicMapCellType (!type_, 0));
             !typeArray.(index) <- !type_

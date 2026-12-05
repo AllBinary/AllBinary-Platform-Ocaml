@@ -369,7 +369,7 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
         buttonBasicColor <- foregroundBasicColor;
         border <- border_arg;
         halfBorder <- ((border_arg asr 1));
-        paintable <- (formPaintableFactory#getInstanceItemPaintable ((Obj.magic self)))
+        paintable <- ((Obj.magic formPaintableFactory)#getInstanceItemPaintable ((Obj.magic self)))
       end
   end
 let () = java_register_constructor "ScrollSelectionForm" (fun arguments -> Obj.repr (new scrollSelectionForm (Obj.obj arguments)))

@@ -153,16 +153,16 @@ class downloadableInventoryItemView ((transformInfoInterface_arg : TransformInfo
     method getItemFilePath () : string =
         begin
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let filePathData : FilePathData.filePathData ref = ref (((FilePathData.getInstance ()) :> FilePathData.filePathData)) in ();
+        let filePathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ()))))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore ((!stringBuffer)#append ((URLGLOBALS.getWebappPath ())));
         ignore ((!stringBuffer)#append (((!storeFrontInterface)#getCurrentHostNamePath ())));
         ignore ((!stringBuffer)#append ((itemInterface#getCategory ())));
-        ignore ((!stringBuffer)#appendchar ((!filePathData)#sEPARATORCHAR));
+        ignore ((!stringBuffer)#appendchar ((Obj.magic (Obj.magic (!filePathData)))#sEPARATORCHAR));
         ignore ((!stringBuffer)#append ((itemInterface#getId ())));
-        ignore ((!stringBuffer)#appendchar ((!filePathData)#sEPARATORCHAR));
+        ignore ((!stringBuffer)#appendchar ((Obj.magic (Obj.magic (!filePathData)))#sEPARATORCHAR));
         ignore ((!stringBuffer)#append ((downloadableItem#getId ())));
-        ignore ((!stringBuffer)#appendchar ((!filePathData)#sEPARATORCHAR));
+        ignore ((!stringBuffer)#appendchar ((Obj.magic (Obj.magic (!filePathData)))#sEPARATORCHAR));
         (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     

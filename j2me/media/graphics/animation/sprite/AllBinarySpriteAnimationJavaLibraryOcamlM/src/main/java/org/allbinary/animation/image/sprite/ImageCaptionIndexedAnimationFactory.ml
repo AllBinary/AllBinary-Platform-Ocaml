@@ -71,9 +71,9 @@ class imageCaptionIndexedAnimationFactory (captionImage_arg, spriteMovieImage_ar
     val mutable soundInterface : Sound.sound = (Obj.magic 0)
     method soundInterface = soundInterface
     method set_soundInterface value' = soundInterface <- value'
-    val mutable scaleProperties : ScaleProperties.scaleProperties = (Obj.magic 0)
-    method scaleProperties = scaleProperties
-    method set_scaleProperties value' = scaleProperties <- value'
+    val mutable scaleProperties : Obj.t = Obj.repr 0
+    method scaleProperties : 'r. 'r = Obj.magic scaleProperties
+    method set_scaleProperties : 'v. 'v -> unit = fun value' -> scaleProperties <- Obj.repr value'
     val mutable animationBehaviorFactory : AnimationBehaviorFactory.animationBehaviorFactory = (Obj.magic 0)
     method animationBehaviorFactory = animationBehaviorFactory
     method set_animationBehaviorFactory value' = animationBehaviorFactory <- value'
@@ -82,9 +82,9 @@ class imageCaptionIndexedAnimationFactory (captionImage_arg, spriteMovieImage_ar
 
     method getInstance : 'return. int -> 'return = fun ((_instanceId : int)) ->
         begin
-        let scaledImage : Obj.t ref = ref ((Obj.repr (animationFactoryImageScaleUtil#createImage ((Obj.magic captionImage), ((Obj.magic captionImage)#getWidth ()), ((Obj.magic captionImage)#getHeight ()), scaleProperties#scaleWidth, scaleProperties#scaleHeight)))) in ();
+        let scaledImage : Obj.t ref = ref ((Obj.repr (animationFactoryImageScaleUtil#createImage ((Obj.magic captionImage), ((Obj.magic captionImage)#getWidth ()), ((Obj.magic captionImage)#getHeight ()), (Obj.magic scaleProperties)#scaleWidth, (Obj.magic scaleProperties)#scaleHeight)))) in ();
         let animationInterface : Animation.animation ref = ref (((new ImageAnimation.imageAnimation ((Obj.magic !scaledImage), (animationBehaviorFactory#getOrCreateInstance ()))) :> Animation.animation)) in ();
-        let sprite : Obj.t ref = ref ((Obj.repr (animationFactorySpriteScaleUtil#createImage ((Obj.magic spriteMovieImage), frameWidth, frameHeight, scaleProperties#scaleWidth, scaleProperties#scaleHeight)))) in ();
+        let sprite : Obj.t ref = ref ((Obj.repr (animationFactorySpriteScaleUtil#createImage ((Obj.magic spriteMovieImage), frameWidth, frameHeight, (Obj.magic scaleProperties)#scaleWidth, (Obj.magic scaleProperties)#scaleHeight)))) in ();
         let movieIndexedAnimationInterface : IndexedAnimation.indexedAnimation ref = ref (((new SpriteIndexedAnimation.spriteIndexedAnimation ((Obj.magic !sprite), (Obj.magic spriteMovieImage), (BasicColorUtil.getInstance ())#zERO_ARRAY, (animationBehaviorFactory#getOrCreateInstance ()))) :> IndexedAnimation.indexedAnimation)) in ();
         let player : Obj.t ref = ref ((Obj.repr (soundInterface#getPlayerP ()))) in ();
         if ((Obj.magic !player) == (Obj.magic 0)) then begin
@@ -97,7 +97,7 @@ class imageCaptionIndexedAnimationFactory (captionImage_arg, spriteMovieImage_ar
     method setInitialScale : 'any1. 'any1 -> unit = fun (scaleProperties_arg) ->
         let scaleProperties_arg = Obj.repr scaleProperties_arg in
         begin
-        scaleProperties <- (Obj.magic scaleProperties_arg)
+        scaleProperties <- Obj.repr ((Obj.magic scaleProperties_arg))
         end [@@warning "-20"]
 
     initializer
@@ -114,7 +114,7 @@ class imageCaptionIndexedAnimationFactory (captionImage_arg, spriteMovieImage_ar
         ();
         ();
         ();
-        scaleProperties <- ((ScaleProperties.get_instance ()) :> ScaleProperties.scaleProperties);
+        scaleProperties <- (Obj.repr (Obj.magic (java_call_static "ScaleProperties.get_instance" (Obj.repr ()))));
         ();
         ();
         if ((Obj.repr animationBehaviorFactory_arg) == (Obj.repr (AnimationBehaviorFactory.getInstance ()))) then begin

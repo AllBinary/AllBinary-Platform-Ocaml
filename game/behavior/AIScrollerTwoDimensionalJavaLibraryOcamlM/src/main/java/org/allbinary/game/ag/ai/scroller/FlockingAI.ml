@@ -93,7 +93,7 @@ class flockingAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinary
         ();
         ();
         (* super(...) is the inherit clause *) ();
-        let allowedDistance_arg : int ref = ref ((Obj.magic (hashtable#get ((BasePatrolAI.get_mAX_DISTANCE ()))))) in ();
+        let allowedDistance_arg : int ref = ref ((Obj.magic ((Obj.magic hashtable)#get ((BasePatrolAI.get_mAX_DISTANCE ()))))) in ();
         allowedDistance <- (!allowedDistance_arg)
       end
   end

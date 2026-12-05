@@ -28,7 +28,7 @@ let init () : unit =
         let androidResources : AndroidResources.androidResources ref = ref (((AndroidResources.getInstance ()) :> AndroidResources.androidResources)) in ();
         let licenseInitInfoUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))) in ();
         ignore ((Obj.magic (!resourceUtil))#addResource ((Obj.magic (Obj.magic (!licenseInitInfoUtil)))#iNITFILENAME, ((!androidResources)#raw#licenseinitdata)));
-        ignore ((Obj.magic (!resourceUtil))#addResource ((PartnerIdentifierFileUtil.getInstance ())#fILE_NAME, ((!androidResources)#raw#partner)));
+        ignore ((Obj.magic (!resourceUtil))#addResource ((Obj.magic (java_call_static "PartnerIdentifierFileUtil.getInstance" (Obj.repr ())))#fILE_NAME, ((!androidResources)#raw#partner)));
         ignore ((Obj.magic (!resourceUtil))#addResource ((Obj.magic (Obj.magic (!licenseInitInfoUtil)))#aBOUT, ((!androidResources)#raw#about)))
         end
 

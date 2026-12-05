@@ -236,10 +236,10 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "WeblisketSession" (fun arguments -> Obj.repr (new weblisketSession (Obj.obj arguments)))
 let new_weblisketSession_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) =
-  let self = new weblisketSession (Obj.magic (hashMap, (Obj.magic (pageContext#getRequest ())))) in
+  let self = new weblisketSession (Obj.magic (hashMap, (Obj.magic ((Obj.magic pageContext)#getRequest ())))) in
   self [@@warning "-26-27"]
 let () = java_register_constructor "WeblisketSession:2_HashMap_PageContext" (fun arguments -> Obj.repr (new_weblisketSession_2_HashMap_PageContext (Obj.obj arguments)))
-let jsuper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) = (hashMap, (Obj.magic (pageContext#getRequest ()))) [@@warning "-27-32"]
+let jsuper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) = (hashMap, (Obj.magic ((Obj.magic pageContext)#getRequest ()))) [@@warning "-27-32"]
 let jinit_weblisketSession_2_HashMap_PageContext (jself : Obj.t) ((hashMap : java_hash_map), pageContext) : unit =
   let self : weblisketSession = Obj.magic jself in
   ignore self [@@warning "-26-27-32"]

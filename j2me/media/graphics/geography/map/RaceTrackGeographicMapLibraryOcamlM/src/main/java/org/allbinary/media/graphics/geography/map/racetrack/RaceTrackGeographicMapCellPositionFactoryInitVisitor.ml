@@ -98,7 +98,7 @@ class raceTrackGeographicMapCellPositionFactoryInitVisitor (jcaptured : (string 
         geographicMapInterface <- geographicMapInterface_arg;
         pathFindingInfo <- pathFindingInfo_arg;
         mapArray <- mapArray_arg;
-        let raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref (((geographicMapInterface_arg#getGeographicMapCellTypeFactory ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
+        let raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref ((((Obj.magic geographicMapInterface_arg)#getGeographicMapCellTypeFactory ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
         startLineId <- ((!raceTrackGeographicMapCellTypeFactory)#getStartType ());
         finishLineId <- ((!raceTrackGeographicMapCellTypeFactory)#getEndType ())
       end

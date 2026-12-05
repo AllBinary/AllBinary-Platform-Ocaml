@@ -31,7 +31,7 @@ let get_aNDROID_DESC () = aNDROID_DESC
 let () = java_register_static "MobileClientInformation.get_aNDROID_DESC" (fun _ -> Obj.repr (get_aNDROID_DESC ()))
 class mobileClientInformation ((name_arg : string), (version_arg : string), (specialName_arg : string), (shortName_arg : string)) =
   object (self)
-    inherit AbeClientInformation.abeClientInformation (name_arg, version_arg, (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (specialName_arg))#append ((CommonSeps.getInstance ())#sPACE))#append (((PartnerIdentifierFileUtil.getInstance ())#get ()))))), shortName_arg) as super
+    inherit AbeClientInformation.abeClientInformation (name_arg, version_arg, (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (specialName_arg))#append ((CommonSeps.getInstance ())#sPACE))#append (((Obj.magic (java_call_static "PartnerIdentifierFileUtil.getInstance" (Obj.repr ())))#get ()))))), shortName_arg) as super
     
     
 

@@ -43,12 +43,12 @@ class basicProfileActionScriptInputNode () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicProfileActionScriptInputNode_1 (jself : Obj.t) (node) : unit =
   let self : basicProfileActionScriptInputNode = Obj.magic jself in
-        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
   ignore self [@@warning "-26-27"]
 let () = java_register_constructor "BasicProfileActionScriptInputNode" (fun arguments -> Obj.repr (new basicProfileActionScriptInputNode (Obj.obj arguments)))
 let rec new_basicProfileActionScriptInputNode_1 (node) =
   let self = new basicProfileActionScriptInputNode () in
-        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
   self
 let () = java_register_constructor "BasicProfileActionScriptInputNode:1" (fun arguments -> Obj.repr (new_basicProfileActionScriptInputNode_1 (Obj.obj arguments)))
 

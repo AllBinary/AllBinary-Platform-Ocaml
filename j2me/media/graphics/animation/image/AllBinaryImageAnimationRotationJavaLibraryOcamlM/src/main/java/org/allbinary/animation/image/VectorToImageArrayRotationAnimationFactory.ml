@@ -34,7 +34,7 @@ open Allbinary_java [@@warning "-33"]
 
 class vectorToImageArrayRotationAnimationFactory ((vectorInfo : VectorInfo.vectorInfo), (basicColor : BasicColor.basicColor), (animationBehaviorFactory_arg : AnimationBehaviorFactory.animationBehaviorFactory)) =
   object (self)
-    inherit BaseImageAnimationFactory.baseImageAnimationFactory (((AnimationFrameToImageUtil.getInstance ())#getInstanceTranslate ((vectorInfo#getWidth ()), (vectorInfo#getHeight ()), (VectorAnimation.createVectorAnimation ((vectorInfo#getPoints ()), basicColor, (animationBehaviorFactory_arg#getOrCreateInstance ()))))), (PrimitiveIntUtil.getArrayInstance ()), 0, 0, 0, 0, animationBehaviorFactory_arg)
+    inherit BaseImageAnimationFactory.baseImageAnimationFactory (((AnimationFrameToImageUtil.getInstance ())#getInstanceTranslate (((Obj.magic vectorInfo)#getWidth ()), ((Obj.magic vectorInfo)#getHeight ()), (VectorAnimation.createVectorAnimation (((Obj.magic vectorInfo)#getPoints ()), basicColor, ((Obj.magic animationBehaviorFactory_arg)#getOrCreateInstance ()))))), (PrimitiveIntUtil.getArrayInstance ()), 0, 0, 0, 0, animationBehaviorFactory_arg)
     val mutable imageArray : Obj.t = Obj.repr 0
     method imageArray : 'r. 'r = Obj.magic imageArray
     method set_imageArray : 'v. 'v -> unit = fun value' -> imageArray <- Obj.repr value'

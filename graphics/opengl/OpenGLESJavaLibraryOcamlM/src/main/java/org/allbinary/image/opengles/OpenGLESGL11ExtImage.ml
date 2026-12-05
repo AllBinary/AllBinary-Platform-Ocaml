@@ -29,7 +29,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.platform.graphics.PlatformBitmapBaseFactory *)
 (* import org.allbinary.platform.opengles.PlatformTextureBaseFactory *)
 
-class openGLESGL11ExtImage (image, (bitmapFactory : PlatformBitmapBaseFactory.platformBitmapBaseFactory), (textureFactory_arg : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
+class openGLESGL11ExtImage (image, bitmapFactory, (textureFactory_arg : PlatformTextureBaseFactory.platformTextureBaseFactory)) =
   object (self)
     inherit OpenGLESImage.openGLESImage (image, bitmapFactory, textureFactory_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -75,7 +75,7 @@ class openGLESGL11ExtImage (image, (bitmapFactory : PlatformBitmapBaseFactory.pl
         ignore ((Obj.magic gl)#glEnable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
         ignore ((Obj.magic gl)#glBindTexture ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), (self#openGLESImageProperties)#textureID));
         let gl11Ext : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic gl)))) in ();
-        ignore ((Obj.magic (!gl11Ext))#glDrawTexfOES ((float_of_int (x)), (float_of_int (((a - y)))), (float_of_int (z)), (java_to_float (Obj.repr ((self#getWidth ())))), (java_to_float (Obj.repr ((self#getHeight ()))))));
+        ignore ((Obj.magic (!gl11Ext))#glDrawTexfOES ((float_of_int (x)), (float_of_int (((a - y)))), (float_of_int (z)), (float_of_int ((self#getWidth ()))), (float_of_int ((self#getHeight ())))));
         ignore ((Obj.magic gl)#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))))
         end [@@warning "-7-20"]
 

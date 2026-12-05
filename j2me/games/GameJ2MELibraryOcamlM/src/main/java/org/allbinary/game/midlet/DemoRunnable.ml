@@ -45,7 +45,7 @@ class demoRunnable (demoGameMidlet_arg) =
         begin
         (try
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#sTART_LABEL))#append ("GameCanvasRunnableInterface")))), (Obj.magic self), commonStrings#rUN));
-            ignore ((Obj.magic demoGameMidlet)#commandAction ((MyCommandsFactory.getInstance ())#sET_DISPLAYABLE, (ProgressCanvasFactory.getInstance ())));
+            ignore ((Obj.magic demoGameMidlet)#commandAction ((MyCommandsFactory.getInstance ())#sET_DISPLAYABLE, (Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))));
             ignore ((Obj.magic demoGameMidlet)#setGameCanvasRunnableInterface (((Obj.magic demoGameMidlet)#createDemoGameCanvasRunnableInterface ())));
             ignore ((Obj.magic demoGameMidlet)#demoSetup ());
             ignore ((DemoGameMidletEventHandler.getInstance ())#fireEvent (startDemoGameMidletEvent));

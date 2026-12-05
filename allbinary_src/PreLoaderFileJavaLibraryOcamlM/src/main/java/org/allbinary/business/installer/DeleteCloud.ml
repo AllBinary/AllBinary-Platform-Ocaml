@@ -39,7 +39,7 @@ class deleteCloud () =
     method delete ((prePath : string), (current : int), (total : int)) : bool =
         begin
         (try
-            if ((AbIOSystem.getInstance ())#isType ("com.vobject.appengine.java.io")) then begin
+            if ((Obj.magic (java_call_static "AbIOSystem.getInstance" (Obj.repr ())))#isType ("com.vobject.appengine.java.io")) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ((URLGLOBALS.getWebappPath ())));
                 ignore ((!stringBuffer)#append (prePath));

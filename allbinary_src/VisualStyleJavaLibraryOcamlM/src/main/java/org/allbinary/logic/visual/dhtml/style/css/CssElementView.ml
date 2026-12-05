@@ -130,16 +130,16 @@ class cssElementView () =
 let jinit_cssElementView_1 (jself : Obj.t) (node) : unit =
   let self : cssElementView = Obj.magic jself in
         (try
-            let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), (node#getChildNodes ()))))) in ();
+            let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
             self#set_value ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
-            let titleValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#tITLE, (node#getChildNodes ()))))) in ();
+            let titleValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#tITLE, ((Obj.magic node)#getChildNodes ()))))) in ();
             if ((Obj.magic !titleValueNode) != (Obj.magic 0)) then begin
                 self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !titleValueNode))))
             end else begin
                 let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
                 self#set_title ((!stringUtil)#eMPTY_STRING)
             end;
-            let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#dESCRIPTION, (node#getChildNodes ()))))) in ();
+            let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#dESCRIPTION, ((Obj.magic node)#getChildNodes ()))))) in ();
             if ((Obj.magic !descriptionValueNode) != (Obj.magic 0)) then begin
                 self#set_description ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode))))
             end else begin
@@ -148,12 +148,12 @@ let jinit_cssElementView_1 (jself : Obj.t) (node) : unit =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
             end;
-            let cssElementStyleNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, (node#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            let cssElementStyleNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF (("Child Css Elements: " ^ java_string_of (Obj.repr (((!cssElementStyleNodeVector)#size ())))), (Obj.magic self), "CssElementView()"))
             end;
             self#set_cssElementVector ((Obj.magic (java_call_static "CssElementsValidationFactory.getInstance_j1_BasicArrayList" (Obj.repr (!cssElementStyleNodeVector)))));
-            let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
             self#set_cssPropertyVector ((CssPropertiesValidationFactory.getInstance_j1_NodeList ((Obj.magic !nodeList))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
@@ -166,16 +166,16 @@ let () = java_register_constructor "CssElementView" (fun arguments -> Obj.repr (
 let rec new_cssElementView_1 (node) =
   let self = new cssElementView () in
         (try
-            let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), (node#getChildNodes ()))))) in ();
+            let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
             self#set_value ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
-            let titleValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#tITLE, (node#getChildNodes ()))))) in ();
+            let titleValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#tITLE, ((Obj.magic node)#getChildNodes ()))))) in ();
             if ((Obj.magic !titleValueNode) != (Obj.magic 0)) then begin
                 self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !titleValueNode))))
             end else begin
                 let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
                 self#set_title ((!stringUtil)#eMPTY_STRING)
             end;
-            let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#dESCRIPTION, (node#getChildNodes ()))))) in ();
+            let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#dESCRIPTION, ((Obj.magic node)#getChildNodes ()))))) in ();
             if ((Obj.magic !descriptionValueNode) != (Obj.magic 0)) then begin
                 self#set_description ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode))))
             end else begin
@@ -184,12 +184,12 @@ let rec new_cssElementView_1 (node) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
             end;
-            let cssElementStyleNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, (node#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
+            let cssElementStyleNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF (("Child Css Elements: " ^ java_string_of (Obj.repr (((!cssElementStyleNodeVector)#size ())))), (Obj.magic self), "CssElementView()"))
             end;
             self#set_cssElementVector ((Obj.magic (java_call_static "CssElementsValidationFactory.getInstance_j1_BasicArrayList" (Obj.repr (!cssElementStyleNodeVector)))));
-            let nodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+            let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
             self#set_cssPropertyVector ((CssPropertiesValidationFactory.getInstance_j1_NodeList ((Obj.magic !nodeList))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin

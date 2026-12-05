@@ -39,7 +39,7 @@ class highScoreRunnable (highScoresCanvas_arg) =
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let highScoresCanvas_arg : Obj.t ref = ref ((Obj.repr (Obj.magic highScoresCanvas))) in ();
         (try
-            let isHTML : bool ref = ref ((J2MEUtil.isHTML ())) in ();
+            let isHTML : bool ref = ref ((Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) in ();
             if (not !isHTML) then begin
                 while (not (Obj.magic (Obj.magic (!highScoresCanvas_arg)))#hasPainted) do
                     ()

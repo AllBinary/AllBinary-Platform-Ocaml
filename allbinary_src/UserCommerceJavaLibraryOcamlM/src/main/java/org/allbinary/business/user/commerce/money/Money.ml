@@ -159,7 +159,7 @@ class money () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_money_1_Money (jself : Obj.t) (money) : unit =
   let self : money = Obj.magic jself in
-        self#set_units ((Obj.obj (java_new "Long" (Obj.repr ((money#getUnits ()))))));
+        self#set_units ((Obj.obj (java_new "Long" (Obj.repr (((Obj.magic money)#getUnits ()))))));
   ignore self [@@warning "-26-27-32"]
 let jinit_money_1_String (jself : Obj.t) ((usDollarStr : string)) : unit =
   let self : money = Obj.magic jself in
@@ -174,7 +174,7 @@ let jinit_money_1_long (jself : Obj.t) ((units_arg : int)) : unit =
 let () = java_register_constructor "Money" (fun arguments -> Obj.repr (new money (Obj.obj arguments)))
 let new_money_1_Money (money) =
   let self = new money () in
-        self#set_units ((Obj.obj (java_new "Long" (Obj.repr ((money#getUnits ()))))));
+        self#set_units ((Obj.obj (java_new "Long" (Obj.repr (((Obj.magic money)#getUnits ()))))));
   self [@@warning "-26-27"]
 let new_money_1_String ((usDollarStr : string)) =
   let self = new money () in

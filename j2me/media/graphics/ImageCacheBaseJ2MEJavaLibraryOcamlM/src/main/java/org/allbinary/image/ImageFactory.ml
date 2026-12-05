@@ -33,21 +33,21 @@ class imageFactory () =
 
     method createImage : 'return. string * int * int -> 'return = fun ((_caller : string), (width : int), (height : int)) ->
         begin
-        (Obj.magic (((MIDPUtil.getInstance ())#createImageWH (width, height))))
+        (Obj.magic (((Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ())))#createImageWH (width, height))))
         end
     
 
     method createImageFromInputStream : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (_key, inputStream) ->
         let inputStream = Obj.repr inputStream in
         begin
-        let image : Obj.t ref = ref ((Obj.repr ((MIDPUtil.getInstance ())#createImageFromInputStream ((Obj.magic inputStream))))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ())))#createImageFromInputStream ((Obj.magic inputStream))))) in ();
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-20"]
 
     method createImageFromInputStream_j2 : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (_key, inputStream) ->
         let inputStream = Obj.repr inputStream in
         begin
-        let image : Obj.t ref = ref ((Obj.repr ((MIDPUtil.getInstance ())#createImageFromInputStream ((Obj.magic inputStream))))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ())))#createImageFromInputStream ((Obj.magic inputStream))))) in ();
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-20"]
     
@@ -55,7 +55,7 @@ class imageFactory () =
     method createImageFromInputStream_j1 : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
         let inputStream = Obj.repr inputStream in
         begin
-        (Obj.magic (((MIDPUtil.getInstance ())#createImageFromInputStream ((Obj.magic inputStream)))))
+        (Obj.magic (((Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ())))#createImageFromInputStream ((Obj.magic inputStream)))))
         end [@@warning "-20"]
 
     initializer

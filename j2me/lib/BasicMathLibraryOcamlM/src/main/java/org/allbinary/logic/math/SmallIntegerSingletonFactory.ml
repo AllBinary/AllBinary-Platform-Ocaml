@@ -51,7 +51,7 @@ class smallIntegerSingletonFactory () =
         begin
         let minAllowed : int ref = ref ((self#getMinAllowed ())) in ();
         if (mIN <= !minAllowed) then begin
-            if (J2MEUtil.isJ2ME ()) then begin
+            if (Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) then begin
                 ()
             end else if (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) then begin
                 let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
@@ -74,7 +74,7 @@ class smallIntegerSingletonFactory () =
     method getMinAllowed () : int =
         try
         begin
-        if (J2MEUtil.isJ2ME ()) then begin
+        if (Obj.magic (java_call_static "J2MEUtil.isJ2ME" (Obj.repr ()))) then begin
             raise (Java_return (Obj.repr (0)))
         end else begin
             if (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) then begin

@@ -59,7 +59,7 @@ class workAreaDom (document) =
         name <- "";
         canvasNodeList <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
-        let workAreaNodeList : Obj.t ref = ref ((Obj.repr (document#getElementsByTagName (wORKAREA)))) in ();
+        let workAreaNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName (wORKAREA)))) in ();
         if ((Obj.magic !workAreaNodeList) != (Obj.magic 0)) then begin
             let numberOfworkAreas : int ref = ref (((Obj.magic (!workAreaNodeList))#getLength ())) in ();
             if (!numberOfworkAreas = 1) then begin

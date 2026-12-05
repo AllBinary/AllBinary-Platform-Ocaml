@@ -31,7 +31,7 @@ open Allbinary_java [@@warning "-33"]
 
 class baseRaceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackInfo), (raceTrackData_arg : RaceTrackData.raceTrackData), (tiledLayer_arg : AllBinaryTiledLayer.allBinaryTiledLayer), (miniGeographicMap_arg : BasicGeographicMap.basicGeographicMap), (geographicMapCellPositionFactoryInterface_arg : GeographicMapCellPositionFactoryInterface.geographicMapCellPositionFactoryInterface), (geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory), (geographicMapCellTypeFactory_arg : GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) =
   object (self)
-    inherit BasicGeographicMap.basicGeographicMap ((raceTrackInfo_arg#getId ()), (raceTrackInfo_arg#getName ()), (raceTrackData_arg#getCellTypeIdToGeographicMapCellTypeArray ()), tiledLayer_arg, (raceTrackInfo_arg#getForegroundBasicColor ()), (raceTrackInfo_arg#getBackgroundBasicColor ()), geographicMapCellPositionFactoryInterface_arg, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory_arg) as super
+    inherit BasicGeographicMap.basicGeographicMap (((Obj.magic raceTrackInfo_arg)#getId ()), ((Obj.magic raceTrackInfo_arg)#getName ()), ((Obj.magic raceTrackData_arg)#getCellTypeIdToGeographicMapCellTypeArray ()), tiledLayer_arg, ((Obj.magic raceTrackInfo_arg)#getForegroundBasicColor ()), ((Obj.magic raceTrackInfo_arg)#getBackgroundBasicColor ()), geographicMapCellPositionFactoryInterface_arg, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory_arg) as super
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'

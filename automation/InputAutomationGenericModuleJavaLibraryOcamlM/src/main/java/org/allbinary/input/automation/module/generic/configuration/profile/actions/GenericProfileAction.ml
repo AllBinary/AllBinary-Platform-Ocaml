@@ -106,7 +106,7 @@ class genericProfileAction ((name_arg : string)) =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericProfileAction_2 (jself : Obj.t) (_genericProfileActionJPanel_arg, node) : unit =
   let self : genericProfileAction = Obj.magic jself in
-        let actionNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let actionNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         if ((Obj.magic !actionNameNode) != (Obj.magic 0)) then begin
             self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNameNode))))
         end else begin
@@ -118,7 +118,7 @@ let () = java_register_constructor "GenericProfileAction" (fun arguments -> Obj.
 let new_genericProfileAction_2 (_genericProfileActionJPanel_arg, node) =
   jskip_genericProfileAction := true;
   let self = new genericProfileAction ((Obj.magic 0)) in
-        let actionNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_nAME ()), (node#getChildNodes ()))))) in ();
+        let actionNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         if ((Obj.magic !actionNameNode) != (Obj.magic 0)) then begin
             self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNameNode))))
         end else begin

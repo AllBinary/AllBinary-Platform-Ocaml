@@ -254,7 +254,7 @@ class billingAddressHelper ((hashMap : java_hash_map), pageContext) =
         streetAddress <- ((Obj.magic 0) :> StreetAddress.streetAddress);
         ();
         ();
-        request <- Obj.repr ((Obj.magic (pageContext#getRequest ())));
+        request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
         portion <- (new Portion.portion (hashMap));
         (self#getAddressForm ())

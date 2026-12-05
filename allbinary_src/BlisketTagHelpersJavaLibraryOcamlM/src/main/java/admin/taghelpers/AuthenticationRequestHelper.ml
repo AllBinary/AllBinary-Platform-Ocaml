@@ -224,7 +224,7 @@ class authenticationRequestHelper () =
 let jinit_authenticationRequestHelper_2_HashMap_PageContext (jself : Obj.t) ((hashMap : java_hash_map), pageContext) : unit =
   let self : authenticationRequestHelper = Obj.magic jself in
         self#set_weblisketSession ((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext)));
-        self#set_request ((Obj.magic (pageContext#getRequest ())));
+        self#set_request ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
   ignore self [@@warning "-26-27-32"]
 let jinit_authenticationRequestHelper_2_HashMap_HttpServletRequest (jself : Obj.t) ((hashMap : java_hash_map), httpServletRequest) : unit =
   let self : authenticationRequestHelper = Obj.magic jself in
@@ -235,7 +235,7 @@ let () = java_register_constructor "AuthenticationRequestHelper" (fun arguments 
 let new_authenticationRequestHelper_2_HashMap_PageContext ((hashMap : java_hash_map), pageContext) =
   let self = new authenticationRequestHelper () in
         self#set_weblisketSession ((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext)));
-        self#set_request ((Obj.magic (pageContext#getRequest ())));
+        self#set_request ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
   self [@@warning "-26-27"]
 let new_authenticationRequestHelper_2_HashMap_HttpServletRequest ((hashMap : java_hash_map), httpServletRequest) =
   let self = new authenticationRequestHelper () in

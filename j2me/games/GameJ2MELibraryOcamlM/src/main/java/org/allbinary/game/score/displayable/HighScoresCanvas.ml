@@ -50,7 +50,7 @@ let get_nAME () = nAME
 let () = java_register_static "HighScoresCanvas.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
 class highScoresCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBinaryGameLayerManager.allBinaryGameLayerManager), (gameInfo_arg : GameInfo.gameInfo), (paintable_arg : HighScoresPaintable.highScoresPaintable), (highScoresFactoryInterface_arg : HighScoresFactoryInterface.highScoresFactoryInterface), highScoresCanvasInputProcessorFactoryInterface) =
   object (self)
-    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, (allBinaryGameLayerManager#getBackgroundBasicColor ()), (allBinaryGameLayerManager#getForegroundBasicColor ())) as super
+    inherit GameCommandCanvas.gameCommandCanvas (commandListener_arg, nAME, ((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), ((Obj.magic allBinaryGameLayerManager)#getForegroundBasicColor ())) as super
     val mutable paintable : Paintable.paintable = (Obj.magic 0)
     method paintable = paintable
     method set_paintable value' = paintable <- value'
@@ -219,11 +219,11 @@ class highScoresCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         highScoresPaintable <- paintable_arg;
         highScoresFactoryInterface <- highScoresFactoryInterface_arg;
-        highScoresCanvasInputProcessor <- Obj.repr ((highScoresCanvasInputProcessorFactoryInterface#getInstance ((Obj.magic self))));
+        highScoresCanvasInputProcessor <- Obj.repr (((Obj.magic highScoresCanvasInputProcessorFactoryInterface)#getInstance ((Obj.magic self))));
         gameInfo <- gameInfo_arg;
-        ignore (waitPaintable#setBasicColorP ((allBinaryGameLayerManager#getForegroundBasicColor ())));
-        ignore ((self#getHighScoresPaintable ())#setBasicColorP ((allBinaryGameLayerManager#getForegroundBasicColor ())));
-        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance ((allBinaryGameLayerManager#getBackgroundBasicColor ()), false));
+        ignore (waitPaintable#setBasicColorP (((Obj.magic allBinaryGameLayerManager)#getForegroundBasicColor ())));
+        ignore ((self#getHighScoresPaintable ())#setBasicColorP (((Obj.magic allBinaryGameLayerManager)#getForegroundBasicColor ())));
+        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false));
         if ((Array.length (highScoresHelper#getHighScoresArray ())) = (Array.length (NoHighScoresFactory.getInstance ())#nO_HIGH_SCORES)) then begin
             (self#setPaintable (waitPaintable))
         end else begin

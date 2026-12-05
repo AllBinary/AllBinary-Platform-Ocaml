@@ -111,7 +111,7 @@ class openGLUtil () =
             surfaceCreatedAndInitialized <- true
         end;
         ignore ((Obj.magic graphics)#update ());
-        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((ProgressCanvasFactory.getInstance ()) :> ProgressCanvas.progressCanvas)) in ();
+        let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         ignore ((!progressCanvas)#update ((Obj.magic graphics)));
         ignore (((Obj.magic (Obj.magic (java_call_static "OpenGLImageCacheFactory.getInstance" (Obj.repr ())))))#update ((Obj.magic gl)));
         (self#processRunnables ());

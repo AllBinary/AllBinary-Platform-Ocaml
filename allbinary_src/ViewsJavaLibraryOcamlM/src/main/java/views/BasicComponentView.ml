@@ -128,7 +128,7 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
         nO_TYPE <- 0;
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
-            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ (transformInfoInterface_arg#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         (self#setTransformInfoInterface (transformInfoInterface_arg));
         (self#setTransformDocumentInterface ((TransformDocumentFactory.getInstance ())))

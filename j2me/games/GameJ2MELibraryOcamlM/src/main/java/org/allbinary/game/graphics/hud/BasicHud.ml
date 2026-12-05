@@ -191,7 +191,7 @@ class basicHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : i
     method setBufferZone ((bufferZone_arg : int)) : unit =
         begin
         bufferZone <- bufferZone_arg;
-        if (J2MEUtil.isHTML ()) then begin
+        if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             bufferZoneY <- bufferZone
         end else begin
             bufferZoneY <- (bufferZone + 5)
@@ -348,7 +348,7 @@ class basicHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : i
         (self#setBufferZone (bufferZone_arg));
         (self#onDisplayChangeEvent ((DisplayInfoSingleton.getInstance ())#displayChangeEvent));
         (self#setBasicColorP (basicColor_arg));
-        color <- (basicColor_arg#intValue ())
+        color <- ((Obj.magic basicColor_arg)#intValue ())
       end
   end [@@warning "-20"]
 let () = java_register_constructor "BasicHud" (fun arguments -> Obj.repr (new basicHud (Obj.obj arguments)))

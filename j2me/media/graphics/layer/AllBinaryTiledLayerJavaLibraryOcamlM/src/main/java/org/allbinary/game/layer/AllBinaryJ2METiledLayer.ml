@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 
 class allBinaryJ2METiledLayer ((dataId_arg : int), tiledLayer, (mapTwoDArray : int array array), (debugColor_arg : int)) =
   object (self)
-    inherit AllBinaryTiledLayer.allBinaryTiledLayer (dataId_arg, (tiledLayer#getWidth ()), (tiledLayer#getHeight ()), (tiledLayer#getCellWidth ()), (tiledLayer#getCellHeight ())) as super
+    inherit AllBinaryTiledLayer.allBinaryTiledLayer (dataId_arg, ((Obj.magic tiledLayer)#getWidth ()), ((Obj.magic tiledLayer)#getHeight ()), ((Obj.magic tiledLayer)#getCellWidth ()), ((Obj.magic tiledLayer)#getCellHeight ())) as super
     val mutable tiledLayerP : Obj.t = Obj.repr 0
     method tiledLayerP : 'r. 'r = Obj.magic tiledLayerP
     method set_tiledLayerP : 'v. 'v -> unit = fun value' -> tiledLayerP <- Obj.repr value'

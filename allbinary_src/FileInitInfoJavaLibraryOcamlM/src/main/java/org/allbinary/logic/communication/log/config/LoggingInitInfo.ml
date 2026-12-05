@@ -48,16 +48,7 @@ let set_hasRead value' = hasRead := value'
 let () = java_register_static "LoggingInitInfo.get_hasRead" (fun _ -> Obj.repr (get_hasRead ()))
 let () = java_register_static "LoggingInitInfo.set_hasRead" (fun value' -> set_hasRead (Obj.obj value'); Obj.repr ())
 
-let getDoc : 'return. unit -> 'return = fun () ->
-        begin
-        let path : string ref = ref (((URLGLOBALS.getWebappPath ()) ^ java_string_of (Obj.repr (pACKAGE)))) in ();
-        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (!path, iNITFILENAME)) :> AbPath.abPath)) in ();
-        let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
-        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_InputStream ((new AbFileLocalInputStream.abFileLocalInputStream ((Obj.magic !file))))))) in ();
-        (Obj.magic ((Obj.magic !document)))
-        end
-
-and write () : unit =
+let write () : unit =
         begin
         (try
             hasRead := false
@@ -77,7 +68,6 @@ and set : 'any1. 'any1 -> unit = fun (logConfigInfoVector) ->
         logConfigInfoList := (Obj.magic logConfigInfoVector)
         end [@@warning "-20"]
 
-let () = java_register_static "LoggingInitInfo.getDoc" (fun arguments -> Obj.repr (getDoc (Obj.obj arguments)))
 let () = java_register_static "LoggingInitInfo.write" (fun arguments -> Obj.repr (write (Obj.obj arguments)))
 let () = java_register_static "LoggingInitInfo.setHasRead" (fun arguments -> Obj.repr (setHasRead (Obj.obj arguments)))
 let () = java_register_static "LoggingInitInfo.set" (fun arguments -> Obj.repr (set (Obj.obj arguments)))
@@ -105,7 +95,7 @@ class loggingInitInfo () =
     method toString () : string =
         begin
         (try
-            let document : Obj.t ref = ref ((Obj.repr (getDoc ()))) in ();
+            let document : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LoggingInitInfo.getDoc" (Obj.repr ()))))) in ();
             (XmlDocumentHelper.toString ((Obj.magic !document)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             "Error"
@@ -120,7 +110,16 @@ class loggingInitInfo () =
   end
 let () = java_register_constructor "LoggingInitInfo" (fun arguments -> Obj.repr (new loggingInitInfo (Obj.obj arguments)))
 
-let rec read () : unit =
+let rec getDoc : 'return. unit -> 'return = fun () ->
+        begin
+        let path : string ref = ref (((URLGLOBALS.getWebappPath ()) ^ java_string_of (Obj.repr (pACKAGE)))) in ();
+        let fILEABPATH : AbPath.abPath ref = ref (((new AbPath.abPath (!path, iNITFILENAME)) :> AbPath.abPath)) in ();
+        let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
+        let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_InputStream ((Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic !file))))))))) in ();
+        (Obj.magic ((Obj.magic !document)))
+        end
+
+and read () : unit =
         begin
         (try
             let document : Obj.t ref = ref ((Obj.repr (getDoc ()))) in ();
@@ -185,6 +184,7 @@ and getTypeList : 'return. unit -> 'return = fun () ->
         done;
         (Obj.magic (!allLogTypeVector))
         end
+let () = java_register_static "LoggingInitInfo.getDoc" (fun arguments -> Obj.repr (getDoc (Obj.obj arguments)))
 let () = java_register_static "LoggingInitInfo.read" (fun arguments -> Obj.repr (read (Obj.obj arguments)))
 let () = java_register_static "LoggingInitInfo.updateIfNeeded" (fun arguments -> Obj.repr (updateIfNeeded (Obj.obj arguments)))
 let () = java_register_static "LoggingInitInfo.get" (fun arguments -> Obj.repr (get (Obj.obj arguments)))

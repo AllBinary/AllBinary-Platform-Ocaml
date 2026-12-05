@@ -128,7 +128,7 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         let basicPlatormGeographicMapCellType : BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ref = ref (((Obj.magic 0) :> BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType)) in ();
         for index = 0 to !size - 1 do
             key := (Obj.magic !keyArray.(index));
-            idsWithTypeList := (Obj.magic (tileTypeToTileIdsMap#get (!key)));
+            idsWithTypeList := (Obj.magic ((Obj.magic tileTypeToTileIdsMap)#get (!key)));
             if ((!key) = (!basicTopViewGeographicMapStrings)#wALL) then begin
                 basicPlatormGeographicMapCellType := (new BasicTopViewGeographicMapCellType.basicTopViewGeographicMapCellType ((!basicTopViewGeographicMapStrings)#wALL, !idsWithTypeList, 1000));
                 bLOCK_CELL_TYPE_arg := !basicPlatormGeographicMapCellType

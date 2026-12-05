@@ -85,7 +85,7 @@ let jinit_userEmailConfigurationView_1_Node (jself : Obj.t) (node) : unit =
             ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#cONSTRUCTOR, (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
         self#set_userEmailConfigurationInterface ((Obj.magic (new UserEmailConfiguration.userEmailConfiguration ())));
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let userEmailEventsConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((UserEmailEventsConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
         let userEmailEventsConfigurationView : UserEmailEventsConfigurationView.userEmailEventsConfigurationView ref = ref (((UserEmailEventsConfigurationView.new_userEmailEventsConfigurationView_1_Node ((Obj.magic !userEmailEventsConfigurationNode))) :> UserEmailEventsConfigurationView.userEmailEventsConfigurationView)) in ();
         ignore (self#userEmailConfigurationInterface#setUserEmailEventsConfigurationInterface (((!userEmailEventsConfigurationView)#getUserEmailEventsConfigurationInterface ())));
@@ -101,7 +101,7 @@ let new_userEmailConfigurationView_1_Node (node) =
             ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#cONSTRUCTOR, (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
         self#set_userEmailConfigurationInterface ((Obj.magic (new UserEmailConfiguration.userEmailConfiguration ())));
-        let childNodeList : Obj.t ref = ref ((Obj.repr (node#getChildNodes ()))) in ();
+        let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
         let userEmailEventsConfigurationNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((UserEmailEventsConfigurationData.get_nAME ()), (Obj.magic !childNodeList))))) in ();
         let userEmailEventsConfigurationView : UserEmailEventsConfigurationView.userEmailEventsConfigurationView ref = ref (((UserEmailEventsConfigurationView.new_userEmailEventsConfigurationView_1_Node ((Obj.magic !userEmailEventsConfigurationNode))) :> UserEmailEventsConfigurationView.userEmailEventsConfigurationView)) in ();
         ignore (self#userEmailConfigurationInterface#setUserEmailEventsConfigurationInterface (((!userEmailEventsConfigurationView)#getUserEmailEventsConfigurationInterface ())));
