@@ -77,7 +77,7 @@ class basicWeaponPart ((animationInterface_arg : Animation.animation), (sourceLa
 
     method processScore : 'any1 'any4 'any5. 'any1 * int * int * 'any4 * 'any5 -> unit = fun (_allbinaryLayerManager, (_angle : int), (_otherAngle : int), _weaponProperties_arg, _scoreableInterface_arg) ->
         begin
-        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
     
 

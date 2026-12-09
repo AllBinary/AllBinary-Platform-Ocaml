@@ -64,7 +64,7 @@ let getRole : 'return. string -> 'return = fun ((role : string)) ->
                 end
             done
         end;
-        raise (Failure (("Unable to get role - Unknown Role = " ^ role)))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Unable to get role - Unknown Role = " ^ role))))
         end
         with Java_return value -> Obj.obj value
 let () = java_register_static "UserRoleB.getRole" (fun arguments -> Obj.repr (getRole (Obj.obj arguments)))

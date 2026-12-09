@@ -143,7 +143,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
             if (not (targetList#contains ((Obj.magic advancedRTSGameLayer)))) then begin
                 ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#addWaypointFromBuilding ((Obj.magic associatedAdvancedRTSGameLayer), (Obj.magic advancedRTSGameLayer)));
                 if ((Obj.magic advancedRTSGameLayer)#isDestroyed ()) then begin
-                    raise (Failure (("Trying to add a dead: " ^ java_string_of (Obj.repr ((Obj.magic advancedRTSGameLayer))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Trying to add a dead: " ^ java_string_of (Obj.repr ((Obj.magic advancedRTSGameLayer)))))))
                 end;
                 ignore (targetList#add ((Obj.magic advancedRTSGameLayer)));
                 ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#addWaypointFromBuildingList ((Obj.magic associatedAdvancedRTSGameLayer), (Obj.magic advancedRTSGameLayer), targetList))
@@ -165,7 +165,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         if (self#canInsertWaypoint (index, (Obj.magic rtsLayer))) then begin
             ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#insertWaypoint ((Obj.magic associatedAdvancedRTSGameLayer), index, (Obj.magic rtsLayer), (self#getName ())));
             if ((Obj.magic rtsLayer)#isDestroyed ()) then begin
-                raise (Failure (("Trying to add a dead: " ^ java_string_of (Obj.repr ((Obj.magic rtsLayer))))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Trying to add a dead: " ^ java_string_of (Obj.repr ((Obj.magic rtsLayer)))))))
             end;
             ignore (targetList#addAt (index, (Obj.magic rtsLayer)));
             ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#insertWaypointList ((Obj.magic associatedAdvancedRTSGameLayer), index, (Obj.magic rtsLayer), (self#getName ()), targetList));

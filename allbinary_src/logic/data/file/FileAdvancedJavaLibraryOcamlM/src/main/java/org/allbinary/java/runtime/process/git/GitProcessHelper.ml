@@ -54,7 +54,7 @@ class gitProcessHelper () =
         let output : int array ref = ref ((((Obj.magic (!process))#getInputStream ())#readAllBytes ())) in ();
         let exitCode : int ref = ref (((Obj.magic (!process))#waitFor ())) in ();
         if (!exitCode <> 0) then begin
-            raise (Failure ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("git ls-files failed for "))#append (rootAsString))#append (" with exit code "))#appendint (!exitCode))))))
+            raise (Allbinary_java_exception.java_exception "IllegalStateException" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("git ls-files failed for "))#append (rootAsString))#append (" with exit code "))#appendint (!exitCode)))))))
         end;
         let files : Obj.t ref = ref ((Obj.repr (new java_vector ()))) in ();
         let start : int ref = ref (0) in ();
@@ -77,7 +77,7 @@ class gitProcessHelper () =
         let output : int array ref = ref ((((Obj.magic (!process))#getInputStream ())#readAllBytes ())) in ();
         let exitCode : int ref = ref (((Obj.magic (!process))#waitFor ())) in ();
         if (!exitCode <> 0) then begin
-            raise (Failure ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("git ls-files failed for "))#append (rootAsString))#append (" with exit code "))#appendint (!exitCode))))))
+            raise (Allbinary_java_exception.java_exception "IllegalStateException" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("git ls-files failed for "))#append (rootAsString))#append (" with exit code "))#appendint (!exitCode)))))))
         end;
         let files : Obj.t ref = ref ((Obj.repr (new java_vector ()))) in ();
         let start : int ref = ref (0) in ();

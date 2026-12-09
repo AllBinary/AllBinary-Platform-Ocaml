@@ -91,7 +91,7 @@ class motionRectangleConstraints () =
 
     method isValid : 'any2 'any3. int * 'any2 * 'any3 -> bool = fun ((_frame : int), _bufferedImage, _rectangle) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 

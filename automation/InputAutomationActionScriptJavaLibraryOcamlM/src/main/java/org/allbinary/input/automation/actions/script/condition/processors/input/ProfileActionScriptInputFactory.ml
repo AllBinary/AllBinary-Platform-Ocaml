@@ -30,7 +30,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         end else if ((DomSearchHelper.getNodeNoThrow ((MouseActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
             profileActionScriptInputInterface := ((MouseActionScriptInput.new_mouseActionScriptInput_1 ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
         end else begin
-            raise (Failure ("No Such ActionScript Input"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such ActionScript Input")))
         end;
         (Obj.magic (!profileActionScriptInputInterface))
         end [@@warning "-20"]

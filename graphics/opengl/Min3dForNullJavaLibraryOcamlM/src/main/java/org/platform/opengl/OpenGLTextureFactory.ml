@@ -18,7 +18,7 @@ class openGLTextureFactory () =
 
     method load : 'any1 'any4. 'any1 * int * int * 'any4 * int * bool -> unit = fun (_gl, (_target : int), (_level : int), _image, (_border : int), (_flip : bool)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
 
     initializer

@@ -103,7 +103,7 @@ class imageRotationUtil () =
         let image : Obj.t ref = ref ((Obj.repr ((ImageCreationUtil.getInstance ())#createImageWH (((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ()))))) in ();
         let rotatedImage : Obj.t ref = ref ((Obj.repr (self#rotateImage ((Obj.magic originalImage), (Obj.magic !image), rotationInDegrees)))) in ();
         if ((Obj.magic !rotatedImage) == (Obj.magic 0)) then begin
-            raise (Failure ("Not Mutable"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Mutable")))
         end;
         (Obj.magic ((Obj.magic !rotatedImage)))
         end [@@warning "-20"]

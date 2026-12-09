@@ -14,24 +14,24 @@ class openGLGLUUtils () =
 
     method makeByteBuffer : 'any1 'return. 'any1 * bool -> 'return = fun (_bmp, (_flip : bool)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method texImage2D : 'any1 'any6. 'any1 * string * int * int * bool * 'any6 * int * bool -> unit = fun (_gl, (_glVersion : string), (_target : int), (_level : int), (_generateMipMap : bool), _openGLESImage, (_border : int), (_flip : bool)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     method texImage2D_j8_GL10_String_int_int_boolean_OpenGLESImage_int_boolean : 'any1 'any6. 'any1 * string * int * int * bool * 'any6 * int * bool -> unit = fun (_gl, (_glVersion : string), (_target : int), (_level : int), (_generateMipMap : bool), _openGLESImage, (_border : int), (_flip : bool)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method texImage2D_j8_GL10_String_int_int_boolean_OpenGLBitmap_int_boolean : 'any1 'any6. 'any1 * string * int * int * bool * 'any6 * int * bool -> unit = fun (_gl, (_glVersion : string), (_target : int), (_level : int), (_generateMipMap : bool), _bitmap, (_border : int), (_flip : bool)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

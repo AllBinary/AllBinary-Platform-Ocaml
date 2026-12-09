@@ -127,7 +127,7 @@ class domHelper () =
                 raise (Java_return (Obj.repr (((Obj.magic (!node))#getChildNodes ()))))
             end
         done;
-        raise (Failure ((nodeName ^ " Node Not Found")))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((nodeName ^ " Node Not Found"))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
@@ -175,7 +175,7 @@ class domHelper () =
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
         done;
-        raise (Failure ((nodeName ^ " Node Not Found in search")))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((nodeName ^ " Node Not Found in search"))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 
@@ -191,7 +191,7 @@ class domHelper () =
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
         done;
-        raise (Failure ((nodeName ^ " Node Not Found in search")))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((nodeName ^ " Node Not Found in search"))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
@@ -208,7 +208,7 @@ class domHelper () =
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
         done;
-        raise (Failure ((nodeName ^ " Node Not Found in search")))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((nodeName ^ " Node Not Found in search"))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 

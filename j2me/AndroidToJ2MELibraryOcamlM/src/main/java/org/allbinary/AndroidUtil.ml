@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 let nULL_ACTIVITY : Obj.t = (Obj.repr (new Activity.activity ()))
 let get_nULL_ACTIVITY () = Obj.magic nULL_ACTIVITY
 let () = java_register_static "AndroidUtil.get_nULL_ACTIVITY" (fun _ -> Obj.repr (get_nULL_ACTIVITY ()))
-let version : int = (int_of_string ((Build.get_vERSION ())#sDK))
+let version : int = (Allbinary_java_exception.java_parse_int ((Build.get_vERSION ())#sDK))
 let get_version () = version
 let () = java_register_static "AndroidUtil.get_version" (fun _ -> Obj.repr (get_version ()))
 

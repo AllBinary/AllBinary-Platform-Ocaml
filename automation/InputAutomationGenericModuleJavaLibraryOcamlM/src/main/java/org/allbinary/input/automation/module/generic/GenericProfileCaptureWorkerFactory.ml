@@ -40,7 +40,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (genericProfile) ->
                 raise (Java_return (Obj.repr ((new SavedCaptureImagesWorker.savedCaptureImagesWorker ((Obj.magic !genericProfileDataWorkerType))))))
             end
         done;
-        raise (Failure ("No CaptureWorkerInterface specified in GenericProfile"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No CaptureWorkerInterface specified in GenericProfile")))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 

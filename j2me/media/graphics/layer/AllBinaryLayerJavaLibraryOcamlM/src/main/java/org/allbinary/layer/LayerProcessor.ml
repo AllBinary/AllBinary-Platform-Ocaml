@@ -32,13 +32,13 @@ class layerProcessor ((layerManager_arg : LayerManager.layerManager)) =
 
     method processAt : 'any1 'any2. 'any1 * 'any2 * int -> unit = fun (_allBinaryLayerManager, _layerInterface, (_index : int)) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
     
 
     method isProcessorLayer : 'any1. 'any1 -> bool = fun (_layerInterface) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
     
 

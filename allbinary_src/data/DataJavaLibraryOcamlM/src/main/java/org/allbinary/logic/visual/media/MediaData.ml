@@ -33,7 +33,7 @@ let get : 'return. string -> 'return = fun ((a_Name : string)) ->
         if ((Obj.magic !mediaData) != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr ((Obj.magic !mediaData))))
         end else begin
-            raise (Failure ("No Such MediaData"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such MediaData")))
         end
         end
         with Java_return value -> Obj.obj value

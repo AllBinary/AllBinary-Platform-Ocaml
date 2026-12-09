@@ -48,7 +48,7 @@ class booleanUtil () =
         end else if (((Obj.magic tsUtil)#compareTo (!booleanStringLowerCase, (!booleanFactory)#fALSE_STRING)) = 0) then begin
             raise (Java_return (Obj.repr (false)))
         end else begin
-            raise (Failure ("Invalid booleanString - Must be true or false"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Invalid booleanString - Must be true or false")))
         end
         end
         with Java_return value -> Obj.obj value

@@ -127,7 +127,7 @@ class xmlRpcAbeClient ((clientInfo_arg : AbeClientInformationInterface.abeClient
         end else begin
             (self#setIsDone (true))
         end;
-        raise (Failure ("Tried All Servers But Still Failed"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Tried All Servers But Still Failed")))
         end
         with Java_return value -> Obj.obj value
     

@@ -183,7 +183,7 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
                         (self#setEncryptedTemplateFileAsInputStream ((Obj.magic !file)))
                     end
                 end else begin
-                    raise (Failure (("View Template File Type Is Not Recognized: " ^ java_string_of (Obj.repr (((self#getTransformInfoInterface ())#getTemplateFilePath ()))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("View Template File Type Is Not Recognized: " ^ java_string_of (Obj.repr (((self#getTransformInfoInterface ())#getTemplateFilePath ())))))))
                 end
             end else begin
                 (self#setEncryptedTemplateAsInputStream ())
@@ -194,7 +194,7 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
             end;
             raise e
         end));
-        raise (Failure ("Error setTemplateAsInputStream()"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Error setTemplateAsInputStream()")))
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
 

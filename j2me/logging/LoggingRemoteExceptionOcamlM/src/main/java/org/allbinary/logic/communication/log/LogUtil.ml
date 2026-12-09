@@ -97,7 +97,7 @@ class logUtil () =
                 (try
                     (print_endline (java_string_of (Obj.repr ("Eeeek"))));
                     if (abeClientInformation == (Obj.magic 0)) then begin
-                        raise (Failure ("RuntimeException"))
+                        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
                     end;
                     let hashtable : Obj.t ref = ref ((Obj.repr (abeClientInformation#toHashtable ()))) in ();
                     ignore (stringBuffer#delete (0, (stringBuffer#length ())));
@@ -108,7 +108,7 @@ class logUtil () =
                     ignore ((new XmlRpcRemoteLogClient.xmlRpcRemoteLogClient (abeClientInformation))#get ((Obj.magic !hashtable)))
                 with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     (print_endline (java_string_of (Obj.repr ("Exception"))));
-                    ignore (prerr_endline (Printexc.to_string e))
+                    ignore (prerr_endline (Allbinary_java_exception.java_exception_string e))
                 end)
             end
         end

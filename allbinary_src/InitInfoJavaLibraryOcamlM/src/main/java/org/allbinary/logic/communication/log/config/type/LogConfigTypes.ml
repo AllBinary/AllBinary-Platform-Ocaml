@@ -53,7 +53,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
                 raise (Java_return (Obj.repr ((Obj.magic !logConfigType))))
             end
         done;
-        raise (Failure (("No Such LogConfigType: " ^ !name)))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such LogConfigType: " ^ !name))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 

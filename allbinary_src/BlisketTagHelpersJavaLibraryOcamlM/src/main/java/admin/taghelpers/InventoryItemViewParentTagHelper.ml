@@ -42,11 +42,11 @@ class inventoryItemViewParentTagHelper () =
                 ignore ((!stringBuffer)#append ("Must have "));
                 ignore ((!stringBuffer)#append ("InventoryItemView and not: "));
                 ignore ((!stringBuffer)#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
-                raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !viewObject))))
         end else begin
-            raise (Failure ("Must have parent tag."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Must have parent tag.")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -65,11 +65,11 @@ class inventoryItemViewParentTagHelper () =
                 ignore ((!stringBuffer)#append ("Must have "));
                 ignore ((!stringBuffer)#append ("DownloadableInventoryItemView and not: "));
                 ignore ((!stringBuffer)#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
-                raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !viewObject))))
         end else begin
-            raise (Failure ("Must have parent tag."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Must have parent tag.")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -88,11 +88,11 @@ class inventoryItemViewParentTagHelper () =
                 ignore ((!stringBuffer)#append ("Must have "));
                 ignore ((!stringBuffer)#append ("specific TYPE_ID and not: "));
                 ignore ((!stringBuffer)#append ((java_get_class (Obj.repr ((Obj.magic inventoryTag)#getHelper ())))));
-                raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !viewObject))))
         end else begin
-            raise (Failure ("Must have parent tag."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Must have parent tag.")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -107,7 +107,7 @@ class inventoryItemViewParentTagHelper () =
             ignore ((!stringBuffer)#append ("ValidationViewHelper"));
             ignore ((!stringBuffer)#append ("and not: "));
             ignore ((!stringBuffer)#append ((java_get_class (Obj.repr helperObject))));
-            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end
         end
 

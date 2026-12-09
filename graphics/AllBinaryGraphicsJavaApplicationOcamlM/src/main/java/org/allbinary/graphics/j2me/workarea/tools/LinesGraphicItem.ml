@@ -487,7 +487,7 @@ let jinit_linesGraphicItem_1 (jself : Obj.t) (linesNode) : unit =
             end
         done;
         if (!numberOfLines = 0) then begin
-            raise (Failure ("Lines node does not contain a line"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Lines node does not contain a line")))
         end;
   ignore self [@@warning "-26-27"]
 let () = java_register_constructor "LinesGraphicItem" (fun arguments -> Obj.repr (new linesGraphicItem (Obj.obj arguments)))
@@ -509,7 +509,7 @@ let rec new_linesGraphicItem_1 (linesNode) =
             end
         done;
         if (!numberOfLines = 0) then begin
-            raise (Failure ("Lines node does not contain a line"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Lines node does not contain a line")))
         end;
   self
 let () = java_register_constructor "LinesGraphicItem:1" (fun arguments -> Obj.repr (new_linesGraphicItem_1 (Obj.obj arguments)))

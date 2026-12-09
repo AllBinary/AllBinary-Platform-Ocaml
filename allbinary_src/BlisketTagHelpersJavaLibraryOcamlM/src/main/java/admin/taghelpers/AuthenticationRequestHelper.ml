@@ -68,10 +68,10 @@ class authenticationRequestHelper () =
             if (!startIndex >= 8) then begin
                 raise (Java_return (Obj.repr ((String.sub (weblisketSession#getId ()) ((!startIndex - 8)) (String.length (weblisketSession#getId ()) - ((!startIndex - 8)))))))
             end else begin
-                raise (Failure ("Error Generating New Password"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Error Generating New Password")))
             end
         end else begin
-            raise (Failure ("No Session Available For Generating New Password"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Session Available For Generating New Password")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]

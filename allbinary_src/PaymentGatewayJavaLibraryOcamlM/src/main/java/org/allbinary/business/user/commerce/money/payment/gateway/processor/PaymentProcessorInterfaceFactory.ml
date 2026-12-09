@@ -53,7 +53,7 @@ class paymentProcessorInterfaceFactory () =
                 let paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface.paymentProcessorInterfaceFactoryInterface ref = ref ((((!paymentType)#getPaymentProcessorInterfaceFactoryInterface ()) :> PaymentProcessorInterfaceFactoryInterface.paymentProcessorInterfaceFactoryInterface)) in ();
                 raise (Java_return (Obj.repr ((Obj.magic ((!paymentProcessorInterfaceFactoryInterface)#getInstance ((Obj.magic transformInfoInterface), !paymentTransactionInterface))))))
             end;
-            raise (Failure ("Error Getting PaymentProcessorInterface"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Error Getting PaymentProcessorInterface")))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();

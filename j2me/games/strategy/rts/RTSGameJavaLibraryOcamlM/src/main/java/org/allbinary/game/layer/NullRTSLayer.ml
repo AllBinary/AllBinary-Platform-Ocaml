@@ -35,73 +35,73 @@ class nullRTSLayer () =
 
     method getName () : string =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method processInput : 'any1. 'any1 -> unit = fun (_layerManager) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
     method initInputProcessors () : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getGameNotificationHud : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getCurrentScrollSelectionForm : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method setCurrentScrollSelectionForm : 'any1. 'any1 -> unit = fun (_currentScrollSelectionForm) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
     method getBuildingScrollSelectionForm : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getPlayerGameInput : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method onEvent : 'any1. 'any1 -> unit = fun (_eventObject) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
     method onDestroyed : 'any1. 'any1 -> unit = fun (_destroyedEvent) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
     method processTick : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
     method getCapital : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
@@ -113,19 +113,19 @@ class nullRTSLayer () =
 
     method add : 'any1. 'any1 -> unit = fun (_sound) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
     method getPlayerOwnedRTSLayers : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method implmentsArtificialIntelligenceCompositeInterface () : bool =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
 
     initializer

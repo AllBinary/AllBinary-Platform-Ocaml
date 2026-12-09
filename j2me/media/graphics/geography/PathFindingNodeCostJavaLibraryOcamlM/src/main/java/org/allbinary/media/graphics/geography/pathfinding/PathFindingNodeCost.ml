@@ -82,10 +82,10 @@ class pathFindingNodeCost ((parent_arg : Obj.t), (geographicMapCellPosition_arg 
         (* super(...) is the inherit clause *) ();
         pathFindingNodeCostInfoP <- pathFindingNodeCostInfo;
         if ((self#geographicMapCellPosition) == (Obj.magic 0)) then begin
-            raise (Failure ("No GeographicMapCellPosition"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No GeographicMapCellPosition")))
         end;
         if ((self#getPathFindingNodeCostInfo ()) == (Obj.magic 0)) then begin
-            raise (Failure ("No PathFindingNodeCostInfo"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No PathFindingNodeCostInfo")))
         end
       end
   end

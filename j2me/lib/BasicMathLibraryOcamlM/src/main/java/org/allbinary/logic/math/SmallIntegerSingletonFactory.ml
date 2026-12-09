@@ -65,7 +65,7 @@ class smallIntegerSingletonFactory () =
         end;
         if (mIN <= !minAllowed) then begin
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
-            ignore ((Obj.magic (!logUtil))#put ("This means you loaded the InputFactory before determining the platform input size requirements.", (Obj.magic self), "getMin", (Failure ("Exception"))))
+            ignore ((Obj.magic (!logUtil))#put ("This means you loaded the InputFactory before determining the platform input size requirements.", (Obj.magic self), "getMin", (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))))
         end;
         mIN
         end

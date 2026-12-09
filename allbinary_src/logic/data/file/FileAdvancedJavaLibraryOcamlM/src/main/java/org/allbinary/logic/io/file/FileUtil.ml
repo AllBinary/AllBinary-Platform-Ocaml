@@ -475,7 +475,7 @@ class fileUtil () =
         begin
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((Obj.magic fromDirectoryAbPath))))))) in ();
         if (not ((Obj.magic (!file))#isDirectory ())) then begin
-            raise (Failure (("Not a directory: " ^ java_string_of (Obj.repr (((Obj.magic (!file))#getPath ()))))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Not a directory: " ^ java_string_of (Obj.repr (((Obj.magic (!file))#getPath ())))))))
         end;
         let fileList : BasicArrayList.basicArrayList ref = ref (((directory#search_j2_AbFile_boolean ((Obj.magic !file), true)) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref (((!fileList)#size ())) in ();
@@ -532,7 +532,7 @@ class fileUtil () =
             let newDirectory : string ref = ref ((getNewDirectory ((Obj.magic fromFile)))) in ();
             let newDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((java_string_of (Obj.repr (((Obj.magic to_)#getPath ()))) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) ^ !newDirectory), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
             if (not (directory#create_j1_AbPath (!newDirectoryAbPath))) then begin
-                raise (Failure (("Failed to create directory: " ^ java_string_of (Obj.repr (!newDirectoryAbPath)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Failed to create directory: " ^ java_string_of (Obj.repr (!newDirectoryAbPath))))))
             end;
             let fileArray : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFiles" (Obj.repr (((Obj.magic fromFile)#listFiles ()))))))) in ();
             let size : int ref = ref ((Array.length (Obj.magic (!fileArray)))) in ();
@@ -554,7 +554,7 @@ class fileUtil () =
                 end else if ((Obj.magic (!file))#isDirectory ()) then begin
                     (self#copyDirectory ((Obj.magic !file), (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!newDirectoryAbPath))))))
                 end else begin
-                    raise (Failure ("File Copy Error"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("File Copy Error")))
                 end
             done
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -586,10 +586,10 @@ class fileUtil () =
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), !cOPY))
             end;
             if ((Obj.magic fromAbPath) == (Obj.magic 0)) then begin
-                raise (Failure ("Cannot Copy From A Null Location"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Cannot Copy From A Null Location")))
             end;
             if ((Obj.magic to_) == (Obj.magic 0)) then begin
-                raise (Failure ("Cannot Copy To A Null Location"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Cannot Copy To A Null Location")))
             end;
             let fromLocationFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((Obj.magic fromAbPath))))))) in ();
             let toLocationFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((Obj.magic to_))))))) in ();
@@ -633,7 +633,7 @@ class fileUtil () =
                         end else if ((Obj.magic (!file))#isDirectory ()) then begin
                             (self#copyDirectory ((Obj.magic !file), (Obj.magic !toLocationFile)))
                         end else begin
-                            raise (Failure ("File Copy Error"))
+                            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("File Copy Error")))
                         end
                     done;
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin

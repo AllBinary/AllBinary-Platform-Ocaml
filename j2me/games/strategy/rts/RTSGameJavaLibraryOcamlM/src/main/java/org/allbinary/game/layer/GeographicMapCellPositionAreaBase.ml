@@ -26,25 +26,25 @@ class geographicMapCellPositionAreaBase () =
 
     method getNextSurroundingGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getOccupyingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getSurroundingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method update : 'any1. 'any1 -> unit = fun (_geographicMapInterface) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

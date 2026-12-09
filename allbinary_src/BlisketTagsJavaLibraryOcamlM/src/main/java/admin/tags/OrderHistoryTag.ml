@@ -55,13 +55,13 @@ class orderHistoryTag () =
             let anyType : Obj.t ref = ref ((Obj.repr ((new OrderHistoryRequestHelperFactory.orderHistoryRequestHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
             if (status = (Obj.magic 0)) then begin
                 let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-                let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+                let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
                 let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
                 raise (Java_return (Obj.repr (!result)))
             end else begin
                 let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
                 let methodParams : string array ref = ref ([| (java_get_class (Obj.repr status)) |]) in ();
-                let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+                let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
                 let methodArgs : Obj.t array ref = ref ([| status |]) in ();
                 let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, !methodArgs)))) in ();
                 raise (Java_return (Obj.repr (!result)))

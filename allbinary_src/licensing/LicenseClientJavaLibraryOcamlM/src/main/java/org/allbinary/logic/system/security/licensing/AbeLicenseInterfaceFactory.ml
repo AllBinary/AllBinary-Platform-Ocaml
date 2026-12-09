@@ -78,7 +78,7 @@ class abeLicenseInterfaceFactory () =
             (Obj.magic (abeLicenseInterface))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Licensing IO Error", (Obj.magic self), commonStrings#gET, e));
-            raise (Failure ("License Server Connection Error"))
+            raise (Allbinary_java_exception.java_exception "LicensingException" (Obj.repr ("License Server Connection Error")))
         end)
         end [@@warning "-20"]
     

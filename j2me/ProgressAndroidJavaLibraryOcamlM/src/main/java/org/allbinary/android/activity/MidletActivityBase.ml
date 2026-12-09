@@ -69,13 +69,13 @@ class midletActivityBase () =
 
     method getRootView : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getView : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
@@ -87,7 +87,7 @@ class midletActivityBase () =
 
     method onGenericMotionEvent : 'any1. 'any1 -> bool = fun (_event) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
 
     initializer

@@ -33,10 +33,10 @@ let getInstance : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_
                 let role : UserRole.userRole ref = ref (((UserRoleB.getRole (!roleString)) :> UserRole.userRole)) in ();
                 raise (Java_return (Obj.repr ((((!role)#getUserFactory ())#getInstance (hashMap)))))
             end else begin
-                raise (Failure ("No Role Specified"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Role Specified")))
             end
         end else begin
-            raise (Failure ("Null HashMap"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Null HashMap")))
         end
         end
         with Java_return value -> Obj.obj value

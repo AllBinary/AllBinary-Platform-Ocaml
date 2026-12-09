@@ -71,7 +71,7 @@ class waypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayerInte
         let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
         let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         if ((Obj.repr paths) != (Obj.repr basicArrayListUtil#nULL_ARRAY_OF_ARRAY)) then begin
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end;
         endList <- (ownerLayer#getEndGeographicMapCellPositionList ());
         paths <- (Array.make_matrix (((!tiledLayer)#getColumns ())) (((!tiledLayer)#getRows ())) (Obj.magic 0));
@@ -144,7 +144,7 @@ class waypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayerInte
             if (ownerLayer#shouldHandleStartSameAsEnd ()) then begin
                 raise (Java_return (Obj.repr ((basicArrayListUtil#getImmutableInstance ()))))
             end else begin
-                raise (Failure (("Start should not be End: " ^ java_string_of (Obj.repr ((endList#size ()))))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Start should not be End: " ^ java_string_of (Obj.repr ((endList#size ())))))))
             end
         end;
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
@@ -159,7 +159,7 @@ class waypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayerInte
         let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref ((((Obj.magic (java_call_static "PathFindingInfoFactory.getInstance" (Obj.repr ())))#getInstancePathFindingInfo (!raceTrackGeographicMap, !customMapArray)) :> PathFindingInfo.pathFindingInfo)) in ();
         let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (java_call_static "PathGenerator.getInstance" (Obj.repr ())))#getInstanceNoCache (!geographicMapInterface, !pathFindingInfo, 2)) :> BasicArrayList.basicArrayList)) in ();
         if (((!list)#size ()) < 1) then begin
-            raise (Failure ("Path may have been cleared by clearing caching"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Path may have been cleared by clearing caching")))
         end;
         (Obj.magic (!list))
         end

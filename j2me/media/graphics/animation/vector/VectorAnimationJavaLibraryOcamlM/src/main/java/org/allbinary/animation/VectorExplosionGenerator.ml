@@ -131,7 +131,7 @@ class vectorExplosionGenerator () =
     method createPointsBasicArrayList : 'return. int array array -> 'return = fun ((points : int array array)) ->
         begin
         if ((Array.length points) = 0) then begin
-            raise (Failure ("Not Points Provided"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Points Provided")))
         end;
         let firstPointBasicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListS.basicArrayListS ((Array.length points))) :> BasicArrayList.basicArrayList)) in ();
         let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();

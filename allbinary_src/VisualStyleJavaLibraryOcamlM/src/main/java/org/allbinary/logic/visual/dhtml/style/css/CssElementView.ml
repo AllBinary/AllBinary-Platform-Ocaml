@@ -159,7 +159,7 @@ let jinit_cssElementView_1 (jself : Obj.t) (node) : unit =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR, e))
             end;
-            raise (Failure ("CssElementView"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("CssElementView")))
         end);
   ignore self [@@warning "-26-27"]
 let () = java_register_constructor "CssElementView" (fun arguments -> Obj.repr (new cssElementView (Obj.obj arguments)))
@@ -195,7 +195,7 @@ let rec new_cssElementView_1 (node) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR, e))
             end;
-            raise (Failure ("CssElementView"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("CssElementView")))
         end);
   self
 let () = java_register_constructor "CssElementView:1" (fun arguments -> Obj.repr (new_cssElementView_1 (Obj.obj arguments)))

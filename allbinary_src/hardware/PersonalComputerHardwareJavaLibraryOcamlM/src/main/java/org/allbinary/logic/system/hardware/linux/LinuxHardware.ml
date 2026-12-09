@@ -148,7 +148,7 @@ class linuxHardware () =
                     lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
                 end;
                 if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
-                    raise (Failure ("No Linux File Data"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Linux File Data")))
                 end
             end;
             if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
@@ -223,7 +223,7 @@ class linuxHardware () =
                     lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
                 end;
                 if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
-                    raise (Failure ("No Linux File Data"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Linux File Data")))
                 end
             end;
             if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
@@ -403,7 +403,7 @@ class linuxHardware () =
         ();
         (self#init_j1 (pCIFILE));
         if ((componentInterfaceVector#size ()) < mINHARDWARE) then begin
-            raise (Failure ("Not Enough Data For A Valid License On Linux"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Enough Data For A Valid License On Linux")))
         end;
         let cpu : Cpu.cpu ref = ref (((new Cpu.cpu ()) :> Cpu.cpu)) in ();
         if (!cpu != (Obj.magic 0)) then begin

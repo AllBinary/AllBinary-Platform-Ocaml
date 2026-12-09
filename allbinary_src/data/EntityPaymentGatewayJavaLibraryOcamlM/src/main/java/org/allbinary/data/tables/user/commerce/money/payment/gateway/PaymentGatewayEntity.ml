@@ -90,7 +90,7 @@ class paymentGatewayEntity () =
             ignore ((!whereKeyValuePairs)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), ((Obj.magic paymentGatewayInterface)#getStoreName ())));
             ignore ((!whereKeyValuePairs)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), ((Obj.magic paymentGatewayInterface)#getName ())));
             if (((!whereKeyValuePairs)#get ((EntryData.getInstance ())#tIMECREATED)) != (Obj.magic 0)) then begin
-                raise (Failure ("Don't update TimeCreated for update"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Don't update TimeCreated for update")))
             end;
             let updateHashMap : java_hash_map ref = ref ((((new PaymentGatewayEncryptedMapping.paymentGatewayEncryptedMapping ((Obj.magic paymentGatewayInterface)))#toHashMap ()) :> java_hash_map)) in ();
             ignore (super#updateWhere_j2 (!whereKeyValuePairs, !updateHashMap));

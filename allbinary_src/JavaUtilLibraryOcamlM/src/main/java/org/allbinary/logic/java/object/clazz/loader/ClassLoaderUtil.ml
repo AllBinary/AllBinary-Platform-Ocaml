@@ -27,7 +27,7 @@ let getName : 'any1. 'any1 -> string = fun (anyType) ->
         if ((Obj.magic !classLoader) != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (("ClassLoader: " ^ (java_get_class (Obj.repr (Obj.magic (!classLoader))))))))
         end;
-        raise (Failure ("Unable to get ClassLoader"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to get ClassLoader")))
         end
         with Java_return value -> Obj.obj value
 

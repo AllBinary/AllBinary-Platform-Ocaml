@@ -34,7 +34,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (imageType) ->
         end else if ((Obj.repr (Obj.magic imageType)) == (Obj.repr (InputImageType.get_mOTION ()))) then begin
             raise (Java_return (Obj.repr ((new MotionRectanglesImageInputOutput.motionRectanglesImageInputOutput ()))))
         end else begin
-            raise (Failure (("No ImageIOInterface for: " ^ (java_string_of (Obj.repr (Obj.magic imageType))))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No ImageIOInterface for: " ^ (java_string_of (Obj.repr (Obj.magic imageType)))))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

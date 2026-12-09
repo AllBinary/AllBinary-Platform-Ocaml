@@ -94,7 +94,7 @@ class customMapGenerator ((raceTrackGeographicMap_arg : RaceTrackGeographicMap.r
         let size2 : int ref = ref ((Array.length !mapArray.(0))) in ();
         customMapArray <- (Array.make_matrix ((Array.length (!mapArray))) (!size2) 0);
         if (((Array.length (!mapArray)) <> (Array.length customMapArray)) || ((Array.length !mapArray.(0)) <> (Array.length customMapArray.(0)))) then begin
-            raise (Failure ("Array Incorrect"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Array Incorrect")))
         end
       end
   end

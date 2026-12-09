@@ -36,7 +36,7 @@ class transformInfoHttpStoreNoManipulation ((propertiesHashMap : java_hash_map),
 
     method setObjectConfig ((_value : string)) : unit =
         begin
-        raise (Failure ("Should not set from config"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Should not set from config")))
         end [@@warning "-7"]
 
     initializer

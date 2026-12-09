@@ -37,7 +37,7 @@ class waypointPathRunnable () =
             let waypointBehavior : WaypointBehaviorBase.waypointBehaviorBase ref = ref ((((self#pathFindingLayer)#getWaypointBehavior ()) :> WaypointBehaviorBase.waypointBehaviorBase)) in ();
             let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((self#pathFindingLayer)#getCurrentGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
             if (!geographicMapCellPosition == (Obj.magic 0)) then begin
-                raise (Failure ("Should never be running here"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Should never be running here")))
             end;
             ignore ((!waypointBehavior)#setWaypointPathsList (((((self#targetPathFindingLayer)#getWaypointBehavior ())#getWaypoint ())#getPathsListRunnable (!geographicMapCellPosition))));
             ignore (((self#pathFindingLayer)#getWaypointRunnableLogHelper ())#end_ ((self#pathFindingLayer)));

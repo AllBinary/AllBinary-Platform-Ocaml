@@ -47,7 +47,7 @@ class primitiveLongSingleton () =
                 raise (Java_return (Obj.repr (nUMBER_ARRAY.(index))))
             end
         done;
-        raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("numberAsChar was not in array: "))#appendchar (numberAsChar))))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("numberAsChar was not in array: "))#appendchar (numberAsChar)))))))
         end
         with Java_return value -> Obj.obj value
 

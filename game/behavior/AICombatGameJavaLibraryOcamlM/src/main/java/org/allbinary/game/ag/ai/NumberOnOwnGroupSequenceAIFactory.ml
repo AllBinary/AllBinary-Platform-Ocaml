@@ -57,10 +57,10 @@ class numberOnOwnGroupSequenceAIFactory () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
         if (((Array.length artificialIntelligenceInterface) - 1) > ((!list)#size ())) then begin
-            raise (Failure ("Not enough AI properties."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not enough AI properties.")))
         end;
         if (((Array.length artificialIntelligenceInterface) - 1) < ((!list)#size ())) then begin
-            raise (Failure ("Too Many AI properties."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Too Many AI properties.")))
         end;
         let numberOnSameTeam : int array ref = ref ((Array.make (((!list)#size ())) (Obj.magic 0))) in ();
         for index = 0 to (Array.length (!numberOnSameTeam)) - 1 do

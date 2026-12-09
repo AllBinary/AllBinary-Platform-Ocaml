@@ -31,7 +31,7 @@ class gameStatisticsFactory () =
 
     method toString () : string =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
 
     initializer

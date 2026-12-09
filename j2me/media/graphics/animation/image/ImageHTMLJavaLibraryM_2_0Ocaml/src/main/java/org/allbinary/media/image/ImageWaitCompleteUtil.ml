@@ -53,7 +53,7 @@ class imageWaitCompleteUtil () =
     method handleTimeout ((name : string)) : unit =
         begin
         if (timeDelayHelper#isTimeTNT ()) then begin
-            raise (Failure (("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name))))
         end
         end [@@warning "-7"]
     
@@ -66,7 +66,7 @@ class imageWaitCompleteUtil () =
         let playnCoreImage : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!playnImage))#getImage ())))) in ();
         while ((not ((Obj.magic (!playnCoreImage))#isReady ())) || ((((Obj.magic (!playnCoreImage))#width ()) + ((Obj.magic (!playnCoreImage))#height ())) <= 0)) do
             if ((Obj.magic timeDelayHelper_arg)#isTimeTNT ()) then begin
-                raise (Failure (("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name))))
             end
         done;
         if (not ((Obj.magic image)#isReady ())) then begin

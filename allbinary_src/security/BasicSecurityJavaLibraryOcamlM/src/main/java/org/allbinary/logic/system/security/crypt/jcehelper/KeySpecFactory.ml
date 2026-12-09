@@ -48,12 +48,12 @@ class keySpecFactory () =
             end else if (((Obj.magic (!tsUtil))#compareTo (algorithm, dESEDE)) = 0) then begin
                 raise (Java_return (Obj.repr ((new java_des_key_spec (keyData)))))
             end else begin
-                raise (Failure ("RuntimeException"))
+                raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))));
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end)
         end
         with Java_return value -> Obj.obj value

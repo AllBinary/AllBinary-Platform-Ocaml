@@ -61,7 +61,7 @@ class windowsOperatingSystemFactory () =
                 if ((!operatingSystems)#isUnknownSpecificOSAllowed ()) then begin
                     operatingSystemInterface := ((new WindowsOS.windowsOS ()) :> GenericOperatingSystem.genericOperatingSystem)
                 end else begin
-                    raise (Failure (("Specific Windows OS Not Supported: " ^ !osName)))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Specific Windows OS Not Supported: " ^ !osName))))
                 end
             end;
             (Obj.magic (!operatingSystemInterface))

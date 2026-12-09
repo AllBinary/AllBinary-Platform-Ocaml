@@ -109,7 +109,7 @@ let jinit_globalsValidation_1_String (jself : Obj.t) ((storeName : string)) : un
   ignore self [@@warning "-26-27-32"]
 let jinit_globalsValidation_1_Document (jself : Obj.t) (_document) : unit =
   let self : globalsValidation = Obj.magic jself in
-        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED));
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "GlobalsValidation" (fun arguments -> Obj.repr (new globalsValidation (Obj.obj arguments)))
 let new_globalsValidation_1_String ((storeName : string)) =
@@ -118,7 +118,7 @@ let new_globalsValidation_1_String ((storeName : string)) =
   self [@@warning "-26-27"]
 let new_globalsValidation_1_Document (_document) =
   let self = new globalsValidation () in
-        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED));
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)));
   self [@@warning "-26-27"]
 
 

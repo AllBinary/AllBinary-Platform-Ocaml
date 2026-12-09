@@ -49,7 +49,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         begin
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
         if (!hashMap == (Obj.magic 0)) then begin
-            raise (Failure ("No Request Params Found"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Request Params Found")))
         end;
         (self#set_id) ((Obj.magic ((!hashMap)#get ((Obj.magic basicItemData)#iD))));
         downloadItemId <- (Obj.magic ((!hashMap)#get ((DownloadItemData.get_iD ()))))
@@ -66,7 +66,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         if ((self#itemInterface) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
-        let downloadable : int ref = ref ((int_of_string (((self#itemInterface)#getDownloads ())))) in ();
+        let downloadable : int ref = ref ((Allbinary_java_exception.java_parse_int (((self#itemInterface)#getDownloads ())))) in ();
         if (!downloadable <> 0) then begin
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();
             let vector : BasicArrayList.basicArrayList ref = ref ((((!downloadItemsEntity)#getForItem_j2 ((self#id), downloadItemId)) :> BasicArrayList.basicArrayList)) in ();
@@ -103,7 +103,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem ((self#id))) == (Obj.magic 0)) then begin
             ignore ((!stringBuffer)#append ("Item does not exist.<br />"))
         end;
-        let downloadable : int ref = ref ((int_of_string (((self#itemInterface)#getDownloads ())))) in ();
+        let downloadable : int ref = ref ((Allbinary_java_exception.java_parse_int (((self#itemInterface)#getDownloads ())))) in ();
         if (!downloadable <> 0) then begin
             if ((self#downloadableItem) == (Obj.magic 0)) then begin
                 ignore ((!stringBuffer)#append ("DownloadableItem does not exist for item.<br />"))

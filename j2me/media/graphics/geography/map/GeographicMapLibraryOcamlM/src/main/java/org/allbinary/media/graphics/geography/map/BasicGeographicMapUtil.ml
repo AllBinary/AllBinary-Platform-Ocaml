@@ -51,7 +51,7 @@ class basicGeographicMapUtil () =
                 raise (Java_return (Obj.repr ((((Obj.magic oldGeographicMapCellPosition)#getRow ()) - !lOCATION_CHANGE))))
             end
             | _ -> begin
-                raise (Failure ("Only Four Directions"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Only Four Directions")))
             end);
         failwith "while (true) left without return"
         end
@@ -77,7 +77,7 @@ class basicGeographicMapUtil () =
                 raise (Java_return (Obj.repr (((Obj.magic oldGeographicMapCellPosition)#getColumn ()))))
             end
             | _ -> begin
-                raise (Failure ("Only Four Directions"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Only Four Directions")))
             end);
         failwith "while (true) left without return"
         end

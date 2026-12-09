@@ -205,19 +205,19 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
 
     method setDemo () : unit =
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
     method createGame () : unit =
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
     method mediaShutdown () : unit =
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
@@ -606,13 +606,13 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
 
     method getHelpPaintable : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
     method createHighScoresCanvas : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 

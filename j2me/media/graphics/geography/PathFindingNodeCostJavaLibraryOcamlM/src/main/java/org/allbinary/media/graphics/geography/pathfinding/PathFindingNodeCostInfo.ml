@@ -53,7 +53,7 @@ class pathFindingNodeCostInfo ((costFromStart : int), (costToGoal : int)) =
         begin
         totalCostP <- (costFromStartP + costToEndP);
         if (totalCostP > pathFindingNodeCostInfoData#mAX_NODE_COST) then begin
-            raise (Failure ("Max Cost Exceeded"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Max Cost Exceeded")))
         end
         end
     

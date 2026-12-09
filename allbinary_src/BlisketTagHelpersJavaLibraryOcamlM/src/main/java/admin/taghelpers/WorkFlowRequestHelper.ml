@@ -61,7 +61,7 @@ class workFlowRequestHelper ((hashMap : java_hash_map), pageContext) =
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                     ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
                 end;
-                raise (Failure (Printexc.to_string e))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (e)))
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e2 -> begin
                 let error : string ref = ref ("Failed to get data from workflowinterface to set error string") in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin

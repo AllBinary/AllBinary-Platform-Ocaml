@@ -44,7 +44,7 @@ class numberStringHudFactory () =
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e));
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end)
         end
 

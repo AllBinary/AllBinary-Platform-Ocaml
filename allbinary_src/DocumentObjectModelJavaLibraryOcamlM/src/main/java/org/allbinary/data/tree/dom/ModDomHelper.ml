@@ -149,7 +149,7 @@ and createNameValueNodes_j3_Document_Node_HashMap : 'any1 'any2 'return. 'any1 *
             end else if (java_instanceof (Obj.repr !anyType) "HashMap") then begin
                 ignore ((Obj.magic node)#appendChild ((createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), !name, hashMap))))
             end else begin
-                raise (Failure (("HashMap value is the wrong instance and is: " ^ (ClassUtil.viewAll (!anyType, (CommonSeps.getInstance ())#nEW_LINE)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("HashMap value is the wrong instance and is: " ^ (ClassUtil.viewAll (!anyType, (CommonSeps.getInstance ())#nEW_LINE))))))
             end
         done;
         (Obj.magic ((Obj.magic node)))

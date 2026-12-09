@@ -52,19 +52,19 @@ class workFlowsTag () =
                     ignore (self#setName ("Delete Validation WorkFlow View"));
                     ignore (self#setObjectFile ("views.admin.workflow.DeleteValidationView"))
                 end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_bACKUP ()))) == 0) then begin
-                    raise (Failure ("View not implemented"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("View not implemented")))
                 end else if (((self#getCommand ())#compareTo ((GLOBALS2.get_rESTORE ()))) == 0) then begin
-                    raise (Failure ("View not implemented"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("View not implemented")))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#dROP)) == 0) then begin
-                    raise (Failure ("View not implemented"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("View not implemented")))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#cREATE)) == 0) then begin
-                    raise (Failure ("View not implemented"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("View not implemented")))
                 end else begin
-                    raise (Failure (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ()))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ())))))))
                 end;
                 raise (Java_return (Obj.repr ((super#doStartTag ()))))
             end;
-            raise (Failure ("Command Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Command Null")))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagRedirect ((self#pageContext), e));
             sKIP_BODY

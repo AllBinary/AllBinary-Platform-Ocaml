@@ -30,109 +30,109 @@ class nullRaceTrackGeographicMap () =
 
     method getId () : int =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getName () : string =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method reset () : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getAllBinaryTiledLayer : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getCellPositionsAt : 'any1. 'any1 * GeographicMapCellPosition.geographicMapCellPosition array array * GeographicMapCellPosition.geographicMapCellPosition array array -> bool = fun (_layer, (_currentCellPositionArray : GeographicMapCellPosition.geographicMapCellPosition array array), (_cellPositionArray : GeographicMapCellPosition.geographicMapCellPosition array array)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getCellPositionAtXY : 'return. int * int -> 'return = fun ((_x : int), (_y : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getCellPositionAtXYNoThrow : 'return. int * int -> 'return = fun ((_x : int), (_y : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getCellTypeFromMapCellTypeInt ((_cellTypeId : int)) : int =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getCellTypeAtXY : 'return. int * int -> 'return = fun ((_x : int), (_y : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getCellTypeAt : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getGeographicMapCellPositionFactory : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getGeographicMapCellPositionFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getForegroundBasicColor : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getBackgroundBasicColor : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getRaceTrackInfo : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method setRaceTrackInfo : 'any1. 'any1 -> unit = fun (_aRaceTrackInfo) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getRaceTrackData : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method setRaceTrackData : 'any1. 'any1 -> unit = fun (_raceTrackData) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

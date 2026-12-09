@@ -75,7 +75,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
             let inputStream : Obj.t ref = ref ((Obj.repr (new java_byte_array_input_stream ((java_string_get_bytes input))))) in ();
             ignore ((FileUtil.getInstance ())#write ((Obj.magic !inputStream), (Obj.magic file)))
         end else begin
-            raise (Failure (("Could Not Create: " ^ (java_string_of (Obj.repr fileAbPath)))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Could Not Create: " ^ (java_string_of (Obj.repr fileAbPath))))))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ("Processed", (Obj.magic self), commonStrings#pROCESS))
@@ -111,7 +111,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
             fileName := ((!replace)#all (!fileName))
         end;
         if ((!stringValidationUtil)#isEmpty (!fileName)) then begin
-            raise (Failure ("TransformInfoObjectConfigGenerator FileName Not Specified"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("TransformInfoObjectConfigGenerator FileName Not Specified")))
         end;
         let tempOutput : string ref = ref ((Obj.magic (((!httpTransformInfoInterface)#getPropertiesHashMap ())#get ((InputOutputTypeData.getInstance ())#nAME)))) in ();
         if ((!stringValidationUtil)#isEmpty (!tempOutput)) then begin
@@ -119,7 +119,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         end;
         output <- !tempOutput;
         if ((!stringValidationUtil)#isEmpty (output)) then begin
-            raise (Failure ("TransformInfoObjectConfigGenerator Output=extension Not Specified"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("TransformInfoObjectConfigGenerator Output=extension Not Specified")))
         end;
         stringBuffer := (new StringMaker.stringMaker ());
         ignore ((!stringBuffer)#append (!fileName));

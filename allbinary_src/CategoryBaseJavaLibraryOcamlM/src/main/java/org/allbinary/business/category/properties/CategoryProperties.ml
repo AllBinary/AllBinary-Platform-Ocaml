@@ -103,7 +103,7 @@ class categoryProperties () =
                 nextParentCategoryInterface := (((!nextParentCategoryInterface)#getHierarchy ())#getParent ());
                 depthIndex := !depthIndex + 1;
                 if (!depthIndex > mAXDEPTH) then begin
-                    raise (Failure ("Probably Major Error"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Probably Major Error")))
                 end
             done with Java_break -> ())
         end;
@@ -129,7 +129,7 @@ class categoryProperties () =
 
     method getWebAppPath : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("Not Root"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Root")))
         end
     
 

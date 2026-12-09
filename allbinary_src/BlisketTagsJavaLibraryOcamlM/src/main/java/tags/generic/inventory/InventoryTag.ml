@@ -42,7 +42,7 @@ class inventoryTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new InventoryHelperFactory.inventoryHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             ignore (((Obj.magic pageContext)#getOut ())#print (!result))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -56,7 +56,7 @@ class inventoryTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new InventoryHelperFactory.inventoryHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), (self#pageContext))))) in ();
             let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             ignore (((Obj.magic pageContext)#getOut ())#print (!result))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -85,10 +85,10 @@ class inventoryTag () =
                     ignore (self#setObjectFile ("views.generic.inventory.AutoValidationInventoryView"));
                     raise (Java_return (Obj.repr ((super#doStartTag ()))))
                 end else begin
-                    raise (Failure (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ()))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ())))))))
                 end
             end;
-            raise (Failure ("Command Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Command Null")))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY

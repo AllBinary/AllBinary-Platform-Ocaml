@@ -76,7 +76,7 @@ let sendJspTagRedirect : 'any1. 'any1 * exn -> unit = fun (pageContext, (e : exn
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lICENSINGERROR)) then begin
                 ignore ((Obj.magic (!logUtil_arg))#put ("Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", e))
             end;
-            raise (Failure ("JspTagException"))
+            raise (Allbinary_java_exception.java_exception "JspTagException" (Obj.repr (())))
         end)
         end [@@warning "-20"]
 
@@ -93,7 +93,7 @@ and sendServletRedirect : 'any1. 'any1 * exn -> unit = fun (pageContext, (e : ex
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lICENSINGERROR)) then begin
                 ignore ((Obj.magic (!logUtil_arg))#put ("Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", e))
             end;
-            raise (Failure ("ServletException"))
+            raise (Allbinary_java_exception.java_exception "ServletException" (Obj.repr (())))
         end)
         end [@@warning "-20"]
 
@@ -110,7 +110,7 @@ and sendJspTagLicensingRedirect : 'any1. 'any1 * exn -> unit = fun (pageContext,
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lICENSINGERROR)) then begin
                 ignore ((Obj.magic (!logUtil_arg))#put ("Exception in Redirect Handling", "AbResponseHandler", "sendJspTagLicensingRedirect", e))
             end;
-            raise (Failure ("JspTagException"))
+            raise (Allbinary_java_exception.java_exception "JspTagException" (Obj.repr (())))
         end)
         end [@@warning "-20"]
 
@@ -127,7 +127,7 @@ and sendServletLicensingRedirect : 'any1. 'any1 * exn -> unit = fun (pageContext
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lICENSINGERROR)) then begin
                 ignore ((Obj.magic (!logUtil_arg))#put ("Exception in Redirect Handling", "AbResponseHandler", "sendServletLicensingRedirect", e))
             end;
-            raise (Failure ("ServletException"))
+            raise (Allbinary_java_exception.java_exception "ServletException" (Obj.repr (())))
         end)
         end [@@warning "-20"]
 let () = java_register_static "AbResponseHandler.sendJspTagRedirect" (fun arguments -> Obj.repr (sendJspTagRedirect (Obj.obj arguments)))

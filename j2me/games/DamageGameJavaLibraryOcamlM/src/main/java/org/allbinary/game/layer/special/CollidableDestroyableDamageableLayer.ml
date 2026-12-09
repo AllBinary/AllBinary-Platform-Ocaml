@@ -118,19 +118,19 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
 
     method damage ((_damage : int), (_damageType : int)) : unit =
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
     method getDamage ((_damageType : int)) : int =
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
     method isDestroyed () : bool =
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
@@ -151,7 +151,7 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
         begin
         allBinaryGameLayerManagerP <- (Obj.magic allBinaryGameLayerManager);
         if (allBinaryGameLayerManagerP == (Obj.magic 0)) then begin
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
         end [@@warning "-7-20"]
     

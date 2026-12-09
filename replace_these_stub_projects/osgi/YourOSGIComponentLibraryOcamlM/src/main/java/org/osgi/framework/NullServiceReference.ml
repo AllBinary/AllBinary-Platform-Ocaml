@@ -37,7 +37,7 @@ class nullServiceReference () =
 
     method compareTo : 'any1. 'any1 -> int = fun (_o) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
     initializer

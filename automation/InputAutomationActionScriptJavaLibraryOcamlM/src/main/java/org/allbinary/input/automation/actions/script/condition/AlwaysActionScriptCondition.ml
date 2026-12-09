@@ -131,11 +131,11 @@ let jinit_alwaysActionScriptCondition_1 (jself : Obj.t) (node) : unit =
                     let booleanString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
                     (self#setIsOn ((Obj.obj (java_new "Boolean" (Obj.repr (!booleanString))))))
                 end else begin
-                    raise (Failure ("Action Script Condition Unknown Node"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Condition Unknown Node")))
                 end
             done
         end else begin
-            raise (Failure ("Action Script Condition Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Condition Node Null")))
         end;
         (self#init ());
   ignore self [@@warning "-26-27-32"]

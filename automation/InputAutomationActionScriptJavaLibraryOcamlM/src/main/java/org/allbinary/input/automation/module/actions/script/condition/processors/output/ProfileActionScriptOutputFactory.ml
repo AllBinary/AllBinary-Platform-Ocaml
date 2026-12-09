@@ -28,7 +28,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         if ((DomSearchHelper.getNodeNoThrow ((ImageActionScriptOutputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
             profileActionScriptOutputInterface := ((ImageActionScriptOutput.new_imageActionScriptOutput_1 ((Obj.magic node))) :> ProfileActionScriptOutputInterface.profileActionScriptOutputInterface)
         end else begin
-            raise (Failure ("No Such ActionScript Output"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such ActionScript Output")))
         end;
         (Obj.magic (!profileActionScriptOutputInterface))
         end [@@warning "-20"]

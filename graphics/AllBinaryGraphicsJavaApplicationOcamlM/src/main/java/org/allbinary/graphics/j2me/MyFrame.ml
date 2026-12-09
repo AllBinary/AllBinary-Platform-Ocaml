@@ -878,7 +878,7 @@ class myFrame () =
         (try
             numberOfWorkAreas := !numberOfWorkAreas + 1;
             if (!numberOfWorkAreas = mAXWORKAREAS) then begin
-                raise (Failure ("Exception"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
             end;
             ignore ((Obj.magic jTabbedPane)#addTab (((Obj.magic newCanvasInterface)#getName ()), (Obj.magic (Obj.magic newCanvasInterface))));
             ignore ((Obj.magic jTabbedPane)#setSelectedComponent ((Obj.magic (Obj.magic newCanvasInterface))));

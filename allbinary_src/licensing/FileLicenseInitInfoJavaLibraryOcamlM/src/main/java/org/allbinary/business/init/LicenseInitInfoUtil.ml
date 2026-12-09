@@ -125,7 +125,7 @@ class licenseInitInfoUtil () =
                 done;
                 raise (Java_return (Obj.repr ((Obj.magic !initInfo))))
             end else begin
-                raise (Failure (("Could Not Load License InitInfo: " ^ iNITFILENAME)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Could Not Load License InitInfo: " ^ iNITFILENAME))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (try
@@ -133,7 +133,7 @@ class licenseInitInfoUtil () =
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e2 -> begin
                 ignore ((Obj.magic logUtil)#put (("LicenseInitInfo Read Retry: " ^ iNITFILENAME), (Obj.magic self), "readAgain()", e2))
             end);
-            raise (Failure (("LicenseInitInfo Read Error: " ^ iNITFILENAME)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("LicenseInitInfo Read Error: " ^ iNITFILENAME))))
         end)
         end
         with Java_return value -> Obj.obj value

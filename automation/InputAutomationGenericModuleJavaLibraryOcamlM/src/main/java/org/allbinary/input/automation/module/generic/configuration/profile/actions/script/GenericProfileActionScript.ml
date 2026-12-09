@@ -139,7 +139,7 @@ let jinit_genericProfileActionScript_2 (jself : Obj.t) (genericProfileActionJPan
                 end
             done
         end else begin
-            raise (Failure ("Profile Action Script Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Profile Action Script Node Null")))
         end;
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "GenericProfileActionScript" (fun arguments -> Obj.repr (new genericProfileActionScript (Obj.obj arguments)))
@@ -159,7 +159,7 @@ let new_genericProfileActionScript_2 (genericProfileActionJPanel_arg, node) =
                 end
             done
         end else begin
-            raise (Failure ("Profile Action Script Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Profile Action Script Node Null")))
         end;
   self [@@warning "-26-27"]
 let () = java_register_constructor "GenericProfileActionScript:2" (fun arguments -> Obj.repr (new_genericProfileActionScript_2 (Obj.obj arguments)))

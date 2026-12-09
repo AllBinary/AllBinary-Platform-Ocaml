@@ -25,7 +25,7 @@ class logUtil () =
 
     method putL : 'any1. 'any1 -> unit = fun (_log) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
@@ -43,7 +43,7 @@ class logUtil () =
 
     method put : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((_specialMessage : string), _anyType, (_functionName : string), _exception_) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
     initializer

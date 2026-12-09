@@ -62,7 +62,7 @@ class resourceUtil () =
         if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
             inputStream := Obj.repr ((self#getResourceAsStreamAtStart (resource, 1)));
             if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
-                raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Unable to obtain: "))#append (resource))))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Unable to obtain: "))#append (resource)))))))
             end
         end;
         (Obj.magic ((Obj.magic !inputStream)))

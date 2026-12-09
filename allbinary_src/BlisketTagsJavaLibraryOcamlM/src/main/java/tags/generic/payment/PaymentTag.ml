@@ -45,11 +45,11 @@ class paymentTag () =
                 end else if (((self#getCommand ())#compareTo ((PaymentData.get_sELECT ()))) == 0) then begin
                     raise (Java_return (Obj.repr ((self#eVAL_BODY_INCLUDE))))
                 end else begin
-                    raise (Failure (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ()))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ())))))))
                 end;
                 raise (Java_return (Obj.repr ((super#doStartTag ()))))
             end;
-            raise (Failure ("Command Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Command Null")))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (AbResponseHandler.sendJspTagLicensingRedirect ((self#pageContext), e));
             sKIP_BODY

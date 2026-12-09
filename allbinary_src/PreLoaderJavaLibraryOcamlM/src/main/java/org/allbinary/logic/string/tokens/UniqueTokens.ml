@@ -74,7 +74,7 @@ class uniqueTokens () =
     method numberOnly ((subCleaningString : string)) : bool =
         begin
         (try
-            ignore (int_of_string (subCleaningString));
+            ignore (Allbinary_java_exception.java_parse_int (subCleaningString));
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             false

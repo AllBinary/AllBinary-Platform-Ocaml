@@ -88,7 +88,7 @@ class inputAutomationModuleConfiguration () =
             (self#setInputAutomationModuleInterface ((Obj.magic (((AbeFactory.getInstance ())#getInstance ())#getInstance ((Obj.magic abeClientInformation), (self#getClassName ()))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e));
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end)
         end [@@warning "-20"]
 
@@ -101,7 +101,7 @@ class inputAutomationModuleConfiguration () =
             (self#setInputAutomationModuleInterface ((Obj.magic (((AbeFactory.getInstance ())#getInstance ())#getInstance ((Obj.magic abeClientInformation), (self#getClassName ()))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e));
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end)
         end [@@warning "-20"]
     

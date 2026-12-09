@@ -108,7 +108,7 @@ let rec updateIfNeeded () : unit =
             ignore (read ());
             hasRead := true;
             if (!logConfigInfoList == (Obj.magic 0)) then begin
-                raise (Failure ("Read Failed"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Read Failed")))
             end
         end
         end

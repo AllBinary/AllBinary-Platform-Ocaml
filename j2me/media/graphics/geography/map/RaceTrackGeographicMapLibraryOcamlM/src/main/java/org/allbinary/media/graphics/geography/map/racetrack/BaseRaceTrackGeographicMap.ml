@@ -150,13 +150,13 @@ class baseRaceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackIn
             let error : string ref = ref ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("RaceTrackMap has incorrect Mini Map columns: "))#appendint (((!miniTiledLayer)#getColumns ())))#append (" != "))#appendint ((java_to_int (Obj.repr (((self#getGeographicMapCellPositionFactory ())#getColumns ()))))))))) in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
-            raise (Failure (!error))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))
         end;
         if (((!miniTiledLayer)#getRows ()) <> ((self#getGeographicMapCellPositionFactory ())#getRows ())) then begin
             let error : string ref = ref ("RaceTrackMap has incorrect Mini Map rows") in ();
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
-            raise (Failure (!error))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))
         end
       end
   end [@@warning "-20"]

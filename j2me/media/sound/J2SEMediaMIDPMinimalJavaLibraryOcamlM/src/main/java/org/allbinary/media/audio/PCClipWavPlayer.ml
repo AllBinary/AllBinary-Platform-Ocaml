@@ -172,7 +172,7 @@ class pCClipWavPlayer (inputStream) =
     method setVolumeF ((volume : float)) : unit =
         begin
         if ((volume < 0.) || (volume > 1.)) then begin
-            raise (Failure (("Volume: " ^ java_string_of (Obj.repr (volume)))))
+            raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr (("Volume: " ^ java_string_of (Obj.repr (volume))))))
         end;
         let masterGainFloatControl : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic clip)#getControl ((FloatControl.get_type_ ())#mASTER_GAIN))))) in ();
         ignore ((Obj.magic (!masterGainFloatControl))#setValue ((20. *. (Float.log10 (volume)))))
@@ -209,8 +209,8 @@ class pCClipWavPlayer (inputStream) =
             audioInputStream_arg := Obj.repr ((AudioSystem.getAudioInputStream (inputStream)));
             clip_arg := Obj.repr ((self#create ((Obj.magic !audioInputStream_arg))));
             if ((Obj.magic !clip_arg) == (Obj.magic 0)) then begin
-                ignore ((Obj.magic logUtil)#put ("Clip was null", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, (Failure ("Exception"))));
-                raise (Failure ("RuntimeException"))
+                ignore ((Obj.magic logUtil)#put ("Clip was null", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))));
+                raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))

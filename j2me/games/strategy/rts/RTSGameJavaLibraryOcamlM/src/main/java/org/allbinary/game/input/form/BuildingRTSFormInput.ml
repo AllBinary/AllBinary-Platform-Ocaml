@@ -149,7 +149,7 @@ class buildingRTSFormInput ((groupInterface : Group.group array), (isUnitProduce
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "buildFromMotionInput"));
         if ((Obj.magic layerManager) == (Obj.magic 0)) then begin
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end;
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (Obj.magic layerManager)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
         let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();

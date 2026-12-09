@@ -47,7 +47,7 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
             !result
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -55,7 +55,7 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getName()", e))
             end;
-            raise (Failure (!error))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))
         end)
         end
     
@@ -64,7 +64,7 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
             !result
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -72,7 +72,7 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getStoreName()", e))
             end;
-            raise (Failure (!error))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))
         end)
         end
     
@@ -81,7 +81,7 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : int ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0))))) in ();
             !result
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -89,7 +89,7 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#pROCESS, e))
             end;
-            raise (Failure (!error))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))
         end)
         end
 

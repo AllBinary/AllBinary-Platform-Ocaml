@@ -25,19 +25,19 @@ class pickedUpLayerInterfaceFactoryBase () =
 
     method getIconLayer : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getAnimationInterface : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getPickedUpLayerType : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
     initializer

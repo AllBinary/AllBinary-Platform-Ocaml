@@ -137,7 +137,7 @@ class imageCache () =
             end
         done;
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("unable to find key: "))#append (((StringUtil.getInstance ())#toString (key)))))), (Obj.magic self), commonStrings#rUN));
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
     
@@ -151,7 +151,7 @@ class imageCache () =
 
     method isLazy () : bool =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
 
     initializer

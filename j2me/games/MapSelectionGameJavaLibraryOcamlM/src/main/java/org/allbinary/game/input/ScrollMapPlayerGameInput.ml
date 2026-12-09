@@ -108,7 +108,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
             let diffY : int ref = ref ((((((!terrainTiledLayer)#getHeight ()) - ((!displayInfo)#getLastHeight ()))) / 2)) in ();
             (self#move (0, !diffY))
         end else begin
-            raise (Failure ("No Such Anchor Supported"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such Anchor Supported")))
         end
         end [@@warning "-7"]
     

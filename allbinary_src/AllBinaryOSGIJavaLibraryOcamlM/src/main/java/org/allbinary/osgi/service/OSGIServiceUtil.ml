@@ -51,7 +51,7 @@ class oSGIServiceUtil () =
                 if ((Obj.magic !serviceReference) != (Obj.magic 0)) then begin
                     let osgiServiceInterface : OSGIServiceInterface.oSGIServiceInterface ref = ref (((Obj.magic ((Obj.magic bundleContext)#getService ((Obj.magic !serviceReference)))) :> OSGIServiceInterface.oSGIServiceInterface)) in ();
                     if (!osgiServiceInterface == (Obj.magic 0)) then begin
-                        raise (Failure ("No Service For Reference"))
+                        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Service For Reference")))
                     end;
                     ignore ((!vector)#add (!osgiServiceInterface))
                 end

@@ -51,7 +51,7 @@ class transformInfoObjectConfigGeneratorFactory () =
         end else if ((String.compare (!type_) ((InputOutputTypeData.getInstance ())#fILE)) == 0) then begin
             raise (Java_return (Obj.repr ((new StoreFileGenerator.storeFileGenerator ((Obj.magic transformInfoInterface))))))
         end else begin
-            raise (Failure ("No Such TransformInfoObjectConfigGenerator Type"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such TransformInfoObjectConfigGenerator Type")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

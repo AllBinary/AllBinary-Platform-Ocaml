@@ -180,7 +180,7 @@ class spriteIndexedAnimation (sprite_arg, image_arg, (basicColorArray_arg : Basi
         image <- Obj.repr (image_arg);
         basicColorArray <- basicColorArray_arg;
         if (((Array.length basicColorArray) <> 0) && ((self#getSize ()) <> (Array.length basicColorArray))) then begin
-            raise (Failure ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#tOTAL_LABEL))#appendint ((self#getSize ())))#append ("!="))#appendint ((Array.length basicColorArray)))))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#tOTAL_LABEL))#appendint ((self#getSize ())))#append ("!="))#appendint ((Array.length basicColorArray))))))))
         end
       end
   end [@@warning "-20"]

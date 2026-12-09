@@ -49,7 +49,7 @@ class basicLayerProcessor () =
 
     method process : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
-        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
     
 

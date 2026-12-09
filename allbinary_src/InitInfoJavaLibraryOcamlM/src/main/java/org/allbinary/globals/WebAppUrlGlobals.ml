@@ -65,7 +65,7 @@ class webAppUrlGlobals () =
         end else if isWebappPathSet then begin
             raise (Java_return (Obj.repr ((self#getWebappPath ()))))
         end else begin
-            raise (Failure ("Webapp Path is not set"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Webapp Path is not set")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]

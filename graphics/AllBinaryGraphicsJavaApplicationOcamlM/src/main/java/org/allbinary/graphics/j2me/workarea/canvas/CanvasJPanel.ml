@@ -150,11 +150,11 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         ignore ((Obj.magic grid)#set_isGridPossible (true));
         if (x <= 0) then begin
             ignore ((Obj.magic grid)#set_isGridPossible (false));
-            raise (Failure (("X Size Error: " ^ java_string_of (Obj.repr (x)))))
+            raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr ((("X Size Error: " ^ java_string_of (Obj.repr (x)))), Obj.repr (self))))
         end;
         if (y <= 0) then begin
             ignore ((Obj.magic grid)#set_isGridPossible (false));
-            raise (Failure (("Y Size Error: " ^ java_string_of (Obj.repr (y)))))
+            raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr ((("Y Size Error: " ^ java_string_of (Obj.repr (y)))), Obj.repr (self))))
         end;
         if (x > (self#getWidth ())) then begin
             ignore ((Obj.magic grid)#set_isGridPossible (false))
@@ -178,10 +178,10 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         (try
             if ((xSize >= (((self#getCanvasDimension ())#getWidth ()) / 2)) || (xSize < 1)) then begin
-                raise (Failure (((("X Size Error: " ^ java_string_of (Obj.repr (xSize))) ^ " WorkArea X: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getWidth ()))))))
+                raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr ((((("X Size Error: " ^ java_string_of (Obj.repr (xSize))) ^ " WorkArea X: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getWidth ()))))), Obj.repr (self))))
             end;
             if ((ySize >= (((self#getCanvasDimension ())#getHeight ()) / 2)) || (ySize < 1)) then begin
-                raise (Failure (((("Y Size Error" ^ java_string_of (Obj.repr (ySize))) ^ " WorkArea Y: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getHeight ()))))))
+                raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr ((((("Y Size Error" ^ java_string_of (Obj.repr (ySize))) ^ " WorkArea Y: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getHeight ()))))), Obj.repr (self))))
             end;
             ignore ((Obj.magic grid)#set_grid (((PointFactory.getInstance ())#createXY (xSize, ySize))));
             ignore ((Obj.magic grid)#set_isChanged (true))
@@ -194,10 +194,10 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         (try
             if ((xSize >= (((self#getCanvasDimension ())#getWidth ()) / 2)) || (xSize < 1)) then begin
-                raise (Failure (((("X Size Error: " ^ java_string_of (Obj.repr (xSize))) ^ " WorkArea X: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getWidth ()))))))
+                raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr ((((("X Size Error: " ^ java_string_of (Obj.repr (xSize))) ^ " WorkArea X: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getWidth ()))))), Obj.repr (self))))
             end;
             if ((ySize >= (((self#getCanvasDimension ())#getHeight ()) / 2)) || (ySize < 1)) then begin
-                raise (Failure (((("Y Size Error" ^ java_string_of (Obj.repr (ySize))) ^ " WorkArea Y: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getHeight ()))))))
+                raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr ((((("Y Size Error" ^ java_string_of (Obj.repr (ySize))) ^ " WorkArea Y: ") ^ java_string_of (Obj.repr (((self#getCanvasDimension ())#getHeight ()))))), Obj.repr (self))))
             end;
             ignore ((Obj.magic grid)#set_grid (((PointFactory.getInstance ())#createXY (xSize, ySize))));
             ignore ((Obj.magic grid)#set_isChanged (true))
@@ -316,7 +316,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
             ignore ((self#getGraphicItemHashMap ())#put ((Obj.magic !newNode), (Obj.magic selectedTool)));
             ignore ((Obj.magic canvasTreeNode)#add ((Obj.magic !newNode)));
             if ((self#getSelectedTool ()) == (Obj.magic 0)) then begin
-                raise (Failure ("No Tool Selected"))
+                raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr (("No Tool Selected"), Obj.repr (self))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ()

@@ -88,7 +88,7 @@ let jinit_imageTypes_1 (jself : Obj.t) (node) : unit =
                 let nextImageTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
                 ignore ((self#getVector ())#add ((InputImageType.getInstance (!nextImageTypeString))))
             end else begin
-                raise (Failure ("ImageTypes Unknown Node"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("ImageTypes Unknown Node")))
             end
         done;
   ignore self [@@warning "-26-27"]
@@ -102,7 +102,7 @@ let rec new_imageTypes_1 (node) =
                 let nextImageTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
                 ignore ((self#getVector ())#add ((InputImageType.getInstance (!nextImageTypeString))))
             end else begin
-                raise (Failure ("ImageTypes Unknown Node"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("ImageTypes Unknown Node")))
             end
         done;
   self

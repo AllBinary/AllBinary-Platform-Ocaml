@@ -125,7 +125,7 @@ class noDecimalTrigTable () =
         ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
         ignore ((!stringBuffer)#append ((PositionStrings.getInstance ())#dX_LABEL));
         ignore ((!stringBuffer)#appendint (dy));
-        raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end
         with Java_return value -> Obj.obj value
     

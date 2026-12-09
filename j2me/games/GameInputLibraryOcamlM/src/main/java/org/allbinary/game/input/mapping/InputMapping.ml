@@ -104,7 +104,7 @@ class inputMapping () =
 
     method addMapping : 'any1. 'any1 -> unit = fun (_inputToGameKeyMapping) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
     
 

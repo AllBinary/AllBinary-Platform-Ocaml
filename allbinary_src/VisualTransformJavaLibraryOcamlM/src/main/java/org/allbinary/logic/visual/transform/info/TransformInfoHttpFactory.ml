@@ -41,7 +41,7 @@ let getInstance : 'any2 'return. java_hash_map * 'any2 -> 'return = fun ((proper
                 if (!storeFrontInterface != (Obj.magic 0)) then begin
                     raise (Java_return (Obj.repr ((Obj.magic (TransformInfoHttpStore.new_transformInfoHttpStore_3_StoreFrontInterface_HashMap_PageContext (Obj.magic (!storeFrontInterface, propertiesHashMap, (Obj.magic pageContext))))))))
                 end else begin
-                    raise (Failure (("No StoreFront with: " ^ java_string_of (Obj.repr (((!weblisketSession)#getStoreName ()))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No StoreFront with: " ^ java_string_of (Obj.repr (((!weblisketSession)#getStoreName ())))))))
                 end
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic (new TransformInfoHttpContext.transformInfoHttpContext (propertiesHashMap, (Obj.magic pageContext)))))))

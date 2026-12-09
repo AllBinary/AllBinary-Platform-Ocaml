@@ -122,7 +122,7 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
                 ignore ((Obj.magic logUtil)#putF (("Wrote Total Bytes: " ^ java_string_of (Obj.repr (((Obj.magic (!newFile))#length ())))), (Obj.magic self), "generateAll()"))
             end
         end else begin
-            raise (Failure (("Could Not Create: " ^ file)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Could Not Create: " ^ file))))
         end
         end
     
@@ -163,7 +163,7 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
             ignore ((!stringBuffer)#append ((InputOutputTypeData.getInstance ())#dEFAULT));
             let file : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             if (not (directory#create_j1_AbPath ((Obj.magic staticPath)))) then begin
-                raise (Failure (("Could Not Create Directory: " ^ java_string_of (Obj.repr ((Obj.magic staticPath))))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Could Not Create Directory: " ^ java_string_of (Obj.repr ((Obj.magic staticPath)))))))
             end;
             (self#savePage (!file, !productListingPages.(index)))
         done with Java_break -> ())

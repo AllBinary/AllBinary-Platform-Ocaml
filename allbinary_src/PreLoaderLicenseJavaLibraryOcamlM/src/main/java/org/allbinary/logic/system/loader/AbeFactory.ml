@@ -81,11 +81,11 @@ class abeFactory () =
             if useCustomLoader then begin
                 let loader : Obj.t ref = ref ((Obj.repr (new AbeClassLoader.abeClassLoader ((Obj.magic !parent), ((AbKeys.getInstance ())#getKey ((Obj.magic abeClientInformation), className)))))) in ();
                 let myClass : string ref = ref (((Obj.magic (!loader))#loadClass (className))) in ();
-                constructor := Obj.repr ((failwith "NoSuchMethodException"));
+                constructor := Obj.repr ((raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))));
                 raise (Java_return (Obj.repr (((Obj.magic (!constructor))#newInstance (params)))))
             end else begin
                 let myClass : string ref = ref (((Obj.magic (!parent))#loadClass (className))) in ();
-                constructor := Obj.repr ((failwith "NoSuchMethodException"));
+                constructor := Obj.repr ((raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))));
                 raise (Java_return (Obj.repr (((Obj.magic (!constructor))#newInstance (params)))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

@@ -32,29 +32,29 @@ class transformInfoObjectConfigAndManipulatorFactoryBase () =
 
     method getInstance : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_abeClientInformation, _transformInfoInterface, _objectConfigFileAbPath) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     method getInstance_j3 : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_abeClientInformation, _transformInfoInterface, _objectConfigFileAbPath) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     method getInstance_j3_AbeClientInformationInterface_TransformInfoInterface_AbPath : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_abeClientInformation, _transformInfoInterface, _objectConfigFileAbPath) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getInstance_j2 : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (_abeClientInformation, _transformInfoInterface) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getInstance_j3_AbeClientInformationInterface_TransformInfoInterface_Document : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_abeClientInformation, _transformInfoInterface, _document) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

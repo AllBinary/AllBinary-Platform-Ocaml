@@ -57,7 +57,7 @@ class applicationConfiguration () =
         end else if (!fullScreen = 1) then begin
             (self#setFullscreen (true))
         end else begin
-            raise (Failure ("Invalid FullScreen ActivityConfiguration"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Invalid FullScreen ActivityConfiguration")))
         end;
         let progressBarView_arg : int ref = ref (((!dataInputStream)#readInt ())) in ();
         if (!progressBarView_arg = 0) then begin
@@ -65,7 +65,7 @@ class applicationConfiguration () =
         end else if (!progressBarView_arg = 1) then begin
             (self#setProgressBarView (true))
         end else begin
-            raise (Failure ("Invalid ProgressBarView ActivityConfiguration"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Invalid ProgressBarView ActivityConfiguration")))
         end;
         let showTitleBar_arg : int ref = ref (((!dataInputStream)#readInt ())) in ();
         if (!showTitleBar_arg = 0) then begin
@@ -73,7 +73,7 @@ class applicationConfiguration () =
         end else if (!showTitleBar_arg = 1) then begin
             (self#setShowTitleBar (true))
         end else begin
-            raise (Failure ("Invalid ShowTitleBar ActivityConfiguration"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Invalid ShowTitleBar ActivityConfiguration")))
         end;
         ignore ((Obj.magic logUtil)#putF (("Read Configuration: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), "read"))
         end

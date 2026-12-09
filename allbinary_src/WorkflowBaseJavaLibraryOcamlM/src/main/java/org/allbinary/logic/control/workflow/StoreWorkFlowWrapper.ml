@@ -36,7 +36,7 @@ class storeWorkFlowWrapper ((anyType : Obj.t)) =
         begin
         (try
             let helperClass : string ref = ref ((java_get_class (Obj.repr (self#getWorkFlowObject ())))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke ((self#getWorkFlowObject ()), (Obj.magic 0))))) in ();
             !result
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -45,7 +45,7 @@ class storeWorkFlowWrapper ((anyType : Obj.t)) =
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "getStoreName()", e))
             end;
-            raise (Failure (!error))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))
         end)
         end [@@warning "-7"]
 

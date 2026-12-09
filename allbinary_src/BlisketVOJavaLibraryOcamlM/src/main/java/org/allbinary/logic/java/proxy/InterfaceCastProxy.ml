@@ -33,7 +33,7 @@ class interfaceCastProxy ((anyType_arg : Obj.t)) =
         let proxyMethod = Obj.repr proxyMethod in
         begin
         let methodName : string ref = ref (((Obj.magic proxyMethod)#getName ())) in ();
-        let realMethod : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+        let realMethod : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
         if (not ((Obj.magic (!realMethod))#isAccessible ())) then begin
             ignore ((Obj.magic (!realMethod))#setAccessible (true))
         end;

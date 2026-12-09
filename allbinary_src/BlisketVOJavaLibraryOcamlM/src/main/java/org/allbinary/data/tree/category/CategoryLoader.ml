@@ -54,7 +54,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
                     if (not ((Obj.magic (!rootAbFile))#isDirectory ())) then begin
                         ignore ((Obj.magic (!rootAbFile))#mkdirs ());
                         if (not ((Obj.magic (!rootAbFile))#isDirectory ())) then begin
-                            raise (Failure ("Could Not Create Directory"))
+                            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Could Not Create Directory")))
                         end;
                         ignore (self#save ((Obj.magic categoryInterface)))
                     end
@@ -64,7 +64,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
                 let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((Obj.magic (!cryptFileReader))#get (!fileAbPath)))))) in ();
                 raise (Java_return (Obj.repr ((Obj.magic !document))))
             end else begin
-                raise (Failure ("Null Category"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Null Category")))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin

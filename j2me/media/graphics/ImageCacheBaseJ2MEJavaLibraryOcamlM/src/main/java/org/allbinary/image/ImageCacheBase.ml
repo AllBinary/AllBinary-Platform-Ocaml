@@ -119,13 +119,13 @@ class imageCacheBase () =
 
     method get : 'return. string * int * int -> 'return = fun ((_caller : string), (_width : int), (_height : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getWithKey : 'any1 'return. 'any1 -> 'return = fun (_key) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 

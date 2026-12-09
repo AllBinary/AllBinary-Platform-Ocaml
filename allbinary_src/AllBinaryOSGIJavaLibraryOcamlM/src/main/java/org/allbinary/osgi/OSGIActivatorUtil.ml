@@ -34,7 +34,7 @@ let registerAsService_j4 : 'any1 'any2 'any4. 'any1 * 'any2 * string * 'any4 -> 
         let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic (!serviceRegistration))#getReference ()))) in ();
         serviceReference := Obj.repr (((Obj.magic bundleContext)#getServiceReference (serviceName)));
         if ((Obj.repr (Obj.magic !serviceReference)) == (Obj.repr (NullServiceReferenceFactory.getInstance ())#nULL_SERVICE_REFERENCE)) then begin
-            raise (Failure ("No Such Service Reference"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such Service Reference")))
         end
         end [@@warning "-20"]
 

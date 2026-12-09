@@ -53,7 +53,7 @@ class androidOperatingSystemFactory () =
                 if ((OperatingSystems.getInstance ())#isUnknownSpecificOSAllowed ()) then begin
                     genericOperatingSystem := ((new AndroidOS.androidOS ()) :> GenericOperatingSystem.genericOperatingSystem)
                 end else begin
-                    raise (Failure (("Specific Android OS Not Supported: " ^ !osName)))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Specific Android OS Not Supported: " ^ !osName))))
                 end
             end;
             (Obj.magic (!genericOperatingSystem))

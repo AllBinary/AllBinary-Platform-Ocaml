@@ -59,7 +59,7 @@ class stupidTimer () =
             end
         done with Java_break -> ());
         if !tookTooLong then begin
-            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#vISIT, (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Took Too Long: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic visitorInterface)))))))))))
+            ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#vISIT, (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Took Too Long: "))#append (((StringUtil.getInstance ())#toString ((Obj.magic visitorInterface))))))))))))
         end else begin
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (Obj.magic timeDelayHelper))), (Obj.magic self), commonStrings#vISIT))))
         end

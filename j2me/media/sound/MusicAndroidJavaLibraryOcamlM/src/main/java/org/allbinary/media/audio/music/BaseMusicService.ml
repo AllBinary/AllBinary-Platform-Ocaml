@@ -135,7 +135,7 @@ class baseMusicService () =
                 rightVolume <- ((Obj.magic intent_arg)#getIntExtra ((!musicStrings)#rIGHT_VOLUME, (- 1)))
             end
         end else begin
-            raise (Failure ("Started service without intent"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr ("Started service without intent")))
         end;
         if (songId <> (- 1)) then begin
             ignore (Gc.full_major ());

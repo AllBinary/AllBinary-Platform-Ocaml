@@ -60,7 +60,7 @@ class imageCopyUtil () =
             ignore (((Obj.magic (!image))#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
-            raise (Failure ("Not Mutable"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Mutable")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -88,7 +88,7 @@ class imageCopyUtil () =
             ignore ((Obj.magic (!graphics))#drawImage ((Obj.magic originalImage), !halfWidthDelta, !halfHeightDelta, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
-            raise (Failure ("Not Mutable"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Mutable")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

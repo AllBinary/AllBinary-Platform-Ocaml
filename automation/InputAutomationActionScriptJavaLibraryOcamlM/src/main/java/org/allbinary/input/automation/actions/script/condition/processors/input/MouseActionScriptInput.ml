@@ -179,11 +179,11 @@ let jinit_mouseActionScriptInput_1 (jself : Obj.t) (node) : unit =
                     let newPoint : Obj.t ref = ref ((Obj.repr (new Point.point ((!mouseXInteger), (!mouseYInteger))))) in ();
                     (self#setPoint ((Obj.magic !newPoint)))
                 end else begin
-                    raise (Failure ("Action Script Input Unknown Node"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Input Unknown Node")))
                 end
             done
         end else begin
-            raise (Failure ("Action Script Input Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Input Node Null")))
         end;
         ignore (self#setAllowsChildren (false));
         self#set_mouseActionScriptInputJPanel ((new MouseActionScriptInputJPanel.mouseActionScriptInputJPanel ((Obj.magic self))));

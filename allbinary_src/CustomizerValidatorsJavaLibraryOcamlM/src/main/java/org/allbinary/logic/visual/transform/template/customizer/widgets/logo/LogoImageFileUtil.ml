@@ -42,10 +42,10 @@ class logoImageFileUtil ((imageAbPath : AbPath.abPath), (imageFile : string)) =
         let fileItem = Obj.repr fileItem in
         begin
         if (fileName = (Obj.magic 0)) then begin
-            raise (Failure ("Image File Name Was Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Image File Name Was Null")))
         end;
         if (not (directory#create_j1_AbPath (imageFileAbPath))) then begin
-            raise (Failure ("Unable to save file to non creatable directory"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to save file to non creatable directory")))
         end;
         let originalImageFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (((java_string_of (Obj.repr imageFileAbPath)) ^ fileName))))))) in ();
         ignore ((Obj.magic (!originalImageFile))#createNewFile ());

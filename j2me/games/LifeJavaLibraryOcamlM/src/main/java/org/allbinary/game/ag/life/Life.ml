@@ -128,7 +128,7 @@ class life ((lives_arg : int), (maxlives_arg : int)) =
         ();
         maxlives <- maxlives_arg;
         if (lives_arg > maxlives) then begin
-            raise (Failure ("To Many Lives"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("To Many Lives")))
         end;
         lives <- lives_arg;
         startLives <- lives_arg
@@ -141,7 +141,7 @@ let createLife : 'return. unit -> 'return = fun () ->
         (try
             (Obj.magic ((new life (0, 0))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end)
         end
 let () = java_register_static "Life.createLife" (fun arguments -> Obj.repr (createLife (Obj.obj arguments)))

@@ -47,7 +47,7 @@ class httpFileUploadUtil () =
             if (java_instanceof (Obj.repr anyType) "FileItem") then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
-                raise (Failure (("Object Not Instance Of FileItem but is: " ^ (ClassUtil.viewAll (anyType, (CommonSeps.getInstance ())#nEW_LINE)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Object Not Instance Of FileItem but is: " ^ (ClassUtil.viewAll (anyType, (CommonSeps.getInstance ())#nEW_LINE))))))
             end
         end;
         false

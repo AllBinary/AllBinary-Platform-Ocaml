@@ -55,7 +55,7 @@ class highScoreCommandsBaseFactory (hIGH_SCORE_COMMANDS_arg) =
                 raise (Java_return (Obj.repr (index)))
             end
         done;
-        raise (Failure ("No Such Command"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such Command")))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 

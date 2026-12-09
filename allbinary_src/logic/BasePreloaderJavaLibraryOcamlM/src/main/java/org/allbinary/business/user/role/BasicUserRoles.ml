@@ -43,7 +43,7 @@ class basicUserRoles () =
                 raise (Java_return (Obj.repr ((Obj.magic !userRole))))
             end
         done;
-        raise (Failure ("Unable to get role - Unknown Role"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to get role - Unknown Role")))
         end
         with Java_return value -> Obj.obj value
     

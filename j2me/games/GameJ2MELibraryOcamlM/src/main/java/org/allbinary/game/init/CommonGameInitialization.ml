@@ -61,7 +61,7 @@ class commonGameInitialization ((resourceInitializationArray_arg : ResourceIniti
 
     method initGame () : unit =
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
 
     initializer

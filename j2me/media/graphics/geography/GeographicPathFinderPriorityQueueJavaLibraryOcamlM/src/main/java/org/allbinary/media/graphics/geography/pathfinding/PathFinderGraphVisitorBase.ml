@@ -24,25 +24,25 @@ class pathFinderGraphVisitorBase () =
 
     method visit : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> unit = fun (_graph, _startPathFindingNodeList, _endPathFindingNodeList) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method fixPath : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> unit = fun (_startPathFindingNodeList, _endPathFindingNodeList, _pathList) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method isValid : 'any1. 'any1 -> bool = fun (_graphPath) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getInvalidReason : 'any1. 'any1 -> string = fun (_graphPath) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
     initializer

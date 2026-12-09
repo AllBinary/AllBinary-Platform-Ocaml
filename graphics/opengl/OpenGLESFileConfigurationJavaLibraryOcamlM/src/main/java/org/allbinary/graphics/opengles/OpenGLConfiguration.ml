@@ -87,7 +87,7 @@ class openGLConfiguration () =
         end else if (!openGLValue = 1) then begin
             (self#setOpenGL (true))
         end else begin
-            raise (Failure ("Invalid OpenGL Setting"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Invalid OpenGL Setting")))
         end;
         let version : string ref = ref (((!dataInputStream)#readUTF ())) in ();
         if (((Obj.magic tsUtil)#compareTo (!version, ((!openGLFeatureFactory)#oPENGL_AUTO_SELECT#getName ()))) = 0) then begin
@@ -95,7 +95,7 @@ class openGLConfiguration () =
         end else if (((Obj.magic tsUtil)#compareTo (!version, ((!openGLFeatureFactory)#oPENGL_MINIMUM#getName ()))) = 0) then begin
             (self#setVersionSelector ((!openGLFeatureFactory)#oPENGL_MINIMUM))
         end else begin
-            raise (Failure (("OpenGLConfiguration: Error reading version selector: " ^ !version)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("OpenGLConfiguration: Error reading version selector: " ^ !version))))
         end;
         let type__arg : string ref = ref (((!dataInputStream)#readUTF ())) in ();
         if (((Obj.magic tsUtil)#compareTo (!type__arg, ((!openGLFeatureFactory)#oPENGL_AS_GAME_THREAD#getName ()))) = 0) then begin
@@ -103,7 +103,7 @@ class openGLConfiguration () =
         end else if (((Obj.magic tsUtil)#compareTo (!type__arg, ((!openGLFeatureFactory)#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS#getName ()))) = 0) then begin
             (self#setType ((!openGLFeatureFactory)#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS))
         end else begin
-            raise (Failure ("OpenGLConfiguration: Error reading image color"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("OpenGLConfiguration: Error reading image color")))
         end;
         let imageColor_arg : string ref = ref (((!dataInputStream)#readUTF ())) in ();
         if (((Obj.magic tsUtil)#compareTo (!imageColor_arg, ((!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_4444#getName ()))) = 0) then begin
@@ -113,7 +113,7 @@ class openGLConfiguration () =
         end else if (((Obj.magic tsUtil)#compareTo (!imageColor_arg, ((!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_4444#getName ()))) = 0) then begin
             (self#setImageColor ((!openGLFeatureFactory)#iMAGE_COLOR_DEPTH_4444))
         end else begin
-            raise (Failure (("OpenGLConfiguration: Error reading image color: " ^ !imageColor_arg)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("OpenGLConfiguration: Error reading image color: " ^ !imageColor_arg))))
         end;
         let color_arg : string ref = ref (((!dataInputStream)#readUTF ())) in ();
         if (((Obj.magic tsUtil)#compareTo (!color_arg, ((!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_4444#getName ()))) = 0) then begin
@@ -123,7 +123,7 @@ class openGLConfiguration () =
         end else if (((Obj.magic tsUtil)#compareTo (!color_arg, ((!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_8888#getName ()))) = 0) then begin
             (self#setColor ((!openGLFeatureFactory)#oPENGL_COLOR_DEPTH_8888))
         end else begin
-            raise (Failure (("OpenGLConfiguration: Error reading color: " ^ !color_arg)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("OpenGLConfiguration: Error reading color: " ^ !color_arg))))
         end;
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Read Configuration: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), "read"))))
         end

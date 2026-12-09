@@ -468,13 +468,13 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
 
     method createHudPaintable : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getHudPaintable : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
@@ -551,13 +551,13 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
 
     method getWaypointBehavior : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getParentLayer : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
@@ -593,7 +593,7 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
 
     method getCaptionAnimationHelper : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
@@ -611,19 +611,19 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
 
     method getCurrentGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getTopLeftGeographicMapCellPosition : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getMoveOutOfBuildAreaPath : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
@@ -647,7 +647,7 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
 
     method getSurroundingGeographicMapCellPositionList : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
@@ -671,7 +671,7 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
 
     method getTrackingEvent : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 

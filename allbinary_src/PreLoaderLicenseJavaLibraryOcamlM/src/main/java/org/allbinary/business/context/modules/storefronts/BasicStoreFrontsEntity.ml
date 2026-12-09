@@ -44,7 +44,7 @@ class basicStoreFrontsEntity () =
         ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, name));
         let storeHashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
         if (!storeHashMap == (Obj.magic 0)) then begin
-            raise (Failure (("No Such Store: " ^ name)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such Store: " ^ name))))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
             ignore ((Obj.magic logUtil)#putF (("StoreFront: " ^ (java_string_of (Obj.repr (!storeHashMap)))), (Obj.magic self), "getStore()"))

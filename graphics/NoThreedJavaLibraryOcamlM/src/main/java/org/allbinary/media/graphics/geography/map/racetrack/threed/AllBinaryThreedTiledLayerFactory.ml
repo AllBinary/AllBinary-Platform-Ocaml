@@ -27,7 +27,7 @@ class allBinaryThreedTiledLayerFactory () =
 
     method getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (_raceTrackInfo, _raceTrackData) ->
         begin
-        raise (Failure ("No Threed"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Threed")))
         end [@@warning "-20"]
 
     initializer

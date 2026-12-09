@@ -68,11 +68,11 @@ class workAreaDom (document) =
                 let nameTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nameNode))#getFirstChild ()))) in ();
                 name <- ((Obj.magic (!nameTextNode))#getNodeValue ())
             end else begin
-                raise (Failure (("Wrong Number of WorkAreas: " ^ java_string_of (Obj.repr (!numberOfworkAreas)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Wrong Number of WorkAreas: " ^ java_string_of (Obj.repr (!numberOfworkAreas))))))
             end;
             canvasNodeList <- ((DomHelper.getInstance ())#getChildrenWithoutTextNodes (fRAMES, (((Obj.magic (!workAreaNodeList))#item (0))#getChildNodes ())))
         end else begin
-            raise (Failure ("workArea Node Not Found"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("workArea Node Not Found")))
         end
       end
   end

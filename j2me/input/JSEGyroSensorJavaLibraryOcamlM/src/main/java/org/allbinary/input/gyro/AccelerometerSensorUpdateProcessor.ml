@@ -39,7 +39,7 @@ class accelerometerSensorUpdateProcessor () =
         end else if ((Features.getInstance ())#isFeature ((!sensorFeatureFactory)#nO_ORIENTATION)) then begin
             ignore ((Obj.magic (java_call_static "AccelerometerSensorFactory.getInstance" (Obj.repr ())))#setCompleteMotionGestureInputEventListener ((Obj.magic (java_call_static "NoCompleteMotionGestureInputEventListener.getInstance" (Obj.repr ())))))
         end else begin
-            raise (Failure ("Sensor Feature Not Set"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Sensor Feature Not Set")))
         end
         end [@@warning "-7"]
 

@@ -88,10 +88,10 @@ class inputPersistance ((name : string)) =
                     let value : int ref = ref (0) in ();
                     while (((!inputStream)#available ()) > 0) do
                         let gameActionInputIdAsString : string ref = ref (((!inputStream)#readUTF ())) in ();
-                        value := (int_of_string (!gameActionInputIdAsString));
+                        value := (Allbinary_java_exception.java_parse_int (!gameActionInputIdAsString));
                         gameActionInputId := !value;
                         ignore ((!inputStream)#readUTF ());
-                        value := (int_of_string (((!inputStream)#readUTF ())));
+                        value := (Allbinary_java_exception.java_parse_int (((!inputStream)#readUTF ())));
                         inputId := !value;
                         gameActionInput := ((!gameKeyFactory)#getGameKey ((java_int32 (!gameActionInputId))));
                         input := ((!inputFactory)#getInstanceById ((java_int32 (!inputId))));

@@ -65,7 +65,7 @@ class shippingMethods ((abeClientInformation : AbeClientInformationInterface.abe
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sHIPPINGERROR)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "getShippingInterface(String name)"))
         end;
-        raise (Failure (!error))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))
         end
         with Java_return value -> Obj.obj value
     

@@ -240,7 +240,7 @@ class windowsHardware () =
             macInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
             monitorInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
             if ((componentInterfaceVector#size ()) < mINHARDWARE) then begin
-                raise (Failure ("Not Enough Data For A Valid License On Windows"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Enough Data For A Valid License On Windows")))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e

@@ -52,7 +52,7 @@ class imageComparatorConstraints ((doImageComparisonEveryNthFrame_arg : int)) =
 
     method isColorAllowed : 'any2 'any3. int * 'any2 * 'any3 -> bool = fun ((_frame : int), _point, _color) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
@@ -139,7 +139,7 @@ class imageComparatorConstraints ((doImageComparisonEveryNthFrame_arg : int)) =
 
     method isImageValid : 'any1. 'any1 -> bool = fun (_bufferedImage) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 

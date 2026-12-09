@@ -58,7 +58,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
             let canvasHeight : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic ySizeJTextField)#getText ())))))) in ();
             let newName : string ref = ref (((Obj.magic nameJTextField)#getText ())) in ();
             if (!newName = (Obj.magic 0)) then begin
-                raise (Failure ("No Name"))
+                raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr (("No Name"), Obj.repr (self))))
             end;
             let workAreaJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "WorkAreaJPanel:4" (Obj.repr (!newName, (Obj.magic dimension), (!canvasWidth), (!canvasHeight))))))) in ();
             ignore ((Obj.magic (!workAreaJPanel))#setLayout ((new GridLayout.gridLayout (1, 1))));

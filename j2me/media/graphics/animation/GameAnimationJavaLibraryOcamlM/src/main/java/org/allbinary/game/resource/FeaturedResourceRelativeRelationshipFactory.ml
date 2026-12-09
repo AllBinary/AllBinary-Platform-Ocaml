@@ -50,7 +50,7 @@ class featuredResourceRelativeRelationshipFactory () =
                 end
             end
         done;
-        raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Not available for current feature selection or Resource: "))#append (resource))))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Not available for current feature selection or Resource: "))#append (resource)))))))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     

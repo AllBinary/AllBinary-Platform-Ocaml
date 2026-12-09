@@ -651,7 +651,7 @@ class inputAutomationJFrame () =
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 let commonStrings_arg : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic (!logUtil_arg))#putF (("inputAutomationModuleConfigurationList: " ^ java_string_of (Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList)))), (Obj.magic self), (!commonStrings_arg)#iNIT));
-                raise (Failure ("Exception"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
             end;
             let inputAutomationModuleConfigurations_arg : InputAutomationModuleConfigurations.inputAutomationModuleConfigurations ref = ref (((InputAutomationModuleConfigurations.new_inputAutomationModuleConfigurations_1 (((!inputAutomationConfiguration)#getInputAutomationModuleConfigurationList ()))) :> InputAutomationModuleConfigurations.inputAutomationModuleConfigurations)) in ();
             ignore ((!inputAutomationModuleConfigurations_arg)#remove (((Obj.magic inputAutomationConfigurationChangeEvent)#getInputAutomationModuleConfiguration ())));

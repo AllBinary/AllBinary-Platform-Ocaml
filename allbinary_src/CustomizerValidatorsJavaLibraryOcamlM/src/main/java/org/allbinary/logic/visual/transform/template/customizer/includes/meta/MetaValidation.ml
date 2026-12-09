@@ -125,7 +125,7 @@ class metaValidation (_document) =
         ();
         ();
         if not jskip then begin ();
-        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)))
         end
       end
   end [@@warning "-20"]

@@ -88,7 +88,7 @@ class healthBarAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (loc
         location <- location_arg;
         let basicHudFactory : BasicHudFactory.basicHudFactory ref = ref (((BasicHudFactory.getInstance ()) :> BasicHudFactory.basicHudFactory)) in ();
         if ((location <> (!basicHudFactory)#tOPLEFT) && (location <> (!basicHudFactory)#bOTTOMLEFT)) then begin
-            raise (Failure ("Location Not Valid"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Location Not Valid")))
         end;
         if (((Obj.magic layerInterface)#getWidth ()) > 40) then begin
             thickness <- 3

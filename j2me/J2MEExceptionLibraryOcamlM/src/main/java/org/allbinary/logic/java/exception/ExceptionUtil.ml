@@ -33,14 +33,14 @@ class exceptionUtil () =
     method getStackTrace ((e : exn)) : string =
         begin
         let bs : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
-        ignore (prerr_endline (Printexc.to_string e));
+        ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
         let output : string ref = ref ((java_string_of (Obj.repr (!bs)))) in ();
         (Obj.obj (java_new "String" (Obj.repr (!output))))
         end
 
     initializer
       begin
-        pRETEND_EXCEPTION <- (Failure ("Not Really An Exception"));
+        pRETEND_EXCEPTION <- (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Really An Exception")));
         nONE <- "No Stack Trace";
         ();
         ()

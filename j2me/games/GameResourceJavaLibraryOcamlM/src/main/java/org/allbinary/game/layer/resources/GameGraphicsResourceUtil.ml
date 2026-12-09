@@ -86,12 +86,12 @@ class gameGraphicsResourceUtil () =
                 ignore ((!stringBuffer)#append (qUARTER));
                 ignore ((!stringBuffer)#append (sPRITE))
             end else begin
-                raise (Failure ("None/Unknown Sub Image Resource Type Specified"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("None/Unknown Sub Image Resource Type Specified")))
             end
         end else if ((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) then begin
             ignore ((!stringBuffer)#append ((CanvasStrings.getInstance ())#oBJ_MODEL))
         end else begin
-            raise (Failure ("None/Unknown Main Image Resource Type Specified"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("None/Unknown Main Image Resource Type Specified")))
         end;
         (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-20"]

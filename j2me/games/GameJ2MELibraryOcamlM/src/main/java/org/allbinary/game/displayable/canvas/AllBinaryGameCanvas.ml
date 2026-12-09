@@ -679,7 +679,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
             let bUFF_MESSAGE : string ref = ref ("XXX Not Buffering Causes Concurrency Issues XXX") in ();
             ignore ((self#logUtil)#putF (!bUFF_MESSAGE, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end else begin
-            raise (Failure ("Buffering is disabled"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Buffering is disabled")))
         end;
         (self#setGameInputProcessor ((Processor.getInstance ())));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();

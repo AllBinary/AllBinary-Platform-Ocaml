@@ -39,8 +39,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j1 ((Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -53,8 +53,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j1 ((Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -74,8 +74,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -94,8 +94,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -112,8 +112,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -130,8 +130,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -151,8 +151,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -171,8 +171,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -189,8 +189,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end
@@ -205,8 +205,8 @@ class fileListFetcher () =
             let files : BasicArrayList.basicArrayList ref = ref (((subDirectory#search_j2_FileFilter_AbFile (!visitorFileFilter, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (path)))))) :> BasicArrayList.basicArrayList)) in ();
             raise (Java_return (Obj.repr (!files)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e));
-            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Printexc.to_string e))))))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
+            (print_endline (java_string_of (Obj.repr (((("Error: " ^ java_string_of (Obj.repr (e))) ^ "\nMsg: ") ^ (Allbinary_java_exception.java_exception_message e))))))
         end);
         (Obj.magic ((Obj.magic 0)))
         end

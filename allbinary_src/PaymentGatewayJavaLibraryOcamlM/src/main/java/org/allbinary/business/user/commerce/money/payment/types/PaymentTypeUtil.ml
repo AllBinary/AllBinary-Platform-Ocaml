@@ -86,7 +86,7 @@ class paymentTypeUtil () =
                 raise (Java_return (Obj.repr ((Obj.magic !paymentType))))
             end
         done;
-        raise (Failure (("Unknown PaymentType: " ^ paymentTypeString)))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Unknown PaymentType: " ^ paymentTypeString))))
         end
         with Java_return value -> Obj.obj value
     
@@ -132,7 +132,7 @@ class paymentTypeUtil () =
         if (not ((StringValidationUtil.getInstance ())#isEmpty (defaultName))) then begin
             raise (Java_return (Obj.repr ((self#get (defaultName)))))
         end;
-        raise (Failure (("No Default: " ^ defaultName)))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Default: " ^ defaultName))))
         end
         with Java_return value -> Obj.obj value
     

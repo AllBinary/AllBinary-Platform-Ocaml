@@ -48,7 +48,7 @@ class exceptionUtil () =
 
     initializer
       begin
-        pRETEND_EXCEPTION <- (Failure ("Not Really An Exception"));
+        pRETEND_EXCEPTION <- (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Really An Exception")));
         nONE <- "No Stack Trace";
         ();
         ()

@@ -79,7 +79,7 @@ class viewHelper ((hashMap : java_hash_map), pageContext) =
     method toXmlDoc : 'return. unit -> 'return = fun () ->
         begin
         (try
-            raise (Failure (("Hmm: " ^ java_string_of (Obj.repr (((componentInterface#getTransformDocumentInterface ())#getDoc ()))))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Hmm: " ^ java_string_of (Obj.repr (((componentInterface#getTransformDocumentInterface ())#getDoc ())))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to View: ") in ();
             if (componentInterface != (Obj.magic 0)) then begin

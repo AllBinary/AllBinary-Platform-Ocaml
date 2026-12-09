@@ -60,7 +60,7 @@ class categoryModifierTree ((categoryFactoryInterface_arg : CategoryFactoryInter
                 ignore (self#save ((Obj.magic parentCategoryInterface)));
                 ignore (self#save ((Obj.magic newChildCategoryInterface)))
             end else begin
-                raise (Failure ("Will Not Add Null Category"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Will Not Add Null Category")))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
@@ -83,7 +83,7 @@ class categoryModifierTree ((categoryFactoryInterface_arg : CategoryFactoryInter
                 ignore (self#save ((Obj.magic parentCategoryInterface)));
                 ignore (directory#remove_j1_AbPath (!directoryToBeDeletedAbPath))
             end else begin
-                raise (Failure ("Will Not Add Null Category"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Will Not Add Null Category")))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin

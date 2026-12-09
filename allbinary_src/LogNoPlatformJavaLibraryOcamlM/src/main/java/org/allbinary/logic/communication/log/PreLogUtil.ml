@@ -21,12 +21,12 @@ open Allbinary_java [@@warning "-33"]
 
 let putOE : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((_specialMessage : string), _anyType, (_functionName : string), _exception_) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
 and putSE : 'any4. string * string * string * 'any4 -> unit = fun ((_specialMessage : string), (_className : string), (_functionName : string), _exception_) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
 let () = java_register_static "PreLogUtil.putOE" (fun arguments -> Obj.repr (putOE (Obj.obj arguments)))

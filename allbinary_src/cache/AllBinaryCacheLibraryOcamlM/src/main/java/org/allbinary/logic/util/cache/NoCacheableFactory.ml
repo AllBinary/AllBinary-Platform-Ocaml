@@ -24,7 +24,7 @@ class noCacheableFactory () =
 
     method getInstance : 'any1 'return. 'any1 -> 'return = fun (_key) ->
         begin
-        raise (Failure ("This Factory Does Not"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("This Factory Does Not")))
         end
 
     initializer

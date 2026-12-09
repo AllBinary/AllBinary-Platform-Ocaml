@@ -29,13 +29,13 @@ class geographicPathFinderBase () =
 
     method searchTotalPath : 'any1 'any2 'return. 'any1 * 'any2 * int -> 'return = fun (_startPathFindingNodeList, _endPathFindingNodeList, (_totalPaths : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method searchTotalPathN : 'any1 'any2 'any4 'return. 'any1 * 'any2 * int * 'any4 -> 'return = fun (_startPathFindingNodeList, _endPathFindingNodeList, (_totalPaths : int), _multipassState) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

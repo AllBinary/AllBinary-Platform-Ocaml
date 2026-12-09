@@ -56,7 +56,7 @@ class runtimeEnvironmentVariables () =
             end else if ((String.compare (!osName) ((!operatingSystems)#sOLARIS)) == 0) then begin
                 process := Obj.repr ((let jcommand = Obj.repr (!solarisCommand) in let jargs = if Obj.is_block jcommand && Obj.tag jcommand = Obj.string_tag then Stdlib.Array.of_list (Stdlib.List.filter (fun jpart -> jpart <> "") (Stdlib.String.split_on_char ' ' (Obj.obj jcommand : string))) else (Obj.obj jcommand : string array) in Obj.magic (Unix.create_process jargs.(0) jargs Unix.stdin Unix.stdout Unix.stderr)))
             end else begin
-                raise (Failure ("Exception"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
             end;
             let processInputStreamReader : java_input_stream_reader ref = ref (((new java_input_stream_reader (Obj.repr (((Obj.magic (!process))#getInputStream ())))) :> java_input_stream_reader)) in ();
             let bufferedReader : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr (!processInputStreamReader))) :> java_buffered_reader)) in ();
@@ -176,13 +176,13 @@ class runtimeEnvironmentVariables () =
             let osName : string ref = ref (((!operatingSystemInterface)#getName ())) in ();
             let windowsCommand : string ref = ref (((("cmd.exe /c set" ^ var) ^ "=") ^ val_)) in ();
             if ((String.compare (!osName) ((!operatingSystems)#lINUX)) == 0) then begin
-                raise (Failure ("Exception"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
             end else if ((java_string_index_of (!osName) (Obj.repr ((!operatingSystems)#wINDOWS))) >= 0) then begin
                 process := Obj.repr ((let jcommand = Obj.repr (!windowsCommand) in let jargs = if Obj.is_block jcommand && Obj.tag jcommand = Obj.string_tag then Stdlib.Array.of_list (Stdlib.List.filter (fun jpart -> jpart <> "") (Stdlib.String.split_on_char ' ' (Obj.obj jcommand : string))) else (Obj.obj jcommand : string array) in Obj.magic (Unix.create_process jargs.(0) jargs Unix.stdin Unix.stdout Unix.stderr)))
             end else if ((String.compare (!osName) ((!operatingSystems)#sOLARIS)) == 0) then begin
-                raise (Failure ("Exception"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
             end else begin
-                raise (Failure ("Exception"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oSERROR)) then begin

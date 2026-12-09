@@ -76,7 +76,7 @@ class imageComparator (imageComparatorConstraintsInterface_arg) =
         let bufferedImage2 = Obj.repr bufferedImage2 in
         begin
         if (((Obj.magic bufferedImage1) == (Obj.magic 0)) || ((Obj.magic bufferedImage2) == (Obj.magic 0))) then begin
-            raise (Failure ("Input images must not be null."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Input images must not be null.")))
         end;
         let imageComparisonInfo : Obj.t ref = ref ((Obj.repr (new ImageComparisonResult.imageComparisonResult (name, (Obj.magic bufferedImage1), (Obj.magic bufferedImage2), frameOne, frameTwo, tolerance)))) in ();
         for indexY = 0 to (Obj.magic (!imageComparisonInfo))#imageHeight - 1 do
@@ -95,7 +95,7 @@ class imageComparator (imageComparatorConstraintsInterface_arg) =
         let bufferedImage2 = Obj.repr bufferedImage2 in
         begin
         if (((Obj.magic bufferedImage1) == (Obj.magic 0)) || ((Obj.magic bufferedImage2) == (Obj.magic 0))) then begin
-            raise (Failure ("Input images must not be null."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Input images must not be null.")))
         end;
         let imageComparisonInfo : Obj.t ref = ref ((Obj.repr (new ImageComparisonResult.imageComparisonResult (name, (Obj.magic bufferedImage1), (Obj.magic bufferedImage2), frameOne, frameTwo, tolerance)))) in ();
         for indexY = 0 to (Obj.magic (!imageComparisonInfo))#imageHeight - 1 do

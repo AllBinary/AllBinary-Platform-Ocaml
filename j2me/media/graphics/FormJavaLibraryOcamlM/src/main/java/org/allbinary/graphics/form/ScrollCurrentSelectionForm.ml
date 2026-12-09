@@ -207,7 +207,7 @@ class scrollCurrentSelectionForm ((title : string), items, (formPaintableFactory
                 end else if ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#vERTICAL_CENTER_FORM)) then begin
                     deltaY := !delta
                 end else begin
-                    raise (Failure ((!formTypeFactory)#uNK))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((!formTypeFactory)#uNK)))
                 end
             done
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

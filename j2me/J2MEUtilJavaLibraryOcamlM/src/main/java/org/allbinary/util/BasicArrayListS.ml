@@ -32,7 +32,7 @@ class basicArrayListS ((size : int)) =
         ();
         (* super(...) is the inherit clause *) ();
         if (size < 0) then begin
-            raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Init Size Exception: "))#appendint (size))))))
+            raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Init Size Exception: "))#appendint (size)))))))
         end;
         (self#set_objectArray) ((Array.make (size) (Obj.magic 0)))
       end

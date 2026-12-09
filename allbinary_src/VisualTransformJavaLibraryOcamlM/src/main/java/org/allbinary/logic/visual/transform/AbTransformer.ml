@@ -95,7 +95,7 @@ class abTransformer ((transformInfoInterface_arg : TransformInfoInterface.transf
                 ignore ((Obj.magic logUtil)#putF (("xml: \n" ^ xmlDocumentStr), (Obj.magic self), "translate(String xmlDocumentStr)"))
             end;
             if ((self#getURIResolver ()) == (Obj.magic 0)) then begin
-                raise (Failure ("No URIResolver"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No URIResolver")))
             end;
             let result : string ref = ref (((XslHelper.getInstance ())#translate ((self#getURIResolver ()), (new StreamSource.streamSource ((self#getInputStream ()))), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream (xmlDocumentStr))))))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGING)) then begin

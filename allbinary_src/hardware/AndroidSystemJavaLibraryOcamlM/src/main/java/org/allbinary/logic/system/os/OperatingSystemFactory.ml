@@ -58,7 +58,7 @@ class operatingSystemFactory () =
                     genericOperatingSystem <- ((AndroidOperatingSystemFactory.getInstance ())#getOperatingSystemInstance ());
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Operating System Info: "))#append ((java_string_of (Obj.repr genericOperatingSystem)))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
                 end else begin
-                    raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OS Not Supported: "))#append (!osName))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OS Not Supported: "))#append (!osName)))))))
                 end
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

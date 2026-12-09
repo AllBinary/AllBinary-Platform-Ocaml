@@ -38,7 +38,7 @@ class androidInfoFactory () =
 
     initializer
       begin
-        version <- (int_of_string ((Build.get_vERSION ())#sDK));
+        version <- (Allbinary_java_exception.java_parse_int ((Build.get_vERSION ())#sDK));
         ()
       end
   end

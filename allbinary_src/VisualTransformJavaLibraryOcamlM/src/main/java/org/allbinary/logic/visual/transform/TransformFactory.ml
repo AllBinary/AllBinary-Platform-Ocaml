@@ -61,7 +61,7 @@ class transformFactory () =
             let transformInfoEntity : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
             let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntity)#get (viewName, ((!ownerTransformInfoHttpInterface)#getPropertiesHashMap ()), ((!ownerTransformInfoHttpInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
             if (!transformInfoInterface == (Obj.magic 0)) then begin
-                raise (Failure (("No Such View In DB: " ^ viewName)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View In DB: " ^ viewName))))
             end;
             ignore ((!transformInfoInterface)#setChild ());
             let anyType : Obj.t ref = ref ((Obj.repr ((TransformInfoObjectFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !transformInfoInterface)))) in ();
@@ -89,7 +89,7 @@ class transformFactory () =
             let transformInfoEntity : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
             let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntity)#get (viewName, ((!ownerTransformInfoHttpInterface)#getPropertiesHashMap ()), ((!ownerTransformInfoHttpInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
             if (!transformInfoInterface == (Obj.magic 0)) then begin
-                raise (Failure (("No Such View In DB: " ^ viewName)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View In DB: " ^ viewName))))
             end;
             ignore ((!transformInfoInterface)#setChild ());
             let anyType : Obj.t ref = ref ((Obj.repr ((TransformInfoObjectFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !transformInfoInterface)))) in ();
@@ -117,7 +117,7 @@ class transformFactory () =
             let transformInfoEntity : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
             let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntity)#get (viewName, ((!ownerTransformInfoHttpInterface)#getPropertiesHashMap ()), ((!ownerTransformInfoHttpInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
             if (!transformInfoInterface == (Obj.magic 0)) then begin
-                raise (Failure (("No Such View In DB: " ^ viewName)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View In DB: " ^ viewName))))
             end;
             ignore ((!transformInfoInterface)#setChild ());
             let anyType : Obj.t ref = ref ((Obj.repr ((TransformInfoObjectFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !transformInfoInterface)))) in ();

@@ -166,7 +166,7 @@ class genericProfiles ((fileName_arg : string)) =
             if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
                 (self#initProfiles (((Obj.magic (!nodeList))#item (0))))
             end else begin
-                raise (Failure (((GenericProfileActionData.get_nAME ()) ^ " Name Node Node Children")))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (((GenericProfileActionData.get_nAME ()) ^ " Name Node Node Children"))))
             end;
             ignore ((Obj.magic logUtil)#putF ((("Loaded: " ^ java_string_of (Obj.repr ((hashMap#size ())))) ^ " Configuration Profile Actions"), (Obj.magic self), "Contructor"))
         end else begin

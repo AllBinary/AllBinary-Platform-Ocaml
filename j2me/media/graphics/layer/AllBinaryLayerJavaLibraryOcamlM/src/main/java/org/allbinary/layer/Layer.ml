@@ -135,7 +135,7 @@ class layer ((width_arg : int), (height_arg : int)) =
     method setLayerWidth ((width_arg : int)) : unit =
         begin
         if (width_arg < 0) then begin
-            raise (Failure ("IllegalArgumentException"))
+            raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr (())))
         end;
         width <- width_arg
         end
@@ -144,7 +144,7 @@ class layer ((width_arg : int), (height_arg : int)) =
     method setLayerHeight ((height_arg : int)) : unit =
         begin
         if (height_arg < 0) then begin
-            raise (Failure ("IllegalArgumentException"))
+            raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr (())))
         end;
         height <- height_arg
         end

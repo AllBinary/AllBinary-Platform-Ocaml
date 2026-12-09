@@ -49,7 +49,7 @@ class gatewayValidationView ((transformInfoInterface_arg : TransformInfoInterfac
 
     method validationInfo () : string =
         begin
-        raise (Failure ("validationInfo"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("validationInfo")))
         end [@@warning "-7"]
     
 

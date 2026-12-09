@@ -144,12 +144,12 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
                 let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (!storeName)) :> StoreFrontInterface.storeFrontInterface)) in ();
                 transformInfoInterface <- (Obj.magic (new TransformInfoBasic.transformInfoBasic (!storeFrontInterface, hashMap, (Obj.magic pageContext))));
                 if (transformInfoInterface == (Obj.magic 0)) then begin
-                    raise (Failure ("TransformInfo null"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("TransformInfo null")))
                 end;
                 let storeCategoryFactory : StoreCategoryFactory.storeCategoryFactory ref = ref (((new StoreCategoryFactory.storeCategoryFactory (transformInfoInterface)) :> StoreCategoryFactory.storeCategoryFactory)) in ();
                 categoryLoaderInterface <- (CategoryLoaderFactory.getInstance (!storeCategoryFactory))
             end else begin
-                raise (Failure (("Store Name Error: " ^ !storeName)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Store Name Error: " ^ !storeName))))
             end
         end
         end [@@warning "-7-20"]

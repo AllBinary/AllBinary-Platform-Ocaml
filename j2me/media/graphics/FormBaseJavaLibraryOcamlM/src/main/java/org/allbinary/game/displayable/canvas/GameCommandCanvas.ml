@@ -362,7 +362,7 @@ class gameCommandCanvas (cmdListener, (name_arg : string), (backgroundBasicColor
                 (self#initMenu ());
                 ignore (repaintProcessor#process ())
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-                raise (Failure ("RuntimeException"))
+                raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
             end)
         end
       end

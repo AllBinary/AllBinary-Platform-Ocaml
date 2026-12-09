@@ -122,25 +122,25 @@ class sWTJOGLProcessor () =
 
     method charWidth : 'any1. 'any1 * char -> int = fun (_font, (_ch : char)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method charsWidth : 'any1. 'any1 * char array * int * int -> int = fun (_font, (_ch : char array), (_offset : int), (_length : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method stringWidth : 'any1. 'any1 * string -> int = fun (_font, (_str : string)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method substringWidth : 'any1. 'any1 * string * int * int -> int = fun (_font, (_str : string), (_offset : int), (_len : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

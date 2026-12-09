@@ -84,7 +84,7 @@ class countedLayerInterfaceFactoryPart ((total_arg : int), (countedPickedUpLayer
             (self#setTotal ((total - 1)));
             raise (Java_return (Obj.repr (((self#getCountedPickedUpLayerInterfaceFactory ())#getNextInstance ((Obj.magic hashtable), x, y, z)))))
         end else begin
-            raise (Failure ("No more left. Could use a listener to automatically remove"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No more left. Could use a listener to automatically remove")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

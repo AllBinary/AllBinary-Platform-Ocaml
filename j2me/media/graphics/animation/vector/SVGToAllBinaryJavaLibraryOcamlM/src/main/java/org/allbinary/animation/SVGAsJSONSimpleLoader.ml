@@ -115,7 +115,7 @@ class sVGAsJSONSimpleLoader () =
             done;
             (self#toPoints (!pointVector))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            raise (Failure (eRROR_PARSE_SVG_JSON))
+            raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr ((eRROR_PARSE_SVG_JSON), Obj.repr (e))))
         end)
         end
         with Java_return value -> Obj.obj value
@@ -217,7 +217,7 @@ class sVGAsJSONSimpleLoader () =
         begin
         let value : Obj.t ref = ref ((Obj.repr ((Obj.magic anyType)#get (key)))) in ();
         if (!value == (Obj.magic 0)) then begin
-            raise (Failure ((eRROR_MISSING_KEY_PREFIX ^ key)))
+            raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr ((eRROR_MISSING_KEY_PREFIX ^ key))))
         end;
         (self#toInt (!value, key))
         end [@@warning "-20"]
@@ -227,7 +227,7 @@ class sVGAsJSONSimpleLoader () =
         begin
         let value : Obj.t ref = ref ((Obj.repr ((Obj.magic anyType)#get (key)))) in ();
         if (!value == (Obj.magic 0)) then begin
-            raise (Failure ((eRROR_MISSING_KEY_PREFIX ^ key)))
+            raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr ((eRROR_MISSING_KEY_PREFIX ^ key))))
         end;
         (self#toInt (!value, key))
         end [@@warning "-20"]
@@ -243,7 +243,7 @@ class sVGAsJSONSimpleLoader () =
                 raise (Java_return (Obj.repr ((self#toInt (!value, key)))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            ignore (prerr_endline (Printexc.to_string e))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e))
         end);
         defaultValue
         end
@@ -260,7 +260,7 @@ class sVGAsJSONSimpleLoader () =
         if (java_instanceof (Obj.repr value) "String") then begin
             raise (Java_return (Obj.repr ((Float.to_int (Float.round ((float_of_string ((Obj.magic value)))))))))
         end;
-        raise (Failure ((eRROR_INVALID_NUMBER_PREFIX ^ key)))
+        raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr ((eRROR_INVALID_NUMBER_PREFIX ^ key))))
         end
         with Java_return value -> Obj.obj value
     
@@ -272,7 +272,7 @@ class sVGAsJSONSimpleLoader () =
         if (java_instanceof (Obj.repr value) "JSONObject") then begin
             raise (Java_return (Obj.repr ((Obj.magic value))))
         end;
-        raise (Failure ((eRROR_EXPECTED_OBJECT_PREFIX ^ name)))
+        raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr ((eRROR_EXPECTED_OBJECT_PREFIX ^ name))))
         end
         with Java_return value -> Obj.obj value
     

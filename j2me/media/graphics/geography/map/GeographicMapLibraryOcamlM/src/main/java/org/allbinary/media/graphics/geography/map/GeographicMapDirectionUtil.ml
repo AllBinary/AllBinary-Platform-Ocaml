@@ -57,7 +57,7 @@ class geographicMapDirectionUtil () =
         end else if ((Obj.repr (Obj.magic fromGeographicMapCellPosition)) == (Obj.repr (Obj.magic toGeographicMapCellPosition))) then begin
             raise (Java_return (Obj.repr ((!directionFactory)#nO_DIRECTION)))
         end else if ((!fromRow = !goRow) && (!fromColumn = !goColumn)) then begin
-            raise (Failure (mESSAGE))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (mESSAGE)))
         end;
         (Obj.magic ((!directionFactory)#nOT_BORDERED_WITH))
         end
@@ -101,7 +101,7 @@ class geographicMapDirectionUtil () =
         end else if ((Obj.repr (Obj.magic fromGeographicMapCellPosition)) == (Obj.repr (Obj.magic toGeographicMapCellPosition))) then begin
             raise (Java_return (Obj.repr ((!directionFactory)#nO_DIRECTION)))
         end else if ((!fromRow = !goRow) && (!fromColumn = !goColumn)) then begin
-            raise (Failure (mESSAGE))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (mESSAGE)))
         end;
         (Obj.magic ((!directionFactory)#nOT_BORDERED_WITH))
         end
@@ -130,7 +130,7 @@ class geographicMapDirectionUtil () =
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let string : string ref = ref ((java_string_of (Obj.repr ((((!stringMaker)#append ((CellPosition.toStringCellPosition ((Obj.magic fromGeographicMapCellPosition)))))#append (" == "))#append ((CellPosition.toStringCellPosition ((Obj.magic toGeographicMapCellPosition)))))))) in ();
         ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
-        raise (Failure ((java_string_of (Obj.repr (((!stringMaker)#append ("Error: "))#append (!string))))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((!stringMaker)#append ("Error: "))#append (!string)))))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
     
@@ -175,7 +175,7 @@ class geographicMapDirectionUtil () =
         ignore ((!stringBuffer)#append ((CellPosition.toStringCellPosition ((Obj.magic fromGeographicMapCellPosition)))));
         ignore ((!stringBuffer)#append (eQUAL));
         ignore ((!stringBuffer)#append ((CellPosition.toStringCellPosition ((Obj.magic toGeographicMapCellPosition)))));
-        raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 

@@ -10,7 +10,7 @@ class eGLConfig () =
     initializer
       begin
         ();
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
       end
   end
 let () = java_register_constructor "EGLConfig" (fun arguments -> Obj.repr (new eGLConfig (Obj.obj arguments)))

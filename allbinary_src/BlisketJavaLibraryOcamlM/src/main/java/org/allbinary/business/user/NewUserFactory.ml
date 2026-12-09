@@ -56,7 +56,7 @@ and getInstance_j2 : 'any1 'return. 'any1 * java_hash_map -> 'return = fun (http
             ignore ((!requestHashMap)#put ((UserRoleData.get_nAME ()), !roleString));
             raise (Java_return (Obj.repr ((CreateUserFactory.getInstance (!requestHashMap)))))
         end else begin
-            raise (Failure ("Null HashMap"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Null HashMap")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

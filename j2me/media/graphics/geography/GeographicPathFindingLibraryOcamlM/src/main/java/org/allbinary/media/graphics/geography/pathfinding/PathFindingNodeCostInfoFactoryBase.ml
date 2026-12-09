@@ -25,13 +25,13 @@ class pathFindingNodeCostInfoFactoryBase () =
 
     method create : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 * int * int -> unit = fun (_geographicMapInterface, _comingFromGeographicMapCellPosition, _geographicMapCellPosition, (_costFromStart : int), (_costToEnd : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getTotalCost : 'any1 'any2 'any3. 'any1 * 'any2 * 'any3 -> int = fun (_geographicMapInterface, _comingFromGeographicMapCellPosition, _geographicMapCellPosition) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

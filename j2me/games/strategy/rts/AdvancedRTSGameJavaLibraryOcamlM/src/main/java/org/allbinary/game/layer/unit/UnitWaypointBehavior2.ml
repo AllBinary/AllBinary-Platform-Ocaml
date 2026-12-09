@@ -148,7 +148,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
                 end else if waitingOnWaypointPath then begin
                     (self#setWaypointPath ((Obj.magic (waypointPathRunnable#getTargetLayer ()))))
                 end else begin
-                    raise (Failure ("Should not happen"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Should not happen")))
                 end
             end else begin
                 raise (Java_return (Obj.repr (())))
@@ -456,7 +456,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         begin
         ignore (self#setWaypointPathsList (runningWaypointPathList));
         if (waypointPathRunnable#isRunning ()) then begin
-            raise (Failure ("Should never be running here"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Should never be running here")))
         end;
         ignore (waypointPathRunnable#setRunning (true));
         ignore (waypointPathRunnable#setUnitLayer ((self#associatedAdvancedRTSGameLayer)));
@@ -541,7 +541,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         let advancedRTSGameLayer = Obj.repr advancedRTSGameLayer in
         begin
         if ((Obj.magic advancedRTSGameLayer)#isDestroyed ()) then begin
-            raise (Failure (("Trying to add a dead: " ^ java_string_of (Obj.repr ((Obj.magic advancedRTSGameLayer))))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Trying to add a dead: " ^ java_string_of (Obj.repr ((Obj.magic advancedRTSGameLayer)))))))
         end;
         ignore ((self#associatedAdvancedRTSGameLayer)#waypoint2LogHelperP#addWaypointFromUser ((self#associatedAdvancedRTSGameLayer), (Obj.magic advancedRTSGameLayer)));
         ignore ((self#targetList)#clear ());

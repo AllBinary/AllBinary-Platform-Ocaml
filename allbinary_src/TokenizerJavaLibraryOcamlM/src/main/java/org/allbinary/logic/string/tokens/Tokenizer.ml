@@ -112,7 +112,7 @@ class tokenizer ((sep_arg : string)) =
         endSep <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
         if (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#compareTo (sep_arg, (StringUtil.getInstance ())#eMPTY_STRING)) == 0) then begin
-            raise (Failure ("Sep provided is not valid"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Sep provided is not valid")))
         end;
         sep <- sep_arg
       end

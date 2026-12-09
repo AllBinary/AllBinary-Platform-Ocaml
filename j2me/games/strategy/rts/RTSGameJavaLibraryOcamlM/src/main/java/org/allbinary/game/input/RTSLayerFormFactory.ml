@@ -25,7 +25,7 @@ class rTSLayerFormFactory () =
 
     method getInstance : 'any1 'return. 'any1 -> 'return = fun (_rtsLayer) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

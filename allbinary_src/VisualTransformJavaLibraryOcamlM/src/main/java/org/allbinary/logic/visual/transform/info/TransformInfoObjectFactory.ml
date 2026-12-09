@@ -61,9 +61,9 @@ class transformInfoObjectFactory () =
                     ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getName ())));
                     ignore ((!stringBuffer)#append ("\nNo Such View Object: "));
                     ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getObjectFile ())));
-                    raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
                 end else begin
-                    raise (Failure ("No Such View Object since transformInfo is null"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such View Object since transformInfo is null")))
                 end
             end;
             (Obj.magic (!anyType))

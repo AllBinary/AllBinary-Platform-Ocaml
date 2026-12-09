@@ -168,11 +168,11 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
         end;
         let mouseXString : string ref = ref (((Obj.magic mouseXJTextField)#getText ())) in ();
         if ((not ((StringValidationUtil.getInstance ())#isEmpty (!mouseXString))) && ((StringValidationUtil.getInstance ())#isNumber (!mouseXString))) then begin
-            ignore (((Obj.magic mouseActionScriptInputInterface)#getPoint ())#set_x ((int_of_string (!mouseXString))))
+            ignore (((Obj.magic mouseActionScriptInputInterface)#getPoint ())#set_x ((Allbinary_java_exception.java_parse_int (!mouseXString))))
         end;
         let mouseYString : string ref = ref (((Obj.magic mouseYJTextField)#getText ())) in ();
         if ((not ((StringValidationUtil.getInstance ())#isEmpty (!mouseYString))) && ((StringValidationUtil.getInstance ())#isNumber (!mouseYString))) then begin
-            ignore (((Obj.magic mouseActionScriptInputInterface)#getPoint ())#set_y ((int_of_string (!mouseYString))))
+            ignore (((Obj.magic mouseActionScriptInputInterface)#getPoint ())#set_y ((Allbinary_java_exception.java_parse_int (!mouseYString))))
         end;
         ignore ((Obj.magic mouseActionScriptInputInterface)#log ())
         end [@@warning "-7"]

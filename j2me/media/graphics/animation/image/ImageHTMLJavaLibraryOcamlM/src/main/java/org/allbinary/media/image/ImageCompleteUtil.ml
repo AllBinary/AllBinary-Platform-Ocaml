@@ -50,7 +50,7 @@ class imageCompleteUtil () =
         let playnImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
         if ((not (((Obj.magic (!playnImage))#getImage ())#isReady ())) && (((((Obj.magic (!playnImage))#getImage ())#width ()) + (((Obj.magic (!playnImage))#getImage ())#height ())) == 0)) then begin
             if ((Obj.magic timeDelayHelper_arg)#isTime ()) then begin
-                raise (Failure (("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name))))
             end;
             raise (Java_return (Obj.repr (false)))
         end;
@@ -66,7 +66,7 @@ class imageCompleteUtil () =
         let playnImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic image)))) in ();
         while ((not (((Obj.magic (!playnImage))#getImage ())#isReady ())) && (((((Obj.magic (!playnImage))#getImage ())#width ()) + (((Obj.magic (!playnImage))#getImage ())#height ())) == 0)) do
             if ((Obj.magic timeDelayHelper_arg)#isTime ()) then begin
-                raise (Failure (("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " ^ name))))
             end
         done
         end [@@warning "-20"]

@@ -54,7 +54,7 @@ class platformImage () =
 
     method getGraphics : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return = fun (_graphicsSurface, (_width : int), (_height : int), _image) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 

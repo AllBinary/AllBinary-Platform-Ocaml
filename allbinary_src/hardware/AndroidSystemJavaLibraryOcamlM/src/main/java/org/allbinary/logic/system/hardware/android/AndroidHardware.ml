@@ -129,7 +129,7 @@ class androidHardware () =
         (self#init (dEVICES));
         let size : int ref = ref ((componentInterfaceVector#size ())) in ();
         if (!size < mINHARDWARE) then begin
-            raise (Failure ("Not Enough Data For A Valid License On Linux"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Enough Data For A Valid License On Linux")))
         end
       end
   end [@@warning "-20"]

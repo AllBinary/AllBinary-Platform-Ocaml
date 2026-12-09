@@ -190,7 +190,7 @@ class customizerUtil () =
             let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewNameOfViewToBeModified, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
             raise (Java_return (Obj.repr (((!specifiedTransformInfoInterface)#getDataDocument ()))))
         done;
-        raise (Failure ("No Components Specified in ObjectConfig"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Components Specified in ObjectConfig")))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 

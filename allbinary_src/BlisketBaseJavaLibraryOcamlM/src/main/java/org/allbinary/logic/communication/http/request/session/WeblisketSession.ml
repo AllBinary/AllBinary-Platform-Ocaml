@@ -179,7 +179,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
             ignore ((Obj.magic session)#setAttribute (!basketName, !orderInterface));
             raise (Java_return (Obj.repr (!orderInterface)))
         end else begin
-            raise (Failure ("Basket Name Not Found"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Basket Name Not Found")))
         end
         end
         with Java_return value -> Obj.obj value

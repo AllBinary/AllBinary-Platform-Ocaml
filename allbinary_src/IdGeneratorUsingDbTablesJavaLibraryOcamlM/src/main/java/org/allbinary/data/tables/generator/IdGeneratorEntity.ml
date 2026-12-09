@@ -53,10 +53,10 @@ class idGeneratorEntity () =
         ignore ((!keysAndValues)#put (nAME, name));
         let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
         if ((((Obj.magic ((!hashMap)#get (nAME))))#compareTo (name)) != 0) then begin
-            raise (Failure ("results do not match"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("results do not match")))
         end;
         let value : string ref = ref ((Obj.magic ((!hashMap)#get (vALUE)))) in ();
-        (int_of_string (!value))
+        (Allbinary_java_exception.java_parse_int (!value))
         end [@@warning "-7"]
     
 

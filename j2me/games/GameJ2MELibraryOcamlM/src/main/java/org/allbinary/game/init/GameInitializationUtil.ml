@@ -49,7 +49,7 @@ class gameInitializationUtil () =
                 ignore ((!gameInitializationInterface)#init ((Obj.magic abeClientInformation), ((Obj.magic canvas)#getCustomCommandListener ()), ((!resourceLoadingLevelFactory)#lOAD_EARLY#getLevel ())));
                 ignore (eVENT#setResourceLoadingLevel ((!resourceLoadingLevelFactory)#lOAD_EARLY))
             end else begin
-                raise (Failure ("No Loading Feature Available"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Loading Feature Available")))
             end;
             ignore ((GameInitializedEventHandler.getInstance ())#fireEvent (eVENT))
         end

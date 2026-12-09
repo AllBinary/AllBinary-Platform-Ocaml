@@ -86,7 +86,7 @@ class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.s
             ignore ((Obj.magic logUtil)#putF (("Start FileName: " ^ fileName), (Obj.magic self), "saveFiles()"))
         end;
         if ((StringValidationUtil.getInstance ())#isEmpty (fileName)) then begin
-            raise (Failure ("Image File Name Was Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Image File Name Was Null")))
         end;
         let fileUtil : FileUtil.fileUtil ref = ref (((FileUtil.getInstance ()) :> FileUtil.fileUtil)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -96,7 +96,7 @@ class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.s
         let fullPath : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
         let imageDirectoryFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!fullPath)))))) in ();
         if (not ((Obj.magic (!imageDirectoryFile))#isDirectory ())) then begin
-            raise (Failure ("Unable to save file to non existant directory"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to save file to non existant directory")))
         end;
         ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
         ignore ((!stringBuffer)#append (!fullPath));

@@ -169,7 +169,7 @@ class androidMediaPlayerWrapper ((resource : string)) =
                 let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
                 let mediaPlayer_arg : Obj.t ref = ref ((Obj.repr (MediaPlayer.create (((Obj.magic (!resourceUtil))#getContext ()), (java_int_value (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource)))))))) in ();
                 if ((Obj.magic !mediaPlayer_arg) == (Obj.magic 0)) then begin
-                    raise (Failure ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Failed to create media player for: "))#append (resource))#append (" with id: "))#append ((java_string_of (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource))))))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Failed to create media player for: "))#append (resource))#append (" with id: "))#append ((java_string_of (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource)))))))))))
                 end;
                 (self#setMediaPlayer ((Obj.magic !mediaPlayer_arg)));
                 ignore ((Obj.magic mediaPlayer)#setLooping (false))
@@ -187,7 +187,7 @@ let createPlayerWrapper : 'return. unit -> 'return = fun () ->
         (try
             (Obj.magic ((new androidMediaPlayerWrapper ((StringUtil.getInstance ())#eMPTY_STRING))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end)
         end
 let () = java_register_static "AndroidMediaPlayerWrapper.createPlayerWrapper" (fun arguments -> Obj.repr (createPlayerWrapper (Obj.obj arguments)))

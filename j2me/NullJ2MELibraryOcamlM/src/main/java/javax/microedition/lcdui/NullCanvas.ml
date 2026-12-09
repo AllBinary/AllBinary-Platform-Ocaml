@@ -24,13 +24,13 @@ class nullCanvas () =
 
     method getCommandStack () : java_stack =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method isCommand : 'any1. 'any1 -> bool = fun (_command) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
@@ -60,13 +60,13 @@ class nullCanvas () =
 
     method getCustomCommandListener : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method isPaused () : bool =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
@@ -108,7 +108,7 @@ class nullCanvas () =
 
     method setPaused ((_isPaused : bool)) : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 

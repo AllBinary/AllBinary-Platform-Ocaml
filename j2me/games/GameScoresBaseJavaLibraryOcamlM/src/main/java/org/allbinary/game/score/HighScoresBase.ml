@@ -30,19 +30,19 @@ class highScoresBase () =
 
     method fetchHighScores : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_gameInfo, _highScoresResultsListener) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method fetchHighScoresPreload : 'any1 'any2. 'any1 * 'any2 * bool -> unit = fun (_gameInfo, _highScoresResultsListener, (_preload : bool)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method createHighScoresHelper : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
     initializer

@@ -59,7 +59,7 @@ class inputAutomationServiceConsumer ((registryName_arg : string), bundleContext
         for index = 0 to !size - 1 do
             osgiServiceInterface := (Obj.magic ((!vector)#get (index)));
             if (not ((self#getOsgiServiceVisitorInterface ())#visit (!osgiServiceInterface))) then begin
-                raise (Failure (("Unable to process service: " ^ java_string_of (Obj.repr (!osgiServiceInterface)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Unable to process service: " ^ java_string_of (Obj.repr (!osgiServiceInterface))))))
             end
         done
         end

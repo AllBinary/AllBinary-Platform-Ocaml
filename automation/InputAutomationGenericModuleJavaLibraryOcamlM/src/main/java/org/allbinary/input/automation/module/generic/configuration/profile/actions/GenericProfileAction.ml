@@ -110,7 +110,7 @@ let jinit_genericProfileAction_2 (jself : Obj.t) (_genericProfileActionJPanel_ar
         if ((Obj.magic !actionNameNode) != (Obj.magic 0)) then begin
             self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNameNode))))
         end else begin
-            raise (Failure ("Profile Action Name Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Profile Action Name Node Null")))
         end;
         (self#setGenericProfileActionScript ((Obj.obj (java_new "GenericProfileActionScript:2" (Obj.repr ((Obj.magic self#genericProfileActionJPanel), node))))));
   ignore self [@@warning "-26-27-32"]
@@ -122,7 +122,7 @@ let new_genericProfileAction_2 (_genericProfileActionJPanel_arg, node) =
         if ((Obj.magic !actionNameNode) != (Obj.magic 0)) then begin
             self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNameNode))))
         end else begin
-            raise (Failure ("Profile Action Name Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Profile Action Name Node Null")))
         end;
         (self#setGenericProfileActionScript ((Obj.obj (java_new "GenericProfileActionScript:2" (Obj.repr ((Obj.magic self#genericProfileActionJPanel), node))))));
   self [@@warning "-26-27"]

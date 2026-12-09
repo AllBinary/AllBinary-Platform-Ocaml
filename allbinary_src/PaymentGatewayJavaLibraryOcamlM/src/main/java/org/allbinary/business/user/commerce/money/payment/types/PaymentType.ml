@@ -44,7 +44,7 @@ class paymentType ((basicPaymentType_arg : BasicPaymentType.basicPaymentType)) =
     method getPaymentTransactionInterfaceFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
         if (paymentTransactionInterfaceFactoryInterface == (Obj.magic 0)) then begin
-            raise (Failure ("PaymentTransactionInterfaceFactoryInterface is Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("PaymentTransactionInterfaceFactoryInterface is Null")))
         end;
         (Obj.magic (paymentTransactionInterfaceFactoryInterface))
         end
@@ -53,7 +53,7 @@ class paymentType ((basicPaymentType_arg : BasicPaymentType.basicPaymentType)) =
     method getPaymentProcessorInterfaceFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
         if (paymentProcessorInterfaceFactoryInterface == (Obj.magic 0)) then begin
-            raise (Failure ("PaymentProcessorInterfaceFactoryInterface is Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("PaymentProcessorInterfaceFactoryInterface is Null")))
         end;
         (Obj.magic (paymentProcessorInterfaceFactoryInterface))
         end

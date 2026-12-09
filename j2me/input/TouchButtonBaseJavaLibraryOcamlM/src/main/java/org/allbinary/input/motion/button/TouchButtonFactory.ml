@@ -73,7 +73,7 @@ class touchButtonFactory () =
         let list_arg = Obj.repr list_arg in
         begin
         if ((Obj.magic list_arg) == (Obj.magic 0)) then begin
-            raise (Failure ("Null List"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Null List")))
         end;
         list <- (Obj.magic list_arg)
         end [@@warning "-20"]

@@ -60,7 +60,7 @@ class overrideObjectConfigRootContextView ((transformInfoInterface_arg : Transfo
             end else if ((((self#getTransformInfoInterface ())#getName ())#indexOf ((RootTransformInfoData.get_nAME ()))) > 0) then begin
                 ignore ((!rootTransformInfoInterface)#setName ((!nameStart ^ (RootTransformInfoData.get_nAME ()))))
             end else begin
-                raise (Failure ("Override Currently Not Supported"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Override Currently Not Supported")))
             end;
             let overrideObjectConfigDocument : Obj.t ref = ref ((Obj.repr (((self#getTransformInfoInterface ())#getObjectConfigInterface ())#toXmlDoc ()))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin

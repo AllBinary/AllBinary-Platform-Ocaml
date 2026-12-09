@@ -47,7 +47,7 @@ class basicGameResources () =
             if ((!scale > 1) && ((!scale - 1) < (Array.length sIZE))) then begin
                 (self#append (rOOT, sIZE.((!scale - 1))))
             end else begin
-                raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Invalid Value: "))#appendint (!scale))))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Invalid Value: "))#appendint (!scale)))))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();

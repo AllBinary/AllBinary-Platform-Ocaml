@@ -63,7 +63,7 @@ class indexedAnimation ((animationBehavior : AnimationBehavior.animationBehavior
 
     method getAnimationSize () : int =
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 

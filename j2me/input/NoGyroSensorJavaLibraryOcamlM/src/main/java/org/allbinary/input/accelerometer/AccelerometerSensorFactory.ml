@@ -32,13 +32,13 @@ let init () : unit =
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let sensorFeatureFactory : SensorFeatureFactory.sensorFeatureFactory ref = ref (((SensorFeatureFactory.getInstance ()) :> SensorFeatureFactory.sensorFeatureFactory)) in ();
         if ((!features)#isFeature ((!sensorFeatureFactory)#oRIENTATION_SENSORS)) then begin
-            raise (Failure ("No Orientation Sensors"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Orientation Sensors")))
         end else if ((!features)#isFeature ((!sensorFeatureFactory)#sIMULATED_ORIENTATION_SENSORS)) then begin
-            raise (Failure ("No Simulation Sensors"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Simulation Sensors")))
         end else if ((!features)#isFeature ((!sensorFeatureFactory)#nO_ORIENTATION)) then begin
             allBinaryAccelerometerSensor := Obj.repr ((new NoAccelerometerSensor.noAccelerometerSensor ()))
         end else begin
-            raise (Failure ("Not Such SensorFeature"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Such SensorFeature")))
         end
         end
 

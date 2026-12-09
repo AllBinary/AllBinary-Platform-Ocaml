@@ -170,13 +170,13 @@ class persistentInputMapping ((name : string)) =
 
     method isDelete : 'any1. 'any1 -> bool = fun (_input) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
     
 
     method isSystemInput : 'any1. 'any1 -> bool = fun (_input) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
 
     initializer

@@ -56,7 +56,7 @@ class abFileItem ((name_arg : string), (fieldName_arg : string), (byteArray_arg 
 
     method getInputStream : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "IOException" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end
     
 
@@ -116,18 +116,18 @@ class abFileItem ((name_arg : string), (fieldName_arg : string), (byteArray_arg 
 
     method write ((_file : java_file)) : unit =
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end
 
     method write_j1_File ((_file : java_file)) : unit =
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end
     
 
     method write_j1_AbFile : 'any1. 'any1 -> unit = fun (_file) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
     
 
@@ -169,19 +169,19 @@ class abFileItem ((name_arg : string), (fieldName_arg : string), (byteArray_arg 
 
     method getOutputStream : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "IOException" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end
     
 
     method getHeaders : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end
     
 
     method setHeaders : 'any1. 'any1 -> unit = fun (_fih) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
 
     initializer

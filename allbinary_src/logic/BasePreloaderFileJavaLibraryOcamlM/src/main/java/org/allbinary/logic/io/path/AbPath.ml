@@ -101,7 +101,7 @@ class abPath ((aPath : string), (name : string)) =
                     beginIndex := !beginIndex + 1;
                     numberOfSeps <- numberOfSeps + 1;
                     if (numberOfSeps > 2) then begin
-                        raise (Failure ("Should Not Have More Than Two Seps"))
+                        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Should Not Have More Than Two Seps")))
                     end
                 done;
                 tempPath := (String.sub (!tempPath) (!beginIndex) (((String.length (!tempPath))) - (!beginIndex)))
@@ -199,7 +199,7 @@ let createAbPath : 'return. unit -> 'return = fun () ->
             let eMPTY_STRING_arg : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             (Obj.magic ((new abPath (!eMPTY_STRING_arg, !eMPTY_STRING_arg))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | ex -> begin
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end)
         end
 let () = java_register_static "AbPath.createAbPath" (fun arguments -> Obj.repr (createAbPath (Obj.obj arguments)))

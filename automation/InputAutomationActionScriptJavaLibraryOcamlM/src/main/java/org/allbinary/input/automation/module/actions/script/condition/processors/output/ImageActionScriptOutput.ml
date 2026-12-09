@@ -184,11 +184,11 @@ let jinit_imageActionScriptOutput_1 (jself : Obj.t) (node) : unit =
                 end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPES ()))) == 0) then begin
                     (self#setImageTypes ((ImageTypes.new_imageTypes_1 ((Obj.magic !childNode)))))
                 end else begin
-                    raise (Failure ("Action Script Output Unknown Node"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Output Unknown Node")))
                 end
             done
         end else begin
-            raise (Failure ("Action Script Output Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Output Node Null")))
         end;
         ignore (self#setAllowsChildren (false));
         self#set_actionScriptOutputJPanel ((new ImageActionScriptOutputJPanel.imageActionScriptOutputJPanel ((Obj.magic self))));

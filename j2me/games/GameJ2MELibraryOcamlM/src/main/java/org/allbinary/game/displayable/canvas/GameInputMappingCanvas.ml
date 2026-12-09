@@ -287,7 +287,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         if (helpPaintable_arg == (Obj.magic 0)) then begin
-            raise (Failure ("Help Paintable Exception"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Help Paintable Exception")))
         end;
         abeClientInformation <- abeClientInformation_arg;
         helpPaintable <- (Obj.magic helpPaintable_arg);

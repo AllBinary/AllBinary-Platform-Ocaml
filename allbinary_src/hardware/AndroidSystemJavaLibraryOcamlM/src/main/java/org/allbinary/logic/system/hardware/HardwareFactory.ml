@@ -51,7 +51,7 @@ class hardwareFactory () =
             end else if (((Obj.magic tsUtil)#compareTo (((Obj.magic os)#getName ()), (!operatingSystems)#hARMONY)) = 0) then begin
                 raise (Java_return (Obj.repr ((new AndroidHardware.androidHardware ()))))
             end;
-            raise (Failure (("No Hardware Imp for: " ^ ((Obj.magic os)#getName ()))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Hardware Imp for: " ^ ((Obj.magic os)#getName ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#put ("Ignoring Exception Returning NoHardware", (Obj.magic self), (!commonStrings)#gET_INSTANCE, e));

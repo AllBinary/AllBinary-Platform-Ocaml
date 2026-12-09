@@ -25,12 +25,12 @@ let () = java_register_static "LogFactory.get_lOG" (fun _ -> Obj.repr (get_lOG (
 
 let getInstance : 'any2 'any4 'return. string * 'any2 * string * 'any4 -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string), _exception_) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
 and getInstanceF : 'any2 'return. string * 'any2 * string -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
 let () = java_register_static "LogFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

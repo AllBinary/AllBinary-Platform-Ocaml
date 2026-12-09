@@ -57,7 +57,7 @@ class printLicenseInitInfo ((_options : string array)) =
             done
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_string (java_string_of (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))));
-            ignore (prerr_endline (Printexc.to_string e))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e))
         end)
         end
 

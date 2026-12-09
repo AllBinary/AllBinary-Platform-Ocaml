@@ -63,7 +63,7 @@ class basePathFindingInfoFactory () =
 
     method getInstancePathFindingInfo : 'any1 'return. 'any1 * int array array -> 'return = fun (_geographicMapInterface_arg, (_graphArray : int array array)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

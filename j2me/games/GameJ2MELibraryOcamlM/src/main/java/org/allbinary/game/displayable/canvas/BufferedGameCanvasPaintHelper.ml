@@ -79,7 +79,7 @@ class bufferedGameCanvasPaintHelper ((_gameCanvas_arg : AllBinaryGameCanvas.allB
         drawCircularIndexUtil <- ((CircularIndexUtil.createInstanceAt ((mAX_IMAGES - 1), mAX_IMAGES)) :> CircularIndexUtil.circularIndexUtil);
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
-        raise (Failure ("No Longer Used"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Longer Used")))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "BufferedGameCanvasPaintHelper" (fun arguments -> Obj.repr (new bufferedGameCanvasPaintHelper (Obj.obj arguments)))

@@ -50,7 +50,7 @@ class imageRotationUtil () =
             ignore ((Obj.magic (!canvasSurface))#drawImage ((Obj.magic !originalPlayNImage), ((- ((Obj.magic (!originalPlayNImage))#width ())) / 2), ((- ((Obj.magic (!originalPlayNImage))#height ())) / 2)));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
-            raise (Failure ("Not Mutable"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Mutable")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

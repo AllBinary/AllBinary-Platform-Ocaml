@@ -156,7 +156,7 @@ class inputToGameKeyMapping () =
                 platformToGameKeyMapping.(!key) <- ((Obj.magic gameKey) :> GameKey.gameKey)
             end
         end else begin
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_string_of (Obj.repr (Obj.magic gameKey)))))#append ((CommonSeps.getInstance ())#cOLON_SEP))#appendint (!key)))), (Obj.magic self), (self#commonStrings)#iNIT, (Failure ("Exception"))))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_string_of (Obj.repr (Obj.magic gameKey)))))#append ((CommonSeps.getInstance ())#cOLON_SEP))#appendint (!key)))), (Obj.magic self), (self#commonStrings)#iNIT, (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))))))
         end
         end [@@warning "-7-20"]
     

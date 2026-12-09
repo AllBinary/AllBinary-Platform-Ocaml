@@ -89,7 +89,7 @@ class angleFactory () =
         end else if ((angle >= 225) && (angle < 315)) then begin
             raise (Java_return (Obj.repr (lEFT)))
         end;
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
         with Java_return value -> Obj.obj value
     

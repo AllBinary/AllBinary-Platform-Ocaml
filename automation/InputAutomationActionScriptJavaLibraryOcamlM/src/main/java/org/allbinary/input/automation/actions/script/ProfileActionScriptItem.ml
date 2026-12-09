@@ -92,7 +92,7 @@ class profileActionScriptItem ((label : string)) =
 
     method process ((_frame : int)) : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
@@ -104,7 +104,7 @@ class profileActionScriptItem ((label : string)) =
 
     method showDialog () : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 

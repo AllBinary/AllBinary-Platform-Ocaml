@@ -140,7 +140,7 @@ class numberStringHud ((prependString_arg : string), (max_arg : int), (location_
         max <- max_arg;
         value <- 0;
         if (direction_arg = 0) then begin
-            raise (Failure ((BasicHudFactory.getInstance ())#dIRECTION_EXCEPTION))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr ((BasicHudFactory.getInstance ())#dIRECTION_EXCEPTION)))
         end
       end
   end

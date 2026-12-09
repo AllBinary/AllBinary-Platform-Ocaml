@@ -75,7 +75,7 @@ class transformsGeneratorUtil () =
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "generateComponentsFromObjectConfig()"))
         end;
         if (((!transformInfoObjectConfigComponentVector)#size ()) < 1) then begin
-            raise (Failure ("No Pages Generated For Template."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Pages Generated For Template.")))
         end;
         let size : int ref = ref (((!transformInfoObjectConfigComponentVector)#size ())) in ();
         for index = 0 to !size - 1 do
@@ -110,7 +110,7 @@ class transformsGeneratorUtil () =
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "generateComponentsFromObjectConfig()"))
         end;
         if (((!transformInfoObjectConfigComponentVector)#size ()) < 1) then begin
-            raise (Failure ("No Pages Generated For Template."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Pages Generated For Template.")))
         end;
         let size : int ref = ref (((!transformInfoObjectConfigComponentVector)#size ())) in ();
         for index = 0 to !size - 1 do

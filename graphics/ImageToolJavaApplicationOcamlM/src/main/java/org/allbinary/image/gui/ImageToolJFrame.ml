@@ -451,7 +451,7 @@ class imageToolJFrame () =
                         let start : int ref = ref (((java_string_last_index_of name (Obj.repr ('_'))) + 1)) in ();
                         let end_ : int ref = ref ((java_string_last_index_of name (Obj.repr ('.')))) in ();
                         let number : string ref = ref ((String.sub name (!start) ((!end_) - (!start)))) in ();
-                        i := (int_of_string (!number))
+                        i := (Allbinary_java_exception.java_parse_int (!number))
                     with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                         i := 0
                     end);
@@ -462,7 +462,7 @@ class imageToolJFrame () =
             for index = 0 to (Array.length files) - 1 do
                 (Obj.magic !bufferedImageArray).(index) <- (ImageIO.read (files.(index)));
                 if ((Obj.magic !bufferedImageArray).(index) == (Obj.magic 0)) then begin
-                    raise (Failure (("Unable to read file: " ^ java_string_of (Obj.repr ((files.(index)#getPath ()))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Unable to read file: " ^ java_string_of (Obj.repr ((files.(index)#getPath ())))))))
                 end
             done;
             imageProcessorInput <- (new ImageProcessorInput.imageProcessorInput (files, (Obj.magic !bufferedImageArray)));

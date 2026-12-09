@@ -287,7 +287,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
 
     method toXmlDoc : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)))
         end
 
     initializer

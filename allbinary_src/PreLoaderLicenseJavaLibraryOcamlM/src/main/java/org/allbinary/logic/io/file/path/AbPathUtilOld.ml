@@ -66,7 +66,7 @@ class abPathUtilOld () =
     method getExtension ((filePath : string)) : string =
         begin
         if ((String.length filePath) < mIN) then begin
-            raise (Failure ("Could not be a file path since its less that 4 characters"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Could not be a file path since its less that 4 characters")))
         end;
         let beginIndex : int ref = ref (((String.length filePath) - mIN)) in ();
         let extension : string ref = ref ((String.sub filePath ((!beginIndex + 1)) (String.length filePath - ((!beginIndex + 1))))) in ();
@@ -79,7 +79,7 @@ class abPathUtilOld () =
     method getExtension_j1_String ((filePath : string)) : string =
         begin
         if ((String.length filePath) < mIN) then begin
-            raise (Failure ("Could not be a file path since its less that 4 characters"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Could not be a file path since its less that 4 characters")))
         end;
         let beginIndex : int ref = ref (((String.length filePath) - mIN)) in ();
         let extension : string ref = ref ((String.sub filePath ((!beginIndex + 1)) (String.length filePath - ((!beginIndex + 1))))) in ();
@@ -107,7 +107,7 @@ class abPathUtilOld () =
     method getWithoutExtension ((filePath : string)) : string =
         begin
         if ((String.length filePath) < mIN) then begin
-            raise (Failure ("Could not be a file path since its less that 4 characters"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Could not be a file path since its less that 4 characters")))
         end;
         let endIndex : int ref = ref (((String.length filePath) - mIN)) in ();
         let pathWithoutExtension : string ref = ref ((String.sub filePath (0) ((!endIndex) - (0)))) in ();
@@ -120,7 +120,7 @@ class abPathUtilOld () =
     method getWithoutExtension_j1_String ((filePath : string)) : string =
         begin
         if ((String.length filePath) < mIN) then begin
-            raise (Failure ("Could not be a file path since its less that 4 characters"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Could not be a file path since its less that 4 characters")))
         end;
         let endIndex : int ref = ref (((String.length filePath) - mIN)) in ();
         let pathWithoutExtension : string ref = ref ((String.sub filePath (0) ((!endIndex) - (0)))) in ();

@@ -477,7 +477,7 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((!geographicMapInterface)#getCellPositionAtXY (((self#x) + (self#getHalfWidth ())), ((self#y) + (self#getHalfHeight ())))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let raceTrackGeographicMap : RaceTrackGeographicMap.raceTrackGeographicMap ref = ref (((Obj.magic !geographicMapInterface) :> RaceTrackGeographicMap.raceTrackGeographicMap)) in ();
         if (not ((!raceTrackGeographicMap)#isValid (!geographicMapCellPosition))) then begin
-            raise (Failure (("Position is not really on the map: " ^ java_string_of (Obj.repr (!geographicMapCellPosition)))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Position is not really on the map: " ^ java_string_of (Obj.repr (!geographicMapCellPosition))))))
         end;
         (Obj.magic (!geographicMapCellPosition))
         end [@@warning "-7"]

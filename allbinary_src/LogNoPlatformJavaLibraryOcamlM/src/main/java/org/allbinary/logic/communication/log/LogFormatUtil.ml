@@ -32,19 +32,19 @@ class logFormatUtil () =
 
     method get : 'any4. string * string * string * 'any4 -> string = fun ((_className : string), (_functionName : string), (_specialMessage : string), _exception_) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getS ((_className : string), (_functionName : string), (_specialMessage : string)) : string =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
     method getO : 'any1. 'any1 -> string = fun (_exception_) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
     initializer

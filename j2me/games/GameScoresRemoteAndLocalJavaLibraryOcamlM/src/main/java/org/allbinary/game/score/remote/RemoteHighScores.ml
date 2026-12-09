@@ -78,7 +78,7 @@ class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterfac
                 let highScoreVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((!vector)#get (index))) :> BasicArrayList.basicArrayList)) in ();
                 let displayName : string ref = ref ((Obj.magic ((!highScoreVector)#get (0)))) in ();
                 let score : string ref = ref ((Obj.magic ((!highScoreVector)#get (1)))) in ();
-                let longScore : int ref = ref ((int_of_string (!score))) in ();
+                let longScore : int ref = ref ((Allbinary_java_exception.java_parse_int (!score))) in ();
                 let highScore : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "HighScore" (Obj.repr ((- 1), !displayName, (Obj.magic 0), !longScore)))))) in ();
                 ignore ((self#getList ())#add ((Obj.magic !highScore)))
             done

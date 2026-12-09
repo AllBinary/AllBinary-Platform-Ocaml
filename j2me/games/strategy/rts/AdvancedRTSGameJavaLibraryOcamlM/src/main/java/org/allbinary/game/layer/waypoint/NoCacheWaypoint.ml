@@ -103,7 +103,7 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
             if (ownerLayer#shouldHandleStartSameAsEnd ()) then begin
                 raise (Java_return (Obj.repr (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()))))
             end else begin
-                raise (Failure (("Start should not be End: " ^ java_string_of (Obj.repr (!endGeographicMapCellPosition)))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Start should not be End: " ^ java_string_of (Obj.repr (!endGeographicMapCellPosition))))))
             end
         end;
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
@@ -118,7 +118,7 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
         let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref ((((Obj.magic (java_call_static "PathFindingInfoFactory.getInstance" (Obj.repr ())))#getInstancePathFindingInfo (!raceTrackGeographicMap, !customMapArray)) :> PathFindingInfo.pathFindingInfo)) in ();
         let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (java_call_static "PathGenerator.getInstance" (Obj.repr ())))#getInstanceNoCache (!geographicMapInterface, !pathFindingInfo, 2)) :> BasicArrayList.basicArrayList)) in ();
         if (((!list)#size ()) < 1) then begin
-            raise (Failure ("Path may have been cleared by clearing caching"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Path may have been cleared by clearing caching")))
         end;
         (Obj.magic (!list))
         end

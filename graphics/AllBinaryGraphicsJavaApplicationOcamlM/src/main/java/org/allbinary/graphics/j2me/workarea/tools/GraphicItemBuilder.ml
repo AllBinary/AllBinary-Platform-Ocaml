@@ -39,7 +39,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         if ((String.compare (!graphicItemName) ((Obj.magic (java_call_static "PointsDomUtil.getInstance" (Obj.repr ())))#lINES)) == 0) then begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "LinesGraphicItem:1" (Obj.repr ((Obj.magic node))))))))
         end else begin
-            raise (Failure (("Graphic Item Does Not Exist: " ^ !graphicItemName)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Graphic Item Does Not Exist: " ^ !graphicItemName))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

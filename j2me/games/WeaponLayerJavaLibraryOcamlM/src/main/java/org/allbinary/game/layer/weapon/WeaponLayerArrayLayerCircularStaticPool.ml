@@ -61,7 +61,7 @@ class weaponLayerArrayLayerCircularStaticPool () =
         end else if (size = 3) then begin
             raise (Java_return (Obj.repr (tHREE_WEAPONLAYER_ARRAY)))
         end;
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
         with Java_return value -> Obj.obj value
     

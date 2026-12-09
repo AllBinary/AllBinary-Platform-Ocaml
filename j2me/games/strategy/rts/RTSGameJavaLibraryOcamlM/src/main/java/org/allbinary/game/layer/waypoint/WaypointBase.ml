@@ -77,25 +77,25 @@ class waypointBase ((sound_arg : Sound.sound)) =
 
     method getPathFindingInfo : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getPathsList : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_geographicMapCellPosition, _pathFindingInfo, _multipassState) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getPathsListRunnable : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method getPathsListFromCacheOnly : 'any1 'return. 'any1 -> 'return = fun (_geographicMapCellPosition) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 

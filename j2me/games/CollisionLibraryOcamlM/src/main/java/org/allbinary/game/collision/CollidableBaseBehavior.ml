@@ -68,7 +68,7 @@ class collidableBaseBehavior ((collidable_arg : bool)) =
 
     method collide : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_ownerLayer, _allbinaryCollidableLayer) ->
         begin
-        raise (Failure ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (commonStrings#nOT_IMPLEMENTED))#append ((CommonLabels.getInstance ())#cOLON_SEP))#append ((java_get_class (Obj.repr self))))))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (commonStrings#nOT_IMPLEMENTED))#append ((CommonLabels.getInstance ())#cOLON_SEP))#append ((java_get_class (Obj.repr self)))))))))
         end [@@warning "-20"]
     
 
@@ -90,7 +90,7 @@ class collidableBaseBehavior ((collidable_arg : bool)) =
 
     method collideInterface : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_ownerLayer, _collidableInterfaceCompositeInterface) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-20"]
     
 

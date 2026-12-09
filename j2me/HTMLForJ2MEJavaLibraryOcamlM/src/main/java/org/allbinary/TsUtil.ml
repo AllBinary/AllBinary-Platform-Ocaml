@@ -50,7 +50,7 @@ class tsUtil () =
 
     method waitFor : 'any1. 'any1 * int -> unit = fun (_any, (_timeoutMillis : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 

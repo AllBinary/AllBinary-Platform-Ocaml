@@ -35,7 +35,7 @@ class imageArrayRotationAnimation (imageArray_arg, (angleInfo_arg : AngleInfo.an
         expectedTotalFrames <- (totalAngle / (((self#angleInfo)#getAngleIncrementInfo ())#getAngleIncrement ()));
         ignore ((self#angleInfo)#adjustAngle (0));
         if (expectedTotalFrames <> (self#getSize ())) then begin
-            raise (Failure ("Wrong Number of Frames"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Wrong Number of Frames")))
         end
         end [@@warning "-7-20"]
     

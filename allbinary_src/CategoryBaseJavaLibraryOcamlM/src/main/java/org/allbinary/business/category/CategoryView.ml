@@ -66,7 +66,7 @@ class categoryView ((categoryInterface_arg : CategoryInterface.categoryInterface
                 categoryPropertiesInterface := ((!categoryInterface_arg)#getProperties ())
             end else begin
                 let isImpl : string ref = ref ((InterfaceUtil.viewAll ((java_get_class (Obj.repr (!anyType))), (CommonSeps.getInstance ())#nEW_LINE))) in ();
-                raise (Failure ((("CategoryView found unknown object.\n" ^ "Show Testing:") ^ !isImpl)))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((("CategoryView found unknown object.\n" ^ "Show Testing:") ^ !isImpl))))
             end;
             let childCategoryNode : Obj.t ref = ref ((Obj.repr ((new CategoryPropertiesView.categoryPropertiesView (!categoryPropertiesInterface))#toXmlNode ((Obj.magic document))))) in ();
             ignore ((Obj.magic (!node))#appendChild ((Obj.magic !childCategoryNode)))

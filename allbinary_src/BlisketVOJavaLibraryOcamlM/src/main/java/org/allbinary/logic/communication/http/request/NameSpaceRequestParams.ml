@@ -138,7 +138,7 @@ class nameSpaceRequestParams () =
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                         ignore ((Obj.magic logUtil)#putF ("At least one Property from NameSpaceRequest Package was different from Node", (Obj.magic self), "addNewProperties"))
                     end;
-                    raise (Failure ("Property Modifications Should Not Occur"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Property Modifications Should Not Occur")))
                 end
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin

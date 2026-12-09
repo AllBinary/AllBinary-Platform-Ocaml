@@ -100,7 +100,7 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
         end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#nULL_FORM_TYPE)) then begin
             ()
         end else begin
-            raise (Failure ((!formTypeFactory)#uNK))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((!formTypeFactory)#uNK)))
         end
         end [@@warning "-7-20"]
     
@@ -240,7 +240,7 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
             end else if ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#nULL_FORM_TYPE)) then begin
                 ()
             end else begin
-                raise (Failure ((!formTypeFactory)#uNK))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((!formTypeFactory)#uNK)))
             end
         done with Java_break -> ());
         (- 1)
@@ -271,7 +271,7 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
         end else if ((Obj.repr (self#formType)) == (Obj.repr (!formTypeFactory)#nULL_FORM_TYPE)) then begin
             ()
         end else begin
-            raise (Failure ((!formTypeFactory)#uNK))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((!formTypeFactory)#uNK)))
         end;
         let max : int ref = ref (((self#size ()) - 1)) in ();
         if (!index < 0) then begin

@@ -68,7 +68,7 @@ class imageCopyUtil () =
         try
         begin
         if (not (features#isFeature (gameFeatureFactory#pOST_IMAGE_LOADING_MODIFICATION))) then begin
-            ignore ((Obj.magic logUtil)#put (nO_COPY, (Obj.magic self), commonStrings#cONSTRUCTOR, (Failure ("Exception"))));
+            ignore ((Obj.magic logUtil)#put (nO_COPY, (Obj.magic self), commonStrings#cONSTRUCTOR, (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))));
             raise (Java_return (Obj.repr ((Obj.magic originalImage))))
         end;
         let image : Obj.t ref = ref ((Obj.repr (imageCreationUtil#createImageWH (((Obj.magic originalImage)#getWidth ()), ((Obj.magic originalImage)#getHeight ()))))) in ();
@@ -76,7 +76,7 @@ class imageCopyUtil () =
             ignore (((Obj.magic (!image))#getGraphics ())#drawImage ((Obj.magic originalImage), 0, 0, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
-            raise (Failure ("Not Mutable"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Mutable")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -87,7 +87,7 @@ class imageCopyUtil () =
         try
         begin
         if (not (features#isFeature (gameFeatureFactory#pOST_IMAGE_LOADING_MODIFICATION))) then begin
-            ignore ((Obj.magic logUtil)#put (nO_COPY, (Obj.magic self), commonStrings#cONSTRUCTOR, (Failure ("Exception"))));
+            ignore ((Obj.magic logUtil)#put (nO_COPY, (Obj.magic self), commonStrings#cONSTRUCTOR, (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))));
             raise (Java_return (Obj.repr ((Obj.magic originalImage))))
         end;
         let newWidth : int ref = ref ((int_of_float ((((float_of_int (((Obj.magic originalImage)#getWidth ()))) *. canvasScale))))) in ();
@@ -108,7 +108,7 @@ class imageCopyUtil () =
             ignore ((Obj.magic (!graphics))#drawImage ((Obj.magic originalImage), !halfWidthDelta, !halfHeightDelta, anchor));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
-            raise (Failure ("Not Mutable"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Mutable")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

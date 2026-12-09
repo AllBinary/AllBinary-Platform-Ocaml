@@ -74,7 +74,7 @@ class inventorySearchProductUtil () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "getProduct", e))
             end;
-            raise (Failure ("Failed to getProduct"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Failed to getProduct")))
         end)
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

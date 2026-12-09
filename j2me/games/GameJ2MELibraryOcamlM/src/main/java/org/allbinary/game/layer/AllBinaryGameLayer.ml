@@ -73,7 +73,7 @@ class allBinaryGameLayer ((name_arg : string), (layerInfo : Rectangle.rectangle)
 
     method set : 'any1. 'any1 -> unit = fun (_gl) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-7-20"]
     
 
@@ -91,13 +91,13 @@ class allBinaryGameLayer ((name_arg : string), (layerInfo : Rectangle.rectangle)
 
     method processInput : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-7-20"]
     
 
     method processTick : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-7-20"]
     
 

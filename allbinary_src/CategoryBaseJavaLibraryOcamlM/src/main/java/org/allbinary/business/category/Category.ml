@@ -206,7 +206,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         try
         begin
         if (childCategoryVector == (Obj.magic 0)) then begin
-            raise (Failure ("Category Error"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Category Error")))
         end;
         if ((childCategoryVector#size ()) = 0) then begin
             raise (Java_return (Obj.repr (true)))

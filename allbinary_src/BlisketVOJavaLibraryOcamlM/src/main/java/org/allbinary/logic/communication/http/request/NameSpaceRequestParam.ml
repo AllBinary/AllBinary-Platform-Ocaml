@@ -118,7 +118,7 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
         value <- value_arg;
         let beginIndex : int ref = ref ((java_string_index_of nameSpace (Obj.repr ((NameSpaceRequestParamData.get_nAME ()))))) in ();
         if (!beginIndex < 0) then begin
-            raise (Failure ("Not a NameSpaceRequest"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not a NameSpaceRequest")))
         end;
         let packages : string ref = ref ((String.sub nameSpace (((!beginIndex + (String.length (NameSpaceRequestParamData.get_nAME ()))) + (String.length (NameSpaceRequestParamData.get_sEP ())))) (String.length nameSpace - (((!beginIndex + (String.length (NameSpaceRequestParamData.get_nAME ()))) + (String.length (NameSpaceRequestParamData.get_sEP ()))))))) in ();
         let sepTokenizer : Tokenizer.tokenizer ref = ref (((new Tokenizer.tokenizer ((NameSpaceRequestParamData.get_sEP ()))) :> Tokenizer.tokenizer)) in ();
@@ -141,7 +141,7 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
             if (((!nameSpaceAndPropertiesVector)#size ()) > 0) then begin
                 let packageName : string ref = ref ((Obj.magic ((!nameSpaceAndPropertiesVector)#get (0)))) in ();
                 if (!packageName = (Obj.magic 0)) then begin
-                    raise (Failure ("Package Name Is Null"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Package Name Is Null")))
                 end;
                 ignore (nameSpaceVector#add (!packageName));
                 if (((!nameSpaceAndPropertiesVector)#size ()) > 1) then begin

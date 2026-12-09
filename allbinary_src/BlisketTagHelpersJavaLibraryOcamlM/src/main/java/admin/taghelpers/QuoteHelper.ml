@@ -134,7 +134,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
                 (self#emailAdmins (!quoteRequest));
                 raise (Java_return (Obj.repr ("Thank You For Your Business.<p/>")))
             end else begin
-                raise (Failure ("No Quote Request"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Quote Request")))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin

@@ -128,7 +128,7 @@ and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
                             androidMediaPlayerWrapper := (Obj.magic (Obj.magic !player2));
                             ignore ((MediaPlayerUtil.getInstance ())#waitForMediaPlayer (((!androidMediaPlayerWrapper)#getMediaPlayer ())))
                         end else begin
-                            raise (Failure (("Unknown Property Player: " ^ (java_get_class (Obj.repr (Obj.magic (!player)))))))
+                            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Unknown Property Player: " ^ (java_get_class (Obj.repr (Obj.magic (!player))))))))
                         end
                     end
                 end

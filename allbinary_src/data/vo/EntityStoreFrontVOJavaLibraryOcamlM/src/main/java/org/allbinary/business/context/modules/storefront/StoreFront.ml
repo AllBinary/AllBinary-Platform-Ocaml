@@ -904,7 +904,7 @@ class storeFront () =
         begin
         (try
             if (not (self#createDirectories ())) then begin
-                raise (Failure ("Unable to create store directories"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to create store directories")))
             end;
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
@@ -927,7 +927,7 @@ class storeFront () =
             let toDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
             if (current = 0) then begin
                 if (not (directory#create_j1_AbPath (!toDirectoryAbPath))) then begin
-                    raise (Failure (("Unable to create store view directory: " ^ (java_string_of (Obj.repr (!toDirectoryAbPath))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Unable to create store view directory: " ^ (java_string_of (Obj.repr (!toDirectoryAbPath)))))))
                 end
             end;
             let viewTotal : int ref = ref ((((total * 85)) / 100)) in ();

@@ -49,11 +49,11 @@ class mediaUtil () =
         let mediaData = Obj.repr mediaData in
         begin
         if (((Obj.magic originalImageFile) == (Obj.magic 0)) || (not ((Obj.magic originalImageFile)#isFile ()))) then begin
-            raise (Failure ("Original Image File Does Not Exist."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Original Image File Does Not Exist.")))
         end;
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageIOUtil.read" (Obj.repr ((Obj.magic originalImageFile))))))) in ();
         if ((Obj.magic !bufferedImage) == (Obj.magic 0)) then begin
-            raise (Failure ("Unable to find ImageReader for this file."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to find ImageReader for this file.")))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let hashMap : java_hash_map ref = ref (((self#getImageBufferPropertyHashMap ((Obj.magic !bufferedImage))) :> java_hash_map)) in ();
@@ -65,7 +65,7 @@ class mediaUtil () =
         let newBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageUtil))#createBufferedImageForSave ((Obj.magic !bufferedImage), newWidth, newHeight)))) in ();
         let isWritten : bool ref = ref ((Obj.magic (java_call_static "ImageIOUtil.write" (Obj.repr ((Obj.magic (Obj.magic !newBufferedImage)), ((Obj.magic mediaData)#getName ()), (Obj.magic !imageFile)))))) in ();
         if (not !isWritten) then begin
-            raise (Failure ("Unable to write."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to write.")))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();

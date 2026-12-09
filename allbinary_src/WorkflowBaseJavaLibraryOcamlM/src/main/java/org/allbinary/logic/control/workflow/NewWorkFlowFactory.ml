@@ -99,7 +99,7 @@ class newWorkFlowFactory () =
                 let anyType : Obj.t ref = ref ((Obj.repr ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), className, (Obj.magic 0), (Obj.magic 0))))) in ();
                 raise (Java_return (Obj.repr ((Obj.magic (new WorkFlowWrapper.workFlowWrapper ((Obj.repr (!anyType))))))))
             end else begin
-                raise (Failure ("No WorkFlow ClassName"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No WorkFlow ClassName")))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin

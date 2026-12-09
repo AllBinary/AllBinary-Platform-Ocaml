@@ -126,7 +126,7 @@ class openGLImageCache () =
         (try
             begin (* synchronized *)
                 if (list#contains ((Obj.magic image))) then begin
-                    raise (Failure ("RuntimeException"))
+                    raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
                 end;
                 ignore (list#add ((Obj.magic image)))
             end;

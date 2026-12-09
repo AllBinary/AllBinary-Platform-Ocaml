@@ -45,7 +45,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         begin
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
         if (!hashMap == (Obj.magic 0)) then begin
-            raise (Failure ("No Request Params Found"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Request Params Found")))
         end;
         id <- (Obj.magic ((!hashMap)#get ((Obj.magic basicItemData)#iD)))
         end [@@warning "-7"]
@@ -61,7 +61,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         if ((self#itemInterface) == (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
-        let downloadable : int ref = ref ((int_of_string (((self#itemInterface)#getDownloads ())))) in ();
+        let downloadable : int ref = ref ((Allbinary_java_exception.java_parse_int (((self#itemInterface)#getDownloads ())))) in ();
         if (!downloadable <> 0) then begin
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();
             (self#set_downloadableItemVector) (Obj.magic (((!downloadItemsEntity)#getForItem_j1 (((self#itemInterface)#getId ())))))

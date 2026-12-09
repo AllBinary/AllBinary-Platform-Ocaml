@@ -117,7 +117,7 @@ class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFr
 
     method getDataDocument : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ((Obj.magic commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((Obj.magic commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 

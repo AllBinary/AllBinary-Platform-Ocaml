@@ -28,12 +28,12 @@ class exceptionUtil () =
 
     method getStackTrace ((_e : exn)) : string =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
     initializer
       begin
-        pRETEND_EXCEPTION <- (Failure ("Not Really An Exception"));
+        pRETEND_EXCEPTION <- (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Really An Exception")));
         ();
         ()
       end

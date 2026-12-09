@@ -139,11 +139,11 @@ class colorAtActionScriptConditionJPanel ((colorAtActionScriptConditionInterface
         ignore ((!colorRangeInterface)#setMaxBlue ((java_int_value (Obj.repr (((self#getMaxBlueJTextField ())#getText ()))))));
         let xString : string ref = ref (((self#getColorAtXJTextField ())#getText ())) in ();
         if ((not ((StringValidationUtil.getInstance ())#isEmpty (!xString))) && ((StringValidationUtil.getInstance ())#isNumber (!xString))) then begin
-            (colorAtActionScriptConditionInterface#getPoint ())#set_x ((int_of_string (!xString)))
+            (colorAtActionScriptConditionInterface#getPoint ())#set_x ((Allbinary_java_exception.java_parse_int (!xString)))
         end;
         let yString : string ref = ref (((self#getColorAtYJTextField ())#getText ())) in ();
         if ((not ((StringValidationUtil.getInstance ())#isEmpty (!yString))) && ((StringValidationUtil.getInstance ())#isNumber (!yString))) then begin
-            (colorAtActionScriptConditionInterface#getPoint ())#set_y ((int_of_string (!xString)))
+            (colorAtActionScriptConditionInterface#getPoint ())#set_y ((Allbinary_java_exception.java_parse_int (!xString)))
         end;
         ignore (colorAtActionScriptConditionInterface#log ())
         end [@@warning "-7"]

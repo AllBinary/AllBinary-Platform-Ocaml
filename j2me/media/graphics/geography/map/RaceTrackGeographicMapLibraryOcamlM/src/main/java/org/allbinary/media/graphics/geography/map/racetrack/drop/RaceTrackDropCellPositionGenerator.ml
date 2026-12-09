@@ -130,7 +130,7 @@ class raceTrackDropCellPositionGenerator () =
 
     method drop : 'any1. 'any1 * int -> unit = fun (_allBinaryLayerManager, (_index : int)) ->
         begin
-        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)))
         end [@@warning "-7-20"]
 
     initializer

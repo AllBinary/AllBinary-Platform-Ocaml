@@ -179,7 +179,7 @@ class playerComposite (player_arg, (repeatTime : int)) =
 
     method getControls : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 

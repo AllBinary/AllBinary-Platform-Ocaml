@@ -57,7 +57,7 @@ class featuredAnimationInterfaceFactoryInterfaceFactory () =
                 end
             end
         done;
-        raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("No rectangle available for current feature selection or Resource: "))#append (resource))))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("No rectangle available for current feature selection or Resource: "))#append (resource)))))))
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
     
@@ -121,7 +121,7 @@ class featuredAnimationInterfaceFactoryInterfaceFactory () =
                     ignore ((!stringBuffer)#append (!rESOURCES_LABEL))
                 end
             done;
-            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end else begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             for index = 0 to !size - 1 do
@@ -131,7 +131,7 @@ class featuredAnimationInterfaceFactoryInterfaceFactory () =
             done;
             let result : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
-            raise (Failure ((java_string_of (Obj.repr (((((!stringBuffer)#append ("No feature resource type available for Resource: "))#append (resource))#append (" Resource Factories Available: "))#append (!result))))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((((!stringBuffer)#append ("No feature resource type available for Resource: "))#append (resource))#append (" Resource Factories Available: "))#append (!result)))))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]

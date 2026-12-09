@@ -136,11 +136,11 @@ let jinit_timeIntervalActionScriptCondition_1 (jself : Obj.t) (node) : unit =
                     let interval : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
                     (self#setTimeDelayHelper ((new TimeDelayHelper.timeDelayHelper ((int_of_string (Stdlib.String.trim (!interval)))))))
                 end else begin
-                    raise (Failure ("Time Interval Action Script Condition Unknown Node"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Time Interval Action Script Condition Unknown Node")))
                 end
             done
         end else begin
-            raise (Failure ("Time Interval Action Script Condition Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Time Interval Action Script Condition Node Null")))
         end;
         (self#init ());
   ignore self [@@warning "-26-27-32"]

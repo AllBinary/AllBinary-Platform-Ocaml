@@ -62,7 +62,7 @@ class numberTextFieldItemValidator (textFieldItem_arg, (maxChars_arg : int), (mi
         let textLength : int ref = ref ((String.length (!string))) in ();
         if ((!textLength > 0) && (!textLength < maxChars)) then begin
             (try
-                ignore (int_of_string (((Obj.magic textFieldItem)#getString ())))
+                ignore (Allbinary_java_exception.java_parse_int (((Obj.magic textFieldItem)#getString ())))
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 result := (BooleanFactory.getInstance ())#fALSE
             end)
@@ -88,7 +88,7 @@ class numberTextFieldItemValidator (textFieldItem_arg, (maxChars_arg : int), (mi
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         if ((!textLength > 0) && (!textLength < maxChars)) then begin
             (try
-                let number : int ref = ref (((!smallIntegerSingletonFactory)#createInstance ((int_of_string (((Obj.magic textFieldItem)#getString ())))))) in ();
+                let number : int ref = ref (((!smallIntegerSingletonFactory)#createInstance ((Allbinary_java_exception.java_parse_int (((Obj.magic textFieldItem)#getString ())))))) in ();
                 if ((!number) > min) then begin
                     ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
                     ignore ((!list)#add ((java_string_of (Obj.repr (((!stringMaker)#append (!name))#append (" is to small"))))))

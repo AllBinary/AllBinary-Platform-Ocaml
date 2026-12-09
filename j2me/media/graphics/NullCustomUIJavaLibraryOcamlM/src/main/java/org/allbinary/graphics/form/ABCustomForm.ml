@@ -84,7 +84,7 @@ class aBCustomForm ((_title : string), _items, (_backgroundBasicColor : BasicCol
 
     method getWidth () : int =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 

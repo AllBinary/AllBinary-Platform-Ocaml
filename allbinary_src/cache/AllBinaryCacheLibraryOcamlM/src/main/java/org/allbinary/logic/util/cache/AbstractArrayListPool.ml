@@ -37,13 +37,13 @@ class abstractArrayListPool ((cacheableInterfaceFactoryInterface_arg : Cacheable
 
     method clear () : unit =
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end
     
 
     method remove : 'any1 'return. 'any1 -> 'return = fun (_key) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end
     
 

@@ -62,7 +62,7 @@ class basicTextEmailTag () =
             ignore ((!propertiesHashMap)#put ("Subject", subject));
             ignore ((!propertiesHashMap)#put ("Body", body));
             let anyType : Obj.t ref = ref ((Obj.repr ((new BasicTextEmailHelperFactory.basicTextEmailHelperFactory ())#getInstance (!propertiesHashMap, (self#pageContext))))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             ignore ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0)));
             "Email Sent"
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

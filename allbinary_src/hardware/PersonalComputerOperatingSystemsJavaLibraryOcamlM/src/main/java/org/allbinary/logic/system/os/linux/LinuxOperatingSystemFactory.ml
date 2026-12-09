@@ -51,7 +51,7 @@ class linuxOperatingSystemFactory () =
                 if ((!operatingSystems)#isUnknownSpecificOSAllowed ()) then begin
                     operatingSystemInterface := ((new LinuxOS.linuxOS ()) :> GenericOperatingSystem.genericOperatingSystem)
                 end else begin
-                    raise (Failure (("Specific Linux OS Not Supported: " ^ !osName)))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Specific Linux OS Not Supported: " ^ !osName))))
                 end
             end;
             (Obj.magic (!operatingSystemInterface))

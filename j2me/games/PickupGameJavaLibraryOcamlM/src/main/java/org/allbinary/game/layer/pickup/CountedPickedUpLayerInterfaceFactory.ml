@@ -35,7 +35,7 @@ class countedPickedUpLayerInterfaceFactory ((pickeUpLayerType : PickedUpLayerTyp
 
     method getNextInstance : 'any1 'return. 'any1 * int * int * int -> 'return = fun (_hashtable, (_x : int), (_y : int), (_z : int)) ->
         begin
-        raise (Failure ((CommonStrings.getInstance ())#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)))
         end [@@warning "-7-20"]
     
 

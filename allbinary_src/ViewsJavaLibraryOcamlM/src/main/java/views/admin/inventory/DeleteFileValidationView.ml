@@ -42,7 +42,7 @@ class deleteFileValidationView ((transformInfoInterface_arg : TransformInfoInter
         begin
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
         if (!hashMap == (Obj.magic 0)) then begin
-            raise (Failure ("No Request Params Found"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Request Params Found")))
         end;
         id <- (Obj.magic ((!hashMap)#get ((Obj.magic basicItemData)#iD)))
         end [@@warning "-7"]

@@ -59,7 +59,7 @@ class setLicenseInitInfo ((options : string array)) =
         begin
         (try
             if ((Obj.magic licenceServerVector) == (Obj.magic 0)) then begin
-                raise (Failure ("null BasicArrayList Passed - Just Make Empty if you want"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("null BasicArrayList Passed - Just Make Empty if you want")))
             end;
             let licenseInitInfo : Obj.t ref = ref ((Obj.repr (self#getLicenseInitInfo ()))) in ();
             (print_endline (java_string_of (Obj.repr ("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php"))));
@@ -74,7 +74,7 @@ class setLicenseInitInfo ((options : string array)) =
             ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#read ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_string (java_string_of (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))));
-            ignore (prerr_endline (Printexc.to_string e))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string e))
         end)
         end [@@warning "-20"]
 

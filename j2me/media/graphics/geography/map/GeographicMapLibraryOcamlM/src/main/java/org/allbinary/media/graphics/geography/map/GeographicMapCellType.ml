@@ -63,7 +63,7 @@ class geographicMapCellType ((type__arg : int), (reset : int)) =
                 (Obj.magic !geographicMapCellTypeArray).(type__arg) <- (Obj.magic self)
             end else begin
                 if (reset <> (- 1)) then begin
-                    raise (Failure ("RuntimeException"))
+                    raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
                 end
             end
         end

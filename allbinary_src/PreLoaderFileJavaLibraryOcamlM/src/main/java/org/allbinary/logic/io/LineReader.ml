@@ -73,7 +73,7 @@ class lineReader ((fileName_arg : string)) =
         (try
             let nextIndex : int ref = ref ((java_string_index_of_from string (Obj.repr ((CommonSeps.getInstance ())#nEW_LINE)) (index))) in ();
             if (!nextIndex = (- 1)) then begin
-                raise (Failure ("next() should have been called first"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("next() should have been called first")))
             end;
             let temp : string ref = ref ((String.sub string (index) ((!nextIndex) - (index)))) in ();
             index <- (!nextIndex + 1);

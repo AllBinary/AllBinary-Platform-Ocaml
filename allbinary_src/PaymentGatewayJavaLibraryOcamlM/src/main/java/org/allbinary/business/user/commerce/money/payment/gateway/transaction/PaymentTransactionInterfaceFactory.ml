@@ -50,7 +50,7 @@ class paymentTransactionInterfaceFactory () =
                 let paymentTransactionInterface : PaymentTransactionInterface.paymentTransactionInterface ref = ref ((((!paymentTransactionInterfaceFactoryInterface)#getInstance ((Obj.magic orderReview))) :> PaymentTransactionInterface.paymentTransactionInterface)) in ();
                 raise (Java_return (Obj.repr (!paymentTransactionInterface)))
             end;
-            raise (Failure ((("Failed to create PaymentTransactionInterface: " ^ "GatewayName is: ") ^ !gatewayName)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((("Failed to create PaymentTransactionInterface: " ^ "GatewayName is: ") ^ !gatewayName))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();

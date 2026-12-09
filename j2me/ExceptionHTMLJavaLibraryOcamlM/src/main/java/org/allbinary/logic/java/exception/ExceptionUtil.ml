@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import jsinterop.annotations.JsType *)
 
-let pRETEND_EXCEPTION : exn = (Failure ("Not Really An Exception"))
+let pRETEND_EXCEPTION : exn = (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Really An Exception")))
 let get_pRETEND_EXCEPTION () = pRETEND_EXCEPTION
 let () = java_register_static "ExceptionUtil.get_pRETEND_EXCEPTION" (fun _ -> Obj.repr (get_pRETEND_EXCEPTION ()))
 class exceptionUtil () =
@@ -32,7 +32,7 @@ class exceptionUtil () =
 
     method getStackTrace ((e : exn)) : string =
         begin
-        ignore (prerr_endline (Printexc.to_string e));
+        ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
         nONE
         end
 

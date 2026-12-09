@@ -89,12 +89,12 @@ class directory () =
         let existingDirectoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (existingDirectory)))) in ();
         if ((Obj.magic (!existingDirectoryFile))#isDirectory ()) then begin
             if ((Array.length ((Obj.magic (!existingDirectoryFile))#list ())) > 0) then begin
-                raise (Failure ((("Did not remove category: " ^ existingDirectory) ^ " because files exist")))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((("Did not remove category: " ^ existingDirectory) ^ " because files exist"))))
             end else if ((Obj.magic (!existingDirectoryFile))#delete ()) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Successfully Removed: " ^ existingDirectory), "Directory", "remove"))))
             end
         end else begin
-            raise (Failure (("Category Directory Is Missing:" ^ existingDirectory)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Category Directory Is Missing:" ^ existingDirectory))))
         end
         end
 
@@ -103,12 +103,12 @@ class directory () =
         let existingDirectoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (existingDirectory)))) in ();
         if ((Obj.magic (!existingDirectoryFile))#isDirectory ()) then begin
             if ((Array.length ((Obj.magic (!existingDirectoryFile))#list ())) > 0) then begin
-                raise (Failure ((("Did not remove category: " ^ existingDirectory) ^ " because files exist")))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((("Did not remove category: " ^ existingDirectory) ^ " because files exist"))))
             end else if ((Obj.magic (!existingDirectoryFile))#delete ()) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Successfully Removed: " ^ existingDirectory), "Directory", "remove"))))
             end
         end else begin
-            raise (Failure (("Category Directory Is Missing:" ^ existingDirectory)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Category Directory Is Missing:" ^ existingDirectory))))
         end
         end
     

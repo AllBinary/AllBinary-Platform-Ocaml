@@ -74,7 +74,7 @@ let rec getNode : 'any2 'return. string * 'any2 -> 'return = fun ((nodeName : st
         if ((Obj.magic !node) != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr ((Obj.magic !node))))
         end else begin
-            raise (Failure ((nodeName ^ " Node Not Found in search")))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((nodeName ^ " Node Not Found in search"))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
@@ -92,7 +92,7 @@ and getAllNodes : 'any2 'return. string * 'any2 -> 'return = fun ((nodeName : st
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((getAllNodesNoThrow (nodeName, (Obj.magic nodeList))) :> BasicArrayList.basicArrayList)) in ();
         if (!vector == (Obj.magic 0)) then begin
-            raise (Failure ((nodeName ^ " Node Not Found in search")))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((nodeName ^ " Node Not Found in search"))))
         end else begin
             raise (Java_return (Obj.repr (!vector)))
         end

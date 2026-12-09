@@ -129,7 +129,7 @@ let rec createNull : 'return. unit -> 'return = fun () ->
             (Obj.magic ((new nullGameCanvas ((AllBinaryGameLayerManager.getNullInstance ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ())))#put ((CommonStrings.getInstance ())#eXCEPTION, "NullGameCanvas", (CommonStrings.getInstance ())#gET_INSTANCE, e));
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end)
         end
 

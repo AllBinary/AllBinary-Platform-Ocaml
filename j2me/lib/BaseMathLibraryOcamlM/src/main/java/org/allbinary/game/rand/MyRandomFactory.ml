@@ -171,7 +171,7 @@ and main ((_args : string array)) : unit =
                 end
             done;
             if (not !found) then begin
-                raise (Failure ("RuntimeException"))
+                raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
             end
         done
         end

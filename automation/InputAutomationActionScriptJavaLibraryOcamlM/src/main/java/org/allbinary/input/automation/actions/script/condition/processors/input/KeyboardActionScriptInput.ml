@@ -289,12 +289,12 @@ let jinit_keyboardActionScriptInput_1 (jself : Obj.t) (node) : unit =
                     let value : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
                     (self#setRelease ((Stdlib.String.lowercase_ascii (!value) = "true")))
                 end else begin
-                    raise (Failure ("Action Script Input Unknown Node"))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Input Unknown Node")))
                 end
             done;
             (self#setKeyArray ((Obj.magic ((!vector)#toArrayType ((Array.make (((!vector)#size ())) (Obj.magic 0)))))))
         end else begin
-            raise (Failure ("Action Script Input Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Input Node Null")))
         end;
         ignore (self#setAllowsChildren (false));
         if ((not (self#isPress ())) && (not (self#isRelease ()))) then begin

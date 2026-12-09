@@ -88,7 +88,7 @@ class imageCaptionIndexedAnimationFactory (captionImage_arg, spriteMovieImage_ar
         let movieIndexedAnimationInterface : IndexedAnimation.indexedAnimation ref = ref (((new SpriteIndexedAnimation.spriteIndexedAnimation ((Obj.magic !sprite), (Obj.magic spriteMovieImage), (BasicColorUtil.getInstance ())#zERO_ARRAY, (animationBehaviorFactory#getOrCreateInstance ()))) :> IndexedAnimation.indexedAnimation)) in ();
         let player : Obj.t ref = ref ((Obj.repr (soundInterface#getPlayerP ()))) in ();
         if ((Obj.magic !player) == (Obj.magic 0)) then begin
-            raise (Failure ("Sound Was not Initialized"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Sound Was not Initialized")))
         end;
         (Obj.magic ((new CaptionIndexedAnimation.captionIndexedAnimation (!animationInterface, !movieIndexedAnimationInterface, (Obj.magic !player), captionDx, captionDy, dx, dy, time, (animationBehaviorFactory#getOrCreateInstance ())))))
         end

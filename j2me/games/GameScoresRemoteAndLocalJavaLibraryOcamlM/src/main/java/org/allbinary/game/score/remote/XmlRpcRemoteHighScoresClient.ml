@@ -71,10 +71,10 @@ class xmlRpcRemoteHighScoresClient ((clientInfo_arg : AbeClientInformationInterf
             (Obj.repr (!result))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ((tRYING_OTHER_SERVERS ^ java_string_of (Obj.repr (((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))))), (Obj.magic self), (self#commonStrings)#gET, e));
-            if (not ((Printexc.to_string e)#startsWith (hOST_NOT_RESOLVED))) then begin
+            if (not ((Allbinary_java_exception.java_exception_message e)#startsWith (hOST_NOT_RESOLVED))) then begin
                 raise (Java_return (Obj.repr ((self#tryAnother (anyType)))))
             end else begin
-                raise (Failure (hOST_NOT_RESOLVED_MSG))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (hOST_NOT_RESOLVED_MSG)))
             end
         end)
         end

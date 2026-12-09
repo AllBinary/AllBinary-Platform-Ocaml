@@ -100,7 +100,7 @@ class authenticationTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationRequestHelperFactory.authenticationRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             (!result)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -114,7 +114,7 @@ class authenticationTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationRequestHelperFactory.authenticationRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             (!result)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -128,7 +128,7 @@ class authenticationTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let resultInteger : int ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             (!resultInteger)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -142,7 +142,7 @@ class authenticationTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             (!resultBoolean)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -157,7 +157,7 @@ class authenticationTag () =
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationRequestHelperFactory.authenticationRequestHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
             let methodParams : string array ref = ref ([| (java_get_class (Obj.repr userName)); (java_get_class (Obj.repr password)); (java_get_class (Obj.repr roles)) |]) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let methodArgs : Obj.t array ref = ref ([| userName; password; roles |]) in ();
             let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, !methodArgs)))) in ();
             (!resultBoolean)
@@ -172,7 +172,7 @@ class authenticationTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -186,7 +186,7 @@ class authenticationTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             !result
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -201,7 +201,7 @@ class authenticationTag () =
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
             let methodParams : string array ref = ref ([| (java_get_class (Obj.repr roles)) |]) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let methodArgs : Obj.t array ref = ref ([| roles |]) in ();
             let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, !methodArgs)))) in ();
             (!resultBoolean)
@@ -217,7 +217,7 @@ class authenticationTag () =
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
             let methodParams : string array ref = ref ([| (java_get_class (Obj.repr userName)); (java_get_class (Obj.repr password)) |]) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let methodArgs : Obj.t array ref = ref ([| userName; password |]) in ();
             let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, !methodArgs)))) in ();
             (!resultBoolean)
@@ -232,7 +232,7 @@ class authenticationTag () =
         (try
             let anyType : Obj.t ref = ref ((Obj.repr ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance (propertiesHashMap, (self#pageContext))))) in ();
             let addressHelperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
-            let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+            let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
             let resultBoolean : bool ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
             (!resultBoolean)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

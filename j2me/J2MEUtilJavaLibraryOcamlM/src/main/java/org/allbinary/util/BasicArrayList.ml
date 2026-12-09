@@ -37,7 +37,7 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
             ignore ((!stringBuffer)#appendint (index));
             ignore ((!stringBuffer)#append (sIZE));
             ignore ((!stringBuffer)#appendint (currentIndex));
-            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+            raise (Allbinary_java_exception.java_exception "IndexOutOfBoundsException" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end;
         (self#ensureCapacity ((currentIndex + 1)));
         ignore (Array.blit (objectArray) (index) (objectArray) ((index + 1)) ((currentIndex - index)));
@@ -63,7 +63,7 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
             ignore ((!stringBuffer)#appendint (index));
             ignore ((!stringBuffer)#append (sIZE));
             ignore ((!stringBuffer)#appendint (currentIndex));
-            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+            raise (Allbinary_java_exception.java_exception "IndexOutOfBoundsException" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end;
         let oldValue : Obj.t ref = ref ((Obj.repr objectArray.(index))) in ();
         let numMoved : int ref = ref (((currentIndex - index) - 1)) in ();
@@ -227,7 +227,7 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
             ignore ((!stringBuffer)#appendint (index));
             ignore ((!stringBuffer)#append (sIZE));
             ignore ((!stringBuffer)#appendint (currentIndex));
-            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+            raise (Allbinary_java_exception.java_exception "IndexOutOfBoundsException" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end;
         (Obj.repr (objectArray.(index)))
         end
@@ -242,7 +242,7 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
             ignore ((!stringBuffer)#appendint (index));
             ignore ((!stringBuffer)#append (sIZE));
             ignore ((!stringBuffer)#appendint (currentIndex));
-            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+            raise (Allbinary_java_exception.java_exception "IndexOutOfBoundsException" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end;
         let oldValue : Obj.t ref = ref ((Obj.repr objectArray.(index))) in ();
         objectArray.(index) <- (Obj.repr (element));

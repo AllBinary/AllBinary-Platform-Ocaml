@@ -66,7 +66,7 @@ class imageCache () =
             end
         done;
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("unable to find key: "))#append (((StringUtil.getInstance ())#toString (key)))))), (Obj.magic self), commonStrings#rUN));
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
     
@@ -105,7 +105,7 @@ class imageCache () =
             let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
             let resourceInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!resourceUtil))#getResourceAsStream ((Obj.magic key))))) in ();
             if ((Obj.magic !resourceInputStream) == (Obj.magic 0)) then begin
-                raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Image resource is not available for key: "))#append (((StringUtil.getInstance ())#toString (key))))))))
+                raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Image resource is not available for key: "))#append (((StringUtil.getInstance ())#toString (key)))))))))
             end;
             (try
                 image := Obj.repr ((self#createImageFromInputStream (key, (Obj.magic !resourceInputStream))))

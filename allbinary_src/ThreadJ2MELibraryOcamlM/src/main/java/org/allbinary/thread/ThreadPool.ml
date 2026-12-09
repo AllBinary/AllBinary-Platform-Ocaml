@@ -88,7 +88,7 @@ class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg
 
     method runAPriorityTask () : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 

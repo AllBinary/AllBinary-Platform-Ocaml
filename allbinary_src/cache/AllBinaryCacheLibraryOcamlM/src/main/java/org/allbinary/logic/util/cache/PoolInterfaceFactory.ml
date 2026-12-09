@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 let getInstance : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 -> 'return = fun (_cacheableInterfaceFactoryInterface, poolType, _cachePolicy) ->
         let poolType = Obj.repr poolType in
         begin
-        raise (Failure (("No Such PoolType: " ^ (java_string_of (Obj.repr (Obj.magic poolType))))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such PoolType: " ^ (java_string_of (Obj.repr (Obj.magic poolType)))))))
         end [@@warning "-20"]
 
 let () = java_register_static "PoolInterfaceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

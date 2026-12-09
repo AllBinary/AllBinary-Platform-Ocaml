@@ -200,7 +200,7 @@ let jinit_colorAtActionScriptCondition_1 (jself : Obj.t) (node) : unit =
                 end
             done
         end else begin
-            raise (Failure ("Color At Action Script Condition Node Null"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Color At Action Script Condition Node Null")))
         end;
         (self#init ());
   ignore self [@@warning "-26-27-32"]

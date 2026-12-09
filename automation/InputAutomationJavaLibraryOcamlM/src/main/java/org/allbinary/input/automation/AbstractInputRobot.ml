@@ -72,12 +72,12 @@ class abstractInputRobot (helpSet_arg) =
 
     method mouseMove ((_x : int), (_y : int)) : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
 
     method mouseMove_j2 ((_x : int), (_y : int)) : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 

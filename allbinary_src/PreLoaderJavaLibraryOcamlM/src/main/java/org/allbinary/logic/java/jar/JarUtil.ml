@@ -61,7 +61,7 @@ class jarUtil ((jarURL_arg : java_uri)) =
             done with Java_break -> ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | ex -> begin
             (print_endline (java_string_of (Obj.repr (ex))));
-            ignore (prerr_endline (Printexc.to_string ex))
+            ignore (prerr_endline (Allbinary_java_exception.java_exception_string ex))
         end)
         end
 

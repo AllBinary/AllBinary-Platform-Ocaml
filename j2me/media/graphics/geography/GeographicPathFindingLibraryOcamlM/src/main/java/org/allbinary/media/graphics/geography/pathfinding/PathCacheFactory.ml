@@ -61,7 +61,7 @@ class pathCacheFactory () =
         begin
         ignore ((Obj.magic hashtable)#clear ());
         if (((Obj.magic hashtable)#size ()) > 0) then begin
-            raise (Failure ("Did not clear"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Did not clear")))
         end
         end
     

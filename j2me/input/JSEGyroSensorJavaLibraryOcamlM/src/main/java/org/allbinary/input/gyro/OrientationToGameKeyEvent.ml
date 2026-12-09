@@ -64,7 +64,7 @@ class orientationToGameKeyEvent () =
         if ((Features.getInstance ())#isFeature ((SensorFeatureFactory.getInstance ())#nO_ORIENTATION)) then begin
             allBinaryGyroSensor <- Obj.repr ((new NoGyroSensor.noGyroSensor ()))
         end else begin
-            raise (Failure ("Not Such Feature"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Such Feature")))
         end
       end
   end [@@warning "-20"]

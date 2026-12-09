@@ -47,7 +47,7 @@ class inputAutomationRobotBundleActivator () =
 
     method init () : unit =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
     
 
@@ -66,7 +66,7 @@ class inputAutomationRobotBundleActivator () =
         if ((Obj.magic !serviceReference) != (Obj.magic 0)) then begin
             let inputAutomationRobotChangeListener : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic context)#getService ((Obj.magic !serviceReference)))))) in ();
             if ((Obj.magic !inputAutomationRobotChangeListener) == (Obj.magic 0)) then begin
-                raise (Failure ("No Service For ServiceReference"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Service For ServiceReference")))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !inputAutomationRobotChangeListener))))
         end else begin

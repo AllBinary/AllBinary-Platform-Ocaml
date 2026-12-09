@@ -72,7 +72,7 @@ class pathFindingNode ((parent_arg : Obj.t), (geographicMapCellPosition_arg : Ge
         parent <- (Obj.repr (parent_arg));
         (self#setGeographicMapCellPositionP (geographicMapCellPosition_arg));
         if ((Obj.repr geographicMapCellPosition) == (Obj.repr (SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()))) then begin
-            raise (Failure ("No GeographicMapCellPosition"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No GeographicMapCellPosition")))
         end
       end
   end

@@ -31,7 +31,7 @@ class tagHelperFactory () =
 
     method getInstance : 'any2. java_hash_map * 'any2 -> Obj.t = fun ((_hashMap : java_hash_map), _pageContext) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

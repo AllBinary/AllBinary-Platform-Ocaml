@@ -117,7 +117,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
             if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
                 (self#initActions ((Obj.magic !nodeList)))
             end else begin
-                raise (Failure (((GenericProfileActionData.get_nAME ()) ^ " Name Node Node Children")))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (((GenericProfileActionData.get_nAME ()) ^ " Name Node Node Children"))))
             end
         done;
         ignore ((Obj.magic logUtil)#putF ((("Loaded: " ^ java_string_of (Obj.repr (((self#getHashMap ())#size ())))) ^ " Configuration Profile Action(s)"), (Obj.magic self), "Contructor"));
@@ -135,7 +135,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
                 ignore ((self#getHashMap ())#put (((!genericConfigurationProfileAction)#getName ()), !genericConfigurationProfileAction));
                 ignore ((self#getDefaultListModelHelper ())#add (((!genericConfigurationProfileAction)#getName ())))
             end else begin
-                raise (Failure (((GenericProfileActionData.get_nAME ()) ^ " Node Null")))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (((GenericProfileActionData.get_nAME ()) ^ " Node Null"))))
             end
         done
         end [@@warning "-20"]

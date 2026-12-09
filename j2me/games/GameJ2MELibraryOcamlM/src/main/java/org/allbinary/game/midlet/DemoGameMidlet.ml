@@ -61,7 +61,7 @@ class demoGameMidlet ((clientInformationFactory : ClientInformationFactory.clien
 
     method createGameCanvasRunnable : 'any1 'return. 'any1 -> 'return = fun (_allBinaryGameLayerManager) ->
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7-20"]
     
 

@@ -48,7 +48,7 @@ class imageRotationUtil () =
             end;
             ignore (imageJ2SERotationUtil#rotateImage ((Obj.magic !originalAwtImage), (Obj.magic !newBufferedImage), totalAngle))
         end else begin
-            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("Not Mutable", (Obj.magic self), "getRotatedImage", (Failure ("Exception"))))))
+            ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ("Not Mutable", (Obj.magic self), "getRotatedImage", (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))))))
         end
         end [@@warning "-20"]
     
@@ -72,7 +72,7 @@ class imageRotationUtil () =
             let bufferedImage : Obj.t ref = ref ((Obj.repr (imageJ2SERotationUtil#createRotatedImage ((Obj.magic !originalAwtImage), (Obj.magic !newBufferedImage), rotationInDegrees)))) in ();
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
-            raise (Failure ("Not Mutable"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Mutable")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

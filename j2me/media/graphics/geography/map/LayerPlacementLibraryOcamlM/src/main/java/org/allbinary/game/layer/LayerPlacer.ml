@@ -97,7 +97,7 @@ class layerPlacer ((layerInterfaceVisitor_arg : LayerInterfaceVisitor.layerInter
             let y : int ref = ref ((- !height)) in ();
             raise (Java_return (Obj.repr (((!pointFactory)#createXY (!x, !y)))))
         end else begin
-            raise (Failure ("PlacementType Not Recognized"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("PlacementType Not Recognized")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

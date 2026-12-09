@@ -43,10 +43,10 @@ class nativeLibraryHelperWrapper ((libraryName_arg : string)) =
         !classes.(0) <- (java_get_class (Obj.repr (self#getLibraryName ())));
         loader <- Obj.repr ((new NativeLibraryClassLoader.nativeLibraryClassLoader ((Obj.magic java_null))));
         let myClass : string ref = ref (((Obj.magic loader)#loadClass ("dynamic.NativeLibraryHelper"))) in ();
-        let constructor : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+        let constructor : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
         anyType <- (Obj.repr (((Obj.magic (!constructor))#newInstance (!params))));
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        let method_ : Obj.t ref = ref ((Obj.repr (failwith "NoSuchMethodException"))) in ();
+        let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
         ignore ((Obj.magic (!method_))#invoke (anyType, (Obj.magic 0)))
         end
     

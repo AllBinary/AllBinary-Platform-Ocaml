@@ -79,7 +79,7 @@ class baseResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)
         let animationInterfaceFactoryInterface = Obj.repr animationInterfaceFactoryInterface in
         begin
         if ((Obj.magic hashtable)#containsKey ((Obj.magic resource))) then begin
-            raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Resource Already Created: "))#append (resource))))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Resource Already Created: "))#append (resource)))))))
         end;
         ignore ((Obj.magic hashtable)#put (resource, (Obj.magic animationInterfaceFactoryInterface)))
         end [@@warning "-20"]

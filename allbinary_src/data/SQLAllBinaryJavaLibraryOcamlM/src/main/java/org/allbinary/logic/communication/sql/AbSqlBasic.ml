@@ -168,7 +168,7 @@ class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
                 end
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
-                    ignore ((Obj.magic logUtil)#put ((sQL_CONNECTION_RETRY ^ (Printexc.to_string se)), (Obj.magic self), mETHOD_CREATE_CONNECTION, e))
+                    ignore ((Obj.magic logUtil)#put ((sQL_CONNECTION_RETRY ^ (Allbinary_java_exception.java_exception_message se)), (Obj.magic self), mETHOD_CREATE_CONNECTION, e))
                 end
             end)
         end)

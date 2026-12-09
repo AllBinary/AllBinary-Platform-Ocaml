@@ -62,7 +62,7 @@ class basicAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameI
 
     method processAI : 'any1. 'any1 -> unit = fun (_allBinaryLayerManager) ->
         begin
-        raise (Failure (commonStrings#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (commonStrings#nOT_IMPLEMENTED)))
         end [@@warning "-7-20"]
     
 

@@ -94,11 +94,11 @@ class abeClassLoader (parent, (key_arg : string)) =
                 end);
                 let classBytes : int array ref = ref ((self#loadClassBytesFromFile (name))) in ();
                 if (!classBytes == (Obj.magic 0)) then begin
-                    raise (Failure (((("My Bytes not loaded for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes")))
+                    raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Bytes not loaded for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
                 myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
                 if (!myClass == (Obj.magic 0)) then begin
-                    raise (Failure (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes")))
+                    raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
                 ignore ((Obj.magic !classes)#put (name, !myClass))
             end else begin
@@ -135,11 +135,11 @@ class abeClassLoader (parent, (key_arg : string)) =
                 end);
                 let classBytes : int array ref = ref ((self#loadClassBytesFromFile (name))) in ();
                 if (!classBytes == (Obj.magic 0)) then begin
-                    raise (Failure (((("My Bytes not loaded for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes")))
+                    raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Bytes not loaded for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
                 myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
                 if (!myClass == (Obj.magic 0)) then begin
-                    raise (Failure (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes")))
+                    raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
                 ignore ((Obj.magic !classes)#put (name, !myClass))
             end else begin
@@ -200,11 +200,11 @@ class abeClassLoader (parent, (key_arg : string)) =
                 loadedWith := "loadClassBytes";
                 let classBytes : int array ref = ref ((self#loadClassBytesFromFile (name))) in ();
                 if (!classBytes == (Obj.magic 0)) then begin
-                    raise (Failure (("Bytes not loaded for: " ^ name)))
+                    raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (("Bytes not loaded for: " ^ name))))
                 end;
                 myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
                 if (!myClass == (Obj.magic 0)) then begin
-                    raise (Failure (("Class Not Defineable for: " ^ name)))
+                    raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (("Class Not Defineable for: " ^ name))))
                 end;
                 ignore ((Obj.magic !classes)#put (name, !myClass))
             end else begin

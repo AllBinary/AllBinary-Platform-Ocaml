@@ -64,10 +64,10 @@ class rootContextView ((transformInfoInterface_arg : TransformInfoInterface.tran
             let objectConfig : Obj.t ref = ref ((Obj.repr (NoTemplateTransformInfoObjectConfig.new_noTemplateTransformInfoObjectConfig_2 ((self#getTransformInfoInterface ()), (((self#getTransformInfoInterface ())#getObjectConfigInterface ())#toXmlDoc ()))))) in ();
             let componentsVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!objectConfig))#getTransforms_j0 ()) :> BasicArrayList.basicArrayList)) in ();
             if (((!componentsVector)#size ()) = 0) then begin
-                raise (Failure ("Template View Not Set - No Components"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Template View Not Set - No Components")))
             end;
             if (((!componentsVector)#size ()) > 1) then begin
-                raise (Failure (("To Many Root Template Views: " ^ java_string_of (Obj.repr (((!componentsVector)#size ()))))))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("To Many Root Template Views: " ^ java_string_of (Obj.repr (((!componentsVector)#size ())))))))
             end;
             let transformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((!componentsVector)#get (0))) :> TransformInfo.transformInfo)) in ();
             let viewName : string ref = ref (((!transformInfoInterface)#getName ())) in ();
@@ -75,7 +75,7 @@ class rootContextView ((transformInfoInterface_arg : TransformInfoInterface.tran
                 ignore ((Obj.magic logUtil)#putF (("Root Template With View Name: " ^ !viewName), (Obj.magic self), "getName()"))
             end;
             if ((StringValidationUtil.getInstance ())#isEmpty (!viewName)) then begin
-                raise (Failure ("Template View Not Set - No View Name"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Template View Not Set - No View Name")))
             end;
             !viewName
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

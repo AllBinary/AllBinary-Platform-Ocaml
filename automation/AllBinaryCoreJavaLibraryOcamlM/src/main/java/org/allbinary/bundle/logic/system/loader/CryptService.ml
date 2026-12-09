@@ -69,7 +69,7 @@ class cryptService () =
         begin
         (try
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#iNIT, e));
-            let basicTextJDialog : BasicTextJDialog.basicTextJDialog ref = ref (((new BasicTextJDialog.basicTextJDialog ((Printexc.to_string e))) :> BasicTextJDialog.basicTextJDialog)) in ();
+            let basicTextJDialog : BasicTextJDialog.basicTextJDialog ref = ref (((new BasicTextJDialog.basicTextJDialog ((Allbinary_java_exception.java_exception_message e))) :> BasicTextJDialog.basicTextJDialog)) in ();
             (try
                 let abeLicenseInterface : AbeLicenseInterface.abeLicenseInterface ref = ref ((((AbeLicenseInterfaceFactory.getInstance ())#getLicenseInstance ((Obj.magic abeClientInformation))) :> AbeLicenseInterface.abeLicenseInterface)) in ();
                 if ((Obj.repr !abeLicenseInterface) != (Obj.repr (AbeNoLicense.getInstance ()))) then begin

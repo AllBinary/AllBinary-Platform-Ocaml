@@ -76,7 +76,7 @@ class collidableUnitBehavior ((collidable_arg : bool)) =
             ignore (((Obj.magic (!ownerUnitLayer))#getGameKeyEventList ())#add (((GameKeyEventFactory.getInstance ())#getInstanceForKey ((Obj.magic !ownerUnitLayer), (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())))))));
             raise (Java_return (Obj.repr (false)))
         end;
-        raise (Failure ("Error"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Error")))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     

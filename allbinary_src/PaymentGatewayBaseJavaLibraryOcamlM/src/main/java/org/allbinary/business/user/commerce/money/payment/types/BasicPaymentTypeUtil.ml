@@ -51,7 +51,7 @@ class basicPaymentTypeUtil () =
                 raise (Java_return (Obj.repr ((Obj.magic !paymentType))))
             end
         done;
-        raise (Failure (("Unknown PaymentType: " ^ paymentTypeString)))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Unknown PaymentType: " ^ paymentTypeString))))
         end
         with Java_return value -> Obj.obj value
     

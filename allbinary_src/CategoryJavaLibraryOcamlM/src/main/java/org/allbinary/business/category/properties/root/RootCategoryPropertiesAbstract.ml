@@ -53,48 +53,48 @@ class rootCategoryPropertiesAbstract () =
 
     method setValue ((_value : string)) : unit =
         begin
-        raise (Failure ("No Value Allowed"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Value Allowed")))
         end
     
 
     method setRootFilePath : 'any1. 'any1 -> unit = fun (_value) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     method setRootFilePath_j1_AbPath : 'any1. 'any1 -> unit = fun (_value) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
     method setRootFilePath_j1_String ((_value : string)) : unit =
         begin
-        raise (Failure ("No Value Allowed"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Value Allowed")))
         end
     
 
     method getRootFilePath : 'return. unit -> 'return = fun () ->
         begin
-        raise (Failure ("No Value Allowed"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Value Allowed")))
         end
     
 
     method isRealRoot () : bool =
         begin
-        raise (Failure ("No A Real Root"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No A Real Root")))
         end
     
 
     method isRoot () : bool =
         begin
-        raise (Failure ("Root but not implemented"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Root but not implemented")))
         end
     
 
     method getWebAppPath : 'any1. 'any1 -> string = fun (_categoryHierarchyInterface) ->
         begin
-        raise (Failure ("Not Root"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Root")))
         end [@@warning "-20"]
     
 

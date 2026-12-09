@@ -82,7 +82,7 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleStaticPage", e))
             end;
-            raise (Failure ("Failed retrieve Single Product Page Static"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Failed retrieve Single Product Page Static")))
         end)
         end
         with Java_return value -> Obj.obj value
@@ -97,7 +97,7 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleDynamicPage", e))
             end;
-            raise (Failure ("Failed retrieve Single Product Page Dynamically"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Failed retrieve Single Product Page Dynamically")))
         end)
         end
     

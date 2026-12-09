@@ -76,7 +76,7 @@ class imageScaleUtil () =
             ignore ((Obj.magic (!canvasSurface))#drawImage ((Obj.magic !originalPlayNImage), 0, 0, ((Obj.magic (!image))#getWidth ()), ((Obj.magic (!image))#getHeight ()), 0, 0, ((Obj.magic (!originalPlayNImage))#width ()), ((Obj.magic (!originalPlayNImage))#height ())));
             raise (Java_return (Obj.repr ((Obj.magic !image))))
         end else begin
-            raise (Failure ("Not Mutable"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Mutable")))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]

@@ -29,7 +29,7 @@ class parentInventoryTagHelper () =
         let parentTag = Obj.repr parentTag in
         begin
         if ((Obj.magic parentTag) == (Obj.magic 0)) then begin
-            raise (Failure ("Must have parent tag."))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Must have parent tag.")))
         end else if (not ((java_instanceof (Obj.repr (Obj.magic parentTag)) "HelperTag"))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Must have at least a "));
@@ -37,7 +37,7 @@ class parentInventoryTagHelper () =
             ignore ((!stringBuffer)#append (" as parent"));
             ignore ((!stringBuffer)#append ("and not: "));
             ignore ((!stringBuffer)#append ((java_get_class (Obj.repr (Obj.magic parentTag)))));
-            raise (Failure ((java_string_of (Obj.repr (!stringBuffer)))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
         end
         end [@@warning "-20"]
 

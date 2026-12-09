@@ -63,7 +63,7 @@ class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaint
         end else if ((Obj.repr (Obj.magic formType)) == (Obj.repr (!formTypeFactory)#nULL_FORM_TYPE)) then begin
             ()
         end else begin
-            raise (Failure ((!formTypeFactory)#uNK))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((!formTypeFactory)#uNK)))
         end
         end [@@warning "-7-20"]
     

@@ -533,19 +533,19 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
 
     method getNextRandom () : int =
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
     method createGameLayerManager : 'return. int -> 'return = fun ((_randomValue : int)) ->
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 
     method createRunnable : 'return. int -> 'return = fun ((_randomLevel : int)) ->
         begin
-        raise (Failure ((self#commonStrings)#nOT_IMPLEMENTED))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((self#commonStrings)#nOT_IMPLEMENTED)))
         end [@@warning "-7"]
     
 

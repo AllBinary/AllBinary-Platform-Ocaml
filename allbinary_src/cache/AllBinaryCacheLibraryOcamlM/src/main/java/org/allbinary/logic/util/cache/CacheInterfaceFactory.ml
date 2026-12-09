@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 let getInstance : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (cacheType, _cachePolicy) ->
         let cacheType = Obj.repr cacheType in
         begin
-        raise (Failure (("No such " ^ (java_string_of (Obj.repr (Obj.magic cacheType))))))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No such " ^ (java_string_of (Obj.repr (Obj.magic cacheType)))))))
         end [@@warning "-20"]
 
 let () = java_register_static "CacheInterfaceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))

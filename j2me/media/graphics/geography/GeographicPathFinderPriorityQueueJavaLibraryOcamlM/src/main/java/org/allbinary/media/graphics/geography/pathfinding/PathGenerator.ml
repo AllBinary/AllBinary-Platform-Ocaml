@@ -43,7 +43,7 @@ class pathGenerator () =
 
     method createList : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 * int -> 'return = fun (_geographicMapInterface, _geographicMapCellHistory, _pathFindingInfo, (_totalPaths : int)) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
     
 
@@ -72,7 +72,7 @@ class pathGenerator () =
 
     method isValid : 'any1 'any2. 'any1 * 'any2 -> bool = fun (_pathList, _geographicMapCellHistory) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer

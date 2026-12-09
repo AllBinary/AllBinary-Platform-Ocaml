@@ -62,7 +62,7 @@ class basicGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeog
                 raise (Java_return (Obj.repr (((Obj.magic geographicMapCellPositionFactory)#getAt (((Obj.magic oldGeographicMapCellPosition)#getColumn ()), (((Obj.magic oldGeographicMapCellPosition)#getRow ()) + 1))))))
             end
             | _ -> begin
-                raise (Failure ("Only Four Directions"))
+                raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Only Four Directions")))
             end);
         failwith "while (true) left without return"
         end

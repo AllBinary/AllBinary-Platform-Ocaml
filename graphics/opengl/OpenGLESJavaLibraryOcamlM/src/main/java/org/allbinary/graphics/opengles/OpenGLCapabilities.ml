@@ -167,7 +167,7 @@ class openGLCapabilities () =
                     if (!startIndex >= 0) then begin
                         glShaderVersionString <- (String.sub glShaderVersionString ((!startIndex + 1)) (String.length glShaderVersionString - ((!startIndex + 1))))
                     end;
-                    shaderVersion <- (int_of_string ((java_string_replace glShaderVersionString (Obj.repr ((CommonSeps.getInstance ())#pERIOD)) (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))))
+                    shaderVersion <- (Allbinary_java_exception.java_parse_int ((java_string_replace glShaderVersionString (Obj.repr ((CommonSeps.getInstance ())#pERIOD)) (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))))
                 end
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();

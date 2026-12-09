@@ -263,7 +263,7 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
                 self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
             end
         end else begin
-            raise (Failure (("Frame Element Not Found but Found: " ^ !name)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Frame Element Not Found but Found: " ^ !name))))
         end;
   ignore self [@@warning "-26-27-32"]
 let jinit_canvasDom_1_CanvasJPanel (jself : Obj.t) (canvasJPanel) : unit =
@@ -318,7 +318,7 @@ let new_canvasDom_1_Node (canvasNode) =
                 self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
             end
         end else begin
-            raise (Failure (("Frame Element Not Found but Found: " ^ !name)))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Frame Element Not Found but Found: " ^ !name))))
         end;
   self [@@warning "-26-27"]
 let new_canvasDom_1_CanvasJPanel (canvasJPanel) =

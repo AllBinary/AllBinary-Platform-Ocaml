@@ -213,7 +213,7 @@ class pathFinder () =
             done;
             if not ((not (openPriorityQueue#isEmpty ()))) then raise Java_break
         done with Java_break -> ());
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     
@@ -294,7 +294,7 @@ class pathFinder () =
             end;
             if not ((not (openPriorityQueue#isEmpty ()))) then raise Java_break
         done with Java_break -> ());
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
     

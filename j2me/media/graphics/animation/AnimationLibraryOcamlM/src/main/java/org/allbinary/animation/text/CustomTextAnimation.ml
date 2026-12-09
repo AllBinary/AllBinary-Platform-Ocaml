@@ -61,7 +61,7 @@ class customTextAnimation ((text : string), (fontSize_arg : int), (animationBeha
     method setScale ((scaleX : float), (scaleY : float)) : unit =
         begin
         if (scaleX <> scaleY) then begin
-            raise (Failure ("RuntimeException"))
+            raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end;
         hasChanged <- true;
         font <- Obj.repr ((Obj.magic (java_call_static "Font.getFont" (Obj.repr ((Obj.magic (java_call_static "Font.get_fACE_SYSTEM" (Obj.repr ()))), (Obj.magic (java_call_static "Font.get_sTYLE_PLAIN" (Obj.repr ()))), (int_of_float ((((float_of_int (fontSize)) *. scaleX)))))))))

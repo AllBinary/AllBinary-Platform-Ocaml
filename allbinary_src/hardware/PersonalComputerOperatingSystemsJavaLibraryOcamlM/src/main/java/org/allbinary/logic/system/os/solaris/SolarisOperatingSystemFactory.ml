@@ -51,7 +51,7 @@ class solarisOperatingSystemFactory () =
                 if ((!operatingSystems)#isUnknownSpecificOSAllowed ()) then begin
                     operatingSystemInterface := ((new SolarisOS.solarisOS ()) :> GenericOperatingSystem.genericOperatingSystem)
                 end else begin
-                    raise (Failure (("Specific Solaris OS Not Supported: " ^ !osName)))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Specific Solaris OS Not Supported: " ^ !osName))))
                 end
             end;
             (Obj.magic (!operatingSystemInterface))

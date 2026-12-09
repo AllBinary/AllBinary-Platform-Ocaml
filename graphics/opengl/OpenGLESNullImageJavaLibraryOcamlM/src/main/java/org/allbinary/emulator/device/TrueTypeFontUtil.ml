@@ -38,19 +38,19 @@ class trueTypeFontUtil () =
 
     method getAsTextureSize ((_textureSize : int)) : int =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getCellSize ((_cellSize : int)) : int =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
     
 
     method getFontBitmap : 'any4 'return. string * int * int * 'any4 -> 'return = fun ((_filename : string), (_fontSize : int), (_cellSize : int), _basicColor) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
@@ -62,13 +62,13 @@ class trueTypeFontUtil () =
 
     method getFontBitmapGL : 'any1 'any4 'return. 'any1 * string * int * 'any4 -> 'return = fun (_gl, (_filename : string), (_cellSize : int), _basicColor) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
     
 
     method getFontWidths ((_filename : string), (_fontSize : int)) : int array =
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7"]
 
     initializer

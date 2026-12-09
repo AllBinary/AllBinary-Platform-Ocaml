@@ -57,7 +57,7 @@ and decode ((value : string)) : int array =
             let byteOfData : string ref = ref ("") in ();
             for index = 0 to !size - 1 do
                 byteOfData := (Obj.magic (!vector)#objectArray.(index));
-                !decode_arg.(index) <- (int_of_string (!byteOfData))
+                !decode_arg.(index) <- (Allbinary_java_exception.java_parse_int (!byteOfData))
             done;
             !decode_arg
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

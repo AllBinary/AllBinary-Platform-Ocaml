@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 let jskip_timeLastModified : bool ref = ref false
 class timeLastModified ((time : string)) =
   object
-    inherit Time.time ((int_of_string (time)))
+    inherit Time.time ((Allbinary_java_exception.java_parse_int (time)))
     
     
 

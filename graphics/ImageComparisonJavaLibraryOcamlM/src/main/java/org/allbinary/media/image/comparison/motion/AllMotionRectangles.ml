@@ -89,7 +89,7 @@ class allMotionRectangles ((imageComparisonResult_arg : ImageComparisonResult.im
         begin
         let isPixelLeftOfTheRectangle : bool ref = ref (false) in ();
         if (((Obj.magic motionRectangle)#getRectangle ())#y > (((Obj.magic pixelDelta)#getPoint ())#getY ())) then begin
-            raise (Failure ("PixelAboveTheRectangle"))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("PixelAboveTheRectangle")))
         end;
         if (((Obj.magic motionRectangle)#getRectangle ())#x > (((Obj.magic pixelDelta)#getPoint ())#getX ())) then begin
             isPixelLeftOfTheRectangle := true

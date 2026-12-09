@@ -78,7 +78,7 @@ class operatingSystemFactory () =
                     end;
                     genericOperatingSystem <- ((SolarisOperatingSystemFactory.getInstance ())#getOperatingSystemInstance ())
                 end else begin
-                    raise (Failure ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OS Not Supported: "))#append (!osName))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OS Not Supported: "))#append (!osName)))))))
                 end;
                 let log : Log.log ref = ref (((Obj.magic (java_call_static "LogFactory.getInstanceF" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("OperatingSystem Info: "))#append (((StringUtil.getInstance ())#toString (genericOperatingSystem)))))), (Obj.magic self), commonStrings#gET_INSTANCE)))) :> Log.log)) in ();
                 (print_endline (java_string_of (Obj.repr ((java_string_of (Obj.repr (!log)))))));

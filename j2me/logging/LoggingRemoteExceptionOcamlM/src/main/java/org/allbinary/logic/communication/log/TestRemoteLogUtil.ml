@@ -33,7 +33,7 @@ class testRemoteLogUtil () =
         ignore ((Globals.getInstance ())#init ((Obj.magic java_null), pATH));
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-        ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, "Test", "TestClass", (Failure ("Pretend Exception"))))
+        ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, "Test", "TestClass", (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Pretend Exception")))))
       end
   end
 let () = java_register_constructor "TestRemoteLogUtil" (fun arguments -> Obj.repr (new testRemoteLogUtil (Obj.obj arguments)))

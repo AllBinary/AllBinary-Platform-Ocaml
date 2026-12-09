@@ -78,7 +78,7 @@ class indexedBasicArrayListCache () =
 
     method addArray ((_cacheableInterfaces : CacheableInterface.cacheableInterface array)) : unit =
         begin
-        raise (Failure ("No Imple"))
+        raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Imple")))
         end [@@warning "-7"]
     
 

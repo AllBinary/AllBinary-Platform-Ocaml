@@ -67,7 +67,7 @@ class openGLESGraphics () =
 
     method setFontDebug : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_font, _fontDebug) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-7-20"]
 
     initializer

@@ -24,7 +24,7 @@ class platformBitmapBaseFactory () =
 
     method createBitmap : 'any1 'return. 'any1 -> 'return = fun (_image) ->
         begin
-        raise (Failure ("RuntimeException"))
+        raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end [@@warning "-20"]
 
     initializer
