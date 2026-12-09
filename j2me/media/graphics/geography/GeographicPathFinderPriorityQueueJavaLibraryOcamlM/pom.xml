@@ -109,6 +109,30 @@
                             <overWriteSnapshots>true</overWriteSnapshots>
                         </configuration>
                     </execution>
+                    <!-- OCaml session 26: the Java pom depends on LogJ2SEJavaLibrary for org.allbinary.util.ABPriorityQueue and
+                         ABHashSet, which LogJ2MEJavaLibraryOcaml does not have. Only those modules are unpacked (as the Go pom copies
+                         only ABPriorityQueue.go, ABHashSet.go ..): a LogJ2SE dependency would put its other Log module versions next
+                         to the LogJ2ME ones. -->
+                    <execution>
+                        <id>unpack-ocaml-abpriorityqueue</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>LogJ2SEJavaLibraryOcaml</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <includes>META-INF/ocaml/ABPriorityQueue.*,META-INF/ocaml/ABHashSet.*</includes>
+                                    <outputDirectory>${project.build.directory}/ocaml-dependencies/LogJ2SEJavaLibraryOcaml-ABPriorityQueue</outputDirectory>
+                                </artifactItem>
+                            </artifactItems>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
 

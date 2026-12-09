@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.AllBinarySensor *)
 (* import org.allbinary.logic.math.Orientation *)
 
+let nULL_ALLBINARY_ORIENTATION_SENSOR_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_ALLBINARY_ORIENTATION_SENSOR : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_ALLBINARY_ORIENTATION_SENSOR_cell with Lazy.Undefined -> java_null)
+let set_nULL_ALLBINARY_ORIENTATION_SENSOR value' = nULL_ALLBINARY_ORIENTATION_SENSOR_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AllBinaryOrientationSensor.get_nULL_ALLBINARY_ORIENTATION_SENSOR" (fun _ -> Obj.repr (get_nULL_ALLBINARY_ORIENTATION_SENSOR ()))
+let () = java_register_static "AllBinaryOrientationSensor.set_nULL_ALLBINARY_ORIENTATION_SENSOR" (fun value' -> set_nULL_ALLBINARY_ORIENTATION_SENSOR value'; Obj.repr ())
 class allBinaryOrientationSensor () =
   object (self)
     inherit AllBinarySensor.allBinarySensor ()
@@ -52,8 +57,6 @@ class allBinaryOrientationSensor () =
   end
 let () = java_register_constructor "AllBinaryOrientationSensor" (fun arguments -> Obj.repr (new allBinaryOrientationSensor (Obj.obj arguments)))
 
-let nULL_ALLBINARY_ORIENTATION_SENSOR = (new allBinaryOrientationSensor ())
-let get_nULL_ALLBINARY_ORIENTATION_SENSOR () = nULL_ALLBINARY_ORIENTATION_SENSOR
-let () = java_register_static "AllBinaryOrientationSensor.get_nULL_ALLBINARY_ORIENTATION_SENSOR" (fun _ -> Obj.repr (get_nULL_ALLBINARY_ORIENTATION_SENSOR ()))
+let () = nULL_ALLBINARY_ORIENTATION_SENSOR_cell := lazy (Obj.repr ((new allBinaryOrientationSensor ())))
 
 

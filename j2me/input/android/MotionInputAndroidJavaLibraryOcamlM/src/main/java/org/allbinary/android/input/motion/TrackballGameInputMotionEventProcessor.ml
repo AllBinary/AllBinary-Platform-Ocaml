@@ -26,6 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
 
+let pROCESSOR_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_pROCESSOR : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !pROCESSOR_cell with Lazy.Undefined -> java_null)
+let set_pROCESSOR value' = pROCESSOR_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "TrackballGameInputMotionEventProcessor.get_pROCESSOR" (fun _ -> Obj.repr (get_pROCESSOR ()))
+let () = java_register_static "TrackballGameInputMotionEventProcessor.set_pROCESSOR" (fun value' -> set_pROCESSOR value'; Obj.repr ())
 class trackballGameInputMotionEventProcessor () =
   object (self)
     inherit MotionEventProcessor.motionEventProcessor ()
@@ -73,16 +78,12 @@ class trackballGameInputMotionEventProcessor () =
   end [@@warning "-20"]
 let () = java_register_constructor "TrackballGameInputMotionEventProcessor" (fun arguments -> Obj.repr (new trackballGameInputMotionEventProcessor (Obj.obj arguments)))
 
-let pROCESSOR = ref ((new trackballGameInputMotionEventProcessor ()))
-let get_pROCESSOR () = !pROCESSOR
-let set_pROCESSOR value' = pROCESSOR := value'
-let () = java_register_static "TrackballGameInputMotionEventProcessor.get_pROCESSOR" (fun _ -> Obj.repr (get_pROCESSOR ()))
-let () = java_register_static "TrackballGameInputMotionEventProcessor.set_pROCESSOR" (fun value' -> set_pROCESSOR (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!pROCESSOR))
+        (Obj.magic ((Obj.magic (get_pROCESSOR ()))))
         end
 let () = java_register_static "TrackballGameInputMotionEventProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = pROCESSOR_cell := lazy (Obj.repr ((new trackballGameInputMotionEventProcessor ())))
 
 

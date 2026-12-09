@@ -38,6 +38,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "TrueTypeFontUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "TrueTypeFontUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class trueTypeFontUtil () =
   object (self)
     inherit TrueTypeFontUtilBase.trueTypeFontUtilBase (2)
@@ -221,14 +226,12 @@ class trueTypeFontUtil () =
   end [@@warning "-20"]
 let () = java_register_constructor "TrueTypeFontUtil" (fun arguments -> Obj.repr (new trueTypeFontUtil (Obj.obj arguments)))
 
-let instance = (new trueTypeFontUtil ())
-let get_instance () = instance
-let () = java_register_static "TrueTypeFontUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "TrueTypeFontUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new trueTypeFontUtil ())))
 
 

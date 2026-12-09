@@ -94,7 +94,37 @@ class mirrorImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
 
     method process () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput ref = ref (((outer_self#getImageProcessorInput ()) :> ImageProcessorInput.imageProcessorInput)) in ();
+                    let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+                    for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
+                        result <- Obj.repr (((MirrorImageUtil.getInstance ())#getImage ((Obj.magic !bufferedImageArray).(index), ((Obj.magic verticleJCheckBox)#isSelected ()), ((Obj.magic horizontalJCheckBox)#isSelected ()))));
+                        let file : java_file ref = ref ((((!imageProcessorInput_arg)#getFiles ()).(index) :> java_file)) in ();
+                        if ((Obj.magic writeOverOriginalJRadioButton)#isSelected ()) then begin
+                            ()
+                        end else if ((Obj.magic renameJRadioButton)#isSelected ()) then begin
+                            let filePath : string ref = ref (((!file)#getAbsolutePath ())) in ();
+                            let extensionIndex : int ref = ref ((java_string_index_of (!filePath) (Obj.repr (imageStrings#pNG_EXTENSION)))) in ();
+                            filePath := (((String.sub (!filePath) (0) ((!extensionIndex) - (0))) ^ "_mirror") ^ imageStrings#pNG_EXTENSION);
+                            ignore ((Obj.magic (!logUtil_arg))#putF (("Renamed File: " ^ !filePath), (Obj.magic self), commonStrings#rUN));
+                            file := (new java_file (Obj.repr (!filePath)))
+                        end;
+                        let isWritten : bool ref = ref ((ImageIO.write ((Obj.magic (Obj.magic result)), imageStrings#pNG, !file))) in ();
+                        ignore ((Obj.magic (!logUtil_arg))#putF (((("File: " ^ java_string_of (Obj.repr (!file))) ^ " Wrote: ") ^ java_string_of (Obj.repr (!isWritten))), (Obj.magic self), commonStrings#rUN));
+                        ignore ((outer_self#getParent ())#repaint ())
+                    done
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 

@@ -30,6 +30,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.microemu.device.swt.SwtImmutableImage *)
 (* import org.microemu.device.swt.SwtMutableImage *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ImageModifierUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "ImageModifierUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class imageModifierUtil () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -215,14 +220,12 @@ class imageModifierUtil () =
   end [@@warning "-20"]
 let () = java_register_constructor "ImageModifierUtil" (fun arguments -> Obj.repr (new imageModifierUtil (Obj.obj arguments)))
 
-let instance = (new imageModifierUtil ())
-let get_instance () = instance
-let () = java_register_static "ImageModifierUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstanceOrCreate : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "ImageModifierUtil.getInstanceOrCreate" (fun arguments -> Obj.repr (getInstanceOrCreate (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new imageModifierUtil ())))
 
 

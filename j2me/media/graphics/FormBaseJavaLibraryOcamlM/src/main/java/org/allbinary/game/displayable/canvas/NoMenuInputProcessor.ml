@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.motion.gesture.observer.MotionGestureEvent *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NoMenuInputProcessor.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "NoMenuInputProcessor.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class noMenuInputProcessor () =
   object
     inherit BasicMenuInputProcessor.basicMenuInputProcessor (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()), (- 1), (Obj.magic (java_call_static "NullCanvas.get_nULL_CANVAS" (Obj.repr ()))))
@@ -53,14 +58,12 @@ class noMenuInputProcessor () =
   end
 let () = java_register_constructor "NoMenuInputProcessor" (fun arguments -> Obj.repr (new noMenuInputProcessor (Obj.obj arguments)))
 
-let sINGLETON = (new noMenuInputProcessor ())
-let get_sINGLETON () = sINGLETON
-let () = java_register_static "NoMenuInputProcessor.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (sINGLETON))
+        (Obj.magic ((Obj.magic (get_sINGLETON ()))))
         end
 let () = java_register_static "NoMenuInputProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new noMenuInputProcessor ())))
 
 

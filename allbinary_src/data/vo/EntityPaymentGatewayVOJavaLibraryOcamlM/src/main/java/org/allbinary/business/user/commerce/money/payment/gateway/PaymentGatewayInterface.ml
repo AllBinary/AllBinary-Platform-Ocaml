@@ -92,9 +92,7 @@ class virtual paymentGatewayInterface =
     method virtual setSpecial9 : string -> unit
     method virtual setLastModified : string -> unit
     method virtual setTimeEntered : string -> unit
-    method virtual toHashMap : bool -> java_hash_map
     method virtual toHashMap_j1 : bool -> java_hash_map
-    method virtual toVector : 'return . bool -> 'return
     method virtual toVector_j1 : 'return . bool -> 'return
   end
 

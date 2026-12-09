@@ -75,9 +75,29 @@
             <!-- AllBinary Platform Version End -->
         </dependency>
 
+        <!-- OCaml session 28: NullCustomUI like the C# pom. RTSGameJavaLibraryOcaml (LayerInterfaceFactoryImageItem inherits
+             ABCustomImageItem -> ABCustomItem) is compiled against NullCustomUI(Pre); one OCaml program has one ABCustomItem module,
+             so MicroEmulatorCustomUI(Pre) here gives "inconsistent assumptions over interface ABCustomItem".
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>MicroEmulatorCustomUIJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        -->
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NullCustomUIJavaLibraryOcaml</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NullCustomUIPreJavaLibraryOcaml</artifactId>
             <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->

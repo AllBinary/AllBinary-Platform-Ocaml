@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PathFindingThreadPool.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "PathFindingThreadPool.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class pathFindingThreadPool ((poolName : string), (numThreads_arg : int), (_priority : int)) =
   object
     inherit ThreadPool.threadPool (poolName, numThreads_arg, (Obj.magic (java_call_static "ThreadPool.get_nORMAL_PRIORITY" (Obj.repr ())))) as super
@@ -56,14 +61,12 @@ class pathFindingThreadPool ((poolName : string), (numThreads_arg : int), (_prio
   end
 let () = java_register_constructor "PathFindingThreadPool" (fun arguments -> Obj.repr (new pathFindingThreadPool (Obj.obj arguments)))
 
-let instance : Obj.t = (Obj.repr (new pathFindingThreadPool ("PathFinding", 1, 1)))
-let get_instance () = Obj.magic instance
-let () = java_register_static "PathFindingThreadPool.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic instance)))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "PathFindingThreadPool.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new pathFindingThreadPool ("PathFinding", 1, 1))))
 
 

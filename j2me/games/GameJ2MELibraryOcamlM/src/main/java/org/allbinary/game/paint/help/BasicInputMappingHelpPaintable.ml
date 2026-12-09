@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.game.input.GameKey *)
 (* import org.allbinary.game.input.GameKeyFactory *)
-(* import org.allbinary.game.input.Input *)
+(* import org.allbinary.game.input.GameInput *)
 (* import org.allbinary.game.input.PlatformInputMappingFactory *)
 (* import org.allbinary.game.input.mapping.GameInputMapping *)
 (* import org.allbinary.game.input.mapping.PersistentInputMapping *)
@@ -68,7 +68,7 @@ class basicInputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapp
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let aND : string ref = ref ("and ") in ();
-        let key : Input.input ref = ref (((Obj.magic 0) :> Input.input)) in ();
+        let key : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
         let size : int ref = ref (((Obj.magic keyList)#size ())) in ();
         for index = 0 to !size - 1 do
             key := (Obj.magic (Obj.magic keyList)#objectArray.(index));

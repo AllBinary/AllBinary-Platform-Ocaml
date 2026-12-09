@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 let getString ((keyCode : int)) : string =
         try
         begin
-        let input : Input.input ref = ref ((((InputFactory.getInstance ())#getInstanceById (keyCode)) :> Input.input)) in ();
+        let input : GameInput.gameInput ref = ref ((((InputFactory.getInstance ())#getInstanceById (keyCode)) :> GameInput.gameInput)) in ();
         if (!input != (Obj.magic 0)) then begin
             raise (Java_return (Obj.repr (((!input)#getName ()))))
         end else begin
@@ -36,7 +36,7 @@ let getString ((keyCode : int)) : string =
 let () = java_register_static "J2MEGameKey.getString" (fun arguments -> Obj.repr (getString (Obj.obj arguments)))
 class j2MEGameKey ((key : int), (keyName : string)) =
   object (self)
-    inherit Input.input (key, keyName) as super
+    inherit GameInput.gameInput (key, keyName) as super
     
     
 

@@ -24,6 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.os.OperatingSystems *)
 (* import org.allbinary.string.CommonStrings *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "HardwareFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "HardwareFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class hardwareFactory () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -65,14 +70,12 @@ class hardwareFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "HardwareFactory" (fun arguments -> Obj.repr (new hardwareFactory (Obj.obj arguments)))
 
-let instance = (new hardwareFactory ())
-let get_instance () = instance
-let () = java_register_static "HardwareFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "HardwareFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new hardwareFactory ())))
 
 

@@ -71,7 +71,7 @@ class unitItemArrayFactory ((resources_arg : BasicGameResources.basicGameResourc
         begin
         let iMAGE_CACHE : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ()))))) in ();
         let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (!iMAGE_CACHE))#getWithKey ((Obj.magic flagResources)#rESOURCE_ICON)))) in ();
-        let item : Obj.t ref = ref ((Obj.repr (new LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem (name, (Obj.magic !image), (Obj.magic (java_call_static "ImageItem.get_lAYOUT_DEFAULT" (Obj.repr ()))), (Obj.magic flagResources)#nAME, basicColor, [| (new RTSLayerTextAnimation.rTSLayerTextAnimation ((RTSGameStrings.getInstance ())#dRAGGABLE, (Obj.magic !image))) |], (Obj.magic layerInterfaceFactoryInterface))))) in ();
+        let item : Obj.t ref = ref ((Obj.repr (new LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem (name, (Obj.magic !image), (Obj.magic (java_call_static "ImageItem.get_lAYOUT_DEFAULT" (Obj.repr ()))), (Obj.magic flagResources)#nAME, basicColor, [| ((new RTSLayerTextAnimation.rTSLayerTextAnimation ((RTSGameStrings.getInstance ())#dRAGGABLE, (Obj.magic !image))) :> Animation.animation) |], (Obj.magic layerInterfaceFactoryInterface))))) in ();
         (Obj.magic ((Obj.magic !item)))
         end [@@warning "-20"]
     

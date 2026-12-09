@@ -30,6 +30,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.system.Memory *)
 
+let nULL_IMAGE_CACHE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_IMAGE_CACHE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_IMAGE_CACHE_cell with Lazy.Undefined -> java_null)
+let set_nULL_IMAGE_CACHE value' = nULL_IMAGE_CACHE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ImageCache.get_nULL_IMAGE_CACHE" (fun _ -> Obj.repr (get_nULL_IMAGE_CACHE ()))
+let () = java_register_static "ImageCache.set_nULL_IMAGE_CACHE" (fun value' -> set_nULL_IMAGE_CACHE value'; Obj.repr ())
 class imageCache () =
   object (self)
     inherit ImageCacheBase.imageCacheBase ()
@@ -161,8 +166,6 @@ class imageCache () =
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCache" (fun arguments -> Obj.repr (new imageCache (Obj.obj arguments)))
 
-let nULL_IMAGE_CACHE = (new imageCache ())
-let get_nULL_IMAGE_CACHE () = nULL_IMAGE_CACHE
-let () = java_register_static "ImageCache.get_nULL_IMAGE_CACHE" (fun _ -> Obj.repr (get_nULL_IMAGE_CACHE ()))
+let () = nULL_IMAGE_CACHE_cell := lazy (Obj.repr ((new imageCache ())))
 
 

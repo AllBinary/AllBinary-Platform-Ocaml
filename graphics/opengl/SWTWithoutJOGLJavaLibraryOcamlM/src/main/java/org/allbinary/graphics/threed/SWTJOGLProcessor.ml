@@ -20,8 +20,13 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Font *)
 (* import javax.microedition.midlet.MIDlet *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "SWTJOGLProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "SWTJOGLProcessor.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class sWTJOGLProcessor () =
-  object
+  object (self)
     val mutable glHolder : Obj.t = Obj.repr 0
     method glHolder : 'r. 'r = Obj.magic glHolder
     method set_glHolder : 'v. 'v -> unit = fun value' -> glHolder <- Obj.repr value'
@@ -142,20 +147,26 @@ class sWTJOGLProcessor () =
 
     initializer
       begin
-        glHolder <- (Obj.repr (Obj.obj (java_new "GLHolder" (Obj.repr ()))));
+        glHolder <- (Obj.repr (object (self)
+        (* late bound GLHolder *)
+        
+
+        method run : 'any1. 'any1 -> unit = fun (_renderer) ->
+            begin
+            ()
+            end
+    end));
         ()
       end
   end [@@warning "-20"]
 let () = java_register_constructor "SWTJOGLProcessor" (fun arguments -> Obj.repr (new sWTJOGLProcessor (Obj.obj arguments)))
 
-let instance = (new sWTJOGLProcessor ())
-let get_instance () = instance
-let () = java_register_static "SWTJOGLProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "SWTJOGLProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new sWTJOGLProcessor ())))
 
 

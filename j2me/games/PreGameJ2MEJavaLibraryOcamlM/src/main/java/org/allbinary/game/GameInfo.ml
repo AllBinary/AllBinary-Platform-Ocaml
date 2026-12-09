@@ -25,6 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonLabels *)
 (* import org.allbinary.util.ABHashtable *)
 
+let nONE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nONE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nONE_cell with Lazy.Undefined -> java_null)
+let set_nONE value' = nONE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameInfo.get_nONE" (fun _ -> Obj.repr (get_nONE ()))
+let () = java_register_static "GameInfo.set_nONE" (fun value' -> set_nONE value'; Obj.repr ())
 let lEVEL_NAME : string = "LEVEL"
 let get_lEVEL_NAME () = lEVEL_NAME
 let () = java_register_static "GameInfo.get_lEVEL_NAME" (fun _ -> Obj.repr (get_lEVEL_NAME ()))
@@ -195,8 +200,6 @@ class gameInfo ((gameType_arg : GameType.gameType), (gameMode_arg : GameMode.gam
   end [@@warning "-20"]
 let () = java_register_constructor "GameInfo" (fun arguments -> Obj.repr (new gameInfo (Obj.obj arguments)))
 
-let nONE = (new gameInfo ((GameTypeFactory.getInstance ())#nONE, (GameMode.get_nONE ()), (PlayerTypesFactory.getInstance ())#pLAYER_TYPE_ONE, (- 1), (- 1)))
-let get_nONE () = nONE
-let () = java_register_static "GameInfo.get_nONE" (fun _ -> Obj.repr (get_nONE ()))
+let () = nONE_cell := lazy (Obj.repr ((new gameInfo ((GameTypeFactory.getInstance ())#nONE, (GameMode.get_nONE ()), (PlayerTypesFactory.getInstance ())#pLAYER_TYPE_ONE, (- 1), (- 1)))))
 
 

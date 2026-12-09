@@ -23,6 +23,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonSeps *)
 (* import org.allbinary.string.CommonStrings *)
 
+let nULL_WEAPON_PROPERTIES_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_WEAPON_PROPERTIES : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_WEAPON_PROPERTIES_cell with Lazy.Undefined -> java_null)
+let set_nULL_WEAPON_PROPERTIES value' = nULL_WEAPON_PROPERTIES_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "WeaponProperties.get_nULL_WEAPON_PROPERTIES" (fun _ -> Obj.repr (get_nULL_WEAPON_PROPERTIES ()))
+let () = java_register_static "WeaponProperties.set_nULL_WEAPON_PROPERTIES" (fun value' -> set_nULL_WEAPON_PROPERTIES value'; Obj.repr ())
 let messageSent : bool ref = ref (false)
 let get_messageSent () = !messageSent
 let set_messageSent value' = messageSent := value'
@@ -155,8 +160,6 @@ class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (spee
   end
 let () = java_register_constructor "WeaponProperties" (fun arguments -> Obj.repr (new weaponProperties (Obj.obj arguments)))
 
-let nULL_WEAPON_PROPERTIES = (new weaponProperties (0, 0, 0, 0, 0))
-let get_nULL_WEAPON_PROPERTIES () = nULL_WEAPON_PROPERTIES
-let () = java_register_static "WeaponProperties.get_nULL_WEAPON_PROPERTIES" (fun _ -> Obj.repr (get_nULL_WEAPON_PROPERTIES ()))
+let () = nULL_WEAPON_PROPERTIES_cell := lazy (Obj.repr ((new weaponProperties (0, 0, 0, 0, 0))))
 
 

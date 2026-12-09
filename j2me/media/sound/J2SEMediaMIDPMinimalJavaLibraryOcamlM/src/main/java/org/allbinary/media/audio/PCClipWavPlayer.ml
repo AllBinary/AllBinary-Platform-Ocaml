@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.thread.ARunnable *)
 (* import java.io.ByteArrayInputStream *)
 (* import java.io.InputStream *)
-(* import javax.microedition.media.Control *)
+(* import javax.microedition.media.MidpMediaControl *)
 (* import javax.microedition.media.MediaException *)
 (* import javax.microedition.media.PlayerListener *)
 (* import javax.sound.sampled.AudioInputStream *)

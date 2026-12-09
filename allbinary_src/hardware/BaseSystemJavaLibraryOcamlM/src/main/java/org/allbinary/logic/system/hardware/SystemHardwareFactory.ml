@@ -23,6 +23,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.system.os.GenericOperatingSystem *)
 (* import org.allbinary.string.CommonStrings *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "SystemHardwareFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "SystemHardwareFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class systemHardwareFactory () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -62,13 +67,9 @@ class systemHardwareFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "SystemHardwareFactory" (fun arguments -> Obj.repr (new systemHardwareFactory (Obj.obj arguments)))
 
-let instance = (new systemHardwareFactory ())
-let get_instance () = instance
-let () = java_register_static "SystemHardwareFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 
 and static_toString () : string =
@@ -85,5 +86,7 @@ and static_toString () : string =
         end
 let () = java_register_static "SystemHardwareFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "SystemHardwareFactory.static_toString" (fun arguments -> Obj.repr (static_toString (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new systemHardwareFactory ())))
 
 

@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.string.CommonStrings *)
 
+let nULL_ALLBINARY_SENSOR_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_ALLBINARY_SENSOR : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_ALLBINARY_SENSOR_cell with Lazy.Undefined -> java_null)
+let set_nULL_ALLBINARY_SENSOR value' = nULL_ALLBINARY_SENSOR_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AllBinarySensor.get_nULL_ALLBINARY_SENSOR" (fun _ -> Obj.repr (get_nULL_ALLBINARY_SENSOR ()))
+let () = java_register_static "AllBinarySensor.set_nULL_ALLBINARY_SENSOR" (fun value' -> set_nULL_ALLBINARY_SENSOR value'; Obj.repr ())
 let max : int ref = ref (100)
 let get_max () = !max
 let set_max value' = max := value'
@@ -89,8 +94,6 @@ class allBinarySensor () =
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinarySensor" (fun arguments -> Obj.repr (new allBinarySensor (Obj.obj arguments)))
 
-let nULL_ALLBINARY_SENSOR = (new allBinarySensor ())
-let get_nULL_ALLBINARY_SENSOR () = nULL_ALLBINARY_SENSOR
-let () = java_register_static "AllBinarySensor.get_nULL_ALLBINARY_SENSOR" (fun _ -> Obj.repr (get_nULL_ALLBINARY_SENSOR ()))
+let () = nULL_ALLBINARY_SENSOR_cell := lazy (Obj.repr ((new allBinarySensor ())))
 
 

@@ -128,7 +128,28 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
 
     method process () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let spriteSplitterUtil : SpriteSplitterUtil.spriteSplitterUtil ref = ref (((SpriteSplitterUtil.getInstance ()) :> SpriteSplitterUtil.spriteSplitterUtil)) in ();
+                    let spriteType : string ref = ref ((Obj.magic ((Obj.magic spriteTypeJComboBox)#getSelectedItem ()))) in ();
+                    let totalFrames : int ref = ref ((int_of_string (Stdlib.String.trim ((Obj.magic ((Obj.magic totalFramesJComboBox)#getSelectedItem ())))))) in ();
+                    let totalAnimations : int ref = ref ((int_of_string (Stdlib.String.trim ((Obj.magic ((Obj.magic totalAnimationsJComboBox)#getSelectedItem ())))))) in ();
+                    let widthReduction : int ref = ref ((((Obj.magic widthReductionTextField)#getText ()))) in ();
+                    let heightReduction : int ref = ref ((((Obj.magic heightReductionTextField)#getText ()))) in ();
+                    let increaseWidth : int ref = ref ((((Obj.magic increaseWidthTextField)#getText ()))) in ();
+                    let increaseHeight : int ref = ref ((((Obj.magic increaseHeightTextField)#getText ()))) in ();
+                    ignore ((!spriteSplitterUtil)#process ((outer_self#getImageProcessorInput ()), !totalFrames, !totalAnimations, !widthReduction, !heightReduction, !increaseWidth, !increaseHeight, !spriteType, (Obj.magic outer_self)))
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 

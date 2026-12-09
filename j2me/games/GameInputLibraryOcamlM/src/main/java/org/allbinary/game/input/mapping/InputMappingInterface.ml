@@ -17,7 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.input.GameKey *)
-(* import org.allbinary.game.input.Input *)
+(* import org.allbinary.game.input.GameInput *)
 
 class virtual inputMappingInterface =
   object

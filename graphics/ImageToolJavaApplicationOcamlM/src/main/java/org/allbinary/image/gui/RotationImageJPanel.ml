@@ -90,7 +90,21 @@ class rotationImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageP
 
     method process () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let angleAsString : string ref = ref ((Obj.magic ((Obj.magic totalAngleJComboBox)#getSelectedItem ()))) in ();
+                    ignore ((ImageArrayRotationUtil.getInstance ())#process ((outer_self#getImageProcessorInput ()), !angleAsString, (Obj.magic outer_self)))
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 

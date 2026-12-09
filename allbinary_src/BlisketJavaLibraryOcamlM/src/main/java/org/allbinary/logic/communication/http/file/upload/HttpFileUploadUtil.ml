@@ -26,6 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "HttpFileUploadUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "HttpFileUploadUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class httpFileUploadUtil () =
   object
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -58,13 +63,9 @@ class httpFileUploadUtil () =
   end [@@warning "-20"]
 let () = java_register_constructor "HttpFileUploadUtil" (fun arguments -> Obj.repr (new httpFileUploadUtil (Obj.obj arguments)))
 
-let instance = (new httpFileUploadUtil ())
-let get_instance () = instance
-let () = java_register_static "HttpFileUploadUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 
 and log : 'any1. 'any1 -> unit = fun (fileItem) ->
@@ -141,5 +142,7 @@ let () = java_register_static "HttpFileUploadUtil.getInstance" (fun arguments ->
 let () = java_register_static "HttpFileUploadUtil.log" (fun arguments -> Obj.repr (log (Obj.obj arguments)))
 let () = java_register_static "HttpFileUploadUtil.log_j1_FileItemStream" (fun arguments -> Obj.repr (log_j1_FileItemStream (Obj.obj arguments)))
 let () = java_register_static "HttpFileUploadUtil.log_j1_FileItem" (fun arguments -> Obj.repr (log_j1_FileItem (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new httpFileUploadUtil ())))
 
 

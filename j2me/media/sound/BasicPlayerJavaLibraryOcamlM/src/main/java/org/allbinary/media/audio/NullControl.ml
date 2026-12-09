@@ -16,7 +16,7 @@
 (* package org.allbinary.media.audio *)
 
 open Allbinary_java [@@warning "-33"]
-(* import javax.microedition.media.Control *)
+(* import javax.microedition.media.MidpMediaControl *)
 
 class nullControl () =
   object

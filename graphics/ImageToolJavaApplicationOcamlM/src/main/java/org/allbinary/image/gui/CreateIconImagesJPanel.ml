@@ -57,7 +57,52 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
 
     method process () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
+                    let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
+                    let imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput ref = ref (((outer_self#getImageProcessorInput ()) :> ImageProcessorInput.imageProcessorInput)) in ();
+                    let files : java_file array ref = ref (((!imageProcessorInput_arg)#getFiles ())) in ();
+                    let iconWidthList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+                    let iconHeightList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
+                    ignore ((!iconWidthList)#add (864));
+                    ignore ((!iconHeightList)#add (864));
+                    let aNDROID : string ref = ref ("android-icon-") in ();
+                    let iOS : string ref = ref ("ios-icon-") in ();
+                    let size : int ref = ref (((!iconWidthList)#size ())) in ();
+                    let width : int ref = ref (0) in ();
+                    let height : int ref = ref (0) in ();
+                    for index2 = 0 to !size - 1 do
+                        width := (java_int_value (Obj.repr ((Obj.magic ((!iconWidthList)#get (index2))))));
+                        height := (java_int_value (Obj.repr ((Obj.magic ((!iconHeightList)#get (index2))))));
+                        let generatedBufferedImageArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageUtil))#createBufferedImage3 (((!imageProcessorInput_arg)#getBufferedImageArray ()), !width, !height, true)))) in ();
+                        let imagePersistanceUtil : ImagePersistanceUtil.imagePersistanceUtil ref = ref (((ImagePersistanceUtil.getInstance ()) :> ImagePersistanceUtil.imagePersistanceUtil)) in ();
+                        for index = 0 to (Array.length (Obj.magic (!generatedBufferedImageArray))) - 1 do
+                            let filePath : string ref = ref ((!files.(index)#getAbsolutePath ())) in ();
+                            let endIndex : int ref = ref ((java_string_last_index_of (!filePath) (Obj.repr ('\\')))) in ();
+                            let path : string ref = ref ((String.sub (!filePath) (0) (((!endIndex + 1)) - (0)))) in ();
+                            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                            ignore (((((!stringMaker)#append (!path))#append (!aNDROID))#appendint (!width))#append ((CanvasStrings.getInstance ())#_PNG));
+                            let newFilePath : string ref = ref ((java_string_of (Obj.repr (!stringMaker)))) in ();
+                            ignore ((!imagePersistanceUtil)#saveWithBatik ((Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!newFilePath)))), (Obj.magic !generatedBufferedImageArray).(index)));
+                            ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
+                            ignore (((((!stringMaker)#append (!path))#append (!iOS))#appendint (!width))#append ((CanvasStrings.getInstance ())#_PNG));
+                            newFilePath := (java_string_of (Obj.repr (!stringMaker)));
+                            ignore ((!imagePersistanceUtil)#saveWithBatik ((Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!newFilePath)))), (Obj.magic !generatedBufferedImageArray).(index)))
+                        done
+                    done;
+                    ignore ((outer_self#getParent ())#repaint ())
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 

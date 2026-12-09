@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class gameKey ((key : int), (name_arg : string)) =
   object
-    inherit Input.input (key, name_arg) as super
+    inherit GameInput.gameInput (key, name_arg) as super
     
     
 

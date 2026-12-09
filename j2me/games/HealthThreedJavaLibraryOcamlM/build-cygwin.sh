@@ -201,7 +201,7 @@ fi
 # A late bound call by name, java_call_static "Class.method" or java_new "Class", is looked up when it runs so the compiler does
 # not check it. The names each library registers are written next to its modules for the libraries that use it, and a call is a
 # failure when its class registers other members (the class is linked) but not that name, like a dependency method that was
-# removed or renamed. A class that registers nothing here may be one the application links in later, so it is only counted.
+# removed or renamed. A class that registers nothing in the program fails too (12-09, below).
 registered_file="$output_dir/$library_name.registered"
 registration_pattern='java_register_(static|constructor) "[^"]+"'
 if [ "${#sources[@]}" -gt 0 ]; then
@@ -235,17 +235,111 @@ if [ "${#sources[@]}" -gt 0 ]; then
             split($0, parts, "\""); name = parts[2]; file = $0; sub(/:[^:]*$/, "", file)
             if ($0 ~ /:java_call_static/) { found = (name in statics); class_ = name; sub(/\.[^.]*$/, "", class_) } else { found = (name in constructors); class_ = name }
             if (found) next
-            if (class_ in classes) { if (!((name, file) in reported)) { reported[name, file] = 1; print "missing " name " (" file ")" } } else unknown++
+            if (class_ in classes) { if (!((name, file) in reported)) { reported[name, file] = 1; print "missing " name " (" file ")" } } else { unknown++; if (!(name in unknown_names)) { unknown_names[name] = 1; print "unregistered " name " (" file ")" } }
         }
         END { print "unknown " (unknown + 0) }')"
+    # 12-09: a class registered nowhere in the program (this library, its dependencies and the runtime) is a run time
+    # ClassNotFoundException / NoSuchMethodError when the call is reached, so it fails the library like a missing class fails
+    # a Teal or C3 project: the class is registered in the runtime (Java library classes, allbinary_java_lang.ml), the
+    # dependency is added, or the converter is fixed. Each name is listed once.
     while IFS= read -r line; do
         case "$line" in
             missing*) failures+=("late bound name not registered by its class: ${line#missing }") ;;
+            unregistered*) failures+=("late bound name of a class registered nowhere in the program: ${line#unregistered }") ;;
             unknown*) [ "${line#unknown }" != "0" ] && echo "Late bound names of classes not registered in this library or its dependencies: ${line#unknown }" ;;
         esac
     done <<< "$late_bound_report"
 fi
 rm -f "$known_file"
+
+# 12-09 check strength (Teal/C3 precedent): compiling only checks types, so the library is also linked into a program and
+# run. The program is every unit: this library's modules and the runtime modules compiled above, every module of the merged
+# dependency folder (like -linkall, so the late bound classes of the dependencies are registered), unix + threads and the C
+# stubs of the runtime sources (Java_native). OCaml initializes every linked unit before the main unit, which runs each
+# class's eager static code (static fields, static blocks, registrations); OcamlProgramGenerator writes the main unit, which
+# then forces every lazy static cell of every class of this library (a converted Java throwable one leaves is reported and the
+# run goes on; any other OCaml exception, like Failure, Not_found or an unresolved late bound name, makes the program exit 3
+# after the count line) and prints "OCaml static initializers run: N (K left an exception)". The library fails on a link error, a crash (an
+# exception the eager static code of a module leaves stops the program), a non zero exit, a timeout (OCAML_RUN_TIMEOUT,
+# default 120 s) or a missing count line or one whose N is not the number of library sources.
+if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
+    run_dir="$target_dir/ocaml-run"
+    rm -rf "$run_dir"
+    mkdir -p "$run_dir"
+    generator="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/main/java/org/allbinary/converter/ocaml/OcamlProgramGenerator.java"
+    run_failure=""
+    if [ "$object_extension" != "cmx" ]; then
+        run_failure="the run check needs ocamlopt (compiler $compiler)"
+    else
+        # The library's own units first (its runtime modules too), then the dependency units of other names
+        link_candidates=("$output_dir"/*.cmx)
+        if [ "${#dependency_dirs[@]}" -gt 0 ]; then
+            for cmx in "$merged_dir"/*.cmx; do
+                [ -e "$cmx" ] || continue
+                [ -e "$output_dir/${cmx##*/}" ] || link_candidates+=("$cmx")
+            done
+        fi
+        ocamlobjinfo "${link_candidates[@]}" > "$run_dir/objinfo.txt" 2> "$run_dir/objinfo.err" || run_failure="ocamlobjinfo failed (see $run_dir/objinfo.err)"
+        : > "$run_dir/classes.txt"
+        for source in "${sources[@]}"; do
+            module_file="$(basename "$source" .ml)"
+            printf '%s\t%s\n' "${module_file^}" "$(cygpath -w "$source")" >> "$run_dir/classes.txt"
+        done
+        # The runtime modules are linked first (their registrations of the Java library classes come before any static code)
+        : > "$run_dir/runtime.txt"
+        for source in "${dependency_sources[@]}"; do
+            module_file="$(basename "$source" .ml)"
+            printf '%s\n' "${module_file^}" >> "$run_dir/runtime.txt"
+        done
+        if [ -z "$run_failure" ]; then
+            if ! generated="$(java "$generator" "$(cygpath -w "$run_dir/objinfo.txt")" "$(cygpath -w "$run_dir/classes.txt")" "$(cygpath -w "$run_dir/jcheck_main.ml")" "$(cygpath -w "$run_dir/link.txt")" "$(cygpath -w "$run_dir/runtime.txt")" 2>&1)"; then
+                run_failure="check program generator failed: $generated"
+            else
+                echo "$generated"
+            fi
+        fi
+        stub_objects=()
+        if [ -z "$run_failure" ]; then
+            for dependency_dir in "$@"; do
+                dependency_dir="$(cygpath -u "$dependency_dir")"
+                [ -d "$dependency_dir" ] || continue
+                while IFS= read -r -d '' stub; do
+                    stub_object="$run_dir/$(basename "$stub" .c).o"
+                    if (cd "$run_dir" && "$compiler" -c -ccopt -O2 "$stub" > "$run_dir/stub.log" 2>&1); then
+                        stub_objects+=("$stub_object")
+                    else
+                        run_failure="C stub $stub did not compile (see $run_dir/stub.log)"
+                    fi
+                done < <(find "$dependency_dir" -type f -name '*.c' -print0 | sort -z)
+            done
+        fi
+        if [ -z "$run_failure" ]; then
+            mapfile -t link_units < <(tr -d '\r' < "$run_dir/link.txt")
+            if ! "$compiler" -c -w -a "${platform_flags[@]}" "${include_flags[@]}" -o "$run_dir/jcheck_main.cmx" "$run_dir/jcheck_main.ml" > "$run_dir/main.log" 2>&1; then
+                run_failure="check main unit did not compile: $(head -c 2000 "$run_dir/main.log")"
+            elif ! "$compiler" -o "$run_dir/jcheck.exe" -I +threads unix.cmxa threads.cmxa "${stub_objects[@]}" "${link_units[@]}" "$run_dir/jcheck_main.cmx" > "$run_dir/link.log" 2>&1; then
+                run_failure="link failed: $(head -c 3000 "$run_dir/link.log")"
+            else
+                run_output="$(cd "$run_dir" && timeout "${OCAML_RUN_TIMEOUT:-120}" ./jcheck.exe 2>&1 | tr -d '\r')"
+                run_status=$?
+                printf '%s\n' "$run_output" > "$run_dir/run.log"
+                printf '%s\n' "$run_output" | grep -E '^OCaml static initializer exception: ' | head -50
+                count_line="$(printf '%s\n' "$run_output" | grep -E '^OCaml static initializers run: [0-9]+ \([0-9]+ left an exception\)$' | tail -1)"
+                if [ "$run_status" != "0" ]; then
+                    run_failure="run exit $run_status (124 = timeout): $(printf '%s\n' "$run_output" | tail -5)"
+                elif [ -z "$count_line" ]; then
+                    run_failure="run printed no static initializer count line: $(printf '%s\n' "$run_output" | tail -5)"
+                else
+                    echo "$count_line"
+                    run_count="${count_line#OCaml static initializers run: }"
+                    run_count="${run_count%% *}"
+                    [ "$run_count" = "${#sources[@]}" ] || run_failure="static initializers run $run_count of ${#sources[@]} classes"
+                fi
+            fi
+        fi
+    fi
+    [ -n "$run_failure" ] && failures+=("run check: $run_failure")
+fi
 
 if [ "${#failures[@]}" -gt 0 ]; then
     echo "OCaml build failures: ${#failures[@]}" >&2

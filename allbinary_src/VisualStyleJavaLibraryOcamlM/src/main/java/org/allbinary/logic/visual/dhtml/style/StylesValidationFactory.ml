@@ -33,6 +33,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "StylesValidationFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "StylesValidationFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class stylesValidationFactory () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -84,17 +89,13 @@ class stylesValidationFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "StylesValidationFactory" (fun arguments -> Obj.repr (new stylesValidationFactory (Obj.obj arguments)))
 
-let instance = (new stylesValidationFactory ())
-let get_instance () = instance
-let () = java_register_static "StylesValidationFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 and getInstance_j0 : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 
 and getInstance_j1 : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
@@ -105,5 +106,7 @@ and getInstance_j1 : 'return. java_hash_map -> 'return = fun ((hashMap : java_ha
 let () = java_register_static "StylesValidationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "StylesValidationFactory.getInstance_j0" (fun arguments -> Obj.repr (getInstance_j0 (Obj.obj arguments)))
 let () = java_register_static "StylesValidationFactory.getInstance_j1" (fun arguments -> Obj.repr (getInstance_j1 (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new stylesValidationFactory ())))
 
 

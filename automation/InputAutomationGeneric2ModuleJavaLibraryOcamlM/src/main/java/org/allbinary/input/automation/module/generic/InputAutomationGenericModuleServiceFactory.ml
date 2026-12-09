@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceFactory *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 
+let inputAutomationGenericModuleServiceFactory_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_inputAutomationGenericModuleServiceFactory : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !inputAutomationGenericModuleServiceFactory_cell with Lazy.Undefined -> java_null)
+let set_inputAutomationGenericModuleServiceFactory value' = inputAutomationGenericModuleServiceFactory_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "InputAutomationGenericModuleServiceFactory.get_inputAutomationGenericModuleServiceFactory" (fun _ -> Obj.repr (get_inputAutomationGenericModuleServiceFactory ()))
+let () = java_register_static "InputAutomationGenericModuleServiceFactory.set_inputAutomationGenericModuleServiceFactory" (fun value' -> set_inputAutomationGenericModuleServiceFactory value'; Obj.repr ())
 class inputAutomationGenericModuleServiceFactory () =
   object (self)
     inherit InputAutomationModuleServiceFactory.inputAutomationModuleServiceFactory ()
@@ -44,16 +49,12 @@ class inputAutomationGenericModuleServiceFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationGenericModuleServiceFactory" (fun arguments -> Obj.repr (new inputAutomationGenericModuleServiceFactory (Obj.obj arguments)))
 
-let inputAutomationGenericModuleServiceFactory = ref ((new inputAutomationGenericModuleServiceFactory ()))
-let get_inputAutomationGenericModuleServiceFactory () = !inputAutomationGenericModuleServiceFactory
-let set_inputAutomationGenericModuleServiceFactory value' = inputAutomationGenericModuleServiceFactory := value'
-let () = java_register_static "InputAutomationGenericModuleServiceFactory.get_inputAutomationGenericModuleServiceFactory" (fun _ -> Obj.repr (get_inputAutomationGenericModuleServiceFactory ()))
-let () = java_register_static "InputAutomationGenericModuleServiceFactory.set_inputAutomationGenericModuleServiceFactory" (fun value' -> set_inputAutomationGenericModuleServiceFactory (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!inputAutomationGenericModuleServiceFactory))
+        (Obj.magic ((Obj.magic (get_inputAutomationGenericModuleServiceFactory ()))))
         end
 let () = java_register_static "InputAutomationGenericModuleServiceFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = inputAutomationGenericModuleServiceFactory_cell := lazy (Obj.repr ((new inputAutomationGenericModuleServiceFactory ())))
 
 

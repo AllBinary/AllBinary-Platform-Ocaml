@@ -27,6 +27,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "UserName.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "UserName.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 
 let getValidationInfo ((aUserName : string)) : string =
         try
@@ -138,14 +143,12 @@ let rec new_userName_1 ((hashMap : java_hash_map)) =
   self
 let () = java_register_constructor "UserName:1" (fun arguments -> Obj.repr (new_userName_1 (Obj.obj arguments)))
 
-let instance = (new userName ())
-let get_instance () = instance
-let () = java_register_static "UserName.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "UserName.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new userName ())))
 
 

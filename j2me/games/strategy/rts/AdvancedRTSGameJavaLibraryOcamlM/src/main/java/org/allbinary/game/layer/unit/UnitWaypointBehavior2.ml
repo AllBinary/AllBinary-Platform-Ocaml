@@ -594,7 +594,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         progressTimeDelayHelper <- (new TimeDelayHelper.timeDelayHelper (5000));
         wanderPathsList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        waypointPathRunnable <- (if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then (new MultipassWaypointPathRunnable.multipassWaypointPathRunnable ()) else (new WaypointPathRunnable.waypointPathRunnable ()))
+        waypointPathRunnable <- (if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then ((new MultipassWaypointPathRunnable.multipassWaypointPathRunnable ()) :> WaypointPathRunnableBase.waypointPathRunnableBase) else ((new WaypointPathRunnable.waypointPathRunnable ()) :> WaypointPathRunnableBase.waypointPathRunnableBase))
       end
   end [@@warning "-20"]
 let () = java_register_constructor "UnitWaypointBehavior2" (fun arguments -> Obj.repr (new unitWaypointBehavior2 (Obj.obj arguments)))

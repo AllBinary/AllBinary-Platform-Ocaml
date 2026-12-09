@@ -33,6 +33,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.allbinary.util.ABHashtable *)
 
+let inputRobotFactory_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_inputRobotFactory : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !inputRobotFactory_cell with Lazy.Undefined -> java_null)
+let set_inputRobotFactory value' = inputRobotFactory_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "InputRobotFactory.get_inputRobotFactory" (fun _ -> Obj.repr (get_inputRobotFactory ()))
+let () = java_register_static "InputRobotFactory.set_inputRobotFactory" (fun value' -> set_inputRobotFactory value'; Obj.repr ())
 
 let loadLibrary : 'any1. 'any1 -> unit = fun (inputRobotInterface) ->
         let inputRobotInterface = Obj.repr inputRobotInterface in
@@ -163,13 +168,9 @@ class inputRobotFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "InputRobotFactory" (fun arguments -> Obj.repr (new inputRobotFactory (Obj.obj arguments)))
 
-let inputRobotFactory = (new inputRobotFactory ())
-let get_inputRobotFactory () = inputRobotFactory
-let () = java_register_static "InputRobotFactory.get_inputRobotFactory" (fun _ -> Obj.repr (get_inputRobotFactory ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (inputRobotFactory))
+        (Obj.magic ((Obj.magic (get_inputRobotFactory ()))))
         end
 
 and loadLibraries : 'any1. 'any1 -> unit = fun (collection) ->
@@ -184,5 +185,7 @@ and loadLibraries : 'any1. 'any1 -> unit = fun (collection) ->
         end [@@warning "-20"]
 let () = java_register_static "InputRobotFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "InputRobotFactory.loadLibraries" (fun arguments -> Obj.repr (loadLibraries (Obj.obj arguments)))
+
+let () = inputRobotFactory_cell := lazy (Obj.repr ((new inputRobotFactory ())))
 
 

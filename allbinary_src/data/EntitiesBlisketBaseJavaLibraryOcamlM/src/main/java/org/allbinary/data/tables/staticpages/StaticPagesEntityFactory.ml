@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "StaticPagesEntityFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "StaticPagesEntityFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class staticPagesEntityFactory () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -52,14 +57,12 @@ class staticPagesEntityFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPagesEntityFactory" (fun arguments -> Obj.repr (new staticPagesEntityFactory (Obj.obj arguments)))
 
-let instance = (new staticPagesEntityFactory ())
-let get_instance () = instance
-let () = java_register_static "StaticPagesEntityFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "StaticPagesEntityFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new staticPagesEntityFactory ())))
 
 

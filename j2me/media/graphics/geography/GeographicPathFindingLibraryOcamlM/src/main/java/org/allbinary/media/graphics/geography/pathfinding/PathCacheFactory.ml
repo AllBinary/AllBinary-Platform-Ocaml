@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
+let pathFactory_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_pathFactory : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !pathFactory_cell with Lazy.Undefined -> java_null)
+let set_pathFactory value' = pathFactory_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PathCacheFactory.get_pathFactory" (fun _ -> Obj.repr (get_pathFactory ()))
+let () = java_register_static "PathCacheFactory.set_pathFactory" (fun value' -> set_pathFactory value'; Obj.repr ())
 class pathCacheFactory () =
   object
     val mutable basicArrayListUtil : BasicArrayListUtil.basicArrayListUtil = (Obj.magic 0)
@@ -80,16 +85,12 @@ class pathCacheFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "PathCacheFactory" (fun arguments -> Obj.repr (new pathCacheFactory (Obj.obj arguments)))
 
-let pathFactory = ref ((new pathCacheFactory ()))
-let get_pathFactory () = !pathFactory
-let set_pathFactory value' = pathFactory := value'
-let () = java_register_static "PathCacheFactory.get_pathFactory" (fun _ -> Obj.repr (get_pathFactory ()))
-let () = java_register_static "PathCacheFactory.set_pathFactory" (fun value' -> set_pathFactory (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!pathFactory))
+        (Obj.magic ((Obj.magic (get_pathFactory ()))))
         end
 let () = java_register_static "PathCacheFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = pathFactory_cell := lazy (Obj.repr ((new pathCacheFactory ())))
 
 

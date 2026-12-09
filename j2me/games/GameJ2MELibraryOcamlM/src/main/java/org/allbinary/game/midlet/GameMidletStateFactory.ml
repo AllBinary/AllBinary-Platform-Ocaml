@@ -10,6 +10,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonLabels *)
 
+let iNSTANCE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_iNSTANCE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !iNSTANCE_cell with Lazy.Undefined -> java_null)
+let set_iNSTANCE value' = iNSTANCE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameMidletStateFactory.get_iNSTANCE" (fun _ -> Obj.repr (get_iNSTANCE ()))
+let () = java_register_static "GameMidletStateFactory.set_iNSTANCE" (fun value' -> set_iNSTANCE value'; Obj.repr ())
 class gameMidletStateFactory () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -44,14 +49,12 @@ class gameMidletStateFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "GameMidletStateFactory" (fun arguments -> Obj.repr (new gameMidletStateFactory (Obj.obj arguments)))
 
-let iNSTANCE = (new gameMidletStateFactory ())
-let get_iNSTANCE () = iNSTANCE
-let () = java_register_static "GameMidletStateFactory.get_iNSTANCE" (fun _ -> Obj.repr (get_iNSTANCE ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (iNSTANCE))
+        (Obj.magic ((Obj.magic (get_iNSTANCE ()))))
         end
 let () = java_register_static "GameMidletStateFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = iNSTANCE_cell := lazy (Obj.repr ((new gameMidletStateFactory ())))
 
 

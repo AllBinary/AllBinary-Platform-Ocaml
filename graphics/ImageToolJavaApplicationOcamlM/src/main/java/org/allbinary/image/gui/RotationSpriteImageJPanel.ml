@@ -93,7 +93,39 @@ class rotationSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
 
     method process () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let generatedBufferedImageArray : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+                    let imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput ref = ref (((outer_self#getImageProcessorInput ()) :> ImageProcessorInput.imageProcessorInput)) in ();
+                    let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+                    for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
+                        let totalFrames : int ref = ref ((int_of_string (Stdlib.String.trim ((Obj.magic ((Obj.magic totalFramesJComboBox)#getSelectedItem ())))))) in ();
+                        let totalAngle : int ref = ref ((int_of_string (Stdlib.String.trim ((Obj.magic ((Obj.magic totalAngleJComboBox)#getSelectedItem ())))))) in ();
+                        generatedBufferedImageArray := Obj.repr (((ImageJ2SERotationUtil.getInstance ())#getRotatedImages ((Obj.magic !bufferedImageArray).(index), !totalFrames, !totalAngle)));
+                        result <- Obj.repr (((ImageJ2SERotationUtil.getInstance ())#createSpriteImage ((Obj.magic !generatedBufferedImageArray))));
+                        ignore ((outer_self#getParent ())#repaint ());
+                        let file : java_file ref = ref ((((!imageProcessorInput_arg)#getFiles ()).(index) :> java_file)) in ();
+                        if (not ((Obj.magic writeOverOriginalJCheckBox)#isSelected ())) then begin
+                            let filePath : string ref = ref (((!file)#getAbsolutePath ())) in ();
+                            let extensionIndex : int ref = ref ((java_string_index_of (!filePath) (Obj.repr (imageStrings#pNG_EXTENSION)))) in ();
+                            filePath := (java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((String.sub (!filePath) (0) ((!extensionIndex) - (0)))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#append ("sprite"))#append (imageStrings#pNG_EXTENSION))));
+                            ignore ((Obj.magic (!logUtil_arg))#putF (("New File Path: " ^ !filePath), (Obj.magic self), commonStrings#rUN));
+                            file := (new java_file (Obj.repr (!filePath)))
+                        end;
+                        let isWritten : bool ref = ref ((ImageIO.write ((Obj.magic (Obj.magic result)), imageStrings#pNG, !file))) in ();
+                        ignore ((Obj.magic (!logUtil_arg))#putF (((("File: " ^ java_string_of (Obj.repr (!file))) ^ " Wrote: ") ^ java_string_of (Obj.repr (!isWritten))), (Obj.magic self), commonStrings#rUN))
+                    done
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 

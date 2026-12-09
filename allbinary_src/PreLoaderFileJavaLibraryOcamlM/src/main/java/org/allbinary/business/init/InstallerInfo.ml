@@ -32,6 +32,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "InstallerInfo.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "InstallerInfo.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 let iNITFILENAME : string = "installerdata.dat"
 let get_iNITFILENAME () = iNITFILENAME
 let () = java_register_static "InstallerInfo.get_iNITFILENAME" (fun _ -> Obj.repr (get_iNITFILENAME ()))
@@ -174,8 +179,6 @@ class installerInfo () =
   end [@@warning "-20"]
 let () = java_register_constructor "InstallerInfo" (fun arguments -> Obj.repr (new installerInfo (Obj.obj arguments)))
 
-let instance = (new installerInfo ())
-let get_instance () = instance
-let () = java_register_static "InstallerInfo.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = instance_cell := lazy (Obj.repr ((new installerInfo ())))
 
 

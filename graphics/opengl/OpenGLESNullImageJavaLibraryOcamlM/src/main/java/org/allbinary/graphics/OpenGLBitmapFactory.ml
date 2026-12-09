@@ -10,6 +10,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.platform.graphics.PlatformBitmapBase *)
 (* import org.allbinary.platform.graphics.PlatformBitmapBaseFactory *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "OpenGLBitmapFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "OpenGLBitmapFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class openGLBitmapFactory () =
   object
     inherit PlatformBitmapBaseFactory.platformBitmapBaseFactory ()
@@ -48,14 +53,12 @@ class openGLBitmapFactory () =
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLBitmapFactory" (fun arguments -> Obj.repr (new openGLBitmapFactory (Obj.obj arguments)))
 
-let instance = (new openGLBitmapFactory ())
-let get_instance () = instance
-let () = java_register_static "OpenGLBitmapFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "OpenGLBitmapFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new openGLBitmapFactory ())))
 
 

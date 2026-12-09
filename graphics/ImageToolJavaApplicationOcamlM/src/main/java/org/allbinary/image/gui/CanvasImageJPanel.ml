@@ -109,7 +109,30 @@ class canvasImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
 
     method process () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let canvasTrimUtil : CanvasTrimUtil.canvasTrimUtil ref = ref (((CanvasTrimUtil.getInstance ()) :> CanvasTrimUtil.canvasTrimUtil)) in ();
+                    let canvasExpandUtil : CanvasExpandUtil.canvasExpandUtil ref = ref (((CanvasExpandUtil.getInstance ()) :> CanvasExpandUtil.canvasExpandUtil)) in ();
+                    let leftReduction : int ref = ref ((((Obj.magic widthReductionTextField1)#getText ()))) in ();
+                    let topReduction : int ref = ref ((((Obj.magic heightReductionTextField1)#getText ()))) in ();
+                    let widthReduction : int ref = ref ((((Obj.magic widthReductionTextField)#getText ()))) in ();
+                    let heightReduction : int ref = ref ((((Obj.magic heightReductionTextField)#getText ()))) in ();
+                    if ((((!leftReduction <= 0) || (!topReduction <= 0)) || (!widthReduction <= 0)) || (!heightReduction <= 0)) then begin
+                        ignore ((!canvasTrimUtil)#process ((outer_self#getImageProcessorInput ()), (- !leftReduction), (- !topReduction), (- !widthReduction), (- !heightReduction), (Obj.magic outer_self)))
+                    end else begin
+                        ignore ((!canvasExpandUtil)#process ((outer_self#getImageProcessorInput ()), !leftReduction, !topReduction, (Obj.magic outer_self)))
+                    end
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 

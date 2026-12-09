@@ -89,25 +89,129 @@ class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
 
     method process () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let imageUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))) in ();
+                    let percent : int ref = ref ((int_of_string (Stdlib.String.trim ((Obj.magic ((Obj.magic jComboBox1)#getSelectedItem ())))))) in ();
+                    let percentAsFloat : float ref = ref ((float_of_string (((Obj.magic floatPercentJTextField)#getText ())))) in ();
+                    let imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput ref = ref (((outer_self#getImageProcessorInput ()) :> ImageProcessorInput.imageProcessorInput)) in ();
+                    let files : java_file array ref = ref (((!imageProcessorInput_arg)#getFiles ())) in ();
+                    let generatedBufferedImageArray : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+                    if ((int_of_float (!percentAsFloat)) <> (- 1)) then begin
+                        generatedBufferedImageArray := Obj.repr (((Obj.magic (!imageUtil))#createBufferedImage2 (((!imageProcessorInput_arg)#getBufferedImageArray ()), !percentAsFloat, true)))
+                    end else if ((!percent) <> (- 1)) then begin
+                        generatedBufferedImageArray := Obj.repr (((Obj.magic (!imageUtil))#createBufferedImageForResize (((!imageProcessorInput_arg)#getBufferedImageArray ()), !percent, true)))
+                    end else begin
+                        let width : int ref = ref ((int_of_string (Stdlib.String.trim ((Obj.magic ((Obj.magic jTextField1)#getText ())))))) in ();
+                        let height : int ref = ref ((int_of_string (Stdlib.String.trim ((Obj.magic ((Obj.magic jTextField2)#getText ())))))) in ();
+                        generatedBufferedImageArray := Obj.repr (((Obj.magic (!imageUtil))#createBufferedImage3 (((!imageProcessorInput_arg)#getBufferedImageArray ()), !width, !height, true)))
+                    end;
+                    let araster : Obj.t ref = ref ((Obj.repr ((Obj.magic !generatedBufferedImageArray).(0)#getAlphaRaster ()))) in ();
+                    if ((Obj.magic !araster) == (Obj.magic 0)) then begin
+                        (print_endline (java_string_of (Obj.repr ("No Alpha Channel In Result"))))
+                    end else begin
+                        (print_endline (java_string_of (Obj.repr ("Found Alpha Channel In Result"))))
+                    end;
+                    let imagePersistanceUtil : ImagePersistanceUtil.imagePersistanceUtil ref = ref (((ImagePersistanceUtil.getInstance ()) :> ImagePersistanceUtil.imagePersistanceUtil)) in ();
+                    for index = 0 to (Array.length (Obj.magic (!generatedBufferedImageArray))) - 1 do
+                        ignore ((!imagePersistanceUtil)#saveWithBatik ((Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (!files.(index))))), (Obj.magic !generatedBufferedImageArray).(index)))
+                    done;
+                    ignore ((outer_self#getParent ())#repaint ())
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 
     method update () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput ref = ref (((outer_self#getImageProcessorInput ()) :> ImageProcessorInput.imageProcessorInput)) in ();
+                    let size : int ref = ref ((Array.length ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+                    let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+                    let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+                    for _index = 0 to !size - 1 do
+                        bufferedImage := Obj.repr ((Obj.magic !bufferedImageArray).(0));
+                        ignore ((Obj.magic jTextField1)#setText ((string_of_int (((Obj.magic (!bufferedImage))#getWidth ())))));
+                        ignore ((Obj.magic jTextField2)#setText ((string_of_int (((Obj.magic (!bufferedImage))#getHeight ())))))
+                    done;
+                    ignore ((outer_self#getParent ())#repaint ())
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 
     method updateFor16Above () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput ref = ref (((outer_self#getImageProcessorInput ()) :> ImageProcessorInput.imageProcessorInput)) in ();
+                    let size : int ref = ref ((Array.length ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+                    let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+                    let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+                    for _index = 0 to !size - 1 do
+                        bufferedImage := Obj.repr ((Obj.magic !bufferedImageArray).(0));
+                        ignore ((Obj.magic jTextField1)#setText ((string_of_int (((((Obj.magic (!bufferedImage))#getWidth ()) / 16) * 16)))));
+                        ignore ((Obj.magic jTextField2)#setText ((string_of_int (((((Obj.magic (!bufferedImage))#getHeight ()) / 16) * 16)))))
+                    done;
+                    ignore ((outer_self#getParent ())#repaint ())
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 
     method updateFor16Below () : unit =
         begin
-        ignore ((Obj.obj (java_new "Thread" (Obj.repr ())))#start ())
+        ignore ((let outer_self = self in object (self)
+            (* late bound Thread *)
+            
+
+            method run () : unit =
+                begin
+                let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
+                (try
+                    let imageProcessorInput_arg : ImageProcessorInput.imageProcessorInput ref = ref (((outer_self#getImageProcessorInput ()) :> ImageProcessorInput.imageProcessorInput)) in ();
+                    let size : int ref = ref ((Array.length ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+                    let bufferedImageArray : Obj.t ref = ref ((Obj.repr ((!imageProcessorInput_arg)#getBufferedImageArray ()))) in ();
+                    let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
+                    for _index = 0 to !size - 1 do
+                        bufferedImage := Obj.repr ((Obj.magic !bufferedImageArray).(0));
+                        ignore ((Obj.magic jTextField1)#setText ((string_of_int ((((((((Obj.magic (!bufferedImage))#getWidth ()) / 16)) + 1)) * 16)))));
+                        ignore ((Obj.magic jTextField2)#setText ((string_of_int ((((((((Obj.magic (!bufferedImage))#getHeight ()) / 16)) + 1)) * 16)))))
+                    done;
+                    ignore ((outer_self#getParent ())#repaint ())
+                with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
+                    ignore ((Obj.magic (!logUtil_arg))#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#rUN, e))
+                end)
+                end
+        end)#start ())
         end [@@warning "-7"]
     
 

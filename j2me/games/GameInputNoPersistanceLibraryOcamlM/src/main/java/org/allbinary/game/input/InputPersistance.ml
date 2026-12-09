@@ -68,9 +68,9 @@ class inputPersistance ((name : string)) =
         begin
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((self#persistanceStrings)#nOT_SAVING))#append (((StringUtil.getInstance ())#toString ((Obj.magic hashtable))))))), (Obj.magic self), (self#commonStrings)#sAVE))));
         let recordStore : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "RecordStore.openRecordStore" (Obj.repr ((self#getRecordId ((Obj.magic abeClientInformation))), true)))))) in ();
-        let gameActionInput : Input.input ref = ref (((Obj.magic 0) :> Input.input)) in ();
+        let gameActionInput : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
-        let input : Input.input ref = ref (((Obj.magic 0) :> Input.input)) in ();
+        let input : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
         let inputObjectArray : Obj.t array ref = ref ((hashtableUtil#getKeysAsArray ((Obj.magic hashtable)))) in ();
         let size : int ref = ref ((Array.length (!inputObjectArray))) in ();
         for index = 0 to !size - 1 do

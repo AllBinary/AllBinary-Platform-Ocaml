@@ -25,6 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonStrings *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AbFileSystem.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "AbFileSystem.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class abFileSystem () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -133,13 +138,9 @@ class abFileSystem () =
   end [@@warning "-20"]
 let () = java_register_constructor "AbFileSystem" (fun arguments -> Obj.repr (new abFileSystem (Obj.obj arguments)))
 
-let instance = (new abFileSystem ())
-let get_instance () = instance
-let () = java_register_static "AbFileSystem.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 
 and main ((_args : string array)) : unit =
@@ -149,5 +150,7 @@ and main ((_args : string array)) : unit =
         end
 let () = java_register_static "AbFileSystem.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "AbFileSystem.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new abFileSystem ())))
 
 

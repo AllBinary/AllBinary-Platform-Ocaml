@@ -180,7 +180,7 @@ class pathFinder () =
         let targetNode : PathFindingNodeCost.pathFindingNodeCost ref = ref ((costArray.(((Obj.magic target)#getColumn ())).(((Obj.magic target)#getRow ())) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         let current : PathFindingNodeCost.pathFindingNodeCost ref = ref (((Obj.magic 0) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         (try while true do
-            current := (openPriorityQueue#poll ());
+            current := (Obj.magic ((openPriorityQueue#poll ())));
             ignore (closedSet#add (!current));
             if (java_equals (Obj.repr ((!current))) (Obj.repr (!targetNode))) then begin
                 raise (Java_return (Obj.repr ((self#extractPath ((Obj.magic start), !current)))))
@@ -200,7 +200,7 @@ class pathFinder () =
                         calculatedCost := (((!neighborInfo)#costToEndP + (!neighborInfo)#costFromStartP) + (!current)#pathFindingNodeCostInfoP#totalCostP);
                         if ((!calculatedCost < (!neighborInfo)#totalCostP) || (not (openPriorityQueue#contains (!neighbor)))) then begin
                             (!neighborInfo)#set_totalCostP (!calculatedCost);
-                            (!neighbor)#set_parent (!current);
+                            (!neighbor)#set_parent ((Obj.repr (!current)));
                             if (not (openPriorityQueue#contains (!neighbor))) then begin
                                 if ((!geographicMapInterface_arg)#isOfFourDirections ((!current)#geographicMapCellPosition, (!neighbor)#geographicMapCellPosition)) then begin
                                     ignore (openPriorityQueue#add (!neighbor))
@@ -257,7 +257,7 @@ class pathFinder () =
         let current : PathFindingNodeCost.pathFindingNodeCost ref = ref (((Obj.magic 0) :> PathFindingNodeCost.pathFindingNodeCost)) in ();
         let total : int ref = ref (0) in ();
         (try while true do
-            current := (openPriorityQueue#poll ());
+            current := (Obj.magic ((openPriorityQueue#poll ())));
             ignore (closedSet#add (!current));
             if (java_equals (Obj.repr ((!current))) (Obj.repr (!targetNode))) then begin
                 raise (Java_return (Obj.repr ((self#extractPath ((Obj.magic start), !current)))))
@@ -277,7 +277,7 @@ class pathFinder () =
                         calculatedCost := (((!neighborInfo)#costToEndP + (!neighborInfo)#costFromStartP) + (!current)#pathFindingNodeCostInfoP#totalCostP);
                         if ((!calculatedCost < (!neighborInfo)#totalCostP) || (not (openPriorityQueue#contains (!neighbor)))) then begin
                             (!neighborInfo)#set_totalCostP (!calculatedCost);
-                            (!neighbor)#set_parent (!current);
+                            (!neighbor)#set_parent ((Obj.repr (!current)));
                             if (not (openPriorityQueue#contains (!neighbor))) then begin
                                 if ((!geographicMapInterface_arg)#isOfFourDirections ((!current)#geographicMapCellPosition, (!neighbor)#geographicMapCellPosition)) then begin
                                     ignore (openPriorityQueue#add (!neighbor))

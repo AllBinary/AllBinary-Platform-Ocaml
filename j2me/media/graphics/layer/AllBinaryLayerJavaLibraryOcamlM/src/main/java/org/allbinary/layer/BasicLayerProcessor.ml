@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
+let nULL_LAYER_PROCESSOR_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_LAYER_PROCESSOR : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_LAYER_PROCESSOR_cell with Lazy.Undefined -> java_null)
+let set_nULL_LAYER_PROCESSOR value' = nULL_LAYER_PROCESSOR_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BasicLayerProcessor.get_nULL_LAYER_PROCESSOR" (fun _ -> Obj.repr (get_nULL_LAYER_PROCESSOR ()))
+let () = java_register_static "BasicLayerProcessor.set_nULL_LAYER_PROCESSOR" (fun value' -> set_nULL_LAYER_PROCESSOR value'; Obj.repr ())
 class basicLayerProcessor () =
   object
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -63,8 +68,6 @@ class basicLayerProcessor () =
   end [@@warning "-20"]
 let () = java_register_constructor "BasicLayerProcessor" (fun arguments -> Obj.repr (new basicLayerProcessor (Obj.obj arguments)))
 
-let nULL_LAYER_PROCESSOR = (new basicLayerProcessor ())
-let get_nULL_LAYER_PROCESSOR () = nULL_LAYER_PROCESSOR
-let () = java_register_static "BasicLayerProcessor.get_nULL_LAYER_PROCESSOR" (fun _ -> Obj.repr (get_nULL_LAYER_PROCESSOR ()))
+let () = nULL_LAYER_PROCESSOR_cell := lazy (Obj.repr ((new basicLayerProcessor ())))
 
 

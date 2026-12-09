@@ -27,6 +27,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "WeblisketFinder.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "WeblisketFinder.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 let kEY : string = "installerdata.dat"
 let get_kEY () = kEY
 let () = java_register_static "WeblisketFinder.get_kEY" (fun _ -> Obj.repr (get_kEY ()))
@@ -90,13 +95,9 @@ class weblisketFinder () =
   end [@@warning "-20"]
 let () = java_register_constructor "WeblisketFinder" (fun arguments -> Obj.repr (new weblisketFinder (Obj.obj arguments)))
 
-let instance = (new weblisketFinder ())
-let get_instance () = instance
-let () = java_register_static "WeblisketFinder.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let rec getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 
 and main ((_args : string array)) : unit =
@@ -107,5 +108,7 @@ and main ((_args : string array)) : unit =
         end
 let () = java_register_static "WeblisketFinder.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "WeblisketFinder.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new weblisketFinder ())))
 
 

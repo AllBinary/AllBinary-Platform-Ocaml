@@ -24,6 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.swing.JScrollPane *)
 (* import javax.swing.JTextArea *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GuiLog.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "GuiLog.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class guiLog () =
   object (self)
     val mutable logFormatUtil : Obj.t = Obj.repr 0
@@ -142,14 +147,12 @@ class guiLog () =
   end [@@warning "-20"]
 let () = java_register_constructor "GuiLog" (fun arguments -> Obj.repr (new guiLog (Obj.obj arguments)))
 
-let instance = (new guiLog ())
-let get_instance () = instance
-let () = java_register_static "GuiLog.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "GuiLog.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new guiLog ())))
 
 

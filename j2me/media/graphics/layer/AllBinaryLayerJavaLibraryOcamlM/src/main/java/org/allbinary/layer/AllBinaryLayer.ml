@@ -33,6 +33,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.view.ViewPositionBase *)
 (* import org.allbinary.view.event.ViewPositionEvent *)
 
+let nULL_ALLBINARY_LAYER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_ALLBINARY_LAYER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_ALLBINARY_LAYER_cell with Lazy.Undefined -> java_null)
+let set_nULL_ALLBINARY_LAYER value' = nULL_ALLBINARY_LAYER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AllBinaryLayer.get_nULL_ALLBINARY_LAYER" (fun _ -> Obj.repr (get_nULL_ALLBINARY_LAYER ()))
+let () = java_register_static "AllBinaryLayer.set_nULL_ALLBINARY_LAYER" (fun value' -> set_nULL_ALLBINARY_LAYER value'; Obj.repr ())
 let tYPE : string = "Type: "
 let get_tYPE () = tYPE
 let () = java_register_static "AllBinaryLayer.get_tYPE" (fun _ -> Obj.repr (get_tYPE ()))
@@ -302,8 +307,6 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
   end
 let () = java_register_constructor "AllBinaryLayer" (fun arguments -> Obj.repr (new allBinaryLayer (Obj.obj arguments)))
 
-let nULL_ALLBINARY_LAYER = (new allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (RectangleFactory.get_sINGLETON ()), (ViewPositionBase.get_nULL_VIEW_POSITION ())))
-let get_nULL_ALLBINARY_LAYER () = nULL_ALLBINARY_LAYER
-let () = java_register_static "AllBinaryLayer.get_nULL_ALLBINARY_LAYER" (fun _ -> Obj.repr (get_nULL_ALLBINARY_LAYER ()))
+let () = nULL_ALLBINARY_LAYER_cell := lazy (Obj.repr ((new allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (RectangleFactory.get_sINGLETON ()), (ViewPositionBase.get_nULL_VIEW_POSITION ())))))
 
 

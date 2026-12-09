@@ -264,7 +264,7 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
         ignore ((Obj.magic (!hashtable))#put ((AllBinaryGameLayerManager.get_iD ()), (self#allBinaryGameLayerManagerP)));
         ignore (self#setWaypointBehavior ((Obj.obj (java_new "UnitWaypointBehavior2" (Obj.repr ((Obj.magic self), (Obj.magic (waypointLayerInterfaceFactoryInterface#getNextInstance ((Obj.magic !hashtable), (self#x), (self#y), (self#z))))))))));
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
-        let waypoint : WaypointBase.waypointBase ref = ref (((if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then (Obj.obj (java_new "MultipassNoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ()))))) else (Obj.obj (java_new "NoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ())))))) :> WaypointBase.waypointBase)) in ();
+        let waypoint : WaypointBase.waypointBase ref = ref (((if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then ((Obj.obj (java_new "MultipassNoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ()))))) :> WaypointBase.waypointBase) else ((Obj.obj (java_new "NoCacheWaypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ()))))) :> WaypointBase.waypointBase)) :> WaypointBase.waypointBase)) in ();
         ignore ((self#getWaypointBehavior ())#setWaypoint (!waypoint));
         ignore (super#updateWaypointBehavior ((Obj.magic geographicMapInterface)));
         (self#initRangeHack ())

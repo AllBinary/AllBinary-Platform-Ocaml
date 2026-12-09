@@ -365,7 +365,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         begin
         (try
             let treePath : Obj.t ref = ref ((Obj.repr ((Obj.magic workAreaJTree)#getSelectionPath ()))) in ();
-            (self#rotate ((Obj.magic !treePath), 45));
+            (self#rotate ((Obj.magic !treePath), 45.));
             (self#updateTree ());
             (self#expand_j0 ());
             ignore (self#repaint ())

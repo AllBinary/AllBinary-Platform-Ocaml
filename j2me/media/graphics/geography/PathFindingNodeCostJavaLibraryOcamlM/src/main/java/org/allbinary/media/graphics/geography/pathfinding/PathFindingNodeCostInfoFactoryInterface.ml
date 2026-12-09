@@ -24,7 +24,6 @@ class virtual pathFindingNodeCostInfoFactoryInterface =
     method virtual getInstance : 'any1 'any2 'return . 'any1 * 'any2 * int * int -> 'return
     method virtual getInstance_j4 : 'any1 'any2 'return . 'any1 * 'any2 * int * int -> 'return
     method virtual getInstance_j2 : 'any1 'any2 'return . 'any1 * 'any2 -> 'return
-    method virtual getTotalCost : 'any1 'any2 . 'any1 * 'any2 -> int
     method virtual getTotalCost_j2 : 'any1 'any2 . 'any1 * 'any2 -> int
   end
 

@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import java.util.Enumeration *)
 (* import org.allbinary.game.configuration.persistance.GamePersistanceStrings *)
-(* import org.allbinary.game.input.Input *)
+(* import org.allbinary.game.input.GameInput *)
 (* import org.allbinary.game.input.InputPersistance *)
 (* import org.allbinary.game.input.mapping.event.InputMappingEvent *)
 (* import org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface *)
@@ -128,8 +128,8 @@ class persistentInputMapping ((name : string)) =
         let size : int ref = ref (((!list)#size ())) in ();
         let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let enumeration : java_enumeration ref = ref (((Obj.magic 0) :> java_enumeration)) in ();
-        let mappedToInput : Input.input ref = ref (((Obj.magic 0) :> Input.input)) in ();
-        let gameActionInput : Input.input ref = ref (((Obj.magic 0) :> Input.input)) in ();
+        let mappedToInput : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
+        let gameActionInput : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
         for index = 0 to !size - 1 do
             hashtable := Obj.repr ((Obj.magic (!list)#objectArray.(index)));
             enumeration := ((Obj.magic (!hashtable))#keys ());

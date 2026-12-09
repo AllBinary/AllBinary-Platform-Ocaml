@@ -23,6 +23,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BasicTouchButtonsBuilder.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "BasicTouchButtonsBuilder.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class basicTouchButtonsBuilder () =
   object (self)
     inherit BaseTouchInput.baseTouchInput ()
@@ -51,14 +56,12 @@ class basicTouchButtonsBuilder () =
   end [@@warning "-20"]
 let () = java_register_constructor "BasicTouchButtonsBuilder" (fun arguments -> Obj.repr (new basicTouchButtonsBuilder (Obj.obj arguments)))
 
-let sINGLETON = (new basicTouchButtonsBuilder ())
-let get_sINGLETON () = sINGLETON
-let () = java_register_static "BasicTouchButtonsBuilder.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (sINGLETON))
+        (Obj.magic ((Obj.magic (get_sINGLETON ()))))
         end
 let () = java_register_static "BasicTouchButtonsBuilder.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new basicTouchButtonsBuilder ())))
 
 

@@ -17,7 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
-(* import javax.microedition.media.Control *)
+(* import javax.microedition.media.MidpMediaControl *)
 (* import javax.microedition.media.MediaException *)
 (* import javax.microedition.media.Player *)
 (* import javax.microedition.media.PlayerListener *)
