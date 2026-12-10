@@ -25,25 +25,16 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Document *)
 (* import org.w3c.dom.Node *)
 
-let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map))
-let get_hashMap () = !hashMap
-let set_hashMap value' = hashMap := value'
+let hashMap_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_hashMap : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashMap_cell with Lazy.Undefined -> java_null)
+let set_hashMap value' = hashMap_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GenericProfileDataWorkerType.get_hashMap" (fun _ -> Obj.repr (get_hashMap ()))
-let () = java_register_static "GenericProfileDataWorkerType.set_hashMap" (fun value' -> set_hashMap (Obj.obj value'); Obj.repr ())
-let sAVED_CAPTURE : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "SavedCaptureGenericProfileDataWorkerType.get_sAVED_CAPTURE" (Obj.repr ())))))
-let get_sAVED_CAPTURE () = Obj.magic !sAVED_CAPTURE
-let set_sAVED_CAPTURE value' = sAVED_CAPTURE := Obj.repr value'
+let () = java_register_static "GenericProfileDataWorkerType.set_hashMap" (fun value' -> set_hashMap value'; Obj.repr ())
+let sAVED_CAPTURE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sAVED_CAPTURE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sAVED_CAPTURE_cell with Lazy.Undefined -> java_null)
+let set_sAVED_CAPTURE value' = sAVED_CAPTURE_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GenericProfileDataWorkerType.get_sAVED_CAPTURE" (fun _ -> Obj.repr (get_sAVED_CAPTURE ()))
-let () = java_register_static "GenericProfileDataWorkerType.set_sAVED_CAPTURE" (fun value' -> set_sAVED_CAPTURE (Obj.obj value'); Obj.repr ())
-
-let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
-        let node = Obj.repr node in
-        begin
-        let name_arg : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic node)))) in ();
-        (Obj.magic ((Obj.magic (!hashMap#get (!name_arg)))))
-        end [@@warning "-20"]
-
-let () = java_register_static "GenericProfileDataWorkerType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "GenericProfileDataWorkerType.set_sAVED_CAPTURE" (fun value' -> set_sAVED_CAPTURE value'; Obj.repr ())
 class genericProfileDataWorkerType ((name_arg : string)) =
   object (self)
     val mutable name : string = ""
@@ -82,7 +73,7 @@ class genericProfileDataWorkerType ((name_arg : string)) =
         name <- "";
         ();
         (self#setName (name_arg));
-        ignore (!hashMap#put ((self#getName ()), (Obj.magic self)))
+        ignore ((Obj.obj (get_hashMap ()) : java_hash_map)#put ((self#getName ()), (Obj.magic self)))
       end
   end
 let () = java_register_constructor "GenericProfileDataWorkerType" (fun arguments -> Obj.repr (new genericProfileDataWorkerType (Obj.obj arguments)))
@@ -104,5 +95,17 @@ let get_mOTION () = !mOTION
 let set_mOTION value' = mOTION := value'
 let () = java_register_static "GenericProfileDataWorkerType.get_mOTION" (fun _ -> Obj.repr (get_mOTION ()))
 let () = java_register_static "GenericProfileDataWorkerType.set_mOTION" (fun value' -> set_mOTION (Obj.obj value'); Obj.repr ())
+
+let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
+        let node = Obj.repr node in
+        begin
+        let name_arg : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic node)))) in ();
+        (Obj.magic ((Obj.magic ((Obj.obj (get_hashMap ()) : java_hash_map)#get (!name_arg)))))
+        end [@@warning "-20"]
+let () = java_register_static "GenericProfileDataWorkerType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
+
+let () = sAVED_CAPTURE_cell := lazy (Obj.repr ((Obj.magic (java_call_static "SavedCaptureGenericProfileDataWorkerType.get_sAVED_CAPTURE" (Obj.repr ())))))
 
 

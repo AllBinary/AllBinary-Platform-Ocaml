@@ -32,11 +32,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-let classes : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
-let get_classes () = Obj.magic !classes
-let set_classes value' = classes := Obj.repr value'
+let classes_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_classes : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !classes_cell with Lazy.Undefined -> java_null)
+let set_classes value' = classes_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "AbeClassLoader.get_classes" (fun _ -> Obj.repr (get_classes ()))
-let () = java_register_static "AbeClassLoader.set_classes" (fun value' -> set_classes (Obj.obj value'); Obj.repr ())
+let () = java_register_static "AbeClassLoader.set_classes" (fun value' -> set_classes value'; Obj.repr ())
 let pATH : string ref = ref ((Obj.magic 0))
 let get_pATH () = !pATH
 let set_pATH value' = pATH := value'
@@ -65,7 +65,7 @@ class abeClassLoader (parent, (key_arg : string)) =
 
     method findLoadedClass1 ((name : string)) : string =
         begin
-        (Obj.magic ((Obj.magic !classes)#get (name)))
+        (Obj.magic ((Obj.magic (get_classes ()))#get (name)))
         end [@@warning "-7"]
     
 
@@ -100,7 +100,7 @@ class abeClassLoader (parent, (key_arg : string)) =
                 if (!myClass == (Obj.magic 0)) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
-                ignore ((Obj.magic !classes)#put (name, !myClass))
+                ignore ((Obj.magic (get_classes ()))#put (name, !myClass))
             end else begin
                 ignore ((!logBuffer)#add ((Obj.magic (java_call_static "LogFactory.getInstanceF" (Obj.repr (((("Already Loaded: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))))))
             end;
@@ -141,7 +141,7 @@ class abeClassLoader (parent, (key_arg : string)) =
                 if (!myClass == (Obj.magic 0)) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
-                ignore ((Obj.magic !classes)#put (name, !myClass))
+                ignore ((Obj.magic (get_classes ()))#put (name, !myClass))
             end else begin
                 ignore ((!logBuffer)#add ((Obj.magic (java_call_static "LogFactory.getInstanceF" (Obj.repr (((("Already Loaded: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))))))
             end;
@@ -206,7 +206,7 @@ class abeClassLoader (parent, (key_arg : string)) =
                 if (!myClass == (Obj.magic 0)) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (("Class Not Defineable for: " ^ name))))
                 end;
-                ignore ((Obj.magic !classes)#put (name, !myClass))
+                ignore ((Obj.magic (get_classes ()))#put (name, !myClass))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADER)) then begin
                     ignore ((Obj.magic logUtil)#putF (((("Already Loaded: " ^ name) ^ " with: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))
@@ -237,5 +237,7 @@ class abeClassLoader (parent, (key_arg : string)) =
       end
   end [@@warning "-20"]
 let () = java_register_constructor "AbeClassLoader" (fun arguments -> Obj.repr (new abeClassLoader (Obj.obj arguments)))
+
+let () = classes_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
 
 

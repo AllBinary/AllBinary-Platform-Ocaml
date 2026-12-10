@@ -71,9 +71,9 @@ let () = java_register_static "AcceptableResponseUtil.getInstance" (fun argument
 
 let () = instance_cell := lazy (Obj.repr ((new acceptableResponseUtil ())))
 
-let () =
+let () = Allbinary_java_static_init.run "AcceptableResponseUtil" (fun () ->
         begin
         ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic (java_call_static "AcceptableResponseFactory.getInstance" (Obj.repr ())))#hTML))
-        end
+        end)
 
 

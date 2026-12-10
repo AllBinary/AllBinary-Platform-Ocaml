@@ -24,19 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
 
-let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map))
-let get_hashMap () = !hashMap
-let set_hashMap value' = hashMap := value'
+let hashMap_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_hashMap : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashMap_cell with Lazy.Undefined -> java_null)
+let set_hashMap value' = hashMap_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GameSkill.get_hashMap" (fun _ -> Obj.repr (get_hashMap ()))
-let () = java_register_static "GameSkill.set_hashMap" (fun value' -> set_hashMap (Obj.obj value'); Obj.repr ())
-
-let getInstance : 'any1 'return. 'any1 * string -> 'return = fun (gameSkillType_arg, (extra_arg : string)) ->
-        let gameSkillType_arg = Obj.repr gameSkillType_arg in
-        begin
-        (Obj.magic ((Obj.magic (!hashMap#get ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic gameSkillType_arg)#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))))))))
-        end [@@warning "-20"]
-
-let () = java_register_static "GameSkill.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "GameSkill.set_hashMap" (fun value' -> set_hashMap value'; Obj.repr ())
 class gameSkill ((gameSkillType_arg : GameSkillType.gameSkillType), (extra_arg : string), (time_arg : int)) =
   object (self)
     val mutable gameSkillType : GameSkillType.gameSkillType = (Obj.magic 0)
@@ -142,9 +134,18 @@ class gameSkill ((gameSkillType_arg : GameSkillType.gameSkillType), (extra_arg :
         (self#setExtra (extra_arg));
         (self#setTime (time_arg));
         vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        ignore (!hashMap#put ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((self#getGameSkillType ())#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))), (Obj.magic self)))
+        ignore ((Obj.obj (get_hashMap ()) : java_hash_map)#put ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((self#getGameSkillType ())#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))), (Obj.magic self)))
       end
   end
 let () = java_register_constructor "GameSkill" (fun arguments -> Obj.repr (new gameSkill (Obj.obj arguments)))
+
+let getInstance : 'any1 'return. 'any1 * string -> 'return = fun (gameSkillType_arg, (extra_arg : string)) ->
+        let gameSkillType_arg = Obj.repr gameSkillType_arg in
+        begin
+        (Obj.magic ((Obj.magic ((Obj.obj (get_hashMap ()) : java_hash_map)#get ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic gameSkillType_arg)#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))))))))
+        end [@@warning "-20"]
+let () = java_register_static "GameSkill.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
 
 

@@ -52,7 +52,7 @@ class allMotionRectanglesResultsCacheSingleton () =
   end [@@warning "-20"]
 let () = java_register_constructor "AllMotionRectanglesResultsCacheSingleton" (fun arguments -> Obj.repr (new allMotionRectanglesResultsCacheSingleton (Obj.obj arguments)))
 
-let () =
+let () = Allbinary_java_static_init.run "AllMotionRectanglesResultsCacheSingleton" (fun () ->
         begin
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
@@ -65,6 +65,6 @@ let () =
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, !instance, !sTATIC_BLOCK, e))
         end)
-        end
+        end)
 
 

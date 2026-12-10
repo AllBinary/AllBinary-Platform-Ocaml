@@ -26,18 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#nULL_TABLE))
-let get_hashtable () = Obj.magic !hashtable
-let set_hashtable value' = hashtable := Obj.repr value'
+let hashtable_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_hashtable : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashtable_cell with Lazy.Undefined -> java_null)
+let set_hashtable value' = hashtable_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "TerrainEventHandler.get_hashtable" (fun _ -> Obj.repr (get_hashtable ()))
-let () = java_register_static "TerrainEventHandler.set_hashtable" (fun value' -> set_hashtable (Obj.obj value'); Obj.repr ())
-
-let init () : unit =
-        begin
-        hashtable := Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
-        end
-
-let () = java_register_static "TerrainEventHandler.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
+let () = java_register_static "TerrainEventHandler.set_hashtable" (fun value' -> set_hashtable value'; Obj.repr ())
 class terrainEventHandler () =
   object (self)
     inherit BasicEventHandler.basicEventHandler () as super
@@ -104,16 +97,24 @@ class terrainEventHandler () =
   end
 let () = java_register_constructor "TerrainEventHandler" (fun arguments -> Obj.repr (new terrainEventHandler (Obj.obj arguments)))
 
-let getInstance : 'any1 'return. 'any1 -> 'return = fun (anyType) ->
+let init () : unit =
+        begin
+        set_hashtable (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
+        end
+
+and getInstance : 'any1 'return. 'any1 -> 'return = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
-        let eventHandlerCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic !hashtable)#get (anyType)))) in ();
+        let eventHandlerCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (get_hashtable ()))#get (anyType)))) in ();
         if (!eventHandlerCanBeNull == (Obj.magic 0)) then begin
             eventHandlerCanBeNull := (Obj.repr ((new terrainEventHandler ())));
-            ignore ((Obj.magic !hashtable)#put (anyType, !eventHandlerCanBeNull))
+            ignore ((Obj.magic (get_hashtable ()))#put (anyType, !eventHandlerCanBeNull))
         end;
         (Obj.magic ((Obj.magic !eventHandlerCanBeNull)))
         end
+let () = java_register_static "TerrainEventHandler.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
 let () = java_register_static "TerrainEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = hashtable_cell := lazy (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#nULL_TABLE))
 
 

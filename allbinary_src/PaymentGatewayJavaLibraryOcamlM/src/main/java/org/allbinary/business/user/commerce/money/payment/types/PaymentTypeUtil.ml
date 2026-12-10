@@ -195,9 +195,9 @@ let () = java_register_static "PaymentTypeUtil.getInstance" (fun arguments -> Ob
 
 let () = instance_cell := lazy (Obj.repr ((new paymentTypeUtil ())))
 
-let () =
+let () = Allbinary_java_static_init.run "PaymentTypeUtil" (fun () ->
         begin
         ()
-        end
+        end)
 
 

@@ -22,27 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.util.ABHashtable *)
 
-let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
-let get_hashtable () = Obj.magic !hashtable
-let set_hashtable value' = hashtable := Obj.repr value'
+let hashtable_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_hashtable : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashtable_cell with Lazy.Undefined -> java_null)
+let set_hashtable value' = hashtable_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GameConfigurationTextInput.get_hashtable" (fun _ -> Obj.repr (get_hashtable ()))
-let () = java_register_static "GameConfigurationTextInput.set_hashtable" (fun value' -> set_hashtable (Obj.obj value'); Obj.repr ())
-
-let update : 'any1. 'any1 -> unit = fun (textField) ->
-        let textField = Obj.repr textField in
-        begin
-        let anyType : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic textField)#getLabel ())))) in ();
-        let gameConfigurationTextInput : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic !hashtable)#get (!anyType))))) in ();
-        ignore ((Obj.magic (!gameConfigurationTextInput))#setText (((Obj.magic textField)#getString ())))
-        end [@@warning "-20"]
-
-and getHashtable : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic ((Obj.magic !hashtable)))
-        end
-
-let () = java_register_static "GameConfigurationTextInput.update" (fun arguments -> Obj.repr (update (Obj.obj arguments)))
-let () = java_register_static "GameConfigurationTextInput.getHashtable" (fun arguments -> Obj.repr (getHashtable (Obj.obj arguments)))
+let () = java_register_static "GameConfigurationTextInput.set_hashtable" (fun value' -> set_hashtable value'; Obj.repr ())
 class gameConfigurationTextInput ((label_arg : string), (text_arg : string)) =
   object (self)
     val mutable label : string = ""
@@ -84,7 +68,7 @@ class gameConfigurationTextInput ((label_arg : string), (text_arg : string)) =
         ();
         (self#setText (text_arg));
         (self#setLabel (label_arg));
-        ignore ((Obj.magic !hashtable)#put ((self#getLabel ()), (Obj.magic self)))
+        ignore ((Obj.magic (get_hashtable ()))#put ((self#getLabel ()), (Obj.magic self)))
       end
   end
 let () = java_register_constructor "GameConfigurationTextInput" (fun arguments -> Obj.repr (new gameConfigurationTextInput (Obj.obj arguments)))
@@ -100,5 +84,22 @@ let get_sIMULATOR_PORT () = !sIMULATOR_PORT
 let set_sIMULATOR_PORT value' = sIMULATOR_PORT := value'
 let () = java_register_static "GameConfigurationTextInput.get_sIMULATOR_PORT" (fun _ -> Obj.repr (get_sIMULATOR_PORT ()))
 let () = java_register_static "GameConfigurationTextInput.set_sIMULATOR_PORT" (fun value' -> set_sIMULATOR_PORT (Obj.obj value'); Obj.repr ())
+
+let update : 'any1. 'any1 -> unit = fun (textField) ->
+        let textField = Obj.repr textField in
+        begin
+        let anyType : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic textField)#getLabel ())))) in ();
+        let gameConfigurationTextInput : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (get_hashtable ()))#get (!anyType))))) in ();
+        ignore ((Obj.magic (!gameConfigurationTextInput))#setText (((Obj.magic textField)#getString ())))
+        end [@@warning "-20"]
+
+and getHashtable : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.magic (get_hashtable ()))))
+        end
+let () = java_register_static "GameConfigurationTextInput.update" (fun arguments -> Obj.repr (update (Obj.obj arguments)))
+let () = java_register_static "GameConfigurationTextInput.getHashtable" (fun arguments -> Obj.repr (getHashtable (Obj.obj arguments)))
+
+let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
 
 

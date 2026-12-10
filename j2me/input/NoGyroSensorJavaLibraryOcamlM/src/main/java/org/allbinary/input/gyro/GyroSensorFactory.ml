@@ -18,24 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
-let allBinaryGyroSensor : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AllBinaryOrientationSensor.get_nULL_ALLBINARY_ORIENTATION_SENSOR" (Obj.repr ())))))
-let get_allBinaryGyroSensor () = Obj.magic !allBinaryGyroSensor
-let set_allBinaryGyroSensor value' = allBinaryGyroSensor := Obj.repr value'
+let allBinaryGyroSensor_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_allBinaryGyroSensor : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !allBinaryGyroSensor_cell with Lazy.Undefined -> java_null)
+let set_allBinaryGyroSensor value' = allBinaryGyroSensor_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GyroSensorFactory.get_allBinaryGyroSensor" (fun _ -> Obj.repr (get_allBinaryGyroSensor ()))
-let () = java_register_static "GyroSensorFactory.set_allBinaryGyroSensor" (fun value' -> set_allBinaryGyroSensor (Obj.obj value'); Obj.repr ())
-
-let init () : unit =
-        begin
-        allBinaryGyroSensor := Obj.repr ((new NoGyroSensor.noGyroSensor ()))
-        end
-
-and getInstance : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic ((Obj.magic !allBinaryGyroSensor)))
-        end
-
-let () = java_register_static "GyroSensorFactory.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
-let () = java_register_static "GyroSensorFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "GyroSensorFactory.set_allBinaryGyroSensor" (fun value' -> set_allBinaryGyroSensor value'; Obj.repr ())
 class gyroSensorFactory () =
   object
 
@@ -45,5 +32,19 @@ class gyroSensorFactory () =
       end
   end
 let () = java_register_constructor "GyroSensorFactory" (fun arguments -> Obj.repr (new gyroSensorFactory (Obj.obj arguments)))
+
+let init () : unit =
+        begin
+        set_allBinaryGyroSensor ((new NoGyroSensor.noGyroSensor ()))
+        end
+
+and getInstance : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.magic (get_allBinaryGyroSensor ()))))
+        end
+let () = java_register_static "GyroSensorFactory.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
+let () = java_register_static "GyroSensorFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = allBinaryGyroSensor_cell := lazy (Obj.repr ((Obj.magic (java_call_static "AllBinaryOrientationSensor.get_nULL_ALLBINARY_ORIENTATION_SENSOR" (Obj.repr ())))))
 
 

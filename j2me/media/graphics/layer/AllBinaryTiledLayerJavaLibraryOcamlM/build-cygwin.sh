@@ -315,9 +315,28 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
         fi
         if [ -z "$run_failure" ]; then
             mapfile -t link_units < <(tr -d '\r' < "$run_dir/link.txt")
-            if ! "$compiler" -c -w -a "${platform_flags[@]}" "${include_flags[@]}" -o "$run_dir/jcheck_main.cmx" "$run_dir/jcheck_main.ml" > "$run_dir/main.log" 2>&1; then
+            # OCaml check session 3 (12-09): the link runs in $run_dir/l on hard links (copies if linking fails) of the units
+            # by name, so the command has short names: with full paths a link command over ~64K characters made ocamlopt use
+            # a response file whose quoted names flexlink can not read ("Cannot find file '/tmp/camlstartup..o'",
+            # microemu-jsr-135 309 units)
+            link_dir="$run_dir/l"
+            mkdir -p "$link_dir"
+            link_names=()
+            for link_unit in "${link_units[@]}"; do
+                link_base="$(basename "$link_unit" .cmx)"
+                ln -f "$link_unit" "$link_dir/$link_base.cmx" 2>/dev/null || cp -f "$link_unit" "$link_dir/$link_base.cmx" || run_failure="link unit $link_unit not found"
+                ln -f "${link_unit%.cmx}.o" "$link_dir/$link_base.o" 2>/dev/null || cp -f "${link_unit%.cmx}.o" "$link_dir/$link_base.o" || run_failure="link object of $link_unit not found"
+                link_names+=("$link_base.cmx")
+            done
+            link_stubs=()
+            for stub_object in "${stub_objects[@]}"; do
+                cp -f "$stub_object" "$link_dir/" && link_stubs+=("$(basename "$stub_object")")
+            done
+            if [ -n "$run_failure" ]; then
+                :
+            elif ! "$compiler" -c -w -a "${platform_flags[@]}" "${include_flags[@]}" -o "$run_dir/jcheck_main.cmx" "$run_dir/jcheck_main.ml" > "$run_dir/main.log" 2>&1; then
                 run_failure="check main unit did not compile: $(head -c 2000 "$run_dir/main.log")"
-            elif ! "$compiler" -o "$run_dir/jcheck.exe" -I +threads unix.cmxa threads.cmxa "${stub_objects[@]}" "${link_units[@]}" "$run_dir/jcheck_main.cmx" > "$run_dir/link.log" 2>&1; then
+            elif ! cp -f "$run_dir/jcheck_main.cmx" "$run_dir/jcheck_main.o" "$link_dir/" || ! (cd "$link_dir" && "$compiler" -o "$run_dir/jcheck.exe" -I +threads unix.cmxa threads.cmxa "${link_stubs[@]}" "${link_names[@]}" jcheck_main.cmx > "$run_dir/link.log" 2>&1); then
                 run_failure="link failed: $(head -c 3000 "$run_dir/link.log")"
             else
                 run_output="$(cd "$run_dir" && timeout "${OCAML_RUN_TIMEOUT:-120}" ./jcheck.exe 2>&1 | tr -d '\r')"

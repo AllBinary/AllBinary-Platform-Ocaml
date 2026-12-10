@@ -55,9 +55,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-let rESOURCES : string = (" Resources" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)
-let get_rESOURCES () = rESOURCES
+let rESOURCES_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_rESOURCES : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !rESOURCES_cell with Lazy.Undefined -> java_null)
+let set_rESOURCES value' = rESOURCES_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "StoreFront.get_rESOURCES" (fun _ -> Obj.repr (get_rESOURCES ()))
+let () = java_register_static "StoreFront.set_rESOURCES" (fun value' -> set_rESOURCES value'; Obj.repr ())
 let jskip_storeFront : bool ref = ref false
 class storeFront () =
   object (self)
@@ -245,9 +247,9 @@ class storeFront () =
         testHomeHostNamePath <- (self#createPath_j2 ((!storeFrontData)#tESTHOMEHOSTNAMEPATH, storeHashMap));
         testHostName <- (Obj.magic (storeHashMap#get ((!storeFrontData)#tESTHOSTNAME)));
         testHostNamePath <- (self#createPath_j2 ((!storeFrontData)#tESTHOSTNAMEPATH, storeHashMap));
-        imagePath <- (self#createPath_j3 (rESOURCES, (!storeFrontData)#iMAGEPATH, storeHashMap));
+        imagePath <- (self#createPath_j3 ((Obj.obj (get_rESOURCES ()) : string), (!storeFrontData)#iMAGEPATH, storeHashMap));
         staticPath <- (self#createPath_j3 ((" Products" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR), (!storeFrontData)#sTATICPATH, storeHashMap));
-        categoryPath <- (self#createPath_j3 (rESOURCES, (!storeFrontData)#cATEGORYPATH, storeHashMap));
+        categoryPath <- (self#createPath_j3 ((Obj.obj (get_rESOURCES ()) : string), (!storeFrontData)#cATEGORYPATH, storeHashMap));
         inventoryControl <- (Obj.magic (storeHashMap#get ((!storeFrontData)#iNVENTORYCONTROL)));
         subStores <- (Obj.magic (storeHashMap#get ((!storeFrontData)#sUBSTORES)));
         tagLocation <- (Obj.magic (storeHashMap#get ((!storeFrontData)#tAGLOCATION)));
@@ -1175,5 +1177,7 @@ let new_storeFront_1_HashMap ((hashMap : java_hash_map)) =
             (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ((Obj.magic !document)))))
         end;
   self [@@warning "-26-27"]
+
+let () = rESOURCES_cell := lazy (Obj.repr ((" Resources" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR)))
 
 

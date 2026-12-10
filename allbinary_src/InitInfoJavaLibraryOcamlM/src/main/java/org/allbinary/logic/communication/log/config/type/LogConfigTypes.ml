@@ -87,9 +87,9 @@ let init () : unit =
         end
 let () = java_register_static "LogConfigTypes.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
 
-let () =
+let () = Allbinary_java_static_init.run "LogConfigTypes" (fun () ->
         begin
         ignore (Obj.magic (java_call_static "LogConfigTypes.init" (Obj.repr ())))
-        end
+        end)
 
 

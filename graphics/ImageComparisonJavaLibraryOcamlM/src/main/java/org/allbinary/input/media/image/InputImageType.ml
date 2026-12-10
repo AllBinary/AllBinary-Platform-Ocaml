@@ -22,26 +22,20 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.logic.StdUtil *)
 
-let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map))
-let get_hashMap () = !hashMap
-let set_hashMap value' = hashMap := value'
+let hashMap_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_hashMap : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashMap_cell with Lazy.Undefined -> java_null)
+let set_hashMap value' = hashMap_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "InputImageType.get_hashMap" (fun _ -> Obj.repr (get_hashMap ()))
-let () = java_register_static "InputImageType.set_hashMap" (fun value' -> set_hashMap (Obj.obj value'); Obj.repr ())
+let () = java_register_static "InputImageType.set_hashMap" (fun value' -> set_hashMap value'; Obj.repr ())
 let tYPE_VECTOR : BasicArrayList.basicArrayList = ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
 let get_tYPE_VECTOR () = tYPE_VECTOR
 let () = java_register_static "InputImageType.get_tYPE_VECTOR" (fun _ -> Obj.repr (get_tYPE_VECTOR ()))
 
-let getInstance : 'return. string -> 'return = fun ((imageTypeString : string)) ->
-        begin
-        (Obj.magic ((Obj.magic (!hashMap#get (imageTypeString)))))
-        end
-
-and getAllAsVector : 'return. unit -> 'return = fun () ->
+let getAllAsVector : 'return. unit -> 'return = fun () ->
         begin
         (Obj.magic (tYPE_VECTOR))
         end
 
-let () = java_register_static "InputImageType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "InputImageType.getAllAsVector" (fun arguments -> Obj.repr (getAllAsVector (Obj.obj arguments)))
 class inputImageType ((name_arg : string), (index_arg : int)) =
   object (self)
@@ -79,7 +73,7 @@ class inputImageType ((name_arg : string), (index_arg : int)) =
         name <- name_arg;
         index <- index_arg;
         ignore (tYPE_VECTOR#add ((Obj.magic self)));
-        ignore (!hashMap#put ((self#getName ()), (Obj.magic self)))
+        ignore ((Obj.obj (get_hashMap ()) : java_hash_map)#put ((self#getName ()), (Obj.magic self)))
       end
   end
 let () = java_register_constructor "InputImageType" (fun arguments -> Obj.repr (new inputImageType (Obj.obj arguments)))
@@ -101,5 +95,13 @@ let get_mOTION () = !mOTION
 let set_mOTION value' = mOTION := value'
 let () = java_register_static "InputImageType.get_mOTION" (fun _ -> Obj.repr (get_mOTION ()))
 let () = java_register_static "InputImageType.set_mOTION" (fun value' -> set_mOTION (Obj.obj value'); Obj.repr ())
+
+let getInstance : 'return. string -> 'return = fun ((imageTypeString : string)) ->
+        begin
+        (Obj.magic ((Obj.magic ((Obj.obj (get_hashMap ()) : java_hash_map)#get (imageTypeString)))))
+        end
+let () = java_register_static "InputImageType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
 
 

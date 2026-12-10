@@ -21,30 +21,16 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData *)
 (* import org.allbinary.logic.StdUtil *)
 
-let userNameEvenNameHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map))
-let get_userNameEvenNameHashMap () = !userNameEvenNameHashMap
-let set_userNameEvenNameHashMap value' = userNameEvenNameHashMap := value'
+let userNameEvenNameHashMap_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_userNameEvenNameHashMap : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !userNameEvenNameHashMap_cell with Lazy.Undefined -> java_null)
+let set_userNameEvenNameHashMap value' = userNameEvenNameHashMap_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "UserEmailEventNameData.get_userNameEvenNameHashMap" (fun _ -> Obj.repr (get_userNameEvenNameHashMap ()))
-let () = java_register_static "UserEmailEventNameData.set_userNameEvenNameHashMap" (fun value' -> set_userNameEvenNameHashMap (Obj.obj value'); Obj.repr ())
+let () = java_register_static "UserEmailEventNameData.set_userNameEvenNameHashMap" (fun value' -> set_userNameEvenNameHashMap value'; Obj.repr ())
 let nextId : int ref = ref (0)
 let get_nextId () = !nextId
 let set_nextId value' = nextId := value'
 let () = java_register_static "UserEmailEventNameData.get_nextId" (fun _ -> Obj.repr (get_nextId ()))
 let () = java_register_static "UserEmailEventNameData.set_nextId" (fun value' -> set_nextId (Obj.obj value'); Obj.repr ())
-
-let getInstance : 'return. string -> 'return = fun ((userEmailEventNameString : string)) ->
-        try
-        begin
-        let userEmailEventNameData : Obj.t ref = ref ((Obj.repr (Obj.magic (!userNameEvenNameHashMap#get (userEmailEventNameString))))) in ();
-        if ((Obj.magic !userEmailEventNameData) == (Obj.magic 0)) then begin
-            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
-        end else begin
-            raise (Java_return (Obj.repr ((Obj.magic !userEmailEventNameData))))
-        end
-        end
-        with Java_return value -> Obj.obj value
-
-let () = java_register_static "UserEmailEventNameData.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 class userEmailEventNameData ((eventHandlerName_arg : string)) =
   object (self)
     val mutable eventNameId : int = 0
@@ -65,7 +51,7 @@ class userEmailEventNameData ((eventHandlerName_arg : string)) =
 
     method isEvent ((userEmailEventNameString : string)) : bool =
         begin
-        (!userNameEvenNameHashMap#containsKey (userEmailEventNameString))
+        ((Obj.obj (get_userNameEvenNameHashMap ()) : java_hash_map)#containsKey (userEmailEventNameString))
         end
     
 
@@ -81,7 +67,7 @@ class userEmailEventNameData ((eventHandlerName_arg : string)) =
         ();
         eventHandlerName <- eventHandlerName_arg;
         (self#initNextId ());
-        ignore (!userNameEvenNameHashMap#put (eventHandlerName, (Obj.magic self)))
+        ignore ((Obj.obj (get_userNameEvenNameHashMap ()) : java_hash_map)#put (eventHandlerName, (Obj.magic self)))
       end
   end
 let () = java_register_constructor "UserEmailEventNameData" (fun arguments -> Obj.repr (new userEmailEventNameData (Obj.obj arguments)))
@@ -181,5 +167,20 @@ let () = java_register_static "UserEmailEventNameData.get_qUOTEREQUEST" (fun _ -
 let nEWPASSWORD = (new userEmailEventNameData ("New Password"))
 let get_nEWPASSWORD () = nEWPASSWORD
 let () = java_register_static "UserEmailEventNameData.get_nEWPASSWORD" (fun _ -> Obj.repr (get_nEWPASSWORD ()))
+
+let getInstance : 'return. string -> 'return = fun ((userEmailEventNameString : string)) ->
+        try
+        begin
+        let userEmailEventNameData : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.obj (get_userNameEvenNameHashMap ()) : java_hash_map)#get (userEmailEventNameString))))) in ();
+        if ((Obj.magic !userEmailEventNameData) == (Obj.magic 0)) then begin
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
+        end else begin
+            raise (Java_return (Obj.repr ((Obj.magic !userEmailEventNameData))))
+        end
+        end
+        with Java_return value -> Obj.obj value
+let () = java_register_static "UserEmailEventNameData.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = userNameEvenNameHashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
 
 

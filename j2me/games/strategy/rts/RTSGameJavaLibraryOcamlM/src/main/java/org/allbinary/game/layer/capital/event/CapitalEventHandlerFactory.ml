@@ -49,11 +49,11 @@ class capitalEventHandlerFactory () =
   end
 let () = java_register_constructor "CapitalEventHandlerFactory" (fun arguments -> Obj.repr (new capitalEventHandlerFactory (Obj.obj arguments)))
 
-let () =
+let () = Allbinary_java_static_init.run "CapitalEventHandlerFactory" (fun () ->
         begin
         for index = ((Array.length capitalEventHandlerArray) - 1) downto 0 do
             capitalEventHandlerArray.(index) <- (new CapitalEventHandler.capitalEventHandler ())
         done
-        end
+        end)
 
 

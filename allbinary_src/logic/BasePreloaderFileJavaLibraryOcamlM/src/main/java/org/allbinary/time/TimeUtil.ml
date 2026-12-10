@@ -19,9 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import java.util.Calendar *)
 
-let calendar : java_calendar = ((java_calendar_get_instance ()) :> java_calendar)
-let get_calendar () = calendar
+let calendar_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_calendar : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !calendar_cell with Lazy.Undefined -> java_null)
+let set_calendar value' = calendar_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "TimeUtil.get_calendar" (fun _ -> Obj.repr (get_calendar ()))
+let () = java_register_static "TimeUtil.set_calendar" (fun value' -> set_calendar value'; Obj.repr ())
 class timeUtil () =
   object (self)
     
@@ -62,9 +64,9 @@ class timeUtil () =
 
     method getTotalTime ((yearString : string), (monthString : string), (dayString : string), (hourString : string), (minuteString : string), (secondString : string)) : int =
         begin
-        let time : int ref = ref ((calendar#getTimeInMillis ())) in ();
-        (self#setExpirationCalendar (calendar, yearString, monthString, dayString, hourString, minuteString, secondString));
-        let timeDelta : int ref = ref ((calendar#getTimeInMillis ())) in ();
+        let time : int ref = ref (((Obj.obj (get_calendar ()) : java_calendar)#getTimeInMillis ())) in ();
+        (self#setExpirationCalendar ((Obj.obj (get_calendar ()) : java_calendar), yearString, monthString, dayString, hourString, minuteString, secondString));
+        let timeDelta : int ref = ref (((Obj.obj (get_calendar ()) : java_calendar)#getTimeInMillis ())) in ();
         (!timeDelta - !time)
         end
 
@@ -84,5 +86,7 @@ let getInstance : 'return. unit -> 'return = fun () ->
         (Obj.magic (instance))
         end
 let () = java_register_static "TimeUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = calendar_cell := lazy (Obj.repr ((java_calendar_get_instance ())))
 
 

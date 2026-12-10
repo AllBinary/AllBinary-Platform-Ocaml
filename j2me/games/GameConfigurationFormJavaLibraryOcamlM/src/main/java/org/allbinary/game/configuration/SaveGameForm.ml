@@ -25,18 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.displayable.screen.CommandForm *)
 (* import org.allbinary.logic.ABSystemWrapper *)
 
-let fORM : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CommandForm.getNullCommandForm" (Obj.repr ())))))
-let get_fORM () = Obj.magic !fORM
-let set_fORM value' = fORM := Obj.repr value'
+let fORM_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_fORM : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !fORM_cell with Lazy.Undefined -> java_null)
+let set_fORM value' = fORM_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "SaveGameForm.get_fORM" (fun _ -> Obj.repr (get_fORM ()))
-let () = java_register_static "SaveGameForm.set_fORM" (fun value' -> set_fORM (Obj.obj value'); Obj.repr ())
-
-let getInstance : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic ((Obj.magic !fORM)))
-        end
-
-let () = java_register_static "SaveGameForm.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "SaveGameForm.set_fORM" (fun value' -> set_fORM value'; Obj.repr ())
 class saveGameForm (commandListener, (title_arg : string), (backgrounBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
     inherit CommandForm.commandForm (commandListener, title_arg, backgrounBasicColor, foregroundBasicColor)
@@ -74,9 +67,17 @@ let createForm : 'any1 'any3 'any4 'return. 'any1 * string * 'any3 * 'any4 -> 'r
         let backgrounBasicColor = Obj.repr backgrounBasicColor in
         let foregroundBasicColor = Obj.repr foregroundBasicColor in
         begin
-        fORM := Obj.repr ((new saveGameForm ((Obj.magic commandListener), title, (Obj.magic backgrounBasicColor), (Obj.magic foregroundBasicColor))));
-        (Obj.magic ((Obj.magic !fORM)))
+        set_fORM ((new saveGameForm ((Obj.magic commandListener), title, (Obj.magic backgrounBasicColor), (Obj.magic foregroundBasicColor))));
+        (Obj.magic ((Obj.magic (get_fORM ()))))
         end [@@warning "-20"]
+
+and getInstance : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.magic (get_fORM ()))))
+        end
 let () = java_register_static "SaveGameForm.createForm" (fun arguments -> Obj.repr (createForm (Obj.obj arguments)))
+let () = java_register_static "SaveGameForm.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = fORM_cell := lazy (Obj.repr ((Obj.magic (java_call_static "CommandForm.getNullCommandForm" (Obj.repr ())))))
 
 

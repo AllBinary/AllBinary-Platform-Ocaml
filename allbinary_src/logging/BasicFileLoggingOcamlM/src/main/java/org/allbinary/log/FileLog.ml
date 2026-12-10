@@ -47,9 +47,11 @@ let get_fileName : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !fileNam
 let set_fileName value' = fileName_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "FileLog.get_fileName" (fun _ -> Obj.repr (get_fileName ()))
 let () = java_register_static "FileLog.set_fileName" (fun value' -> set_fileName value'; Obj.repr ())
-let backupFileName : string = ((Obj.obj (get_fileName ()) : string) ^ (".bak"))
-let get_backupFileName () = backupFileName
+let backupFileName_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_backupFileName : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !backupFileName_cell with Lazy.Undefined -> java_null)
+let set_backupFileName value' = backupFileName_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "FileLog.get_backupFileName" (fun _ -> Obj.repr (get_backupFileName ()))
+let () = java_register_static "FileLog.set_backupFileName" (fun value' -> set_backupFileName value'; Obj.repr ())
 let oRG_ALLBINARY : string = "org.allbinary: "
 let get_oRG_ALLBINARY () = oRG_ALLBINARY
 let () = java_register_static "FileLog.get_oRG_ALLBINARY" (fun _ -> Obj.repr (get_oRG_ALLBINARY ()))
@@ -58,11 +60,11 @@ let get_firstTime () = !firstTime
 let set_firstTime value' = firstTime := value'
 let () = java_register_static "FileLog.get_firstTime" (fun _ -> Obj.repr (get_firstTime ()))
 let () = java_register_static "FileLog.set_firstTime" (fun value' -> set_firstTime (Obj.obj value'); Obj.repr ())
-let logFile : java_file ref = ref (((new java_file (Obj.repr (logPath, (Obj.obj (get_fileName ()) : string)))) :> java_file))
-let get_logFile () = !logFile
-let set_logFile value' = logFile := value'
+let logFile_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_logFile : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !logFile_cell with Lazy.Undefined -> java_null)
+let set_logFile value' = logFile_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "FileLog.get_logFile" (fun _ -> Obj.repr (get_logFile ()))
-let () = java_register_static "FileLog.set_logFile" (fun value' -> set_logFile (Obj.obj value'); Obj.repr ())
+let () = java_register_static "FileLog.set_logFile" (fun value' -> set_logFile value'; Obj.repr ())
 let logFileBak : java_file ref = ref (((Obj.magic 0) :> java_file))
 let get_logFileBak () = !logFileBak
 let set_logFileBak value' = logFileBak := value'
@@ -93,16 +95,16 @@ let () = java_register_constructor "FileLog" (fun arguments -> Obj.repr (new fil
 let rec createLogFile () : bool =
         begin
         (try
-            logFile := (new java_file (Obj.repr (logPath, (Obj.obj (get_fileName ()) : string))));
+            set_logFile ((new java_file (Obj.repr (logPath, (Obj.obj (get_fileName ()) : string)))));
             if (not !firstTime) then begin
-                fileOut := (new java_buffered_writer (Obj.repr ((new java_file_writer (Obj.repr (!logFile))))))
+                fileOut := (new java_buffered_writer (Obj.repr ((new java_file_writer (Obj.repr ((Obj.obj (get_logFile ()) : java_file)))))))
             end else begin
                 firstTime := false;
-                let raFile : Obj.t ref = ref ((Obj.repr (new RandomAccessFile.randomAccessFile (!logFile, "rw")))) in ();
+                let raFile : Obj.t ref = ref ((Obj.repr (new RandomAccessFile.randomAccessFile ((Obj.obj (get_logFile ()) : java_file), "rw")))) in ();
                 ignore ((Obj.magic (!raFile))#seek (((Obj.magic (!raFile))#length ())));
                 fileOut := (new java_buffered_writer (Obj.repr ((new java_file_writer (Obj.repr (((Obj.magic (!raFile))#getFD ())))))))
             end;
-            let canWrite : bool ref = ref ((!logFile#canWrite ())) in ();
+            let canWrite : bool ref = ref (((Obj.obj (get_logFile ()) : java_file)#canWrite ())) in ();
             !canWrite
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_endline (java_string_of (Obj.repr (("Error Creating Log: " ^ java_string_of (Obj.repr (e)))))));
@@ -114,15 +116,15 @@ and createLogFileBackup () : bool =
         begin
         (try
             let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            logFileBak := (new java_file (Obj.repr (logPath, (java_string_of (Obj.repr ((((!stringMaker)#append (backupFileName))#append ((CommonSeps.getInstance ())#pERIOD))#appendint (!backupIndex)))))));
+            logFileBak := (new java_file (Obj.repr (logPath, (java_string_of (Obj.repr ((((!stringMaker)#append ((Obj.obj (get_backupFileName ()) : string)))#append ((CommonSeps.getInstance ())#pERIOD))#appendint (!backupIndex)))))));
             while (!logFileBak#isFile ()) do
                 backupIndex := !backupIndex + 1;
                 ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
-                logFileBak := (new java_file (Obj.repr (logPath, (java_string_of (Obj.repr ((((!stringMaker)#append (backupFileName))#append ((CommonSeps.getInstance ())#pERIOD))#appendint (!backupIndex)))))))
+                logFileBak := (new java_file (Obj.repr (logPath, (java_string_of (Obj.repr ((((!stringMaker)#append ((Obj.obj (get_backupFileName ()) : string)))#append ((CommonSeps.getInstance ())#pERIOD))#appendint (!backupIndex)))))))
             done;
             let line : string ref = ref ("") in ();
             let tmpOut : java_buffered_writer ref = ref (((new java_buffered_writer (Obj.repr ((new java_file_writer (Obj.repr (!logFileBak)))))) :> java_buffered_writer)) in ();
-            let tmpIn : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr ((new java_file_reader (Obj.repr (!logFile)))))) :> java_buffered_reader)) in ();
+            let tmpIn : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr ((new java_file_reader (Obj.repr ((Obj.obj (get_logFile ()) : java_file))))))) :> java_buffered_reader)) in ();
             while ((!tmpIn)#ready ()) do
                 line := ((!tmpIn)#readLine ());
                 ignore ((!tmpOut)#write (!line, 0, (String.length (!line))));
@@ -131,7 +133,7 @@ and createLogFileBackup () : bool =
             ignore ((!tmpOut)#flush ());
             ignore ((!tmpOut)#close ());
             ignore ((!tmpIn)#close ());
-            ignore (!logFile#delete ());
+            ignore ((Obj.obj (get_logFile ()) : java_file)#delete ());
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_endline (java_string_of (Obj.repr (("Error Creating Backup: " ^ java_string_of (Obj.repr (e)))))));
@@ -168,7 +170,7 @@ and put_j4 : 'any2. string * 'any2 * string * exn -> string = fun ((specialMessa
                     raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Log File Creation Error")))))))
                 end
             end;
-            let length : int ref = ref ((!logFile#length ())) in ();
+            let length : int ref = ref (((Obj.obj (get_logFile ()) : java_file)#length ())) in ();
             if (!length > logLength) then begin
                 if ((not ((createLogFileBackup ()))) || ((createLogFile ()) = false)) then begin
                     raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Couldn't Create a Backup file")))))))
@@ -207,7 +209,7 @@ and put_j4_String_Object_String_Throwable : 'any2. string * 'any2 * string * exn
                     raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Log File Creation Error")))))))
                 end
             end;
-            let length : int ref = ref ((!logFile#length ())) in ();
+            let length : int ref = ref (((Obj.obj (get_logFile ()) : java_file)#length ())) in ();
             if (!length > logLength) then begin
                 if ((not ((createLogFileBackup ()))) || ((createLogFile ()) = false)) then begin
                     raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Couldn't Create a Backup file")))))))
@@ -251,7 +253,7 @@ and put_j4_String_String_String_Exception ((specialMessage : string), (className
                     raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Log File Creation Error")))))))
                 end
             end;
-            let length : int ref = ref ((!logFile#length ())) in ();
+            let length : int ref = ref (((Obj.obj (get_logFile ()) : java_file)#length ())) in ();
             if (!length > logLength) then begin
                 if ((not ((createLogFileBackup ()))) || ((createLogFile ()) = false)) then begin
                     raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Couldn't Create a Backup file")))))))
@@ -292,5 +294,9 @@ let () = java_register_static "FileLog.getFilePath" (fun arguments -> Obj.repr (
 let () = extension_cell := lazy (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("dat"))))))
 
 let () = fileName_cell := lazy (Obj.repr ((Obj.obj (java_new "String" (Obj.repr (("log." ^ java_string_of (Obj.repr ((Obj.obj (get_extension ()) : string))))))))))
+
+let () = backupFileName_cell := lazy (Obj.repr (((Obj.obj (get_fileName ()) : string) ^ (".bak"))))
+
+let () = logFile_cell := lazy (Obj.repr ((new java_file (Obj.repr (logPath, (Obj.obj (get_fileName ()) : string))))))
 
 

@@ -28,11 +28,11 @@ open Allbinary_java [@@warning "-33"]
 (* import java.io.LineNumberReader *)
 (* import org.allbinary.util.BasicArrayList *)
 
-let stdinput : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr ((new java_input_stream_reader (Obj.repr ((Obj.magic (java_call_static "System.get_in_" (Obj.repr ()))))))))) :> java_buffered_reader))
-let get_stdinput () = !stdinput
-let set_stdinput value' = stdinput := value'
+let stdinput_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_stdinput : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !stdinput_cell with Lazy.Undefined -> java_null)
+let set_stdinput value' = stdinput_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "SetLicenseInitInfo.get_stdinput" (fun _ -> Obj.repr (get_stdinput ()))
-let () = java_register_static "SetLicenseInitInfo.set_stdinput" (fun value' -> set_stdinput (Obj.obj value'); Obj.repr ())
+let () = java_register_static "SetLicenseInitInfo.set_stdinput" (fun value' -> set_stdinput value'; Obj.repr ())
 class setLicenseInitInfo ((options : string array)) =
   object (self)
     val mutable vector : BasicArrayList.basicArrayList = (Obj.magic 0)
@@ -96,5 +96,7 @@ let main ((args : string array)) : unit =
         ignore ((Obj.magic (!initInfo))#createNewLicenseInitInfo ((new BasicArrayListD.basicArrayListD ())))
         end
 let () = java_register_static "SetLicenseInitInfo.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
+
+let () = stdinput_cell := lazy (Obj.repr ((new java_buffered_reader (Obj.repr ((new java_input_stream_reader (Obj.repr ((Obj.magic (java_call_static "System.get_in_" (Obj.repr ())))))))))))
 
 

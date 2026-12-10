@@ -33,9 +33,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.ABHashtable *)
 (* import org.allbinary.util.EnumerationUtil *)
 
-let hashTable : Obj.t = (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
-let get_hashTable () = Obj.magic hashTable
+let hashTable_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_hashTable : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashTable_cell with Lazy.Undefined -> java_null)
+let set_hashTable value' = hashTable_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "RemoteHighScores.get_hashTable" (fun _ -> Obj.repr (get_hashTable ()))
+let () = java_register_static "RemoteHighScores.set_hashTable" (fun value' -> set_hashTable value'; Obj.repr ())
 class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (softwareInformation_arg : SoftwareInformation.softwareInformation), (gameInfo : GameInfo.gameInfo), (heading_arg : string), (columnTwoHeading_arg : string), (ascending_arg : bool), (preload : bool)) =
   object (self)
     inherit HighScores.highScores ((java_string_of (Obj.repr (Obj.magic gameInfo))), heading_arg, columnTwoHeading_arg)
@@ -147,10 +149,10 @@ and getInstancePreload : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 * stri
         begin
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
-            let highScores : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic hashTable)#get ((Obj.magic gameInfo)))))) in ();
+            let highScores : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (get_hashTable ()))#get ((Obj.magic gameInfo)))))) in ();
             if ((Obj.magic !highScores) == (Obj.magic 0)) then begin
                 highScores := Obj.repr ((new remoteHighScores ((Obj.magic abeClientInformation_arg), (Obj.magic softwareInformation_arg), (Obj.magic gameInfo), heading, columnTwoHeading, isAscending, preload)));
-                ignore ((Obj.magic hashTable)#put ((Obj.magic gameInfo), (Obj.magic !highScores)))
+                ignore ((Obj.magic (get_hashTable ()))#put ((Obj.magic gameInfo), (Obj.magic !highScores)))
             end;
             (Obj.magic ((Obj.magic !highScores)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -161,5 +163,7 @@ and getInstancePreload : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 * stri
         end [@@warning "-20"]
 let () = java_register_static "RemoteHighScores.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "RemoteHighScores.getInstancePreload" (fun arguments -> Obj.repr (getInstancePreload (Obj.obj arguments)))
+
+let () = hashTable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
 
 

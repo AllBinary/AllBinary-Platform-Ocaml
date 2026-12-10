@@ -24,16 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.util.ABHashtable *)
 
-let hashtable : Obj.t = (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
-let get_hashtable () = Obj.magic hashtable
+let hashtable_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_hashtable : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashtable_cell with Lazy.Undefined -> java_null)
+let set_hashtable value' = hashtable_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GeographicMapCellPositionFactory.get_hashtable" (fun _ -> Obj.repr (get_hashtable ()))
-
-let getHashtable : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic ((Obj.magic hashtable)))
-        end
-
-let () = java_register_static "GeographicMapCellPositionFactory.getHashtable" (fun arguments -> Obj.repr (getHashtable (Obj.obj arguments)))
+let () = java_register_static "GeographicMapCellPositionFactory.set_hashtable" (fun value' -> set_hashtable value'; Obj.repr ())
 class geographicMapCellPositionFactory () =
   object (self)
     inherit GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory ()
@@ -48,11 +43,11 @@ class geographicMapCellPositionFactory () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
-        let geographicMapCellPositionFactoryCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get (((!allBinaryTiledLayer)#getDataId ()))))) in ();
+        let geographicMapCellPositionFactoryCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (get_hashtable ()))#get (((!allBinaryTiledLayer)#getDataId ()))))) in ();
         if (!geographicMapCellPositionFactoryCanBeNull == (Obj.magic 0)) then begin
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Creating GeographicMapCellPositionFactory for TileLayer: "))#appendint ((java_int_value (Obj.repr ((!allBinaryTiledLayer)#getDataId ()))))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
             geographicMapCellPositionFactoryCanBeNull := (Obj.repr ((new BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ((Obj.magic geographicMapInterface)))));
-            ignore ((Obj.magic hashtable)#put (((!allBinaryTiledLayer)#getDataId ()), !geographicMapCellPositionFactoryCanBeNull));
+            ignore ((Obj.magic (get_hashtable ()))#put (((!allBinaryTiledLayer)#getDataId ()), !geographicMapCellPositionFactoryCanBeNull));
             raise (Java_return (Obj.repr ((Obj.magic !geographicMapCellPositionFactoryCanBeNull))))
         end else begin
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Reusing GeographicMapCellPositionFactory for TileLayer: "))#appendint ((java_int_value (Obj.repr ((!allBinaryTiledLayer)#getDataId ()))))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
@@ -68,5 +63,13 @@ class geographicMapCellPositionFactory () =
       end
   end [@@warning "-20"]
 let () = java_register_constructor "GeographicMapCellPositionFactory" (fun arguments -> Obj.repr (new geographicMapCellPositionFactory (Obj.obj arguments)))
+
+let getHashtable : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.magic (get_hashtable ()))))
+        end
+let () = java_register_static "GeographicMapCellPositionFactory.getHashtable" (fun arguments -> Obj.repr (getHashtable (Obj.obj arguments)))
+
+let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
 
 

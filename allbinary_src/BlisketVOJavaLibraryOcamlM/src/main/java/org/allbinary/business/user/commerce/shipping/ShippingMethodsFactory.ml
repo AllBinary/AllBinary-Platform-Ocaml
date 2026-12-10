@@ -115,7 +115,7 @@ class shippingMethodsFactory ((abeClientInformation : AbeClientInformationInterf
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingMethodsFactory" (fun arguments -> Obj.repr (new shippingMethodsFactory (Obj.obj arguments)))
 
-let () =
+let () = Allbinary_java_static_init.run "ShippingMethodsFactory" (fun () ->
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let sep : string ref = ref ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) in ();
@@ -125,6 +125,6 @@ let () =
         ignore ((!stringBuffer)#append ("shipping"));
         ignore ((!stringBuffer)#append (!sep));
         sHIPPINGMETHODSFILEPATHSTRING := (java_string_of (Obj.repr (!stringBuffer)))
-        end
+        end)
 
 

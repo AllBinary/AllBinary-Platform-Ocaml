@@ -43,9 +43,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-let hashTable : Obj.t = (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
-let get_hashTable () = Obj.magic hashTable
+let hashTable_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_hashTable : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashTable_cell with Lazy.Undefined -> java_null)
+let set_hashTable value' = hashTable_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "RecordStoreHighScores.get_hashTable" (fun _ -> Obj.repr (get_hashTable ()))
+let () = java_register_static "RecordStoreHighScores.set_hashTable" (fun value' -> set_hashTable value'; Obj.repr ())
 class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (gameInfo_arg : GameInfo.gameInfo), (name_arg : string), (heading_arg : string), (columnTwoHeading_arg : string), recordComparatorInterface_arg) =
   object (self)
     inherit HighScores.highScores (name_arg, heading_arg, columnTwoHeading_arg) as super
@@ -294,15 +296,17 @@ let getInstance : 'any1 'any2 'any6 'return. 'any1 * 'any2 * string * string * s
         let recordComparatorInterface_arg = Obj.repr recordComparatorInterface_arg in
         try
         begin
-        let highScoresCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashTable)#get ((Obj.magic highScoreName))))) in ();
+        let highScoresCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (get_hashTable ()))#get ((Obj.magic highScoreName))))) in ();
         if (!highScoresCanBeNull == (Obj.magic 0)) then begin
             let highScores : Obj.t ref = ref ((Obj.repr (new recordStoreHighScores ((Obj.magic abeClientInformation_arg), (Obj.magic gameInfo_arg), highScoreName, heading, columnTwoHeading, (Obj.magic recordComparatorInterface_arg))))) in ();
-            ignore ((Obj.magic hashTable)#put (((Obj.magic (!highScores))#getName ()), (Obj.magic !highScores)));
+            ignore ((Obj.magic (get_hashTable ()))#put (((Obj.magic (!highScores))#getName ()), (Obj.magic !highScores)));
             raise (Java_return (Obj.repr ((Obj.magic !highScores))))
         end;
         (Obj.magic ((Obj.magic !highScoresCanBeNull)))
         end
         with Java_return value -> Obj.obj value [@@warning "-20"]
 let () = java_register_static "RecordStoreHighScores.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = hashTable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
 
 
