@@ -94,7 +94,7 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
             (try
-                if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), commonStrings#aDD))));
                     ignore ((Obj.magic (!recordStore))#closeRecordStore ())
                 end
@@ -122,7 +122,7 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
             (try
-                if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), "removeLowestHighScore"))));
                     ignore ((Obj.magic (!recordStore))#closeRecordStore ())
                 end
@@ -140,7 +140,7 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
             while ((Obj.magic (!recordEnum))#hasNextElement ()) do
                 let id : int ref = ref (((Obj.magic (!recordEnum))#nextRecordId ())) in ();
                 recordAsBytes := ((Obj.magic tsUtil)#getRecord ((Obj.magic !recordStore), !id));
-                if (!recordAsBytes != (Obj.magic 0)) then begin
+                if ((Obj.repr (!recordAsBytes)) != (Obj.repr ((Obj.magic 0)))) then begin
                     byteArrayInputStream := (new java_byte_array_input_stream (!recordAsBytes));
                     inputStream := (Obj.obj (java_new "DataInputStream" (Obj.repr (!byteArrayInputStream))));
                     let name : string ref = ref (((!inputStream)#readUTF ())) in ();
@@ -166,7 +166,7 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
             (try
-                if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), commonStrings#lOAD))));
                     ignore ((Obj.magic (!recordStore))#closeRecordStore ())
                 end
@@ -183,7 +183,7 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
             while ((Obj.magic (!recordEnum))#hasNextElement ()) do
                 let id : int ref = ref (((Obj.magic (!recordEnum))#nextRecordId ())) in ();
                 recordAsBytes := ((Obj.magic tsUtil)#getRecord ((Obj.magic !recordStore), !id));
-                if (!recordAsBytes != (Obj.magic 0)) then begin
+                if ((Obj.repr (!recordAsBytes)) != (Obj.repr ((Obj.magic 0)))) then begin
                     byteArrayInputStream := (new java_byte_array_input_stream (!recordAsBytes));
                     inputStream := (Obj.obj (java_new "DataInputStream" (Obj.repr (!byteArrayInputStream))));
                     (try
@@ -216,7 +216,7 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
     method isTooManyHighScores () : bool =
         try
         begin
-        if (((self#getList ()) != (Obj.magic 0)) && (((self#getList ())#size ()) < mAXHIGHSCORES)) then begin
+        if (((Obj.repr ((self#getList ()))) != (Obj.repr ((Obj.magic 0)))) && (((self#getList ())#size ()) < mAXHIGHSCORES)) then begin
             raise (Java_return (Obj.repr (false)))
         end else begin
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("HighScores RecordStore Max Reached: "))#appendint (mAXHIGHSCORES)))), (Obj.magic self), "isTooManyHighScores"));
@@ -297,7 +297,7 @@ let getInstance : 'any1 'any2 'any6 'return. 'any1 * 'any2 * string * string * s
         try
         begin
         let highScoresCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (get_hashTable ()))#get ((Obj.magic highScoreName))))) in ();
-        if (!highScoresCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!highScoresCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             let highScores : Obj.t ref = ref ((Obj.repr (new recordStoreHighScores ((Obj.magic abeClientInformation_arg), (Obj.magic gameInfo_arg), highScoreName, heading, columnTwoHeading, (Obj.magic recordComparatorInterface_arg))))) in ();
             ignore ((Obj.magic (get_hashTable ()))#put (((Obj.magic (!highScores))#getName ()), (Obj.magic !highScores)));
             raise (Java_return (Obj.repr ((Obj.magic !highScores))))

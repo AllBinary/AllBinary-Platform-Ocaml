@@ -64,7 +64,7 @@ class shippingAddressHelper ((hashMap : java_hash_map), pageContext) =
     method getAddressForm () : unit =
         begin
         userName <- ((Obj.magic request)#getParameter ((UserData.get_uSERNAME ())));
-        if (userName = (Obj.magic 0)) then begin
+        if ((Obj.repr (userName)) == (Obj.repr ((Obj.magic 0)))) then begin
             userName <- ((Obj.magic request)#getParameter ((WeblisketSessionData.get_rEMOVABLEUSERNAME ())))
         end;
         streetAddress <- (StreetAddress.new_streetAddress_1_HttpServletRequest ((Obj.magic request)))
@@ -188,7 +188,7 @@ class shippingAddressHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             let streetAddress_arg : StreetAddress.streetAddress ref = ref (((((BillingAddressesEntityFactory.getInstance ())#getInstance ((weblisketSession#getUserName ())))#getDefault ()) :> StreetAddress.streetAddress)) in ();
-            if (!streetAddress_arg != (Obj.magic 0)) then begin
+            if ((Obj.repr (!streetAddress_arg)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (((ShippingAddressesEntityFactory.getInstance ())#getInstance ((weblisketSession#getUserName ())))#add (!streetAddress_arg))
             end else begin
                 raise (Java_return (Obj.repr ("No Billing Address")))

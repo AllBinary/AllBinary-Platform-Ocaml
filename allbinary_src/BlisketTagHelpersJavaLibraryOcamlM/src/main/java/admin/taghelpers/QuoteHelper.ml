@@ -129,7 +129,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
                 end
             done;
             let quoteRequest : QuoteRequest.quoteRequest ref = ref ((((!quoteRequestEntity)#get (!userName, !id)) :> QuoteRequest.quoteRequest)) in ();
-            if (!quoteRequest != (Obj.magic 0)) then begin
+            if ((Obj.repr (!quoteRequest)) != (Obj.repr ((Obj.magic 0)))) then begin
                 (self#emailUser (!quoteRequest));
                 (self#emailAdmins (!quoteRequest));
                 raise (Java_return (Obj.repr ("Thank You For Your Business.<p/>")))
@@ -228,7 +228,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         ();
         ();
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
-        if (!storeName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end else begin
             storeFrontInterface <- ((new StoreFront.storeFront ()) :> StoreFrontInterface.storeFrontInterface)

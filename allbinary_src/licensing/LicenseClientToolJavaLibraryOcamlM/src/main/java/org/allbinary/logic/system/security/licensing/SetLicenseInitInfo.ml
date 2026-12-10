@@ -58,7 +58,7 @@ class setLicenseInitInfo ((options : string array)) =
         let licenceServerVector = Obj.repr licenceServerVector in
         begin
         (try
-            if ((Obj.magic licenceServerVector) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic licenceServerVector))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("null BasicArrayList Passed - Just Make Empty if you want")))
             end;
             let licenseInitInfo : Obj.t ref = ref ((Obj.repr (self#getLicenseInitInfo ()))) in ();

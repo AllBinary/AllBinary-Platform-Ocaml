@@ -41,7 +41,7 @@ class exceptionUtil () =
         let bs : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
         ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
         let output : string ref = ref ((java_string_of (Obj.repr (!bs)))) in ();
-        if (!output <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!output)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr (!output)))))))
         end;
         nONE

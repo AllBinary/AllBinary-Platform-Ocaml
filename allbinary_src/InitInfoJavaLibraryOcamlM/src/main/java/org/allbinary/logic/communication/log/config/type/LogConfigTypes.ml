@@ -41,7 +41,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let nameValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((LogConfigTypeData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))))) in ();
         let name : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !nameValueNode)))) in ();
         let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((LogConfigTypeData.getInstance ())#dESCRIPTION, ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !descriptionValueNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !descriptionValueNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             let description : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode)))) in ()
         end;
         let availableLogConfigTypes : BasicArrayList.basicArrayList ref = ref (((Obj.magic (java_call_static "LogConfigType.get_availableLogConfigTypes" (Obj.repr ()))) :> BasicArrayList.basicArrayList)) in ();

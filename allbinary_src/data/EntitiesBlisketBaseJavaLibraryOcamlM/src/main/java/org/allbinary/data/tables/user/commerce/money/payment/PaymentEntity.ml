@@ -63,7 +63,7 @@ class paymentEntity () =
             let whereKeyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!whereKeyAndValue)#put ((UserData.get_uSERNAME ()), userName));
             let paymentInterface : PaymentInterface.paymentInterface ref = ref (((self#getDefault (userName)) :> PaymentInterface.paymentInterface)) in ();
-            if (!paymentInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (!paymentInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!updateKeyAndValue)#put ((EntryData.getInstance ())#dEFAULT, (StringUtil.getInstance ())#eMPTY_STRING));
                 ignore ((!whereKeyAndValue)#put ((PaymentData.get_iD ()), ((!paymentInterface)#getId ())));
                 ignore (super#updateWhere_j2 (!whereKeyAndValue, !updateKeyAndValue))
@@ -93,7 +93,7 @@ class paymentEntity () =
             for index = 0 to !size - 1 do
                 let paymentHashMap : java_hash_map ref = ref (((Obj.magic ((!paymentList)#get (index))) :> java_hash_map)) in ();
                 let payment : Payment.payment ref = ref (((Payment.new_payment_1_HashMap (!paymentHashMap)) :> Payment.payment)) in ();
-                if (!payment != (Obj.magic 0)) then begin
+                if ((Obj.repr (!payment)) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!paymentVector)#add (!payment))
                 end
             done;
@@ -116,7 +116,7 @@ class paymentEntity () =
             ignore ((!updateKeyAndValue)#put ((EntryData.getInstance ())#dEFAULT, (EntryData.getInstance ())#dEFAULT));
             ignore ((!updateKeyAndValue)#put ((UserData.get_uSERNAME ()), userName));
             paymentHashMap := (super#getRow (!updateKeyAndValue));
-            if (!paymentHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!paymentHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let payment : Payment.payment ref = ref (((Payment.new_payment_1_HashMap (!paymentHashMap)) :> Payment.payment)) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "getDefault"))

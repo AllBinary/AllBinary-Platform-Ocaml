@@ -51,7 +51,7 @@ class addTaxValidationView ((transformInfoInterface_arg : TransformInfoInterface
             (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ())))));
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
             let taxInterface : TaxModuleInterface.taxModuleInterface ref = ref ((((TaxFactory.getInstance ())#getInstance ((self#abeClientInformation), !storeFrontInterface)) :> TaxModuleInterface.taxModuleInterface)) in ();
-            if (!taxInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!taxInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             if ((Obj.repr ((!taxInterface)#isValid ((self#streetAddress), !storeFrontInterface))) == (Obj.repr false)) then begin
@@ -59,7 +59,7 @@ class addTaxValidationView ((transformInfoInterface_arg : TransformInfoInterface
             end;
             let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
             let streetAddressList : BasicArrayList.basicArrayList ref = ref ((((!billingAddressesEntity)#get_j0 ()) :> BasicArrayList.basicArrayList)) in ();
-            if (!streetAddressList == (Obj.magic 0)) then begin
+            if ((Obj.repr (!streetAddressList)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             let size : int ref = ref (((!streetAddressList)#size ())) in ();
@@ -86,7 +86,7 @@ class addTaxValidationView ((transformInfoInterface_arg : TransformInfoInterface
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
             let taxInterface : TaxModuleInterface.taxModuleInterface ref = ref ((((TaxFactory.getInstance ())#getInstance ((self#abeClientInformation), !storeFrontInterface)) :> TaxModuleInterface.taxModuleInterface)) in ();
-            if (!taxInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!taxInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("Unable to Load Tax Component<br/>"))
             end else begin
                 if ((Obj.repr ((!taxInterface)#isValid ((self#streetAddress), !storeFrontInterface))) == (Obj.repr false)) then begin

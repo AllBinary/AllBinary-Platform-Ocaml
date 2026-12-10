@@ -86,7 +86,7 @@ class genericProfiles ((fileName_arg : string)) =
     method get : 'return. string -> 'return = fun ((name : string)) ->
         begin
         let genericProfile : Obj.t ref = ref ((Obj.repr (Obj.magic (hashMap#get (name))))) in ();
-        if ((Obj.magic !genericProfile) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !genericProfile))) == (Obj.repr ((Obj.magic 0)))) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF (((("No Generic Profile Named: " ^ name) ^ " availability was: ") ^ java_string_of (Obj.repr (hashMap))), (Obj.magic self), (!commonStrings)#gET))
         end;
@@ -163,7 +163,7 @@ class genericProfiles ((fileName_arg : string)) =
             let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String ((String.sub (!data) (0) (((!endIndex + 1)) - (0))))))) in ();
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!document))#getElementsByTagName ((GenericProfilesData.get_nAME ()))))) in ();
             ignore ((Obj.magic logUtil)#putF (("Number Of Profiles Specified: " ^ java_string_of (Obj.repr (((Obj.magic (!nodeList))#getLength ())))), (Obj.magic self), "Contructor"));
-            if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !nodeList))) != (Obj.repr ((Obj.magic 0)))) then begin
                 (self#initProfiles (((Obj.magic (!nodeList))#item (0))))
             end else begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (((GenericProfileActionData.get_nAME ()) ^ " Name Node Node Children"))))

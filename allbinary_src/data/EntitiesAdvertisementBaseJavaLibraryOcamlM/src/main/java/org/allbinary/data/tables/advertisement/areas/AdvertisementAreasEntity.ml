@@ -70,7 +70,7 @@ class advertisementAreasEntity () =
         let size : int ref = ref (((!hashMapVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let hashMap : java_hash_map ref = ref (((Obj.magic ((!hashMapVector)#get (index))) :> java_hash_map)) in ();
-            if (!hashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!vector)#add ((Obj.magic (new AdvertisementArea.advertisementArea (!hashMap)))))
             end
         done;
@@ -86,7 +86,7 @@ class advertisementAreasEntity () =
         let size : int ref = ref (((!hashMapVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let hashMap : java_hash_map ref = ref (((Obj.magic ((!hashMapVector)#get (index))) :> java_hash_map)) in ();
-            if (!hashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!vector)#add ((Obj.magic (new AdvertisementArea.advertisementArea (!hashMap)))))
             end
         done;
@@ -101,7 +101,7 @@ class advertisementAreasEntity () =
         ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, storeName));
         ignore ((!keysAndValues)#put ((AdvertisementAreaData.getInstance ())#nAME, advertisementAreaName));
         let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
-        if (!hashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic (new AdvertisementArea.advertisementArea (!hashMap))))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))

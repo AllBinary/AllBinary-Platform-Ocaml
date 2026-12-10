@@ -25,9 +25,9 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
         let profileActionScriptInputInterface : ProfileActionScriptInputInterface.profileActionScriptInputInterface ref = ref (((Obj.magic 0) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)) in ();
-        if ((DomSearchHelper.getNodeNoThrow ((KeyboardActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((DomSearchHelper.getNodeNoThrow ((KeyboardActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
             profileActionScriptInputInterface := ((KeyboardActionScriptInput.new_keyboardActionScriptInput_1 ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
-        end else if ((DomSearchHelper.getNodeNoThrow ((MouseActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
+        end else if ((Obj.repr ((DomSearchHelper.getNodeNoThrow ((MouseActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
             profileActionScriptInputInterface := ((MouseActionScriptInput.new_mouseActionScriptInput_1 ((Obj.magic node))) :> ProfileActionScriptInputInterface.profileActionScriptInputInterface)
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such ActionScript Input")))

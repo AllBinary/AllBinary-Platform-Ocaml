@@ -51,7 +51,7 @@ class independentVectorExplosionRotationAnimationFactory ((vectorInfo_arg : Vect
         let animationInterface = Obj.repr animationInterface in
         begin
         let frame : int ref = ref (0) in ();
-        if ((Obj.magic animationInterface) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic animationInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
             let rotationAnimationInterface : IndexedAnimation.indexedAnimation ref = ref (((Obj.magic (Obj.magic animationInterface)) :> IndexedAnimation.indexedAnimation)) in ();
             frame := ((!rotationAnimationInterface)#getFrame ())
         end;

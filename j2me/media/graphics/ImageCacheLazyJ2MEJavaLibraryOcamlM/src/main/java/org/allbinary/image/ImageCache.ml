@@ -239,7 +239,7 @@ class imageCache () =
                     lazyImageRotationAnimation := Obj.repr ((Obj.magic (loadAfterList#removeAt (0))))
                 end
             end;
-            if ((Obj.magic !lazyImageRotationAnimation) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !lazyImageRotationAnimation))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (self#loadImageForLazyAnimation ((Obj.magic !lazyImageRotationAnimation)))
             end
         done
@@ -282,7 +282,7 @@ class imageCache () =
         if ((Obj.magic image)#isReady ()) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
-            if (((Obj.magic image)#getImage ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr (((Obj.magic image)#getImage ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic image)#setReady ()) then begin
                     if ((Obj.magic image)#isReady ()) then begin
                         totalLoaded <- totalLoaded + 1;

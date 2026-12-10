@@ -194,6 +194,69 @@
             <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NullCustomUIPreJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ImageCacheJ2MEJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEOnlyJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135-no-javaxOcaml</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchJ2MENoneJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary.game</groupId>
+            <artifactId>GameResourceNoneJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEWindowingJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJ2MEJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>SWTJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
 

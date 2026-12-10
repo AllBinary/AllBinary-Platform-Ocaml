@@ -39,7 +39,7 @@ class exceptionUtil () =
     method getStackTrace ((e : exn)) : string =
         try
         begin
-        if (e != (Obj.magic 0)) then begin
+        if ((Obj.repr (e)) != (Obj.repr ((Obj.magic 0)))) then begin
             let byteArrayOutputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             let printStream : java_print_stream ref = ref (((Obj.obj (java_new "PrintStream" (Obj.repr (!byteArrayOutputStream)))) :> java_print_stream)) in ();
             ignore (java_print_stack_trace e (!printStream));

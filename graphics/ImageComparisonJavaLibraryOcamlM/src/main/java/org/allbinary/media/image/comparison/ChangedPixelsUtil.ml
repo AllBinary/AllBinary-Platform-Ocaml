@@ -60,7 +60,7 @@ let generateBufferedImageChacheables : 'any1 'return. 'any1 -> 'return = fun (im
         let size : int ref = ref (((!vector)#size ())) in ();
         for index = 0 to !size - 1 do
             let pixelDelta : PixelDelta.pixelDelta ref = ref (((Obj.magic ((!vector)#get (index))) :> PixelDelta.pixelDelta)) in ();
-            if (((!pixelDelta)#getColorDelta ()) == (Obj.magic 0)) then begin
+            if ((Obj.repr (((!pixelDelta)#getColorDelta ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 (print_string (java_string_of (Obj.repr ("ColorDelta"))));
                 ignore (exit (0))
             end;

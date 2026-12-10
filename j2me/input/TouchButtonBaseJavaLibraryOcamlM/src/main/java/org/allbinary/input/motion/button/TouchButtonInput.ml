@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.game.input.GameKey *)
 (* import org.allbinary.game.input.GameKeyEventSourceInterface *)
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputFactory *)
 (* import org.allbinary.game.input.event.GameKeyEvent *)
 (* import org.allbinary.game.input.event.GameKeyEventFactory *)
@@ -29,7 +29,7 @@ open Allbinary_java [@@warning "-33"]
 
 class touchButtonInput ((id_arg : int), (name_arg : string)) =
   object (self)
-    inherit GameInput.gameInput (id_arg, name_arg)
+    inherit AllBinaryInput.allBinaryInput (id_arg, name_arg)
     val mutable logUtil : Obj.t = Obj.repr 0
     method logUtil : 'r. 'r = Obj.magic logUtil
     method set_logUtil : 'v. 'v -> unit = fun value' -> logUtil <- Obj.repr value'

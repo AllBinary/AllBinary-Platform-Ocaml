@@ -316,7 +316,7 @@ class humanRTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGa
                 end
             end else begin
                 let endLevelTouchButtonsBuilder : EndLevelTouchButtonsBuilder.endLevelTouchButtonsBuilder ref = ref (((new EndLevelTouchButtonsBuilder.endLevelTouchButtonsBuilder ()) :> EndLevelTouchButtonsBuilder.endLevelTouchButtonsBuilder)) in ();
-                if (touchButtonsBuilderFactory != (Obj.magic 0)) then begin
+                if ((Obj.repr (touchButtonsBuilderFactory)) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!endLevelTouchButtonsBuilder)#add ((touchButtonsBuilderFactory#getInstance ())))
                 end;
                 ignore ((!gameCanvas)#updateCurrentTouchInputFactory (!endLevelTouchButtonsBuilder))
@@ -330,7 +330,7 @@ class humanRTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGa
                 ignore ((!gameCanvas)#updateCurrentTouchInputFactory ((new NoBuildingSelectedTouchButtonsBuilder.noBuildingSelectedTouchButtonsBuilder ())))
             end else begin
                 let endLevelNoBuildingSelectedTouchButtonsBuilder : EndLevelNoBuildingSelectedTouchButtonsBuilder.endLevelNoBuildingSelectedTouchButtonsBuilder ref = ref (((new EndLevelNoBuildingSelectedTouchButtonsBuilder.endLevelNoBuildingSelectedTouchButtonsBuilder ()) :> EndLevelNoBuildingSelectedTouchButtonsBuilder.endLevelNoBuildingSelectedTouchButtonsBuilder)) in ();
-                if (touchButtonsBuilderFactory != (Obj.magic 0)) then begin
+                if ((Obj.repr (touchButtonsBuilderFactory)) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!endLevelNoBuildingSelectedTouchButtonsBuilder)#add ((touchButtonsBuilderFactory#getInstance ())))
                 end;
                 ignore ((!gameCanvas)#updateCurrentTouchInputFactory (!endLevelNoBuildingSelectedTouchButtonsBuilder))

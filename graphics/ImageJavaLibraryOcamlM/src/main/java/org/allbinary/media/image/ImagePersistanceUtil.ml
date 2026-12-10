@@ -71,10 +71,10 @@ class imagePersistanceUtil () =
         let ios : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         Fun.protect ~finally:(fun () -> 
             (try
-                if ((Obj.magic !ios) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !ios))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic (!ios))#flush ());
                     (try
-                        if ((Obj.magic !ios) != (Obj.magic 0)) then begin
+                        if ((Obj.repr ((Obj.magic !ios))) != (Obj.repr ((Obj.magic 0)))) then begin
                             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (Obj.magic (!ios)))), (Obj.magic !ios), commonStrings#cLOSE));
                             ignore ((Obj.magic (!ios))#close ())
                         end
@@ -82,7 +82,7 @@ class imagePersistanceUtil () =
                         ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic !ios), commonStrings#cLOSE, e))
                     end)
                 end;
-                if ((Obj.magic !writer) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !writer))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic (!writer))#dispose ())
                 end
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e2 -> begin
@@ -116,10 +116,10 @@ class imagePersistanceUtil () =
         let ios : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         Fun.protect ~finally:(fun () -> 
             (try
-                if ((Obj.magic !ios) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !ios))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic (!ios))#flush ());
                     (try
-                        if ((Obj.magic !ios) != (Obj.magic 0)) then begin
+                        if ((Obj.repr ((Obj.magic !ios))) != (Obj.repr ((Obj.magic 0)))) then begin
                             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (Obj.magic (!ios)))), (Obj.magic !ios), commonStrings#cLOSE));
                             ignore ((Obj.magic (!ios))#close ())
                         end
@@ -127,7 +127,7 @@ class imagePersistanceUtil () =
                         ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic !ios), commonStrings#cLOSE, e))
                     end)
                 end;
-                if ((Obj.magic !writer) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !writer))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic (!writer))#dispose ())
                 end
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e2 -> begin

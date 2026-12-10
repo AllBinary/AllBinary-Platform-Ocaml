@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.game.input.GameKey *)
 (* import org.allbinary.game.input.GameKeyFactory *)
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.PlatformInputMappingFactory *)
 (* import org.allbinary.game.input.mapping.GameInputMapping *)
 (* import org.allbinary.game.input.mapping.PersistentInputMapping *)
@@ -109,7 +109,7 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         let keyMappings : string ref = ref ("") in ();
         let actionString : string ref = ref ("") in ();
-        let input : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
+        let input : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
         let size2 : int ref = ref (0) in ();
         for index = 0 to !size - 1 do
             list := keyMappingArray.(index);
@@ -201,7 +201,7 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         let keyList = Obj.repr keyList in
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let key : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
+        let key : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
         let size : int ref = ref (((Obj.magic keyList)#size ())) in ();
         for index = 0 to !size - 1 do
             key := (Obj.magic (Obj.magic keyList)#objectArray.(index));
@@ -235,7 +235,7 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         let deltaX : int ref = ref (0) in ();
         let size2 : int ref = ref (0) in ();
         let actionString : string ref = ref ("") in ();
-        let input : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
+        let input : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
         let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         let sep : string ref = ref ("") in ();
         let beginWidth : int ref = ref (0) in ();

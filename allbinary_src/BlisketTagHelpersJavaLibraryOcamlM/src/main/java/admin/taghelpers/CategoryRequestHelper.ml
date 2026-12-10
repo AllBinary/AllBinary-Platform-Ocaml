@@ -113,7 +113,7 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
                     ignore ((Obj.magic logUtil)#putF ("Loaded Parent Category", (Obj.magic self), "getXmlData()"))
                 end;
                 let childCategoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((!categoryData)#nAME, ((Obj.magic (!requestNode))#getChildNodes ()))))) in ();
-                if ((Obj.magic !childCategoryNode) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !childCategoryNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Loading Child Category", (Obj.magic self), "getXmlData()"))
                     end;
@@ -138,12 +138,12 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
         let requestNode = Obj.repr requestNode in
         begin
         let storeNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StoreFrontData.getInstance ())#nAME, ((Obj.magic requestNode)#getChildNodes ()))))) in ();
-        if ((Obj.magic !storeNameNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !storeNameNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             let storeName : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !storeNameNode)))) in ();
-            if (!storeName <> (Obj.magic 0)) then begin
+            if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (!storeName)) :> StoreFrontInterface.storeFrontInterface)) in ();
                 transformInfoInterface <- (Obj.magic (new TransformInfoBasic.transformInfoBasic (!storeFrontInterface, hashMap, (Obj.magic pageContext))));
-                if (transformInfoInterface == (Obj.magic 0)) then begin
+                if ((Obj.repr (transformInfoInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("TransformInfo null")))
                 end;
                 let storeCategoryFactory : StoreCategoryFactory.storeCategoryFactory ref = ref (((new StoreCategoryFactory.storeCategoryFactory (transformInfoInterface)) :> StoreCategoryFactory.storeCategoryFactory)) in ();

@@ -60,7 +60,7 @@ class androidHardware () =
         begin
         let lineNumberReader : Obj.t ref = ref ((Obj.repr (NullCloseable.get_nULL_CLOSEABLE ()))) in ();
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !lineNumberReader))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!lineNumberReader))#close ())
             end
         ) (fun () -> (try
@@ -79,7 +79,7 @@ class androidHardware () =
         let lineNumberReader : Obj.t ref = ref ((Obj.repr (new LineNumberReader.lineNumberReader (!pciFile)))) in ();
         ignore ((Obj.magic logUtil)#putF ("File Found", (Obj.magic self), commonStrings#cONSTRUCTOR));
         let nextLine : string ref = ref (((Obj.magic (!lineNumberReader))#readLine ())) in ();
-        while (!nextLine <> (Obj.magic 0)) do
+        while ((Obj.repr (!nextLine)) != (Obj.repr ((Obj.magic 0)))) do
             nextLine := ((Obj.magic (!lineNumberReader))#readLine ());
             ignore (componentInterfaceVector#add ((new UnknownHardware.unknownHardware (!nextLine))))
         done;

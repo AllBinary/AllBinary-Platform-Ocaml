@@ -71,7 +71,7 @@ class waypointPathRunnableBase () =
         begin
         let pathFindingLayer_arg : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic pathFindingLayer) :> AllBinaryLayer.allBinaryLayer)) in ();
         let targetLayer : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic targetPathFindingLayer) :> AllBinaryLayer.allBinaryLayer)) in ();
-        if (!targetLayer != (Obj.magic 0)) then begin
+        if ((Obj.repr (!targetLayer)) != (Obj.repr ((Obj.magic 0)))) then begin
             let distance : int ref = ref ((layerDistanceUtil#getDistance (!targetLayer, !pathFindingLayer_arg))) in ();
             let distanceCategory : int ref = ref ((!distance / 70)) in ();
             priorityP <- !distanceCategory

@@ -149,7 +149,7 @@ class basicWorkFlow () =
         begin
         (try
             let returnBoolean : bool ref = ref (true) in ();
-            if (workFlowName = (Obj.magic 0)) then begin
+            if ((Obj.repr (workFlowName)) == (Obj.repr ((Obj.magic 0)))) then begin
                 returnBoolean := false
             end;
             !returnBoolean
@@ -166,7 +166,7 @@ class basicWorkFlow () =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (workFlowName = (Obj.magic 0)) then begin
+            if ((Obj.repr (workFlowName)) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("No WorkFlow name specified."))
             end;
             (java_string_of (Obj.repr (!stringBuffer)))

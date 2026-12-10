@@ -33,7 +33,7 @@ class parentInventoryTagHelper () =
     method isValid : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_tagClass, parentTag) ->
         let parentTag = Obj.repr parentTag in
         begin
-        if ((Obj.magic parentTag) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic parentTag))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Must have parent tag.")))
         end else if (not ((java_instanceof (Obj.repr (Obj.magic parentTag)) "HelperTag"))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();

@@ -20,7 +20,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Canvas *)
 (* import org.allbinary.game.input.GameKey *)
 (* import org.allbinary.game.input.GameKeyFactory *)
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputFactory *)
 (* import org.allbinary.logic.NullUtil *)
 (* import org.allbinary.logic.communication.log.PreLogUtil *)
@@ -73,7 +73,7 @@ class inputToGameKeyMapping () =
         let inputToGameKeyMapping = Obj.repr inputToGameKeyMapping in
         begin
         for index = (((Obj.magic inputToGameKeyMapping)#getMaxMappable ()) - 1) downto 0 do
-            let input : GameInput.gameInput ref = ref ((((Obj.magic inputToGameKeyMapping)#getInstance (index)) :> GameInput.gameInput)) in ();
+            let input : AllBinaryInput.allBinaryInput ref = ref ((((Obj.magic inputToGameKeyMapping)#getInstance (index)) :> AllBinaryInput.allBinaryInput)) in ();
             if ((Obj.repr !input) != (Obj.repr gameKeyFactory#nONE)) then begin
                 (self#addAll (!input, ((Obj.magic inputToGameKeyMapping)#getMappedInput (!input))))
             end
@@ -86,7 +86,7 @@ class inputToGameKeyMapping () =
         let list = Obj.repr list in
         begin
         for index = (((Obj.magic list)#size ()) - 1) downto 0 do
-            let mappedToInput : GameInput.gameInput ref = ref (((Obj.magic (Obj.magic list)#objectArray.(index)) :> GameInput.gameInput)) in ();
+            let mappedToInput : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic (Obj.magic list)#objectArray.(index)) :> AllBinaryInput.allBinaryInput)) in ();
             (self#add ((Obj.magic input), !mappedToInput))
         done
         end [@@warning "-7-20"]
@@ -134,8 +134,8 @@ class inputToGameKeyMapping () =
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
         for index = 0 to (Array.length platformToGameKeyMapping) - 1 do
             if ((platformToGameKeyMapping.(index)#getId ()) == id) then begin
-                let input : GameInput.gameInput ref = ref ((((!inputFactory)#getInstanceById (index)) :> GameInput.gameInput)) in ();
-                if (!input != (Obj.magic 0)) then begin
+                let input : AllBinaryInput.allBinaryInput ref = ref ((((!inputFactory)#getInstanceById (index)) :> AllBinaryInput.allBinaryInput)) in ();
+                if ((Obj.repr (!input)) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!list)#add (!input))
                 end
             end

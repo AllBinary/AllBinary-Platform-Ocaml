@@ -42,7 +42,7 @@ class hashtableUtil () =
         while (enumerationUtil#hasMoreElements (!enumeration)) do
             keyCanBeNull := (Obj.repr ((enumerationUtil#nextElement (!enumeration))));
             valueCanBeNull := (Obj.repr (((Obj.magic hashtable)#get (!keyCanBeNull))));
-            if (!valueCanBeNull == (Obj.magic 0)) then begin
+            if ((Obj.repr (!valueCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
                 ()
             end else begin
                 ignore ((Obj.magic hashtable)#put (!keyCanBeNull, !valueCanBeNull))

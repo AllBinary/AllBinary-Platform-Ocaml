@@ -143,7 +143,7 @@ class themeValidation () =
 
     method getCssStyleValidation : 'return. unit -> 'return = fun () ->
         begin
-        if (styleValidationInterface == (Obj.magic 0)) then begin
+        if ((Obj.repr (styleValidationInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
             let cssStyleFileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr fileAbPath)), ((themeName ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ (CategoryData.getInstance ())#uNCRYPTED_EXTENSION))) :> AbPath.abPath)) in ();
             let cryptFileReader : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CryptFileReader" (Obj.repr ((CategoryData.getInstance ())#uNCRYPTED_EXTENSION, (CategoryData.getInstance ())#eNCRYPTED_EXTENSION)))))) in ();
             let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((Obj.magic (!cryptFileReader))#get (!cssStyleFileAbPath)))))) in ();

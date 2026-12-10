@@ -95,7 +95,7 @@ class inventoryItemView ((transformInfoInterface_arg : TransformInfoInterface.tr
         let imageFileItemObject : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get (basicItemData#iMAGE)))) in ();
         if ((HttpFileUploadUtil.getInstance ())#isValid (!imageFileItemObject)) then begin
             let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic !imageFileItemObject))) in ();
-            if (((Obj.magic !fileItem) != (Obj.magic 0)) && (((Obj.magic (!fileItem))#getSize ()) > 1)) then begin
+            if (((Obj.repr ((Obj.magic !fileItem))) != (Obj.repr ((Obj.magic 0)))) && (((Obj.magic (!fileItem))#getSize ()) > 1)) then begin
                 imageFileName <- ((HttpRequestUtil.getInstance ())#generateFileName (((Obj.magic (!fileItem))#getName ())));
                 let pathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
                 let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();

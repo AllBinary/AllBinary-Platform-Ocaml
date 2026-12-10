@@ -144,7 +144,7 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
         let inventorySearchUtil : Obj.t ref = ref ((Obj.repr (InventorySearchUtil.getInstance ()))) in ();
         let productListingPages : string array ref = ref (((Obj.magic (!inventorySearchUtil))#search (!abeClientInformation, searchRequest, (Obj.magic vector)))) in ();
         (try for index = 0 to (Array.length (!productListingPages)) - 1 do
-            if (!productListingPages.(index) = (Obj.magic 0)) then begin
+            if ((Obj.repr (!productListingPages.(index))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise Java_break
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
@@ -289,7 +289,7 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (!storeName <> (Obj.magic 0)) then begin
+            if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((String.compare (!storeName) ((GLOBALS2.get_gENERATEALLSTORES ()))) != 0) then begin
                     ignore (searchRequest#setStoreFront ((storeFronts#getStoreFrontInterface (!storeName))));
                     ignore ((!stringBuffer)#append ((self#generateAll_j0 ())));

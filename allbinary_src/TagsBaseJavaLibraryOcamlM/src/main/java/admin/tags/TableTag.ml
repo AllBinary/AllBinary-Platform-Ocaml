@@ -265,7 +265,7 @@ class tableTag () =
                 ignore ((!stringBuffer)#append (((Obj.magic (!request))#getRequestURI ())));
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#tagStrings)#dO_START_TAG))
             end;
-            if ((self#getTagRequestHelperFactoryInterface ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getTagRequestHelperFactoryInterface ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                     ignore ((Obj.magic logUtil)#putF (("TableTag RequestHelper: " ^ (java_get_class (Obj.repr (self#getTagRequestHelperFactoryInterface ())))), (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                 end
@@ -278,7 +278,7 @@ class tableTag () =
                 ignore ((Obj.magic logUtil)#putF (("TableTag this.getCommand(): " ^ java_string_of (Obj.repr ((self#getCommand ())))), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
             if (self#isEnabled ()) then begin
-                if ((self#getCommand ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     if (((((((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#iNSERT_INTO)) == 0)) || (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#dELETE)) == 0)) || (((self#getCommand ())#compareTo ((Obj.magic commonStrings)#uPDATE)) == 0)) || (((self#getCommand ())#compareTo ((SqlStrings.getInstance ())#uPDATE)) == 0)) then begin
                         requestObject <- (Obj.repr (((self#getTagRequestHelperFactoryInterface ())#getInstance ((self#getPropertiesHashMap ()), pageContext))))
                     end;

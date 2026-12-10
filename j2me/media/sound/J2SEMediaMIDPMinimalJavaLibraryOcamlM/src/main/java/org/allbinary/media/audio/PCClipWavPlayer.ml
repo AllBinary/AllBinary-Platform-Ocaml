@@ -208,7 +208,7 @@ class pCClipWavPlayer (inputStream) =
         (try
             audioInputStream_arg := Obj.repr ((AudioSystem.getAudioInputStream (inputStream)));
             clip_arg := Obj.repr ((self#create ((Obj.magic !audioInputStream_arg))));
-            if ((Obj.magic !clip_arg) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !clip_arg))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic logUtil)#put ("Clip was null", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))));
                 raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
             end

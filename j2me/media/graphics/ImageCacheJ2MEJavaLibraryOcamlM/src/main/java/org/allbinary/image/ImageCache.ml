@@ -104,7 +104,7 @@ class imageCache () =
         if ((Obj.repr (Obj.magic !image)) == (Obj.repr (NullImage.get_nULL_IMAGE ()))) then begin
             let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
             let resourceInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!resourceUtil))#getResourceAsStream ((Obj.magic key))))) in ();
-            if ((Obj.magic !resourceInputStream) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !resourceInputStream))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Image resource is not available for key: "))#append (((StringUtil.getInstance ())#toString (key)))))))))
             end;
             (try

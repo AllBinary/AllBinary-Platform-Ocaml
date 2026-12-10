@@ -48,7 +48,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
         try
         begin
         (try
-            if ((((Obj.magic categoryInterface)#getProperties ())#getPath (((Obj.magic categoryInterface)#getHierarchy ()))) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((((Obj.magic categoryInterface)#getProperties ())#getPath (((Obj.magic categoryInterface)#getHierarchy ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((((Obj.magic categoryInterface)#getHierarchy ())#getLevel ()) == 1) then begin
                     let rootAbFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (((Obj.magic categoryInterface)#getRootFilePath ()))))))) in ();
                     if (not ((Obj.magic (!rootAbFile))#isDirectory ())) then begin
@@ -193,10 +193,10 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
         let categoryNodeList = Obj.repr categoryNodeList in
         begin
         (try
-            if ((Obj.magic categoryNodeList) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic categoryNodeList))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to ((Obj.magic categoryNodeList)#getLength ()) - 1 do
                     let categoryNode : Obj.t ref = ref ((Obj.repr ((Obj.magic categoryNodeList)#item (index)))) in ();
-                    if (((Obj.magic !categoryNode) != (Obj.magic 0)) && ((((Obj.magic (!categoryNode))#getNodeName ())#compareTo ((CategoryData.getInstance ())#nAME)) == 0)) then begin
+                    if (((Obj.repr ((Obj.magic !categoryNode))) != (Obj.repr ((Obj.magic 0)))) && ((((Obj.magic (!categoryNode))#getNodeName ())#compareTo ((CategoryData.getInstance ())#nAME)) == 0)) then begin
                         let categoryInterface : CategoryInterface.categoryInterface ref = ref (((Obj.magic ((self#categoryFactoryInterface)#getInstance_j3_CategoryInterface_CategoryInterface_Node ((((Obj.magic parentCategoryInterface)#getHierarchy ())#getRoot ()), (Obj.magic parentCategoryInterface), (Obj.magic !categoryNode)))) :> CategoryInterface.categoryInterface)) in ();
                         ignore ((Obj.magic parentCategoryInterface)#addChild (!categoryInterface))
                     end
@@ -217,10 +217,10 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
         let categoryNodeList = Obj.repr categoryNodeList in
         begin
         (try
-            if ((Obj.magic categoryNodeList) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic categoryNodeList))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to ((Obj.magic categoryNodeList)#getLength ()) - 1 do
                     let categoryNode : Obj.t ref = ref ((Obj.repr ((Obj.magic categoryNodeList)#item (index)))) in ();
-                    if (((Obj.magic !categoryNode) != (Obj.magic 0)) && ((((Obj.magic (!categoryNode))#getNodeName ())#compareTo ((CategoryData.getInstance ())#nAME)) == 0)) then begin
+                    if (((Obj.repr ((Obj.magic !categoryNode))) != (Obj.repr ((Obj.magic 0)))) && ((((Obj.magic (!categoryNode))#getNodeName ())#compareTo ((CategoryData.getInstance ())#nAME)) == 0)) then begin
                         let categoryPropertiesInterface : CategoryPropertiesInterface.categoryPropertiesInterface ref = ref (((Obj.magic (CategoryProperties.new_categoryProperties_1_Node ((Obj.magic !categoryNode)))) :> CategoryPropertiesInterface.categoryPropertiesInterface)) in ();
                         ignore ((Obj.magic loadedCategoryInterface)#addChildProperty (!categoryPropertiesInterface))
                     end

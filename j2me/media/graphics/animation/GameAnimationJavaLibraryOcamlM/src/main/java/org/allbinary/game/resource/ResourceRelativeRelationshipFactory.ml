@@ -47,7 +47,7 @@ class resourceRelativeRelationshipFactory () =
         try
         begin
         let listCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get (resource)))) in ();
-        if (!listCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!listCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((basicArrayListUtil#getImmutableInstance ()))))
         end;
         (Obj.magic ((Obj.magic !listCanBeNull)))

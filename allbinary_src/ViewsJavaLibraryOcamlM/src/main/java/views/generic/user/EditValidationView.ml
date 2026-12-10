@@ -48,7 +48,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
                 raise (Java_return (Obj.repr (false)))
             end;
             (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (((self#getWeblisketSession ())#getUserName ())))));
-            if ((self#user) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("User does not exist", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -81,7 +81,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
                 end;
                 ignore ((!stringBuffer)#append ("Session User Name is not valid - Your session data has been logged!"))
             end;
-            if ((self#user) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("User does not exist", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;

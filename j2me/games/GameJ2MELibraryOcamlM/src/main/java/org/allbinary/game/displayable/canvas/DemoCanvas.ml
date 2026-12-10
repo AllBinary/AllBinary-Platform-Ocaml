@@ -263,7 +263,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         (try
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((self#commonLabels)#sTART_LABEL))#append ((java_string_of (Obj.repr (self#displayInfo))))))), (Obj.magic self), (self#canvasStrings)#oN_DISPLAY_CHANGE_EVENT));
             let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref (((self#getMenuForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
-            if (!scrollSelectionForm != (Obj.magic 0)) then begin
+            if ((Obj.repr (!scrollSelectionForm)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let formType : FormType.formType ref = ref ((((FormTypeFactory.getInstance ())#getFormType ()) :> FormType.formType)) in ();
                 let rectangle : Rectangle.rectangle ref = ref (((formUtil#createFormRectangle ()) :> Rectangle.rectangle)) in ();
                 ignore ((!scrollSelectionForm)#init (!rectangle, !formType))

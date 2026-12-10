@@ -60,7 +60,7 @@ class inputAutomationConfigurationFactory () =
             inputAutomationConfiguration <- (Obj.magic ((Obj.magic (!root))#getValue ()));
             let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr (inputAutomationConfiguration#getInputAutomationModuleConfigurationList ()))) in ();
             ignore ((Obj.magic (!logUtil_arg))#putF (((("isInstalled: " ^ java_string_of (Obj.repr ((inputAutomationConfiguration#isInstalled ())))) ^ " inputAutomationModuleConfigurationList: ") ^ java_string_of (Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList)))), !iNPUT_AUTOMATION_CONFIGURATION, (!commonStrings)#iNIT));
-            if ((Obj.magic !inputAutomationModuleConfigurationList) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let size : int ref = ref (((Obj.magic (!inputAutomationModuleConfigurationList))#size ())) in ();
                 let inputAutomationModuleConfiguration : InputAutomationModuleConfiguration.inputAutomationModuleConfiguration ref = ref (((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration)) in ();
                 for index = 0 to !size - 1 do

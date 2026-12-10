@@ -61,7 +61,7 @@ class playerQueue ((max_arg : int)) =
             let played : bool ref = ref (false) in ();
             if ((list#size ()) > 0) then begin
                 sound := (Obj.magic (list#removeAt (0)));
-                if (!sound != (Obj.magic 0)) then begin
+                if ((Obj.repr (!sound)) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore (((!sound)#getPlayerP ())#start ())
                 end;
                 while ((list#size ()) > max) do
@@ -72,7 +72,7 @@ class playerQueue ((max_arg : int)) =
             !played
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let resource : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-            if (!sound != (Obj.magic 0)) then begin
+            if ((Obj.repr (!sound)) != (Obj.repr ((Obj.magic 0)))) then begin
                 resource := ((!sound)#getResource ())
             end;
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append (!resource)))), (Obj.magic self), commonStrings#pROCESS))));

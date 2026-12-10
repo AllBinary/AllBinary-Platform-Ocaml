@@ -47,7 +47,7 @@ class addValidationUserView ((transformInfoInterface_arg : TransformInfoInterfac
         try
         begin
         (try
-            if (((UserEntityFactory.getInstance ())#getUser ((user#getUserName ()))) != (Obj.magic 0)) then begin
+            if ((Obj.repr (((UserEntityFactory.getInstance ())#getUser ((user#getUserName ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("User already in existance.", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -71,7 +71,7 @@ class addValidationUserView ((transformInfoInterface_arg : TransformInfoInterfac
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (((UserEntityFactory.getInstance ())#getUser ((user#getUserName ()))) != (Obj.magic 0)) then begin
+            if ((Obj.repr (((UserEntityFactory.getInstance ())#getUser ((user#getUserName ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("User already exists", (Obj.magic self), "validationInfo()"))
                 end;

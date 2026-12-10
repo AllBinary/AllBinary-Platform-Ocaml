@@ -138,7 +138,7 @@ class rotationSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
             method paint : 'any1. 'any1 -> unit = fun (graphics) ->
                 let graphics = Obj.repr graphics in
                 begin
-                if ((Obj.magic result) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic result))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic graphics)#drawImage ((Obj.magic result), 0, 0, ((Obj.magic result)#getWidth ((Obj.magic 0))), ((Obj.magic result)#getHeight ((Obj.magic 0))), (Obj.magic 0)))
                 end
                 end [@@warning "-20"]

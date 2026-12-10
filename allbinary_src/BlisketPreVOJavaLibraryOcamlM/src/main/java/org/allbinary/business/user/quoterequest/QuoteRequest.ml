@@ -73,22 +73,22 @@ class quoteRequest ((hashMap : java_hash_map)) =
         begin
         (try
             let valid : bool ref = ref (true) in ();
-            if (((userName = (Obj.magic 0)) || ((String.length userName) < 4)) || ((String.length userName) > 250)) then begin
+            if ((((Obj.repr (userName)) == (Obj.repr ((Obj.magic 0)))) || ((String.length userName) < 4)) || ((String.length userName) > 250)) then begin
                 valid := false
             end;
-            if (((projectInfo = (Obj.magic 0)) || ((String.length projectInfo) < 0)) || ((String.length projectInfo) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (projectInfo)) == (Obj.repr ((Obj.magic 0)))) || ((String.length projectInfo) < 0)) || ((String.length projectInfo) > (AbSqlData.get_mAXBLOB ()))) then begin
                 valid := false
             end;
-            if (((userComments = (Obj.magic 0)) || ((String.length userComments) < 0)) || ((String.length userComments) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (userComments)) == (Obj.repr ((Obj.magic 0)))) || ((String.length userComments) < 0)) || ((String.length userComments) > (AbSqlData.get_mAXBLOB ()))) then begin
                 valid := false
             end;
-            if (((budget = (Obj.magic 0)) || ((String.length budget) < 0)) || ((String.length budget) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (budget)) == (Obj.repr ((Obj.magic 0)))) || ((String.length budget) < 0)) || ((String.length budget) > (AbSqlData.get_mAXBLOB ()))) then begin
                 valid := false
             end;
-            if (((timeFrame = (Obj.magic 0)) || ((String.length timeFrame) < 0)) || ((String.length timeFrame) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (timeFrame)) == (Obj.repr ((Obj.magic 0)))) || ((String.length timeFrame) < 0)) || ((String.length timeFrame) > (AbSqlData.get_mAXBLOB ()))) then begin
                 valid := false
             end;
-            if (((comments = (Obj.magic 0)) || ((String.length comments) < 0)) || ((String.length comments) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (comments)) == (Obj.repr ((Obj.magic 0)))) || ((String.length comments) < 0)) || ((String.length comments) > (AbSqlData.get_mAXBLOB ()))) then begin
                 valid := false
             end;
             !valid
@@ -105,22 +105,22 @@ class quoteRequest ((hashMap : java_hash_map)) =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (((userName = (Obj.magic 0)) || ((String.length userName) < 4)) || ((String.length userName) > 250)) then begin
+            if ((((Obj.repr (userName)) == (Obj.repr ((Obj.magic 0)))) || ((String.length userName) < 4)) || ((String.length userName) > 250)) then begin
                 ignore ((!stringBuffer)#append ("Please enter a User Name with more than 4 characters.<br>"))
             end;
-            if (((projectInfo = (Obj.magic 0)) || ((String.length projectInfo) < 0)) || ((String.length projectInfo) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (projectInfo)) == (Obj.repr ((Obj.magic 0)))) || ((String.length projectInfo) < 0)) || ((String.length projectInfo) > (AbSqlData.get_mAXBLOB ()))) then begin
                 ignore ((!stringBuffer)#append ((("Please enter Project Info with less than " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXBLOB ())))) ^ " characters.<br>")))
             end;
-            if (((userComments = (Obj.magic 0)) || ((String.length userComments) < 0)) || ((String.length userComments) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (userComments)) == (Obj.repr ((Obj.magic 0)))) || ((String.length userComments) < 0)) || ((String.length userComments) > (AbSqlData.get_mAXBLOB ()))) then begin
                 ignore ((!stringBuffer)#append ((("Please enter User Comments with less than " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXBLOB ())))) ^ " characters.<br>")))
             end;
-            if (((budget = (Obj.magic 0)) || ((String.length budget) < 0)) || ((String.length budget) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (budget)) == (Obj.repr ((Obj.magic 0)))) || ((String.length budget) < 0)) || ((String.length budget) > (AbSqlData.get_mAXBLOB ()))) then begin
                 ignore ((!stringBuffer)#append ((("Please enter Budget with less than " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXBLOB ())))) ^ " characters.<br>")))
             end;
-            if (((timeFrame = (Obj.magic 0)) || ((String.length timeFrame) < 0)) || ((String.length timeFrame) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (timeFrame)) == (Obj.repr ((Obj.magic 0)))) || ((String.length timeFrame) < 0)) || ((String.length timeFrame) > (AbSqlData.get_mAXBLOB ()))) then begin
                 ignore ((!stringBuffer)#append ((("Please enter time frame with less than " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXBLOB ())))) ^ " characters.<br>")))
             end;
-            if (((comments = (Obj.magic 0)) || ((String.length comments) < 0)) || ((String.length comments) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr (comments)) == (Obj.repr ((Obj.magic 0)))) || ((String.length comments) < 0)) || ((String.length comments) > (AbSqlData.get_mAXBLOB ()))) then begin
                 ignore ((!stringBuffer)#append ((("Please enter comments with less than " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXBLOB ())))) ^ " characters.<br>")))
             end;
             (java_string_of (Obj.repr (!stringBuffer)))
@@ -202,7 +202,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
         begin
         comments <- value;
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-        if (comments = (Obj.magic 0)) then begin
+        if ((Obj.repr (comments)) == (Obj.repr ((Obj.magic 0)))) then begin
             comments <- (!stringUtil)#eMPTY_STRING
         end
         end

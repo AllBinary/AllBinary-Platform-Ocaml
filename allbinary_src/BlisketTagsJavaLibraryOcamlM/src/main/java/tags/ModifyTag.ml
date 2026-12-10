@@ -104,7 +104,7 @@ class modifyTag (tagHelperFactoryInterface_arg) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 ()
             end;
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (self#setHelper ());
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 if (((self#getCommand ())#compareTo ((!commonStrings)#iNSERT)) == 0) then begin

@@ -60,7 +60,7 @@ class toolFactory () =
         try
         begin
         ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus (("Tool In Use: " ^ tool)));
-        if (tool <> (Obj.magic 0)) then begin
+        if ((Obj.repr (tool)) != (Obj.repr ((Obj.magic 0)))) then begin
             selectedTool <- Obj.repr (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (tool)));
             ignore ((Obj.magic logUtil)#putF (("New Tool: " ^ java_string_of (Obj.repr ((Obj.magic selectedTool)))), (Obj.magic self), "getSelectedToolFactory"));
             raise (Java_return (Obj.repr ((Obj.magic selectedTool))))

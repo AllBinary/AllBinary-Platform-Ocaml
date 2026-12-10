@@ -114,7 +114,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
         for index = 0 to ((Obj.magic (!nameNodeList))#getLength ()) - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nameNodeList))#item (index)))) in ();
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!node))#getChildNodes ()))) in ();
-            if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !nodeList))) != (Obj.repr ((Obj.magic 0)))) then begin
                 (self#initActions ((Obj.magic !nodeList)))
             end else begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (((GenericProfileActionData.get_nAME ()) ^ " Name Node Node Children"))))
@@ -130,7 +130,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
         begin
         for index = 0 to ((Obj.magic nodeList)#getLength ()) - 1 do
             let actionNode : Obj.t ref = ref ((Obj.repr ((Obj.magic nodeList)#item (index)))) in ();
-            if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !actionNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let genericConfigurationProfileAction : GenericProfileAction.genericProfileAction ref = ref (((GenericProfileAction.new_genericProfileAction_2 (((self#getGenericProfileActionsJPanel ())#getGenericProfileActionJPanel ()), (Obj.magic !actionNode))) :> GenericProfileAction.genericProfileAction)) in ();
                 ignore ((self#getHashMap ())#put (((!genericConfigurationProfileAction)#getName ()), !genericConfigurationProfileAction));
                 ignore ((self#getDefaultListModelHelper ())#add (((!genericConfigurationProfileAction)#getName ())))

@@ -45,7 +45,7 @@ class comparisonImageInputOutput () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         if (frame > 0) then begin
             let imageComparisonResultFrameCacheable : ImageComparisonResultFrameCacheable.imageComparisonResultFrameCacheable ref = ref (((Obj.magic (((Obj.magic (ImageComparisonResultCacheSingleton.getInstance ())))#get (frame))) :> ImageComparisonResultFrameCacheable.imageComparisonResultFrameCacheable)) in ();
-            if (!imageComparisonResultFrameCacheable != (Obj.magic 0)) then begin
+            if ((Obj.repr (!imageComparisonResultFrameCacheable)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let imageComparisonResult : ImageComparisonResult.imageComparisonResult ref = ref ((((!imageComparisonResultFrameCacheable)#getImageComparisonResult ()) :> ImageComparisonResult.imageComparisonResult)) in ();
                 (self#save_j2 (!imageComparisonResult, ((!imageComparisonResultFrameCacheable)#getFrame ())))
             end else begin

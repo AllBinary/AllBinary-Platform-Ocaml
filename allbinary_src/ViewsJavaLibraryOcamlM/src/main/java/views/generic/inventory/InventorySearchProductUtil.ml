@@ -61,7 +61,7 @@ class inventorySearchProductUtil () =
         (try
             let inventoryEntityInterface : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
             let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntityInterface)#getItem (product)) :> ItemInterface.itemInterface)) in ();
-            if (!itemInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (!itemInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let viewDocumentInterface : TransformDocumentInterface.transformDocumentInterface ref = ref (((TransformStoreDocumentFactory.getInstance_j1 ((Obj.magic searchRequest))) :> TransformDocumentInterface.transformDocumentInterface)) in ();
                 ignore (((!viewDocumentInterface)#getBaseNode ())#appendChild (((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList)))#toXmlNode (((!viewDocumentInterface)#getDoc ())))));
                 let success : string ref = ref ((XmlDocumentHelper.toString (((!viewDocumentInterface)#getDoc ())))) in ();

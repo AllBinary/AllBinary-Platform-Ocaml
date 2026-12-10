@@ -81,7 +81,7 @@ class sqlConnectionPool () =
     method get : 'return. string -> 'return = fun ((url : string)) ->
         try
         begin
-        if (connectionHashMap == (Obj.magic 0)) then begin
+        if ((Obj.repr (connectionHashMap)) == (Obj.repr ((Obj.magic 0)))) then begin
             connectionHashMap <- ((Obj.magic stdUtil)#createHashMap ());
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
                 ignore ((Obj.magic logUtil)#putF ((fIRST_NEW_CONNECTION_CREATED ^ url), (Obj.magic self), mETHOD_GET))
@@ -89,7 +89,7 @@ class sqlConnectionPool () =
             raise (Java_return (Obj.repr ((DriverManager.getConnection (url)))))
         end else begin
             let connectionVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic (connectionHashMap#get (url))) :> BasicArrayList.basicArrayList)) in ();
-            if (!connectionVector == (Obj.magic 0)) then begin
+            if ((Obj.repr (!connectionVector)) == (Obj.repr ((Obj.magic 0)))) then begin
                 connectionVector := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGPOOL)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -144,13 +144,13 @@ class sqlConnectionPool () =
         begin
         if (not ((Obj.magic sqlConnection)#isClosed ())) then begin
             let connectionVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
-            if (connectionHashMap == (Obj.magic 0)) then begin
+            if ((Obj.repr (connectionHashMap)) == (Obj.repr ((Obj.magic 0)))) then begin
                 connectionHashMap <- ((Obj.magic stdUtil)#createHashMap ());
                 connectionVector := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
                 ignore ((!connectionVector)#add ((Obj.magic sqlConnection)))
             end else begin
                 connectionVector := (Obj.magic (connectionHashMap#get (url)));
-                if (!connectionVector == (Obj.magic 0)) then begin
+                if ((Obj.repr (!connectionVector)) == (Obj.repr ((Obj.magic 0)))) then begin
                     connectionVector := ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
                 end;
                 ignore ((!connectionVector)#add ((Obj.magic sqlConnection)));

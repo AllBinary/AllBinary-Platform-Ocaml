@@ -39,7 +39,7 @@ class helperTag (tagHelperFactoryInterface_arg) =
 
     method setHelper () : unit =
         begin
-        if (anyType == (Obj.magic 0)) then begin
+        if ((Obj.repr (anyType)) == (Obj.repr ((Obj.magic 0)))) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Creating TagHelper with: \n" ^ (java_string_of (Obj.repr (self#getPropertiesHashMap ())))), (Obj.magic self), "doStartTag"))
             end;

@@ -866,7 +866,7 @@ class myFrame () =
             ignore ((!workAreaJPanel)#deselect ())
         done;
         let workAreaJPanel : WorkAreaJPanelInterface.workAreaJPanelInterface ref = ref (((Obj.magic ((Obj.magic jTabbedPane)#getSelectedComponent ())) :> WorkAreaJPanelInterface.workAreaJPanelInterface)) in ();
-        if (!workAreaJPanel != (Obj.magic 0)) then begin
+        if ((Obj.repr (!workAreaJPanel)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!workAreaJPanel)#select ())
         end
         end [@@warning "-7"]

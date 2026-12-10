@@ -69,7 +69,7 @@ class pathCacheFactory () =
     method getOrCreate : 'return. int -> 'return = fun ((pathIdInteger : int)) ->
         begin
         let listCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get (pathIdInteger)))) in ();
-        if (!listCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!listCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             listCanBeNull := (Obj.repr ((basicArrayListUtil#getImmutableInstance ())))
         end;
         (Obj.magic ((Obj.magic !listCanBeNull)))

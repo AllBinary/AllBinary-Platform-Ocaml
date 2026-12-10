@@ -102,7 +102,7 @@ class shippingMethodsFactory ((abeClientInformation : AbeClientInformationInterf
             ignore (shippingVector#add (!shippingMethodInterface));
             let defaultShippingMethodNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((ShippingMethodData.get_dEFAULT ()), ((Obj.magic (!shippingMethodNameNode))#getChildNodes ()))))) in ();
             let defaultShippingMethodNameNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !defaultShippingMethodNameNode)))) in ();
-            if ((!defaultShippingMethodNameNodeValue <> (Obj.magic 0)) && ((String.compare (!defaultShippingMethodNameNodeValue) ((ShippingMethodData.get_dEFAULT ()))) == 0)) then begin
+            if (((Obj.repr (!defaultShippingMethodNameNodeValue)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!defaultShippingMethodNameNodeValue) ((ShippingMethodData.get_dEFAULT ()))) == 0)) then begin
                 defaultShippingMethodInterface <- !shippingMethodInterface
             end
         done;

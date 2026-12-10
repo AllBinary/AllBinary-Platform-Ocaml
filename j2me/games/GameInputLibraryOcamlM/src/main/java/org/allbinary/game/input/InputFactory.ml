@@ -45,10 +45,10 @@ class inputFactory () =
     val mutable mAX : int = 0
     method mAX = mAX
     method set_mAX value' = mAX <- value'
-    val mutable inputIntegerArray : GameInput.gameInput array = (Obj.magic 0)
+    val mutable inputIntegerArray : AllBinaryInput.allBinaryInput array = (Obj.magic 0)
     method inputIntegerArray = inputIntegerArray
     method set_inputIntegerArray value' = inputIntegerArray <- value'
-    val mutable nO_INPUT : GameInput.gameInput = (Obj.magic 0)
+    val mutable nO_INPUT : AllBinaryInput.allBinaryInput = (Obj.magic 0)
     method nO_INPUT = nO_INPUT
     method set_nO_INPUT value' = nO_INPUT <- value'
     
@@ -57,7 +57,7 @@ class inputFactory () =
     method add : 'any2. int * 'any2 -> unit = fun ((id : int), input) ->
         let input = Obj.repr input in
         begin
-        inputIntegerArray.(id) <- ((Obj.magic input) :> GameInput.gameInput)
+        inputIntegerArray.(id) <- ((Obj.magic input) :> AllBinaryInput.allBinaryInput)
         end [@@warning "-20"]
     
 
@@ -84,11 +84,11 @@ class inputFactory () =
         dEVICE_ID_LABEL <- "DeviceId: ";
         mAX <- ((SmallIntegerSingletonFactory.getInstance ())#getMin ());
         inputIntegerArray <- (Array.make (mAX) (Obj.magic 0));
-        nO_INPUT <- ((new GameInput.gameInput (0, commonStrings#uNKNOWN)) :> GameInput.gameInput);
+        nO_INPUT <- ((new AllBinaryInput.allBinaryInput (0, commonStrings#uNKNOWN)) :> AllBinaryInput.allBinaryInput);
         ();
         let size : int ref = ref ((Array.length inputIntegerArray)) in ();
         for index = 0 to !size - 1 do
-            inputIntegerArray.(index) <- (nO_INPUT :> GameInput.gameInput)
+            inputIntegerArray.(index) <- (nO_INPUT :> AllBinaryInput.allBinaryInput)
         done
       end
   end [@@warning "-20"]

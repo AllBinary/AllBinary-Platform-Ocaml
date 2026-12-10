@@ -100,7 +100,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
                 ignore ((!stringBuffer)#append ("Failed to set PaymentGateway for Order: "));
                 (try
                     let orderInterface : OrderInterface.orderInterface ref = ref (((weblisketSession#getOrder ()) :> OrderInterface.orderInterface)) in ();
-                    if (!orderInterface != (Obj.magic 0)) then begin
+                    if ((Obj.repr (!orderInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                         ignore ((!stringBuffer)#append (((!orderInterface)#getId ())));
                         ignore ((!stringBuffer)#append (" to: "));
                         ignore ((!stringBuffer)#append (((!orderInterface)#getPaymentMethod ())))

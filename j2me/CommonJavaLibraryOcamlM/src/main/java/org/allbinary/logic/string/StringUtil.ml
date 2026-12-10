@@ -79,7 +79,7 @@ class stringUtil () =
         let anyType = Obj.repr anyType in
         try
         begin
-        if (anyType != (Obj.magic 0)) then begin
+        if ((Obj.repr (anyType)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((java_string_of (Obj.repr anyType)))))
         end else begin
             raise (Java_return (Obj.repr (nULL_STRING)))

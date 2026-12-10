@@ -232,7 +232,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
             let waypoint : WaypointBase.waypointBase ref = ref (((((!pathFindingLayerInterface)#getWaypointBehavior ())#getWaypoint ()) :> WaypointBase.waypointBase)) in ();
             let list : BasicArrayList.basicArrayList ref = ref ((((!waypoint)#getPathsListFromCacheOnly (!geographicMapCellPosition)) :> BasicArrayList.basicArrayList)) in ();
             ignore (self#setWaypointPathsList (!list));
-            if ((self#waypointPathsListP) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#waypointPathsListP))) == (Obj.repr ((Obj.magic 0)))) then begin
                 targetWithoutCachedPathLayerInterface <- (self#currentTargetLayerInterfaceP)
             end else if (((self#waypointPathsListP)#size ()) <> 0) then begin
                 (self#setTargetPath ())
@@ -293,10 +293,10 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
                         ignore (((self#associatedAdvancedRTSGameLayer)#getCaptionAnimationHelper ())#update (unitWaypointStrings#aLL_VISITED_SHORT, basicColorFactory#gREEN));
                         (self#removeWaypoint ((Obj.magic (self#currentTargetLayerInterfaceP)), unitWaypointStrings#aLL_VISITED))
                     end
-                end else if (((self#currentTargetLayerInterfaceP) == (Obj.magic 0)) || (self#waypointOverridesAttacking)) then begin
+                end else if (((Obj.repr ((self#currentTargetLayerInterfaceP))) == (Obj.repr ((Obj.magic 0)))) || (self#waypointOverridesAttacking)) then begin
                     let list : BasicArrayList.basicArrayList ref = ref ((((((!targetLayer)#getWaypointBehavior ())#getWaypoint ())#getPathsListFromCacheOnly (!geographicMapCellPosition)) :> BasicArrayList.basicArrayList)) in ();
                     ignore (self#setWaypointPathsList (!list));
-                    if ((self#waypointPathsListP) == (Obj.magic 0)) then begin
+                    if ((Obj.repr ((self#waypointPathsListP))) == (Obj.repr ((Obj.magic 0)))) then begin
                         waitingOnWaypointPath <- true;
                         ignore (((self#associatedAdvancedRTSGameLayer)#getCaptionAnimationHelper ())#update (unitWaypointStrings#tHINKING, basicColorFactory#gREEN));
                         (self#runWaypointPathTask (!targetLayer));

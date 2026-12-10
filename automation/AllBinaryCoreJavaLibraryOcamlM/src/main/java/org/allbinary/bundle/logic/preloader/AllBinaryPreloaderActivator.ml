@@ -73,7 +73,7 @@ class allBinaryPreloaderActivator () =
         let serviceRegistration : Obj.t ref = ref ((Obj.repr ((Obj.magic !context)#registerService (cRYPT_REGISTRY_NAME, (new CryptServiceFactory.cryptServiceFactory ()), (Obj.magic !properties))))) in ();
         let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic (!serviceRegistration))#getReference ()))) in ();
         serviceReference := Obj.repr (((Obj.magic !context)#getServiceReference (cRYPT_REGISTRY_NAME)));
-        if ((Obj.magic !serviceReference) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !serviceReference))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such Service Reference")))
         end
         end

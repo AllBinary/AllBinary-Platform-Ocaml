@@ -236,32 +236,32 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
             let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!hashMap)#put ((EmailData.get_sERVER ()), (Obj.magic (properties#get (sMTP_HOST)))));
             let addresses : Obj.t ref = ref ((Obj.repr ((Obj.magic msg)#getFrom ()))) in ();
-            if ((Obj.magic !addresses) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !addresses))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to (Array.length (Obj.magic (!addresses))) - 1 do
                     ignore ((!hashMap)#put ((EmailData.get_fROM ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
                 done
             end;
             addresses := Obj.repr (((Obj.magic msg)#getRecipients ((Obj.magic (java_call_static "Message.get_recipientType" (Obj.repr ())))#tO)));
-            if ((Obj.magic !addresses) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !addresses))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to (Array.length (Obj.magic (!addresses))) - 1 do
                     ignore ((!hashMap)#put ((EmailData.get_tO ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
                 done
             end;
             addresses := Obj.repr (((Obj.magic msg)#getRecipients ((Obj.magic (java_call_static "Message.get_recipientType" (Obj.repr ())))#cC)));
-            if ((Obj.magic !addresses) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !addresses))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to (Array.length (Obj.magic (!addresses))) - 1 do
                     ignore ((!hashMap)#put ((EmailData.get_cC ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
                 done
             end;
             addresses := Obj.repr (((Obj.magic msg)#getRecipients ((Obj.magic (java_call_static "Message.get_recipientType" (Obj.repr ())))#bCC)));
-            if ((Obj.magic !addresses) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !addresses))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to (Array.length (Obj.magic (!addresses))) - 1 do
                     ignore ((!hashMap)#put ((EmailData.get_bCC ()), (java_string_of (Obj.repr (Obj.magic !addresses).(index)))))
                 done
             end;
             ignore ((!hashMap)#put ((EmailData.get_sUBJECT ()), ((Obj.magic msg)#getSubject ())));
             let mimeMultipart : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic msg)#getContent ())))) in ();
-            if ((Obj.magic !mimeMultipart) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !mimeMultipart))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to ((Obj.magic (!mimeMultipart))#getCount ()) - 1 do
                     let content : string ref = ref ((Obj.magic (((Obj.magic (!mimeMultipart))#getBodyPart (index))#getContent ()))) in ();
                     ignore ((!hashMap)#put ((EmailData.get_cONTENT ()), !content))

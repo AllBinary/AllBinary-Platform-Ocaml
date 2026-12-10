@@ -58,7 +58,7 @@ class gameScrollMenuPaintable ((mainDemoStatePaintable_arg : Paintable.paintable
         for index = (((!scrollSelectionForm)#size ()) - 1) downto 0 do
             item := Obj.repr ((Obj.magic ((!scrollSelectionForm)#get (index))));
             stringComponent := Obj.repr (((Obj.magic (!item))#getLabelStringComponent ()));
-            if ((Obj.magic !stringComponent) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !stringComponent))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!stringComponent))#setForegroundBasicColor ((Obj.magic basicColor)))
             end
         done

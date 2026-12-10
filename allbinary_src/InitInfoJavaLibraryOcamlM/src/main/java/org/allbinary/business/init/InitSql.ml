@@ -232,7 +232,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
                 ignore ((!stringBuffer)#append (!columnName));
                 ignore ((!stringBuffer)#append (eQUAL_QUOTE));
                 let columnValue : string ref = ref ((Obj.magic (updatedKeyValuePairs#get (!columnName)))) in ();
-                if (!columnValue = (Obj.magic 0)) then begin
+                if ((Obj.repr (!columnValue)) == (Obj.repr ((Obj.magic 0)))) then begin
                     columnValue := stringUtil#eMPTY_STRING
                 end else begin
                     ()
@@ -306,7 +306,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
     method executeSQLStatement : 'return. string -> 'return = fun ((statement : string)) ->
         begin
         (try
-            if ((Obj.magic conn) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic conn))) == (Obj.repr ((Obj.magic 0)))) then begin
                 (self#initialize ())
             end;
             let stmt : Obj.t ref = ref ((Obj.repr ((Obj.magic conn)#createStatement ()))) in ();
@@ -351,7 +351,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
                 end;
                 raise e
             end);
-            if ((userid = (Obj.magic 0)) && (password = (Obj.magic 0))) then begin
+            if (((Obj.repr (userid)) == (Obj.repr ((Obj.magic 0)))) && ((Obj.repr (password)) == (Obj.repr ((Obj.magic 0))))) then begin
                 useridAndPassword <- true
             end;
             (self#createConnection ())

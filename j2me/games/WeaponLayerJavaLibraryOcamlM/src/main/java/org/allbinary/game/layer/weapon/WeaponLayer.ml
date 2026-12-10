@@ -115,7 +115,7 @@ class weaponLayer ((name_arg : string), remoteInfo, (multiPlayerType_arg : int),
         (self#setOwnerLayerInterface ((Obj.magic sourceLayerInterface_arg)));
         ignore (collidableWeaponBehavior#init ((Obj.magic sourceLayerInterface_arg)));
         (self#setGroupInterfaces ());
-        if ((Obj.magic scoreable) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic scoreable))) != (Obj.repr ((Obj.magic 0)))) then begin
             scoreableInterface <- (Obj.magic scoreable)
         end;
         totalDamage <- 0;

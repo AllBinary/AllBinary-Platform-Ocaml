@@ -57,7 +57,7 @@ class destroyedLayerProcessor () =
         let layerInterface : AllBinaryLayer.allBinaryLayer ref = ref (((Obj.magic 0) :> AllBinaryLayer.allBinaryLayer)) in ();
         for index = 0 to !size - 1 do
             let layerInterfaceCanBeNull : Obj.t ref = ref ((Obj.repr (!list)#objectArray.(index))) in ();
-            if (!layerInterfaceCanBeNull != (Obj.magic 0)) then begin
+            if ((Obj.repr (!layerInterfaceCanBeNull)) != (Obj.repr ((Obj.magic 0)))) then begin
                 layerInterface := (Obj.magic !layerInterfaceCanBeNull);
                 ignore ((Obj.magic allBinaryLayerManager)#remove (!layerInterface));
                 destroyedEvent := ((!destroyEventCircularStaticPool)#getInstanceForLayer (!layerInterface));

@@ -26,7 +26,7 @@ let getImageBufferPropertyHashMap : 'any1. 'any1 -> java_hash_map = fun (buffere
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let propertyStringArray : string array ref = ref (((Obj.magic bufferedImage)#getPropertyNames ())) in ();
-        if (!propertyStringArray != (Obj.magic 0)) then begin
+        if ((Obj.repr (!propertyStringArray)) != (Obj.repr ((Obj.magic 0)))) then begin
             for index = 0 to (Array.length (!propertyStringArray)) - 1 do
                 let propertyObject : Obj.t ref = ref ((Obj.repr ((Obj.magic bufferedImage)#getProperty (!propertyStringArray.(index))))) in ();
                 ignore ((!hashMap)#put (!propertyStringArray.(index), (java_string_of (Obj.repr (!propertyObject)))))
@@ -48,11 +48,11 @@ class mediaUtil () =
         let originalImageFile = Obj.repr originalImageFile in
         let mediaData = Obj.repr mediaData in
         begin
-        if (((Obj.magic originalImageFile) == (Obj.magic 0)) || (not ((Obj.magic originalImageFile)#isFile ()))) then begin
+        if (((Obj.repr ((Obj.magic originalImageFile))) == (Obj.repr ((Obj.magic 0)))) || (not ((Obj.magic originalImageFile)#isFile ()))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Original Image File Does Not Exist.")))
         end;
         let bufferedImage : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ImageIOUtil.read" (Obj.repr ((Obj.magic originalImageFile))))))) in ();
-        if ((Obj.magic !bufferedImage) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !bufferedImage))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to find ImageReader for this file.")))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin

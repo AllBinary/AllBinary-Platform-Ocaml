@@ -97,7 +97,7 @@ class customUriTransformView ((transformInfoInterface_arg : TransformInfoInterfa
         begin
         let document : Obj.t ref = ref ((Obj.repr ((self#getTransformInfoInterface ())#getDataDocument ()))) in ();
         let dataNode : Obj.t ref = ref ((Obj.repr (((self#getTransformDocumentInterface ())#getDoc ())#importNode (((Obj.magic (!document))#getFirstChild ()), true)))) in ();
-        if ((Obj.magic !dataNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !dataNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (((self#getTransformDocumentInterface ())#getBaseNode ())#appendChild ((Obj.magic !dataNode)))
         end;
         (Obj.magic (((self#getTransformDocumentInterface ())#getDoc ())))

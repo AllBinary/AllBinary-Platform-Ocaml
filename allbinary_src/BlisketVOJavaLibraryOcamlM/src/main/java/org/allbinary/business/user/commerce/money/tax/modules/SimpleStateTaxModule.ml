@@ -94,7 +94,7 @@ class simpleStateTaxModule () =
             let taxableStreetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_Node ((Obj.magic !streetAddressNode))) :> StreetAddress.streetAddress)) in ();
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
             if (((not ((!stringValidationUtil)#isEmpty (!country))) && (not ((!stringValidationUtil)#isEmpty (((!taxableStreetAddress)#getCountry ()))))) && ((String.compare (!country) (((!taxableStreetAddress)#getCountry ()))) == 0)) then begin
-                if (((!state <> (Obj.magic 0)) && (((!taxableStreetAddress)#getState ()) != (Obj.magic 0))) && ((String.compare (!state) (((!taxableStreetAddress)#getState ()))) == 0)) then begin
+                if ((((Obj.repr (!state)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr (((!taxableStreetAddress)#getState ()))) != (Obj.repr ((Obj.magic 0))))) && ((String.compare (!state) (((!taxableStreetAddress)#getState ()))) == 0)) then begin
                     let rateNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((TaxData.get_rATE ()), (Obj.magic !taxNodeChildren))))) in ();
                     let taxRate : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !rateNode)))) in ();
                     let taxRateFloat : float ref = ref ((!taxRate *. .01)) in ();
@@ -145,7 +145,7 @@ class simpleStateTaxModule () =
                 end;
                 if (((not ((!stringValidationUtil)#isEmpty (!country))) && (not ((!stringValidationUtil)#isEmpty (((!taxableStreetAddress)#getCountry ()))))) && ((String.compare (!country) (((!taxableStreetAddress)#getCountry ()))) == 0)) then begin
                     let state : string ref = ref ((streetAddress#getState ())) in ();
-                    if (!state <> (Obj.magic 0)) then begin
+                    if ((Obj.repr (!state)) != (Obj.repr ((Obj.magic 0)))) then begin
                         raise (Java_return (Obj.repr (true)))
                     end
                 end

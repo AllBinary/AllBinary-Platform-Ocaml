@@ -347,7 +347,7 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
 
     method prependText ((integer : int)) : unit =
         begin
-        if (integer != (Obj.magic 0)) then begin
+        if ((Obj.repr (integer)) != (Obj.repr ((Obj.magic 0)))) then begin
             let newKey : string ref = ref ((("&#" ^ (string_of_int integer)) ^ ";")) in ();
             ignore ((Obj.magic textJTextField)#setText ((!newKey ^ java_string_of (Obj.repr (((Obj.magic textJTextField)#getText ()))))))
         end

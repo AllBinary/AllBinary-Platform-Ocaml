@@ -48,7 +48,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
     method getFormData () : unit =
         begin
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
-        if (!hashMap == (Obj.magic 0)) then begin
+        if ((Obj.repr (!hashMap)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Request Params Found")))
         end;
         (self#set_id) ((Obj.magic ((!hashMap)#get ((Obj.magic basicItemData)#iD))));
@@ -59,11 +59,11 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
     method isValid () : bool =
         try
         begin
-        if ((id = (Obj.magic 0)) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#id))))) then begin
+        if (((Obj.repr (id)) == (Obj.repr ((Obj.magic 0)))) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#id))))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         (self#set_itemInterface) (Obj.magic ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem ((self#id)))));
-        if ((self#itemInterface) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#itemInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         let downloadable : int ref = ref ((Allbinary_java_exception.java_parse_int (((self#itemInterface)#getDownloads ())))) in ();
@@ -97,15 +97,15 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
     method validationInfo () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        if (((self#id) = (Obj.magic 0)) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#id))))) then begin
+        if (((Obj.repr ((self#id))) == (Obj.repr ((Obj.magic 0)))) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#id))))) then begin
             ignore ((!stringBuffer)#append ("Id is not valid.<br />"))
         end;
-        if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem ((self#id))) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem ((self#id))))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!stringBuffer)#append ("Item does not exist.<br />"))
         end;
         let downloadable : int ref = ref ((Allbinary_java_exception.java_parse_int (((self#itemInterface)#getDownloads ())))) in ();
         if (!downloadable <> 0) then begin
-            if ((self#downloadableItem) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#downloadableItem))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("DownloadableItem does not exist for item.<br />"))
             end
         end else begin

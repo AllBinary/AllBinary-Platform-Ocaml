@@ -94,7 +94,7 @@ class basicTopViewGeographicMapCellType ((name_arg : string), (types_arg : Basic
         for index = 0 to !size - 1 do
             typeAsInteger := ((Obj.magic ((Obj.magic types_arg)#get (index))));
             type_ := (!typeAsInteger);
-            if (((GeographicMapCellTypeFactory.getInstance ())#getGeographicMapCellTypeArray ()).(!type_) == (Obj.magic 0)) then begin
+            if ((Obj.repr (((GeographicMapCellTypeFactory.getInstance ())#getGeographicMapCellTypeArray ()).(!type_))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType (name_arg, !type_, cost_arg, 0))
             end else begin
                 ()

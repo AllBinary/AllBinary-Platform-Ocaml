@@ -174,7 +174,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
 
     method processInputKey ((key : int)) : unit =
         begin
-        if (selectedRTSLayersList != (Obj.magic 0)) then begin
+        if ((Obj.repr (selectedRTSLayersList)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (inputProcessorArray.(key)#processEvent ((AllBinaryGameLayerManager.getNullInstance ()), (GameKeyEvent.get_nONE ())))
         end
         end [@@warning "-7"]
@@ -228,7 +228,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore ((!stringBuffer)#append ("Selected Layer: "));
-        if ((Obj.magic selectedLayer) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic selectedLayer))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!stringBuffer)#append (((Obj.magic selectedLayer)#getName ())))
         end;
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "setSelectedRTSLayer"));

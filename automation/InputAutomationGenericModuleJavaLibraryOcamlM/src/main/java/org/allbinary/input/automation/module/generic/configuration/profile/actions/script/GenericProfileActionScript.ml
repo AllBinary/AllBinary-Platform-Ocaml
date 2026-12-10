@@ -130,7 +130,7 @@ let jinit_genericProfileActionScript_2 (jself : Obj.t) (genericProfileActionJPan
         self#set_genericProfileActionJPanel (genericProfileActionJPanel_arg);
         (self#setProfileActionConditionInterfaceVector ((new BasicArrayListD.basicArrayListD ())));
         let actionScriptNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_sCRIPT ()), ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !actionScriptNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !actionScriptNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionScriptNode))#getChildNodes ()))) in ();
             for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
                 let actionConditionNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
@@ -150,7 +150,7 @@ let new_genericProfileActionScript_2 (genericProfileActionJPanel_arg, node) =
         self#set_genericProfileActionJPanel (genericProfileActionJPanel_arg);
         (self#setProfileActionConditionInterfaceVector ((new BasicArrayListD.basicArrayListD ())));
         let actionScriptNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_sCRIPT ()), ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !actionScriptNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !actionScriptNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionScriptNode))#getChildNodes ()))) in ();
             for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
                 let actionConditionNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();

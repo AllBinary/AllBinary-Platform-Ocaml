@@ -95,7 +95,7 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
         pageContext <- Obj.repr (pageContext_arg);
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
-        if (!storeName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end;
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext_arg));

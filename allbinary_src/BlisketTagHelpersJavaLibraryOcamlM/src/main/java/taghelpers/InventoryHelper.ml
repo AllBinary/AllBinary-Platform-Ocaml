@@ -100,7 +100,7 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
         (try
             let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
             let keywords : string ref = ref ((Obj.magic (((searchRequest#getParams ())#get ())#get (basicItemData#kEYWORDS)))) in ();
-            if ((!keywords = (Obj.magic 0)) || ((String.compare (!keywords) ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
+            if (((Obj.repr (!keywords)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare (!keywords) ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
                 raise (Java_return (Obj.repr ("Please enter a keyword in the search field above the Search button.")))
             end;
             let inventoryViewSearchInterface : Obj.t ref = ref ((Obj.repr (InventoryViewFactory.getInstance (searchRequest)))) in ();
@@ -134,7 +134,7 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (propertiesHashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         let xslFile : string ref = ref ((Obj.magic (propertiesHashMap#get ((TransformInfoData.getInstance ())#tEMPLATEFILENAME)))) in ();
-        if (!storeName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (!storeName)) :> StoreFrontInterface.storeFrontInterface)) in ();
             let contentType : string ref = ref (((AcceptableResponseGenerator.getInstance ())#get ((Obj.magic request)))) in ();
             let searchParams : SearchParams.searchParams ref = ref (((new SearchParams.searchParams ((Obj.magic request))) :> SearchParams.searchParams)) in ();

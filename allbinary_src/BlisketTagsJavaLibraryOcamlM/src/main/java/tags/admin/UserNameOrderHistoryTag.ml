@@ -43,7 +43,7 @@ class userNameOrderHistoryTag () =
         (try
             ignore (self#setName ("Range Order History View"));
             ignore (self#setObjectFile ("views.admin.orderhistory.UserNameOrderHistoryView"));
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ()
                 end else begin

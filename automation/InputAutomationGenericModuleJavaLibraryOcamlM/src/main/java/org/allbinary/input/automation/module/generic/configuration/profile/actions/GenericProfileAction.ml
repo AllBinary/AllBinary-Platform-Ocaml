@@ -107,7 +107,7 @@ class genericProfileAction ((name_arg : string)) =
 let jinit_genericProfileAction_2 (jself : Obj.t) (_genericProfileActionJPanel_arg, node) : unit =
   let self : genericProfileAction = Obj.magic jself in
         let actionNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !actionNameNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !actionNameNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNameNode))))
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Profile Action Name Node Null")))
@@ -119,7 +119,7 @@ let new_genericProfileAction_2 (_genericProfileActionJPanel_arg, node) =
   jskip_genericProfileAction := true;
   let self = new genericProfileAction ((Obj.magic 0)) in
         let actionNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !actionNameNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !actionNameNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             self#set_name ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNameNode))))
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Profile Action Name Node Null")))

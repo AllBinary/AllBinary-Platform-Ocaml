@@ -139,7 +139,7 @@ class pathFinder () =
         try
         begin
         let list : BasicArrayList.basicArrayList ref = ref (((self#findPathEnd ((Obj.magic startPathFindingNode)#geographicMapCellPosition, (Obj.magic endPathFindingNode)#geographicMapCellPosition, (Obj.magic multipassState))) :> BasicArrayList.basicArrayList)) in ();
-        if (!list == (Obj.magic 0)) then begin
+        if ((Obj.repr (!list)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((basicArrayListUtil#getImmutableInstance ()))))
         end;
         let pathList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();

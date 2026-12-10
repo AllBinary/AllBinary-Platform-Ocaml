@@ -45,11 +45,11 @@ class hideVirtualKeyboardRunnable (activity_arg) =
         (try
             let inputMethodManager : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic activity)#getSystemService ((Context.get_iNPUT_METHOD_SERVICE ())))))) in ();
             let viewCompositeInterface : ViewCompositeInterface.viewCompositeInterface ref = ref (((Obj.magic (Obj.magic activity)) :> ViewCompositeInterface.viewCompositeInterface)) in ();
-            if (!viewCompositeInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!viewCompositeInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (ForcedLogUtil.log ("Activity Null", (Obj.magic self)))
             end;
             let view : Obj.t ref = ref ((Obj.repr ((!viewCompositeInterface)#getView ()))) in ();
-            if (((Obj.magic (!view))#getWindowToken ()) == (Obj.magic 0)) then begin
+            if ((Obj.repr (((Obj.magic (!view))#getWindowToken ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic logUtil)#putF ("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", (Obj.magic self), (!commonStrings)#rUN));
                 raise (Java_return (Obj.repr (())))
             end;

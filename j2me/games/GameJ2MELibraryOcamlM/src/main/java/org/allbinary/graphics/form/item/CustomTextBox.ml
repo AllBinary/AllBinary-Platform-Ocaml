@@ -22,7 +22,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.J2MEUtil *)
 (* import org.allbinary.game.displayable.canvas.GameCommandCanvas *)
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputFactory *)
 (* import org.allbinary.game.input.PlatformKeyFactory *)
 (* import org.allbinary.game.input.event.RawKeyEventListener *)
@@ -80,7 +80,7 @@ class customTextBox (cmdListener, (label : string), (text : string), (maxSize : 
         (try
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonSeps.getInstance ())#sPACE))#appendint (keyCode)))), (Obj.magic self), (self#gameInputStrings)#kEY_PRESSED));
             let platformKeyFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "PlatformKeyFactory.getInstance" (Obj.repr ()))))) in ();
-            let input : GameInput.gameInput ref = ref (((inputFactory#getInstanceById (keyCode)) :> GameInput.gameInput)) in ();
+            let input : AllBinaryInput.allBinaryInput ref = ref (((inputFactory#getInstanceById (keyCode)) :> AllBinaryInput.allBinaryInput)) in ();
             if ((Obj.magic (!platformKeyFactory))#isSubmission (!input)) then begin
                 (self#submit ())
             end else begin

@@ -64,7 +64,7 @@ class transformInfoHttpSearch ((searchRequest : SearchRequest.searchRequest)) =
         ignore (TransformInfoHttp.jinit_transformInfoHttp_2 (Obj.repr self) (Obj.magic (((Obj.magic searchRequest)#getPropertiesHashMap ()), ((Obj.magic searchRequest)#getPageContext ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        if ((((Obj.magic searchRequest)#getStoreFront ())#getName ()) <> (Obj.magic 0)) then begin
+        if ((Obj.repr ((((Obj.magic searchRequest)#getStoreFront ())#getName ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (self#setStoreName ((((Obj.magic searchRequest)#getStoreFront ())#getName ())))
         end else begin
             ignore (self#setStoreName ((StringUtil.getInstance ())#eMPTY_STRING))

@@ -27,7 +27,7 @@ let () = java_register_static "GameKey.get_nULL_GAME_KEY" (fun _ -> Obj.repr (ge
 let () = java_register_static "GameKey.set_nULL_GAME_KEY" (fun value' -> set_nULL_GAME_KEY value'; Obj.repr ())
 class gameKey ((key : int), (name_arg : string)) =
   object
-    inherit GameInput.gameInput (key, name_arg) as super
+    inherit AllBinaryInput.allBinaryInput (key, name_arg) as super
     
     
 

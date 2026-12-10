@@ -36,7 +36,7 @@ class basicRandomAIFactory () =
         let gameInput = Obj.repr gameInput in
         begin
         let visitor : Visitor.visitor ref = ref (((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (BasicAI.get_aI_VISITOR ()))))) :> Visitor.visitor)) in ();
-        if (!visitor == (Obj.magic 0)) then begin
+        if ((Obj.repr (!visitor)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Visitor Provided")))
         end;
         let inputProbability : InputProbability.inputProbability ref = ref (((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (InputProbability.get_iNPUT_PROBABILITY ()))))) :> InputProbability.inputProbability)) in ();

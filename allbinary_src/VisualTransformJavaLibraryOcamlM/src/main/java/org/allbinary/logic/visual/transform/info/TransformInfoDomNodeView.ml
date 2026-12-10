@@ -42,7 +42,7 @@ class transformInfoDomNodeView ((transformInfoInterface_arg : TransformInfoInter
         ignore ((Obj.magic (!viewNameAttr))#setValue (((self#getTransformInfoInterface ())#getName ())));
         let componentNodeAttributes : Obj.t ref = ref ((Obj.repr ((Obj.magic (!subViewNode))#getAttributes ()))) in ();
         ignore ((Obj.magic (!componentNodeAttributes))#setNamedItem ((Obj.magic !viewNameAttr)));
-        if ((self#getMappedName ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#getMappedName ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             let mappedNameAttr : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createAttribute ((!transformInfoData)#mAPPED)))) in ();
             ignore ((Obj.magic (!mappedNameAttr))#setValue ((self#getMappedName ())));
             ignore ((Obj.magic (!componentNodeAttributes))#setNamedItem ((Obj.magic !mappedNameAttr)))

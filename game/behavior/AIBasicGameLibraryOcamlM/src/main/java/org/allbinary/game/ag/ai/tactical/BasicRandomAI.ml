@@ -65,7 +65,7 @@ class basicRandomAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), 
                 (try for index = 0 to !size - 1 do
                     let key : int ref = ref (keyArray.(index)) in ();
                     likelyhoodIntegerKeyArray := !likelyhoodIntegerArray.(!key);
-                    if (((Array.length (!likelyhoodIntegerArray)) >= !key) && (!likelyhoodIntegerKeyArray.(0) != (Obj.magic 0))) then begin
+                    if (((Array.length (!likelyhoodIntegerArray)) >= !key) && ((Obj.repr (!likelyhoodIntegerKeyArray.(0))) != (Obj.repr ((Obj.magic 0))))) then begin
                         if ((i_random >= (java_int_value (Obj.repr !likelyhoodIntegerKeyArray.(0)))) && (i_random < (java_int_value (Obj.repr !likelyhoodIntegerKeyArray.(1))))) then begin
                             ignore (self#setLastKey (!key));
                             raise Java_break

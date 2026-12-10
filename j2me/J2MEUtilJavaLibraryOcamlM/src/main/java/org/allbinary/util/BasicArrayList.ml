@@ -79,9 +79,9 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         let anyType = Obj.repr anyType in
         try
         begin
-        if (anyType == (Obj.magic 0)) then begin
+        if ((Obj.repr (anyType)) == (Obj.repr ((Obj.magic 0)))) then begin
             for index = 0 to currentIndex - 1 do
-                if (objectArray.(index) == (Obj.magic 0)) then begin
+                if ((Obj.repr (objectArray.(index))) == (Obj.repr ((Obj.magic 0)))) then begin
                     let numMoved : int ref = ref (((currentIndex - index) - 1)) in ();
                     if (!numMoved > 0) then begin
                         ignore (Array.blit (objectArray) ((index + 1)) (objectArray) (index) (!numMoved))
@@ -179,9 +179,9 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         let anyType = Obj.repr anyType in
         try
         begin
-        if (anyType == (Obj.magic 0)) then begin
+        if ((Obj.repr (anyType)) == (Obj.repr ((Obj.magic 0)))) then begin
             for i = 0 to currentIndex - 1 do
-                if (objectArray.(i) == (Obj.magic 0)) then begin
+                if ((Obj.repr (objectArray.(i))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr (i)))
                 end
             done
@@ -201,9 +201,9 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
         let anyType = Obj.repr anyType in
         try
         begin
-        if (anyType == (Obj.magic 0)) then begin
+        if ((Obj.repr (anyType)) == (Obj.repr ((Obj.magic 0)))) then begin
             for i = (currentIndex - 1) downto 0 do
-                if (objectArray.(i) == (Obj.magic 0)) then begin
+                if ((Obj.repr (objectArray.(i))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr (i)))
                 end
             done

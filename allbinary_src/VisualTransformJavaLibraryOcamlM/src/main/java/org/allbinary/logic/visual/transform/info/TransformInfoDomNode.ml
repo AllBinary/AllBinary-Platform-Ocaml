@@ -125,7 +125,7 @@ let jinit_transformInfoDomNode_1_Node (jself : Obj.t) (node) : unit =
             self#set_transformInfoInterface ((Obj.magic (Obj.obj (java_new "TransformInfo:1" (Obj.repr (!name))))))
         end;
         let templateAttrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!attributes))#getNamedItem ((!transformInfoData)#mAPPED))))) in ();
-        if ((Obj.magic !templateAttrNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !templateAttrNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             self#set_mappedName (((Obj.magic (!templateAttrNode))#getValue ()))
         end else begin
             self#set_mappedName (((self#getTransformInfoInterface ())#getName ()))
@@ -189,7 +189,7 @@ let new_transformInfoDomNode_1_Node (node) =
             self#set_transformInfoInterface ((Obj.magic (Obj.obj (java_new "TransformInfo:1" (Obj.repr (!name))))))
         end;
         let templateAttrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!attributes))#getNamedItem ((!transformInfoData)#mAPPED))))) in ();
-        if ((Obj.magic !templateAttrNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !templateAttrNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             self#set_mappedName (((Obj.magic (!templateAttrNode))#getValue ()))
         end else begin
             self#set_mappedName (((self#getTransformInfoInterface ())#getName ()))

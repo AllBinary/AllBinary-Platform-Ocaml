@@ -142,7 +142,7 @@ class layerManager (layerManagerLogging_arg) =
             let index : int ref = ref ((list#size ())) in ();
             while ((index := !index - 1; !index) >= 0) do
                 comp := (Obj.magic list#objectArray.(!index));
-                if ((!comp != (Obj.magic 0)) && ((!comp)#isVisible ())) then begin
+                if (((Obj.repr (!comp)) != (Obj.repr ((Obj.magic 0)))) && ((!comp)#isVisible ())) then begin
                     ignore ((!comp)#paint ((Obj.magic g)))
                 end
             done

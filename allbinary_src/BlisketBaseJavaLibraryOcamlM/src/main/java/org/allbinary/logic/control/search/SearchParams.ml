@@ -112,7 +112,7 @@ class searchParams (request) =
     method getLengthInt () : int =
         try
         begin
-        if (listLength <> (Obj.magic 0)) then begin
+        if ((Obj.repr (listLength)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (listLength)))))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (0)))))))
@@ -136,7 +136,7 @@ class searchParams (request) =
     method getStartPageInt () : int =
         try
         begin
-        if (startPage <> (Obj.magic 0)) then begin
+        if ((Obj.repr (startPage)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (startPage)))))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (0)))))))
@@ -148,7 +148,7 @@ class searchParams (request) =
     method getEndPageInt () : int =
         try
         begin
-        if (endPage <> (Obj.magic 0)) then begin
+        if ((Obj.repr (endPage)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (endPage)))))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (0)))))))
@@ -224,7 +224,7 @@ class searchParams (request) =
         let index : int ref = ref (0) in ();
         let columnName : string ref = ref (((Obj.magic request)#getParameter (((SearchData.get_cOLUMNNAME ()) ^ "[0]")))) in ();
         let columnValue : string ref = ref (((Obj.magic request)#getParameter (((SearchData.get_cOLUMNVALUE ()) ^ "[0]")))) in ();
-        while (!columnName <> (Obj.magic 0)) do
+        while ((Obj.repr (!columnName)) != (Obj.repr ((Obj.magic 0)))) do
             (self#add (!columnName, !columnValue));
             index := !index + 1;
             columnName := ((Obj.magic request)#getParameter (((((SearchData.get_cOLUMNNAME ()) ^ "[") ^ java_string_of (Obj.repr (!index))) ^ "]")));

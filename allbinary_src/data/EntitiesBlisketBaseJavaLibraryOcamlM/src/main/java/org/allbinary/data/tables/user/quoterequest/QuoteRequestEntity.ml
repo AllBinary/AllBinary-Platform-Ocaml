@@ -67,7 +67,7 @@ class quoteRequestEntity () =
         ignore ((!row)#put ((UserData.get_uSERNAME ()), userName));
         ignore ((!row)#put ((QuoteRequestData.getInstance ())#iD, (string_of_int (id))));
         let quoteRequestHashMap : java_hash_map ref = ref (((super#getRow (!row)) :> java_hash_map)) in ();
-        if (!quoteRequestHashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (!quoteRequestHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((new QuoteRequest.quoteRequest (!quoteRequestHashMap)))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))

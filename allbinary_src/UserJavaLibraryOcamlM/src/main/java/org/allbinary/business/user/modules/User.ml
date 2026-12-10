@@ -159,7 +159,7 @@ class user () =
         permissions <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((UserData.get_pERMISSIONS ()))))));
         if ((not ((!stringValidationUtil)#isEmpty (permissions))) && ((String.compare permissions ((StoreFrontData.getInstance ())#nAME)) == 0)) then begin
             permissions <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((StoreFrontData.getInstance ())#nAME)))))
-        end else if (permissions = (Obj.magic 0)) then begin
+        end else if ((Obj.repr (permissions)) == (Obj.repr ((Obj.magic 0)))) then begin
             permissions <- "No Permissions"
         end;
         enable <- ((!stringUtil)#getNonNull ((Obj.magic (userHashMap#get ((EntryData.getInstance ())#eNABLE)))))
@@ -546,7 +546,7 @@ class user () =
         ignore ((!values)#put ((UserData.get_oTHERCONTACT ()), otherContact));
         ignore ((!values)#put ((UserData.get_eLECTRONICDEVICE ()), electronicDevice));
         ignore ((!values)#put ((UserData.get_fAX ()), fax));
-        if ((self#getRole ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#getRole ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!values)#put ((UserRoleData.get_nAME ()), (java_string_of (Obj.repr (self#getRole ())))))
         end;
         let userConfigurationDomDocumentMapping : UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping ref = ref (((new UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping ((self#getUserConfigurationInterface ()))) :> UserConfigurationDomDocumentMapping.userConfigurationDomDocumentMapping)) in ();

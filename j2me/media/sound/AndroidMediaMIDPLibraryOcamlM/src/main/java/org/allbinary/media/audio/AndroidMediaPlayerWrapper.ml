@@ -48,7 +48,7 @@ class androidMediaPlayerWrapper ((resource : string)) =
     method setLoopCount ((count : int)) : unit =
         begin
         ignore (super#setLoopCount (count));
-        if (((Obj.repr (Obj.magic mediaPlayer)) != (Obj.repr (NullAndroidCanvas.get_nULL_MEDIA_PLAYER ()))) && ((Obj.magic mediaPlayer) != (Obj.magic 0))) then begin
+        if (((Obj.repr (Obj.magic mediaPlayer)) != (Obj.repr (NullAndroidCanvas.get_nULL_MEDIA_PLAYER ()))) && ((Obj.repr ((Obj.magic mediaPlayer))) != (Obj.repr ((Obj.magic 0))))) then begin
             if (count = 0) then begin
                 ignore ((Obj.magic mediaPlayer)#setLooping (false))
             end else begin
@@ -168,7 +168,7 @@ class androidMediaPlayerWrapper ((resource : string)) =
             end else begin
                 let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
                 let mediaPlayer_arg : Obj.t ref = ref ((Obj.repr (MediaPlayer.create (((Obj.magic (!resourceUtil))#getContext ()), (java_int_value (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource)))))))) in ();
-                if ((Obj.magic !mediaPlayer_arg) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !mediaPlayer_arg))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Failed to create media player for: "))#append (resource))#append (" with id: "))#append ((java_string_of (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource)))))))))))
                 end;
                 (self#setMediaPlayer ((Obj.magic !mediaPlayer_arg)));

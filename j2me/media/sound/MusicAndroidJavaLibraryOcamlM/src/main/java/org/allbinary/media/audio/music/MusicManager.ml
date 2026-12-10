@@ -107,7 +107,7 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
         let nextSongSound_arg = Obj.repr nextSongSound_arg in
         let nextSongSound_arg = ref nextSongSound_arg in
         begin
-        if ((Obj.magic !nextSongSound_arg) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !nextSongSound_arg))) == (Obj.repr ((Obj.magic 0)))) then begin
             nextSongSound_arg := Obj.repr ((NoSound.getInstance ()))
         end;
         nextSongSound <- (Obj.magic !nextSongSound_arg);
@@ -174,7 +174,7 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
             ignore (((Obj.magic resourceUtil)#getContext ())#startService ((Obj.magic currentIntent)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let resource : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-            if (currentSongSound != (Obj.magic 0)) then begin
+            if ((Obj.repr (currentSongSound)) != (Obj.repr ((Obj.magic 0)))) then begin
                 resource := (currentSongSound#getResource ())
             end;
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((commonStrings#eXCEPTION_LABEL ^ !resource), (Obj.magic self), commonStrings#pROCESS, e))))

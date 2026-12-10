@@ -76,7 +76,7 @@ class pathAnimation ((pathFindingLayer_arg : PathFindingLayerInterface.pathFindi
         begin
         (try
             let waypointBehaviorBase : WaypointBehaviorBase.waypointBehaviorBase ref = ref (((pathFindingLayer#getWaypointBehavior ()) :> WaypointBehaviorBase.waypointBehaviorBase)) in ();
-            if (!waypointBehaviorBase != (Obj.magic 0)) then begin
+            if ((Obj.repr (!waypointBehaviorBase)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let geographicMapCellHistory : GeographicMapCellHistory.geographicMapCellHistory ref = ref ((((!waypointBehaviorBase)#getCurrentGeographicMapCellHistory ()) :> GeographicMapCellHistory.geographicMapCellHistory)) in ();
                 let list : BasicArrayList.basicArrayList ref = ref ((((!geographicMapCellHistory)#getTracked ()) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref (((!list)#size ())) in ();

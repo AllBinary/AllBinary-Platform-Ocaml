@@ -32,7 +32,7 @@ let getInstance : 'return. unit -> 'return = fun () ->
 and init : 'any1. 'any1 -> unit = fun (licenseInterface_arg) ->
         let licenseInterface_arg = Obj.repr licenseInterface_arg in
         begin
-        if ((Obj.magic licenseInterface_arg) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic licenseInterface_arg))) != (Obj.repr ((Obj.magic 0)))) then begin
             licenseInterface := (Obj.magic licenseInterface_arg)
         end
         end [@@warning "-20"]

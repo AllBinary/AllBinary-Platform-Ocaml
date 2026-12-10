@@ -247,7 +247,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
                     let newGraphicItem : Obj.t ref = ref ((Obj.repr (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic (!graphicItem))#getName ())))#getInstance ((Obj.magic self))))) in ();
                     let pointOne : GPoint.gPoint ref = ref (((GPoint.getInstance (((Obj.magic (!graphicItem))#removePoint ()))) :> GPoint.gPoint)) in ();
                     let pointTwo : GPoint.gPoint ref = ref (((GPoint.getInstance (((Obj.magic (!graphicItem))#removePoint ()))) :> GPoint.gPoint)) in ();
-                    if ((!pointOne != (Obj.magic 0)) && (!pointTwo != (Obj.magic 0))) then begin
+                    if (((Obj.repr (!pointOne)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr (!pointTwo)) != (Obj.repr ((Obj.magic 0))))) then begin
                         ignore ((Obj.magic (!newGraphicItem))#addPoint (!pointOne));
                         ignore ((Obj.magic (!newGraphicItem))#addPoint (!pointTwo))
                     end;
@@ -315,7 +315,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
             let newNode : Obj.t ref = ref ((Obj.repr ((Obj.magic selectedTool)#getTreeNode ()))) in ();
             ignore ((self#getGraphicItemHashMap ())#put ((Obj.magic !newNode), (Obj.magic selectedTool)));
             ignore ((Obj.magic canvasTreeNode)#add ((Obj.magic !newNode)));
-            if ((self#getSelectedTool ()) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getSelectedTool ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr (("No Tool Selected"), Obj.repr (self))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -442,7 +442,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
 
     method repaint () : unit =
         begin
-        if ((Obj.magic grid) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic grid))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic grid)#set_isChanged (true))
         end;
         ignore (super#repaint ())
@@ -465,13 +465,13 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         let mouseEvent = Obj.repr mouseEvent in
         begin
         ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_CLICKED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
-        if (((self#getSelectedTool ()) != (Obj.magic 0)) && ((self#getSelectedTool ())#isActive ())) then begin
+        if (((Obj.repr ((self#getSelectedTool ()))) != (Obj.repr ((Obj.magic 0)))) && ((self#getSelectedTool ())#isActive ())) then begin
             let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
             ignore ((Obj.magic (!graphicItem))#mouseClicked ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
         end else begin
             (self#setNewTool ());
             let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
-            if ((Obj.magic !graphicItem) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !graphicItem))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!graphicItem))#mouseClicked ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
             end
         end;
@@ -501,7 +501,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         let mouseEvent = Obj.repr mouseEvent in
         begin
         ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_PRESSED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
-        if ((self#getSelectedTool ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#getSelectedTool ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
             ignore ((Obj.magic (!graphicItem))#mousePressed ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
         end;
@@ -516,7 +516,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_RELEASED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
         let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
-        if ((Obj.magic !graphicItem) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !graphicItem))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic (!graphicItem))#mouseReleased ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
         end;
         ignore (self#requestFocus ());
@@ -530,7 +530,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_DRAGGED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
         let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
-        if ((Obj.magic !graphicItem) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !graphicItem))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic (!graphicItem))#mouseDragged ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
         end;
         ignore (self#requestFocus ());
@@ -543,7 +543,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         let mouseEvent = Obj.repr mouseEvent in
         begin
         ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatusNoLog (((MouseStrings.getInstance ())#mOUSE_MOVED_LABEL ^ java_string_of (Obj.repr ((self#logMouseEvent ((Obj.magic mouseEvent))))))));
-        if (((self#getSelectedTool ()) != (Obj.magic 0)) && ((self#getSelectedTool ())#isActive ())) then begin
+        if (((Obj.repr ((self#getSelectedTool ()))) != (Obj.repr ((Obj.magic 0)))) && ((self#getSelectedTool ())#isActive ())) then begin
             let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
             ignore ((Obj.magic (!graphicItem))#mouseMoved ((Obj.magic mouseEvent), (self#getXPixelsPerWorkAreaPixel ()), (self#getYPixelsPerWorkAreaPixel ())))
         end;
@@ -592,7 +592,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), gameInputStrings#kEY_PRESSED, e))
         end);
-        if (((self#getSelectedTool ()) != (Obj.magic 0)) && ((self#getSelectedTool ())#isActive ())) then begin
+        if (((Obj.repr ((self#getSelectedTool ()))) != (Obj.repr ((Obj.magic 0)))) && ((self#getSelectedTool ())#isActive ())) then begin
             ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Key Pressed for Tool"));
             let graphicItem : Obj.t ref = ref ((Obj.repr (self#getSelectedTool ()))) in ();
             ignore ((Obj.magic (!graphicItem))#keyPressed ((Obj.magic keyEvent)))
@@ -630,7 +630,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         let evt = Obj.repr evt in
         begin
         let graphicItemInterface : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get (((Obj.magic evt)#getTreeNode ())))))) in ();
-        if ((Obj.magic !graphicItemInterface) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !graphicItemInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic (!graphicItemInterface))#setColor ((Obj.magic (java_call_static "Color.get_wHITE" (Obj.repr ())))));
             ignore ((Obj.magic (!graphicItemInterface))#deactivate ());
             ignore (workAreaJTreeJPanel#repaint ())
@@ -642,7 +642,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         let evt = Obj.repr evt in
         begin
         let graphicItemInterface : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get (((Obj.magic evt)#getTreeNode ())))))) in ();
-        if ((Obj.magic !graphicItemInterface) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !graphicItemInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic (!graphicItemInterface))#setColor ((Obj.magic (java_call_static "Color.get_yELLOW" (Obj.repr ())))));
             ignore ((Obj.magic (!graphicItemInterface))#activate ());
             ignore (workAreaJTreeJPanel#repaint ())
@@ -680,7 +680,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         let treeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic event)#getTreeNode ()))) in ();
         let graphicItem : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get ((Obj.magic !treeNode)))))) in ();
-        if ((Obj.magic !graphicItem) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !graphicItem))) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#duplicateGraphicItem ((Obj.magic !graphicItem)));
             ignore (workAreaJTreeJPanel#updateTree ());
             ignore (workAreaJTreeJPanel#expand_j0 ());
@@ -694,7 +694,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         begin
         let treeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic event)#getTreeNode ()))) in ();
         let graphicItem : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getGraphicItemHashMap ())#get ((Obj.magic !treeNode)))))) in ();
-        if ((Obj.magic !graphicItem) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !graphicItem))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic (!graphicItem))#addAngle (((Obj.magic event)#getAngle ())))
         end
         end [@@warning "-7-20"]

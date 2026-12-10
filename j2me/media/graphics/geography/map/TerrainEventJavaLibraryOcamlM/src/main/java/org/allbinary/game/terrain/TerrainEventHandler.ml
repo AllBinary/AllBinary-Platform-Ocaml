@@ -106,7 +106,7 @@ and getInstance : 'any1 'return. 'any1 -> 'return = fun (anyType) ->
         let anyType = Obj.repr anyType in
         begin
         let eventHandlerCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (get_hashtable ()))#get (anyType)))) in ();
-        if (!eventHandlerCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!eventHandlerCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             eventHandlerCanBeNull := (Obj.repr ((new terrainEventHandler ())));
             ignore ((Obj.magic (get_hashtable ()))#put (anyType, !eventHandlerCanBeNull))
         end;

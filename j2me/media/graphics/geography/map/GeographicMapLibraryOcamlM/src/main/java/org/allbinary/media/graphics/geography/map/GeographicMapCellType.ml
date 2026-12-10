@@ -59,7 +59,7 @@ class geographicMapCellType ((type__arg : int), (reset : int)) =
         if (type__arg <> (-2147483648)) then begin
             let geographicMapCellTypeFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "GeographicMapCellTypeFactory.getInstance" (Obj.repr ()))))) in ();
             let geographicMapCellTypeArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!geographicMapCellTypeFactory))#getGeographicMapCellTypeArray ()))) in ();
-            if (((Obj.magic !geographicMapCellTypeArray).(type__arg) == (Obj.magic 0)) || (reset = 1)) then begin
+            if (((Obj.repr ((Obj.magic !geographicMapCellTypeArray).(type__arg))) == (Obj.repr ((Obj.magic 0)))) || (reset = 1)) then begin
                 (Obj.magic !geographicMapCellTypeArray).(type__arg) <- (Obj.magic self)
             end else begin
                 if (reset <> (- 1)) then begin

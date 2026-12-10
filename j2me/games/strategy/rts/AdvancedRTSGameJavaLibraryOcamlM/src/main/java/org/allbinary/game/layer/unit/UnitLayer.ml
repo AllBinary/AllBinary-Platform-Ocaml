@@ -724,7 +724,7 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
             for index = (((!list)#size ()) - 1) downto 0 do
                 let steeringVisitor : SteeringVisitor.steeringVisitor ref = ref (((Obj.magic ((!list)#get (index))) :> SteeringVisitor.steeringVisitor)) in ();
                 let anyType : Obj.t ref = ref ((Obj.repr ((!steeringVisitor)#visit ((Obj.magic self))))) in ();
-                if (!anyType == (Obj.magic 0)) then begin
+                if ((Obj.repr (!anyType)) == (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!list)#removeAt (index))
                 end
             done;

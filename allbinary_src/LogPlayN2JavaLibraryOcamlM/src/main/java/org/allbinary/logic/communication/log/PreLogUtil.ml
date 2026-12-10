@@ -63,7 +63,7 @@ let put : 'any2. string * 'any2 * string -> unit = fun ((specialMessage : string
         let anyType = Obj.repr anyType in
         begin
         let className : string ref = ref ((getClassName (anyType))) in ();
-        if (!className = (Obj.magic 0)) then begin
+        if ((Obj.repr (!className)) == (Obj.repr ((Obj.magic 0)))) then begin
             className := (CommonStrings.getInstance ())#eMPTY
         end;
         className := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (!className))#append ((CommonSeps.getInstance ())#fORWARD_SLASH))#append (((StringUtil.getInstance ())#toString (anyType))))));
@@ -76,7 +76,7 @@ and putOE : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((special
         let exception_ = Obj.repr exception_ in
         begin
         let className : string ref = ref ((getClassName (anyType))) in ();
-        if (!className = (Obj.magic 0)) then begin
+        if ((Obj.repr (!className)) == (Obj.repr ((Obj.magic 0)))) then begin
             className := (CommonStrings.getInstance ())#eMPTY
         end;
         className := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (!className))#append ((CommonSeps.getInstance ())#fORWARD_SLASH))#append (((StringUtil.getInstance ())#toString (anyType))))));

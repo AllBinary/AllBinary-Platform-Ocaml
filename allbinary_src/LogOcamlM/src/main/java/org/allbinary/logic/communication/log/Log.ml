@@ -68,7 +68,7 @@ class log ((specialMessage_arg : string), (anyType_arg : Obj.t), (functionName_a
         begin
         let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
         let clazz : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-        if ((!clazz) <> (Obj.magic 0)) then begin
+        if ((Obj.repr ((!clazz))) != (Obj.repr ((Obj.magic 0)))) then begin
             className := (!clazz)
         end;
         ((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))

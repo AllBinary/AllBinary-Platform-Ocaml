@@ -123,7 +123,7 @@ class linuxHardware () =
         let lineNumberReader = ref lineNumberReader in
         begin
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !lineNumberReader))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!lineNumberReader))#close ())
             end
         ) (fun () -> (try
@@ -141,22 +141,22 @@ class linuxHardware () =
             monitorInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
             let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
-            if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !lineNumberReader))) == (Obj.repr ((Obj.magic 0)))) then begin
                 let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
                 if (not ((!fileVector)#isEmpty ())) then begin
                     let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((!fileVector)#get (0))))) in ();
                     lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
                 end;
-                if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !lineNumberReader))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Linux File Data")))
                 end
             end;
-            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !lineNumberReader))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ("PCI File Found", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
                 let nextLine : string ref = ref (((Obj.magic (!lineNumberReader))#readLine ())) in ();
-                (try while (!nextLine <> (Obj.magic 0)) do
+                (try while ((Obj.repr (!nextLine)) != (Obj.repr ((Obj.magic 0)))) do
                     if (self#isNextHardware (!nextLine)) then begin
                         raise Java_break
                     end;
@@ -175,12 +175,12 @@ class linuxHardware () =
                         ignore ((!componentData)#append (!nextLine));
                         ignore ((!componentData)#append ((CommonSeps.getInstance ())#nEW_LINE));
                         nextLine := ((Obj.magic (!lineNumberReader))#readLine ());
-                        if ((!nextLine = (Obj.magic 0)) || (self#isNextHardware (!nextLine))) then begin
+                        if (((Obj.repr (!nextLine)) == (Obj.repr ((Obj.magic 0)))) || (self#isNextHardware (!nextLine))) then begin
                             raise Java_break
                         end
                     done with Java_break -> ());
                     let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref ((((PCComponentFactory.getInstance ())#getInstance (!componentType, (java_string_of (Obj.repr (!componentData))))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
-                    if (!componentInterface != (Obj.magic 0)) then begin
+                    if ((Obj.repr (!componentInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                         ignore (componentInterfaceVector#add (!componentInterface))
                     end
                 done
@@ -198,7 +198,7 @@ class linuxHardware () =
         let lineNumberReader = ref lineNumberReader in
         begin
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !lineNumberReader))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!lineNumberReader))#close ())
             end
         ) (fun () -> (try
@@ -216,22 +216,22 @@ class linuxHardware () =
             monitorInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
             let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
-            if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !lineNumberReader))) == (Obj.repr ((Obj.magic 0)))) then begin
                 let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
                 if (not ((!fileVector)#isEmpty ())) then begin
                     let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((!fileVector)#get (0))))) in ();
                     lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
                 end;
-                if ((Obj.magic !lineNumberReader) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !lineNumberReader))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Linux File Data")))
                 end
             end;
-            if ((Obj.magic !lineNumberReader) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !lineNumberReader))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ("PCI File Found", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
                 let nextLine : string ref = ref (((Obj.magic (!lineNumberReader))#readLine ())) in ();
-                (try while (!nextLine <> (Obj.magic 0)) do
+                (try while ((Obj.repr (!nextLine)) != (Obj.repr ((Obj.magic 0)))) do
                     if (self#isNextHardware (!nextLine)) then begin
                         raise Java_break
                     end;
@@ -250,12 +250,12 @@ class linuxHardware () =
                         ignore ((!componentData)#append (!nextLine));
                         ignore ((!componentData)#append ((CommonSeps.getInstance ())#nEW_LINE));
                         nextLine := ((Obj.magic (!lineNumberReader))#readLine ());
-                        if ((!nextLine = (Obj.magic 0)) || (self#isNextHardware (!nextLine))) then begin
+                        if (((Obj.repr (!nextLine)) == (Obj.repr ((Obj.magic 0)))) || (self#isNextHardware (!nextLine))) then begin
                             raise Java_break
                         end
                     done with Java_break -> ());
                     let componentInterface : HardwareComponentInterface.hardwareComponentInterface ref = ref ((((PCComponentFactory.getInstance ())#getInstance (!componentType, (java_string_of (Obj.repr (!componentData))))) :> HardwareComponentInterface.hardwareComponentInterface)) in ();
-                    if (!componentInterface != (Obj.magic 0)) then begin
+                    if ((Obj.repr (!componentInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                         ignore (componentInterfaceVector#add (!componentInterface))
                     end
                 done
@@ -372,7 +372,7 @@ class linuxHardware () =
     method isNextHardware ((nextLine : string)) : bool =
         try
         begin
-        if (nextLine <> (Obj.magic 0)) then begin
+        if ((Obj.repr (nextLine)) != (Obj.repr ((Obj.magic 0)))) then begin
             let index : int ref = ref ((java_string_index_of nextLine (Obj.repr ("Bus")))) in ();
             if ((!index >= 0) && (!index < 4)) then begin
                 raise (Java_return (Obj.repr (true)))
@@ -406,7 +406,7 @@ class linuxHardware () =
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Enough Data For A Valid License On Linux")))
         end;
         let cpu : Cpu.cpu ref = ref (((new Cpu.cpu ()) :> Cpu.cpu)) in ();
-        if (!cpu != (Obj.magic 0)) then begin
+        if ((Obj.repr (!cpu)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (cpuInterfaceVector#add (!cpu));
             ignore (componentInterfaceVector#add (!cpu))
         end;

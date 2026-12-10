@@ -67,7 +67,7 @@ class orderHistoryTag () =
         (try
             ignore (self#setName ("Basic Order History View"));
             ignore (self#setObjectFile ("views.generic.order.history.ValidationView"));
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo ((OrderHistoryData.get_sETSTATUS ()))) == 0) then begin
                     ignore ((self#getPropertiesHashMap ())#put ((OrderHistoryData.get_sTATUS ()), status));
                     ignore (((Obj.magic pageContext)#getOut ())#print ((self#setOrderStatus ())))

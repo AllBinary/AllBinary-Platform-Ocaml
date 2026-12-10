@@ -38,7 +38,7 @@ class disposalUtil () =
         let image = Obj.repr image in
         try
         begin
-        if ((Obj.magic image) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic image))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (())))
         end;
         if ((Obj.magic image)#isMutable ()) then begin

@@ -149,7 +149,7 @@ class abeClientLicense (hashtable_arg) =
         hashtable <- Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
         let abeClientInformationData : AbeClientInformationData.abeClientInformationData ref = ref (((AbeClientInformationData.getInstance ()) :> AbeClientInformationData.abeClientInformationData)) in ();
         let keyValue : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable_arg)#get ((!abeClientInformationData)#kEY)))) in ();
-        if (!keyValue != (Obj.magic 0)) then begin
+        if ((Obj.repr (!keyValue)) != (Obj.repr ((Obj.magic 0)))) then begin
             if (java_instanceof (Obj.repr !keyValue) "String") then begin
                 ignore ((Obj.magic hashtable)#put ((!abeClientInformationData)#kEY, !keyValue))
             end

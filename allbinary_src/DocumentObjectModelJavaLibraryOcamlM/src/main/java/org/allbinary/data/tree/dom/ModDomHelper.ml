@@ -140,7 +140,7 @@ and createNameValueNodes_j3_Document_Node_HashMap : 'any1 'any2 'return. 'any1 *
             let objectKey : Obj.t ref = ref ((Obj.repr !keyArray.(i))) in ();
             let name : string ref = ref ((Obj.magic !objectKey)) in ();
             let anyType : Obj.t ref = ref ((Obj.repr (Obj.magic (hashMap#get (!objectKey))))) in ();
-            if (!anyType == (Obj.magic 0)) then begin
+            if ((Obj.repr (!anyType)) == (Obj.repr ((Obj.magic 0)))) then begin
                 let value : string ref = ref ((!stringUtil)#eMPTY_STRING) in ();
                 ignore ((Obj.magic node)#appendChild ((createNameValueNodes_j3_Document_String_String ((Obj.magic document), !name, !value))))
             end else if (java_instanceof (Obj.repr !anyType) "String") then begin

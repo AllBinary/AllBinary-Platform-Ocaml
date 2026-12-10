@@ -585,10 +585,10 @@ class fileUtil () =
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic to_)))));
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), !cOPY))
             end;
-            if ((Obj.magic fromAbPath) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic fromAbPath))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Cannot Copy From A Null Location")))
             end;
-            if ((Obj.magic to_) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic to_))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Cannot Copy To A Null Location")))
             end;
             let fromLocationFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((Obj.magic fromAbPath))))))) in ();

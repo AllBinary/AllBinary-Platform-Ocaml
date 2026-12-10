@@ -40,7 +40,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor_
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((Obj.repr ((self#getBasicColorP ()))) == (Obj.repr ((Obj.magic 0)))) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             changed := true
         end;
         ignore (super#setBasicColorP ((Obj.magic basicColor)));
@@ -54,7 +54,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor_
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getChangeBasicColor ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getChangeBasicColor ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((Obj.repr ((self#getChangeBasicColor ()))) == (Obj.repr ((Obj.magic 0)))) || ((java_int_value (Obj.repr (self#getChangeBasicColor ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             changed := true
         end;
         ignore (super#changeBasicColor ((Obj.magic basicColor)));

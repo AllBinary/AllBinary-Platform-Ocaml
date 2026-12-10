@@ -37,7 +37,7 @@ class threadUtil () =
     method isRunning ((thread : java_thread)) : bool =
         try
         begin
-        if ((thread != (Obj.magic 0)) && (thread#isAlive ())) then begin
+        if (((Obj.repr (thread)) != (Obj.repr ((Obj.magic 0)))) && (thread#isAlive ())) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))

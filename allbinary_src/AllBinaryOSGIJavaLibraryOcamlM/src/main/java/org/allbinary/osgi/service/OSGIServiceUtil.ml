@@ -43,14 +43,14 @@ class oSGIServiceUtil () =
         let serviceReferences = Obj.repr serviceReferences in
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        if ((Obj.magic serviceReferences) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic serviceReferences))) != (Obj.repr ((Obj.magic 0)))) then begin
             let size : int ref = ref ((Array.length (Obj.magic serviceReferences))) in ();
             ignore ((Obj.magic logUtil)#putF (("Service References: " ^ java_string_of (Obj.repr (!size))), (Obj.magic self), "getServicesObjectVector"));
             for index = 0 to !size - 1 do
                 let serviceReference : Obj.t ref = ref ((Obj.repr (Obj.magic serviceReferences).(index))) in ();
-                if ((Obj.magic !serviceReference) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !serviceReference))) != (Obj.repr ((Obj.magic 0)))) then begin
                     let osgiServiceInterface : OSGIServiceInterface.oSGIServiceInterface ref = ref (((Obj.magic ((Obj.magic bundleContext)#getService ((Obj.magic !serviceReference)))) :> OSGIServiceInterface.oSGIServiceInterface)) in ();
-                    if (!osgiServiceInterface == (Obj.magic 0)) then begin
+                    if ((Obj.repr (!osgiServiceInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                         raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Service For Reference")))
                     end;
                     ignore ((!vector)#add (!osgiServiceInterface))

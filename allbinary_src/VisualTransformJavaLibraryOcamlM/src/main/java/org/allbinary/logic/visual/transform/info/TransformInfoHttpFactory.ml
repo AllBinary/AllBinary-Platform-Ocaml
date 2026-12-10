@@ -38,7 +38,7 @@ let getInstance : 'any2 'return. java_hash_map * 'any2 -> 'return = fun ((proper
             let weblisketSession : WeblisketSession.weblisketSession ref = ref (((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (propertiesHashMap, (Obj.magic pageContext))) :> WeblisketSession.weblisketSession)) in ();
             if (not ((StringValidationUtil.getInstance ())#isEmpty (((!weblisketSession)#getStoreName ())))) then begin
                 let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((!weblisketSession)#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-                if (!storeFrontInterface != (Obj.magic 0)) then begin
+                if ((Obj.repr (!storeFrontInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr ((Obj.magic (TransformInfoHttpStore.new_transformInfoHttpStore_3_StoreFrontInterface_HashMap_PageContext (Obj.magic (!storeFrontInterface, propertiesHashMap, (Obj.magic pageContext))))))))
                 end else begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No StoreFront with: " ^ java_string_of (Obj.repr (((!weblisketSession)#getStoreName ())))))))

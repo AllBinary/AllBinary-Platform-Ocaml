@@ -83,9 +83,9 @@ class taxFactory () =
         for index = 0 to ((Obj.magic (!taxNameNodeList))#getLength ()) - 1 do
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!taxNameNodeList))#item (index)))) in ();
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!node))#getChildNodes ()))) in ();
-            if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !nodeList))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let classNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DynamicObjectData.get_nAME ()), (Obj.magic !nodeList))))) in ();
-                if ((Obj.magic !classNameNode) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !classNameNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                     let className : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !classNameNode)))) in ();
                     raise (Java_return (Obj.repr ((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !className))))))
                 end else begin

@@ -74,7 +74,7 @@ class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterfac
         begin
         ignore ((self#getList ())#clear ());
         let vector : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((Obj.magic hashtable)#get ((Obj.magic (RemoteHighScoresData.getInstance ())#hIGH_SCORES)))) :> BasicArrayList.basicArrayList)) in ();
-        if (!vector != (Obj.magic 0)) then begin
+        if ((Obj.repr (!vector)) != (Obj.repr ((Obj.magic 0)))) then begin
             let size : int ref = ref (((!vector)#size ())) in ();
             for index = 0 to !size - 1 do
                 let highScoreVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic ((!vector)#get (index))) :> BasicArrayList.basicArrayList)) in ();
@@ -150,7 +150,7 @@ and getInstancePreload : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 * stri
         let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         (try
             let highScores : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (get_hashTable ()))#get ((Obj.magic gameInfo)))))) in ();
-            if ((Obj.magic !highScores) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !highScores))) == (Obj.repr ((Obj.magic 0)))) then begin
                 highScores := Obj.repr ((new remoteHighScores ((Obj.magic abeClientInformation_arg), (Obj.magic softwareInformation_arg), (Obj.magic gameInfo), heading, columnTwoHeading, isAscending, preload)));
                 ignore ((Obj.magic (get_hashTable ()))#put ((Obj.magic gameInfo), (Obj.magic !highScores)))
             end;

@@ -37,7 +37,7 @@ class demoGameMidlet ((clientInformationFactory : ClientInformationFactory.clien
         try
         begin
         let hashtable : Obj.t ref = ref ((Obj.repr (self#getStartStateHashtable ()))) in ();
-        if (((Obj.magic !hashtable) != (Obj.magic 0)) && (((Obj.magic (!hashtable))#size ()) > 0)) then begin
+        if (((Obj.repr ((Obj.magic !hashtable))) != (Obj.repr ((Obj.magic 0)))) && (((Obj.magic (!hashtable))#size ()) > 0)) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))

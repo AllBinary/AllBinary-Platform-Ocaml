@@ -82,22 +82,22 @@ class abeClassLoader (parent, (key_arg : string)) =
         let logBuffer : LogBuffer.logBuffer ref = ref (((new LogBuffer.logBuffer ()) :> LogBuffer.logBuffer)) in ();
         (try
             let myClass : string ref = ref ((self#findLoadedClass1 (name))) in ();
-            if (!myClass == (Obj.magic 0)) then begin
+            if ((Obj.repr (!myClass)) == (Obj.repr ((Obj.magic 0)))) then begin
                 (try
                     loadedWith := "super.loadClass";
                     let normalClass : string ref = ref ((super#loadClass (name, resolve))) in ();
-                    if (!normalClass != (Obj.magic 0)) then begin
+                    if ((Obj.repr (!normalClass)) != (Obj.repr ((Obj.magic 0)))) then begin
                         raise (Java_return (Obj.repr (!normalClass)))
                     end
                 with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     ignore ((!logBuffer)#add ((Obj.magic (java_call_static "LogFactory.getInstance" (Obj.repr (((("Failed to Load Class: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))))))
                 end);
                 let classBytes : int array ref = ref ((self#loadClassBytesFromFile (name))) in ();
-                if (!classBytes == (Obj.magic 0)) then begin
+                if ((Obj.repr (!classBytes)) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Bytes not loaded for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
                 myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
-                if (!myClass == (Obj.magic 0)) then begin
+                if ((Obj.repr (!myClass)) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
                 ignore ((Obj.magic (get_classes ()))#put (name, !myClass))
@@ -123,22 +123,22 @@ class abeClassLoader (parent, (key_arg : string)) =
         let logBuffer : LogBuffer.logBuffer ref = ref (((new LogBuffer.logBuffer ()) :> LogBuffer.logBuffer)) in ();
         (try
             let myClass : string ref = ref ((self#findLoadedClass1 (name))) in ();
-            if (!myClass == (Obj.magic 0)) then begin
+            if ((Obj.repr (!myClass)) == (Obj.repr ((Obj.magic 0)))) then begin
                 (try
                     loadedWith := "super.loadClass";
                     let normalClass : string ref = ref ((super#loadClass (name, resolve))) in ();
-                    if (!normalClass != (Obj.magic 0)) then begin
+                    if ((Obj.repr (!normalClass)) != (Obj.repr ((Obj.magic 0)))) then begin
                         raise (Java_return (Obj.repr (!normalClass)))
                     end
                 with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
                     ignore ((!logBuffer)#add ((Obj.magic (java_call_static "LogFactory.getInstance" (Obj.repr (((("Failed to Load Class: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))))))
                 end);
                 let classBytes : int array ref = ref ((self#loadClassBytesFromFile (name))) in ();
-                if (!classBytes == (Obj.magic 0)) then begin
+                if ((Obj.repr (!classBytes)) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Bytes not loaded for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
                 myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
-                if (!myClass == (Obj.magic 0)) then begin
+                if ((Obj.repr (!myClass)) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (((("My Class Not Defineable for: " ^ name) ^ "\nwith: ") ^ "loadClassBytes"))))
                 end;
                 ignore ((Obj.magic (get_classes ()))#put (name, !myClass))
@@ -185,11 +185,11 @@ class abeClassLoader (parent, (key_arg : string)) =
         let loadedWith : string ref = ref ("findLoadedClass1") in ();
         (try
             let myClass : string ref = ref ((self#findLoadedClass1 (name))) in ();
-            if (!myClass == (Obj.magic 0)) then begin
+            if ((Obj.repr (!myClass)) == (Obj.repr ((Obj.magic 0)))) then begin
                 (try
                     loadedWith := "super.loadClass";
                     let normalClass : string ref = ref ((super#loadClass (name, resolve))) in ();
-                    if (!normalClass != (Obj.magic 0)) then begin
+                    if ((Obj.repr (!normalClass)) != (Obj.repr ((Obj.magic 0)))) then begin
                         raise (Java_return (Obj.repr (!normalClass)))
                     end
                 with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -199,11 +199,11 @@ class abeClassLoader (parent, (key_arg : string)) =
                 end);
                 loadedWith := "loadClassBytes";
                 let classBytes : int array ref = ref ((self#loadClassBytesFromFile (name))) in ();
-                if (!classBytes == (Obj.magic 0)) then begin
+                if ((Obj.repr (!classBytes)) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (("Bytes not loaded for: " ^ name))))
                 end;
                 myClass := (self#defineClass (name, !classBytes, 0, (Array.length (!classBytes))));
-                if (!myClass == (Obj.magic 0)) then begin
+                if ((Obj.repr (!myClass)) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "ClassNotFoundException" (Obj.repr (("Class Not Defineable for: " ^ name))))
                 end;
                 ignore ((Obj.magic (get_classes ()))#put (name, !myClass))

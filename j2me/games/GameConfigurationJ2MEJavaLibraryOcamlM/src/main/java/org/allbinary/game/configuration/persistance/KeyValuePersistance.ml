@@ -54,7 +54,7 @@ class keyValuePersistance ((recordId_arg : string)) =
         begin
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((self#persistanceStrings)#cLOSING_RECORDSTORE, (Obj.magic self), (self#persistanceStrings)#lOAD_ALL))));
                 ignore ((Obj.magic (!recordStore))#closeRecordStore ())
             end
@@ -74,7 +74,7 @@ class keyValuePersistance ((recordId_arg : string)) =
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((!stringBuffer)#append ((self#persistanceStrings)#lOADING_ID))#appendint (!id)))), (Obj.magic self), (self#persistanceStrings)#lOAD_ALL));
                 recordAsBytes := ((Obj.magic tsUtil)#getRecord ((Obj.magic !recordStore), !id));
-                if (!recordAsBytes != (Obj.magic 0)) then begin
+                if ((Obj.repr (!recordAsBytes)) != (Obj.repr ((Obj.magic 0)))) then begin
                     byteArrayInputStream := (new java_byte_array_input_stream (!recordAsBytes));
                     inputStream := (Obj.obj (java_new "DataInputStream" (Obj.repr (!byteArrayInputStream))));
                     hashtable := Obj.repr ((Obj.obj (java_new "ABHashtable" (Obj.repr ()))));
@@ -100,7 +100,7 @@ class keyValuePersistance ((recordId_arg : string)) =
         begin
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((self#persistanceStrings)#cLOSING_RECORDSTORE, (Obj.magic self), (self#commonStrings)#sAVE))));
                 ignore ((Obj.magic (!recordStore))#closeRecordStore ())
             end

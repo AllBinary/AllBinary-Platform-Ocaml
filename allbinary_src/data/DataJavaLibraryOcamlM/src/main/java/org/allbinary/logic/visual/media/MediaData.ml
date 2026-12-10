@@ -99,7 +99,7 @@ let get : 'return. string -> 'return = fun ((a_Name : string)) ->
         try
         begin
         let mediaData : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.obj (get_hashMap ()) : java_hash_map)#get (a_Name))))) in ();
-        if ((Obj.magic !mediaData) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !mediaData))) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic !mediaData))))
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such MediaData")))

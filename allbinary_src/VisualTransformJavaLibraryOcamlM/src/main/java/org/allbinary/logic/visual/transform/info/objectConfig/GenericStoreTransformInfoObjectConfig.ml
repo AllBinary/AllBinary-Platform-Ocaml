@@ -60,7 +60,7 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("TransformInfo: "));
-            if ((self#getTransformInfoInterface ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getTransformInfoInterface ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append (((self#getTransformInfoInterface ())#getName ())))
             end else begin
                 ignore ((!stringBuffer)#append ("No Owner!?#@"))

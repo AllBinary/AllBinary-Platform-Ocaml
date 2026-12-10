@@ -25,7 +25,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
         let profileActionScriptOutputInterface : ProfileActionScriptOutputInterface.profileActionScriptOutputInterface ref = ref (((Obj.magic 0) :> ProfileActionScriptOutputInterface.profileActionScriptOutputInterface)) in ();
-        if ((DomSearchHelper.getNodeNoThrow ((ImageActionScriptOutputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((DomSearchHelper.getNodeNoThrow ((ImageActionScriptOutputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
             profileActionScriptOutputInterface := ((ImageActionScriptOutput.new_imageActionScriptOutput_1 ((Obj.magic node))) :> ProfileActionScriptOutputInterface.profileActionScriptOutputInterface)
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Such ActionScript Output")))

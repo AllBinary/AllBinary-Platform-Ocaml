@@ -49,7 +49,7 @@ class mobileClientInformation ((name_arg : string), (version_arg : string), (spe
         (* super(...) is the inherit clause *) ();
         let string : string ref = ref ((self#getSpecialName ())) in ();
         let number : string ref = ref ((String.sub (!string) (((String.length (!string)) - 1)) (String.length (!string) - (((String.length (!string)) - 1))))) in ();
-        if ((Obj.magic (java_call_static "Integer.getInteger" (Obj.repr (!number)))) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic (java_call_static "Integer.getInteger" (Obj.repr (!number)))))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (self#setHardSale (false))
         end;
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();

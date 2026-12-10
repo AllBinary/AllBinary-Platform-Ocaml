@@ -59,9 +59,9 @@ class resourceUtil () =
     method getResourceAsStream : 'return. string -> 'return = fun ((resource : string)) ->
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr (self#getResourceAsStreamAtStart (resource, 2)))) in ();
-        if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !inputStream))) == (Obj.repr ((Obj.magic 0)))) then begin
             inputStream := Obj.repr ((self#getResourceAsStreamAtStart (resource, 1)));
-            if ((Obj.magic !inputStream) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputStream))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Unable to obtain: "))#append (resource)))))))
             end
         end;
@@ -76,16 +76,16 @@ class resourceUtil () =
         let index : int ref = ref ((java_string_index_of resource (Obj.repr ((!commonSeps)#cOLON)))) in ();
         let resourcePath : string ref = ref ((String.sub resource ((!index + startIndex)) (String.length resource - ((!index + startIndex))))) in ();
         let inputStream : Obj.t ref = ref ((Obj.repr (java_get_resource_as_stream (!resourcePath)))) in ();
-        if ((Obj.magic !inputStream) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !inputStream))) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;
         let classLoader_arg : Obj.t ref = ref ((Obj.repr (Obj.magic !classLoader))) in ();
         inputStream := Obj.repr (((Obj.magic (!classLoader_arg))#getResourceAsStream (!resourcePath)));
-        if ((Obj.magic !inputStream) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !inputStream))) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;
         inputStream := Obj.repr ((((Obj.magic (java_call_static "Thread.currentThread" (Obj.repr ())))#getContextClassLoader ())#getResourceAsStream (!resourcePath)));
-        if ((Obj.magic !inputStream) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !inputStream))) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;
         (Obj.magic ((Obj.magic !inputStream)))

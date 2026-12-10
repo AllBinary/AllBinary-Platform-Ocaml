@@ -171,7 +171,7 @@ class streetAddressesEntity () =
             for index = 0 to !size - 1 do
                 let addressHashMap : java_hash_map ref = ref (((Obj.magic ((!addressList)#get (index))) :> java_hash_map)) in ();
                 let streetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_HashMap (!addressHashMap)) :> StreetAddress.streetAddress)) in ();
-                if (!streetAddress != (Obj.magic 0)) then begin
+                if ((Obj.repr (!streetAddress)) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!streetAddressVector)#add (!streetAddress))
                 end
             done;
@@ -195,7 +195,7 @@ class streetAddressesEntity () =
             for index = 0 to !size - 1 do
                 let addressHashMap : java_hash_map ref = ref (((Obj.magic ((!addressList)#get (index))) :> java_hash_map)) in ();
                 let streetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_HashMap (!addressHashMap)) :> StreetAddress.streetAddress)) in ();
-                if (!streetAddress != (Obj.magic 0)) then begin
+                if ((Obj.repr (!streetAddress)) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!streetAddressVector)#add (!streetAddress))
                 end
             done;
@@ -217,7 +217,7 @@ class streetAddressesEntity () =
             ignore ((!keyAndValue)#put ((UserData.get_uSERNAME ()), userName));
             ignore ((!keyAndValue)#put ((StreetAddressData.get_iD ()), (string_of_int index)));
             let addressHashMap : java_hash_map ref = ref (((super#getRow (!keyAndValue)) :> java_hash_map)) in ();
-            if (!addressHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!addressHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr ((StreetAddress.new_streetAddress_1_HashMap (!addressHashMap)))))
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
@@ -241,7 +241,7 @@ class streetAddressesEntity () =
             ignore ((!updateKeyAndValue)#put ((StreetAddressData.get_dEFAULT ()), (StreetAddressData.get_dEFAULT ())));
             ignore ((!updateKeyAndValue)#put ((UserData.get_uSERNAME ()), userName));
             addressHashMap := (super#getRow (!updateKeyAndValue));
-            if (!addressHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!addressHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let streetAddress : StreetAddress.streetAddress ref = ref (((StreetAddress.new_streetAddress_1_HashMap (!addressHashMap)) :> StreetAddress.streetAddress)) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "getDefault"))
@@ -270,7 +270,7 @@ class streetAddressesEntity () =
             let whereKeyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!whereKeyAndValue)#put ((UserData.get_uSERNAME ()), userName));
             let streetAddress : StreetAddress.streetAddress ref = ref (((self#getDefault ()) :> StreetAddress.streetAddress)) in ();
-            if (!streetAddress != (Obj.magic 0)) then begin
+            if ((Obj.repr (!streetAddress)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!updateKeyAndValue)#put ((StreetAddressData.get_dEFAULT ()), (StringUtil.getInstance ())#eMPTY_STRING));
                 ignore ((!whereKeyAndValue)#put ((StreetAddressData.get_iD ()), ((!streetAddress)#getId ())));
                 ignore (super#updateWhere_j2 (!whereKeyAndValue, !updateKeyAndValue))

@@ -46,12 +46,12 @@ class validationView ((transformInfoInterface_arg : TransformInfoInterface.trans
                 raise (Java_return (Obj.repr (false)))
             end else begin
                 (self#set_orderHistory) (Obj.magic ((OrderHistoryFactory.getInstance (((self#order)#getId ())))));
-                if (((self#orderHistory) == (Obj.magic 0)) || ((Obj.repr ((self#orderHistory)#isValid ())) == (Obj.repr false))) then begin
+                if (((Obj.repr ((self#orderHistory))) == (Obj.repr ((Obj.magic 0)))) || ((Obj.repr ((self#orderHistory)#isValid ())) == (Obj.repr false))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end;
                 let orderItems : OrderItemsEntity.orderItemsEntity ref = ref (((new OrderItemsEntity.orderItemsEntity ()) :> OrderItemsEntity.orderItemsEntity)) in ();
                 (self#set_basketReview) (Obj.magic (((!orderItems)#getBasketReview (((self#order)#getId ())))));
-                if (((self#basketReview) == (Obj.magic 0)) || ((Obj.repr ((self#basketReview)#isValid ())) == (Obj.repr false))) then begin
+                if (((Obj.repr ((self#basketReview))) == (Obj.repr ((Obj.magic 0)))) || ((Obj.repr ((self#basketReview)#isValid ())) == (Obj.repr false))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             end;
@@ -74,14 +74,14 @@ class validationView ((transformInfoInterface_arg : TransformInfoInterface.trans
                 ignore ((!stringBuffer)#append (((self#order)#getIdValidationInfo ())))
             end else begin
                 (self#set_orderHistory) (Obj.magic ((OrderHistoryFactory.getInstance (((self#order)#getId ())))));
-                if (((self#orderHistory) == (Obj.magic 0)) || ((Obj.repr ((self#orderHistory)#isValid ())) == (Obj.repr false))) then begin
+                if (((Obj.repr ((self#orderHistory))) == (Obj.repr ((Obj.magic 0)))) || ((Obj.repr ((self#orderHistory)#isValid ())) == (Obj.repr false))) then begin
                     ignore ((!stringBuffer)#append ("Order History data error for: "));
                     ignore ((!stringBuffer)#append (((self#order)#getId ())));
                     ignore ((!stringBuffer)#append ("<br />"))
                 end;
                 let orderItems : OrderItemsEntity.orderItemsEntity ref = ref (((new OrderItemsEntity.orderItemsEntity ()) :> OrderItemsEntity.orderItemsEntity)) in ();
                 (self#set_basketReview) (Obj.magic (((!orderItems)#getBasketReview (((self#order)#getId ())))));
-                if ((self#basketReview) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#basketReview))) == (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!stringBuffer)#append ("Order Items data error - does not exist for: "));
                     ignore ((!stringBuffer)#append (((self#order)#getId ())));
                     ignore ((!stringBuffer)#append ("<br />"))

@@ -57,7 +57,7 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
     method getPackageProperties ((packageIndex : int)) : java_hash_map =
         begin
         let packagePropertiesHashMap : java_hash_map ref = ref (((Obj.magic (nameSpacePropertiesHashMap#get ((string_of_int (packageIndex))))) :> java_hash_map)) in ();
-        if (!packagePropertiesHashMap == (Obj.magic 0)) then begin
+        if ((Obj.repr (!packagePropertiesHashMap)) == (Obj.repr ((Obj.magic 0)))) then begin
             packagePropertiesHashMap := ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
@@ -140,7 +140,7 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
             end;
             if (((!nameSpaceAndPropertiesVector)#size ()) > 0) then begin
                 let packageName : string ref = ref ((Obj.magic ((!nameSpaceAndPropertiesVector)#get (0)))) in ();
-                if (!packageName = (Obj.magic 0)) then begin
+                if ((Obj.repr (!packageName)) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Package Name Is Null")))
                 end;
                 ignore (nameSpaceVector#add (!packageName));

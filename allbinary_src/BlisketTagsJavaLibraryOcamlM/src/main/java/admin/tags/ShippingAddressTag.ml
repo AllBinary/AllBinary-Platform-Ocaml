@@ -78,7 +78,7 @@ class shippingAddressTag () =
         begin
         (try
             if (self#isEnabled ()) then begin
-                if ((self#getCommand ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     if (((self#getCommand ())#compareTo ((ShippingAddressData.get_sELECT ()))) == 0) then begin
                         ignore (self#set ());
                         raise (Java_return (Obj.repr ((self#eVAL_BODY_INCLUDE))))

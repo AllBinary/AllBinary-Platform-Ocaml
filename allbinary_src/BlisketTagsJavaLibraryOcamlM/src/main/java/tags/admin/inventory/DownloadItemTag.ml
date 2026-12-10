@@ -33,7 +33,7 @@ class downloadItemTag () =
         try
         begin
         (try
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View Command: " ^ java_string_of (Obj.repr ((self#getCommand ())))))))
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) then begin

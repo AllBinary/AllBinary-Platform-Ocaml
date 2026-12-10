@@ -52,7 +52,7 @@ class motionRectanglesImageInputOutput () =
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let motionRectanglesResultsFrameCacheable : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic (AllMotionRectanglesResultsCacheSingleton.getInstance ())))#get (frame))))) in ();
-        if ((Obj.magic !motionRectanglesResultsFrameCacheable) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !motionRectanglesResultsFrameCacheable))) != (Obj.repr ((Obj.magic 0)))) then begin
             let motionRectangles : Obj.t ref = ref ((Obj.repr ((Obj.magic (!motionRectanglesResultsFrameCacheable))#getMotionRectangles ()))) in ();
             (self#save_j2 ((Obj.magic !motionRectangles), frame));
             motionRectanglesResultsFrameCacheable := Obj.repr ((Obj.magic (((Obj.magic (ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance ())))#get (frame))));

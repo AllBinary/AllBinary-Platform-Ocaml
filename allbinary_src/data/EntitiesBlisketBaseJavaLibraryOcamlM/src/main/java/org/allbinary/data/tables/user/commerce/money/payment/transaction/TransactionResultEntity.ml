@@ -97,7 +97,7 @@ class transactionResultEntity () =
             let updateKeyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!updateKeyAndValue)#put ((OrderData.get_iD ()), orderNumber));
             resultHashMap := (super#getRow (!updateKeyAndValue));
-            if (!resultHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!resultHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let transactionResult : TransactionResult.transactionResult ref = ref (((TransactionResult.new_transactionResult_1_HashMap (!resultHashMap)) :> TransactionResult.transactionResult)) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sUCCESS, (Obj.magic self), "getTransactionResultInterface"))

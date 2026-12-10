@@ -90,7 +90,7 @@ class storeFrontTag () =
     method doStartTag () : int =
         begin
         (try
-            if (command <> (Obj.magic 0)) then begin
+            if ((Obj.repr (command)) != (Obj.repr ((Obj.magic 0)))) then begin
                 propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
                 ignore (propertiesHashMap#put ((StoreFrontData.getInstance ())#nAME, storeName));
                 if ((String.compare command ((GLOBALS2.get_gETCURRENTLOCATION ()))) == 0) then begin

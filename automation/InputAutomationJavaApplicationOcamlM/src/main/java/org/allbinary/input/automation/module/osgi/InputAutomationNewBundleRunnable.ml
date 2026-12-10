@@ -99,7 +99,7 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
         let bundle : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to !size - 1 do
             bundle := Obj.repr ((self#install ((Obj.magic ((!list)#get (index))))));
-            if ((Obj.magic !bundle) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !bundle))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!bundle))#start_j1 (mODULES_START_LEVEL))
             end
         done
@@ -120,11 +120,11 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
                 let fileInputStream : java_file_input_stream ref = ref (((new java_file_input_stream (Obj.repr (!file))) :> java_file_input_stream)) in ();
                 let jarInputStream : Obj.t ref = ref ((Obj.repr (new JarInputStream.jarInputStream (!fileInputStream)))) in ();
                 let manifest : Obj.t ref = ref ((Obj.repr ((Obj.magic (!jarInputStream))#getManifest ()))) in ();
-                if ((Obj.magic !manifest) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !manifest))) == (Obj.repr ((Obj.magic 0)))) then begin
                     ()
                 end else begin
                     let symbolicName : string ref = ref ((((Obj.magic (!manifest))#getMainAttributes ())#getValue ((Constants.get_bUNDLE_SYMBOLICNAME ())))) in ();
-                    if (!symbolicName <> (Obj.magic 0)) then begin
+                    if ((Obj.repr (!symbolicName)) != (Obj.repr ((Obj.magic 0)))) then begin
                         ignore ((!hashMap)#put (!symbolicName, (new java_uri ((java_string_of (Obj.repr (fILE)) ^ ((!file)#getAbsolutePath ()))))))
                     end
                 end
@@ -156,7 +156,7 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         let bundleContext : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "InputAutomationBundleActivator.getBundleContext" (Obj.repr ()))))) in ();
         let bundleArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!bundleContext))#getBundles ()))) in ();
-        if ((Obj.magic !bundleArray) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !bundleArray))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic logUtil)#putF (("bundleArray: " ^ java_string_of (Obj.repr ((Array.length (Obj.magic (!bundleArray)))))), (Obj.magic self), "getInputAutomationModuleServices"));
             for index = 0 to (Array.length (Obj.magic (!bundleArray))) - 1 do
                 let bundle : Obj.t ref = ref ((Obj.repr (Obj.magic !bundleArray).(index))) in ();

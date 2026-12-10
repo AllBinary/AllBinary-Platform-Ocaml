@@ -43,7 +43,7 @@ class editValidationStoreFrontView ((transformInfoInterface_arg : TransformInfoI
             if ((Obj.repr ((self#newStoreFrontInterface)#isNameValid ())) == (Obj.repr false)) then begin
                 valid := false
             end;
-            if ((StoreFrontFactory.getInstance (((self#newStoreFrontInterface)#getName ()))) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((StoreFrontFactory.getInstance (((self#newStoreFrontInterface)#getName ()))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 valid := false
             end;
             (self#set_newStoreFrontInterface) (Obj.magic ((StoreFrontFactory.getInstance (((self#newStoreFrontInterface)#getName ())))));
@@ -64,7 +64,7 @@ class editValidationStoreFrontView ((transformInfoInterface_arg : TransformInfoI
             if ((Obj.repr ((self#newStoreFrontInterface)#isNameValid ())) == (Obj.repr false)) then begin
                 ignore ((!stringBuffer)#append (((self#newStoreFrontInterface)#nameValidationInfo ())))
             end;
-            if ((StoreFrontFactory.getInstance (((self#newStoreFrontInterface)#getName ()))) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((StoreFrontFactory.getInstance (((self#newStoreFrontInterface)#getName ()))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr ((self#newStoreFrontInterface))) ^ " does not exist.<br>")))
             end;
             "Unkown Error"

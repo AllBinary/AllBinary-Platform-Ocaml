@@ -181,7 +181,7 @@ class imageUtil () =
         let toolkitImage = Obj.repr toolkitImage in
         try
         begin
-        if ((Obj.magic toolkitImage) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic toolkitImage))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))
         end;
         let bufferedImage : Obj.t ref = ref ((Obj.repr (new BufferedImage.bufferedImage (((Obj.magic toolkitImage)#getWidth ((Obj.magic 0))), ((Obj.magic toolkitImage)#getHeight ((Obj.magic 0))), (BufferedImage.get_tYPE_INT_ARGB ()))))) in ();

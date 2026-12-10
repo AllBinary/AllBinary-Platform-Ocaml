@@ -17,7 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.logic.communication.log.LogUtil *)
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.string.StringUtil *)
@@ -132,7 +132,7 @@ class inputMapping () =
         try
         begin
         let mappingInputCanBeNullList : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get ((Obj.magic id))))) in ();
-        if (!mappingInputCanBeNullList == (Obj.magic 0)) then begin
+        if ((Obj.repr (!mappingInputCanBeNullList)) == (Obj.repr ((Obj.magic 0)))) then begin
             let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             ignore ((Obj.magic hashtable)#put ((Obj.magic id), !list));
             raise (Java_return (Obj.repr (!list)))

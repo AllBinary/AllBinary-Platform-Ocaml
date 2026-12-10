@@ -129,7 +129,7 @@ class health ((maxHealth_arg : int)) =
         end else begin
             health <- health_arg
         end;
-        if (healthListenerInterface != (Obj.magic 0)) then begin
+        if ((Obj.repr (healthListenerInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (healthListenerInterface#onHealthChange ())
         end
         end

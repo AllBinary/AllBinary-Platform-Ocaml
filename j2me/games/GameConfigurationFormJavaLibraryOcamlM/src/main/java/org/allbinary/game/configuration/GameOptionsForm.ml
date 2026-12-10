@@ -63,9 +63,9 @@ class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicCol
         begin
         let key : string ref = ref ((OrientationData.getInstance ())#oRIENTATION_SENSOR_INPUT) in ();
         let hashtable : Obj.t ref = ref ((Obj.repr ((GameFeatureChoiceGroups.getExclusiveInstance ())#get ()))) in ();
-        if ((Obj.magic !hashtable) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !hashtable))) != (Obj.repr ((Obj.magic 0)))) then begin
             let listCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (!hashtable))#get (!key)))) in ();
-            if (!listCanBeNull != (Obj.magic 0)) then begin
+            if ((Obj.repr (!listCanBeNull)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic !listCanBeNull) :> BasicArrayList.basicArrayList)) in ();
                 if ((!list)#contains ((SensorFeatureFactory.getInstance ())#sIMULATED_ORIENTATION_SENSORS)) then begin
                     (self#addTextFields ())

@@ -107,7 +107,7 @@ class userEntity () =
         let size : int ref = ref (((!usersHashMapVector)#size ())) in ();
         for i = 0 to !size - 1 do
             let userHashMap : java_hash_map ref = ref (((Obj.magic ((!usersHashMapVector)#get (i))) :> java_hash_map)) in ();
-            if (!userHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!userHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!usersVector)#add ((User.new_user_1_HashMap (!userHashMap))))
             end
         done;
@@ -131,7 +131,7 @@ class userEntity () =
         let size : int ref = ref (((!usersHashMapVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let userHashMap : java_hash_map ref = ref (((Obj.magic ((!usersHashMapVector)#get (index))) :> java_hash_map)) in ();
-            if (!userHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!userHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!usersVector)#add ((User.new_user_1_HashMap (!userHashMap))))
             end
         done;
@@ -149,7 +149,7 @@ class userEntity () =
         let size : int ref = ref (((!usersHashMapVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let userHashMap : java_hash_map ref = ref (((Obj.magic ((!usersHashMapVector)#get (index))) :> java_hash_map)) in ();
-            if (!userHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!userHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!usersVector)#add ((User.new_user_1_HashMap (!userHashMap))))
             end
         done;
@@ -163,7 +163,7 @@ class userEntity () =
         let row : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!row)#put ((UserData.get_uSERNAME ()), userName));
         let userHashMap : java_hash_map ref = ref (((super#getRow (!row)) :> java_hash_map)) in ();
-        if (!userHashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (!userHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((CreateUserFactory.getInstance (!userHashMap)))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))
@@ -208,7 +208,7 @@ class userEntity () =
             let isUserNameAndPasswordCorrect : int ref = ref (0) in ();
             let result : string ref = ref ((super#getField_j3 ((UserData.get_uSERNAME ()), userName, (UserData.get_pASSWORD ())))) in ();
             let encryption : string ref = ref ((super#getField_j3 ((UserData.get_uSERNAME ()), userName, (EntryData.getInstance ())#eNCRYPTION))) in ();
-            if ((!encryption <> (Obj.magic 0)) && ((String.compare (!encryption) ((self#stringUtil)#eMPTY_STRING)) != 0)) then begin
+            if (((Obj.repr (!encryption)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!encryption) ((self#stringUtil)#eMPTY_STRING)) != 0)) then begin
                 isUserNameAndPasswordCorrect := (String.compare (!result) (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))#encrypt (password))))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin

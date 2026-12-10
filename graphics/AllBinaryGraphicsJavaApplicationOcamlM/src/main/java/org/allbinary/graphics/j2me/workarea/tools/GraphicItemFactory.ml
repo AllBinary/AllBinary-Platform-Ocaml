@@ -42,7 +42,7 @@ class graphicItemFactory () =
     method getInstance : 'return. string -> 'return = fun ((itemName : string)) ->
         begin
         let graphicsItemInterfaceFactoryInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (graphicItems#get (itemName))))) in ();
-        if ((Obj.magic !graphicsItemInterfaceFactoryInterface) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !graphicsItemInterfaceFactoryInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
             graphicsItemInterfaceFactoryInterface := Obj.repr ((Obj.magic dEFAULT))
         end;
         (Obj.magic ((Obj.magic !graphicsItemInterfaceFactoryInterface)))
@@ -51,7 +51,7 @@ class graphicItemFactory () =
     method getInstance_j1_String : 'return. string -> 'return = fun ((itemName : string)) ->
         begin
         let graphicsItemInterfaceFactoryInterface : Obj.t ref = ref ((Obj.repr (Obj.magic (graphicItems#get (itemName))))) in ();
-        if ((Obj.magic !graphicsItemInterfaceFactoryInterface) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !graphicsItemInterfaceFactoryInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
             graphicsItemInterfaceFactoryInterface := Obj.repr ((Obj.magic dEFAULT))
         end;
         (Obj.magic ((Obj.magic !graphicsItemInterfaceFactoryInterface)))

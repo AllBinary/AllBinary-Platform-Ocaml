@@ -66,7 +66,7 @@ class pathFindingNodeCost ((parent_arg : Obj.t), (geographicMapCellPosition_arg 
         ignore ((!stringBuffer)#append (" Path: "));
         ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (self#geographicMapCellPosition)))));
         let pathFindingNode : PathFindingNode.pathFindingNode ref = ref (((Obj.magic (self#parent)) :> PathFindingNode.pathFindingNode)) in ();
-        while (!pathFindingNode != (Obj.magic 0)) do
+        while ((Obj.repr (!pathFindingNode)) != (Obj.repr ((Obj.magic 0)))) do
             ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!pathFindingNode)#geographicMapCellPosition))));
             ignore ((!stringBuffer)#append (commonSeps#sPACE));
             pathFindingNode := (Obj.magic (!pathFindingNode)#parent)
@@ -81,10 +81,10 @@ class pathFindingNodeCost ((parent_arg : Obj.t), (geographicMapCellPosition_arg 
         ();
         (* super(...) is the inherit clause *) ();
         pathFindingNodeCostInfoP <- pathFindingNodeCostInfo;
-        if ((self#geographicMapCellPosition) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#geographicMapCellPosition))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No GeographicMapCellPosition")))
         end;
-        if ((self#getPathFindingNodeCostInfo ()) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#getPathFindingNodeCostInfo ()))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No PathFindingNodeCostInfo")))
         end
       end

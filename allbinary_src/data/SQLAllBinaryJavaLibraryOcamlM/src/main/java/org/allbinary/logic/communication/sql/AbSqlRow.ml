@@ -110,7 +110,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                 ignore ((!stringBuffer)#append (!columnName));
                 ignore ((!stringBuffer)#append (eQUAL_QUOTE));
                 let columnValue : string ref = ref ((Obj.magic (updatedKeyValuePairs#get (!columnName)))) in ();
-                if (!columnValue = (Obj.magic 0)) then begin
+                if ((Obj.repr (!columnValue)) == (Obj.repr ((Obj.magic 0)))) then begin
                     columnValue := (self#stringUtil)#eMPTY_STRING
                 end else begin
                     columnValue := ((Replace.new_replace_2_String_String (Obj.magic ((self#sqlStrings)#cLOSE_QUOTE, eSCAPE_QUOTES)))#all (!columnValue))
@@ -153,7 +153,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                 ignore ((!stringBuffer)#append (!columnName));
                 ignore ((!stringBuffer)#append (eQUAL_QUOTE));
                 let columnValue : string ref = ref ((Obj.magic (updatedKeyValuePairs#get (!columnName)))) in ();
-                if (!columnValue = (Obj.magic 0)) then begin
+                if ((Obj.repr (!columnValue)) == (Obj.repr ((Obj.magic 0)))) then begin
                     columnValue := (self#stringUtil)#eMPTY_STRING
                 end else begin
                     columnValue := ((Replace.new_replace_2_String_String (Obj.magic ((self#sqlStrings)#cLOSE_QUOTE, eSCAPE_QUOTES)))#all (!columnValue))
@@ -200,7 +200,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     ignore ((Obj.magic logUtil)#putF ((cOLUMN_NAME_LABEL ^ !columnName), (Obj.magic self), mETHOD_UPDATE_WHERE))
                 end;
                 let columnValue : string ref = ref ((Obj.magic (updatedKeyValuePairs#get (!columnName)))) in ();
-                if (!columnValue = (Obj.magic 0)) then begin
+                if ((Obj.repr (!columnValue)) == (Obj.repr ((Obj.magic 0)))) then begin
                     columnValue := (self#stringUtil)#eMPTY_STRING
                 end else begin
                     columnValue := ((Replace.new_replace_2_String_String (Obj.magic ((self#sqlStrings)#cLOSE_QUOTE, eSCAPE_QUOTES)))#all (!columnValue))

@@ -67,7 +67,7 @@ class healthHudWidget ((animationInterface_arg : Animation.animation), (healthIn
 
     method update () : unit =
         begin
-        if (xArray != (Obj.magic 0)) then begin
+        if ((Obj.repr (xArray)) != (Obj.repr ((Obj.magic 0)))) then begin
             for index = 0 to (Array.length xArray) - 1 do
                 xArray.(index) <- ((self#getX ()) + ((index * 16)))
             done

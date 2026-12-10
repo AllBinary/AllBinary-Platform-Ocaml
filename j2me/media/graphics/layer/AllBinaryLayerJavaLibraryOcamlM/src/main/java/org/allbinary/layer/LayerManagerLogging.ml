@@ -87,7 +87,7 @@ class layerManagerLogging () =
     method remove : 'any1. 'any1 -> unit = fun (layerInterface) ->
         let layerInterface = Obj.repr layerInterface in
         begin
-        if ((Obj.magic layerInterface) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic layerInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (stringBuilder#delete (0, (stringBuilder#length ())));
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (aTTEMPT_REMOVE_))#append (((StringUtil.getInstance ())#toString ((Obj.magic layerInterface))))))), (Obj.magic self), rEMOVE))
         end else begin
@@ -100,7 +100,7 @@ class layerManagerLogging () =
     method removeResult : 'any1 'any2. 'any1 * 'any2 * bool -> unit = fun (_layerManager, layerInterface, (result : bool)) ->
         let layerInterface = Obj.repr layerInterface in
         begin
-        if ((Obj.magic layerInterface) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic layerInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (stringBuilder#delete (0, (stringBuilder#length ())));
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (rEMOVE_))#append (((StringUtil.getInstance ())#toString ((Obj.magic layerInterface))))))), (Obj.magic self), rEMOVE))
         end else if result then begin

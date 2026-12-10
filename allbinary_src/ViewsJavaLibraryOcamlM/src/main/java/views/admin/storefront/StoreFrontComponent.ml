@@ -57,7 +57,7 @@ class storeFrontComponent ((transformInfoInterface_arg : TransformInfoInterface.
         ();
         (* super(...) is the inherit clause *) ();
         newStoreFrontInterface <- (Obj.magic (StoreFront.new_storeFront_1_HttpServletRequest ((Obj.magic ((self#getPageContext ())#getRequest ())))));
-        if ((newStoreFrontInterface#getName ()) = (Obj.magic 0)) then begin
+        if ((Obj.repr ((newStoreFrontInterface#getName ()))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (newStoreFrontInterface#setName (((self#getWeblisketSession ())#getStoreName ())))
         end
       end

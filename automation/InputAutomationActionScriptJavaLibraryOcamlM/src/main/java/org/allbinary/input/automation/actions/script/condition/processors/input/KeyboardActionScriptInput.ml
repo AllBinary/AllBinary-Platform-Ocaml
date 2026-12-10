@@ -138,7 +138,7 @@ class keyboardActionScriptInput () =
 
     method setKeyArray ((keyArray_arg : int array)) : unit =
         begin
-        if (keyArray_arg != (Obj.magic 0)) then begin
+        if ((Obj.repr (keyArray_arg)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ java_string_of (Obj.repr ((Array.length keyArray_arg)))), (Obj.magic self), "setKeyArray"))
         end;
         keyArray <- keyArray_arg
@@ -271,7 +271,7 @@ let jinit_keyboardActionScriptInput_1 (jself : Obj.t) (node) : unit =
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((KeyboardActionScriptInputData.get_nAME ()), ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !actionNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !actionNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!actionNode))#getChildNodes ()))) in ();
             let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do

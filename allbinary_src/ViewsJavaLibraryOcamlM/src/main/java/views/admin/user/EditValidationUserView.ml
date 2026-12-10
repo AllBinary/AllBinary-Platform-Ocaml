@@ -49,7 +49,7 @@ class editValidationUserView ((transformInfoInterface_arg : TransformInfoInterfa
         (try
             if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
                 (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
-                if ((self#user) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             end else begin
@@ -76,7 +76,7 @@ class editValidationUserView ((transformInfoInterface_arg : TransformInfoInterfa
                     ignore ((Obj.magic logUtil)#putF ("User Name is valid", (Obj.magic self), "validationInfo()"))
                 end;
                 (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
-                if ((self#user) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!stringBuffer)#append ("User does not exist.<br />"));
                     raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))
                 end

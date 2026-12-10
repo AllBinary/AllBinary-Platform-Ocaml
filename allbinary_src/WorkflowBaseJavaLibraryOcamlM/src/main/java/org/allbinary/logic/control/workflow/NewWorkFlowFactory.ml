@@ -95,7 +95,7 @@ class newWorkFlowFactory () =
         begin
         (try
             let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
-            if ((className <> (Obj.magic 0)) && ((String.compare className ((!stringUtil)#eMPTY_STRING)) != 0)) then begin
+            if (((Obj.repr (className)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare className ((!stringUtil)#eMPTY_STRING)) != 0)) then begin
                 let anyType : Obj.t ref = ref ((Obj.repr ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), className, (Obj.magic 0), (Obj.magic 0))))) in ();
                 raise (Java_return (Obj.repr ((Obj.magic (new WorkFlowWrapper.workFlowWrapper ((Obj.repr (!anyType))))))))
             end else begin

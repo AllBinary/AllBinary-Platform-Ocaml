@@ -102,7 +102,7 @@ class waypoint2SelectedLogHelper () =
             ignore ((!stringBuffer)#append (cURRENT_TARGET_DESTROYED));
             ignore ((!stringBuffer)#appendboolean (isCurrentTargetDestroyed));
             ignore ((!stringBuffer)#append (cURRENT_TARGET_NOT_AVAILABLE));
-            ignore ((!stringBuffer)#appendboolean (((((Obj.magic waypointBehaviorBase)#getCurrentTargetLayerInterface ()) == (Obj.magic 0)))));
+            ignore ((!stringBuffer)#appendboolean ((((Obj.repr (((Obj.magic waypointBehaviorBase)#getCurrentTargetLayerInterface ()))) == (Obj.repr ((Obj.magic 0)))))));
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), pROCESS_POSSIBLE_TARGET))
         end
         end [@@warning "-7-20"]
@@ -335,7 +335,7 @@ class waypoint2SelectedLogHelper () =
         ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
         ignore ((!stringBuffer)#append (" Adding Waypoint to Selected: "));
         ignore ((!stringBuffer)#append (((Obj.magic advancedRTSGameLayer)#getName ())));
-        if (((Obj.magic advancedRTSGameLayer)#getParentLayer ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr (((Obj.magic advancedRTSGameLayer)#getParentLayer ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!stringBuffer)#append (" With Parent: "));
             ignore ((!stringBuffer)#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
         end;

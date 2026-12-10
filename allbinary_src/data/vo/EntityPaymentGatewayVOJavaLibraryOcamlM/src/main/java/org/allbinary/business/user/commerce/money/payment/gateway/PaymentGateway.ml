@@ -148,107 +148,107 @@ class paymentGateway ((hashMap : java_hash_map)) =
         testServer <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTSERVER ()))))))));
         testPort <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPORT ()))))))));
         testPath <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPATH ()))))));
-        if (testPath = (Obj.magic 0)) then begin
+        if ((Obj.repr (testPath)) == (Obj.repr ((Obj.magic 0)))) then begin
             testPath <- !empty
         end;
         serverProtocol <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPROTOCOL ()))))));
-        if (serverProtocol = (Obj.magic 0)) then begin
+        if ((Obj.repr (serverProtocol)) == (Obj.repr ((Obj.magic 0)))) then begin
             serverProtocol <- !empty
         end;
         server <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVER ()))))));
-        if (server = (Obj.magic 0)) then begin
+        if ((Obj.repr (server)) == (Obj.repr ((Obj.magic 0)))) then begin
             server <- !empty
         end;
         serverPort <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPORT ()))))));
-        if (serverPort = (Obj.magic 0)) then begin
+        if ((Obj.repr (serverPort)) == (Obj.repr ((Obj.magic 0)))) then begin
             serverPort <- !empty
         end;
         serverPath <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sERVERPATH ()))))));
-        if (serverPath = (Obj.magic 0)) then begin
+        if ((Obj.repr (serverPath)) == (Obj.repr ((Obj.magic 0)))) then begin
             serverPath <- !empty
         end;
         userName <- (Obj.magic (hashMap#get ((UserData.get_uSERNAME ()))));
-        if (userName = (Obj.magic 0)) then begin
+        if ((Obj.repr (userName)) == (Obj.repr ((Obj.magic 0)))) then begin
             userName <- !empty
         end;
         password <- (Obj.magic (hashMap#get ((UserData.get_pASSWORD ()))));
-        if (password = (Obj.magic 0)) then begin
+        if ((Obj.repr (password)) == (Obj.repr ((Obj.magic 0)))) then begin
             password <- !empty
         end;
         timeout <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tIMEOUT ()))))));
-        if (timeout = (Obj.magic 0)) then begin
+        if ((Obj.repr (timeout)) == (Obj.repr ((Obj.magic 0)))) then begin
             timeout <- !empty
         end;
         proxyProtocol <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPROTOCOL ()))))));
-        if (proxyProtocol = (Obj.magic 0)) then begin
+        if ((Obj.repr (proxyProtocol)) == (Obj.repr ((Obj.magic 0)))) then begin
             proxyProtocol <- !empty
         end;
         proxyServer <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYSERVER ()))))));
-        if (proxyServer = (Obj.magic 0)) then begin
+        if ((Obj.repr (proxyServer)) == (Obj.repr ((Obj.magic 0)))) then begin
             proxyServer <- !empty
         end;
         proxyPort <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPORT ()))))));
-        if (proxyPort = (Obj.magic 0)) then begin
+        if ((Obj.repr (proxyPort)) == (Obj.repr ((Obj.magic 0)))) then begin
             proxyPort <- !empty
         end;
         proxyPath <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPATH ()))))));
-        if (proxyPath = (Obj.magic 0)) then begin
+        if ((Obj.repr (proxyPath)) == (Obj.repr ((Obj.magic 0)))) then begin
             proxyPath <- !empty
         end;
         proxyUserName <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYUSERNAME ()))))));
-        if (proxyUserName = (Obj.magic 0)) then begin
+        if ((Obj.repr (proxyUserName)) == (Obj.repr ((Obj.magic 0)))) then begin
             proxyUserName <- !empty
         end;
         proxyPassword <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYPASSWORD ()))))));
-        if (proxyPassword = (Obj.magic 0)) then begin
+        if ((Obj.repr (proxyPassword)) == (Obj.repr ((Obj.magic 0)))) then begin
             proxyPassword <- !empty
         end;
         proxyTimeout <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_pROXYTIMEOUT ()))))));
-        if (proxyTimeout = (Obj.magic 0)) then begin
+        if ((Obj.repr (proxyTimeout)) == (Obj.repr ((Obj.magic 0)))) then begin
             proxyTimeout <- !empty
         end;
         special1 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))))));
-        if (special1 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special1)) == (Obj.repr ((Obj.magic 0)))) then begin
             special1 <- !empty
         end;
         special2 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL2 ()))))));
-        if (special2 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special2)) == (Obj.repr ((Obj.magic 0)))) then begin
             special2 <- !empty
         end;
         special3 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL3 ()))))));
-        if (special3 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special3)) == (Obj.repr ((Obj.magic 0)))) then begin
             special3 <- !empty
         end;
         special4 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL4 ()))))));
-        if (special4 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special4)) == (Obj.repr ((Obj.magic 0)))) then begin
             special4 <- !empty
         end;
         special5 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL5 ()))))));
-        if (special5 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special5)) == (Obj.repr ((Obj.magic 0)))) then begin
             special5 <- !empty
         end;
         special6 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL6 ()))))));
-        if (special6 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special6)) == (Obj.repr ((Obj.magic 0)))) then begin
             special6 <- !empty
         end;
         special7 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL7 ()))))));
-        if (special7 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special7)) == (Obj.repr ((Obj.magic 0)))) then begin
             special7 <- !empty
         end;
         special8 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))))));
-        if (special8 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special8)) == (Obj.repr ((Obj.magic 0)))) then begin
             special8 <- !empty
         end;
         special9 <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL9 ()))))));
-        if (special9 = (Obj.magic 0)) then begin
+        if ((Obj.repr (special9)) == (Obj.repr ((Obj.magic 0)))) then begin
             special9 <- !empty
         end;
         lastModified <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (EntryData.getInstance ())#lASTMODIFIED)))));
-        if (lastModified = (Obj.magic 0)) then begin
+        if ((Obj.repr (lastModified)) == (Obj.repr ((Obj.magic 0)))) then begin
             lastModified <- !empty
         end;
         timeEntered <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (EntryData.getInstance ())#tIMECREATED)))));
-        if (timeEntered = (Obj.magic 0)) then begin
+        if ((Obj.repr (timeEntered)) == (Obj.repr ((Obj.magic 0)))) then begin
             timeEntered <- !empty
         end
         end

@@ -96,7 +96,7 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
         try
         begin
         let endGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((self#getEndGeographicMapCellPosition ((Obj.magic startGeographicMapCellPosition))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        if (!endGeographicMapCellPosition == (Obj.magic 0)) then begin
+        if ((Obj.repr (!endGeographicMapCellPosition)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()))))
         end;
         if ((Obj.repr (Obj.magic startGeographicMapCellPosition)) == (Obj.repr !endGeographicMapCellPosition)) then begin

@@ -33,7 +33,7 @@ let () = java_register_static "ColorDeltaFactory.set_cacheInterface" (fun value'
 let getInstance : 'return. int * int -> 'return = fun ((rgb1 : int), (rgb2 : int)) ->
         begin
         let colorDelta : ColorDelta.colorDelta ref = ref (((Obj.magic (!cacheInterface#get ((ColorDelta.getKey (rgb1, rgb2))))) :> ColorDelta.colorDelta)) in ();
-        if (!colorDelta == (Obj.magic 0)) then begin
+        if ((Obj.repr (!colorDelta)) == (Obj.repr ((Obj.magic 0)))) then begin
             colorDelta := (new ColorDelta.colorDelta (rgb1, rgb2))
         end;
         (Obj.magic (!colorDelta))

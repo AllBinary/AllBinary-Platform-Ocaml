@@ -118,7 +118,7 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
         quoteRequest <- (QuoteRequest.new_quoteRequest_2 ((weblisketSession#getUserName ()), (Obj.magic !request)));
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
-        if (!storeName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end
       end

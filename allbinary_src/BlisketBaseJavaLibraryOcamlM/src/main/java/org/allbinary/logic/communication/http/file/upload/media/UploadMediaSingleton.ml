@@ -150,7 +150,7 @@ let () = java_register_constructor "UploadMediaSingleton" (fun arguments -> Obj.
 
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        if ((Obj.magic !uploadMedia) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !uploadMedia))) == (Obj.repr ((Obj.magic 0)))) then begin
             uploadMedia := Obj.repr ((new uploadMediaSingleton ()))
         end;
         (Obj.magic ((Obj.magic !uploadMedia)))

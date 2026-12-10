@@ -1154,7 +1154,7 @@ let jinit_storeFront_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : uni
   let self : storeFront = Obj.magic jself in
         (self#getFormData (hashMap));
         let domDocumentString : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#cONFIGURATION)))) in ();
-        if (!domDocumentString = (Obj.magic 0)) then begin
+        if ((Obj.repr (!domDocumentString)) == (Obj.repr ((Obj.magic 0)))) then begin
             let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!domDocumentString)))) in ();
             (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ((Obj.magic !document)))))
         end;
@@ -1172,7 +1172,7 @@ let new_storeFront_1_HashMap ((hashMap : java_hash_map)) =
   let self = new storeFront () in
         (self#getFormData (hashMap));
         let domDocumentString : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#cONFIGURATION)))) in ();
-        if (!domDocumentString = (Obj.magic 0)) then begin
+        if ((Obj.repr (!domDocumentString)) == (Obj.repr ((Obj.magic 0)))) then begin
             let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (!domDocumentString)))) in ();
             (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ((Obj.magic !document)))))
         end;

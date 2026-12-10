@@ -188,7 +188,7 @@ class initInfo () =
         try
         begin
         (self#updateIfNeeded ());
-        if (testHtmlPath != (Obj.magic 0)) then begin
+        if ((Obj.repr (testHtmlPath)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((java_string_of (Obj.repr testHtmlPath)))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))
@@ -201,7 +201,7 @@ class initInfo () =
         try
         begin
         (self#updateIfNeeded ());
-        if (mainPath != (Obj.magic 0)) then begin
+        if ((Obj.repr (mainPath)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((java_string_of (Obj.repr mainPath)))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))

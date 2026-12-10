@@ -89,7 +89,7 @@ class baseResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)
         try
         begin
         let basicAnimationInterfaceFactoryInterfaceCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get (resource)))) in ();
-        if (!basicAnimationInterfaceFactoryInterfaceCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!basicAnimationInterfaceFactoryInterfaceCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((NullAnimationFactory.get_nULL_NOT_FOR_USE_ANIMATION_FACTORY ()))))
         end;
         (Obj.magic ((Obj.magic !basicAnimationInterfaceFactoryInterfaceCanBeNull)))
@@ -101,7 +101,7 @@ class baseResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)
         try
         begin
         let rectangleCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic rectangleHashtable)#get (resource)))) in ();
-        if (!rectangleCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!rectangleCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((RectangleFactory.get_sINGLETON ()))))
         end;
         (Obj.magic ((Obj.magic !rectangleCanBeNull)))
@@ -120,7 +120,7 @@ class baseResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)
         try
         begin
         let valueCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic rectangleArrayOfArraysHashtable)#get (resource)))) in ();
-        if (!valueCanBeNull != (Obj.magic 0)) then begin
+        if ((Obj.repr (!valueCanBeNull)) != (Obj.repr ((Obj.magic 0)))) then begin
             let rectangleArrayOfArrays : Rectangle.rectangle array array ref = ref ((Obj.magic !valueCanBeNull)) in ();
             raise (Java_return (Obj.repr (!rectangleArrayOfArrays)))
         end else begin

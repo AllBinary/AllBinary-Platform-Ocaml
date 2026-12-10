@@ -247,7 +247,7 @@ class linesGraphicItem () =
         let size : int ref = ref (((Obj.magic list)#size ())) in ();
         for index = 0 to !size - 1 do
             let point : GPoint.gPoint ref = ref (((Obj.magic ((Obj.magic list)#get (index))) :> GPoint.gPoint)) in ();
-            if (!point != (Obj.magic 0)) then begin
+            if ((Obj.repr (!point)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (((Obj.magic points)#getPoints ())#add (((PointFactory.getInstance ())#createXY (((!point)#getX ()), ((!point)#getY ())))));
                 ignore (pointTreeNodeVector#add ((new DefaultMutableTreeNode.defaultMutableTreeNode ((java_string_of (Obj.repr (!point)))))));
                 ignore ((Obj.magic treeNode)#add ((Obj.magic (pointTreeNodeVector#get (((pointTreeNodeVector#size ()) - 1))))))
@@ -286,11 +286,11 @@ class linesGraphicItem () =
             let graphics : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic g)))) in ();
             ignore ((Obj.magic (!graphics))#setColor ((self#getColor ())));
             ignore ((Obj.magic (!graphics))#setStroke ((new BasicStroke.basicStroke (x))));
-            if ((self#isActive ()) && (currentMousePoint != (Obj.magic 0))) then begin
+            if ((self#isActive ()) && ((Obj.repr (currentMousePoint)) != (Obj.repr ((Obj.magic 0))))) then begin
                 ignore (((Obj.magic points)#getPoints ())#add (currentMousePoint))
             end;
             let tempPointVector : BasicArrayList.basicArrayList ref = ref ((((PointsUtil.getInstance ())#doTransforms (((Obj.magic points)#getPoints ()), canvasAngle, ((PointFactory.getInstance ())#createXY (((Obj.magic dimension)#getWidth ()), ((Obj.magic dimension)#getHeight ()))))) :> BasicArrayList.basicArrayList)) in ();
-            if ((self#isActive ()) && (currentMousePoint != (Obj.magic 0))) then begin
+            if ((self#isActive ()) && ((Obj.repr (currentMousePoint)) != (Obj.repr ((Obj.magic 0))))) then begin
                 currentMousePoint <- (Obj.magic (((Obj.magic points)#getPoints ())#removeAt ((((Obj.magic points)#getSize ()) - 1))))
             end;
             let size : int ref = ref (((!tempPointVector)#size ())) in ();

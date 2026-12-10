@@ -32,7 +32,7 @@ class workFlowsTag () =
         try
         begin
         (try
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo ((GLOBALS2.get_nEW ()))) == 0) then begin
                     ignore (self#setName ("New WorkFlow View"));
                     ignore (self#setObjectFile ("views.admin.workflow.NewView"))

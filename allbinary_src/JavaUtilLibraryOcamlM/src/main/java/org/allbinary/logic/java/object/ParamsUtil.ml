@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 let viewParams ((params : string array)) : string =
         try
         begin
-        if (params != (Obj.magic 0)) then begin
+        if ((Obj.repr (params)) != (Obj.repr ((Obj.magic 0)))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             for index = 0 to (Array.length params) - 1 do
                 ignore ((!stringBuffer)#append (" "));

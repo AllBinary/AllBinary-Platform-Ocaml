@@ -39,7 +39,7 @@ let getInstance : 'return. int * int * int * int -> 'return = fun ((x : int), (y
         let point : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (x, y)) :> GPoint.gPoint)) in ();
         let colorDelta : ColorDelta.colorDelta ref = ref (((ColorDeltaFactory.getInstance (rgb1, rgb2)) :> ColorDelta.colorDelta)) in ();
         let pixelDelta : PixelDelta.pixelDelta ref = ref (((Obj.magic (!cacheInterface#get ((PixelDelta.getKey (!point, !colorDelta))))) :> PixelDelta.pixelDelta)) in ();
-        if (!pixelDelta == (Obj.magic 0)) then begin
+        if ((Obj.repr (!pixelDelta)) == (Obj.repr ((Obj.magic 0)))) then begin
             pixelDelta := (new PixelDelta.pixelDelta (!point, !colorDelta))
         end;
         (Obj.magic (!pixelDelta))

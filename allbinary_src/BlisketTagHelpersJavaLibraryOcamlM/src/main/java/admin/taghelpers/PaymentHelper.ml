@@ -108,7 +108,7 @@ class paymentHelper ((hashMap : java_hash_map), pageContext) =
             let paymentEntity : PaymentEntity.paymentEntity ref = ref ((((PaymentEntityFactory.getInstance ())#getPaymentEntityInstance ()) :> PaymentEntity.paymentEntity)) in ();
             ignore ((!paymentEntity)#remove ((weblisketSession#getUserName ()), (Obj.obj (java_new "Integer" (Obj.repr (value))))));
             let paymentInterface : PaymentInterface.paymentInterface ref = ref ((((!paymentEntity)#getDefault ((weblisketSession#getUserName ()))) :> PaymentInterface.paymentInterface)) in ();
-            if (!paymentInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!paymentInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!paymentEntity)#setDefault ((weblisketSession#getUserName ()), (Obj.obj (java_new "Integer" (Obj.repr (((!paymentEntity)#getLastId ((weblisketSession#getUserName ())))))))))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin

@@ -80,7 +80,7 @@ class storeFrontsEntity () =
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!keysAndValues)#put ((StoreFrontData.getInstance ())#nAME, name));
         let storeHashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
-        if (!storeHashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((StoreFront.new_storeFront_1_HashMap (!storeHashMap)))))
         end else begin
             raise (Java_return (Obj.repr ((new StoreFront.storeFront ()))))

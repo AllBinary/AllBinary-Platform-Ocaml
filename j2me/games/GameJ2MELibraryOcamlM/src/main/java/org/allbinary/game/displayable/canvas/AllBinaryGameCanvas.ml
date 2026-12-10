@@ -1087,7 +1087,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         ignore ((!progressCanvas)#addNormalPortion (portion, "Finishing..."));
         if ((self#isMainCanvas ()) || (not (self#isInitialized ()))) then begin
             if ((!features)#isFeature ((MainFeatureFactory.getInstance ())#lOAD_ONDEMAND)) then begin
-                if ((self#getCustomCommandListener ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#getCustomCommandListener ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!progressCanvas)#end_ ())
                 end
             end else begin
@@ -1138,7 +1138,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#lOAD));
         let hashtable_arg : Obj.t ref = ref ((Obj.repr (self#getLoadStateHashtable ()))) in ();
-        if (((Obj.magic !hashtable_arg) != (Obj.magic 0)) && (((Obj.magic (!hashtable_arg))#size ()) > 0)) then begin
+        if (((Obj.repr ((Obj.magic !hashtable_arg))) != (Obj.repr ((Obj.magic 0)))) && (((Obj.magic (!hashtable_arg))#size ()) > 0)) then begin
             let levelAsString : string ref = ref ((Obj.magic ((Obj.magic (!hashtable_arg))#get ((Obj.magic (GameInfo.get_lEVEL_NAME ())))))) in ();
             let level : int ref = ref ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!levelAsString)))))) in ();
             let gameInfo : GameInfo.gameInfo ref = ref (((gameLayerManager#getGameInfo ()) :> GameInfo.gameInfo)) in ();

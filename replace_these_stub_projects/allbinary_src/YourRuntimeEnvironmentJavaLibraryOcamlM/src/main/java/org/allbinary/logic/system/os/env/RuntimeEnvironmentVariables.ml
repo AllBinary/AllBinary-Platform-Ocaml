@@ -61,7 +61,7 @@ class runtimeEnvironmentVariables () =
             let processInputStreamReader : java_input_stream_reader ref = ref (((new java_input_stream_reader (Obj.repr (((Obj.magic (!process))#getInputStream ())))) :> java_input_stream_reader)) in ();
             let bufferedReader : java_buffered_reader ref = ref (((new java_buffered_reader (Obj.repr (!processInputStreamReader))) :> java_buffered_reader)) in ();
             let keyValuePair : string ref = ref ("") in ();
-            while (((keyValuePair := ((!bufferedReader)#readLine ()); !keyValuePair)) != (Obj.magic 0)) do
+            while ((Obj.repr (((keyValuePair := ((!bufferedReader)#readLine ()); !keyValuePair)))) != (Obj.repr ((Obj.magic 0)))) do
                 let index : int ref = ref ((java_string_index_of (!keyValuePair) (Obj.repr ('=')))) in ();
                 let key : string ref = ref ((String.sub (!keyValuePair) (0) ((!index) - (0)))) in ();
                 let value : string ref = ref ((String.sub (!keyValuePair) ((!index + 1)) (String.length (!keyValuePair) - ((!index + 1))))) in ();

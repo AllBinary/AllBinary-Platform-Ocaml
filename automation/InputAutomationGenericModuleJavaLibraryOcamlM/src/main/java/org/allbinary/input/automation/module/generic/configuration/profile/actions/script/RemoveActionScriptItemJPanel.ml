@@ -68,7 +68,7 @@ class removeActionScriptItemJPanel ((genericProfileActionJPanel_arg : GenericPro
         try
         begin
         let genericProfileAction : GenericProfileAction.genericProfileAction ref = ref (((genericProfileActionJPanel#getGenericProfileAction ()) :> GenericProfileAction.genericProfileAction)) in ();
-        if (!genericProfileAction == (Obj.magic 0)) then begin
+        if ((Obj.repr (!genericProfileAction)) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic logUtil)#putF ("GenericProfileAction was null", (Obj.magic self), "removeJButtonActionPerformed"));
             raise (Java_return (Obj.repr (())))
         end;

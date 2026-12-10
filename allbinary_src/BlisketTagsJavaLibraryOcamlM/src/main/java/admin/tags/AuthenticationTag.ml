@@ -253,7 +253,7 @@ class authenticationTag () =
                 ignore ((!stringBuffer)#append (((Obj.magic (!request))#getRequestURI ())));
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
-            if (command <> (Obj.magic 0)) then begin
+            if ((Obj.repr (command)) != (Obj.repr ((Obj.magic 0)))) then begin
                 propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
                 if ((String.compare command ((GLOBALS2.get_nEWPASSWORD ()))) == 0) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
@@ -305,7 +305,7 @@ class authenticationTag () =
                             end
                         end
                     end;
-                    if ((((((userName = (Obj.magic 0)) || ((String.compare userName ((!stringUtil)#eMPTY_STRING)) == 0))) && (((password = (Obj.magic 0)) || ((String.compare password ((!stringUtil)#eMPTY_STRING)) == 0)))) && (roles != (Obj.magic 0))) && (self#isAuthenticationSessionValid ())) then begin
+                    if (((((((Obj.repr (userName)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare userName ((!stringUtil)#eMPTY_STRING)) == 0))) && ((((Obj.repr (password)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare password ((!stringUtil)#eMPTY_STRING)) == 0)))) && ((Obj.repr (roles)) != (Obj.repr ((Obj.magic 0))))) && (self#isAuthenticationSessionValid ())) then begin
                         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                             ignore ((Obj.magic logUtil)#putF ("Authenticated session is valid", (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
                         end;
@@ -315,7 +315,7 @@ class authenticationTag () =
                             raise (Java_return (Obj.repr ((TagSupport.get_sKIP_BODY ()))))
                         end
                     end;
-                    if (((userName <> (Obj.magic 0)) && (password <> (Obj.magic 0))) && (self#processIfNewLogin ())) then begin
+                    if ((((Obj.repr (userName)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr (password)) != (Obj.repr ((Obj.magic 0))))) && (self#processIfNewLogin ())) then begin
                         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                             ignore ((Obj.magic logUtil)#putF ("Processing new login.", (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
                         end;
@@ -344,7 +344,7 @@ class authenticationTag () =
                         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                             ignore ((Obj.magic logUtil)#putF ("Invalid Login", (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
                         end;
-                        if ((((userName <> (Obj.magic 0)) && ((String.compare userName ((!stringUtil)#eMPTY_STRING)) != 0)) && (password <> (Obj.magic 0))) && ((String.compare password ((!stringUtil)#eMPTY_STRING)) != 0)) then begin
+                        if (((((Obj.repr (userName)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare userName ((!stringUtil)#eMPTY_STRING)) != 0)) && ((Obj.repr (password)) != (Obj.repr ((Obj.magic 0))))) && ((String.compare password ((!stringUtil)#eMPTY_STRING)) != 0)) then begin
                             ignore (((Obj.magic pageContext)#getOut ())#print ("Sorry your username and/or password is invalid.<p/>"))
                         end
                     end;

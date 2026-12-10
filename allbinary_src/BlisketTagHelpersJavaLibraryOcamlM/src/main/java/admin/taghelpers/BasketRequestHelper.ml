@@ -80,9 +80,9 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
         try
         begin
         (try
-            if ((id <> (Obj.magic 0)) && (num <> (Obj.magic 0))) then begin
+            if (((Obj.repr (id)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr (num)) != (Obj.repr ((Obj.magic 0))))) then begin
                 let basket : BasketInterface.basketInterface ref = ref ((((weblisketSession#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
-                if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id)) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (id)))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end;
                 ignore ((!basket)#addItem (id, num))
@@ -104,7 +104,7 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
     method removeItemFromBasket () : bool =
         begin
         (try
-            if (id <> (Obj.magic 0)) then begin
+            if ((Obj.repr (id)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let basket : BasketInterface.basketInterface ref = ref ((((weblisketSession#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
                 ignore ((!basket)#removeItem (id))
             end;
@@ -125,7 +125,7 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
         begin
         (try
             let basket : BasketInterface.basketInterface ref = ref ((((weblisketSession#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
-            if ((id <> (Obj.magic 0)) && (num <> (Obj.magic 0))) then begin
+            if (((Obj.repr (id)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr (num)) != (Obj.repr ((Obj.magic 0))))) then begin
                 ignore ((!basket)#adjustItem (id, num))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
@@ -157,7 +157,7 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
         pageContext <- Obj.repr (pageContext_arg);
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (propertiesHashMap_arg#get ((StoreFrontData.getInstance ())#nAME)))) in ();
-        if (!storeName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end else begin
             storeFrontInterface <- ((new StoreFront.storeFront ()) :> StoreFrontInterface.storeFrontInterface)

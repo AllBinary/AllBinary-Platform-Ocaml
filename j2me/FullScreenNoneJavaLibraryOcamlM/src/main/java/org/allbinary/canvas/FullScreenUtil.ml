@@ -35,7 +35,7 @@ class fullScreenUtil () =
         let fullScreenInterface = Obj.repr fullScreenInterface in
         let commandListener = Obj.repr commandListener in
         begin
-        if ((Obj.magic commandListener) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic commandListener))) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#init ((Obj.magic fullScreenInterface)))
         end
         end [@@warning "-20"]

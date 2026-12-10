@@ -196,7 +196,7 @@ let getInstance : 'return. string -> 'return = fun ((userEmailEventNameString : 
         try
         begin
         let userEmailEventNameData : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.obj (get_userNameEvenNameHashMap ()) : java_hash_map)#get (userEmailEventNameString))))) in ();
-        if ((Obj.magic !userEmailEventNameData) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !userEmailEventNameData))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic !userEmailEventNameData))))

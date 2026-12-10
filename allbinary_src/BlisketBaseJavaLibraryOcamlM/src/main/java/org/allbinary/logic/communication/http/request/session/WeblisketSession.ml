@@ -157,7 +157,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         try
         begin
         let userRole : UserRole.userRole ref = ref (((Obj.magic ((Obj.magic session)#getAttribute ((UserRoleData.get_nAME ())))) :> UserRole.userRole)) in ();
-        if (!userRole != (Obj.magic 0)) then begin
+        if ((Obj.repr (!userRole)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((UserRoleB.getRole ((((!userRole)#getBasicUserRole ())#getRole ()))))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))
@@ -173,7 +173,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         let basketName : string ref = ref (((!storeFrontInterface)#getBasketName ())) in ();
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!basketName))) then begin
             let orderInterface : OrderInterface.orderInterface ref = ref (((Obj.magic ((Obj.magic session)#getAttribute (!basketName))) :> OrderInterface.orderInterface)) in ();
-            if (!orderInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!orderInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 orderInterface := (Obj.magic (new Order.order (((new Basket.basket ()) : Basket.basket :> BasketInterface.basketInterface))))
             end;
             ignore ((Obj.magic session)#setAttribute (!basketName, !orderInterface));
@@ -228,7 +228,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
         let propertiesHashMap : java_hash_map ref = ref ((hashMap :> java_hash_map)) in ();
         let request : Obj.t ref = ref ((Obj.repr httpServletRequest)) in ();
         session <- Obj.repr (((Obj.magic (!request))#getSession (true)));
-        if ((self#getStoreName ()) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#getStoreName ()))) == (Obj.repr ((Obj.magic 0)))) then begin
             (self#setStoreName ((Obj.magic ((!propertiesHashMap)#get ((StoreFrontData.getInstance ())#nAME)))))
         end
       end

@@ -56,7 +56,7 @@ class sounds ((soundsFactoryInterface_arg : SoundsFactoryInterface.soundsFactory
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         for i = 0 to (Array.length (!soundInterfaceArray)) - 1 do
             let soundInterface : Sound.sound ref = ref ((!soundInterfaceArray.(i) :> Sound.sound)) in ();
-            if (!soundInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (!soundInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 indexInteger := ((!smallIntegerSingletonFactory)#getAt (i));
                 indexString := (string_of_int (!indexInteger));
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
@@ -81,9 +81,9 @@ class sounds ((soundsFactoryInterface_arg : SoundsFactoryInterface.soundsFactory
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         let player : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to (Array.length (!soundInterfaceArray)) - 1 do
-            if (!soundInterfaceArray.(index) != (Obj.magic 0)) then begin
+            if ((Obj.repr (!soundInterfaceArray.(index))) != (Obj.repr ((Obj.magic 0)))) then begin
                 player := Obj.repr ((!soundInterfaceArray.(index)#getPlayerP ()));
-                if ((Obj.magic !player) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !player))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic (!player))#stop ());
                     ignore ((!progressCanvas)#addPortion (100, soundStrings#sTOPPING_SOUND, index))
                 end
@@ -99,9 +99,9 @@ class sounds ((soundsFactoryInterface_arg : SoundsFactoryInterface.soundsFactory
         let progressCanvas : ProgressCanvas.progressCanvas ref = ref (((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas)) in ();
         let player : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         for index = 0 to (Array.length (!soundInterfaceArray)) - 1 do
-            if (!soundInterfaceArray.(index) != (Obj.magic 0)) then begin
+            if ((Obj.repr (!soundInterfaceArray.(index))) != (Obj.repr ((Obj.magic 0)))) then begin
                 player := Obj.repr ((!soundInterfaceArray.(index)#getPlayerP ()));
-                if ((Obj.magic !player) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !player))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic (!player))#close ());
                     ignore ((!progressCanvas)#addPortion (100, soundStrings#cLOSING_SOUND, index))
                 end

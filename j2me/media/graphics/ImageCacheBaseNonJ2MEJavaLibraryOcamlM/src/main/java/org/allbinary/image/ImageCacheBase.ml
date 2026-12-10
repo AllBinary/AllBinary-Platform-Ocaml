@@ -69,7 +69,7 @@ class imageCacheBase () =
         try
         begin
         let imageCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get (resourceId)))) in ();
-        if (!imageCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!imageCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((NullImage.get_nULL_IMAGE ()))))
         end;
         (Obj.magic ((Obj.magic !imageCanBeNull)))

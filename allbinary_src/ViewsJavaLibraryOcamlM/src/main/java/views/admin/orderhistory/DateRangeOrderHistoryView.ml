@@ -179,7 +179,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "view"))
             end;
             let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((OrderData.get_oRDERS ()))))) in ();
-            if ((preprocessing <> (Obj.magic 0)) && ((String.compare preprocessing (oN)) == 0)) then begin
+            if (((Obj.repr (preprocessing)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare preprocessing (oN)) == 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Adding Preprocessing Orders", (Obj.magic self), "toXmlNode"))
                 end;
@@ -190,7 +190,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
                     ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
-            if ((shipped <> (Obj.magic 0)) && ((String.compare shipped (oN)) == 0)) then begin
+            if (((Obj.repr (shipped)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare shipped (oN)) == 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Adding Shipped Orders", (Obj.magic self), "toXmlNode"))
                 end;
@@ -201,7 +201,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
                     ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
-            if ((partiallyShipped <> (Obj.magic 0)) && ((String.compare partiallyShipped (oN)) == 0)) then begin
+            if (((Obj.repr (partiallyShipped)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare partiallyShipped (oN)) == 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Adding Partially Shipped Orders", (Obj.magic self), "toDomNode"))
                 end;
@@ -212,7 +212,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
                     ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
-            if ((processing <> (Obj.magic 0)) && ((String.compare processing (oN)) == 0)) then begin
+            if (((Obj.repr (processing)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare processing (oN)) == 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Adding Processing Orders", (Obj.magic self), "toXmlNode"))
                 end;
@@ -223,7 +223,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
                     ignore ((Obj.magic (!node))#appendChild (((!orderHistory)#toXmlNode ((Obj.magic document)))))
                 done
             end;
-            if ((cancelled <> (Obj.magic 0)) && ((String.compare cancelled (oN)) == 0)) then begin
+            if (((Obj.repr (cancelled)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare cancelled (oN)) == 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Adding Cancelled Orders", (Obj.magic self), "view"))
                 end;
@@ -254,10 +254,10 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
         begin
         (try
             let isValid : bool ref = ref (true) in ();
-            if ((dateType = (Obj.magic 0)) || ((((String.compare dateType ((OrderHistoryData.get_tYPELONG ()))) != 0) && ((String.compare dateType ((OrderHistoryData.get_tYPECAESAR ()))) != 0)))) then begin
+            if (((Obj.repr (dateType)) == (Obj.repr ((Obj.magic 0)))) || ((((String.compare dateType ((OrderHistoryData.get_tYPELONG ()))) != 0) && ((String.compare dateType ((OrderHistoryData.get_tYPECAESAR ()))) != 0)))) then begin
                 isValid := false
             end;
-            if (dateType <> (Obj.magic 0)) then begin
+            if ((Obj.repr (dateType)) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((String.compare dateType ((OrderHistoryData.get_tYPELONG ()))) == 0) then begin
                     let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
                     let currentTime : int ref = ref (((!calendar)#getTimeInMillis ())) in ();
@@ -330,7 +330,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
         begin
         (try
             let result : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if ((dateType = (Obj.magic 0)) || ((((String.compare dateType ((OrderHistoryData.get_tYPELONG ()))) != 0) && ((String.compare dateType ((OrderHistoryData.get_tYPECAESAR ()))) != 0)))) then begin
+            if (((Obj.repr (dateType)) == (Obj.repr ((Obj.magic 0)))) || ((((String.compare dateType ((OrderHistoryData.get_tYPELONG ()))) != 0) && ((String.compare dateType ((OrderHistoryData.get_tYPECAESAR ()))) != 0)))) then begin
                 ignore ((!result)#append ("DATETYPE not recognized"))
             end;
             if (((StringValidationUtil.getInstance ())#isEmpty (toDate)) || ((String.length toDate) > mAXLEN)) then begin

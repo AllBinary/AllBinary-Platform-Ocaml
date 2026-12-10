@@ -56,7 +56,7 @@ class addValidationStoreFrontView ((transformInfoInterface_arg : TransformInfoIn
             if ((Obj.repr (newStoreFrontInterface#isValid ())) == (Obj.repr false)) then begin
                 valid := false
             end;
-            if ((StoreFrontFactory.getInstance ((newStoreFrontInterface#getName ()))) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((StoreFrontFactory.getInstance ((newStoreFrontInterface#getName ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
                 valid := false
             end;
             if ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((new AbPath.abPath ((self#getStoreViewsPath ()), (StringUtil.getInstance ())#eMPTY_STRING))))))#isFile ()) then begin
@@ -89,7 +89,7 @@ class addValidationStoreFrontView ((transformInfoInterface_arg : TransformInfoIn
             if ((Obj.repr (newStoreFrontInterface#isValid ())) == (Obj.repr false)) then begin
                 ignore ((!stringBuffer)#append ((newStoreFrontInterface#validationInfo ())))
             end;
-            if ((StoreFrontFactory.getInstance ((newStoreFrontInterface#getName ()))) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((StoreFrontFactory.getInstance ((newStoreFrontInterface#getName ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("Store name already used<br/>"))
             end;
             if ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((new AbPath.abPath ((self#getStoreViewsPath ()), (StringUtil.getInstance ())#eMPTY_STRING))))))#isFile ()) then begin
@@ -135,7 +135,7 @@ class addValidationStoreFrontView ((transformInfoInterface_arg : TransformInfoIn
         ();
         (* super(...) is the inherit clause *) ();
         newStoreFrontInterface <- (Obj.magic (StoreFront.new_storeFront_1_HttpServletRequest ((Obj.magic ((self#getPageContext ())#getRequest ())))));
-        if ((newStoreFrontInterface#getName ()) = (Obj.magic 0)) then begin
+        if ((Obj.repr ((newStoreFrontInterface#getName ()))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (newStoreFrontInterface#setName (((self#getWeblisketSession ())#getStoreName ())))
         end
       end

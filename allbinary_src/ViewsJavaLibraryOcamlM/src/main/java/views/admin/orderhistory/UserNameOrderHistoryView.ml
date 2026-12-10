@@ -153,7 +153,7 @@ class userNameOrderHistoryView ((transformInfoInterface_arg : TransformInfoInter
     method validationInfo () : string =
         try
         begin
-        if (userName = (Obj.magic 0)) then begin
+        if ((Obj.repr (userName)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ("No User Name Specified<br />")))
         end;
         if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr false)) then begin

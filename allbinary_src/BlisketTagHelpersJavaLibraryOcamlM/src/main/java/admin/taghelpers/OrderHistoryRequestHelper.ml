@@ -121,7 +121,7 @@ class orderHistoryRequestHelper ((_hashMap : java_hash_map), pageContext) =
         let newStatus = ref newStatus in
         begin
         (try
-            if (!newStatus = (Obj.magic 0)) then begin
+            if ((Obj.repr (!newStatus)) == (Obj.repr ((Obj.magic 0)))) then begin
                 newStatus := status
             end;
             let success : string ref = ref (("Status successfully set to: " ^ !newStatus)) in ();

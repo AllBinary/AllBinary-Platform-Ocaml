@@ -61,7 +61,7 @@ class userEmailEventHandlerSingletons () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#gET_INSTANCE))
         end;
         let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref (((Obj.magic (userEmailEventHandlerHashMap#get ((Obj.magic userEmailEventNameData)))) :> UserEmailEventHandler.userEmailEventHandler)) in ();
-        if (!userEmailEventHandler == (Obj.magic 0)) then begin
+        if ((Obj.repr (!userEmailEventHandler)) == (Obj.repr ((Obj.magic 0)))) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Creating New Named UserEmailEventHandler", (Obj.magic self), commonStrings#gET_INSTANCE))
             end;

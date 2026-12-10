@@ -133,14 +133,14 @@ let jinit_cssElementView_1 (jself : Obj.t) (node) : unit =
             let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
             self#set_value ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
             let titleValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#tITLE, ((Obj.magic node)#getChildNodes ()))))) in ();
-            if ((Obj.magic !titleValueNode) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !titleValueNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                 self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !titleValueNode))))
             end else begin
                 let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
                 self#set_title ((!stringUtil)#eMPTY_STRING)
             end;
             let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#dESCRIPTION, ((Obj.magic node)#getChildNodes ()))))) in ();
-            if ((Obj.magic !descriptionValueNode) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !descriptionValueNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                 self#set_description ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode))))
             end else begin
                 self#set_description ((StringUtil.getInstance ())#eMPTY_STRING)
@@ -169,14 +169,14 @@ let rec new_cssElementView_1 (node) =
             let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
             self#set_value ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode))));
             let titleValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#tITLE, ((Obj.magic node)#getChildNodes ()))))) in ();
-            if ((Obj.magic !titleValueNode) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !titleValueNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                 self#set_title ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !titleValueNode))))
             end else begin
                 let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
                 self#set_title ((!stringUtil)#eMPTY_STRING)
             end;
             let descriptionValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (self#dESCRIPTION, ((Obj.magic node)#getChildNodes ()))))) in ();
-            if ((Obj.magic !descriptionValueNode) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !descriptionValueNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                 self#set_description ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !descriptionValueNode))))
             end else begin
                 self#set_description ((StringUtil.getInstance ())#eMPTY_STRING)

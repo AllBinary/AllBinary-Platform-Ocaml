@@ -102,7 +102,7 @@ class highScoreNamePersistanceSingleton () =
         begin
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), commonStrings#delete))));
                 ignore ((Obj.magic (!recordStore))#closeRecordStore ())
             end
@@ -129,7 +129,7 @@ class highScoreNamePersistanceSingleton () =
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
             (try
-                if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), commonStrings#lOAD))));
                     ignore ((Obj.magic (!recordStore))#closeRecordStore ())
                 end
@@ -171,7 +171,7 @@ class highScoreNamePersistanceSingleton () =
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
             (try
-                if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Closing RecordStore", (Obj.magic self), commonStrings#sAVE))));
                     ignore ((Obj.magic (!recordStore))#closeRecordStore ())
                 end

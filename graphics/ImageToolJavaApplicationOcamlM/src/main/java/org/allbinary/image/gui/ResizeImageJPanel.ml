@@ -113,7 +113,7 @@ class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
                         generatedBufferedImageArray := Obj.repr (((Obj.magic (!imageUtil))#createBufferedImage3 (((!imageProcessorInput_arg)#getBufferedImageArray ()), !width, !height, true)))
                     end;
                     let araster : Obj.t ref = ref ((Obj.repr ((Obj.magic !generatedBufferedImageArray).(0)#getAlphaRaster ()))) in ();
-                    if ((Obj.magic !araster) == (Obj.magic 0)) then begin
+                    if ((Obj.repr ((Obj.magic !araster))) == (Obj.repr ((Obj.magic 0)))) then begin
                         (print_endline (java_string_of (Obj.repr ("No Alpha Channel In Result"))))
                     end else begin
                         (print_endline (java_string_of (Obj.repr ("Found Alpha Channel In Result"))))
@@ -348,7 +348,7 @@ class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         done;
         ignore ((Obj.magic jComboBox1)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel (!numberStringArray))));
         let araster : Obj.t ref = ref ((Obj.repr ((imageProcessorInput#getBufferedImageArray ()).(0)#getAlphaRaster ()))) in ();
-        if ((Obj.magic !araster) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !araster))) == (Obj.repr ((Obj.magic 0)))) then begin
             (print_endline (java_string_of (Obj.repr ("there is no Alpha channel!!!!!!!!!"))))
         end else begin
             (print_endline (java_string_of (Obj.repr ("Alpha channel found !"))))

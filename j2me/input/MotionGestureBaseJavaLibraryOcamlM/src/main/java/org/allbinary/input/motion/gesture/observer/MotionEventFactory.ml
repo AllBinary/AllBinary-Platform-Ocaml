@@ -17,7 +17,7 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputFactory *)
 (* import org.allbinary.input.motion.gesture.MotionGestureInput *)
 (* import org.allbinary.input.motion.gesture.TouchMotionGestureFactory *)
@@ -44,7 +44,7 @@ class motionEventFactory ((source_arg : Obj.t), (id_arg : int)) =
         try
         begin
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
-        let input : GameInput.gameInput ref = ref ((((!inputFactory)#getInstanceById ((let value = !index in index := !index + 1; value))) :> GameInput.gameInput)) in ();
+        let input : AllBinaryInput.allBinaryInput ref = ref ((((!inputFactory)#getInstanceById ((let value = !index in index := !index + 1; value))) :> AllBinaryInput.allBinaryInput)) in ();
         if ((Obj.repr !input) == (Obj.repr (!inputFactory)#nO_INPUT)) then begin
             raise (Java_return (Obj.repr ((new MotionGestureEvent.motionGestureEvent ((Obj.repr (source)), id, (Obj.magic (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ())))#nO_MOTION))))))
         end else begin

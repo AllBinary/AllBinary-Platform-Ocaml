@@ -95,7 +95,7 @@ class downloadableInventoryItemView ((transformInfoInterface_arg : TransformInfo
     method addDomNodeInterfaces () : unit =
         begin
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        if (downloadableItem != (Obj.magic 0)) then begin
+        if ((Obj.repr (downloadableItem)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!vector)#add ((new DownloadableItemView.downloadableItemView (downloadableItem))))
         end;
         ignore (self#addDomNodeInterface ((new BasicItemView.basicItemView (itemInterface, !vector))))

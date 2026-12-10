@@ -32,7 +32,7 @@ class viewTag () =
         try
         begin
         (try
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ignore (self#setName ("Validation Gateway View"));
                     ignore (self#setObjectFile ("views.admin.payment.gateway.GatewayValidationView"))

@@ -158,11 +158,11 @@ class openGLCapabilities () =
             glVersionString <- ((Obj.magic gl)#glGetString ((Obj.magic (java_call_static "GL10.get_gL_VERSION" (Obj.repr ())))));
             let gL_SHADING_LANGUAGE_VERSION : int ref = ref (0x8b8c) in ();
             glShaderVersionString <- ((Obj.magic gl)#glGetString (!gL_SHADING_LANGUAGE_VERSION));
-            if (glShaderVersionString = (Obj.magic 0)) then begin
+            if ((Obj.repr (glShaderVersionString)) == (Obj.repr ((Obj.magic 0)))) then begin
                 glShaderVersionString <- stringUtil#eMPTY_STRING
             end;
             (try
-                if ((glShaderVersionString <> (Obj.magic 0)) && ((java_string_index_of glShaderVersionString (Obj.repr ('.'))) >= 0)) then begin
+                if (((Obj.repr (glShaderVersionString)) != (Obj.repr ((Obj.magic 0)))) && ((java_string_index_of glShaderVersionString (Obj.repr ('.'))) >= 0)) then begin
                     let startIndex : int ref = ref ((java_string_last_index_of glShaderVersionString (Obj.repr (' ')))) in ();
                     if (!startIndex >= 0) then begin
                         glShaderVersionString <- (String.sub glShaderVersionString ((!startIndex + 1)) (String.length glShaderVersionString - ((!startIndex + 1))))
@@ -186,7 +186,7 @@ class openGLCapabilities () =
             end else begin
                 glExtensionGPUShader4 <- false
             end;
-            if (glRenderer = (Obj.magic 0)) then begin
+            if ((Obj.repr (glRenderer)) == (Obj.repr ((Obj.magic 0)))) then begin
                 glRenderer <- stringUtil#eMPTY_STRING
             end;
             if ((java_string_index_of (String.lowercase_ascii glRenderer) (Obj.repr ("pixelflinger"))) >= 0) then begin
@@ -197,7 +197,7 @@ class openGLCapabilities () =
                 possiblyAccelerated <- true
             end;
             glExtensionDrawTexture <- false;
-            if (glVersionString = (Obj.magic 0)) then begin
+            if ((Obj.repr (glVersionString)) == (Obj.repr ((Obj.magic 0)))) then begin
                 glVersionString <- stringUtil#eMPTY_STRING;
                 glVersion <- vERSION_UNK
             end else if ((java_string_index_of glVersionString (Obj.repr (" 1.0"))) >= 0) then begin
@@ -212,10 +212,10 @@ class openGLCapabilities () =
             end else if (java_instanceof (Obj.repr (Obj.magic gl)) "GL10") then begin
                 glInstanceVersion <- vERSION_1_0
             end;
-            if (glVendor = (Obj.magic 0)) then begin
+            if ((Obj.repr (glVendor)) == (Obj.repr ((Obj.magic 0)))) then begin
                 glVendor <- stringUtil#eMPTY_STRING
             end;
-            if (glExtensions = (Obj.magic 0)) then begin
+            if ((Obj.repr (glExtensions)) == (Obj.repr ((Obj.magic 0)))) then begin
                 glExtensions <- stringUtil#eMPTY_STRING
             end;
             if possiblyAccelerated then begin

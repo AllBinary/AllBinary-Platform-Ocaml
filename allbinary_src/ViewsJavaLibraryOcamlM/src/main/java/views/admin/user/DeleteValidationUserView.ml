@@ -49,7 +49,7 @@ class deleteValidationUserView ((transformInfoInterface_arg : TransformInfoInter
         (try
             if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
                 (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
-                if ((self#user) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
             end else begin
@@ -72,7 +72,7 @@ class deleteValidationUserView ((transformInfoInterface_arg : TransformInfoInter
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
                 (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
-                if ((self#user) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!stringBuffer)#append ("User does not exist.<br />"))
                 end
             end else begin

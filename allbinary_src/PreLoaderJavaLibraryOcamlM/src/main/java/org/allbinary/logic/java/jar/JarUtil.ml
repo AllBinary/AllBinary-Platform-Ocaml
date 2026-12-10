@@ -39,7 +39,7 @@ class jarUtil ((jarURL_arg : java_uri)) =
             let jis : Obj.t ref = ref ((Obj.repr (new JarInputStream.jarInputStream (((Obj.magic (!conn))#getInputStream ()))))) in ();
             (try while true do
                 let entry : Obj.t ref = ref ((Obj.repr ((Obj.magic (!jis))#getNextJarEntry ()))) in ();
-                if ((Obj.magic !entry) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !entry))) != (Obj.repr ((Obj.magic 0)))) then begin
                     if (not ((Obj.magic (!entry))#isDirectory ())) then begin
                         let offset : int ref = ref (0) in ();
                         let i : int ref = ref (0) in ();

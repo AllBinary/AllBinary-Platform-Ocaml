@@ -65,9 +65,9 @@ class inputAutomationModuleConfiguration () =
         let node = Obj.repr node in
         begin
         let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
-        if ((Obj.magic !nodeList) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !nodeList))) != (Obj.repr ((Obj.magic 0)))) then begin
             let classNameNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DynamicObjectData.get_nAME ()), (Obj.magic !nodeList))))) in ();
-            if ((Obj.magic !classNameNode) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !classNameNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                 (self#setClassName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !classNameNode)))));
                 (self#init_j1 ((Obj.magic abeClientInformation)))
             end else begin

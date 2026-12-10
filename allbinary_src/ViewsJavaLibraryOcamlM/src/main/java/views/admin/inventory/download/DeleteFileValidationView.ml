@@ -47,7 +47,7 @@ class deleteFileValidationView ((transformInfoInterface_arg : TransformInfoInter
     method getFormData () : unit =
         begin
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ()) :> java_hash_map)) in ();
-        if (!hashMap == (Obj.magic 0)) then begin
+        if ((Obj.repr (!hashMap)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Request Params Found")))
         end;
         (self#set_id) ((Obj.magic ((!hashMap)#get ((Obj.magic basicItemData)#iD))));
@@ -59,12 +59,12 @@ class deleteFileValidationView ((transformInfoInterface_arg : TransformInfoInter
         try
         begin
         (try
-            if ((id = (Obj.magic 0)) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#id))))) then begin
+            if (((Obj.repr (id)) == (Obj.repr ((Obj.magic 0)))) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#id))))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             let inventoryEntity : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
             (self#set_itemInterface) (Obj.magic (((!inventoryEntity)#getItem ((self#id)))));
-            if ((self#itemInterface) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#itemInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();
@@ -96,10 +96,10 @@ class deleteFileValidationView ((transformInfoInterface_arg : TransformInfoInter
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (((self#id) = (Obj.magic 0)) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#id))))) then begin
+            if (((Obj.repr ((self#id))) == (Obj.repr ((Obj.magic 0)))) || (not ((StringValidationUtil.getInstance ())#isNumber ((self#id))))) then begin
                 ignore ((!stringBuffer)#append ("Id is not valid.<br />"))
             end;
-            if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem ((self#id))) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem ((self#id))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("Item does not exist.<br />"))
             end;
             let downloadItemsEntity : DownloadItemsEntity.downloadItemsEntity ref = ref ((((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ()) :> DownloadItemsEntity.downloadItemsEntity)) in ();

@@ -63,9 +63,9 @@ class inputAutomationRobotBundleActivator () =
         try
         begin
         let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic context)#getServiceReference ("InputAutomationRobotChangeListener")))) in ();
-        if ((Obj.magic !serviceReference) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !serviceReference))) != (Obj.repr ((Obj.magic 0)))) then begin
             let inputAutomationRobotChangeListener : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic context)#getService ((Obj.magic !serviceReference)))))) in ();
-            if ((Obj.magic !inputAutomationRobotChangeListener) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputAutomationRobotChangeListener))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Service For ServiceReference")))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !inputAutomationRobotChangeListener))))
@@ -83,7 +83,7 @@ class inputAutomationRobotBundleActivator () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "addRobots"));
             let inputAutomationRobotChangeListener : Obj.t ref = ref ((Obj.repr (self#getInputAutomationRobotChangeListener ((Obj.magic context))))) in ();
-            if ((Obj.magic !inputAutomationRobotChangeListener) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputAutomationRobotChangeListener))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to (Array.length (self#getInputRobotInterface ())) - 1 do
                     let inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent ref = ref (((InputAutomationRobotUtil.getChangeEvent ((self#getInputRobotInterface ()).(index))) :> InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent)) in ();
                     ignore ((Obj.magic (!inputAutomationRobotChangeListener))#onAdd (!inputAutomationRobotChangeEvent))
@@ -101,7 +101,7 @@ class inputAutomationRobotBundleActivator () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "removeRobots"));
             let inputAutomationRobotChangeListener : Obj.t ref = ref ((Obj.repr (self#getInputAutomationRobotChangeListener ((Obj.magic context))))) in ();
-            if ((Obj.magic !inputAutomationRobotChangeListener) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputAutomationRobotChangeListener))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to (Array.length (self#getInputRobotInterface ())) - 1 do
                     let inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent ref = ref (((InputAutomationRobotUtil.getChangeEvent ((self#getInputRobotInterface ()).(index))) :> InputAutomationRobotChangeEvent.inputAutomationRobotChangeEvent)) in ();
                     ignore ((Obj.magic (!inputAutomationRobotChangeListener))#onRemove (!inputAutomationRobotChangeEvent))

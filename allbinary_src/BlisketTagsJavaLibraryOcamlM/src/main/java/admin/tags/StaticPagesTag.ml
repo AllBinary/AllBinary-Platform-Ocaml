@@ -80,7 +80,7 @@ class staticPagesTag () =
         begin
         (try
             if (self#isEnabled ()) then begin
-                if ((self#getCommand ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     if (((self#getCommand ())#compareTo ((SearchData.get_gENERATESTATICPAGES ()))) == 0) then begin
                         ignore ((self#getPropertiesHashMap ())#put ((TransformInfoData.getInstance ())#tEMPLATEFILENAME, xslFile));
                         let output : string ref = ref ((self#generateStaticPages ())) in ();

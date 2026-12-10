@@ -35,7 +35,7 @@ class validationView ((transformInfoInterface_arg : TransformInfoInterface.trans
         begin
         let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
         (self#set_streetAddressList) (Obj.magic (((!billingAddressesEntity)#get_j0 ())));
-        if ((self#streetAddressList) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#streetAddressList))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         let size : int ref = ref (((self#streetAddressList)#size ())) in ();

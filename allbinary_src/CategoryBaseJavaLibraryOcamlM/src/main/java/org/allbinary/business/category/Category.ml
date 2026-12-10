@@ -205,7 +205,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
     method isLeaf () : bool =
         try
         begin
-        if (childCategoryVector == (Obj.magic 0)) then begin
+        if ((Obj.repr (childCategoryVector)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Category Error")))
         end;
         if ((childCategoryVector#size ()) = 0) then begin

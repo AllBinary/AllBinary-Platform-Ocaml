@@ -136,7 +136,7 @@ class installerInfo () =
         if (not !hasRead) then begin
             hasRead := true;
             (self#read ());
-            if ((!userName == (Obj.magic 0)) || (!password == (Obj.magic 0))) then begin
+            if (((Obj.repr (!userName)) == (Obj.repr ((Obj.magic 0)))) || ((Obj.repr (!password)) == (Obj.repr ((Obj.magic 0))))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "updateIfNeeded"))
                 end
@@ -163,7 +163,7 @@ class installerInfo () =
         try
         begin
         (self#updateIfNeeded ());
-        if ((((!userName <> (Obj.magic 0)) && ((String.compare !userName (userName_arg)) == 0)) && (!password <> (Obj.magic 0))) && ((String.compare !password (password_arg)) == 0)) then begin
+        if (((((Obj.repr (!userName)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare !userName (userName_arg)) == 0)) && ((Obj.repr (!password)) != (Obj.repr ((Obj.magic 0))))) && ((String.compare !password (password_arg)) == 0)) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false

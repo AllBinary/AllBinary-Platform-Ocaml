@@ -173,7 +173,7 @@ class waypointRTSFormInput ((groupInterface : Group.group array), (isPrimaryWayp
         try
         begin
         ignore ((self#logUtil)#putF (("Layer: " ^ java_string_of (Obj.repr ((Obj.magic layerInterface)))), (Obj.magic self), "attemptBuild"));
-        if ((Obj.magic layerInterface) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic layerInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((self#logUtil)#put ("Layer was null", (Obj.magic self), "attemptBuild", (Allbinary_java_exception.java_exception "Exception" (Obj.repr (())))));
             raise (Java_return (Obj.repr (false)))
         end;

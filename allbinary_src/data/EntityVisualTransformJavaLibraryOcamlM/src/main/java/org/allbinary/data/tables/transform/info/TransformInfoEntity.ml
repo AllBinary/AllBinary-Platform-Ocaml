@@ -103,14 +103,14 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!keysAndValues)#put ((!transformInfoData)#nAME, name));
         let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
-        if (!hashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             let anyType : Obj.t ref = ref ((Obj.repr ((!hashMap)#get ((!transformInfoData)#oBJECTCONFIG)))) in ();
-            if (!anyType != (Obj.magic 0)) then begin
+            if ((Obj.repr (!anyType)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let string : string ref = ref ((Obj.magic !anyType)) in ();
                 ignore ((!hashMap)#put ((!transformInfoData)#oBJECTCONFIG, (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!string))))))))))
             end;
             let objectData : Obj.t ref = ref ((Obj.repr ((!hashMap)#get ((!transformInfoData)#dATA)))) in ();
-            if (!objectData != (Obj.magic 0)) then begin
+            if ((Obj.repr (!objectData)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let string : string ref = ref ((Obj.magic !objectData)) in ();
                 ignore ((!hashMap)#put ((!transformInfoData)#dATA, (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!string))))))))))
             end;

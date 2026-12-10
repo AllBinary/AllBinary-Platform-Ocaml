@@ -56,7 +56,7 @@ class multipartRequestParams () =
         (try
             let specialRequest : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             let multipartRequestList : Obj.t ref = ref ((Obj.repr ((AbFileUploadFactory.getInstance ())#getFileItemStreamList ((Obj.magic request))))) in ();
-            if ((Obj.magic !multipartRequestList) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !multipartRequestList))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF (("FileItem List Size: " ^ java_string_of (Obj.repr (((Obj.magic (!multipartRequestList))#size ())))), (Obj.magic self), "processMultipartRequest()"))
                 end;

@@ -82,7 +82,7 @@ class popupMenuInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArray
             let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((Obj.magic 0) :> GameKeyEvent.gameKeyEvent)) in ();
             (try for index = 0 to !size - 1 do
                 gameKeyEvent := (Obj.magic (!list)#objectArray.(index));
-                if (!gameKeyEvent != (Obj.magic 0)) then begin
+                if ((Obj.repr (!gameKeyEvent)) != (Obj.repr ((Obj.magic 0)))) then begin
                     key := ((!gameKeyEvent)#getKey ());
                     if ((self#processInput (!key)) = 1) then begin
                         raise Java_break
@@ -119,7 +119,7 @@ class popupMenuInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArray
         let motionGestureEvent = Obj.repr motionGestureEvent in
         try
         begin
-        if ((Obj.magic motionGestureEvent) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic motionGestureEvent))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((self#logUtil)#putF ("Exception: Bug", (Obj.magic self), (self#gameInputStrings)#pROCESS_MOTION_INPUT));
             raise (Java_return (Obj.repr (())))
         end;

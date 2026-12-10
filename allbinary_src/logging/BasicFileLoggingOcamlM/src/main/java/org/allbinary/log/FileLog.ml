@@ -177,13 +177,13 @@ and put_j4 : 'any2. string * 'any2 * string * exn -> string = fun ((specialMessa
                 end
             end;
             let className : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))) in ();
-            if (!functionName = (Obj.magic 0)) then begin
+            if ((Obj.repr (!functionName)) == (Obj.repr ((Obj.magic 0)))) then begin
                 functionName := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
             end;
-            if (!specialMessage = (Obj.magic 0)) then begin
+            if ((Obj.repr (!specialMessage)) == (Obj.repr ((Obj.magic 0)))) then begin
                 specialMessage := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
             end;
-            if ((java_get_class (Obj.repr anyType)) <> (Obj.magic 0)) then begin
+            if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
                 className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, !functionName, !specialMessage, exception_))) in ();
@@ -216,13 +216,13 @@ and put_j4_String_Object_String_Throwable : 'any2. string * 'any2 * string * exn
                 end
             end;
             let className : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))) in ();
-            if (!functionName = (Obj.magic 0)) then begin
+            if ((Obj.repr (!functionName)) == (Obj.repr ((Obj.magic 0)))) then begin
                 functionName := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
             end;
-            if (!specialMessage = (Obj.magic 0)) then begin
+            if ((Obj.repr (!specialMessage)) == (Obj.repr ((Obj.magic 0)))) then begin
                 specialMessage := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
             end;
-            if ((java_get_class (Obj.repr anyType)) <> (Obj.magic 0)) then begin
+            if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
                 className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, !functionName, !specialMessage, exception_))) in ();
@@ -259,10 +259,10 @@ and put_j4_String_String_String_Exception ((specialMessage : string), (className
                     raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Couldn't Create a Backup file")))))))
                 end
             end;
-            if (!functionName = (Obj.magic 0)) then begin
+            if ((Obj.repr (!functionName)) == (Obj.repr ((Obj.magic 0)))) then begin
                 functionName := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
             end;
-            if (!specialMessage = (Obj.magic 0)) then begin
+            if ((Obj.repr (!specialMessage)) == (Obj.repr ((Obj.magic 0)))) then begin
                 specialMessage := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (className, !functionName, !specialMessage, exception_))) in ();

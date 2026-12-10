@@ -38,9 +38,9 @@ class inGameFeatures () =
         let orientationData : OrientationData.orientationData ref = ref (((OrientationData.getInstance ()) :> OrientationData.orientationData)) in ();
         let exclusiveOrientationSensorVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic (((GameFeatureChoiceGroups.getExclusiveInstance ())#get ())#get ((Obj.magic (!orientationData)#oRIENTATION_SENSOR_INPUT)))) :> BasicArrayList.basicArrayList)) in ();
         let inGameFeatureChoiceGroups : InGameFeatureChoiceGroups.inGameFeatureChoiceGroups ref = ref (((InGameFeatureChoiceGroups.getExclusiveInstance ()) :> InGameFeatureChoiceGroups.inGameFeatureChoiceGroups)) in ();
-        if (!exclusiveOrientationSensorVector != (Obj.magic 0)) then begin
+        if ((Obj.repr (!exclusiveOrientationSensorVector)) != (Obj.repr ((Obj.magic 0)))) then begin
             let inGameExclusiveOrientationSensorVectorCanBeNull : Obj.t ref = ref ((Obj.repr (((!inGameFeatureChoiceGroups)#get ())#get ((Obj.magic (!orientationData)#oRIENTATION_SENSOR_INPUT))))) in ();
-            if (!inGameExclusiveOrientationSensorVectorCanBeNull == (Obj.magic 0)) then begin
+            if ((Obj.repr (!inGameExclusiveOrientationSensorVectorCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
                 (self#addToInGameMenu ())
             end else begin
                 let inGameExclusiveOrientationSensorVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic !inGameExclusiveOrientationSensorVectorCanBeNull) :> BasicArrayList.basicArrayList)) in ();
@@ -80,7 +80,7 @@ class inGameFeatures () =
             raise (Java_return (Obj.repr (true)))
         end;
         let exclusiveOrientationSensorVector : BasicArrayList.basicArrayList ref = ref (((Obj.magic (((GameFeatureChoiceGroups.getExclusiveInstance ())#get ())#get ((Obj.magic (OrientationData.getInstance ())#oRIENTATION_SENSOR_INPUT)))) :> BasicArrayList.basicArrayList)) in ();
-        if (!exclusiveOrientationSensorVector != (Obj.magic 0)) then begin
+        if ((Obj.repr (!exclusiveOrientationSensorVector)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false

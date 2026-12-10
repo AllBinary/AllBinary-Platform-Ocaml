@@ -104,7 +104,7 @@ class rTSLayerSelectedLogHelper () =
         ignore ((!stringBuffer)#append ((Obj.magic movementAngle)#name));
         ignore ((!stringBuffer)#append (commonSeps#fORWARD_SLASH));
         ignore ((!stringBuffer)#appendshort ((java_to_int (Obj.repr (((Obj.magic movementAngle)#getValue ()))))));
-        if ((Obj.magic angleInfo) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic angleInfo))) != (Obj.repr ((Obj.magic 0)))) then begin
             let angleIncrement : int ref = ref ((((Obj.magic angleInfo)#getAngleIncrementInfo ())#getAngleIncrement ())) in ();
             ignore ((!stringBuffer)#append (" angleIncrement: "));
             ignore ((!stringBuffer)#appendshort (!angleIncrement))

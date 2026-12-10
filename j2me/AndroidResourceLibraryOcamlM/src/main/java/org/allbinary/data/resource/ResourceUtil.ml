@@ -139,7 +139,7 @@ class resourceUtil () =
         let id : int ref = ref ((!integer)) in ();
         let resources_arg : Obj.t ref = ref ((Obj.repr ((Obj.magic resources)))) in ();
         let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!resources_arg))#openRawResource (!id)))) in ();
-        if ((Obj.magic !inputStream) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !inputStream))) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;
         (Obj.magic ((Obj.magic !inputStream)))

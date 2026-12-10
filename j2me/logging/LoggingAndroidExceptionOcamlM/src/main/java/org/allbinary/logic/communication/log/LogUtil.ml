@@ -44,7 +44,7 @@ class logUtil () =
         let anyType : Obj.t ref = ref ((Obj.repr ((Obj.magic log)#getObject ()))) in ();
         let functionName : string ref = ref (((Obj.magic log)#getFunctionName ())) in ();
         let exception_ : Obj.t ref = ref ((Obj.repr ((Obj.magic log)#getThrowable ()))) in ();
-        if ((Obj.magic log) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic log))) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#put (!specialMessage, !anyType, !functionName, !exception_))
         end
         end [@@warning "-20"]

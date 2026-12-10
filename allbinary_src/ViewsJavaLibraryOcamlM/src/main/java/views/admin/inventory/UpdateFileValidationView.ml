@@ -59,7 +59,7 @@ class updateFileValidationView ((transformInfoInterface_arg : TransformInfoInter
         begin
         (try
             let command : string ref = ref ((Obj.magic ((self#getRequestHashMap ())#get ((GLOBALS2.get_aDMINCOMMAND ()))))) in ();
-            if ((!command = (Obj.magic 0)) || ((String.compare (!command) (uPDATEPRODUCT)) != 0)) then begin
+            if (((Obj.repr (!command)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare (!command) (uPDATEPRODUCT)) != 0)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF (("Invalid AdminCommand=" ^ !command), (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -85,7 +85,7 @@ class updateFileValidationView ((transformInfoInterface_arg : TransformInfoInter
                 raise (Java_return (Obj.repr (false)))
             end;
             let inventoryEntity : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
-            if (((!inventoryEntity)#getItem (((self#itemInterface)#getId ()))) == (Obj.magic 0)) then begin
+            if ((Obj.repr (((!inventoryEntity)#getItem (((self#itemInterface)#getId ()))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             let anyType : Obj.t ref = ref ((Obj.repr ((self#getRequestHashMap ())#get ((Obj.magic basicItemData)#iMAGE)))) in ();
@@ -126,7 +126,7 @@ class updateFileValidationView ((transformInfoInterface_arg : TransformInfoInter
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let command : string ref = ref ((Obj.magic ((self#getRequestHashMap ())#get ((GLOBALS2.get_aDMINCOMMAND ()))))) in ();
-        if ((!command = (Obj.magic 0)) || ((String.compare (!command) (uPDATEPRODUCT)) != 0)) then begin
+        if (((Obj.repr (!command)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare (!command) (uPDATEPRODUCT)) != 0)) then begin
             raise (Java_return (Obj.repr ((CommonSeps.getInstance ())#sPACE)))
         end;
         ignore ((!stringBuffer)#append (((new BasicItemValidation.basicItemValidation ((self#itemInterface)))#validationInfo ())));
@@ -136,7 +136,7 @@ class updateFileValidationView ((transformInfoInterface_arg : TransformInfoInter
             ignore ((Obj.magic logUtil)#putF (("Category: " ^ !fullCategory), (Obj.magic self), "validationInfo()"))
         end;
         (try
-            if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (((self#itemInterface)#getId ()))) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (((self#itemInterface)#getId ()))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("Item does not exist.<br>"))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

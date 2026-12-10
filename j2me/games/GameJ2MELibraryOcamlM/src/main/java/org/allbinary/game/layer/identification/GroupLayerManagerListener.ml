@@ -187,7 +187,7 @@ class groupLayerManagerListener () =
         for index = 0 to !size - 1 do
             id := (java_to_int (Obj.repr ((!groupInterfaceArray.(index)#getGroupId ()))));
             groupList := (Obj.magic list#objectArray.(!id));
-            if (!groupList == (Obj.magic 0)) then begin
+            if ((Obj.repr (!groupList)) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("id: "))#appendint (!id)))), (Obj.magic self), "onCreateLayerManagerEvent"))
             end;
             if (not ((!groupList)#contains (!layerInterface))) then begin

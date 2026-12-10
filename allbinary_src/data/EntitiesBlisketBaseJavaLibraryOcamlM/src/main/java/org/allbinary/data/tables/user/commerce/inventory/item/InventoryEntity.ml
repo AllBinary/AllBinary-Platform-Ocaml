@@ -93,7 +93,7 @@ class inventoryEntity () =
         let size : int ref = ref (((!itemHashMapVector)#size ())) in ();
         for i = 0 to !size - 1 do
             let itemHashMap : java_hash_map ref = ref (((Obj.magic ((!itemHashMapVector)#get (i))) :> java_hash_map)) in ();
-            if (!itemHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!itemHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let category : string ref = ref ((Obj.magic ((!itemHashMap)#get (basicItemData#cATEGORY)))) in ();
                 if ((not ((StringValidationUtil.getInstance ())#isEmpty (!category))) && (String.starts_with ~prefix:(((Obj.magic storeFrontInterface)#getCategoryPath ())) (!category))) then begin
                     ignore ((!itemVector)#add ((BasicItem.new_basicItem_1 (!itemHashMap))))
@@ -110,7 +110,7 @@ class inventoryEntity () =
         let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!keysAndValues)#put (basicItemData#iD, id));
         let itemHashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
-        if (!itemHashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (!itemHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((BasicItem.new_basicItem_1 (!itemHashMap)))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.magic 0))))

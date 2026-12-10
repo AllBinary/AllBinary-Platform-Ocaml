@@ -56,7 +56,7 @@ class pathFindingNode ((parent_arg : Obj.t), (geographicMapCellPosition_arg : Ge
         ignore ((!stringBuffer)#append (" Path: "));
         ignore ((!stringBuffer)#append ((java_string_of (Obj.repr geographicMapCellPosition))));
         let pathFindingNode : Obj.t ref = ref ((Obj.repr (self#getParentP ()))) in ();
-        while ((Obj.magic !pathFindingNode) != (Obj.magic 0)) do
+        while ((Obj.repr ((Obj.magic !pathFindingNode))) != (Obj.repr ((Obj.magic 0)))) do
             ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic (!pathFindingNode))#geographicMapCellPosition))));
             ignore ((!stringBuffer)#append ((CommonSeps.getInstance ())#sPACE));
             pathFindingNode := Obj.repr (((Obj.magic (!pathFindingNode))#getParentP ()))

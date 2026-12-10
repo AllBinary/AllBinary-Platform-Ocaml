@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 let convertNull ((value : string)) : string =
         let value = ref value in
         begin
-        if (!value = (Obj.magic 0)) then begin
+        if ((Obj.repr (!value)) == (Obj.repr ((Obj.magic 0)))) then begin
             value := (StringUtil.getInstance ())#nULL_STRING
         end;
         !value

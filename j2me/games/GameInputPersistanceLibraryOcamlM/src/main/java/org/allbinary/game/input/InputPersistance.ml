@@ -56,7 +56,7 @@ class inputPersistance ((name : string)) =
         begin
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((self#persistanceStrings)#cLOSING_RECORDSTORE, (Obj.magic self), (self#persistanceStrings)#lOAD_ALL))));
                 ignore ((Obj.magic (!recordStore))#closeRecordStore ())
             end
@@ -65,8 +65,8 @@ class inputPersistance ((name : string)) =
             let recordEnum : Obj.t ref = ref ((Obj.repr ((Obj.magic (!recordStore))#enumerateRecords ((NullRecordFilter.get_nULL_RECORD_FILTER ()), (NullRecordComparator.get_nULL_RECORD_COMPARATOR ()), true)))) in ();
             let gameActionInputId : int ref = ref (0) in ();
             let inputId : int ref = ref (0) in ();
-            let gameActionInput : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
-            let input : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
+            let gameActionInput : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
+            let input : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
             let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let gameKeyFactory : GameKeyMappingFactory.gameKeyMappingFactory ref = ref (((GameKeyMappingFactory.getInstance ()) :> GameKeyMappingFactory.gameKeyMappingFactory)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -81,7 +81,7 @@ class inputPersistance ((name : string)) =
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((!stringBuffer)#append ((self#persistanceStrings)#lOADING_ID))#appendint (!id)))), (Obj.magic self), (self#persistanceStrings)#lOAD_ALL));
                 recordAsBytes := ((Obj.magic tsUtil)#getRecord ((Obj.magic !recordStore), !id));
-                if (!recordAsBytes != (Obj.magic 0)) then begin
+                if ((Obj.repr (!recordAsBytes)) != (Obj.repr ((Obj.magic 0)))) then begin
                     byteArrayInputStream := (new java_byte_array_input_stream (!recordAsBytes));
                     inputStream := (Obj.obj (java_new "DataInputStream" (Obj.repr (!byteArrayInputStream))));
                     hashtable := Obj.repr (((Obj.magic (!stdUtil))#createHashtable ()));
@@ -95,7 +95,7 @@ class inputPersistance ((name : string)) =
                         inputId := !value;
                         gameActionInput := ((!gameKeyFactory)#getGameKey ((java_int32 (!gameActionInputId))));
                         input := ((!inputFactory)#getInstanceById ((java_int32 (!inputId))));
-                        if (((Obj.repr !input) == (Obj.repr (!inputFactory)#nO_INPUT)) || (!gameActionInput == (Obj.magic 0))) then begin
+                        if (((Obj.repr !input) == (Obj.repr (!inputFactory)#nO_INPUT)) || ((Obj.repr (!gameActionInput)) == (Obj.repr ((Obj.magic 0))))) then begin
                             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                             if ((Obj.repr !input) == (Obj.repr (!inputFactory)#nO_INPUT)) then begin
                                 ignore ((!stringBuffer)#append ((self#persistanceStrings)#eRROR_LOADING_ID));
@@ -104,7 +104,7 @@ class inputPersistance ((name : string)) =
                                 ignore ((!stringBuffer)#appendlong (!gameActionInputId));
                                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), (self#persistanceStrings)#lOAD_ALL))))
                             end;
-                            if (!gameActionInput == (Obj.magic 0)) then begin
+                            if ((Obj.repr (!gameActionInput)) == (Obj.repr ((Obj.magic 0)))) then begin
                                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                                 ignore ((!stringBuffer)#append ((self#persistanceStrings)#eRROR_LOADING));
                                 ignore ((!stringBuffer)#appendlong (!gameActionInputId));
@@ -135,7 +135,7 @@ class inputPersistance ((name : string)) =
         begin
         let recordStore : Obj.t ref = ref ((Obj.repr (NullRecordStore.get_nULL_RECORD_STORE ()))) in ();
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !recordStore) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !recordStore))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((self#persistanceStrings)#cLOSING_RECORDSTORE, (Obj.magic self), (self#commonStrings)#sAVE))));
                 ignore ((Obj.magic (!recordStore))#closeRecordStore ())
             end
@@ -145,9 +145,9 @@ class inputPersistance ((name : string)) =
             recordStore := Obj.repr ((Obj.magic (java_call_static "RecordStore.openRecordStore" (Obj.repr ((self#getRecordId ((Obj.magic abeClientInformation))), true)))));
             let byteArrayOutputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             let outputStream : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!byteArrayOutputStream)))) :> java_data_output_stream)) in ();
-            let gameActionInput : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
+            let gameActionInput : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
             let list : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
-            let input : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
+            let input : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
             let savedGameBytes : int array ref = ref ((Obj.magic 0)) in ();
             let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
             let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();

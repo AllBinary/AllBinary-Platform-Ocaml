@@ -52,7 +52,7 @@ class pCComponentFactory () =
         try
         begin
         (try
-            if (component <> (Obj.magic 0)) then begin
+            if ((Obj.repr (component)) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((String.compare component ((java_string_of (Obj.repr componentFactory#eTHERNET)))) == 0) then begin
                     raise (Java_return (Obj.repr ((Obj.magic (new Ethernet.ethernet (componentData))))))
                 end else if ((String.compare component ((java_string_of (Obj.repr componentFactory#bRIDGE)))) == 0) then begin

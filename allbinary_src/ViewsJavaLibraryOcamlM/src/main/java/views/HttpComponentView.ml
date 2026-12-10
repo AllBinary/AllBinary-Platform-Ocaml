@@ -105,9 +105,9 @@ class httpComponentView ((transformInfoInterface_arg : TransformInfoInterface.tr
         begin
         let document : Obj.t ref = ref ((Obj.repr ((self#getTransformInfoInterface ())#getDataDocument ()))) in ();
         let node : Obj.t ref = ref ((Obj.repr (DomNodeHelper.getFirstChildElement ((Obj.magic !document))))) in ();
-        if ((Obj.magic !node) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !node))) != (Obj.repr ((Obj.magic 0)))) then begin
             let dataNode : Obj.t ref = ref ((Obj.repr (((self#getTransformDocumentInterface ())#getDoc ())#importNode ((Obj.magic !node), true)))) in ();
-            if ((Obj.magic !dataNode) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !dataNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (((self#getTransformDocumentInterface ())#getBaseNode ())#appendChild ((Obj.magic !dataNode)))
             end
         end;

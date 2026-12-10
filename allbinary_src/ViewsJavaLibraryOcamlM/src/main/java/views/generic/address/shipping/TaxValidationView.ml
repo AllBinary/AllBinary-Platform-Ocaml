@@ -39,7 +39,7 @@ class taxValidationView ((transformInfoInterface_arg : TransformInfoInterface.tr
         begin
         let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
         let streetAddressList : BasicArrayList.basicArrayList ref = ref ((((!billingAddressesEntity)#get_j0 ()) :> BasicArrayList.basicArrayList)) in ();
-        if (!streetAddressList == (Obj.magic 0)) then begin
+        if ((Obj.repr (!streetAddressList)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         let size : int ref = ref (((!streetAddressList)#size ())) in ();

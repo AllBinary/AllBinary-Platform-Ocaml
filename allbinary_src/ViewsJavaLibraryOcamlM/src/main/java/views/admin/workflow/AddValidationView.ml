@@ -59,7 +59,7 @@ class addValidationView ((transformInfoInterface_arg : TransformInfoInterface.tr
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (((self#workFlowInterface)#getName ()), ((self#getTransformInfoInterface ())#getStoreName ()))) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (((self#workFlowInterface)#getName ()), ((self#getTransformInfoInterface ())#getStoreName ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Workflow already exist", (Obj.magic self), "validationInfo()"))
                 end;

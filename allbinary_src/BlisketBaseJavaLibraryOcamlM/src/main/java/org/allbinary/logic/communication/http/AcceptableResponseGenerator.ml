@@ -47,7 +47,7 @@ class acceptableResponseGenerator () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Request Type: " ^ !acceptable), (Obj.magic self), (!commonStrings)#gET))
             end;
-            if (!acceptable <> (Obj.magic 0)) then begin
+            if ((Obj.repr (!acceptable)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let size : int ref = ref (((!acceptableResponseUtil)#size ())) in ();
                 for index = 0 to !size - 1 do
                     if ((String.compare (!acceptable) (((!acceptableResponseUtil)#get (index)))) == 0) then begin

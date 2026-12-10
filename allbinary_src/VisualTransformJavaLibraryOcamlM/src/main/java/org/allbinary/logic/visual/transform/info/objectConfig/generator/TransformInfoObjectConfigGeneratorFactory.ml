@@ -46,7 +46,7 @@ class transformInfoObjectConfigGeneratorFactory () =
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF (("Generating Instance for type: " ^ !type_), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;
-        if (((!type_ = (Obj.magic 0)) || ((String.compare (!type_) ((InputOutputTypeData.getInstance ())#rESPONSE)) == 0)) || ((Obj.magic transformInfoInterface)#isChild ())) then begin
+        if ((((Obj.repr (!type_)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare (!type_) ((InputOutputTypeData.getInstance ())#rESPONSE)) == 0)) || ((Obj.magic transformInfoInterface)#isChild ())) then begin
             raise (Java_return (Obj.repr ((new BasicGenerator.basicGenerator ()))))
         end else if ((String.compare (!type_) ((InputOutputTypeData.getInstance ())#fILE)) == 0) then begin
             raise (Java_return (Obj.repr ((new StoreFileGenerator.storeFileGenerator ((Obj.magic transformInfoInterface))))))

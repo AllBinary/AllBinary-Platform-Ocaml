@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 let viewAll_j2_Class_String ((myClass : string), (lineBreak : string)) : string =
         try
         begin
-        if (myClass != (Obj.magic 0)) then begin
+        if ((Obj.repr (myClass)) != (Obj.repr ((Obj.magic 0)))) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let classes : string array ref = ref ((myClass#getClasses ())) in ();
             ignore ((!stringBuffer)#append (lineBreak));
@@ -73,7 +73,7 @@ let rec viewAll : 'any1. 'any1 * string -> string = fun (anyType, (lineBreak : s
         let anyType = Obj.repr anyType in
         try
         begin
-        if (anyType != (Obj.magic 0)) then begin
+        if ((Obj.repr (anyType)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((viewAll ((java_get_class (Obj.repr anyType)), lineBreak)))))
         end else begin
             raise (Java_return (Obj.repr ("Object Null")))
@@ -84,7 +84,7 @@ and viewAll_j2_Object_String : 'any1. 'any1 * string -> string = fun (anyType, (
         let anyType = Obj.repr anyType in
         try
         begin
-        if (anyType != (Obj.magic 0)) then begin
+        if ((Obj.repr (anyType)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((viewAll ((java_get_class (Obj.repr anyType)), lineBreak)))))
         end else begin
             raise (Java_return (Obj.repr ("Object Null")))

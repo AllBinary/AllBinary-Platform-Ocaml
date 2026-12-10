@@ -60,7 +60,7 @@ class storeFrontHelper ((hashMap : java_hash_map), _pageContext) =
         currentHomeLocation <- "";
         ();
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
-        if (!storeName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName));
             currentLocation <- ((Replace.new_replace_2_String_String (Obj.magic ((CommonSeps.getInstance ())#sPACE, "%20")))#all (((storeFrontInterface#getCurrentHostName ()) + (storeFrontInterface#getCurrentHostNamePath ()))));
             currentHomeLocation <- ((Replace.new_replace_2_String_String (Obj.magic ((CommonSeps.getInstance ())#sPACE, "%20")))#all (((storeFrontInterface#getCurrentHomeHostName ()) + (storeFrontInterface#getCurrentHomeHostNamePath ()))))

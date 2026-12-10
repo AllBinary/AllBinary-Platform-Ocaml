@@ -91,7 +91,7 @@ class simpleFileUtil () =
         try
         begin
         let stringList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        if ((Obj.magic inputStream) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic inputStream))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (!stringList)))
         end;
         let byteArray : int array ref = ref (nullUtil#nULL_BYTE_ARRAY) in ();
@@ -103,7 +103,7 @@ class simpleFileUtil () =
             ignore (streamUtil#close ((Obj.magic inputStream)));
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#aDD, e))
         end);
-        if (!byteArray == (Obj.magic 0)) then begin
+        if ((Obj.repr (!byteArray)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (!stringList)))
         end;
         let size : int ref = ref ((Array.length (!byteArray))) in ();

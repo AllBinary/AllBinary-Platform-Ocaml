@@ -45,7 +45,7 @@ class inventoryTag () =
         begin
         (try
             if (self#isEnabled ()) then begin
-                if ((self#getCommand ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     if ((((((self#getCommand ())#compareTo ((GLOBALS2.get_bACKUP ()))) != 0) && (((self#getCommand ())#compareTo ((GLOBALS2.get_rESTORE ()))) != 0)) && (((self#getCommand ())#compareTo ((self#commonStrings)#cREATE)) != 0)) && (((self#getCommand ())#compareTo ((self#commonStrings)#dROP)) != 0)) then begin
                         let parentTag : Obj.t ref = ref ((Obj.repr (self#getParent ()))) in ();
                         ignore ((ParentInventoryTagHelper.getInstance ())#isValid ((Obj.magic self), (Obj.magic !parentTag)));

@@ -56,7 +56,7 @@ class logUtil () =
         let log = Obj.repr log in
         try
         begin
-        if ((Obj.magic log) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic log))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (())))
         end;
         let specialMessage : string ref = ref (((Obj.magic log)#getSpecialMessage ())) in ();
@@ -85,7 +85,7 @@ class logUtil () =
         let exception_ = Obj.repr exception_ in
         try
         begin
-        if (exception_ != (Obj.magic 0)) then begin
+        if ((Obj.repr (exception_)) != (Obj.repr ((Obj.magic 0)))) then begin
             if (((java_get_class (Obj.repr exception_))#compareTo ("XmlRpcException")) == 0) then begin
                 raise (Java_return (Obj.repr (())))
             end;
@@ -95,13 +95,13 @@ class logUtil () =
             if (isFirstException || (timeDelayHelper#isTimeTNT ())) then begin
                 let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
                 isFirstException <- false;
-                if ((anyType != (Obj.magic 0)) && ((java_get_class (Obj.repr anyType)) <> (Obj.magic 0))) then begin
+                if (((Obj.repr (anyType)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0))))) then begin
                     className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
                 end;
                 let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();
                 (try
                     (print_endline (java_string_of (Obj.repr ("Eeeek"))));
-                    if (abeClientInformation == (Obj.magic 0)) then begin
+                    if ((Obj.repr (abeClientInformation)) == (Obj.repr ((Obj.magic 0)))) then begin
                         raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
                     end;
                     let hashtable : Obj.t ref = ref ((Obj.repr (abeClientInformation#toHashtable ()))) in ();

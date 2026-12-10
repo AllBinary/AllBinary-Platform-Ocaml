@@ -60,7 +60,7 @@ class licenseClientAndServerTest ((options : string array)) =
                     let abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface ref = ref (((AbeClientInformationInterfaceFactory.getInstance ()) :> AbeClientInformationInterface.abeClientInformationInterface)) in ();
                     let xmlRpcAbeLicenseClient : XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient ref = ref (((new XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient (!abeClientInformation)) :> XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient)) in ();
                     let abeLicenseInterface : AbeLicenseInterface.abeLicenseInterface ref = ref (((Obj.magic ((!xmlRpcAbeLicenseClient)#get ((Obj.magic 0)))) :> AbeLicenseInterface.abeLicenseInterface)) in ();
-                    if (!abeLicenseInterface != (Obj.magic 0)) then begin
+                    if ((Obj.repr (!abeLicenseInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                         ignore ((!stringBuffer)#append (!pROCESSING));
                         ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!abeLicenseInterface)))))
                     end;

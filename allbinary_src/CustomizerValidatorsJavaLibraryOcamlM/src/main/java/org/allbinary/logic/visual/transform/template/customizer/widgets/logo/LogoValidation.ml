@@ -64,7 +64,7 @@ class logoValidation () =
         begin
         logoFileItem <- Obj.repr ((Obj.magic (hashMap#get ((LogoData.getInstance ())#iMAGE))));
         logoAbPath <- (new AbPath.abPath ((Obj.magic (hashMap#get ((LogoData.getInstance ())#iMAGEPATH))), (StringUtil.getInstance ())#eMPTY_STRING));
-        if ((Obj.magic logoFileItem) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic logoFileItem))) != (Obj.repr ((Obj.magic 0)))) then begin
             logoFile <- ((HttpRequestUtil.getInstance ())#generateFileName (((Obj.magic logoFileItem)#getName ())))
         end;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
@@ -100,7 +100,7 @@ class logoValidation () =
                 raise (Java_return (Obj.repr (false)))
             end;
             if isFile then begin
-                if ((Obj.magic logoFileItem) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic logoFileItem))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end;
                 if ((((Obj.magic logoFileItem)#getSize ()) > (!fileData)#mAXIMAGEFILESIZE) || (((Obj.magic logoFileItem)#getSize ()) < (!fileData)#mINIMAGEFILESIZE)) then begin
@@ -156,7 +156,7 @@ class logoValidation () =
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((LogoData.getInstance ())#iMAGE, (!stringUtil)#eMPTY_STRING));
-        if (logoFile <> (Obj.magic 0)) then begin
+        if ((Obj.repr (logoFile)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!hashMap)#put ((LogoData.getInstance ())#iMAGEPATH, (java_string_of (Obj.repr logoAbPath))));
             ignore ((!hashMap)#put ((LogoData.getInstance ())#iMAGEFILENAME, logoFile))
         end else begin

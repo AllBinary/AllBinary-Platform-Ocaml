@@ -51,7 +51,7 @@ class usersView ((transformInfoInterface_arg : TransformInfoInterface.transformI
             let size : int ref = ref ((userVector#size ())) in ();
             for index = 0 to !size - 1 do
                 let userInterface : User.user ref = ref (((Obj.magic (userVector#get (index))) :> User.user)) in ();
-                if (!userInterface != (Obj.magic 0)) then begin
+                if ((Obj.repr (!userInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                     let node : Obj.t ref = ref ((Obj.repr ((new UserDomNode.userDomNode ((!userInterface : User.user :> TableMappingInterface.tableMappingInterface)))#toXmlNode ((Obj.magic document))))) in ();
                     ignore ((Obj.magic (!usersNode))#appendChild ((Obj.magic !node)))
                 end else begin

@@ -68,7 +68,7 @@ class smallLongFactory () =
 
     method init () : unit =
         begin
-        if (iNTEGER_ARRAY.(0) == (Obj.magic 0)) then begin
+        if ((Obj.repr (iNTEGER_ARRAY.(0))) == (Obj.repr ((Obj.magic 0)))) then begin
             if ((lastMin < pOSITIVE_MAX) || (lastNegativeMin < nEGATIVE_MAX)) then begin
                 for index = (pOSITIVE_MAX - 1) downto lastMin do
                     iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- (Obj.obj (java_new "Long" (Obj.repr (index))))
@@ -98,7 +98,7 @@ class smallLongFactory () =
     method getString ((index : int)) : string =
         begin
         let i : int ref = ref ((index + nEGATIVE_MAX)) in ();
-        if (sTRING_ARRAY.(!i) == (Obj.magic 0)) then begin
+        if ((Obj.repr (sTRING_ARRAY.(!i))) == (Obj.repr ((Obj.magic 0)))) then begin
             sTRING_ARRAY.(!i) <- (java_string_of (Obj.repr iNTEGER_ARRAY.(!i)))
         end;
         sTRING_ARRAY.(!i)

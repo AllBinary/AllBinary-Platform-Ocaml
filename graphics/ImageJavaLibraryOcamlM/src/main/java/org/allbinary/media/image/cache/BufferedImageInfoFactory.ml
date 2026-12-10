@@ -46,7 +46,7 @@ let getInstance : 'return. int * int * int -> 'return = fun ((width : int), (hei
         ignore ((!stringbuffer)#appendint (type_));
         let key : string ref = ref ((java_string_of (Obj.repr (!stringbuffer)))) in ();
         let bufferedImageInfo : BufferedImageInfo.bufferedImageInfo ref = ref (((Obj.magic ((Obj.obj (get_hashMap ()) : java_hash_map)#get (!key))) :> BufferedImageInfo.bufferedImageInfo)) in ();
-        if (!bufferedImageInfo == (Obj.magic 0)) then begin
+        if ((Obj.repr (!bufferedImageInfo)) == (Obj.repr ((Obj.magic 0)))) then begin
             bufferedImageInfo := (new BufferedImageInfo.bufferedImageInfo (width, height, type_));
             ignore ((Obj.obj (get_hashMap ()) : java_hash_map)#put (!key, !bufferedImageInfo))
         end;

@@ -56,7 +56,7 @@ class orderView ((transformInfoInterface_arg : TransformInfoInterface.transformI
     method getFormData () : unit =
         begin
         let id : string ref = ref (((Obj.magic request)#getParameter ((OrderData.get_iD ())))) in ();
-        if (!id = (Obj.magic 0)) then begin
+        if ((Obj.repr (!id)) == (Obj.repr ((Obj.magic 0)))) then begin
             id := (((self#getWeblisketSession ())#getOrder ())#getId ())
         end;
         order <- (new Order.order (((new Basket.basket ()) : Basket.basket :> BasketInterface.basketInterface)));

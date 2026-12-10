@@ -49,71 +49,71 @@ class basicItemValidation ((itemInterface_arg : ItemInterface.itemInterface)) =
         try
         begin
         (try
-            if ((((itemInterface#getId ()) == (Obj.magic 0)) || ((String.length (itemInterface#getId ())) < 1)) || ((String.length (itemInterface#getId ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getId ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getId ())) < 1)) || ((String.length (itemInterface#getId ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (((itemInterface#getId ()) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getId ()))))) then begin
+            if (((Obj.repr ((itemInterface#getId ()))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getId ()))))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getNumber ()) == (Obj.magic 0)) || ((String.length (itemInterface#getNumber ())) < 1)) || ((String.length (itemInterface#getNumber ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getNumber ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getNumber ())) < 1)) || ((String.length (itemInterface#getNumber ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if (((itemInterface#getNumber ()) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getNumber ()))))) then begin
+            if (((Obj.repr ((itemInterface#getNumber ()))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getNumber ()))))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getInBaskets ()) == (Obj.magic 0)) || ((String.length (itemInterface#getInBaskets ())) < 1)) || ((String.length (itemInterface#getInBaskets ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getInBaskets ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getInBaskets ())) < 1)) || ((String.length (itemInterface#getInBaskets ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if (((itemInterface#getInBaskets ()) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getInBaskets ()))))) then begin
+            if (((Obj.repr ((itemInterface#getInBaskets ()))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getInBaskets ()))))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getWeight ()) == (Obj.magic 0)) || ((String.length (itemInterface#getWeight ())) < 1)) || ((String.length (itemInterface#getWeight ())) > mAXWEIGHT)) then begin
+            if ((((Obj.repr ((itemInterface#getWeight ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getWeight ())) < 1)) || ((String.length (itemInterface#getWeight ())) > mAXWEIGHT)) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if (((itemInterface#getWeight ()) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getWeight ()))))) then begin
+            if (((Obj.repr ((itemInterface#getWeight ()))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getWeight ()))))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getEnabled ()) == (Obj.magic 0)) || ((String.length (itemInterface#getEnabled ())) < 1)) || ((String.length (itemInterface#getEnabled ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getEnabled ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getEnabled ())) < 1)) || ((String.length (itemInterface#getEnabled ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getNewOrUsed ()) == (Obj.magic 0)) || ((String.length (itemInterface#getNewOrUsed ())) < 1)) || ((String.length (itemInterface#getNewOrUsed ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getNewOrUsed ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getNewOrUsed ())) < 1)) || ((String.length (itemInterface#getNewOrUsed ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getSummary ()) == (Obj.magic 0)) || ((String.length (itemInterface#getSummary ())) < 1)) || ((String.length (itemInterface#getSummary ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getSummary ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getSummary ())) < 1)) || ((String.length (itemInterface#getSummary ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getDescription ()) == (Obj.magic 0)) || ((String.length (itemInterface#getDescription ())) < 1)) || ((String.length (itemInterface#getDescription ())) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr ((itemInterface#getDescription ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getDescription ())) < 1)) || ((String.length (itemInterface#getDescription ())) > (AbSqlData.get_mAXBLOB ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getKeywords ()) == (Obj.magic 0)) || ((String.length (itemInterface#getKeywords ())) < 1)) || ((String.length (itemInterface#getKeywords ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getKeywords ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getKeywords ())) < 1)) || ((String.length (itemInterface#getKeywords ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getCategory ()) == (Obj.magic 0)) || ((String.length (itemInterface#getCategory ())) < 1)) || ((String.length (itemInterface#getCategory ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getCategory ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getCategory ())) < 1)) || ((String.length (itemInterface#getCategory ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getType ()) == (Obj.magic 0)) || ((String.length (itemInterface#getType ())) < 1)) || ((String.length (itemInterface#getType ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getType ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getType ())) < 1)) || ((String.length (itemInterface#getType ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if (((itemInterface#getPrice ()) == (Obj.magic 0)) || (not ((itemInterface#getPrice ())#isValid ()))) then begin
+            if (((Obj.repr ((itemInterface#getPrice ()))) == (Obj.repr ((Obj.magic 0)))) || (not ((itemInterface#getPrice ())#isValid ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getCustoms ()) == (Obj.magic 0)) || ((String.length (itemInterface#getCustoms ())) < 1)) || ((String.length (itemInterface#getCustoms ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getCustoms ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getCustoms ())) < 1)) || ((String.length (itemInterface#getCustoms ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getDownloads ()) == (Obj.magic 0)) || ((String.length (itemInterface#getDownloads ())) < 1)) || ((String.length (itemInterface#getDownloads ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getDownloads ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getDownloads ())) < 1)) || ((String.length (itemInterface#getDownloads ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getGroups ()) == (Obj.magic 0)) || ((String.length (itemInterface#getGroups ())) < 1)) || ((String.length (itemInterface#getGroups ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getGroups ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getGroups ())) < 1)) || ((String.length (itemInterface#getGroups ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getOptions ()) == (Obj.magic 0)) || ((String.length (itemInterface#getOptions ())) < 1)) || ((String.length (itemInterface#getOptions ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getOptions ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getOptions ())) < 1)) || ((String.length (itemInterface#getOptions ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getPermissions ()) == (Obj.magic 0)) || ((String.length (itemInterface#getPermissions ())) < 1)) || ((String.length (itemInterface#getPermissions ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getPermissions ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getPermissions ())) < 1)) || ((String.length (itemInterface#getPermissions ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((itemInterface#getSpecials ()) == (Obj.magic 0)) || ((String.length (itemInterface#getSpecials ())) < 1)) || ((String.length (itemInterface#getSpecials ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getSpecials ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getSpecials ())) < 1)) || ((String.length (itemInterface#getSpecials ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
             true
@@ -131,71 +131,71 @@ class basicItemValidation ((itemInterface_arg : ItemInterface.itemInterface)) =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if ((((itemInterface#getId ()) == (Obj.magic 0)) || ((String.length (itemInterface#getId ())) < 1)) || ((String.length (itemInterface#getId ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getId ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getId ())) < 1)) || ((String.length (itemInterface#getId ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Id is invalid. Must be number < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (((itemInterface#getId ()) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getId ()))))) then begin
+            if (((Obj.repr ((itemInterface#getId ()))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getId ()))))) then begin
                 ignore ((!stringBuffer)#append ("Id is invalid. Must be > 0.<br />"))
             end;
-            if ((((itemInterface#getNumber ()) == (Obj.magic 0)) || ((String.length (itemInterface#getNumber ())) < 1)) || ((String.length (itemInterface#getNumber ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getNumber ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getNumber ())) < 1)) || ((String.length (itemInterface#getNumber ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Number of items is invalid. Must be number < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
-            if (((itemInterface#getNumber ()) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getNumber ()))))) then begin
+            if (((Obj.repr ((itemInterface#getNumber ()))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getNumber ()))))) then begin
                 ignore ((!stringBuffer)#append ("Number of items value is not a valid number.<br />"))
             end;
-            if ((((itemInterface#getInBaskets ()) == (Obj.magic 0)) || ((String.length (itemInterface#getInBaskets ())) < 1)) || ((String.length (itemInterface#getInBaskets ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getInBaskets ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getInBaskets ())) < 1)) || ((String.length (itemInterface#getInBaskets ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Number in baskets is invalid. Must be < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
-            if (((itemInterface#getInBaskets ()) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getInBaskets ()))))) then begin
+            if (((Obj.repr ((itemInterface#getInBaskets ()))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getInBaskets ()))))) then begin
                 ignore ((!stringBuffer)#append ("In Baskets value is not a valid number.<br />"))
             end;
-            if ((((itemInterface#getWeight ()) == (Obj.magic 0)) || ((String.length (itemInterface#getWeight ())) < 1)) || ((String.length (itemInterface#getWeight ())) > mAXWEIGHT)) then begin
+            if ((((Obj.repr ((itemInterface#getWeight ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getWeight ())) < 1)) || ((String.length (itemInterface#getWeight ())) > mAXWEIGHT)) then begin
                 ignore ((!stringBuffer)#append ((("Weight value is invalid. Must be < " ^ java_string_of (Obj.repr (mAXWEIGHT))) ^ " and > 0 digits.<br />")))
             end;
-            if (((itemInterface#getWeight ()) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getWeight ()))))) then begin
+            if (((Obj.repr ((itemInterface#getWeight ()))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isNumber ((itemInterface#getWeight ()))))) then begin
                 ignore ((!stringBuffer)#append ("Weight value is not a valid number.<br />"))
             end;
-            if ((((itemInterface#getEnabled ()) == (Obj.magic 0)) || ((String.length (itemInterface#getEnabled ())) < 1)) || ((String.length (itemInterface#getEnabled ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getEnabled ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getEnabled ())) < 1)) || ((String.length (itemInterface#getEnabled ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 ignore ((!stringBuffer)#append ((("For Sale value is invalid. Must be < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXSTRING ())))) ^ " and > 0 characters long.<br />")))
             end;
-            if ((((itemInterface#getNewOrUsed ()) == (Obj.magic 0)) || ((String.length (itemInterface#getNewOrUsed ())) < 1)) || ((String.length (itemInterface#getNewOrUsed ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getNewOrUsed ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getNewOrUsed ())) < 1)) || ((String.length (itemInterface#getNewOrUsed ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 ignore ((!stringBuffer)#append ((("New Or Used value is invalid. Must be < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXSTRING ())))) ^ " and > 0 characters long.<br />")))
             end;
-            if ((((itemInterface#getSummary ()) == (Obj.magic 0)) || ((String.length (itemInterface#getSummary ())) < 1)) || ((String.length (itemInterface#getSummary ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getSummary ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getSummary ())) < 1)) || ((String.length (itemInterface#getSummary ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 ignore ((!stringBuffer)#append ((("Summary value is invalid. Must be < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXSTRING ())))) ^ " and > 0 characters long.<br />")))
             end;
-            if ((((itemInterface#getDescription ()) == (Obj.magic 0)) || ((String.length (itemInterface#getDescription ())) < 1)) || ((String.length (itemInterface#getDescription ())) > (AbSqlData.get_mAXBLOB ()))) then begin
+            if ((((Obj.repr ((itemInterface#getDescription ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getDescription ())) < 1)) || ((String.length (itemInterface#getDescription ())) > (AbSqlData.get_mAXBLOB ()))) then begin
                 ignore ((!stringBuffer)#append ((("Description value is invalid. Must be < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXBLOB ())))) ^ " and > 0 characters long.<br />")))
             end;
-            if ((((itemInterface#getKeywords ()) == (Obj.magic 0)) || ((String.length (itemInterface#getKeywords ())) < 1)) || ((String.length (itemInterface#getKeywords ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getKeywords ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getKeywords ())) < 1)) || ((String.length (itemInterface#getKeywords ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 ignore ((!stringBuffer)#append ((("Keywords value is invalid. Must be < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXSTRING ())))) ^ " and > 0 characters long.<br />")))
             end;
-            if ((((itemInterface#getCategory ()) == (Obj.magic 0)) || ((String.length (itemInterface#getCategory ())) < 1)) || ((String.length (itemInterface#getCategory ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getCategory ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getCategory ())) < 1)) || ((String.length (itemInterface#getCategory ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 ignore ((!stringBuffer)#append ((("Category value is invalid. Must be < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXSTRING ())))) ^ " and > 0 characters long.<br />")))
             end;
-            if ((((itemInterface#getType ()) == (Obj.magic 0)) || ((String.length (itemInterface#getType ())) < 1)) || ((String.length (itemInterface#getType ())) > (AbSqlData.get_mAXSTRING ()))) then begin
+            if ((((Obj.repr ((itemInterface#getType ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getType ())) < 1)) || ((String.length (itemInterface#getType ())) > (AbSqlData.get_mAXSTRING ()))) then begin
                 ignore ((!stringBuffer)#append ((("Type value is invalid. Must be < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXSTRING ())))) ^ " and > 0 characters long.<br />")))
             end;
-            if (((itemInterface#getPrice ()) == (Obj.magic 0)) || (not ((itemInterface#getPrice ())#isValid ()))) then begin
+            if (((Obj.repr ((itemInterface#getPrice ()))) == (Obj.repr ((Obj.magic 0)))) || (not ((itemInterface#getPrice ())#isValid ()))) then begin
                 ignore ((!stringBuffer)#append ((("Price value is invalid. Must be < " ^ java_string_of (Obj.repr (mAXPRICE))) ^ " and > 0 in length.<br />")))
             end;
-            if ((((itemInterface#getCustoms ()) == (Obj.magic 0)) || ((String.length (itemInterface#getCustoms ())) < 1)) || ((String.length (itemInterface#getCustoms ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getCustoms ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getCustoms ())) < 1)) || ((String.length (itemInterface#getCustoms ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Custom items value is invalid. Must be number < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
-            if ((((itemInterface#getDownloads ()) == (Obj.magic 0)) || ((String.length (itemInterface#getDownloads ())) < 1)) || ((String.length (itemInterface#getDownloads ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getDownloads ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getDownloads ())) < 1)) || ((String.length (itemInterface#getDownloads ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Downloadable item value is invalid. Must be number < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
-            if ((((itemInterface#getGroups ()) == (Obj.magic 0)) || ((String.length (itemInterface#getGroups ())) < 1)) || ((String.length (itemInterface#getGroups ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getGroups ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getGroups ())) < 1)) || ((String.length (itemInterface#getGroups ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Group item value is invalid. Must be number < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
-            if ((((itemInterface#getOptions ()) == (Obj.magic 0)) || ((String.length (itemInterface#getOptions ())) < 1)) || ((String.length (itemInterface#getOptions ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getOptions ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getOptions ())) < 1)) || ((String.length (itemInterface#getOptions ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Option item value is invalid. Must be number < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
-            if ((((itemInterface#getPermissions ()) == (Obj.magic 0)) || ((String.length (itemInterface#getPermissions ())) < 1)) || ((String.length (itemInterface#getPermissions ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getPermissions ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getPermissions ())) < 1)) || ((String.length (itemInterface#getPermissions ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Permission item value is invalid. Must be number < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
-            if ((((itemInterface#getSpecials ()) == (Obj.magic 0)) || ((String.length (itemInterface#getSpecials ())) < 1)) || ((String.length (itemInterface#getSpecials ())) > (AbSqlData.get_mAXNUM ()))) then begin
+            if ((((Obj.repr ((itemInterface#getSpecials ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.length (itemInterface#getSpecials ())) < 1)) || ((String.length (itemInterface#getSpecials ())) > (AbSqlData.get_mAXNUM ()))) then begin
                 ignore ((!stringBuffer)#append ((("Special item value is invalid. Must be number < " ^ java_string_of (Obj.repr ((AbSqlData.get_mAXNUM ())))) ^ " and > 0 digits.<br />")))
             end;
             (java_string_of (Obj.repr (!stringBuffer)))

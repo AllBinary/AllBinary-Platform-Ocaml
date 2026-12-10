@@ -81,7 +81,7 @@ class cellPositionFactory () =
     method createInstance : 'return. int * int -> 'return = fun ((i_column : int), (i_row : int)) ->
         begin
         let cellPositionCanBeNull : CellPosition.cellPosition ref = ref ((cellPositionArray.(i_column).(i_row) :> CellPosition.cellPosition)) in ();
-        if (!cellPositionCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!cellPositionCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             cellPositionCanBeNull := (new CellPosition.cellPosition (i_column, i_row, columns, rows));
             cellPositionArray.(i_column).(i_row) <- !cellPositionCanBeNull
         end;

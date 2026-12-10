@@ -67,7 +67,7 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image_
         let basicColor = Obj.repr basicColor in
         begin
         let changed : bool ref = ref (false) in ();
-        if (((self#getBasicColorP ()) == (Obj.magic 0)) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
+        if (((Obj.repr ((self#getBasicColorP ()))) == (Obj.repr ((Obj.magic 0)))) || ((java_int_value (Obj.repr (self#getBasicColorP ()))) <> ((Obj.magic basicColor)#intValue ()))) then begin
             ignore ((Obj.magic imageModifierUtil)#setColor ((Obj.magic originalImage), (Obj.magic imageToShow), 0, (Obj.magic basicColor)));
             changed := true
         end;

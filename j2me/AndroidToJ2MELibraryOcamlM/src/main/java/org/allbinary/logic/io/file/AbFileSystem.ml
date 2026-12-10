@@ -118,7 +118,7 @@ class abFileSystem () =
         let closeable = Obj.repr closeable in
         begin
         (try
-            if (closeable != (Obj.magic 0)) then begin
+            if ((Obj.repr (closeable)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic closeable)))) in ();
                 ignore ((Obj.magic (!inputStream))#close ())
             end;

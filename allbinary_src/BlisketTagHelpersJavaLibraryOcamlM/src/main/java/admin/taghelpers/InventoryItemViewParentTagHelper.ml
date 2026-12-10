@@ -38,7 +38,7 @@ class inventoryItemViewParentTagHelper () =
         let inventoryTag = Obj.repr inventoryTag in
         try
         begin
-        if ((Obj.magic inventoryTag) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic inventoryTag))) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
             let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic (!validationViewHelper))#getViewObject ()) :> TransformInterface.transformInterface)) in ();
@@ -61,7 +61,7 @@ class inventoryItemViewParentTagHelper () =
         let inventoryTag = Obj.repr inventoryTag in
         try
         begin
-        if ((Obj.magic inventoryTag) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic inventoryTag))) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
             let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic (!validationViewHelper))#getViewObject ()) :> TransformInterface.transformInterface)) in ();
@@ -84,7 +84,7 @@ class inventoryItemViewParentTagHelper () =
         let inventoryTag = Obj.repr inventoryTag in
         try
         begin
-        if ((Obj.magic inventoryTag) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic inventoryTag))) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#checkForValidationViewHelper (((Obj.magic inventoryTag)#getHelper ())));
             let validationViewHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic inventoryTag)#getHelper ())))) in ();
             let viewObject : TransformInterface.transformInterface ref = ref ((((Obj.magic (!validationViewHelper))#getViewObject ()) :> TransformInterface.transformInterface)) in ();

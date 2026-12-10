@@ -41,7 +41,7 @@ class logoImageFileUtil ((imageAbPath : AbPath.abPath), (imageFile : string)) =
     method saveFiles : 'any1. 'any1 -> unit = fun (fileItem) ->
         let fileItem = Obj.repr fileItem in
         begin
-        if (fileName = (Obj.magic 0)) then begin
+        if ((Obj.repr (fileName)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Image File Name Was Null")))
         end;
         if (not (directory#create_j1_AbPath (imageFileAbPath))) then begin

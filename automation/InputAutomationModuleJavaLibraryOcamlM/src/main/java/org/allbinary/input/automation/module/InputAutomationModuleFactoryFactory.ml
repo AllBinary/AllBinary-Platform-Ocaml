@@ -73,7 +73,7 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((Obj.magic logUtil)#putF (("Getting Module: " ^ moduleName), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
         let inputAutomationModuleFactoryInterface : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface ref = ref (((Obj.magic (hashMap#get (moduleName))) :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface)) in ();
-        if (!inputAutomationModuleFactoryInterface == (Obj.magic 0)) then begin
+        if ((Obj.repr (!inputAutomationModuleFactoryInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic logUtil)#putF ((("Module: " ^ moduleName) ^ " was null"), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;
         (Obj.magic (!inputAutomationModuleFactoryInterface))

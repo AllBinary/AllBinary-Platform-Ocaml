@@ -129,7 +129,7 @@ class imageModifierUtil () =
         let image_arg = Obj.repr image_arg in
         begin
         let image3_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic (Obj.magic image_arg)))#getImage ())))) in ();
-        if ((Obj.magic !image3_arg) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !image3_arg))) != (Obj.repr ((Obj.magic 0)))) then begin
             if ((((Obj.magic (!image3_arg))#isReady ()) || ((((Obj.magic (!image3_arg))#width ()) + ((Obj.magic (!image3_arg))#height ())) <= 0)) || (((Obj.magic image_arg)#getName ()) = (Obj.magic resourceCallbackStrings)#fROM_DATA)) then begin
                 (self#copy ((Obj.magic imageArray_arg), index_arg, (Obj.magic image_arg), (Obj.magic !image3_arg)))
             end else begin

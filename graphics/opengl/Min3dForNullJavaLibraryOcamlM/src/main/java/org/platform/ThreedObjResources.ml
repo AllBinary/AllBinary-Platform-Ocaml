@@ -36,7 +36,7 @@ class threedObjResources () =
         try
         begin
         let resourceName2 : string ref = ref ((Obj.magic ((Obj.magic hashtable)#get (resourceName)))) in ();
-        if (!resourceName2 <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!resourceName2)) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (!resourceName2)))
         end;
         resourceName

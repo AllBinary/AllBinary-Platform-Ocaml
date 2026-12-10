@@ -34,7 +34,7 @@ class orderTag () =
         (try
             ignore (self#setName ("Basic Order View"));
             ignore (self#setObjectFile ("views.generic.order.ValidationView"));
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ()
                 end else begin

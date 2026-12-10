@@ -104,7 +104,7 @@ class zipFileUtil () =
             let zipEntry : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let fileUtil : FileUtil.fileUtil ref = ref (((FileUtil.getInstance ()) :> FileUtil.fileUtil)) in ();
-            while (((zipEntry := Obj.repr (((Obj.magic (!inputStream))#getNextEntry ())); (Obj.magic !zipEntry))) != (Obj.magic 0)) do
+            while ((Obj.repr (((zipEntry := Obj.repr (((Obj.magic (!inputStream))#getNextEntry ())); (Obj.magic !zipEntry))))) != (Obj.repr ((Obj.magic 0)))) do
                 let entryName : string ref = ref (((Obj.magic (!zipEntry))#getName ())) in ();
                 if ((Obj.magic (!zipEntry))#isDirectory ()) then begin
                     ()

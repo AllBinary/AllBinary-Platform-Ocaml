@@ -97,13 +97,13 @@ class sVGAsJSONSimpleLoader () =
     method load ((svgAsJson : string)) : int array array =
         try
         begin
-        if (svgAsJson = (Obj.magic 0)) then begin
+        if ((Obj.repr (svgAsJson)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (eMPTY_POINTS)))
         end;
         (try
             let root : Obj.t ref = ref ((Obj.repr (JSONObject.new_jSONObject_1_String (svgAsJson)))) in ();
             let svgValue : Obj.t ref = ref ((Obj.repr ((Obj.magic (!root))#opt (kEY_SVG)))) in ();
-            let svg : Obj.t ref = ref ((Obj.repr (if (!svgValue == (Obj.magic 0)) then (Obj.magic !root) else (self#asObject (!svgValue, kEY_SVG))))) in ();
+            let svg : Obj.t ref = ref ((Obj.repr (if ((Obj.repr (!svgValue)) == (Obj.repr ((Obj.magic 0)))) then (Obj.magic !root) else (self#asObject (!svgValue, kEY_SVG))))) in ();
             let pointVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             let objectArray : Obj.t array ref = ref (((Obj.magic (!svg))#keysAsArray ())) in ();
             let size : int ref = ref ((Array.length (!objectArray))) in ();
@@ -221,7 +221,7 @@ class sVGAsJSONSimpleLoader () =
         let anyType = Obj.repr anyType in
         begin
         let value : Obj.t ref = ref ((Obj.repr ((Obj.magic anyType)#get (key)))) in ();
-        if (!value == (Obj.magic 0)) then begin
+        if ((Obj.repr (!value)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr ((eRROR_MISSING_KEY_PREFIX ^ key))))
         end;
         (self#toInt (!value, key))
@@ -231,7 +231,7 @@ class sVGAsJSONSimpleLoader () =
         let anyType = Obj.repr anyType in
         begin
         let value : Obj.t ref = ref ((Obj.repr ((Obj.magic anyType)#get (key)))) in ();
-        if (!value == (Obj.magic 0)) then begin
+        if ((Obj.repr (!value)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "IllegalArgumentException" (Obj.repr ((eRROR_MISSING_KEY_PREFIX ^ key))))
         end;
         (self#toInt (!value, key))

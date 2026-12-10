@@ -69,7 +69,7 @@ class inventoryTag () =
         try
         begin
         (try
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo ((GLOBALS2.get_sEARCH ()))) == 0) then begin
                     ignore (self#setName ("Basic Search Inventory View"));
                     ignore (self#setObjectFile ("views.generic.inventory.AutoSearchValidationInventoryView"));

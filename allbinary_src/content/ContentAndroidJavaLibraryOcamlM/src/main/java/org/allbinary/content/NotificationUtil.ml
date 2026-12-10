@@ -57,7 +57,7 @@ class notificationUtil () =
         let fLAG_IMMUTABLE : int ref = ref ((1 lsl 26)) in ();
         let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
         let pendingIntent : Obj.t ref = ref ((Obj.repr (PendingIntent.getActivity ((Obj.magic !context), 0, (Obj.magic !intent), (if (!sDK_VERSION > 22) then !fLAG_IMMUTABLE else 0))))) in ();
-        if (notificationBuilder == (Obj.magic 0)) then begin
+        if ((Obj.repr (notificationBuilder)) == (Obj.repr ((Obj.magic 0)))) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#nOT_IMPLEMENTED));
             raise (Java_return (Obj.repr (())))

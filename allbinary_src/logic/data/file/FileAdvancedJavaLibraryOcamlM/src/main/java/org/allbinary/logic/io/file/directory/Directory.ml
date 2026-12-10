@@ -149,11 +149,11 @@ class directory () =
         let recursiveFileList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         if ((Obj.magic file)#isDirectory ()) then begin
             let fileArray : Obj.t array ref = ref (((Obj.magic file)#listFilesFileFilter ((Obj.magic fileFilter)))) in ();
-            if (!fileArray == (Obj.magic 0)) then begin
+            if ((Obj.repr (!fileArray)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             let files : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFiles" (Obj.repr (!fileArray)))))) in ();
-            if ((Obj.magic !files) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !files))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             let size : int ref = ref ((Array.length (Obj.magic (!files)))) in ();
@@ -178,11 +178,11 @@ class directory () =
         let recursiveFileList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         if ((Obj.magic file)#isDirectory ()) then begin
             let fileArray : Obj.t array ref = ref (((Obj.magic file)#listFilesFileFilter ((Obj.magic fileFilter)))) in ();
-            if (!fileArray == (Obj.magic 0)) then begin
+            if ((Obj.repr (!fileArray)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             let files : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFiles" (Obj.repr (!fileArray)))))) in ();
-            if ((Obj.magic !files) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !files))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             let size : int ref = ref ((Array.length (Obj.magic (!files)))) in ();
@@ -214,11 +214,11 @@ class directory () =
         let recursiveFileList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         if ((Obj.magic file)#isDirectory ()) then begin
             let fileArray : Obj.t array ref = ref (((Obj.magic file)#listFiles ())) in ();
-            if (!fileArray == (Obj.magic 0)) then begin
+            if ((Obj.repr (!fileArray)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             let files : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFiles" (Obj.repr (!fileArray)))))) in ();
-            if ((Obj.magic !files) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !files))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             for index = 0 to (Array.length (Obj.magic (!files))) - 1 do
@@ -249,11 +249,11 @@ class directory () =
         let recursiveFileList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         if ((Obj.magic file)#isDirectory ()) then begin
             let fileArray : Obj.t array ref = ref (((Obj.magic file)#listFiles ())) in ();
-            if (!fileArray == (Obj.magic 0)) then begin
+            if ((Obj.repr (!fileArray)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             let files : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFiles" (Obj.repr (!fileArray)))))) in ();
-            if ((Obj.magic !files) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !files))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             for index = 0 to (Array.length (Obj.magic (!files))) - 1 do
@@ -286,11 +286,11 @@ class directory () =
         let recursiveFileList : BasicArrayList.basicArrayList ref = ref (((Obj.magic 0) :> BasicArrayList.basicArrayList)) in ();
         if ((Obj.magic file)#isDirectory ()) then begin
             let fileArray : Obj.t array ref = ref (((Obj.magic file)#listFiles ())) in ();
-            if (!fileArray == (Obj.magic 0)) then begin
+            if ((Obj.repr (!fileArray)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             let files : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFiles" (Obj.repr (!fileArray)))))) in ();
-            if ((Obj.magic !files) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !files))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (!fileList)))
             end;
             for index = 0 to (Array.length (Obj.magic (!files))) - 1 do

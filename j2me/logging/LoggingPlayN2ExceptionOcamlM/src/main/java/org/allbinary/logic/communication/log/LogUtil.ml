@@ -43,7 +43,7 @@ class logUtil () =
         let log = Obj.repr log in
         try
         begin
-        if ((Obj.magic log) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic log))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (())))
         end;
         let specialMessage : string ref = ref (((Obj.magic log)#getSpecialMessage ())) in ();
@@ -59,7 +59,7 @@ class logUtil () =
         let anyType = Obj.repr anyType in
         begin
         let className : string ref = ref ((Obj.magic (java_call_static "PreLogUtil.getClassName" (Obj.repr (anyType))))) in ();
-        if (!className = (Obj.magic 0)) then begin
+        if ((Obj.repr (!className)) == (Obj.repr ((Obj.magic 0)))) then begin
             className := (CommonStrings.getInstance ())#eMPTY
         end;
         let message : string ref = ref (((Obj.magic logFormatUtil)#getS (!className, functionName, specialMessage))) in ();
@@ -81,12 +81,12 @@ class logUtil () =
         let exception_ = Obj.repr exception_ in
         begin
         let className : string ref = ref ((Obj.magic (java_call_static "PreLogUtil.getClassName" (Obj.repr (anyType))))) in ();
-        if (!className = (Obj.magic 0)) then begin
+        if ((Obj.repr (!className)) == (Obj.repr ((Obj.magic 0)))) then begin
             className := (CommonStrings.getInstance ())#eMPTY
         end;
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
         let playN : Obj.t ref = ref ((Obj.repr (PlayN.getInstance ()))) in ();
-        if (exception_ != (Obj.magic 0)) then begin
+        if ((Obj.repr (exception_)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (((Obj.magic (!playN))#log ())#error ((lOG_SUCCESS ^ !message), (Obj.magic exception_)))
         end else begin
             ignore (((Obj.magic (!playN))#log ())#debug ((lOG_SUCCESS ^ !message)))

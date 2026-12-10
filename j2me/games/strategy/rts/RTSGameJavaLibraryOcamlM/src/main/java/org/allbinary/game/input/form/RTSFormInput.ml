@@ -89,7 +89,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
         end;
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
         let item : Obj.t ref = ref ((Obj.repr ((!scrollSelectionForm)#get (!index)))) in ();
-        if ((Obj.magic !item) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !item))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (())))
         end;
         (self#processGameSpecific ((Obj.magic associatedRtsLayer), (Obj.magic rtsPlayerLayerInterface), (Obj.magic layerManager), (Obj.magic !item), !index))
@@ -123,7 +123,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
         end;
         let scrollSelectionForm : ScrollSelectionForm.scrollSelectionForm ref = ref ((((Obj.magic rtsPlayerLayerInterface)#getCurrentScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
         let item : Obj.t ref = ref ((Obj.repr ((!scrollSelectionForm)#get (!index)))) in ();
-        if ((Obj.magic !item) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !item))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         (self#processStickyGameSpecific ((Obj.magic associatedRtsLayer), (Obj.magic rtsPlayerLayerInterface), (Obj.magic layerManager), (Obj.magic !item), !index));
@@ -167,7 +167,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
         let item : LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem ref = ref (((Obj.magic (Obj.magic aItem)) :> LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem)) in ();
         let layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface ref = ref ((((!item)#getLayerInterfaceFactoryInterface ()) :> LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface)) in ();
         let cellPoint : GPoint.gPoint ref = ref ((((Obj.magic geographicMapCellPosition)#getPoint ()) :> GPoint.gPoint)) in ();
-        if (!layerInterfaceFactoryInterface != (Obj.magic 0)) then begin
+        if ((Obj.repr (!layerInterfaceFactoryInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic hashtable)#put ((AllBinaryGameLayerManager.get_iD ()), (Obj.magic layerManager)));
             raise (Java_return (Obj.repr ((Obj.magic ((!layerInterfaceFactoryInterface)#getNextInstance ((self#getHashtable ()), ((!cellPoint)#getX ()), ((!cellPoint)#getY ()), ((!cellPoint)#getZ ())))))))
         end;
@@ -250,7 +250,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
         done;
         groupInterfaceArray <- groupInterfaceArray_arg;
         ignore ((Obj.magic hashtable)#put ((DirectionFactory.getInstance ())#nAME, (DirectionFactory.getInstance ())#dOWN));
-        if (groupInterfaceArray_arg != (Obj.magic 0)) then begin
+        if ((Obj.repr (groupInterfaceArray_arg)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic hashtable)#put (groupCommonFactory#iD, groupInterfaceArray_arg))
         end
       end

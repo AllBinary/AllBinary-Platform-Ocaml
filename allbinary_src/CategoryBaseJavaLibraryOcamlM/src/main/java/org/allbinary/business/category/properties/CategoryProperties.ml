@@ -87,7 +87,7 @@ class categoryProperties () =
         let nextParentCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((Obj.magic categoryHierarchyInterface)#getParent ()) :> CategoryInterface.categoryInterface)) in ();
         if ((Obj.repr (Obj.magic self)) != (Obj.repr ((!nextParentCategoryInterface)#getProperties ()))) then begin
             let depthIndex : int ref = ref (0) in ();
-            (try while (!nextParentCategoryInterface != (Obj.magic 0)) do
+            (try while ((Obj.repr (!nextParentCategoryInterface)) != (Obj.repr ((Obj.magic 0)))) do
                 if (((!nextParentCategoryInterface)#getProperties ())#isRealRoot ()) then begin
                     raise Java_break
                 end;

@@ -43,7 +43,7 @@ class storeFrontUsersStatistics ((_storeFrontInterface : StoreFrontInterface.sto
         let userRole = Obj.repr userRole in
         begin
         let numberOfUsersForRoleLong : int ref = ref ((Obj.magic (totalUsersByRoleHashMap#get ((Obj.magic userRole))))) in ();
-        if (!numberOfUsersForRoleLong == (Obj.magic 0)) then begin
+        if ((Obj.repr (!numberOfUsersForRoleLong)) == (Obj.repr ((Obj.magic 0)))) then begin
             numberOfUsersForRoleLong := (Obj.obj (java_new "Long" (Obj.repr (0))))
         end;
         (Obj.obj (java_new "Long" (Obj.repr (((!numberOfUsersForRoleLong) + 1)))))

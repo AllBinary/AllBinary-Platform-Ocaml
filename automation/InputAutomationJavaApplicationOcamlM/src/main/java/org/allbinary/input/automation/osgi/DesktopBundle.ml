@@ -44,7 +44,7 @@ class desktopBundle () =
         bundle <- (Obj.repr (Obj.magic 0));
         ();
         let bundleContext : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "InputAutomationBundleActivator.getBundleContext" (Obj.repr ()))))) in ();
-        if ((Obj.magic !bundleContext) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !bundleContext))) != (Obj.repr ((Obj.magic 0)))) then begin
             let bundleArray : Obj.t ref = ref ((Obj.repr ((Obj.magic (!bundleContext))#getBundles ()))) in ();
             for index = 0 to (Array.length (Obj.magic (!bundleArray))) - 1 do
                 let bundle_arg : Obj.t ref = ref ((Obj.repr (Obj.magic !bundleArray).(index))) in ();

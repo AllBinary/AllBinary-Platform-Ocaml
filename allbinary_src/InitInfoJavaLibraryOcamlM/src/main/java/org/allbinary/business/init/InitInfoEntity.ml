@@ -71,7 +71,7 @@ class initInfoEntity () =
             let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!keyAndValue)#put (nOTHING, nOTHING));
             let hashMap : java_hash_map ref = ref (((self#getRow (!keyAndValue)) :> java_hash_map)) in ();
-            if (!hashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#set (!hashMap));
                 raise (Java_return (Obj.repr (true)))
             end else begin
@@ -97,7 +97,7 @@ class initInfoEntity () =
             let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!keyAndValue)#put (nOTHING, nOTHING));
             let hashMap : java_hash_map ref = ref (((self#getRow (!keyAndValue)) :> java_hash_map)) in ();
-            if (!hashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin

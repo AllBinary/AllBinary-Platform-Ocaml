@@ -53,7 +53,7 @@ class orderHistoryTag () =
         (try
             let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#pageContext)#getRequest ())))) in ();
             let anyType : Obj.t ref = ref ((Obj.repr ((new OrderHistoryRequestHelperFactory.orderHistoryRequestHelperFactory ())#getInstance ((self#getPropertiesHashMap ()), pageContext)))) in ();
-            if (status = (Obj.magic 0)) then begin
+            if ((Obj.repr (status)) == (Obj.repr ((Obj.magic 0)))) then begin
                 let helperClass : string ref = ref ((java_get_class (Obj.repr (!anyType)))) in ();
                 let method_ : Obj.t ref = ref ((Obj.repr (raise (Allbinary_java_exception.java_exception "NoSuchMethodException" (Obj.repr ()))))) in ();
                 let result : string ref = ref ((Obj.magic ((Obj.magic (!method_))#invoke (!anyType, (Obj.magic 0))))) in ();
@@ -78,7 +78,7 @@ class orderHistoryTag () =
         begin
         (try
             if (self#isEnabled ()) then begin
-                if ((self#getCommand ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((self#getPropertiesHashMap ())#put ((OrderHistoryData.get_sTATUS ()), status));
                     if (((self#getCommand ())#compareTo ((OrderHistoryData.get_sETSTATUS ()))) == 0) then begin
                         ignore (self#setOrderStatus ())

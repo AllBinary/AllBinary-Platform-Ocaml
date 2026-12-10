@@ -110,7 +110,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         let treePathArray = Obj.repr treePathArray in
         begin
         let basicArrayList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        if ((Obj.magic treePathArray) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic treePathArray))) != (Obj.repr ((Obj.magic 0)))) then begin
             for index = 0 to (Array.length (Obj.magic treePathArray)) - 1 do
                 ignore ((!basicArrayList)#add ((self#getNode ((Obj.magic treePathArray).(index)))))
             done
@@ -123,9 +123,9 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         let treePath = Obj.repr treePath in
         try
         begin
-        if ((Obj.magic treePath) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic treePath))) != (Obj.repr ((Obj.magic 0)))) then begin
             let obj : Obj.t array ref = ref (((Obj.magic treePath)#getPath ())) in ();
-            if (!obj != (Obj.magic 0)) then begin
+            if ((Obj.repr (!obj)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let node : Obj.t ref = ref ((Obj.repr (Obj.magic !obj.(((Array.length (!obj)) - 1))))) in ();
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
@@ -138,9 +138,9 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         let treePath = Obj.repr treePath in
         try
         begin
-        if ((Obj.magic treePath) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic treePath))) != (Obj.repr ((Obj.magic 0)))) then begin
             let obj : Obj.t array ref = ref (((Obj.magic treePath)#getPath ())) in ();
-            if (!obj != (Obj.magic 0)) then begin
+            if ((Obj.repr (!obj)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let node : Obj.t ref = ref ((Obj.repr (Obj.magic !obj.(((Array.length (!obj)) - 1))))) in ();
                 raise (Java_return (Obj.repr ((Obj.magic !node))))
             end
@@ -188,7 +188,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         let treePath = Obj.repr treePath in
         begin
         let node : Obj.t ref = ref ((Obj.repr (self#getNode_j1_TreePath ((Obj.magic treePath))))) in ();
-        if ((Obj.magic !node) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !node))) != (Obj.repr ((Obj.magic 0)))) then begin
             if (java_instanceof (Obj.repr ((Obj.magic (!node))#getUserObject ())) "CanvasTreeLabel") then begin
                 (self#removeCanvas ((Obj.magic !node)))
             end else begin
@@ -214,7 +214,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         let treePath = Obj.repr treePath in
         begin
         let node : Obj.t ref = ref ((Obj.repr (self#getNode_j1_TreePath ((Obj.magic treePath))))) in ();
-        if ((Obj.magic !node) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !node))) != (Obj.repr ((Obj.magic 0)))) then begin
             if (java_instanceof (Obj.repr ((Obj.magic (!node))#getUserObject ())) "CanvasTreeLabel") then begin
                 ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_dUPLICATE ()), (Obj.magic !node))))))))))
             end else begin
@@ -227,7 +227,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         let treePath = Obj.repr treePath in
         begin
         let node : Obj.t ref = ref ((Obj.repr (self#getNode_j1_TreePath ((Obj.magic treePath))))) in ();
-        if ((Obj.magic !node) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !node))) != (Obj.repr ((Obj.magic 0)))) then begin
             if (java_instanceof (Obj.repr ((Obj.magic (!node))#getUserObject ())) "CanvasTreeLabel") then begin
                 ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (new MyCanvasEventSource.myCanvasEventSource ((MyCanvasEventService.get_dUPLICATE ()), (Obj.magic !node))))))))))
             end else begin
@@ -241,7 +241,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         let treePath = Obj.repr treePath in
         begin
         let node : Obj.t ref = ref ((Obj.repr (self#getNode_j1_TreePath ((Obj.magic treePath))))) in ();
-        if ((Obj.magic !node) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !node))) != (Obj.repr ((Obj.magic 0)))) then begin
             if (java_instanceof (Obj.repr ((Obj.magic (!node))#getUserObject ())) "CanvasTreeLabel") then begin
                 ignore (MyCanvasEventService.fire ((new MyCanvasEvent.myCanvasEvent ((Obj.repr ((Obj.magic (MyCanvasEventSource.new_myCanvasEventSource_3 ((MyCanvasEventService.get_rOTATE ()), angle, (Obj.magic !node))))))))))
             end else begin

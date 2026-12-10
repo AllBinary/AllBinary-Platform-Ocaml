@@ -72,7 +72,7 @@ class transformHttpRequestDocument ((searchRequest : SearchRequest.searchRequest
     method log () : string =
         begin
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        if ((Obj.magic baseNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic baseNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!stringBuffer)#append ("BaseNode: "));
             ignore ((!stringBuffer)#append (((Obj.magic baseNode)#getNodeName ())))
         end else begin

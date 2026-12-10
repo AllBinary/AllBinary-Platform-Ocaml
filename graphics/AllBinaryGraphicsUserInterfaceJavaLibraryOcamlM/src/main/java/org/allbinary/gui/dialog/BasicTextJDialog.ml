@@ -87,7 +87,7 @@ class basicTextJDialog ((text : string)) =
     method jButton1ActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
         ignore (self#setVisible (false));
-        if (closeListenerInterface != (Obj.magic 0)) then begin
+        if ((Obj.repr (closeListenerInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (closeListenerInterface#onClose ())
         end
         end [@@warning "-7-20"]

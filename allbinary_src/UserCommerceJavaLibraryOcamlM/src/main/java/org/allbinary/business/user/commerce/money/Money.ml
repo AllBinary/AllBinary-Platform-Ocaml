@@ -41,7 +41,7 @@ class money () =
     method isValid () : bool =
         try
         begin
-        if (((units != (Obj.magic 0)) && (units > 0)) && (units < max_int)) then begin
+        if ((((Obj.repr (units)) != (Obj.repr ((Obj.magic 0)))) && (units > 0)) && (units < max_int)) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -163,7 +163,7 @@ let jinit_money_1_Money (jself : Obj.t) (money) : unit =
   ignore self [@@warning "-26-27-32"]
 let jinit_money_1_String (jself : Obj.t) ((usDollarStr : string)) : unit =
   let self : money = Obj.magic jself in
-        if ((usDollarStr <> (Obj.magic 0)) && ((StringValidationUtil.getInstance ())#isNumber (usDollarStr))) then begin
+        if (((Obj.repr (usDollarStr)) != (Obj.repr ((Obj.magic 0)))) && ((StringValidationUtil.getInstance ())#isNumber (usDollarStr))) then begin
             self#set_units ((Obj.obj (java_new "Long" (Obj.repr ((self#convertUsdToUnits (usDollarStr)))))))
         end;
   ignore self [@@warning "-26-27-32"]
@@ -178,7 +178,7 @@ let new_money_1_Money (money) =
   self [@@warning "-26-27"]
 let new_money_1_String ((usDollarStr : string)) =
   let self = new money () in
-        if ((usDollarStr <> (Obj.magic 0)) && ((StringValidationUtil.getInstance ())#isNumber (usDollarStr))) then begin
+        if (((Obj.repr (usDollarStr)) != (Obj.repr ((Obj.magic 0)))) && ((StringValidationUtil.getInstance ())#isNumber (usDollarStr))) then begin
             self#set_units ((Obj.obj (java_new "Long" (Obj.repr ((self#convertUsdToUnits (usDollarStr)))))))
         end;
   self [@@warning "-26-27"]

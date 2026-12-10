@@ -69,11 +69,11 @@ class logUtil () =
         (try
             let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
             let clazz : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-            if ((!clazz) <> (Obj.magic 0)) then begin
+            if ((Obj.repr ((!clazz))) != (Obj.repr ((Obj.magic 0)))) then begin
                 className := (!clazz)
             end;
             let message : string ref = ref (((Obj.magic logFormatUtil)#getS (!className, functionName, specialMessage))) in ();
-            if (exception_ != (Obj.magic 0)) then begin
+            if ((Obj.repr (exception_)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic logger)#log ((Level.get_sEVERE ()), !message, exception_))
             end else begin
                 ignore ((Obj.magic logger)#log ((Level.get_iNFO ()), !message))
@@ -89,7 +89,7 @@ class logUtil () =
         begin
         (try
             let message : string ref = ref (((Obj.magic logFormatUtil)#getS (className, functionName, specialMessage))) in ();
-            if (exception_ != (Obj.magic 0)) then begin
+            if ((Obj.repr (exception_)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic logger)#log ((Level.get_sEVERE ()), !message, exception_))
             end else begin
                 ignore ((Obj.magic logger)#log ((Level.get_iNFO ()), !message))

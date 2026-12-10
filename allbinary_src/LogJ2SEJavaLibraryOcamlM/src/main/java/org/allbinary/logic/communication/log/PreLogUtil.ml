@@ -56,7 +56,7 @@ and putOE : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((special
         let exception_ = Obj.repr exception_ in
         begin
         let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
-        if ((java_get_class (Obj.repr anyType)) <> (Obj.magic 0)) then begin
+        if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
             className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
         end;
         let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();

@@ -99,7 +99,7 @@ class basicProfileActionScriptInput ((label : string)) =
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore ((!stringBuffer)#append ((super#toString ())));
         ignore ((!stringBuffer)#append (" Input Type: "));
-        if ((self#getInputRobotInterface ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#getInputRobotInterface ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!stringBuffer)#append (((self#getInputRobotInterface ())#getName ())))
         end else begin
             ignore ((!stringBuffer)#append ((StringUtil.getInstance ())#nULL_STRING))
@@ -136,7 +136,7 @@ let jinit_basicProfileActionScriptInput_2 (jself : Obj.t) ((label : string), nod
         let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_tYPE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         let inputTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNode)))) in ();
         let timeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((GenericProfileActionScriptInputData.get_dELAY ()), ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !timeNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !timeNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             let delayString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !timeNode)))) in ();
             (self#setTime ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!delayString)))))))
         end else begin
@@ -153,7 +153,7 @@ let new_basicProfileActionScriptInput_2 ((label : string), node) =
         let actionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((GenericProfileActionScriptInputData.get_tYPE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         let inputTypeString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !actionNode)))) in ();
         let timeNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((GenericProfileActionScriptInputData.get_dELAY ()), ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !timeNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !timeNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             let delayString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !timeNode)))) in ();
             (self#setTime ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (!delayString)))))))
         end else begin

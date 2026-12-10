@@ -109,7 +109,7 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         let geographicMapCellTypeFactory : GeographicMapCellTypeFactory.geographicMapCellTypeFactory ref = ref (((GeographicMapCellTypeFactory.getInstance ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory)) in ();
         let geographicMapCellTypeArray : GeographicMapCellType.geographicMapCellType array ref = ref (((!geographicMapCellTypeFactory)#getGeographicMapCellTypeArray ())) in ();
         let type_ : int ref = ref (0) in ();
-        if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
+        if ((Obj.repr (!geographicMapCellTypeArray.(!type_))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((CommonStrings.getInstance ())#uNKNOWN, !type_, 999, 0))
         end else begin
             ()
@@ -160,13 +160,13 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         sTAIRS_DOWN_CELL_TYPE <- !sTAIRS_DOWN_CELL_TYPE_arg;
         oTHER_CELL_TYPE <- !oTHER_CELL_TYPE_arg;
         type_ := (maxTileId - 1);
-        if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
+        if ((Obj.repr (!geographicMapCellTypeArray.(!type_))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((!commonStrings)#sTART, !type_, 1, 0))
         end else begin
             ()
         end;
         type_ := (maxTileId - 2);
-        if (!geographicMapCellTypeArray.(!type_) == (Obj.magic 0)) then begin
+        if ((Obj.repr (!geographicMapCellTypeArray.(!type_))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ((!commonStrings)#sTART, !type_, 1, 0))
         end else begin
             ()

@@ -43,7 +43,7 @@ class userTag () =
         try
         begin
         (try
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo (((GLOBALS2.get_eDIT ()) ^ (GLOBALS2.get_eDIT ())))) == 0) then begin
                     ignore (self#setName ("Edit Session Validation User View - i.e. User Profile Edit"));
                     ignore (self#setObjectFile ("views.generic.user.EditValidationView"))

@@ -140,7 +140,7 @@ class abDatabaseManagement ((databaseConnectionInfoInterface_arg : DatabaseConne
         (try
             ignore (self#addDbUser_j4 (aT_LOCALHOST, db, userName, password));
             let hostName : string ref = ref ((self#getHostName ())) in ();
-            if (!hostName <> (Obj.magic 0)) then begin
+            if ((Obj.repr (!hostName)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (self#addDbUser_j4 (!hostName, db, userName, password))
             end;
             true

@@ -19,7 +19,7 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import java.util.Enumeration *)
 (* import org.allbinary.game.configuration.persistance.GamePersistanceStrings *)
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputPersistance *)
 (* import org.allbinary.game.input.mapping.event.InputMappingEvent *)
 (* import org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface *)
@@ -105,7 +105,7 @@ class persistentInputMapping ((name : string)) =
         begin
         ignore ((Obj.magic inputPersistance)#save ((Obj.magic abeClientInformation), ((self#getInputMapping ())#getHashtable ())));
         ignore (inputMappingEvent#setInputToGameKeyMapping ((self#getInputMapping ())));
-        if ((self#getInputMappingEventListenerInterface ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#getInputMappingEventListenerInterface ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((self#getInputMappingEventListenerInterface ())#onInputMappingEvent (inputMappingEvent))
         end
         end [@@warning "-20"]
@@ -128,8 +128,8 @@ class persistentInputMapping ((name : string)) =
         let size : int ref = ref (((!list)#size ())) in ();
         let hashtable : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         let enumeration : java_enumeration ref = ref (((Obj.magic 0) :> java_enumeration)) in ();
-        let mappedToInput : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
-        let gameActionInput : GameInput.gameInput ref = ref (((Obj.magic 0) :> GameInput.gameInput)) in ();
+        let mappedToInput : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
+        let gameActionInput : AllBinaryInput.allBinaryInput ref = ref (((Obj.magic 0) :> AllBinaryInput.allBinaryInput)) in ();
         for index = 0 to !size - 1 do
             hashtable := Obj.repr ((Obj.magic (!list)#objectArray.(index)));
             enumeration := ((Obj.magic (!hashtable))#keys ());

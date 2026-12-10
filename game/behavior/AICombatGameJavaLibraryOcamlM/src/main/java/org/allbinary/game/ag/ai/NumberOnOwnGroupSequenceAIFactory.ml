@@ -43,7 +43,7 @@ class numberOnOwnGroupSequenceAIFactory () =
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         (try for index = 0 to (Array.length (!integerArray)) - 1 do
             let integerCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get ((Obj.magic !integerArray.(index)))))) in ();
-            if (!integerCanBeNull == (Obj.magic 0)) then begin
+            if ((Obj.repr (!integerCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise Java_break
             end;
             ignore ((!list)#add (!integerCanBeNull))

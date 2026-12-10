@@ -132,7 +132,7 @@ class customizerUtil () =
             end;
             let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic transformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
             let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewNameOfViewToBeModified, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
-            if (!specifiedTransformInfoInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!specifiedTransformInfoInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                     ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getName ())));

@@ -63,7 +63,7 @@ class authenticationRequestHelper () =
     method generateNewPassword () : string =
         try
         begin
-        if ((weblisketSession != (Obj.magic 0)) && ((weblisketSession#getId ()) != (Obj.magic 0))) then begin
+        if (((Obj.repr (weblisketSession)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr ((weblisketSession#getId ()))) != (Obj.repr ((Obj.magic 0))))) then begin
             let startIndex : int ref = ref ((String.length (weblisketSession#getId ()))) in ();
             if (!startIndex >= 8) then begin
                 raise (Java_return (Obj.repr ((String.sub (weblisketSession#getId ()) ((!startIndex - 8)) (String.length (weblisketSession#getId ()) - ((!startIndex - 8)))))))
@@ -89,7 +89,7 @@ class authenticationRequestHelper () =
             let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
             let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (!userName)) :> UserInterface.userInterface)) in ();
             if ((String.compare ((!userInterface)#getMainEmail ()) (!email)) != 0) then begin
-                if ((((!userInterface)#getSecondaryEmail ()) != (Obj.magic 0)) && ((String.compare ((!userInterface)#getSecondaryEmail ()) (!email)) != 0)) then begin
+                if (((Obj.repr (((!userInterface)#getSecondaryEmail ()))) != (Obj.repr ((Obj.magic 0)))) && ((String.compare ((!userInterface)#getSecondaryEmail ()) (!email)) != 0)) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Requested Email Is Not In User Profile", (Obj.magic self), "newPassword()"))
                     end;
@@ -173,7 +173,7 @@ class authenticationRequestHelper () =
         (try
             let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
             let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (userName)) :> UserInterface.userInterface)) in ();
-            if (((!userInterface)#getRole ()) == (Obj.magic 0)) then begin
+            if ((Obj.repr (((!userInterface)#getRole ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                     ignore ((Obj.magic logUtil)#putF (((("Role is null: " ^ java_string_of (Obj.repr (((!userInterface)#getRole ())))) ^ " Valid Roles: ") ^ (java_string_of (Obj.repr (Obj.magic roles)))), (Obj.magic self), "isRoleValid()"))
                 end;

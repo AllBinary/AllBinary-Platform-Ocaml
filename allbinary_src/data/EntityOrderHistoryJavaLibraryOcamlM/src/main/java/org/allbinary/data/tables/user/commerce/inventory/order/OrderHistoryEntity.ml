@@ -108,7 +108,7 @@ class orderHistoryEntity () =
             ignore ((!vector)#add (!zERO));
             ignore ((!vector)#add ((OrderHistoryData.get_pREPROCESSING ())));
             ignore ((!vector)#add (((Obj.magic order)#getPaymentMethod ())));
-            if (!paymentInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (!paymentInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!vector)#add (((!paymentInterface)#getName ())));
                 ignore ((!vector)#add (((!paymentInterface)#getType ())));
                 ignore ((!vector)#add (((!paymentInterface)#getExpiration ())));
@@ -122,7 +122,7 @@ class orderHistoryEntity () =
                 ignore ((!vector)#add (!empty));
                 ignore ((!vector)#add (!zERO))
             end;
-            if (!billingAddress != (Obj.magic 0)) then begin
+            if ((Obj.repr (!billingAddress)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!vector)#add (((!billingAddress)#getName ())));
                 ignore ((!vector)#add (((!billingAddress)#getStreet ())));
                 ignore ((!vector)#add (((!billingAddress)#getCity ())));
@@ -137,7 +137,7 @@ class orderHistoryEntity () =
                 ignore ((!vector)#add (!empty));
                 ignore ((!vector)#add (!empty))
             end;
-            if (!shippingAddress != (Obj.magic 0)) then begin
+            if ((Obj.repr (!shippingAddress)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!vector)#add (((!shippingAddress)#getName ())));
                 ignore ((!vector)#add (((!shippingAddress)#getStreet ())));
                 ignore ((!vector)#add (((!shippingAddress)#getCity ())));
@@ -327,7 +327,7 @@ class orderHistoryEntity () =
         let whereHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!whereHashMap)#put ((OrderData.get_iD ()), id));
         let orderReviewHashMap : java_hash_map ref = ref (((super#getRow (!whereHashMap)) :> java_hash_map)) in ();
-        if (!orderReviewHashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (!orderReviewHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             let orderHistory : OrderHistory.orderHistory ref = ref (((OrderHistory.new_orderHistory_2_BasketInterface_OrderHistory (Obj.magic ((new Basket.basket ()), !orderReviewHashMap))) :> OrderHistory.orderHistory)) in ();
             raise (Java_return (Obj.repr (!orderHistory)))
         end else begin

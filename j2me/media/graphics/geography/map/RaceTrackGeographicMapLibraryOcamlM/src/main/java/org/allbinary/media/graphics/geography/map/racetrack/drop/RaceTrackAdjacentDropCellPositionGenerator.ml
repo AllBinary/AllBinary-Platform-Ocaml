@@ -108,14 +108,14 @@ class raceTrackAdjacentDropCellPositionGenerator () =
         begin
         let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((self#list)#get (index))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
         let randomGeographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((self#getFirstNonRoadAdjacentCellPosition (((!geographicMapCellPosition)#getColumn ()), ((!geographicMapCellPosition)#getRow ()))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-        if (!randomGeographicMapCellPosition == (Obj.magic 0)) then begin
+        if ((Obj.repr (!randomGeographicMapCellPosition)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (())))
         end;
         let dropCellPositionHistory : DropCellPositionHistory.dropCellPositionHistory ref = ref (((DropCellPositionHistory.getInstance ()) :> DropCellPositionHistory.dropCellPositionHistory)) in ();
         if (not ((!dropCellPositionHistory)#isCellPositionWithDrop (!geographicMapCellPosition))) then begin
             let direction : Direction.direction ref = ref (((geographicMapDirectionUtil#getDirectionFromCellPositionToAdjacentCellPosition (!randomGeographicMapCellPosition, !geographicMapCellPosition)) :> Direction.direction)) in ();
             let objectCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get (groupCommonFactory#iD)))) in ();
-            if (!objectCanBeNull != (Obj.magic 0)) then begin
+            if ((Obj.repr (!objectCanBeNull)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ()
             end else begin
                 ignore ((Obj.magic hashtable)#put (groupCommonFactory#iD, (BasicGroupFactory.getInstance ())#nONE_ARRAY))

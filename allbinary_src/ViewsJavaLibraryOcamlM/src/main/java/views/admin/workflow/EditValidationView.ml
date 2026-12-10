@@ -45,10 +45,10 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         try
         begin
         (try
-            if (workFlowName = (Obj.magic 0)) then begin
+            if ((Obj.repr (workFlowName)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (workFlowName, ((self#getTransformInfoInterface ())#getStoreName ()))) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (workFlowName, ((self#getTransformInfoInterface ())#getStoreName ()))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("WorkFlow does not exist.", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -69,10 +69,10 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (workFlowName = (Obj.magic 0)) then begin
+            if ((Obj.repr (workFlowName)) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("WorkFlow name is invalid<br />"))
             end;
-            if ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (workFlowName, ((self#getTransformInfoInterface ())#getStoreName ()))) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((((WorkFlowEntityFactory.getInstance ())#create2 ())#get (workFlowName, ((self#getTransformInfoInterface ())#getStoreName ()))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("WorkFlow does not exist.", (Obj.magic self), "validationInfo()"))
                 end;

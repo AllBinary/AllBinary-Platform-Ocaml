@@ -54,7 +54,7 @@ class transformInfoPropertiesFactory () =
         end;
         let labelNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((!transformInfoData)#lABEL, (Obj.magic !transformInfoChildNodeList))))) in ();
         let label : string ref = ref ((DomNodeHelper.getTextNodesValue ((Obj.magic !labelNode)))) in ();
-        if (!label = (Obj.magic 0)) then begin
+        if ((Obj.repr (!label)) == (Obj.repr ((Obj.magic 0)))) then begin
             label := !name
         end;
         let descriptionNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((!transformInfoData)#dESCRIPTION, (Obj.magic !transformInfoChildNodeList))))) in ();

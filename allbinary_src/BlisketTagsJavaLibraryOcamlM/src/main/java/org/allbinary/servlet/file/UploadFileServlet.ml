@@ -79,7 +79,7 @@ class uploadFileServlet () =
             ignore ((BlisketServletUtil.getInstance ())#init ((Obj.magic request)));
             requestHashMap <- ((MultipartRequestParams.new_multipartRequestParams_1_HttpServletRequest ((Obj.magic request)))#toHashMap ());
             let filePath : string ref = ref ((Obj.magic (requestHashMap#get ((FileUploadData.getInstance ())#uPLOAD_TO_FILE_PATH)))) in ();
-            if (!filePath = (Obj.magic 0)) then begin
+            if ((Obj.repr (!filePath)) == (Obj.repr ((Obj.magic 0)))) then begin
                 isError := true;
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_NOT_FOUND ())));
                 raise (Java_return (Obj.repr (())))
@@ -115,12 +115,12 @@ class uploadFileServlet () =
         begin
         let fileOutputStream : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         Fun.protect ~finally:(fun () -> 
-            if ((Obj.magic !fileOutputStream) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !fileOutputStream))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!fileOutputStream))#close ())
             end
         ) (fun () -> (try
             let fileItem : Obj.t ref = ref ((Obj.repr (Obj.magic (requestHashMap#get ((FileUploadData.getInstance ())#fILE_DATA))))) in ();
-            if (((Obj.magic !fileItem) != (Obj.magic 0)) && (((Obj.magic (!fileItem))#getSize ()) > 1)) then begin
+            if (((Obj.repr ((Obj.magic !fileItem))) != (Obj.repr ((Obj.magic 0)))) && (((Obj.magic (!fileItem))#getSize ()) > 1)) then begin
                 fileName <- ((HttpRequestUtil.getInstance ())#generateFileName (((Obj.magic (!fileItem))#getName ())));
                 if ((String.ends_with ~suffix:("/") (!filePath)) || (String.ends_with ~suffix:("\\") (!filePath))) then begin
                     filePath := (!filePath ^ fileName)

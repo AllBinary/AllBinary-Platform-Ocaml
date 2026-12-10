@@ -101,7 +101,7 @@ class basicGeographicMapCellPositionFactory (geographicMapInterface_arg) =
     method createInstance : 'return. int * int * int * int -> 'return = fun ((i_column : int), (i_row : int), (width : int), (height : int)) ->
         begin
         let cellPositionCanBeNull : Obj.t ref = ref ((Obj.repr geographicMapCellPositionArray.(i_row).(i_column))) in ();
-        if (!cellPositionCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!cellPositionCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             cellPositionCanBeNull := (Obj.repr (((Obj.magic geographicMapCellPositionFactoryInterface)#getInstance ((Obj.magic geographicMapInterface), i_column, i_row, columns, rows, width, height))));
             geographicMapCellPositionArray.(i_row).(i_column) <- (Obj.magic !cellPositionCanBeNull)
         end;

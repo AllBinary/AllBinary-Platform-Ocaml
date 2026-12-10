@@ -120,7 +120,7 @@ class baseMusicService () =
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStateStrings#oN_START_COMMAND));
         let musicStrings : MusicStrings.musicStrings ref = ref (((MusicStrings.getInstance ()) :> MusicStrings.musicStrings)) in ();
-        if ((Obj.magic intent_arg) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic intent_arg))) != (Obj.repr ((Obj.magic 0)))) then begin
             let command : int ref = ref (((Obj.magic intent_arg)#getIntExtra (commonStateStrings#oN_START_COMMAND, (- 1)))) in ();
             ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#cOMMAND_LABEL ^ java_string_of (Obj.repr (!command))), (Obj.magic self), commonStateStrings#oN_START_COMMAND));
             if (!command = 1) then begin

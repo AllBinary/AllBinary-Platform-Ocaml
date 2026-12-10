@@ -143,7 +143,7 @@ class highScoresCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBin
         let highScoresArray = Obj.repr highScoresArray in
         begin
         (try
-            if ((Obj.magic highScoresArray) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic highScoresArray))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((self#commonStrings)#sTART))#appendint ((Array.length (Obj.magic highScoresArray)))))), (Obj.magic self), "setHighScoresArray"))
             end else begin
                 ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "setHighScoresArray"))

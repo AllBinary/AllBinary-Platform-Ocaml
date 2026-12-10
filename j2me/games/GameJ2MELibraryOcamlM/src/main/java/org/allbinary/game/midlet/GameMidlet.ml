@@ -338,11 +338,11 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         begin
         (try
             let displayableAsString : string ref = ref (nO_DISPLAYABLE) in ();
-            if ((Obj.magic displayable) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic displayable))) != (Obj.repr ((Obj.magic 0)))) then begin
                 displayableAsString := (java_string_of (Obj.repr (Obj.magic displayable)))
             end;
             let label : string ref = ref (nO_COMMAND) in ();
-            if ((Obj.magic command) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic command))) != (Obj.repr ((Obj.magic 0)))) then begin
                 label := ((Obj.magic command)#getLabel ())
             end;
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (cOMMAND_NAME))#append (!label))#append (dISPLAYABLE))#append (!displayableAsString)))), (Obj.magic self), cOMMAND_ACTION))));

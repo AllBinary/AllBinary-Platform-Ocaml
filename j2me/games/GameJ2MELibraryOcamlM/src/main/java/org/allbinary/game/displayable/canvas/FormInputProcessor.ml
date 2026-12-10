@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.input.GameKey *)
 (* import org.allbinary.game.input.GameKeyEventSourceInterface *)
 (* import org.allbinary.game.input.GameKeyFactory *)
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputFactory *)
 (* import org.allbinary.game.input.InputProcessor *)
 (* import org.allbinary.game.input.PlatformKeyFactory *)
@@ -69,7 +69,7 @@ class formInputProcessor (allBinaryGameCanvas_arg) =
         begin
         (try
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append (inputFactory#kEY_CODE_LABEL))#appendint (keyCode))#append ((CommonSeps.getInstance ())#sPACE))#append (inputFactory#dEVICE_ID_LABEL))#appendint (deviceId)))), (Obj.magic self), (self#gameInputStrings)#kEY_PRESSED))));
-            let input : GameInput.gameInput ref = ref (((inputFactory#getInstanceById (keyCode)) :> GameInput.gameInput)) in ();
+            let input : AllBinaryInput.allBinaryInput ref = ref (((inputFactory#getInstanceById (keyCode)) :> AllBinaryInput.allBinaryInput)) in ();
             let gameKeyEvent : GameKeyEvent.gameKeyEvent ref = ref (((gameKeyEventFactory#getInstanceForInput ((Obj.magic allBinaryGameCanvas), !input)) :> GameKeyEvent.gameKeyEvent)) in ();
             ignore (downKeyEventHandler#fireEventForGameKeyEvent (!gameKeyEvent))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -82,7 +82,7 @@ class formInputProcessor (allBinaryGameCanvas_arg) =
         let canvas = Obj.repr canvas in
         begin
         (try
-            let input : GameInput.gameInput ref = ref (((inputFactory#getInstanceById (keyCode)) :> GameInput.gameInput)) in ();
+            let input : AllBinaryInput.allBinaryInput ref = ref (((inputFactory#getInstanceById (keyCode)) :> AllBinaryInput.allBinaryInput)) in ();
             if ((Obj.magic platformKeyFactory)#isEnter (!input)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((((((new StringMaker.stringMaker ())#append (inputFactory#kEY_CODE_LABEL))#appendint (keyCode))#append ((CommonSeps.getInstance ())#sPACE))#append (inputFactory#dEVICE_ID_LABEL))#appendint (deviceId)))), (Obj.magic self), (self#gameInputStrings)#kEY_RELEASED))));
                 let gameKey : GameKey.gameKey ref = ref (((GameKeyFactory.getInstance ())#kEY_NUM0 :> GameKey.gameKey)) in ();

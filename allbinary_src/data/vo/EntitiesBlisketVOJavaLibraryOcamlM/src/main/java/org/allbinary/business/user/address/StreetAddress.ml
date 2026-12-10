@@ -173,7 +173,7 @@ class streetAddress () =
         try
         begin
         let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-        if (((((((((((((self#getName ()) = (Obj.magic 0)) && ((String.compare (self#getName ()) (!eMPTY_STRING)) == 0)) && ((self#getStreet ()) == (Obj.magic 0))) && ((String.compare (self#getStreet ()) (!eMPTY_STRING)) == 0)) && ((self#getCity ()) == (Obj.magic 0))) && ((String.compare (self#getCity ()) (!eMPTY_STRING)) == 0)) && ((self#getState ()) == (Obj.magic 0))) && ((String.compare (self#getState ()) (!eMPTY_STRING)) == 0)) && ((self#getCode ()) == (Obj.magic 0))) && ((String.compare (self#getCode ()) (!eMPTY_STRING)) == 0)) && ((self#getCountry ()) == (Obj.magic 0))) && ((String.compare (self#getCountry ()) (!eMPTY_STRING)) == 0)) then begin
+        if (((((((((((((Obj.repr ((self#getName ()))) == (Obj.repr ((Obj.magic 0)))) && ((String.compare (self#getName ()) (!eMPTY_STRING)) == 0)) && ((Obj.repr ((self#getStreet ()))) == (Obj.repr ((Obj.magic 0))))) && ((String.compare (self#getStreet ()) (!eMPTY_STRING)) == 0)) && ((Obj.repr ((self#getCity ()))) == (Obj.repr ((Obj.magic 0))))) && ((String.compare (self#getCity ()) (!eMPTY_STRING)) == 0)) && ((Obj.repr ((self#getState ()))) == (Obj.repr ((Obj.magic 0))))) && ((String.compare (self#getState ()) (!eMPTY_STRING)) == 0)) && ((Obj.repr ((self#getCode ()))) == (Obj.repr ((Obj.magic 0))))) && ((String.compare (self#getCode ()) (!eMPTY_STRING)) == 0)) && ((Obj.repr ((self#getCountry ()))) == (Obj.repr ((Obj.magic 0))))) && ((String.compare (self#getCountry ()) (!eMPTY_STRING)) == 0)) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false
@@ -185,7 +185,7 @@ class streetAddress () =
         try
         begin
         let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
-        if (((((((((((((self#getName ()) = (Obj.magic 0)) || ((String.compare (self#getName ()) (!eMPTY_STRING)) == 0)) || ((self#getStreet ()) == (Obj.magic 0))) || ((String.compare (self#getStreet ()) (!eMPTY_STRING)) == 0)) || ((self#getCity ()) == (Obj.magic 0))) || ((String.compare (self#getCity ()) (!eMPTY_STRING)) == 0)) || ((self#getState ()) == (Obj.magic 0))) || ((String.compare (self#getState ()) (!eMPTY_STRING)) == 0)) || ((self#getCode ()) == (Obj.magic 0))) || ((String.compare (self#getCode ()) (!eMPTY_STRING)) == 0)) || ((self#getCountry ()) == (Obj.magic 0))) || ((String.compare (self#getCountry ()) (!eMPTY_STRING)) == 0)) then begin
+        if (((((((((((((Obj.repr ((self#getName ()))) == (Obj.repr ((Obj.magic 0)))) || ((String.compare (self#getName ()) (!eMPTY_STRING)) == 0)) || ((Obj.repr ((self#getStreet ()))) == (Obj.repr ((Obj.magic 0))))) || ((String.compare (self#getStreet ()) (!eMPTY_STRING)) == 0)) || ((Obj.repr ((self#getCity ()))) == (Obj.repr ((Obj.magic 0))))) || ((String.compare (self#getCity ()) (!eMPTY_STRING)) == 0)) || ((Obj.repr ((self#getState ()))) == (Obj.repr ((Obj.magic 0))))) || ((String.compare (self#getState ()) (!eMPTY_STRING)) == 0)) || ((Obj.repr ((self#getCode ()))) == (Obj.repr ((Obj.magic 0))))) || ((String.compare (self#getCode ()) (!eMPTY_STRING)) == 0)) || ((Obj.repr ((self#getCountry ()))) == (Obj.repr ((Obj.magic 0))))) || ((String.compare (self#getCountry ()) (!eMPTY_STRING)) == 0)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
         true
@@ -358,7 +358,7 @@ let jinit_streetAddress_1_HashMap (jself : Obj.t) ((address : java_hash_map)) : 
         self#set_code ((Obj.magic (address#get ((StreetAddressData.get_cODE ())))));
         self#set_country ((Obj.magic (address#get ((StreetAddressData.get_cOUNTRY ())))));
         let def : string ref = ref ((Obj.magic (address#get ((StreetAddressData.get_dEFAULT ()))))) in ();
-        if ((!def <> (Obj.magic 0)) && ((String.compare (!def) ((StreetAddressData.get_dEFAULT ()))) == 0)) then begin
+        if (((Obj.repr (!def)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!def) ((StreetAddressData.get_dEFAULT ()))) == 0)) then begin
             self#set_isDefault (true)
         end else begin
             self#set_isDefault (false)
@@ -426,7 +426,7 @@ let new_streetAddress_1_HashMap ((address : java_hash_map)) =
         self#set_code ((Obj.magic (address#get ((StreetAddressData.get_cODE ())))));
         self#set_country ((Obj.magic (address#get ((StreetAddressData.get_cOUNTRY ())))));
         let def : string ref = ref ((Obj.magic (address#get ((StreetAddressData.get_dEFAULT ()))))) in ();
-        if ((!def <> (Obj.magic 0)) && ((String.compare (!def) ((StreetAddressData.get_dEFAULT ()))) == 0)) then begin
+        if (((Obj.repr (!def)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!def) ((StreetAddressData.get_dEFAULT ()))) == 0)) then begin
             self#set_isDefault (true)
         end else begin
             self#set_isDefault (false)

@@ -43,7 +43,7 @@ class logUtil () =
             raise (Java_return (Obj.repr (())))
         end;
         let exception_ : Obj.t ref = ref ((Obj.repr ((Obj.magic log)#getThrowable ()))) in ();
-        if (!exception_ == (Obj.magic 0)) then begin
+        if ((Obj.repr (!exception_)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (())))
         end;
         let specialMessage : string ref = ref (((Obj.magic log)#getSpecialMessage ())) in ();
@@ -71,7 +71,7 @@ class logUtil () =
         let exception_ = Obj.repr exception_ in
         begin
         let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
-        if ((java_get_class (Obj.repr anyType)) <> (Obj.magic 0)) then begin
+        if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
             className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
         end;
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();

@@ -79,7 +79,7 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
     method isAnyDataWorkerRunning () : bool =
         try
         begin
-        if ((captureThread != (Obj.magic 0)) && (((((captureThread#isAlive ()) || ((self#getCaptureWorker ())#isRunning ())) || ((self#getMotionRectanglesWorker ())#isRunning ())) || ((self#getImageComparisonWorker ())#isRunning ())))) then begin
+        if (((Obj.repr (captureThread)) != (Obj.repr ((Obj.magic 0)))) && (((((captureThread#isAlive ()) || ((self#getCaptureWorker ())#isRunning ())) || ((self#getMotionRectanglesWorker ())#isRunning ())) || ((self#getImageComparisonWorker ())#isRunning ())))) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false

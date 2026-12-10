@@ -18,7 +18,7 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.game.input.GameKeyEventSourceInterface *)
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputFactory *)
 (* import org.allbinary.logic.NullUtil *)
 (* import org.allbinary.logic.communication.log.LogUtil *)

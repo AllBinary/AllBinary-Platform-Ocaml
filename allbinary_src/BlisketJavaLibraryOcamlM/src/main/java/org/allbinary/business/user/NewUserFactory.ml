@@ -50,7 +50,7 @@ and getInstance_j2 : 'any1 'return. 'any1 * java_hash_map -> 'return = fun (http
         let httpServletRequest = Obj.repr httpServletRequest in
         try
         begin
-        if (propertiesHashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (propertiesHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic httpServletRequest)))#toHashMap ()) :> java_hash_map)) in ();
             let roleString : string ref = ref ((Obj.magic (propertiesHashMap#get ((UserRoleData.get_nAME ()))))) in ();
             ignore ((!requestHashMap)#put ((UserRoleData.get_nAME ()), !roleString));

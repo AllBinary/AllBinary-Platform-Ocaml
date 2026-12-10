@@ -92,16 +92,16 @@ class payment () =
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         let aFalse : bool ref = ref (false) in ();
-        if ((name = (Obj.magic 0)) || ((String.compare name ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
+        if (((Obj.repr (name)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare name ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
             raise (Java_return (Obj.repr (!aFalse)))
         end;
-        if ((type_ = (Obj.magic 0)) || ((String.compare type_ ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
+        if (((Obj.repr (type_)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare type_ ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
             raise (Java_return (Obj.repr (!aFalse)))
         end;
-        if ((expiration = (Obj.magic 0)) || ((String.compare expiration ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
+        if (((Obj.repr (expiration)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare expiration ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
             raise (Java_return (Obj.repr (!aFalse)))
         end;
-        if ((number = (Obj.magic 0)) || ((String.compare number ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
+        if (((Obj.repr (number)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare number ((!stringUtil)#eMPTY_STRING)) == 0)) then begin
             raise (Java_return (Obj.repr (!aFalse)))
         end;
         if ((String.length number) > (CreditCardType.get_mAXLEN ())) then begin
@@ -403,7 +403,7 @@ let jinit_payment_1_HashMap (jself : Obj.t) ((payment : java_hash_map)) : unit =
         self#set_number ((Obj.magic ((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (self#encryption))))))))#decrypt ((Obj.magic (payment#get ((PaymentData.get_nUMBER ()))))))));
         self#set_id ((Obj.magic (payment#get ((PaymentData.get_iD ())))));
         let def : string ref = ref ((Obj.magic (payment#get ((EntryData.getInstance ())#dEFAULT)))) in ();
-        if ((!def <> (Obj.magic 0)) && ((String.compare (!def) ((EntryData.getInstance ())#dEFAULT)) == 0)) then begin
+        if (((Obj.repr (!def)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!def) ((EntryData.getInstance ())#dEFAULT)) == 0)) then begin
             self#set_isDefault (true)
         end else begin
             self#set_isDefault (false)
@@ -446,7 +446,7 @@ let new_payment_1_HashMap ((payment : java_hash_map)) =
         self#set_number ((Obj.magic ((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (self#encryption))))))))#decrypt ((Obj.magic (payment#get ((PaymentData.get_nUMBER ()))))))));
         self#set_id ((Obj.magic (payment#get ((PaymentData.get_iD ())))));
         let def : string ref = ref ((Obj.magic (payment#get ((EntryData.getInstance ())#dEFAULT)))) in ();
-        if ((!def <> (Obj.magic 0)) && ((String.compare (!def) ((EntryData.getInstance ())#dEFAULT)) == 0)) then begin
+        if (((Obj.repr (!def)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!def) ((EntryData.getInstance ())#dEFAULT)) == 0)) then begin
             self#set_isDefault (true)
         end else begin
             self#set_isDefault (false)

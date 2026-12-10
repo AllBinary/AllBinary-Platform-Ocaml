@@ -54,8 +54,8 @@ class transformInfoObjectFactory () =
             !classes.(0) <- "TransformInfoInterface";
             !params.(0) <- (Obj.repr ((Obj.magic (Obj.magic transformInfoInterface))));
             let anyType : TransformInterface.transformInterface ref = ref (((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), ((Obj.magic transformInfoInterface)#getObjectFile ()), !classes, !params))) :> TransformInterface.transformInterface)) in ();
-            if (!anyType == (Obj.magic 0)) then begin
-                if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
+            if ((Obj.repr (!anyType)) == (Obj.repr ((Obj.magic 0)))) then begin
+                if ((Obj.repr ((Obj.magic transformInfoInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore ((!stringBuffer)#append ("\nNo Such View Name: "));
                     ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getName ())));
@@ -69,7 +69,7 @@ class transformInfoObjectFactory () =
             (Obj.magic (!anyType))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed To Get Instance: ") in ();
-            if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic transformInfoInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
                 error := (!error ^ ((Obj.magic transformInfoInterface)#getName ()))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin

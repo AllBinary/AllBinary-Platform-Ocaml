@@ -144,7 +144,7 @@ class imageCopyUtil () =
         let image : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
         if (((Obj.magic (!originalImage2))#isMutable ()) && mutable_) then begin
             let originalMutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-            if (((Obj.magic (!originalMutableImage))#getImage ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr (((Obj.magic (!originalMutableImage))#getImage ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic (!originalMutableImage)))#image#getImageData ()))) in ();
                 let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageData2))#scaledTo (width, height)))) in ();
                 image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr ((Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1_ImageData" (Obj.repr ((Obj.magic !imageData))))))))))
@@ -153,7 +153,7 @@ class imageCopyUtil () =
             end
         end else begin
             let originalImmutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-            if (((Obj.magic (!originalImmutableImage))#getImage ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr (((Obj.magic (!originalImmutableImage))#getImage ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic (!originalImmutableImage)))#image#getImageData ()))) in ();
                 if ((width > 0) && (height > 0)) then begin
                     let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageData2))#scaledTo (width, height)))) in ();
@@ -235,7 +235,7 @@ class imageCopyUtil () =
         end else begin
             if (((Obj.magic (!originalImage2))#isMutable ()) && mutable_) then begin
                 let originalMutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-                if (((Obj.magic (!originalMutableImage))#getImage ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr (((Obj.magic (!originalMutableImage))#getImage ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic (!originalMutableImage)))#image#getImageData ()))) in ();
                     let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageData2))#scaledTo (width, height)))) in ();
                     image := Obj.repr ((Obj.obj (java_new "SwtMutableImage" (Obj.repr ((Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1_ImageData" (Obj.repr ((Obj.magic !imageData))))))))))
@@ -244,7 +244,7 @@ class imageCopyUtil () =
                 end
             end else begin
                 let originalImmutableImage : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic !originalImage2)))) in ();
-                if (((Obj.magic (!originalImmutableImage))#getImage ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr (((Obj.magic (!originalImmutableImage))#getImage ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     let imageData2 : Obj.t ref = ref ((Obj.repr ((Obj.magic (Obj.magic (!originalImmutableImage)))#image#getImageData ()))) in ();
                     let imageData : Obj.t ref = ref ((Obj.repr ((Obj.magic (!imageData2))#scaledTo (width, height)))) in ();
                     image := Obj.repr ((Obj.obj (java_new "SwtImmutableImage" (Obj.repr (((Obj.magic originalImage)#getName ()), (Obj.magic (java_call_static "SwtDeviceComponent.createImage_j1_ImageData" (Obj.repr ((Obj.magic !imageData))))))))))

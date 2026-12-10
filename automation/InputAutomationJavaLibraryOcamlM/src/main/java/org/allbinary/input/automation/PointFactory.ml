@@ -28,7 +28,7 @@ let () = java_register_static "PointFactory.set_pointArray" (fun value' -> set_p
 let getInstance : 'return. int * int -> 'return = fun ((x : int), (y : int)) ->
         begin
         let point : Obj.t ref = ref ((Obj.repr (Obj.magic !pointArray).(x).(y))) in ();
-        if ((Obj.magic !point) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !point))) == (Obj.repr ((Obj.magic 0)))) then begin
             (Obj.magic !pointArray).(x).(y) <- (new Point.point (x, y));
             point := Obj.repr ((Obj.magic !pointArray).(x).(y))
         end;

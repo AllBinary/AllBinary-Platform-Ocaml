@@ -17,12 +17,12 @@
 
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputFactory *)
 
 class motionGestureInput ((id_arg : int), (name_arg : string)) =
   object (self)
-    inherit GameInput.gameInput (id_arg, name_arg)
+    inherit AllBinaryInput.allBinaryInput (id_arg, name_arg)
     
 
     initializer

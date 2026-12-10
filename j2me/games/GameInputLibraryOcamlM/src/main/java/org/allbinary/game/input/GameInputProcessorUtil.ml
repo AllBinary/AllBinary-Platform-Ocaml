@@ -25,7 +25,7 @@ let init ((inputProcessorArray : GameInputProcessor.gameInputProcessor array)) :
         let total : int ref = ref ((InputFactory.getInstance ())#mAX) in ();
         for index = 0 to !total - 1 do
             let inputProcessorCanBeNull : GameInputProcessor.gameInputProcessor ref = ref ((inputProcessorArray.(index) :> GameInputProcessor.gameInputProcessor)) in ();
-            if (!inputProcessorCanBeNull == (Obj.magic 0)) then begin
+            if ((Obj.repr (!inputProcessorCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
                 inputProcessorArray.(index) <- (!noInputProcessor :> GameInputProcessor.gameInputProcessor)
             end
         done

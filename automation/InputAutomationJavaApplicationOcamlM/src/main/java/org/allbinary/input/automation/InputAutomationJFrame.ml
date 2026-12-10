@@ -201,7 +201,7 @@ class inputAutomationJFrame () =
         let inputAutomationConfigurationFactory : InputAutomationConfigurationFactory.inputAutomationConfigurationFactory ref = ref (((InputAutomationConfigurationFactory.getInstance ()) :> InputAutomationConfigurationFactory.inputAutomationConfigurationFactory)) in ();
         ignore ((!inputAutomationConfigurationFactory)#init ((InputAutomationClientInformationFactory.getInstance ())));
         let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr ((!inputAutomationConfigurationFactory)#inputAutomationConfiguration#getInputAutomationModuleConfigurationList ()))) in ();
-        if ((Obj.magic !inputAutomationModuleConfigurationList) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList))) == (Obj.repr ((Obj.magic 0)))) then begin
             ()
         end else begin
             inputAutomationModuleConfigurations <- (InputAutomationModuleConfigurations.new_inputAutomationModuleConfigurations_1 ((Obj.magic !inputAutomationModuleConfigurationList)))
@@ -490,7 +490,7 @@ class inputAutomationJFrame () =
         begin
         if ((Obj.magic stopOnFocusJCheckBoxMenuItem)#isSelected ()) then begin
             ignore ((Obj.magic logUtil)#putF ("Stopping", (Obj.magic self), "focusGained"));
-            if (runnableInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (runnableInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (runnableInterface#setRunning (false))
             end
         end
@@ -513,7 +513,7 @@ class inputAutomationJFrame () =
         begin
         (try
             let gameAutomationRobotModuleNameString : string ref = ref ((Obj.magic ((Obj.magic inputAutomationModuleJList)#getSelectedValue ()))) in ();
-            if (!gameAutomationRobotModuleNameString <> (Obj.magic 0)) then begin
+            if ((Obj.repr (!gameAutomationRobotModuleNameString)) != (Obj.repr ((Obj.magic 0)))) then begin
                 inputAutomationModuleInterface <- (inputAutomationModuleFactory#getInstance (!gameAutomationRobotModuleNameString));
                 ignore ((self#getAutomationModuleConfigurationJPanel ())#removeAll ());
                 let layout : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getAutomationModuleConfigurationJPanel ())#getLayout ())))) in ();
@@ -533,7 +533,7 @@ class inputAutomationJFrame () =
 
     method stopJMenuItemActionPerformed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        if (runnableInterface != (Obj.magic 0)) then begin
+        if ((Obj.repr (runnableInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (runnableInterface#setRunning (false))
         end else begin
             ignore ((Obj.magic noModuleSelectedJDialog)#setVisible (true));
@@ -546,9 +546,9 @@ class inputAutomationJFrame () =
         begin
         (try
             ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), "startJMenuItemActionPerformed"));
-            if (inputAutomationModuleInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (inputAutomationModuleInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 runnableInterface <- (inputAutomationModuleInterface#getInstance ());
-                if (runnableInterface != (Obj.magic 0)) then begin
+                if ((Obj.repr (runnableInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                     thread <- (Obj.obj (java_new "Thread" (Obj.repr (runnableInterface))));
                     ignore (thread#setPriority ((1 + 1)));
                     ignore (thread#start ())
@@ -647,7 +647,7 @@ class inputAutomationJFrame () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "onRemove"));
             let inputAutomationConfiguration : InputAutomationConfiguration.inputAutomationConfiguration ref = ref (((InputAutomationConfigurationFactory.getInstance ())#inputAutomationConfiguration :> InputAutomationConfiguration.inputAutomationConfiguration)) in ();
             let inputAutomationModuleConfigurationList : Obj.t ref = ref ((Obj.repr ((!inputAutomationConfiguration)#getInputAutomationModuleConfigurationList ()))) in ();
-            if ((Obj.magic !inputAutomationModuleConfigurationList) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList))) == (Obj.repr ((Obj.magic 0)))) then begin
                 let logUtil_arg : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
                 let commonStrings_arg : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic (!logUtil_arg))#putF (("inputAutomationModuleConfigurationList: " ^ java_string_of (Obj.repr ((Obj.magic !inputAutomationModuleConfigurationList)))), (Obj.magic self), (!commonStrings_arg)#iNIT));
@@ -724,7 +724,7 @@ let rec create : 'any1. 'any1 -> unit = fun (inputAutomationBundleActivatorListe
                     ignore ((Obj.magic (!logUtil_arg))#putF ("Running", (Obj.magic self), (!commonStrings_arg)#rUN));
                     iNPUTAUTOMATION_JFRAME := Obj.repr ((new inputAutomationJFrame ()));
                     ignore ((InputRobotFactory.getInstance ())#addListener ((getInstance ())));
-                    if ((Obj.magic inputAutomationBundleActivatorListenerInterface) != (Obj.magic 0)) then begin
+                    if ((Obj.repr ((Obj.magic inputAutomationBundleActivatorListenerInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
                         ignore ((Obj.magic inputAutomationBundleActivatorListenerInterface)#registerAsService ());
                         ignore ((Obj.magic inputAutomationBundleActivatorListenerInterface)#useServices ())
                     end;

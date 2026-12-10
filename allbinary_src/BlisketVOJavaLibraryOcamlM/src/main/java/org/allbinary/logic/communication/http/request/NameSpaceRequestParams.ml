@@ -95,7 +95,7 @@ class nameSpaceRequestParams () =
         try
         begin
         let rootNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (rootElementPackage, ((Obj.magic document)#getChildNodes ()))))) in ();
-        if ((Obj.magic !rootNode) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !rootNode))) == (Obj.repr ((Obj.magic 0)))) then begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                 ignore ((Obj.magic logUtil)#putF ((((("\nAppending Document Root: " ^ "\nElementName: ") ^ rootElementPackage) ^ "\nProperties: ") ^ (java_string_of (Obj.repr packagePropertiesHashMap))), (Obj.magic self), "getRootNode"))
             end;
@@ -129,7 +129,7 @@ class nameSpaceRequestParams () =
             let nextPropertyName : string ref = ref ((Obj.magic !propertyNameSetArray.(index))) in ();
             let propertyValue : string ref = ref (((StringUtil.getInstance ())#getNonNull ((Obj.magic (nextPackagePropertiesHashMap#get (!nextPropertyName)))))) in ();
             let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow (!nextPropertyName, ((Obj.magic node)#getChildNodes ()))))) in ();
-            if ((Obj.magic !valueNode) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !valueNode))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let existingElementNodeTextNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode)))) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF ((((((((("\nIf property: \"" ^ !nextPropertyName) ^ " is the same as:\n") ^ "Node: ") ^ java_string_of (Obj.repr (((Obj.magic node)#getNodeName ())))) ^ " then: ") ^ !propertyValue) ^ "==") ^ !existingElementNodeTextNodeValue), (Obj.magic self), "addNewProperties"))
@@ -161,7 +161,7 @@ class nameSpaceRequestParams () =
         end;
         let propertyValue : string ref = ref ((Obj.magic (nextPackagePropertiesHashMap#get ((DomData.get_vALUE ()))))) in ();
         let valueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
-        if ((Obj.magic !valueNode) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !valueNode))) != (Obj.repr ((Obj.magic 0)))) then begin
             let existingElementNodeTextNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !valueNode)))) in ();
             if ((String.compare (!propertyValue) (!existingElementNodeTextNodeValue)) == 0) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin

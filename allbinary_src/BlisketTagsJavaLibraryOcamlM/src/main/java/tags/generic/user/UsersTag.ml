@@ -44,7 +44,7 @@ class usersTag () =
         (try
             ignore (self#setName ("Generic Users View"));
             ignore (self#setObjectFile ("views.generic.user.UsersValidationView"));
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((self#getPropertiesHashMap ())#put ((UserRoleData.get_nAME ()), role));
                 if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ()

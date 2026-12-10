@@ -199,7 +199,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         ignore (super#setVisible (true));
         if (((Obj.magic canvasHolderJPanel)#getComponentCount ()) == 1) then begin
             let component : Obj.t ref = ref ((Obj.repr ((Obj.magic canvasHolderJPanel)#getComponent (0)))) in ();
-            if ((Obj.magic !component) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !component))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!component))#repaint ())
             end
         end
@@ -210,7 +210,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         ignore (super#setVisible (true));
         if (((Obj.magic canvasHolderJPanel)#getComponentCount ()) == 1) then begin
             let component : Obj.t ref = ref ((Obj.repr ((Obj.magic canvasHolderJPanel)#getComponent (0)))) in ();
-            if ((Obj.magic !component) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !component))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic (!component))#repaint ())
             end
         end
@@ -236,7 +236,7 @@ class workAreaJPanel (workAreaDom, dimension) =
     method initDuplicate : 'any1. 'any1 -> unit = fun (newCanvasJPanel) ->
         let newCanvasJPanel = Obj.repr newCanvasJPanel in
         begin
-        if ((Obj.magic newCanvasJPanel) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic newCanvasJPanel))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (canvasJPanelList#add ((Obj.magic newCanvasJPanel)));
             (self#select_j1_int (((canvasJPanelList#size ()) - 1)))
         end
@@ -319,7 +319,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         if (index < (canvasJPanelList#size ())) then begin
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
-            if ((Obj.magic !canvasJPanel) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !canvasJPanel))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic canvasHolderJPanel)#removeAll ());
                 ignore ((Obj.magic canvasHolderJPanel)#add ((Obj.magic !canvasJPanel)));
                 selectedFrame <- index;
@@ -334,7 +334,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         if (index < (canvasJPanelList#size ())) then begin
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
-            if ((Obj.magic !canvasJPanel) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !canvasJPanel))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic canvasHolderJPanel)#removeAll ());
                 ignore ((Obj.magic canvasHolderJPanel)#add ((Obj.magic !canvasJPanel)));
                 selectedFrame <- index;
@@ -351,7 +351,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         let canvasJPanelHashMap : java_hash_map ref = ref (((self#getCanvasHashMap ()) :> java_hash_map)) in ();
         let frameInteger : int ref = ref ((Obj.magic ((!canvasJPanelHashMap)#get ((Obj.magic treeNode))))) in ();
-        if (!frameInteger != (Obj.magic 0)) then begin
+        if ((Obj.repr (!frameInteger)) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#select_j1_int ((!frameInteger)))
         end
         end [@@warning "-7-20"]
@@ -481,7 +481,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         let treeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic evt)#getTreeNode ()))) in ();
         let frameInt : int ref = ref ((Obj.magic ((!canvasJPanelHashMap)#get (((Obj.magic evt)#getTreeNode ()))))) in ();
         let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get ((!frameInt)))))) in ();
-        if ((Obj.magic !canvasJPanel) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !canvasJPanel))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic (!canvasJPanel))#addAngle (((Obj.magic evt)#getAngle ())));
             (self#select_j1_int ((!frameInt)))
         end;

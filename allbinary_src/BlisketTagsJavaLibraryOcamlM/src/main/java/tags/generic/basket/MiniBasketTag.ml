@@ -35,7 +35,7 @@ class miniBasketTag () =
         (try
             ignore (self#setName ("Mini Basket View"));
             ignore (self#setObjectFile ("views.generic.basket.mini.ValidationView"));
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((self#getCommand ())#compareTo ((GLOBALS2.get_vIEW ()))) == 0) then begin
                     ()
                 end else begin

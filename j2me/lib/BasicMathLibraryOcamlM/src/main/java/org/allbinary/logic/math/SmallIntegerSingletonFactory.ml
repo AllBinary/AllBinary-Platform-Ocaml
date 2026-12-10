@@ -147,7 +147,7 @@ class smallIntegerSingletonFactory () =
     method createInstance ((index : int)) : int =
         begin
         let integer : int ref = ref ((self#getAt (index))) in ();
-        if (!integer == (Obj.magic 0)) then begin
+        if ((Obj.repr (!integer)) == (Obj.repr ((Obj.magic 0)))) then begin
             integer := (Obj.obj (java_new "Integer" (Obj.repr (index))))
         end;
         !integer
@@ -157,7 +157,7 @@ class smallIntegerSingletonFactory () =
     method getString ((index : int)) : string =
         begin
         let i : int ref = ref ((index + nEGATIVE_MAX)) in ();
-        if (sTRING_ARRAY.(!i) == (Obj.magic 0)) then begin
+        if ((Obj.repr (sTRING_ARRAY.(!i))) == (Obj.repr ((Obj.magic 0)))) then begin
             sTRING_ARRAY.(!i) <- (java_string_of (Obj.repr iNTEGER_ARRAY.(!i)))
         end;
         sTRING_ARRAY.(!i)

@@ -145,7 +145,7 @@ class inventorySearchUtil () =
                 let inventoryNode : Obj.t ref = ref ((Obj.repr (((!viewDocumentInterface)#getDoc ())#createElement ((InventoryData.get_iNVENTORY ()))))) in ();
                 ignore (((!viewDocumentInterface)#getBaseNode ())#appendChild ((Obj.magic !inventoryNode)));
                 ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_pAGE ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!startPage)))))))));
-                if (((Obj.magic searchRequest)#getFileBaseName ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr (((Obj.magic searchRequest)#getFileBaseName ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic (!inventoryNode))#appendChild (((Obj.magic searchRequest)#getFileBaseNameNode (((!viewDocumentInterface)#getDoc ())))))
                 end;
                 let currentPage : int ref = ref ((- 1)) in ();
@@ -173,7 +173,7 @@ class inventorySearchUtil () =
                                 inventoryNode := Obj.repr ((((!viewDocumentInterface)#getDoc ())#createElement ((InventoryData.get_iNVENTORY ()))));
                                 ignore (((!viewDocumentInterface)#getBaseNode ())#appendChild ((Obj.magic !inventoryNode)));
                                 ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_pAGE ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr ((!currentPage + 1))))))))));
-                                if (((Obj.magic searchRequest)#getFileBaseName ()) != (Obj.magic 0)) then begin
+                                if ((Obj.repr (((Obj.magic searchRequest)#getFileBaseName ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                                     ignore ((Obj.magic (!inventoryNode))#appendChild (((Obj.magic searchRequest)#getFileBaseNameNode (((!viewDocumentInterface)#getDoc ())))))
                                 end
                             end;

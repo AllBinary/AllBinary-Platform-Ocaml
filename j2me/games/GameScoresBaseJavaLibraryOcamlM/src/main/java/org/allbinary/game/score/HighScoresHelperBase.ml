@@ -34,7 +34,7 @@ class highScoresHelperBase () =
     method setHighScoresArray : 'any1. 'any1 -> unit = fun (highScoresArrayP_arg) ->
         let highScoresArrayP_arg = Obj.repr highScoresArrayP_arg in
         begin
-        if ((Obj.magic highScoresArrayP_arg) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic highScoresArrayP_arg))) != (Obj.repr ((Obj.magic 0)))) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((!commonStrings)#sTART))#appendint ((Array.length (Obj.magic highScoresArrayP_arg)))))), (Obj.magic self), "setHighScoresArray"))
         end else begin

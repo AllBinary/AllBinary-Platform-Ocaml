@@ -75,7 +75,7 @@ class basicPaymentType ((paymentMethod : string)) =
 
     method getPaymentGatewayInterfaceFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
-        if (paymentGatewayInterfaceFactoryInterface == (Obj.magic 0)) then begin
+        if ((Obj.repr (paymentGatewayInterfaceFactoryInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("PaymentGatewayInterfaceFactoryInterface is Null")))
         end;
         (Obj.magic (paymentGatewayInterfaceFactoryInterface))
@@ -84,7 +84,7 @@ class basicPaymentType ((paymentMethod : string)) =
 
     method getPaymentGatewayDomNodeFactoryInterface : 'return. unit -> 'return = fun () ->
         begin
-        if (paymentGatewayDomNodeFactoryInterface == (Obj.magic 0)) then begin
+        if ((Obj.repr (paymentGatewayDomNodeFactoryInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("PaymentGatewayDomNodeFactoryInterface is Null")))
         end;
         (Obj.magic (paymentGatewayDomNodeFactoryInterface))

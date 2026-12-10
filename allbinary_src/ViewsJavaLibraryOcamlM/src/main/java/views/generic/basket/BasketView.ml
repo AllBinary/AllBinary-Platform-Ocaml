@@ -67,7 +67,7 @@ class basketView ((transformInfoInterface_arg : TransformInfoInterface.transform
             for index = 0 to !size - 1 do
                 let product : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic !productArray.(index))))))) in ();
                 let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntity)#getItem (!product)) :> ItemInterface.itemInterface)) in ();
-                if (!itemInterface != (Obj.magic 0)) then begin
+                if ((Obj.repr (!itemInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                     let basicItemView : BasicItemView.basicItemView ref = ref (((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList))) :> BasicItemView.basicItemView)) in ();
                     let node : Obj.t ref = ref ((Obj.repr ((!basicItemView)#toXmlNode ((Obj.magic document))))) in ();
                     let numberInBasket : string ref = ref ((java_string_of (Obj.repr ((!basketInterface)#getNumberOf (!product))))) in ();

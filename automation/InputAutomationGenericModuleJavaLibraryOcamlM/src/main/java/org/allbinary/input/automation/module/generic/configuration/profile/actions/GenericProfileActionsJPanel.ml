@@ -200,7 +200,7 @@ class genericProfileActionsJPanel () =
     method updateProfileActionUI ((profileActionNameString : string)) : unit =
         begin
         ignore ((Obj.magic blankGenericProfileActionJPanel)#removeAll ());
-        if (profileActionNameString <> (Obj.magic 0)) then begin
+        if ((Obj.repr (profileActionNameString)) != (Obj.repr ((Obj.magic 0)))) then begin
             let genericProfileAction : GenericProfileAction.genericProfileAction ref = ref ((((self#getGenericProfileActions ())#getAction (profileActionNameString)) :> GenericProfileAction.genericProfileAction)) in ();
             (self#setGenericProfileActionJPanel ((new GenericProfileActionJPanel.genericProfileActionJPanel ())));
             ignore ((self#getGenericProfileActionJPanel ())#setGenericProfileAction (!genericProfileAction));

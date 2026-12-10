@@ -48,7 +48,7 @@ class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterString
         if ((Obj.magic file)#isDirectory ()) then begin
             raise (Java_return (Obj.repr (true)))
         end;
-        if ((includesString = (Obj.magic 0)) || ((java_string_index_of ((Obj.magic file)#getAbsolutePath ()) (Obj.repr (includesString))) >= 0)) then begin
+        if (((Obj.repr (includesString)) == (Obj.repr ((Obj.magic 0)))) || ((java_string_index_of ((Obj.magic file)#getAbsolutePath ()) (Obj.repr (includesString))) >= 0)) then begin
             raise (Java_return (Obj.repr ((super#visit_j1_AbFile ((Obj.magic file))))))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -63,7 +63,7 @@ class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterString
         if ((Obj.magic file)#isDirectory ()) then begin
             raise (Java_return (Obj.repr (true)))
         end;
-        if ((includesString = (Obj.magic 0)) || ((java_string_index_of ((Obj.magic file)#getAbsolutePath ()) (Obj.repr (includesString))) >= 0)) then begin
+        if (((Obj.repr (includesString)) == (Obj.repr ((Obj.magic 0)))) || ((java_string_index_of ((Obj.magic file)#getAbsolutePath ()) (Obj.repr (includesString))) >= 0)) then begin
             raise (Java_return (Obj.repr ((super#visit_j1_AbFile ((Obj.magic file))))))
         end else begin
             raise (Java_return (Obj.repr (false)))

@@ -139,7 +139,7 @@ class androidBasicTitleProgressBar ((title_arg : string), (backgroundBasicColor_
                 end else begin
                     currentImage := Obj.repr ((self#getImage (2)))
                 end;
-                if ((Obj.magic !currentImage) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !currentImage))) == (Obj.repr ((Obj.magic 0)))) then begin
                     animation <- ((NullAnimationFactory.getFactoryInstance ())#getInstance (0))
                 end else begin
                     animation <- ((new ImageAnimation.imageAnimation ((Obj.magic !currentImage), (AnimationBehavior.getInstance ()))) :> Animation.animation)

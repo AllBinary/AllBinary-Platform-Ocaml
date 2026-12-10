@@ -42,7 +42,7 @@ class pathFindingNodeCostInfoFactory ((max : int)) =
         let geographicMapCellPosition = Obj.repr geographicMapCellPosition in
         begin
         let pathFindingNodeCostInfo : PathFindingNodeCostInfo.pathFindingNodeCostInfo ref = ref (((self#getInstance_j2 ((Obj.magic goingToGeographicMapCellPosition), (Obj.magic geographicMapCellPosition))) :> PathFindingNodeCostInfo.pathFindingNodeCostInfo)) in ();
-        if (!pathFindingNodeCostInfo == (Obj.magic 0)) then begin
+        if ((Obj.repr (!pathFindingNodeCostInfo)) == (Obj.repr ((Obj.magic 0)))) then begin
             pathFindingNodeCostInfo := (new PathFindingNodeCostInfo.pathFindingNodeCostInfo (costFromStart, costToEnd));
             ignore ((!pathFindingNodeCostInfo)#setCalculatedTotalCost ());
             pathFindingNodeCostInfoAdjacencyList.(((Obj.magic geographicMapCellPosition)#getId ())).(((Obj.magic goingToGeographicMapCellPosition)#getId ())) <- !pathFindingNodeCostInfo

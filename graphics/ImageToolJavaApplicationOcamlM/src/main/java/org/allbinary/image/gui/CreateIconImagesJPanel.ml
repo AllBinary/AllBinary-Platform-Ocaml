@@ -161,7 +161,7 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
             !numberStringArray.(index) <- (string_of_int (index))
         done;
         let araster : Obj.t ref = ref ((Obj.repr ((imageProcessorInput#getBufferedImageArray ()).(0)#getAlphaRaster ()))) in ();
-        if ((Obj.magic !araster) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !araster))) == (Obj.repr ((Obj.magic 0)))) then begin
             (print_endline (java_string_of (Obj.repr ("there is no Alpha channel!!!!!!!!!"))))
         end else begin
             (print_endline (java_string_of (Obj.repr ("Alpha channel found !"))))

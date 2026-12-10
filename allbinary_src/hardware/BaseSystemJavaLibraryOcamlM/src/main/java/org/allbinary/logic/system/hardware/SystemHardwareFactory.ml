@@ -77,7 +77,7 @@ and static_toString () : string =
         let systemHardwareFactory : Obj.t ref = ref ((Obj.repr (getInstance ()))) in ();
         let osBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore ((!osBuffer)#append ("Hardware Info: \n"));
-        if ((Obj.magic (!systemHardwareFactory))#hardwareInterface != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic (!systemHardwareFactory))#hardwareInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!osBuffer)#append ((java_string_of (Obj.repr (Obj.magic (!systemHardwareFactory))#hardwareInterface))))
         end else begin
             ignore ((!osBuffer)#append ((StringUtil.getInstance ())#nULL_STRING))

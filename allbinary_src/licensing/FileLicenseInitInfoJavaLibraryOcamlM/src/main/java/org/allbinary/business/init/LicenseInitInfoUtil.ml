@@ -108,7 +108,7 @@ class licenseInitInfoUtil () =
             ignore ((Obj.magic logUtil)#putF (("LicenseInitInfo File: " ^ iNITFILENAME), (Obj.magic self), !mETHOD_NAME));
             let fileStreamFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))) in ();
             let iFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (!fileStreamFactory))#getFileInputStreamInstance (filePath, iNITFILENAME)))) in ();
-            if ((Obj.magic !iFile) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !iFile))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let iData : AbDataInputStream.abDataInputStream ref = ref (((new AbDataInputStream.abDataInputStream ((Obj.magic !iFile))) :> AbDataInputStream.abDataInputStream)) in ();
                 let initInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))) in ();
                 let decodedByteArray : int array ref = ref ((DatabaseEncoder.decode (((!iData)#readUTF ())))) in ();

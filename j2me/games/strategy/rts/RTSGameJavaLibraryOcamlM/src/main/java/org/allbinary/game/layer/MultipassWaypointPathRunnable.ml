@@ -126,7 +126,7 @@ class multipassWaypointPathRunnable () =
             ignore (((self#pathFindingLayer)#getWaypointRunnableLogHelper ())#start ((self#pathFindingLayer)));
             (self#reset2 ());
             let geographicMapCellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref ((((self#pathFindingLayer)#getCurrentGeographicMapCellPosition ()) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
-            if (!geographicMapCellPosition == (Obj.magic 0)) then begin
+            if ((Obj.repr (!geographicMapCellPosition)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Should never be running here")))
             end;
             pathFindingInfo <- (Obj.repr (((((self#targetPathFindingLayer)#getWaypointBehavior ())#getWaypoint ())#getPathFindingInfo (!geographicMapCellPosition))));

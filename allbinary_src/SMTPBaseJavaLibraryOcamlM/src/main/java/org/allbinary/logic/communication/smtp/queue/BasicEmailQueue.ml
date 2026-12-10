@@ -119,7 +119,7 @@ let () = java_register_constructor "BasicEmailQueue" (fun arguments -> Obj.repr 
 
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        if ((Obj.magic !basicEmailQueue) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !basicEmailQueue))) == (Obj.repr ((Obj.magic 0)))) then begin
             basicEmailQueue := Obj.repr ((new basicEmailQueue ()))
         end;
         (Obj.magic ((Obj.magic !basicEmailQueue)))

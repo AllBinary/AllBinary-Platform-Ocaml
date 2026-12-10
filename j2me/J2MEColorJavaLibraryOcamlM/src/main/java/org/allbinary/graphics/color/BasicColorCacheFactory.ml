@@ -43,7 +43,7 @@ class basicColorCacheFactory () =
     method getAndOrCreate : 'return. int -> 'return = fun ((integer : int)) ->
         begin
         let basicColor : BasicColor.basicColor ref = ref (((Obj.magic ((Obj.magic hashtable)#get (integer))) :> BasicColor.basicColor)) in ();
-        if (!basicColor == (Obj.magic 0)) then begin
+        if ((Obj.repr (!basicColor)) == (Obj.repr ((Obj.magic 0)))) then begin
             basicColor := ((BasicColorFactory.getInstance ())#createInstance (integer));
             ignore ((Obj.magic hashtable)#put (integer, !basicColor))
         end;

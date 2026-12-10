@@ -56,7 +56,7 @@ class gameKeyFromMotionGestureEventListener () =
                     ignore ((UpGameKeyEventHandler.getInstance ())#fireEvent (previousGameKeyEvent))
                 end;
                 previousGameKeyEvent <- !gameKeyEvent;
-                if ((!gameKeyEvent != (Obj.magic 0)) && ((Obj.repr !gameKeyEvent) != (Obj.repr (GameKeyEvent.get_nONE ())))) then begin
+                if (((Obj.repr (!gameKeyEvent)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr !gameKeyEvent) != (Obj.repr (GameKeyEvent.get_nONE ())))) then begin
                     ignore ((DownGameKeyEventHandler.getInstance ())#fireEvent (!gameKeyEvent))
                 end
             end

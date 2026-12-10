@@ -43,7 +43,7 @@ class updateValidationStoreFrontView ((transformInfoInterface_arg : TransformInf
             if ((Obj.repr ((self#newStoreFrontInterface)#isValid ())) == (Obj.repr false)) then begin
                 valid := false
             end;
-            if ((StoreFrontFactory.getInstance (((Obj.magic newStoreFrontInterface)#getName ()))) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((StoreFrontFactory.getInstance (((Obj.magic newStoreFrontInterface)#getName ()))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 valid := false
             end;
             !valid
@@ -63,7 +63,7 @@ class updateValidationStoreFrontView ((transformInfoInterface_arg : TransformInf
             if ((Obj.repr ((self#newStoreFrontInterface)#isValid ())) == (Obj.repr false)) then begin
                 ignore ((!stringBuffer)#append (((self#newStoreFrontInterface)#validationInfo ())))
             end;
-            if ((StoreFrontFactory.getInstance (((self#newStoreFrontInterface)#getName ()))) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((StoreFrontFactory.getInstance (((self#newStoreFrontInterface)#getName ()))))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("Store does not exist<br>"))
             end;
             (java_string_of (Obj.repr (!stringBuffer)))

@@ -82,7 +82,7 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
                     ignore ((Obj.magic logUtil)#put ("Existing Item With MoneyException", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
                 end
             end);
-            if ((self#itemInterface) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#itemInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Item Does Not Exist", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -150,13 +150,13 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
             let hashMap : java_hash_map ref = ref (((self#getRequestHashMap ()) :> java_hash_map)) in ();
             ignore ((!hashMap)#put (basicItemData#iD, ((self#itemInterface)#getId ())));
             let licenseObject : Obj.t ref = ref ((Obj.repr ((!hashMap)#get ((DownloadItemData.get_lICENSE_FILE ()))))) in ();
-            if (!licenseObject != (Obj.magic 0)) then begin
+            if ((Obj.repr (!licenseObject)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!hashMap)#put ((DownloadItemData.get_lICENSE_FILE ()), (((Obj.magic !licenseObject))#getName ())))
             end else begin
                 ignore ((!hashMap)#put ((DownloadItemData.get_lICENSE_FILE ()), (StringUtil.getInstance ())#eMPTY_STRING))
             end;
             let fileObject : Obj.t ref = ref ((Obj.repr ((!hashMap)#get ((DownloadItemData.get_fILE ()))))) in ();
-            if (!fileObject != (Obj.magic 0)) then begin
+            if ((Obj.repr (!fileObject)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!hashMap)#put ((DownloadItemData.get_fILE ()), (((Obj.magic !fileObject))#getName ())))
             end else begin
                 ignore ((!hashMap)#put ((DownloadItemData.get_fILE ()), (StringUtil.getInstance ())#eMPTY_STRING))
@@ -201,7 +201,7 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
             if (((StringValidationUtil.getInstance ())#isEmpty (!command)) || ((((String.compare (!command) (aDDPRODUCT)) != 0) && ((String.compare (!command) (aDDANOTHERDOWNLOADABLE)) != 0)))) then begin
                 raise (Java_return (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING)))
             end;
-            if ((self#itemInterface) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#itemInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
                 let iTEM_NOT_FOUND : string ref = ref ("Item Does Not Exist") in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF (!iTEM_NOT_FOUND, (Obj.magic self), "validationInfo()"))
@@ -253,7 +253,7 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
             end else begin
                 ()
             end;
-            if ((self#downloadableItem) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#downloadableItem))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let downloadableItemValidation : DownloadableItemValidation.downloadableItemValidation ref = ref (((new DownloadableItemValidation.downloadableItemValidation ((self#downloadableItem))) :> DownloadableItemValidation.downloadableItemValidation)) in ();
                 if ((Obj.repr ((!downloadableItemValidation)#isValid ())) == (Obj.repr false)) then begin
                     let log : string ref = ref (((!downloadableItemValidation)#validationInfo ())) in ();

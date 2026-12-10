@@ -136,7 +136,7 @@ class transformInfo () =
                 ignore ((Obj.magic logUtil)#putF (("TransformInfo override view Object for: " ^ (self#getName ())), (Obj.magic self), "override(HashMap hashMap)"))
             end;
             let fileDataString : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((new AbPath.abPath ((java_string_of (Obj.repr (!fileAbPath))), !aObject))))) in ();
-            if (!fileDataString <> (Obj.magic 0)) then begin
+            if ((Obj.repr (!fileDataString)) != (Obj.repr ((Obj.magic 0)))) then begin
                 anyType <- (Obj.repr (!fileDataString))
             end
         end;
@@ -155,7 +155,7 @@ class transformInfo () =
         end;
         let type_ : string ref = ref ((Obj.magic (hashMap#get ((OutputTypeData.getInstance ())#nAME)))) in ();
         if (not ((!stringValidationUtil)#isEmpty (!type_))) then begin
-            if ((self#getObjectConfigInterface ()) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getObjectConfigInterface ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 (self#setObjectConfigInterface ((Obj.obj (java_new "TransformInfoObjectConfig" (Obj.repr ((Obj.magic self)))))))
             end;
             ignore ((self#getObjectConfigInterface ())#setOutputTypeName (!type_))

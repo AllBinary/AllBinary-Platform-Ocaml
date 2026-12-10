@@ -127,7 +127,7 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
             end;
             let transformInfoTemplateData : TransformInfoTemplateData.transformInfoTemplateData ref = ref (((TransformInfoTemplateData.getInstance ()) :> TransformInfoTemplateData.transformInfoTemplateData)) in ();
             let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();
-            if (((self#getTransformInfoInterface ())#getTemplateFilePath ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr (((self#getTransformInfoInterface ())#getTemplateFilePath ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let extension : string ref = ref (((!pathUtil)#getExtensionWithAbPath (((self#getTransformInfoInterface ())#getTemplateFilePath ())))) in ();
                 let filePath : string ref = ref (((!pathUtil)#getWithoutExtensionWithAbPath (((self#getTransformInfoInterface ())#getTemplateFilePath ())))) in ();
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin

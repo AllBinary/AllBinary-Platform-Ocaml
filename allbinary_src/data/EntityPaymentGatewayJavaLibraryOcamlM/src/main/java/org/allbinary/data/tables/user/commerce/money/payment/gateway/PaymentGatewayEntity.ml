@@ -89,7 +89,7 @@ class paymentGatewayEntity () =
             let whereKeyValuePairs : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!whereKeyValuePairs)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), ((Obj.magic paymentGatewayInterface)#getStoreName ())));
             ignore ((!whereKeyValuePairs)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), ((Obj.magic paymentGatewayInterface)#getName ())));
-            if (((!whereKeyValuePairs)#get ((EntryData.getInstance ())#tIMECREATED)) != (Obj.magic 0)) then begin
+            if ((Obj.repr (((!whereKeyValuePairs)#get ((EntryData.getInstance ())#tIMECREATED)))) != (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Don't update TimeCreated for update")))
             end;
             let updateHashMap : java_hash_map ref = ref ((((new PaymentGatewayEncryptedMapping.paymentGatewayEncryptedMapping ((Obj.magic paymentGatewayInterface)))#toHashMap ()) :> java_hash_map)) in ();
@@ -115,7 +115,7 @@ class paymentGatewayEntity () =
             ignore ((!whereKeyAndValue)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
             ignore ((!whereKeyAndValue)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), ((Obj.magic paymentType)#getName ())));
             paymentGatewayHashMap := (super#getRow (!whereKeyAndValue));
-            if (!paymentGatewayHashMap != (Obj.magic 0)) then begin
+            if ((Obj.repr (!paymentGatewayHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let userName : string ref = ref ((Obj.magic ((!paymentGatewayHashMap)#get ((UserData.get_uSERNAME ()))))) in ();
                 let password : string ref = ref ((Obj.magic ((!paymentGatewayHashMap)#get ((UserData.get_pASSWORD ()))))) in ();
                 let special1 : string ref = ref ((Obj.magic ((!paymentGatewayHashMap)#get ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL1 ()))))))) in ();
@@ -163,7 +163,7 @@ class paymentGatewayEntity () =
         (try
             let paymentGatewayNameVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             paymentGatewayNameVector := (super#getColumnWhere ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
-            if (!paymentGatewayNameVector != (Obj.magic 0)) then begin
+            if ((Obj.repr (!paymentGatewayNameVector)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let paymentGatewayVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref (((!paymentGatewayNameVector)#size ())) in ();
                 for i = 0 to !size - 1 do

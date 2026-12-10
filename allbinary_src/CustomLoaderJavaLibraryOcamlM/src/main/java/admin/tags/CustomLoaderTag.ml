@@ -81,7 +81,7 @@ class customLoaderTag () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (Obj.magic tagStrings)#dO_START_TAG))
             end;
-            if (command <> (Obj.magic 0)) then begin
+            if ((Obj.repr (command)) != (Obj.repr ((Obj.magic 0)))) then begin
                 propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
                 if ((String.compare command ((GLOBALS2.get_sET ()))) == 0) then begin
                     (self#setCustomLoaderWebappPath ())

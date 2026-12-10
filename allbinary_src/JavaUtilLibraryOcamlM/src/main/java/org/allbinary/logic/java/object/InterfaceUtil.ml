@@ -39,7 +39,7 @@ let viewAll ((myClass : string), (lineBreak : string)) : string =
 and getClass ((interfaceName : string), (interfaces : string array)) : string =
         try
         begin
-        if (((interfaceName <> (Obj.magic 0)) && (interfaces != (Obj.magic 0))) && ((Array.length interfaces) > 0)) then begin
+        if ((((Obj.repr (interfaceName)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr (interfaces)) != (Obj.repr ((Obj.magic 0))))) && ((Array.length interfaces) > 0)) then begin
             for index = 0 to (Array.length interfaces) - 1 do
                 if (((interfaces.(index)#getName ())#indexOf (interfaceName)) >= 0) then begin
                     raise (Java_return (Obj.repr (interfaces.(index))))

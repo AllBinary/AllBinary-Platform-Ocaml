@@ -36,7 +36,7 @@ class diveAndDirectionalTrackingAIFactory () =
         let gameInput = Obj.repr gameInput in
         begin
         let visitorCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable)#get ((Obj.magic (BasicAI.get_aI_VISITOR ())))))) in ();
-        if (!visitorCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!visitorCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             visitorCanBeNull := (Obj.repr ((ThrustAIVisitorFactory.getInstance ())))
         end;
         let hashtable2 : Obj.t ref = ref ((Obj.repr ((new BasicProbabilityAIDataFactory.basicProbabilityAIDataFactory ())#getInstance ()))) in ();

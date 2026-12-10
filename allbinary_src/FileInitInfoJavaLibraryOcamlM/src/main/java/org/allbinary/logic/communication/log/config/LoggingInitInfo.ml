@@ -143,7 +143,7 @@ and updateIfNeeded () : unit =
         if (not !hasRead) then begin
             ignore (read ());
             hasRead := true;
-            if (!logConfigInfoList == (Obj.magic 0)) then begin
+            if ((Obj.repr (!logConfigInfoList)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Read Failed")))
             end
         end

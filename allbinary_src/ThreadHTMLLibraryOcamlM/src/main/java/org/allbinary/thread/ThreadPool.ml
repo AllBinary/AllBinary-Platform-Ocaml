@@ -83,7 +83,7 @@ class threadPool ((_poolName : string), (_numThreads_arg : int), (_priority : in
     method runATask () : unit =
         begin
         let runnable : java_runnable ref = ref (((self#getTask ()) :> java_runnable)) in ();
-        if (!runnable != (Obj.magic 0)) then begin
+        if ((Obj.repr (!runnable)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!runnable)#run ())
         end
         end
@@ -104,7 +104,7 @@ class threadPool ((_poolName : string), (_numThreads_arg : int), (_priority : in
         if (not isAlive) then begin
             (self#init ())
         end;
-        if ((Obj.magic task) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic task))) != (Obj.repr ((Obj.magic 0)))) then begin
             let size : int ref = ref ((taskQueue#size ())) in ();
             let runnable : PriorityRunnable.priorityRunnable ref = ref (((Obj.magic 0) :> PriorityRunnable.priorityRunnable)) in ();
             let lowerPriorityRunnable : PriorityRunnable.priorityRunnable ref = ref (((Obj.magic threadObjectUtil)#nULL_PRIORITY_RUNNABLE :> PriorityRunnable.priorityRunnable)) in ();
@@ -130,7 +130,7 @@ class threadPool ((_poolName : string), (_numThreads_arg : int), (_priority : in
         if (not isAlive) then begin
             (self#init ())
         end;
-        if (task != (Obj.magic 0)) then begin
+        if ((Obj.repr (task)) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (taskQueue#add (task))
         end
         end

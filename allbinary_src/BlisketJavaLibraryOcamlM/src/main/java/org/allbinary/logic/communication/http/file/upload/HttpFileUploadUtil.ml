@@ -43,7 +43,7 @@ class httpFileUploadUtil () =
         let anyType = Obj.repr anyType in
         try
         begin
-        if ((anyType != (Obj.magic 0)) && (not ((java_instanceof (Obj.repr anyType) "String")))) then begin
+        if (((Obj.repr (anyType)) != (Obj.repr ((Obj.magic 0)))) && (not ((java_instanceof (Obj.repr anyType) "String")))) then begin
             if (java_instanceof (Obj.repr anyType) "FileItem") then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin

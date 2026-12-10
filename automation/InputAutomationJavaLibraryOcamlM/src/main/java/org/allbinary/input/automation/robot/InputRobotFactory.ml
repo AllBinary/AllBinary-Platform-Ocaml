@@ -81,8 +81,8 @@ class inputRobotFactory () =
         ignore ((Obj.magic logUtil)#putF (("Adding InputRobotInterface: " ^ ((Obj.magic inputRobotInterface)#getName ())), (Obj.magic self), "add"));
         ignore ((self#get_j0 ())#put (((Obj.magic inputRobotInterface)#getName ()), (Obj.magic inputRobotInterface)));
         let helpSet : Obj.t ref = ref ((Obj.repr ((Obj.magic inputRobotInterface)#getHelpSet ()))) in ();
-        if ((Obj.magic helpSetListenerInterface) != (Obj.magic 0)) then begin
-            if ((Obj.magic !helpSet) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic helpSetListenerInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
+            if ((Obj.repr ((Obj.magic !helpSet))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (not (JavaHelpSetNotifier.isNotified ((Obj.magic !helpSet)))) then begin
                     let helpSetEvent : Obj.t ref = ref ((Obj.repr (new HelpSetEvent.helpSetEvent ((Obj.magic self), (Obj.magic !helpSet), (HelpSetEvent.get_hELPSET_ADDED ()))))) in ();
                     ignore ((Obj.magic helpSetListenerInterface)#helpSetAdded ((Obj.magic !helpSetEvent)))

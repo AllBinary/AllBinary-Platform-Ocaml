@@ -96,7 +96,7 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
-            if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (((self#itemInterface)#getId ()))) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (((self#itemInterface)#getId ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Item Already Exists", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -161,7 +161,7 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
                 ignore ((!stringBuffer)#append (" does not exist.<br />"))
             end;
             (try
-                if ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (((self#itemInterface)#getId ()))) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ())#getItem (((self#itemInterface)#getId ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!stringBuffer)#append ("Id is already in use. Refresh the page for a valid id.<br/>"))
                 end
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

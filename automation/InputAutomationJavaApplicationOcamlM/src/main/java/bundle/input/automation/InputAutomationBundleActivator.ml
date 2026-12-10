@@ -90,7 +90,7 @@ class inputAutomationBundleActivator () =
     method stop : 'any1. 'any1 -> unit = fun (_context) ->
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "stop"));
-        if ((Obj.magic (java_call_static "InputAutomationJFrame.getInstance" (Obj.repr ()))) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic (java_call_static "InputAutomationJFrame.getInstance" (Obj.repr ()))))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore (Obj.magic (java_call_static "InputAutomationJFrame.destroy" (Obj.repr ())))
         end else begin
             ignore ((Obj.magic logUtil)#putF ("Nothing to stop", (Obj.magic self), "stop"))

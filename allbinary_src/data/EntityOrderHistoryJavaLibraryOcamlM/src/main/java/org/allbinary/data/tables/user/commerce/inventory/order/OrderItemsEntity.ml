@@ -184,7 +184,7 @@ class orderItemsEntity () =
             ignore ((!keyValues)#put ((OrderData.get_iD ()), orderId));
             let items : BasicArrayList.basicArrayList ref = ref (((super#getRows_j1 (!keyValues)) :> BasicArrayList.basicArrayList)) in ();
             let entryData : EntryData.entryData ref = ref (((EntryData.getInstance ()) :> EntryData.entryData)) in ();
-            if ((!items != (Obj.magic 0)) && (((!items)#size ()) > 0)) then begin
+            if (((Obj.repr (!items)) != (Obj.repr ((Obj.magic 0)))) && (((!items)#size ()) > 0)) then begin
                 let eMPTY_STRING : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
                 let itemsArray : Obj.t array ref = ref (((!items)#toArray ())) in ();
                 let itemsSize : int ref = ref ((Array.length (!itemsArray))) in ();

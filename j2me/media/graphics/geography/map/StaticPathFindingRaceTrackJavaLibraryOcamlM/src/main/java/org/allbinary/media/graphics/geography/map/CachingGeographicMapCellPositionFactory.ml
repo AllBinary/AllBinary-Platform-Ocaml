@@ -31,7 +31,7 @@ class cachingGeographicMapCellPositionFactory ((geographicMapInterface_arg : Bas
         let hashtable : Obj.t ref = ref ((Obj.repr (GeographicMapCellPositionFactory.getHashtable ()))) in ();
         let cellPositionKey : string ref = ref ((CellPosition.toStringColRow (i_column, i_row))) in ();
         let cellPositionCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (!hashtable))#get (!cellPositionKey)))) in ();
-        if (!cellPositionCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!cellPositionCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             cellPositionCanBeNull := (Obj.repr (((self#geographicMapCellPositionFactoryInterface)#getInstance ((self#geographicMapInterface), i_column, i_row, (self#getColumns ()), (self#getRows ()), width, height))));
             (self#geographicMapCellPositionArray).(i_row).(i_column) <- (Obj.magic !cellPositionCanBeNull);
             ignore ((Obj.magic (!hashtable))#put (!cellPositionKey, !cellPositionCanBeNull))

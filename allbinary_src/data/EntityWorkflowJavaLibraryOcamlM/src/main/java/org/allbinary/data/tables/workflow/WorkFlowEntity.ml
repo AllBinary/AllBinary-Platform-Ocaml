@@ -135,7 +135,7 @@ class workFlowEntity () =
             let size : int ref = ref (((!hashMapVector)#size ())) in ();
             for i = 0 to !size - 1 do
                 let workFlowHashMap : java_hash_map ref = ref (((Obj.magic ((!hashMapVector)#get (i))) :> java_hash_map)) in ();
-                if (!workFlowHashMap != (Obj.magic 0)) then begin
+                if ((Obj.repr (!workFlowHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!workFlowsVector)#add (((DbWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, !workFlowHashMap))))
                 end
             done;

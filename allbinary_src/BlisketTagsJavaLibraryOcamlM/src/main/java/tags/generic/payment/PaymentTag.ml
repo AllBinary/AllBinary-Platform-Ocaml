@@ -35,7 +35,7 @@ class paymentTag () =
         (try
             ignore (self#setName ("Basic Payment View"));
             ignore (self#setObjectFile ("views.generic.payment.ValidationView"));
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (((((self#getCommand ())#compareTo ((PaymentData.get_vIEW ()))) == 0) || (((self#getCommand ())#compareTo ((PaymentData.get_cHANGE ()))) == 0)) || (((self#getCommand ())#compareTo ((PaymentData.get_aDDNEW ()))) == 0)) then begin
                     ()
                 end else if (((self#getCommand ())#compareTo ((self#commonStrings)#iNSERT)) == 0) then begin

@@ -44,7 +44,7 @@ class paymentTransactionInterfaceFactory () =
         begin
         (try
             let gatewayName : string ref = ref (((Obj.magic orderReview)#getPaymentMethod ())) in ();
-            if (!gatewayName <> (Obj.magic 0)) then begin
+            if ((Obj.repr (!gatewayName)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let paymentType : PaymentType.paymentType ref = ref ((((PaymentTypeUtil.getInstance ())#get (!gatewayName)) :> PaymentType.paymentType)) in ();
                 let paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface.paymentTransactionInterfaceFactoryInterface ref = ref ((((!paymentType)#getPaymentTransactionInterfaceFactoryInterface ()) :> PaymentTransactionInterfaceFactoryInterface.paymentTransactionInterfaceFactoryInterface)) in ();
                 let paymentTransactionInterface : PaymentTransactionInterface.paymentTransactionInterface ref = ref ((((!paymentTransactionInterfaceFactoryInterface)#getInstance ((Obj.magic orderReview))) :> PaymentTransactionInterface.paymentTransactionInterface)) in ();

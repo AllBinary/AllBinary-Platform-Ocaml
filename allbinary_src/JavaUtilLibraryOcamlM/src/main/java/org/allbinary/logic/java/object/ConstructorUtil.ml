@@ -26,7 +26,7 @@ let view : 'any1. 'any1 * string -> string = fun (constructor, (lineBreak : stri
         let constructor = Obj.repr constructor in
         try
         begin
-        if ((Obj.magic constructor) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic constructor))) != (Obj.repr ((Obj.magic 0)))) then begin
             let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append (((Obj.magic constructor)#getName ())));

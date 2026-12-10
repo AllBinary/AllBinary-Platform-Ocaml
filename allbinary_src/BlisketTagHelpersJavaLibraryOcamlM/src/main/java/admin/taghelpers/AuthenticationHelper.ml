@@ -95,7 +95,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
     method isSessionOld () : bool =
         try
         begin
-        if (role != (Obj.magic 0)) then begin
+        if ((Obj.repr (role)) != (Obj.repr ((Obj.magic 0)))) then begin
             let timeCreated : int ref = ref ((weblisketSession#getCreationTime ())) in ();
             let sessionTimout : int ref = ref ((role#getSessionTimeout ())) in ();
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
@@ -125,7 +125,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
 
     method isRarelyUsedSession () : bool =
         begin
-        if (role != (Obj.magic 0)) then begin
+        if ((Obj.repr (role)) != (Obj.repr ((Obj.magic 0)))) then begin
             let timeCreated : int ref = ref ((weblisketSession#getCreationTime ())) in ();
             let lastAccess : int ref = ref ((weblisketSession#getLastAccessedTime ())) in ();
             let inactivityAllowed : int ref = ref ((role#getSessionInactivityTimeout ())) in ();
@@ -201,9 +201,9 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
         try
         begin
         (try
-            if (role != (Obj.magic 0)) then begin
+            if ((Obj.repr (role)) != (Obj.repr ((Obj.magic 0)))) then begin
                 if (self#isAuthenticated ()) then begin
-                    if (sessionUserName <> (Obj.magic 0)) then begin
+                    if ((Obj.repr (sessionUserName)) != (Obj.repr ((Obj.magic 0)))) then begin
                         let basicUserRole : BasicUserRole.basicUserRole ref = ref (((role#getBasicUserRole ()) :> BasicUserRole.basicUserRole)) in ();
                         let basicUserRoleArray : Obj.t array ref = ref (((Obj.magic roles)#toArray ())) in ();
                         let size : int ref = ref ((Array.length (!basicUserRoleArray))) in ();
@@ -241,7 +241,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
 
     method nextAttempt () : unit =
         begin
-        if ((attemptsInteger != (Obj.magic 0)) && (attemptsInteger > 0)) then begin
+        if (((Obj.repr (attemptsInteger)) != (Obj.repr ((Obj.magic 0)))) && (attemptsInteger > 0)) then begin
             ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr ((attemptsInteger + 1)))))))
         end else begin
             ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr (1))))))
@@ -256,7 +256,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Starting: " ^ userName), (Obj.magic self), "processIfNewLogin()"))
             end;
-            if ((((userName <> (Obj.magic 0)) && ((String.compare userName ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) && (password <> (Obj.magic 0))) && ((String.compare password ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) then begin
+            if (((((Obj.repr (userName)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare userName ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) && ((Obj.repr (password)) != (Obj.repr ((Obj.magic 0))))) && ((String.compare password ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) then begin
                 let login : string ref = ref ("") in ();
                 let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
                 login := ((!userEntityInterface)#login (userName, password));
@@ -312,7 +312,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let lastAccess : int ref = ref ((weblisketSession#getLastAccessedTime ())) in ();
             ignore ((!stringBuffer)#append ((("Time Since Last Access: " ^ java_string_of (Obj.repr (((((!calendar)#getTimeInMillis ()) - !lastAccess))))) ^ "<br/>\n")));
-            if (role != (Obj.magic 0)) then begin
+            if ((Obj.repr (role)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("Auth: "));
                 ignore ((!stringBuffer)#append (authenticated));
                 ignore ((!stringBuffer)#append (" UserName: "));

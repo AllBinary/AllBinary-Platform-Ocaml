@@ -30,7 +30,7 @@ let putOE : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((special
         begin
         let className : string ref = ref (lABEL) in ();
         let actualClassName : string ref = ref ((java_get_class (Obj.repr anyType))) in ();
-        if (!actualClassName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!actualClassName)) != (Obj.repr ((Obj.magic 0)))) then begin
             className := !actualClassName
         end;
         let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();

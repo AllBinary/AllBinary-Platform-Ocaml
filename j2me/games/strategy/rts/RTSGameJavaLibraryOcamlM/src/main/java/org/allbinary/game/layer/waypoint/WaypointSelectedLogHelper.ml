@@ -55,7 +55,7 @@ class waypointSelectedLogHelper () =
         ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
         ignore ((!stringBuffer)#append (" onWaypointEvent: "));
         ignore ((!stringBuffer)#append (((Obj.magic advancedRTSGameLayer)#getName ())));
-        if (((Obj.magic advancedRTSGameLayer)#getParentLayer ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr (((Obj.magic advancedRTSGameLayer)#getParentLayer ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!stringBuffer)#append (" With Parent: "));
             ignore ((!stringBuffer)#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
         end;
@@ -71,7 +71,7 @@ class waypointSelectedLogHelper () =
         ignore ((!stringBuffer)#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())));
         ignore ((!stringBuffer)#append (" Adding Waypoint: "));
         ignore ((!stringBuffer)#append (((Obj.magic advancedRTSGameLayer)#getName ())));
-        if (((Obj.magic advancedRTSGameLayer)#getParentLayer ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr (((Obj.magic advancedRTSGameLayer)#getParentLayer ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((!stringBuffer)#append (" With Parent: "));
             ignore ((!stringBuffer)#append ((((Obj.magic advancedRTSGameLayer)#getParentLayer ())#getName ())))
         end;
@@ -166,7 +166,7 @@ class waypointSelectedLogHelper () =
         let existingCurrentPathGeographicMapCellPosition = Obj.repr existingCurrentPathGeographicMapCellPosition in
         let currentPathGeographicMapCellPosition = Obj.repr currentPathGeographicMapCellPosition in
         begin
-        if ((Obj.magic existingCurrentPathGeographicMapCellPosition) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic existingCurrentPathGeographicMapCellPosition))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((Obj.magic associatedAdvancedRTSGameLayer)#getName ())))#append (" currentPathGeographicMapCellPosition: "))#append ((stringUtil#toString ((Obj.magic currentPathGeographicMapCellPosition))))))), (Obj.magic self), "setCurrentPathGeographicMapCellPosition"))
         end
         end [@@warning "-7-20"]

@@ -27,7 +27,7 @@ open Allbinary_java [@@warning "-33"]
 let getInstance : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
         try
         begin
-        if (hashMap != (Obj.magic 0)) then begin
+        if ((Obj.repr (hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
             let roleString : string ref = ref ((Obj.magic (hashMap#get ((UserRoleData.get_nAME ()))))) in ();
             if (not ((StringValidationUtil.getInstance ())#isEmpty (!roleString))) then begin
                 let role : UserRole.userRole ref = ref (((UserRoleB.getRole (!roleString)) :> UserRole.userRole)) in ();

@@ -48,7 +48,7 @@ class fileLockUtil () =
         for index = 0 to !size - 1 do
             let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic vector)#get (index))))) in ();
             let fileLock : Obj.t ref = ref ((Obj.repr (self#getLock_j1_AbFile ((Obj.magic !file))))) in ();
-            if ((Obj.magic !fileLock) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !fileLock))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic logUtil)#putF (("File Lock Obtained: " ^ ((Obj.magic (!file))#getAbsolutePath ())), (Obj.magic self), "getAll"));
                 ignore ((!fileLockVector)#add ((Obj.magic !fileLock)))
             end else if isReturnOnFailure then begin

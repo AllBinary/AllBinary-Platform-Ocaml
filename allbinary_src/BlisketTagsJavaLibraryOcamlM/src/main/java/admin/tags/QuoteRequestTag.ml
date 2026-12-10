@@ -64,7 +64,7 @@ class quoteRequestTag () =
         try
         begin
         (try
-            if ((self#getCommand ()) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((self#getPropertiesHashMap ())#put ((StoreFrontData.getInstance ())#nAME, storeName));
                 if (((self#getCommand ())#compareTo ("EMAIL")) == 0) then begin
                     ignore (self#email ());

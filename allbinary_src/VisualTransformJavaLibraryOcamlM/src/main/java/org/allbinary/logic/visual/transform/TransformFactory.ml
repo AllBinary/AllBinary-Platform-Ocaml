@@ -60,7 +60,7 @@ class transformFactory () =
             let ownerTransformInfoHttpInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic ownerTransformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
             let transformInfoEntity : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
             let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntity)#get (viewName, ((!ownerTransformInfoHttpInterface)#getPropertiesHashMap ()), ((!ownerTransformInfoHttpInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
-            if (!transformInfoInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!transformInfoInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View In DB: " ^ viewName))))
             end;
             ignore ((!transformInfoInterface)#setChild ());
@@ -88,7 +88,7 @@ class transformFactory () =
             let ownerTransformInfoHttpInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic ownerTransformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
             let transformInfoEntity : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
             let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntity)#get (viewName, ((!ownerTransformInfoHttpInterface)#getPropertiesHashMap ()), ((!ownerTransformInfoHttpInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
-            if (!transformInfoInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!transformInfoInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View In DB: " ^ viewName))))
             end;
             ignore ((!transformInfoInterface)#setChild ());
@@ -116,7 +116,7 @@ class transformFactory () =
             let ownerTransformInfoHttpInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic ownerTransformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
             let transformInfoEntity : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
             let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntity)#get (viewName, ((!ownerTransformInfoHttpInterface)#getPropertiesHashMap ()), ((!ownerTransformInfoHttpInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
-            if (!transformInfoInterface == (Obj.magic 0)) then begin
+            if ((Obj.repr (!transformInfoInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("No Such View In DB: " ^ viewName))))
             end;
             ignore ((!transformInfoInterface)#setChild ());
@@ -145,7 +145,7 @@ class transformFactory () =
             end;
             let transformInfoEntity : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
             let transformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntity)#get ((Obj.magic (propertiesHashMap#get ((!transformInfoData)#nAME))), propertiesHashMap, (Obj.magic pageContext))) :> TransformInfoInterface.transformInfoInterface)) in ();
-            if (!transformInfoInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (!transformInfoInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!transformInfoInterface)#override (propertiesHashMap))
             end else begin
                 transformInfoInterface := (Obj.magic (TransformInfoHttpFactory.getInstance (propertiesHashMap, (Obj.magic pageContext))))

@@ -58,9 +58,9 @@ class inputAutomationModuleBundleActivator () =
         try
         begin
         let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic context)#getServiceReference ("InputAutomationConfigurationModuleChangeListener")))) in ();
-        if ((Obj.magic !serviceReference) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !serviceReference))) != (Obj.repr ((Obj.magic 0)))) then begin
             let inputAutomationConfigurationModuleChangeListener : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic context)#getService ((Obj.magic !serviceReference)))))) in ();
-            if ((Obj.magic !inputAutomationConfigurationModuleChangeListener) == (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputAutomationConfigurationModuleChangeListener))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Service For ServiceReference")))
             end;
             raise (Java_return (Obj.repr ((Obj.magic !inputAutomationConfigurationModuleChangeListener))))
@@ -78,7 +78,7 @@ class inputAutomationModuleBundleActivator () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "addModules"));
             let inputAutomationConfigurationModuleChangeListener : Obj.t ref = ref ((Obj.repr (self#getInputAutomationConfigurationModuleChangeListener ((Obj.magic context))))) in ();
-            if ((Obj.magic !inputAutomationConfigurationModuleChangeListener) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputAutomationConfigurationModuleChangeListener))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to (Array.length (self#getInputAutomationModuleInterface ())) - 1 do
                     let inputAutomationConfigurationModuleChangeEvent : InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent ref = ref (((InputAutomationConfigurationUtil.getChangeEvent ((self#getInputAutomationModuleInterface ()).(index))) :> InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent)) in ();
                     ignore ((Obj.magic (!inputAutomationConfigurationModuleChangeListener))#onAdd (!inputAutomationConfigurationModuleChangeEvent))
@@ -103,7 +103,7 @@ class inputAutomationModuleBundleActivator () =
         (try
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "removeModules"));
             let inputAutomationConfigurationModuleChangeListener : Obj.t ref = ref ((Obj.repr (self#getInputAutomationConfigurationModuleChangeListener ((Obj.magic context))))) in ();
-            if ((Obj.magic !inputAutomationConfigurationModuleChangeListener) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic !inputAutomationConfigurationModuleChangeListener))) != (Obj.repr ((Obj.magic 0)))) then begin
                 for index = 0 to (Array.length (self#getInputAutomationModuleInterface ())) - 1 do
                     let inputAutomationConfigurationModuleChangeEvent : InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent ref = ref (((InputAutomationConfigurationUtil.getChangeEvent ((self#getInputAutomationModuleInterface ()).(index))) :> InputAutomationConfigurationModuleChangeEvent.inputAutomationConfigurationModuleChangeEvent)) in ();
                     ignore ((Obj.magic (!inputAutomationConfigurationModuleChangeListener))#onRemove (!inputAutomationConfigurationModuleChangeEvent))

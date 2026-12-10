@@ -72,7 +72,7 @@ class downloadFileServlet () =
         ) (fun () -> (try
             ignore ((BlisketServletUtil.getInstance ())#init ((Obj.magic request)));
             let requestPath : string ref = ref (((Obj.magic request)#getRequestURI ())) in ();
-            if (!requestPath = (Obj.magic 0)) then begin
+            if ((Obj.repr (!requestPath)) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_NOT_FOUND ())));
                 raise (Java_return (Obj.repr (())))
             end;
@@ -94,7 +94,7 @@ class downloadFileServlet () =
                 if ((AuthenticationHelperUtil.getInstance ())#isAuthorized ((Obj.magic !authenticationHelper), !filePath)) then begin
                     inputStream := Obj.repr (((CloudStreamUtil.getInstance ())#getFile ((Obj.magic !file))));
                     let contentType : string ref = ref (((self#getServletContext ())#getMimeType (((Obj.magic (!file))#getName ())))) in ();
-                    if (!contentType = (Obj.magic 0)) then begin
+                    if ((Obj.repr (!contentType)) == (Obj.repr ((Obj.magic 0)))) then begin
                         contentType := "application/octet-stream"
                     end;
                     ignore ((Obj.magic response)#reset ());

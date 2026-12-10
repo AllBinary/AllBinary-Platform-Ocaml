@@ -71,7 +71,7 @@ class paymentTransactionInterfaceRequestFactory () =
             let pageContext : Obj.t ref = ref ((Obj.repr ((!httpTransformInfoInterface)#getPageContext ()))) in ();
             let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!pageContext))#getRequest ())))) in ();
             let command : string ref = ref (((Obj.magic (!httpServletRequest))#getParameter ((GLOBALS2.get_aDMINCOMMAND ())))) in ();
-            if ((!command <> (Obj.magic 0)) && ((String.compare (!command) ((GLOBALS2.get_aUTHORIZEFORMEVALBODYONERROR ()))) == 0)) then begin
+            if (((Obj.repr (!command)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!command) ((GLOBALS2.get_aUTHORIZEFORMEVALBODYONERROR ()))) == 0)) then begin
                 raise (Java_return (Obj.repr ((self#generateFromTestData ((Obj.magic transformInfoInterface))))))
             end else begin
                 let propertiesHashMap : java_hash_map ref = ref ((((!httpTransformInfoInterface)#getPropertiesHashMap ()) :> java_hash_map)) in ();
@@ -125,7 +125,7 @@ class paymentTransactionInterfaceRequestFactory () =
             ignore ((!orderReview)#setPaymentMethod (!gatewayName));
             ignore ((!orderReview)#setUserName ("testing"));
             let orderId : string ref = ref (((Obj.magic (!httpServletRequest))#getParameter ("orderNumber"))) in ();
-            if ((!orderId = (Obj.magic 0)) || ((String.compare (!orderId) ((StringUtil.getInstance ())#eMPTY_STRING)) == 0)) then begin
+            if (((Obj.repr (!orderId)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare (!orderId) ((StringUtil.getInstance ())#eMPTY_STRING)) == 0)) then begin
                 orderId := ((new OrderIdGenerator.orderIdGenerator ())#getNext ());
                 ignore ((!orderReview)#setId (!orderId));
                 let account : string ref = ref (((Obj.magic (!httpServletRequest))#getParameter ("account"))) in ();

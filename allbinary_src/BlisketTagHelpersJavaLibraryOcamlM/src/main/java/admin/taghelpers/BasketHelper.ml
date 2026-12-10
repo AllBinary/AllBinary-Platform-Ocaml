@@ -83,7 +83,7 @@ class basketHelper ((hashMap : java_hash_map), pageContext_arg) =
         propertiesHashMap <- hashMap;
         pageContext <- Obj.repr (pageContext_arg);
         let storeName : string ref = ref ((Obj.magic (propertiesHashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
-        if (!storeName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end;
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext_arg))

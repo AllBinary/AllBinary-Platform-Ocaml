@@ -59,7 +59,7 @@ class inventoryView ((transformInfoInterface_arg : TransformInfoInterface.transf
             let size : int ref = ref (((!itemVector)#size ())) in ();
             for index = 0 to !size - 1 do
                 let itemInterface : ItemInterface.itemInterface ref = ref (((Obj.magic ((!itemVector)#get (index))) :> ItemInterface.itemInterface)) in ();
-                if (!itemInterface != (Obj.magic 0)) then begin
+                if ((Obj.repr (!itemInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                     let node : Obj.t ref = ref ((Obj.repr ((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList)))#toXmlNode ((Obj.magic document))))) in ();
                     ignore ((Obj.magic (!inventoryNode))#appendChild ((Obj.magic !node)))
                 end else begin

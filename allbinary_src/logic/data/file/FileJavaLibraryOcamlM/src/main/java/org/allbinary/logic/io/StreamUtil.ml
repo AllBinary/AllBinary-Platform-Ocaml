@@ -74,7 +74,7 @@ class streamUtil () =
         let closeable = Obj.repr closeable in
         begin
         (try
-            if ((Obj.magic closeable) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic closeable))) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic closeable)#close ())
             end;
             true

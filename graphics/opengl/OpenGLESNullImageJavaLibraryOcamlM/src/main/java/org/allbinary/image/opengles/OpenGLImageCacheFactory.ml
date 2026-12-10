@@ -41,7 +41,7 @@ let getInstance : 'return. unit -> 'return = fun () ->
 
 and init () : unit =
         begin
-        if ((Obj.magic (get_iMAGE_CACHE ())) == (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic (get_iMAGE_CACHE ())))) == (Obj.repr ((Obj.magic 0)))) then begin
             ()
         end
         end

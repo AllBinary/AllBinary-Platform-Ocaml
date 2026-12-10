@@ -461,13 +461,13 @@ class imageToolJFrame () =
             let bufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length files)) (Obj.magic 0)))) in ();
             for index = 0 to (Array.length files) - 1 do
                 (Obj.magic !bufferedImageArray).(index) <- (ImageIO.read (files.(index)));
-                if ((Obj.magic !bufferedImageArray).(index) == (Obj.magic 0)) then begin
+                if ((Obj.repr ((Obj.magic !bufferedImageArray).(index))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Unable to read file: " ^ java_string_of (Obj.repr ((files.(index)#getPath ())))))))
                 end
             done;
             imageProcessorInput <- (new ImageProcessorInput.imageProcessorInput (files, (Obj.magic !bufferedImageArray)));
             ignore (fileJDialog#setVisible (false));
-            if (!imageProcessorInputCompositeInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (!imageProcessorInputCompositeInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore (!imageProcessorInputCompositeInterface#setImageProcessorInput (imageProcessorInput))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

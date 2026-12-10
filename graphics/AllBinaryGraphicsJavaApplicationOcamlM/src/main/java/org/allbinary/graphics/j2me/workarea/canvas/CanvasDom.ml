@@ -259,7 +259,7 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
             let possibleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!possibleNode))#getFirstChild ()))) in ();
             self#grid#set_isGridPossible ((Obj.obj (java_new "Boolean" (Obj.repr (((Obj.magic (!possibleTextNode))#getNodeValue ()))))));
             let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, ((Obj.magic canvasNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
-            if (!graphicItemNodeList != (Obj.magic 0)) then begin
+            if ((Obj.repr (!graphicItemNodeList)) != (Obj.repr ((Obj.magic 0)))) then begin
                 self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
             end
         end else begin
@@ -314,7 +314,7 @@ let new_canvasDom_1_Node (canvasNode) =
             let possibleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!possibleNode))#getFirstChild ()))) in ();
             self#grid#set_isGridPossible ((Obj.obj (java_new "Boolean" (Obj.repr (((Obj.magic (!possibleTextNode))#getNodeValue ()))))));
             let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, ((Obj.magic canvasNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
-            if (!graphicItemNodeList != (Obj.magic 0)) then begin
+            if ((Obj.repr (!graphicItemNodeList)) != (Obj.repr ((Obj.magic 0)))) then begin
                 self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
             end
         end else begin

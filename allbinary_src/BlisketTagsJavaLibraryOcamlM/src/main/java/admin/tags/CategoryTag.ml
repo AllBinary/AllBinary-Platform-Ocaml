@@ -80,7 +80,7 @@ class categoryTag () =
         begin
         (try
             if (self#isEnabled ()) then begin
-                if ((self#getCommand ()) != (Obj.magic 0)) then begin
+                if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((self#getPropertiesHashMap ())#put ((TransformInfoData.getInstance ())#tEMPLATEFILENAME, xsl));
                     if (((self#getCommand ())#compareTo ((CategoryData.getInstance ())#vIEW)) == 0) then begin
                         let output : string ref = ref ((self#viewCategory ())) in ();

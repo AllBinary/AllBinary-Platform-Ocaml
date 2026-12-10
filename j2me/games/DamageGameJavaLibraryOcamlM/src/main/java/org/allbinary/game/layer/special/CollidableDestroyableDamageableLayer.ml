@@ -150,7 +150,7 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
         let allBinaryGameLayerManager = Obj.repr allBinaryGameLayerManager in
         begin
         allBinaryGameLayerManagerP <- (Obj.magic allBinaryGameLayerManager);
-        if (allBinaryGameLayerManagerP == (Obj.magic 0)) then begin
+        if ((Obj.repr (allBinaryGameLayerManagerP)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
         end
         end [@@warning "-7-20"]
@@ -351,7 +351,7 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
             ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#cOMMA))
         done;
         let pickupBehavior_arg : Obj.t ref = ref ((Obj.repr (self#getPickupBehavior ()))) in ();
-        if ((Obj.magic !pickupBehavior_arg) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((Obj.magic !pickupBehavior_arg))) != (Obj.repr ((Obj.magic 0)))) then begin
             ignore ((Obj.magic stringBuffer)#append ((!commonSeps)#nEW_LINE));
             ignore ((Obj.magic stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic (!pickupBehavior_arg))))))
         end;

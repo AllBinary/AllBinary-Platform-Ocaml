@@ -84,7 +84,7 @@ class fileJDialog () =
             ignore (self#setVisible (false))
         end;
         if ((Obj.repr ((Obj.magic evt)#getActionCommand ())) == (Obj.repr (self#getJFileChooser1 ())#aPPROVE_SELECTION)) then begin
-            if ((!files != (Obj.magic 0)) && ((Array.length (!files)) > 0)) then begin
+            if (((Obj.repr (!files)) != (Obj.repr ((Obj.magic 0)))) && ((Array.length (!files)) > 0)) then begin
                 ignore (finishedListenerInterface#onFiles (!files))
             end
         end

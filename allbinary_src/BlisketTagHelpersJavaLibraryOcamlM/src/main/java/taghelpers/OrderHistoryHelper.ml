@@ -80,7 +80,7 @@ class orderHistoryHelper ((propertiesHashMap_arg : java_hash_map), pageContext_a
         begin
         id <- ((Obj.magic request)#getParameter ((OrderData.get_iD ())));
         groupId <- ((Obj.magic request)#getParameter ((ShippingMethodData.get_gROUP ())));
-        if (newStatus = (Obj.magic 0)) then begin
+        if ((Obj.repr (newStatus)) == (Obj.repr ((Obj.magic 0)))) then begin
             newStatus <- ((Obj.magic request)#getParameter ((OrderHistoryData.get_sTATUS ())))
         end
         end [@@warning "-7"]
@@ -139,7 +139,7 @@ class orderHistoryHelper ((propertiesHashMap_arg : java_hash_map), pageContext_a
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (propertiesHashMap_arg#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         newStatus <- (Obj.magic (propertiesHashMap_arg#get ((OrderHistoryData.get_sTATUS ()))));
-        if (!storeName <> (Obj.magic 0)) then begin
+        if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end;
         (self#getFormData ())

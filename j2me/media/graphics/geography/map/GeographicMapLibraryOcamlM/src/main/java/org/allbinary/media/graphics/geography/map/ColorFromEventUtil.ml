@@ -42,7 +42,7 @@ class colorFromEventUtil () =
         let color : BasicColor.basicColor ref = ref ((yELLOW :> BasicColor.basicColor)) in ();
         let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic ((Obj.magic gameCanvasInterface)#getLayerManager ())) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
         let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-        if (!geographicMapInterface != (Obj.magic 0)) then begin
+        if ((Obj.repr (!geographicMapInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
             let foregroundBasicColor : BasicColor.basicColor ref = ref ((((!geographicMapInterface)#getForegroundBasicColor ()) :> BasicColor.basicColor)) in ();
             color := !foregroundBasicColor
         end;

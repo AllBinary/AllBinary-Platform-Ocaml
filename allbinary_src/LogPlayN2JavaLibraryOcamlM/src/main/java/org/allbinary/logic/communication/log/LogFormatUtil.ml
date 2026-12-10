@@ -114,7 +114,7 @@ class logFormatUtil () =
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append (lOG_ERROR));
             let exceptionAsString : string ref = ref ((java_string_of (Obj.repr exception_))) in ();
-            if (!exceptionAsString <> (Obj.magic 0)) then begin
+            if ((Obj.repr (!exceptionAsString)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append (!exceptionAsString))
             end else begin
                 ignore ((!stringBuffer)#append (eMPTY))

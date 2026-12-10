@@ -120,9 +120,9 @@ and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
             let player2 : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
             let androidMediaPlayerWrapper : AndroidMediaPlayerWrapper.androidMediaPlayerWrapper ref = ref (((Obj.magic 0) :> AndroidMediaPlayerWrapper.androidMediaPlayerWrapper)) in ();
             for i = 0 to (Array.length (!soundInterfaceArray)) - 1 do
-                if (!soundInterfaceArray.(i) != (Obj.magic 0)) then begin
+                if ((Obj.repr (!soundInterfaceArray.(i))) != (Obj.repr ((Obj.magic 0)))) then begin
                     player := Obj.repr ((!soundInterfaceArray.(i)#getPlayerP ()));
-                    if ((Obj.magic !player) != (Obj.magic 0)) then begin
+                    if ((Obj.repr ((Obj.magic !player))) != (Obj.repr ((Obj.magic 0)))) then begin
                         player2 := Obj.repr ((((Obj.magic (Obj.magic !player)))#getPlayerP ()));
                         if (java_instanceof (Obj.repr (Obj.magic !player2)) "AndroidMediaPlayerWrapper") then begin
                             androidMediaPlayerWrapper := (Obj.magic (Obj.magic !player2));

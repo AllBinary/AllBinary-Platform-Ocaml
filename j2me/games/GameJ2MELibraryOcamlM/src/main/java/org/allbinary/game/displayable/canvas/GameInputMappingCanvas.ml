@@ -23,7 +23,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.commands.GameCommandsFactory *)
 (* import org.allbinary.game.input.GameKey *)
 (* import org.allbinary.game.input.GameKeyFactory *)
-(* import org.allbinary.game.input.GameInput *)
+(* import org.allbinary.game.input.AllBinaryInput *)
 (* import org.allbinary.game.input.InputFactory *)
 (* import org.allbinary.game.input.PlatformInputMappingFactory *)
 (* import org.allbinary.game.input.mapping.InputMappingInterface *)
@@ -76,7 +76,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
     val mutable selectedGameKey : GameKey.gameKey = (Obj.magic 0)
     method selectedGameKey = selectedGameKey
     method set_selectedGameKey value' = selectedGameKey <- value'
-    val mutable selectedInput : GameInput.gameInput = (Obj.magic 0)
+    val mutable selectedInput : AllBinaryInput.allBinaryInput = (Obj.magic 0)
     method selectedInput = selectedInput
     method set_selectedInput value' = selectedInput <- value'
     val mutable inputFactory : InputFactory.inputFactory = (Obj.magic 0)
@@ -90,7 +90,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         ignore (super#close ());
         ignore (paintable#process ());
         selectedGameKey <- nONE;
-        selectedInput <- (nONE :> GameInput.gameInput);
+        selectedInput <- (nONE :> AllBinaryInput.allBinaryInput);
         (self#update ())
         end [@@warning "-7"]
     
@@ -136,7 +136,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         (try
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Raw Device Key Code: "))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (keyCode))))))), (Obj.magic self), (self#gameInputStrings)#aDD_KEY_EVENT));
             let gameKey : GameKey.gameKey ref = ref ((((self#inputToGameKeyMapping)#getInstanceForCanvas ((Obj.magic self), keyCode)) :> GameKey.gameKey)) in ();
-            let input : GameInput.gameInput ref = ref (((inputFactory#getInstanceById (keyCode)) :> GameInput.gameInput)) in ();
+            let input : AllBinaryInput.allBinaryInput ref = ref (((inputFactory#getInstanceById (keyCode)) :> AllBinaryInput.allBinaryInput)) in ();
             (self#processInputMapping (!gameKey, !input))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ("Key Event Error", (Obj.magic self), (self#gameInputStrings)#aDD_KEY_EVENT, e))
@@ -167,7 +167,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         begin
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Selected GameKey: "))#append (((self#stringUtil)#toString ((Obj.magic gameKey))))))), (Obj.magic self), "setSelectedAction"));
         selectedGameKey <- (Obj.magic gameKey);
-        selectedInput <- (nONE :> GameInput.gameInput);
+        selectedInput <- (nONE :> AllBinaryInput.allBinaryInput);
         ignore (helpPaintable#update (selectedGameKey, selectedInput));
         ignore ((self#repaintBehavior)#onChangeRepaint ((Obj.magic self)))
         end [@@warning "-7-20"]
@@ -239,7 +239,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
             ignore ((!stringBuffer)#append (((self#stringUtil)#toString (selectedInput))));
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), !mETHOD_NAME));
             ignore ((inputMapping#getInputMapping ())#remove (selectedGameKey, selectedInput));
-            selectedInput <- (nONE :> GameInput.gameInput);
+            selectedInput <- (nONE :> AllBinaryInput.allBinaryInput);
             (self#update ())
         end else begin
             ignore ((self#logUtil)#putF ("Can't Remove Last Key Mapping", (Obj.magic self), !mETHOD_NAME))
@@ -281,12 +281,12 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         nONE <- ((GameKeyFactory.getInstance ())#nONE :> GameKey.gameKey);
         ();
         selectedGameKey <- (nONE :> GameKey.gameKey);
-        selectedInput <- (nONE :> GameInput.gameInput);
+        selectedInput <- (nONE :> AllBinaryInput.allBinaryInput);
         inputFactory <- ((InputFactory.getInstance ()) :> InputFactory.inputFactory);
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
-        if (helpPaintable_arg == (Obj.magic 0)) then begin
+        if ((Obj.repr (helpPaintable_arg)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Help Paintable Exception")))
         end;
         abeClientInformation <- abeClientInformation_arg;

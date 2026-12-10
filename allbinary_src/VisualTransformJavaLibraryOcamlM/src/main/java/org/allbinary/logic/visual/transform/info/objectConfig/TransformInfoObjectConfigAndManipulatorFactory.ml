@@ -98,14 +98,14 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         begin
         (try
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (((Obj.magic transformInfoInterface) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isEmpty (((Obj.magic transformInfoInterface)#getStoreName ()))))) then begin
+            if (((Obj.repr ((Obj.magic transformInfoInterface))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isEmpty (((Obj.magic transformInfoInterface)#getStoreName ()))))) then begin
                 raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "GenericStoreTransformInfoObjectConfig" (Obj.repr ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface)))))))))
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "TransformInfoObjectConfig" (Obj.repr ((Obj.magic transformInfoInterface)))))))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed To Get Instance: ") in ();
-            if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic transformInfoInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
                 error := (!error ^ ((Obj.magic transformInfoInterface)#getName ()))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
@@ -125,14 +125,14 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         begin
         (try
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
-            if (((Obj.magic transformInfoInterface) != (Obj.magic 0)) && (not ((!stringValidationUtil)#isEmpty (((Obj.magic transformInfoInterface)#getStoreName ()))))) then begin
+            if (((Obj.repr ((Obj.magic transformInfoInterface))) != (Obj.repr ((Obj.magic 0)))) && (not ((!stringValidationUtil)#isEmpty (((Obj.magic transformInfoInterface)#getStoreName ()))))) then begin
                 raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "GenericStoreTransformInfoObjectConfig:3" (Obj.repr ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (Obj.magic document)))))))))
             end else begin
                 raise (Java_return (Obj.repr ((Obj.magic (Obj.obj (java_new "TransformInfoObjectConfig:2" (Obj.repr ((Obj.magic transformInfoInterface), (Obj.magic document)))))))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed To Get Instance: ") in ();
-            if ((Obj.magic transformInfoInterface) != (Obj.magic 0)) then begin
+            if ((Obj.repr ((Obj.magic transformInfoInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
                 error := (!error ^ ((Obj.magic transformInfoInterface)#getName ()))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin

@@ -112,7 +112,7 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
     method isMainCanvas () : bool =
         try
         begin
-        if ((self#getCustomCommandListener ()) != (Obj.magic 0)) then begin
+        if ((Obj.repr ((self#getCustomCommandListener ()))) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -148,11 +148,11 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
         end else begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append (tHREAD));
-            if (thread != (Obj.magic 0)) then begin
+            if ((Obj.repr (thread)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr thread))))
             end;
             ignore ((!stringBuffer)#append (nOT_EQUAL));
-            if (currentThread != (Obj.magic 0)) then begin
+            if ((Obj.repr (currentThread)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString (currentThread))))
             end;
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), iS_RUNNING));
@@ -325,7 +325,7 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("RunnableCanvas delay: "))#appendint (loopTimeHelper#delay)))), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         runnableCanvasRefreshHelper <- ((new RunnableCanvasRefreshHelper.runnableCanvasRefreshHelper ((Obj.magic self))) :> Processor.processor);
-        if (commandListener_arg != (Obj.magic 0)) then begin
+        if ((Obj.repr (commandListener_arg)) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#initCommands (commandListener_arg))
         end else if hasParam then begin
             ignore ((self#logUtil)#putF ("commandListener was null", (Obj.magic self), "initCommands"))

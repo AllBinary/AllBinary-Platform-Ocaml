@@ -72,7 +72,7 @@ class abeLicenseInterfaceFactory () =
             abeLicenseInterface <- (AbeNoLicense.getInstance ());
             let licenseClient : AbeLicenseClient.abeLicenseClient ref = ref (((new AbeLicenseClient.abeLicenseClient ()) :> AbeLicenseClient.abeLicenseClient)) in ();
             abeLicenseInterface <- ((!licenseClient)#get ((Obj.magic abeClientInformation)));
-            if (abeLicenseInterface != (Obj.magic 0)) then begin
+            if ((Obj.repr (abeLicenseInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((Obj.magic logUtil)#putF (("Default Key: " ^ java_string_of (Obj.repr ((abeLicenseInterface#getKey ((AbeClientInformationData.getInstance ())#kEY))))), (Obj.magic self), commonStrings#gET))
             end;
             (Obj.magic (abeLicenseInterface))
@@ -88,7 +88,7 @@ class abeLicenseInterfaceFactory () =
         begin
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
         let currentTime : int ref = ref (((!calendar)#getTimeInMillis ())) in ();
-        if (((((abeLicenseInterface == (Obj.magic 0)) || ((Obj.repr abeLicenseInterface) == (Obj.repr (AbeNoLicense.getInstance ())))) || (not (abeLicenseInterface#hasKey ()))) || (self#isCheck ())) || ((!currentTime - checkPeriod) > time)) then begin
+        if ((((((Obj.repr (abeLicenseInterface)) == (Obj.repr ((Obj.magic 0)))) || ((Obj.repr abeLicenseInterface) == (Obj.repr (AbeNoLicense.getInstance ())))) || (not (abeLicenseInterface#hasKey ()))) || (self#isCheck ())) || ((!currentTime - checkPeriod) > time)) then begin
             abeLicenseInterface <- (Obj.magic 0);
             time <- !currentTime;
             raise (Java_return (Obj.repr (true)))

@@ -36,7 +36,7 @@ class angleIncrementInfoFactory () =
         let halfAngleIncrement : int ref = ref (((angleIncrement asr 1))) in ();
         let angleIncrementInfo_arg : AngleIncrementInfo.angleIncrementInfo ref = ref (((Obj.magic 0) :> AngleIncrementInfo.angleIncrementInfo)) in ();
         let angleIncrementInfoCanBeNull : AngleIncrementInfo.angleIncrementInfo ref = ref ((angleIncrementInfo.(!halfAngleIncrement) :> AngleIncrementInfo.angleIncrementInfo)) in ();
-        if (!angleIncrementInfoCanBeNull == (Obj.magic 0)) then begin
+        if ((Obj.repr (!angleIncrementInfoCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
             angleIncrementInfo_arg := (new AngleIncrementInfo.angleIncrementInfo (angleIncrement));
             angleIncrementInfo.(!halfAngleIncrement) <- (!angleIncrementInfo_arg :> AngleIncrementInfo.angleIncrementInfo);
             raise (Java_return (Obj.repr (!angleIncrementInfo_arg)))
