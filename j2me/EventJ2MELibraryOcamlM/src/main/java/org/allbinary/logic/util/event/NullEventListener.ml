@@ -16,7 +16,13 @@
 (* package org.allbinary.logic.util.event *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
+let nULL_EVENT_LISTENER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_EVENT_LISTENER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_EVENT_LISTENER_cell with Lazy.Undefined -> java_null)
+let set_nULL_EVENT_LISTENER value' = nULL_EVENT_LISTENER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullEventListener.get_nULL_EVENT_LISTENER" (fun _ -> Obj.repr (get_nULL_EVENT_LISTENER ()))
+let () = java_register_static "NullEventListener.set_nULL_EVENT_LISTENER" (fun value' -> set_nULL_EVENT_LISTENER value'; Obj.repr ())
 class nullEventListener () =
   object
     
@@ -33,8 +39,6 @@ class nullEventListener () =
   end
 let () = java_register_constructor "NullEventListener" (fun arguments -> Obj.repr (new nullEventListener (Obj.obj arguments)))
 
-let nULL_EVENT_LISTENER = (new nullEventListener ())
-let get_nULL_EVENT_LISTENER () = nULL_EVENT_LISTENER
-let () = java_register_static "NullEventListener.get_nULL_EVENT_LISTENER" (fun _ -> Obj.repr (get_nULL_EVENT_LISTENER ()))
+let () = nULL_EVENT_LISTENER_cell := lazy (Obj.repr ((new nullEventListener ())))
 
 

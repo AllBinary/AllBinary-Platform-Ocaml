@@ -24,6 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import jsinterop.annotations.JsConstructor *)
 (* import jsinterop.annotations.JsProperty *)
 
+let nULL_CIRCULAR_INDEX_UTIL_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_CIRCULAR_INDEX_UTIL : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_CIRCULAR_INDEX_UTIL_cell with Lazy.Undefined -> java_null)
+let set_nULL_CIRCULAR_INDEX_UTIL value' = nULL_CIRCULAR_INDEX_UTIL_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "CircularIndexUtil.get_nULL_CIRCULAR_INDEX_UTIL" (fun _ -> Obj.repr (get_nULL_CIRCULAR_INDEX_UTIL ()))
+let () = java_register_static "CircularIndexUtil.set_nULL_CIRCULAR_INDEX_UTIL" (fun value' -> set_nULL_CIRCULAR_INDEX_UTIL value'; Obj.repr ())
 class circularIndexUtil ((index_arg : int), (size_arg : int)) =
   object (self)
     val mutable index : int = 0
@@ -108,10 +113,6 @@ class circularIndexUtil ((index_arg : int), (size_arg : int)) =
   end
 let () = java_register_constructor "CircularIndexUtil" (fun arguments -> Obj.repr (new circularIndexUtil (Obj.obj arguments)))
 
-let nULL_CIRCULAR_INDEX_UTIL = (new circularIndexUtil (0, 0))
-let get_nULL_CIRCULAR_INDEX_UTIL () = nULL_CIRCULAR_INDEX_UTIL
-let () = java_register_static "CircularIndexUtil.get_nULL_CIRCULAR_INDEX_UTIL" (fun _ -> Obj.repr (get_nULL_CIRCULAR_INDEX_UTIL ()))
-
 let createInstance : 'return. int -> 'return = fun ((max : int)) ->
         begin
         (Obj.magic ((new circularIndexUtil (0, max))))
@@ -123,5 +124,7 @@ and createInstanceAt : 'return. int * int -> 'return = fun ((index_arg : int), (
         end
 let () = java_register_static "CircularIndexUtil.createInstance" (fun arguments -> Obj.repr (createInstance (Obj.obj arguments)))
 let () = java_register_static "CircularIndexUtil.createInstanceAt" (fun arguments -> Obj.repr (createInstanceAt (Obj.obj arguments)))
+
+let () = nULL_CIRCULAR_INDEX_UTIL_cell := lazy (Obj.repr ((new circularIndexUtil (0, 0))))
 
 

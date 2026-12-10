@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.EventListenerInterface *)
 (* import org.allbinary.logic.util.event.handler.BasicEventHandler *)
 
+let eventHandler_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_eventHandler : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !eventHandler_cell with Lazy.Undefined -> java_null)
+let set_eventHandler value' = eventHandler_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BuildingEventHandler.get_eventHandler" (fun _ -> Obj.repr (get_eventHandler ()))
+let () = java_register_static "BuildingEventHandler.set_eventHandler" (fun value' -> set_eventHandler value'; Obj.repr ())
 class buildingEventHandler () =
   object
     inherit BasicEventHandler.basicEventHandler ()
@@ -44,16 +49,12 @@ class buildingEventHandler () =
   end
 let () = java_register_constructor "BuildingEventHandler" (fun arguments -> Obj.repr (new buildingEventHandler (Obj.obj arguments)))
 
-let eventHandler = ref ((new buildingEventHandler ()))
-let get_eventHandler () = !eventHandler
-let set_eventHandler value' = eventHandler := value'
-let () = java_register_static "BuildingEventHandler.get_eventHandler" (fun _ -> Obj.repr (get_eventHandler ()))
-let () = java_register_static "BuildingEventHandler.set_eventHandler" (fun value' -> set_eventHandler (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!eventHandler))
+        (Obj.magic ((Obj.magic (get_eventHandler ()))))
         end
 let () = java_register_static "BuildingEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = eventHandler_cell := lazy (Obj.repr ((new buildingEventHandler ())))
 
 

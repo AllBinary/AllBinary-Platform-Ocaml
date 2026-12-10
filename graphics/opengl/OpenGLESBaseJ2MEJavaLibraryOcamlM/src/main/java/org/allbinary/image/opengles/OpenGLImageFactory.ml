@@ -16,10 +16,16 @@
 (* package org.allbinary.image.opengles *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import javax.microedition.lcdui.Image *)
 (* import org.allbinary.platform.graphics.PlatformBitmapBaseFactory *)
 (* import org.allbinary.platform.opengles.PlatformTextureBaseFactory *)
 
+let nULL_OPENGL_IMAGE_FACTORY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_OPENGL_IMAGE_FACTORY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_OPENGL_IMAGE_FACTORY_cell with Lazy.Undefined -> java_null)
+let set_nULL_OPENGL_IMAGE_FACTORY value' = nULL_OPENGL_IMAGE_FACTORY_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "OpenGLImageFactory.get_nULL_OPENGL_IMAGE_FACTORY" (fun _ -> Obj.repr (get_nULL_OPENGL_IMAGE_FACTORY ()))
+let () = java_register_static "OpenGLImageFactory.set_nULL_OPENGL_IMAGE_FACTORY" (fun value' -> set_nULL_OPENGL_IMAGE_FACTORY value'; Obj.repr ())
 class openGLImageFactory () =
   object
     
@@ -36,8 +42,6 @@ class openGLImageFactory () =
   end
 let () = java_register_constructor "OpenGLImageFactory" (fun arguments -> Obj.repr (new openGLImageFactory (Obj.obj arguments)))
 
-let nULL_OPENGL_IMAGE_FACTORY = (new openGLImageFactory ())
-let get_nULL_OPENGL_IMAGE_FACTORY () = nULL_OPENGL_IMAGE_FACTORY
-let () = java_register_static "OpenGLImageFactory.get_nULL_OPENGL_IMAGE_FACTORY" (fun _ -> Obj.repr (get_nULL_OPENGL_IMAGE_FACTORY ()))
+let () = nULL_OPENGL_IMAGE_FACTORY_cell := lazy (Obj.repr ((new openGLImageFactory ())))
 
 

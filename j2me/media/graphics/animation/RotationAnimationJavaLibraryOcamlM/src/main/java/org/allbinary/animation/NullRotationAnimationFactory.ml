@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.media.ScaleProperties *)
 
+let nULL_ROTATION_ANIMATION_FACTORY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_ROTATION_ANIMATION_FACTORY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_ROTATION_ANIMATION_FACTORY_cell with Lazy.Undefined -> java_null)
+let set_nULL_ROTATION_ANIMATION_FACTORY value' = nULL_ROTATION_ANIMATION_FACTORY_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullRotationAnimationFactory.get_nULL_ROTATION_ANIMATION_FACTORY" (fun _ -> Obj.repr (get_nULL_ROTATION_ANIMATION_FACTORY ()))
+let () = java_register_static "NullRotationAnimationFactory.set_nULL_ROTATION_ANIMATION_FACTORY" (fun value' -> set_nULL_ROTATION_ANIMATION_FACTORY value'; Obj.repr ())
 class nullRotationAnimationFactory () =
   object
     val mutable nULL_ROTATION_ANIMATION_ARRAY : RotationAnimation.rotationAnimation array = (Obj.magic 0)
@@ -57,16 +62,12 @@ class nullRotationAnimationFactory () =
   end
 let () = java_register_constructor "NullRotationAnimationFactory" (fun arguments -> Obj.repr (new nullRotationAnimationFactory (Obj.obj arguments)))
 
-let nULL_ROTATION_ANIMATION_FACTORY = ref ((new nullRotationAnimationFactory ()))
-let get_nULL_ROTATION_ANIMATION_FACTORY () = !nULL_ROTATION_ANIMATION_FACTORY
-let set_nULL_ROTATION_ANIMATION_FACTORY value' = nULL_ROTATION_ANIMATION_FACTORY := value'
-let () = java_register_static "NullRotationAnimationFactory.get_nULL_ROTATION_ANIMATION_FACTORY" (fun _ -> Obj.repr (get_nULL_ROTATION_ANIMATION_FACTORY ()))
-let () = java_register_static "NullRotationAnimationFactory.set_nULL_ROTATION_ANIMATION_FACTORY" (fun value' -> set_nULL_ROTATION_ANIMATION_FACTORY (Obj.obj value'); Obj.repr ())
-
 let getFactoryInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!nULL_ROTATION_ANIMATION_FACTORY))
+        (Obj.magic ((Obj.magic (get_nULL_ROTATION_ANIMATION_FACTORY ()))))
         end
 let () = java_register_static "NullRotationAnimationFactory.getFactoryInstance" (fun arguments -> Obj.repr (getFactoryInstance (Obj.obj arguments)))
+
+let () = nULL_ROTATION_ANIMATION_FACTORY_cell := lazy (Obj.repr ((new nullRotationAnimationFactory ())))
 
 

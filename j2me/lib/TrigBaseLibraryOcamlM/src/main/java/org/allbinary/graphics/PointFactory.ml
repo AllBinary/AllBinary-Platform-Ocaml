@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import jsinterop.annotations.JsConstructor *)
 (* import jsinterop.annotations.JsProperty *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PointFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "PointFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class pointFactory () =
   object (self)
     val mutable zERO_ZERO : GPoint.gPoint = (Obj.magic 0)
@@ -56,14 +61,12 @@ class pointFactory () =
   end
 let () = java_register_constructor "PointFactory" (fun arguments -> Obj.repr (new pointFactory (Obj.obj arguments)))
 
-let instance = (new pointFactory ())
-let get_instance () = instance
-let () = java_register_static "PointFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "PointFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new pointFactory ())))
 
 

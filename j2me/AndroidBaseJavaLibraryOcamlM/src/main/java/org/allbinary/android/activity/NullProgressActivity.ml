@@ -16,7 +16,13 @@
 (* package org.allbinary.android.activity *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
+let nULL_PROGRESS_ACTIVITY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_PROGRESS_ACTIVITY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_PROGRESS_ACTIVITY_cell with Lazy.Undefined -> java_null)
+let set_nULL_PROGRESS_ACTIVITY value' = nULL_PROGRESS_ACTIVITY_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullProgressActivity.get_nULL_PROGRESS_ACTIVITY" (fun _ -> Obj.repr (get_nULL_PROGRESS_ACTIVITY ()))
+let () = java_register_static "NullProgressActivity.set_nULL_PROGRESS_ACTIVITY" (fun value' -> set_nULL_PROGRESS_ACTIVITY value'; Obj.repr ())
 class nullProgressActivity () =
   object
     
@@ -51,8 +57,6 @@ class nullProgressActivity () =
   end
 let () = java_register_constructor "NullProgressActivity" (fun arguments -> Obj.repr (new nullProgressActivity (Obj.obj arguments)))
 
-let nULL_PROGRESS_ACTIVITY = (new nullProgressActivity ())
-let get_nULL_PROGRESS_ACTIVITY () = nULL_PROGRESS_ACTIVITY
-let () = java_register_static "NullProgressActivity.get_nULL_PROGRESS_ACTIVITY" (fun _ -> Obj.repr (get_nULL_PROGRESS_ACTIVITY ()))
+let () = nULL_PROGRESS_ACTIVITY_cell := lazy (Obj.repr ((new nullProgressActivity ())))
 
 

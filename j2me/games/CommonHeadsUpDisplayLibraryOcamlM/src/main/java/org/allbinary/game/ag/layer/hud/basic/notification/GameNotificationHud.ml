@@ -28,6 +28,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.AllBinaryEventObject *)
 (* import org.allbinary.logic.util.event.EventStrings *)
 
+let nULL_GAME_NOTIFICATION_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_GAME_NOTIFICATION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_GAME_NOTIFICATION_cell with Lazy.Undefined -> java_null)
+let set_nULL_GAME_NOTIFICATION value' = nULL_GAME_NOTIFICATION_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameNotificationHud.get_nULL_GAME_NOTIFICATION" (fun _ -> Obj.repr (get_nULL_GAME_NOTIFICATION ()))
+let () = java_register_static "GameNotificationHud.set_nULL_GAME_NOTIFICATION" (fun value' -> set_nULL_GAME_NOTIFICATION value'; Obj.repr ())
 class gameNotificationHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : int), (basicColor_arg : BasicColor.basicColor)) =
   object (self)
     inherit BasicHud.basicHud (location_arg, direction_arg, bufferZone_arg, basicColor_arg)
@@ -90,8 +95,6 @@ class gameNotificationHud ((location_arg : int), (direction_arg : int), (bufferZ
   end
 let () = java_register_constructor "GameNotificationHud" (fun arguments -> Obj.repr (new gameNotificationHud (Obj.obj arguments)))
 
-let nULL_GAME_NOTIFICATION = (new gameNotificationHud ((BasicHudFactory.getInstance ())#tOPCENTER, (BasicHudFactory.getInstance ())#hORIZONTAL, 0, (BasicColorFactory.getInstance ())#rED))
-let get_nULL_GAME_NOTIFICATION () = nULL_GAME_NOTIFICATION
-let () = java_register_static "GameNotificationHud.get_nULL_GAME_NOTIFICATION" (fun _ -> Obj.repr (get_nULL_GAME_NOTIFICATION ()))
+let () = nULL_GAME_NOTIFICATION_cell := lazy (Obj.repr ((new gameNotificationHud ((BasicHudFactory.getInstance ())#tOPCENTER, (BasicHudFactory.getInstance ())#hORIZONTAL, 0, (BasicColorFactory.getInstance ())#rED))))
 
 

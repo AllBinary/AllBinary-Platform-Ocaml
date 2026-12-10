@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.EventListenerInterface *)
 (* import org.allbinary.logic.util.event.handler.BasicEventHandler *)
 
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BoundsChangeEventHandler.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "BoundsChangeEventHandler.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class boundsChangeEventHandler () =
   object
     inherit BasicEventHandler.basicEventHandler ()
@@ -43,16 +48,12 @@ class boundsChangeEventHandler () =
   end
 let () = java_register_constructor "BoundsChangeEventHandler" (fun arguments -> Obj.repr (new boundsChangeEventHandler (Obj.obj arguments)))
 
-let sINGLETON : Obj.t ref = ref ((Obj.repr (new boundsChangeEventHandler ())))
-let get_sINGLETON () = Obj.magic !sINGLETON
-let set_sINGLETON value' = sINGLETON := Obj.repr value'
-let () = java_register_static "BoundsChangeEventHandler.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-let () = java_register_static "BoundsChangeEventHandler.set_sINGLETON" (fun value' -> set_sINGLETON (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic ((Obj.magic !sINGLETON)))
+        (Obj.magic ((Obj.magic (get_sINGLETON ()))))
         end
 let () = java_register_static "BoundsChangeEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new boundsChangeEventHandler ())))
 
 

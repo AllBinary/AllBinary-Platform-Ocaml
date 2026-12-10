@@ -26,6 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.util.ABHashtable *)
 
+let nULL_GAME_CANVAS_RUNNABLE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_GAME_CANVAS_RUNNABLE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_GAME_CANVAS_RUNNABLE_cell with Lazy.Undefined -> java_null)
+let set_nULL_GAME_CANVAS_RUNNABLE value' = nULL_GAME_CANVAS_RUNNABLE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE" (fun _ -> Obj.repr (get_nULL_GAME_CANVAS_RUNNABLE ()))
+let () = java_register_static "NullGameCanvasRunnable.set_nULL_GAME_CANVAS_RUNNABLE" (fun value' -> set_nULL_GAME_CANVAS_RUNNABLE value'; Obj.repr ())
 class nullGameCanvasRunnable () =
   object
     val mutable gameStateFactory : GameStateFactory.gameStateFactory = (Obj.magic 0)
@@ -178,8 +183,6 @@ class nullGameCanvasRunnable () =
   end
 let () = java_register_constructor "NullGameCanvasRunnable" (fun arguments -> Obj.repr (new nullGameCanvasRunnable (Obj.obj arguments)))
 
-let nULL_GAME_CANVAS_RUNNABLE = (new nullGameCanvasRunnable ())
-let get_nULL_GAME_CANVAS_RUNNABLE () = nULL_GAME_CANVAS_RUNNABLE
-let () = java_register_static "NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE" (fun _ -> Obj.repr (get_nULL_GAME_CANVAS_RUNNABLE ()))
+let () = nULL_GAME_CANVAS_RUNNABLE_cell := lazy (Obj.repr ((new nullGameCanvasRunnable ())))
 
 

@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.audio.CompositeSound *)
 (* import org.allbinary.media.audio.Sound *)
 
+let soundInterface_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_soundInterface : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !soundInterface_cell with Lazy.Undefined -> java_null)
+let set_soundInterface value' = soundInterface_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "DowngradeSound.get_soundInterface" (fun _ -> Obj.repr (get_soundInterface ()))
+let () = java_register_static "DowngradeSound.set_soundInterface" (fun value' -> set_soundInterface value'; Obj.repr ())
 class downgradeSound () =
   object
     inherit CompositeSound.compositeSound ("resource:/wav/downgrade.wav")
@@ -32,16 +37,12 @@ class downgradeSound () =
   end
 let () = java_register_constructor "DowngradeSound" (fun arguments -> Obj.repr (new downgradeSound (Obj.obj arguments)))
 
-let soundInterface : Sound.sound ref = ref (((new downgradeSound ()) :> Sound.sound))
-let get_soundInterface () = !soundInterface
-let set_soundInterface value' = soundInterface := value'
-let () = java_register_static "DowngradeSound.get_soundInterface" (fun _ -> Obj.repr (get_soundInterface ()))
-let () = java_register_static "DowngradeSound.set_soundInterface" (fun value' -> set_soundInterface (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!soundInterface))
+        (Obj.magic ((Obj.obj (get_soundInterface ()) : Sound.sound)))
         end
 let () = java_register_static "DowngradeSound.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = soundInterface_cell := lazy (Obj.repr ((new downgradeSound ())))
 
 

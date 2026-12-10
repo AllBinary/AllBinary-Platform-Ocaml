@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Font *)
 (* import javax.microedition.lcdui.Graphics *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "MyFontProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "MyFontProcessor.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 
 let defaultCharWidth : 'any1. 'any1 -> int = fun (font) ->
         let font = Obj.repr font in
@@ -44,10 +49,6 @@ class myFontProcessor () =
   end
 let () = java_register_constructor "MyFontProcessor" (fun arguments -> Obj.repr (new myFontProcessor (Obj.obj arguments)))
 
-let instance = (new myFontProcessor ())
-let get_instance () = instance
-let () = java_register_static "MyFontProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let defaultStringWidth : 'any1. 'any1 * int -> int = fun (font, (size : int)) ->
         let font = Obj.repr font in
         begin
@@ -56,9 +57,11 @@ let defaultStringWidth : 'any1. 'any1 * int -> int = fun (font, (size : int)) ->
 
 and getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "MyFontProcessor.defaultStringWidth" (fun arguments -> Obj.repr (defaultStringWidth (Obj.obj arguments)))
 let () = java_register_static "MyFontProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new myFontProcessor ())))
 
 

@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.graphics.color.BasicColorFactory *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ColorFromEventUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "ColorFromEventUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class colorFromEventUtil () =
   object
     val mutable yELLOW : BasicColor.basicColor = (Obj.magic 0)
@@ -53,14 +58,12 @@ class colorFromEventUtil () =
   end
 let () = java_register_constructor "ColorFromEventUtil" (fun arguments -> Obj.repr (new colorFromEventUtil (Obj.obj arguments)))
 
-let instance = (new colorFromEventUtil ())
-let get_instance () = instance
-let () = java_register_static "ColorFromEventUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "ColorFromEventUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new colorFromEventUtil ())))
 
 

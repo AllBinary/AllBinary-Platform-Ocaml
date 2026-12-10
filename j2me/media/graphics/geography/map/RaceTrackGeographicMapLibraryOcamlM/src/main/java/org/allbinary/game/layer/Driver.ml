@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.math.SmallIntegerSingletonFactory *)
 
+let nULL_DRIVER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_DRIVER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_DRIVER_cell with Lazy.Undefined -> java_null)
+let set_nULL_DRIVER value' = nULL_DRIVER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "Driver.get_nULL_DRIVER" (fun _ -> Obj.repr (get_nULL_DRIVER ()))
+let () = java_register_static "Driver.set_nULL_DRIVER" (fun value' -> set_nULL_DRIVER value'; Obj.repr ())
 class driver ((turnSpeed_arg : int), (trackPathSelectionSkill_arg : int), (aggression_arg : Aggression.aggression)) =
   object (self)
     val mutable turnSpeed : int = (Obj.magic 0)
@@ -82,8 +87,6 @@ class driver ((turnSpeed_arg : int), (trackPathSelectionSkill_arg : int), (aggre
   end
 let () = java_register_constructor "Driver" (fun arguments -> Obj.repr (new driver (Obj.obj arguments)))
 
-let nULL_DRIVER = (new driver (((SmallIntegerSingletonFactory.getInstance ())#getAt (0)), ((SmallIntegerSingletonFactory.getInstance ())#getAt (0)), (new Aggression.aggression (((SmallIntegerSingletonFactory.getInstance ())#getAt (0)), ((SmallIntegerSingletonFactory.getInstance ())#getAt (0)), ((SmallIntegerSingletonFactory.getInstance ())#getAt (0))))))
-let get_nULL_DRIVER () = nULL_DRIVER
-let () = java_register_static "Driver.get_nULL_DRIVER" (fun _ -> Obj.repr (get_nULL_DRIVER ()))
+let () = nULL_DRIVER_cell := lazy (Obj.repr ((new driver (((SmallIntegerSingletonFactory.getInstance ())#getAt (0)), ((SmallIntegerSingletonFactory.getInstance ())#getAt (0)), (new Aggression.aggression (((SmallIntegerSingletonFactory.getInstance ())#getAt (0)), ((SmallIntegerSingletonFactory.getInstance ())#getAt (0)), ((SmallIntegerSingletonFactory.getInstance ())#getAt (0))))))))
 
 

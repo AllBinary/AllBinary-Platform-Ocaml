@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.media.MidpMediaControl *)
 (* import org.allbinary.logic.string.StringUtil *)
 
+let nO_PLAYER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nO_PLAYER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nO_PLAYER_cell with Lazy.Undefined -> java_null)
+let set_nO_PLAYER value' = nO_PLAYER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NoPlayer.get_nO_PLAYER" (fun _ -> Obj.repr (get_nO_PLAYER ()))
+let () = java_register_static "NoPlayer.set_nO_PLAYER" (fun value' -> set_nO_PLAYER value'; Obj.repr ())
 class noPlayer () =
   object
     inherit BasicPlayer.basicPlayer ()
@@ -57,8 +62,6 @@ class noPlayer () =
   end
 let () = java_register_constructor "NoPlayer" (fun arguments -> Obj.repr (new noPlayer (Obj.obj arguments)))
 
-let nO_PLAYER = (new noPlayer ())
-let get_nO_PLAYER () = nO_PLAYER
-let () = java_register_static "NoPlayer.get_nO_PLAYER" (fun _ -> Obj.repr (get_nO_PLAYER ()))
+let () = nO_PLAYER_cell := lazy (Obj.repr ((new noPlayer ())))
 
 

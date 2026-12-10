@@ -25,6 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ViewPositionEventHandler.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "ViewPositionEventHandler.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class viewPositionEventHandler () =
   object (self)
     inherit BasicEventHandler.basicEventHandler () as super
@@ -91,16 +96,12 @@ class viewPositionEventHandler () =
   end
 let () = java_register_constructor "ViewPositionEventHandler" (fun arguments -> Obj.repr (new viewPositionEventHandler (Obj.obj arguments)))
 
-let sINGLETON = ref ((new viewPositionEventHandler ()))
-let get_sINGLETON () = !sINGLETON
-let set_sINGLETON value' = sINGLETON := value'
-let () = java_register_static "ViewPositionEventHandler.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-let () = java_register_static "ViewPositionEventHandler.set_sINGLETON" (fun value' -> set_sINGLETON (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!sINGLETON))
+        (Obj.magic ((Obj.magic (get_sINGLETON ()))))
         end
 let () = java_register_static "ViewPositionEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new viewPositionEventHandler ())))
 
 

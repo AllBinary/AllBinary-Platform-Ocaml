@@ -26,6 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.view.ViewPosition *)
 
+let nULL_ICON_LAYER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_ICON_LAYER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_ICON_LAYER_cell with Lazy.Undefined -> java_null)
+let set_nULL_ICON_LAYER value' = nULL_ICON_LAYER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "IconLayer.get_nULL_ICON_LAYER" (fun _ -> Obj.repr (get_nULL_ICON_LAYER ()))
+let () = java_register_static "IconLayer.set_nULL_ICON_LAYER" (fun value' -> set_nULL_ICON_LAYER value'; Obj.repr ())
 class iconLayer ((animationInterface_arg : Animation.animation), (width_arg : int), (height_arg : int)) =
   object (self)
     inherit AllBinaryLayer.allBinaryLayer ((StringUtil.getInstance ())#eMPTY_STRING, (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, width_arg, height_arg)), (ViewPosition.getInstanceD ()))
@@ -64,8 +69,6 @@ class iconLayer ((animationInterface_arg : Animation.animation), (width_arg : in
   end
 let () = java_register_constructor "IconLayer" (fun arguments -> Obj.repr (new iconLayer (Obj.obj arguments)))
 
-let nULL_ICON_LAYER = (new iconLayer (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)), 0, 0))
-let get_nULL_ICON_LAYER () = nULL_ICON_LAYER
-let () = java_register_static "IconLayer.get_nULL_ICON_LAYER" (fun _ -> Obj.repr (get_nULL_ICON_LAYER ()))
+let () = nULL_ICON_LAYER_cell := lazy (Obj.repr ((new iconLayer (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)), 0, 0))))
 
 

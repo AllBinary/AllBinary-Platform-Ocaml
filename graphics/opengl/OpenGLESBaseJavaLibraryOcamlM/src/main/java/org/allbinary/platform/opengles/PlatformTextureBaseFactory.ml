@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Image *)
 (* import org.allbinary.string.CommonStrings *)
 
+let nULL_PLATFORM_TEXTURE_BASE_FACTORY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_PLATFORM_TEXTURE_BASE_FACTORY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_PLATFORM_TEXTURE_BASE_FACTORY_cell with Lazy.Undefined -> java_null)
+let set_nULL_PLATFORM_TEXTURE_BASE_FACTORY value' = nULL_PLATFORM_TEXTURE_BASE_FACTORY_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PlatformTextureBaseFactory.get_nULL_PLATFORM_TEXTURE_BASE_FACTORY" (fun _ -> Obj.repr (get_nULL_PLATFORM_TEXTURE_BASE_FACTORY ()))
+let () = java_register_static "PlatformTextureBaseFactory.set_nULL_PLATFORM_TEXTURE_BASE_FACTORY" (fun value' -> set_nULL_PLATFORM_TEXTURE_BASE_FACTORY value'; Obj.repr ())
 class platformTextureBaseFactory () =
   object
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
@@ -41,8 +46,6 @@ class platformTextureBaseFactory () =
   end
 let () = java_register_constructor "PlatformTextureBaseFactory" (fun arguments -> Obj.repr (new platformTextureBaseFactory (Obj.obj arguments)))
 
-let nULL_PLATFORM_TEXTURE_BASE_FACTORY = (new platformTextureBaseFactory ())
-let get_nULL_PLATFORM_TEXTURE_BASE_FACTORY () = nULL_PLATFORM_TEXTURE_BASE_FACTORY
-let () = java_register_static "PlatformTextureBaseFactory.get_nULL_PLATFORM_TEXTURE_BASE_FACTORY" (fun _ -> Obj.repr (get_nULL_PLATFORM_TEXTURE_BASE_FACTORY ()))
+let () = nULL_PLATFORM_TEXTURE_BASE_FACTORY_cell := lazy (Obj.repr ((new platformTextureBaseFactory ())))
 
 

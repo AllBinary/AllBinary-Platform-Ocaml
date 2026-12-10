@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.BasicLayerProcessor *)
 (* import org.allbinary.util.BasicArrayList *)
 
+let lAYER_PROCESSOR_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_lAYER_PROCESSOR : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !lAYER_PROCESSOR_cell with Lazy.Undefined -> java_null)
+let set_lAYER_PROCESSOR value' = lAYER_PROCESSOR_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "DropLayerProcessor.get_lAYER_PROCESSOR" (fun _ -> Obj.repr (get_lAYER_PROCESSOR ()))
+let () = java_register_static "DropLayerProcessor.set_lAYER_PROCESSOR" (fun value' -> set_lAYER_PROCESSOR value'; Obj.repr ())
 class dropLayerProcessor () =
   object (self)
     inherit BasicLayerProcessor.basicLayerProcessor ()
@@ -52,14 +57,12 @@ class dropLayerProcessor () =
   end
 let () = java_register_constructor "DropLayerProcessor" (fun arguments -> Obj.repr (new dropLayerProcessor (Obj.obj arguments)))
 
-let lAYER_PROCESSOR : BasicLayerProcessor.basicLayerProcessor = ((new dropLayerProcessor ()) :> BasicLayerProcessor.basicLayerProcessor)
-let get_lAYER_PROCESSOR () = lAYER_PROCESSOR
-let () = java_register_static "DropLayerProcessor.get_lAYER_PROCESSOR" (fun _ -> Obj.repr (get_lAYER_PROCESSOR ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (lAYER_PROCESSOR))
+        (Obj.magic ((Obj.obj (get_lAYER_PROCESSOR ()) : BasicLayerProcessor.basicLayerProcessor)))
         end
 let () = java_register_static "DropLayerProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = lAYER_PROCESSOR_cell := lazy (Obj.repr ((new dropLayerProcessor ())))
 
 

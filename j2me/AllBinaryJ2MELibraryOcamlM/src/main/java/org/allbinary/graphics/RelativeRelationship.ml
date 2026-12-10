@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
+let nULL_RELATIVE_RELATIONSHIP_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_RELATIVE_RELATIONSHIP : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_RELATIVE_RELATIONSHIP_cell with Lazy.Undefined -> java_null)
+let set_nULL_RELATIVE_RELATIONSHIP value' = nULL_RELATIVE_RELATIONSHIP_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "RelativeRelationship.get_nULL_RELATIVE_RELATIONSHIP" (fun _ -> Obj.repr (get_nULL_RELATIVE_RELATIONSHIP ()))
+let () = java_register_static "RelativeRelationship.set_nULL_RELATIVE_RELATIONSHIP" (fun value' -> set_nULL_RELATIVE_RELATIONSHIP value'; Obj.repr ())
 class relativeRelationship ((point : GPoint.gPoint), (typesAllowedList_arg : BasicArrayList.basicArrayList)) =
   object
     val mutable typesAllowedList : BasicArrayList.basicArrayList = (Obj.magic 0)
@@ -82,8 +87,6 @@ class relativeRelationship ((point : GPoint.gPoint), (typesAllowedList_arg : Bas
   end
 let () = java_register_constructor "RelativeRelationship" (fun arguments -> Obj.repr (new relativeRelationship (Obj.obj arguments)))
 
-let nULL_RELATIVE_RELATIONSHIP = (new relativeRelationship ((PointFactory.getInstance ())#zERO_ZERO, ((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))
-let get_nULL_RELATIVE_RELATIONSHIP () = nULL_RELATIVE_RELATIONSHIP
-let () = java_register_static "RelativeRelationship.get_nULL_RELATIVE_RELATIONSHIP" (fun _ -> Obj.repr (get_nULL_RELATIVE_RELATIONSHIP ()))
+let () = nULL_RELATIVE_RELATIONSHIP_cell := lazy (Obj.repr ((new relativeRelationship ((PointFactory.getInstance ())#zERO_ZERO, ((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))))
 
 

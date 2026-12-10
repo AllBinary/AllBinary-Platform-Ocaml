@@ -16,6 +16,7 @@
 (* package org.allbinary.media.graphics.geography.map.racetrack *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.game.layer.AllBinaryTiledLayer *)
 (* import org.allbinary.graphics.color.BasicColor *)
 (* import org.allbinary.layer.Layer *)
@@ -24,6 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface *)
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellType *)
 
+let nULL_RACE_TRACK_GEOGRAPHIC_MAP_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_RACE_TRACK_GEOGRAPHIC_MAP : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_RACE_TRACK_GEOGRAPHIC_MAP_cell with Lazy.Undefined -> java_null)
+let set_nULL_RACE_TRACK_GEOGRAPHIC_MAP value' = nULL_RACE_TRACK_GEOGRAPHIC_MAP_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullRaceTrackGeographicMap.get_nULL_RACE_TRACK_GEOGRAPHIC_MAP" (fun _ -> Obj.repr (get_nULL_RACE_TRACK_GEOGRAPHIC_MAP ()))
+let () = java_register_static "NullRaceTrackGeographicMap.set_nULL_RACE_TRACK_GEOGRAPHIC_MAP" (fun value' -> set_nULL_RACE_TRACK_GEOGRAPHIC_MAP value'; Obj.repr ())
 class nullRaceTrackGeographicMap () =
   object
     
@@ -142,8 +148,6 @@ class nullRaceTrackGeographicMap () =
   end
 let () = java_register_constructor "NullRaceTrackGeographicMap" (fun arguments -> Obj.repr (new nullRaceTrackGeographicMap (Obj.obj arguments)))
 
-let nULL_RACE_TRACK_GEOGRAPHIC_MAP = (new nullRaceTrackGeographicMap ())
-let get_nULL_RACE_TRACK_GEOGRAPHIC_MAP () = nULL_RACE_TRACK_GEOGRAPHIC_MAP
-let () = java_register_static "NullRaceTrackGeographicMap.get_nULL_RACE_TRACK_GEOGRAPHIC_MAP" (fun _ -> Obj.repr (get_nULL_RACE_TRACK_GEOGRAPHIC_MAP ()))
+let () = nULL_RACE_TRACK_GEOGRAPHIC_MAP_cell := lazy (Obj.repr ((new nullRaceTrackGeographicMap ())))
 
 

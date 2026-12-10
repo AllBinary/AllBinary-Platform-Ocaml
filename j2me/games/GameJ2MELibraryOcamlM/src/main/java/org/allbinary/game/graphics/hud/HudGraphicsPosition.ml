@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.GPoint *)
 (* import org.allbinary.graphics.PointFactory *)
 
+let nULL_HUD_GRAPHICS_POSITION_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_HUD_GRAPHICS_POSITION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_HUD_GRAPHICS_POSITION_cell with Lazy.Undefined -> java_null)
+let set_nULL_HUD_GRAPHICS_POSITION value' = nULL_HUD_GRAPHICS_POSITION_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "HudGraphicsPosition.get_nULL_HUD_GRAPHICS_POSITION" (fun _ -> Obj.repr (get_nULL_HUD_GRAPHICS_POSITION ()))
+let () = java_register_static "HudGraphicsPosition.set_nULL_HUD_GRAPHICS_POSITION" (fun value' -> set_nULL_HUD_GRAPHICS_POSITION value'; Obj.repr ())
 class hudGraphicsPosition ((point_arg : GPoint.gPoint), (anchor_arg : int)) =
   object (self)
     val mutable anchor : int = 0
@@ -66,8 +71,6 @@ class hudGraphicsPosition ((point_arg : GPoint.gPoint), (anchor_arg : int)) =
   end
 let () = java_register_constructor "HudGraphicsPosition" (fun arguments -> Obj.repr (new hudGraphicsPosition (Obj.obj arguments)))
 
-let nULL_HUD_GRAPHICS_POSITION = (new hudGraphicsPosition ((PointFactory.getInstance ())#zERO_ZERO, 9))
-let get_nULL_HUD_GRAPHICS_POSITION () = nULL_HUD_GRAPHICS_POSITION
-let () = java_register_static "HudGraphicsPosition.get_nULL_HUD_GRAPHICS_POSITION" (fun _ -> Obj.repr (get_nULL_HUD_GRAPHICS_POSITION ()))
+let () = nULL_HUD_GRAPHICS_POSITION_cell := lazy (Obj.repr ((new hudGraphicsPosition ((PointFactory.getInstance ())#zERO_ZERO, 9))))
 
 

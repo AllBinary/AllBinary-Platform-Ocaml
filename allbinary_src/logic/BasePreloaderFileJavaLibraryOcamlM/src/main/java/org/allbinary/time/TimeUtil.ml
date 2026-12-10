@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import java.util.Calendar *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "TimeUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "TimeUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 let calendar_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
 let get_calendar : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !calendar_cell with Lazy.Undefined -> java_null)
 let set_calendar value' = calendar_cell := Lazy.from_val (Obj.repr value')
@@ -77,15 +82,13 @@ class timeUtil () =
   end
 let () = java_register_constructor "TimeUtil" (fun arguments -> Obj.repr (new timeUtil (Obj.obj arguments)))
 
-let instance = (new timeUtil ())
-let get_instance () = instance
-let () = java_register_static "TimeUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "TimeUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new timeUtil ())))
 
 let () = calendar_cell := lazy (Obj.repr ((java_calendar_get_instance ())))
 

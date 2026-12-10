@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Image *)
 (* import org.allbinary.media.image.ImageModifierUtil *)
 
+let instanceC_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instanceC : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanceC_cell with Lazy.Undefined -> java_null)
+let set_instanceC value' = instanceC_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AlphaProcessor.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
+let () = java_register_static "AlphaProcessor.set_instanceC" (fun value' -> set_instanceC value'; Obj.repr ())
 class alphaProcessor () =
   object
     inherit AlphaBaseProcessor.alphaBaseProcessor ()
@@ -39,14 +44,12 @@ class alphaProcessor () =
   end
 let () = java_register_constructor "AlphaProcessor" (fun arguments -> Obj.repr (new alphaProcessor (Obj.obj arguments)))
 
-let instanceC = (new alphaProcessor ())
-let get_instanceC () = instanceC
-let () = java_register_static "AlphaProcessor.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instanceC))
+        (Obj.magic ((Obj.magic (get_instanceC ()))))
         end
 let () = java_register_static "AlphaProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instanceC_cell := lazy (Obj.repr ((new alphaProcessor ())))
 
 

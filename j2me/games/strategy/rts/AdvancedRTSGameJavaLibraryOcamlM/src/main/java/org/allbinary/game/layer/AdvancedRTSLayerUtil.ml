@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap *)
 (* import org.allbinary.util.ABHashtable *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AdvancedRTSLayerUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "AdvancedRTSLayerUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class advancedRTSLayerUtil () =
   object
     
@@ -40,14 +45,12 @@ class advancedRTSLayerUtil () =
   end
 let () = java_register_constructor "AdvancedRTSLayerUtil" (fun arguments -> Obj.repr (new advancedRTSLayerUtil (Obj.obj arguments)))
 
-let instance = (new advancedRTSLayerUtil ())
-let get_instance () = instance
-let () = java_register_static "AdvancedRTSLayerUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "AdvancedRTSLayerUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new advancedRTSLayerUtil ())))
 
 

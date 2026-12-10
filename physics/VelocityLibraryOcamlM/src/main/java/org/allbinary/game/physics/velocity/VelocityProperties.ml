@@ -16,7 +16,13 @@
 (* package org.allbinary.game.physics.velocity *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
+let nULL_VELOCITY_PROPERTIES_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_VELOCITY_PROPERTIES : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_VELOCITY_PROPERTIES_cell with Lazy.Undefined -> java_null)
+let set_nULL_VELOCITY_PROPERTIES value' = nULL_VELOCITY_PROPERTIES_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "VelocityProperties.get_nULL_VELOCITY_PROPERTIES" (fun _ -> Obj.repr (get_nULL_VELOCITY_PROPERTIES ()))
+let () = java_register_static "VelocityProperties.set_nULL_VELOCITY_PROPERTIES" (fun value' -> set_nULL_VELOCITY_PROPERTIES value'; Obj.repr ())
 class velocityProperties ((maxForwardVelocity_arg : int), (maxReverseVelocity_arg : int)) =
   object (self)
     inherit BasicVelocityProperties.basicVelocityProperties () as super
@@ -193,8 +199,6 @@ class velocityProperties ((maxForwardVelocity_arg : int), (maxReverseVelocity_ar
   end
 let () = java_register_constructor "VelocityProperties" (fun arguments -> Obj.repr (new velocityProperties (Obj.obj arguments)))
 
-let nULL_VELOCITY_PROPERTIES = (new velocityProperties (0, 0))
-let get_nULL_VELOCITY_PROPERTIES () = nULL_VELOCITY_PROPERTIES
-let () = java_register_static "VelocityProperties.get_nULL_VELOCITY_PROPERTIES" (fun _ -> Obj.repr (get_nULL_VELOCITY_PROPERTIES ()))
+let () = nULL_VELOCITY_PROPERTIES_cell := lazy (Obj.repr ((new velocityProperties (0, 0))))
 
 

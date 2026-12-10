@@ -16,8 +16,14 @@
 (* package org.allbinary.logic.system.security.crypt.jcehelper *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.NullUtil *)
 
+let nULL_SECRET_COMPOSITE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_SECRET_COMPOSITE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_SECRET_COMPOSITE_cell with Lazy.Undefined -> java_null)
+let set_nULL_SECRET_COMPOSITE value' = nULL_SECRET_COMPOSITE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BaseSecretComposite.get_nULL_SECRET_COMPOSITE" (fun _ -> Obj.repr (get_nULL_SECRET_COMPOSITE ()))
+let () = java_register_static "BaseSecretComposite.set_nULL_SECRET_COMPOSITE" (fun value' -> set_nULL_SECRET_COMPOSITE value'; Obj.repr ())
 class baseSecretComposite () =
   object
     
@@ -40,8 +46,6 @@ class baseSecretComposite () =
   end
 let () = java_register_constructor "BaseSecretComposite" (fun arguments -> Obj.repr (new baseSecretComposite (Obj.obj arguments)))
 
-let nULL_SECRET_COMPOSITE = (new baseSecretComposite ())
-let get_nULL_SECRET_COMPOSITE () = nULL_SECRET_COMPOSITE
-let () = java_register_static "BaseSecretComposite.get_nULL_SECRET_COMPOSITE" (fun _ -> Obj.repr (get_nULL_SECRET_COMPOSITE ()))
+let () = nULL_SECRET_COMPOSITE_cell := lazy (Obj.repr ((new baseSecretComposite ())))
 
 

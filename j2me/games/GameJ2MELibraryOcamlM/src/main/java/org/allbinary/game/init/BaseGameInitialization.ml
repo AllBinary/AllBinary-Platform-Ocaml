@@ -36,6 +36,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.input.motion.button.CancelTouchButtonInputFactory *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 
+let nULL_BASE_GAME_INITIALIZATION_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_BASE_GAME_INITIALIZATION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_BASE_GAME_INITIALIZATION_cell with Lazy.Undefined -> java_null)
+let set_nULL_BASE_GAME_INITIALIZATION value' = nULL_BASE_GAME_INITIALIZATION_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BaseGameInitialization.get_nULL_BASE_GAME_INITIALIZATION" (fun _ -> Obj.repr (get_nULL_BASE_GAME_INITIALIZATION ()))
+let () = java_register_static "BaseGameInitialization.set_nULL_BASE_GAME_INITIALIZATION" (fun value' -> set_nULL_BASE_GAME_INITIALIZATION value'; Obj.repr ())
 class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitialization.resourceInitialization array), (portion_arg : int)) =
   object (self)
     val mutable resourceInitializationArray : ResourceInitialization.resourceInitialization array = (Obj.magic 0)
@@ -205,8 +210,6 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
   end
 let () = java_register_constructor "BaseGameInitialization" (fun arguments -> Obj.repr (new baseGameInitialization (Obj.obj arguments)))
 
-let nULL_BASE_GAME_INITIALIZATION = (new baseGameInitialization ((Array.make (0) (Obj.magic 0)), 0))
-let get_nULL_BASE_GAME_INITIALIZATION () = nULL_BASE_GAME_INITIALIZATION
-let () = java_register_static "BaseGameInitialization.get_nULL_BASE_GAME_INITIALIZATION" (fun _ -> Obj.repr (get_nULL_BASE_GAME_INITIALIZATION ()))
+let () = nULL_BASE_GAME_INITIALIZATION_cell := lazy (Obj.repr ((new baseGameInitialization ((Array.make (0) (Obj.magic 0)), 0))))
 
 

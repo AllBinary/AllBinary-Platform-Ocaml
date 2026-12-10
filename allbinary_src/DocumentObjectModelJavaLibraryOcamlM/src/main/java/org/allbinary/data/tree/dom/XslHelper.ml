@@ -30,6 +30,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.data.tree.dom.document.XmlDocumentHelper *)
 (* import org.w3c.dom.Document *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "XslHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "XslHelper.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class xslHelper () =
   object (self)
     
@@ -185,14 +190,12 @@ class xslHelper () =
   end
 let () = java_register_constructor "XslHelper" (fun arguments -> Obj.repr (new xslHelper (Obj.obj arguments)))
 
-let instance = (new xslHelper ())
-let get_instance () = instance
-let () = java_register_static "XslHelper.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "XslHelper.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new xslHelper ())))
 
 

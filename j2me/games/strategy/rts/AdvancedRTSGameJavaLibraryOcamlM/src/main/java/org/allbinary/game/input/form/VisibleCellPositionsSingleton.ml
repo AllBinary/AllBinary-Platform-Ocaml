@@ -32,6 +32,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.AllBinaryEventObject *)
 (* import org.allbinary.logic.util.event.EventStrings *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "VisibleCellPositionsSingleton.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "VisibleCellPositionsSingleton.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class visibleCellPositionsSingleton () =
   object (self)
     val mutable stationaryVisibleCellPositions : int array array = (Obj.magic 0)
@@ -206,14 +211,12 @@ class visibleCellPositionsSingleton () =
   end [@@warning "-20"]
 let () = java_register_constructor "VisibleCellPositionsSingleton" (fun arguments -> Obj.repr (new visibleCellPositionsSingleton (Obj.obj arguments)))
 
-let instance = (new visibleCellPositionsSingleton ())
-let get_instance () = instance
-let () = java_register_static "VisibleCellPositionsSingleton.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "VisibleCellPositionsSingleton.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new visibleCellPositionsSingleton ())))
 
 

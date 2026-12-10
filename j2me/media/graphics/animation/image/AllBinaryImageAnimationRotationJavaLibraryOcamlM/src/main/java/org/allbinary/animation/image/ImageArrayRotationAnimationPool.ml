@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface *)
 (* import org.allbinary.logic.util.cache.PoolInterface *)
 
+let iMAGE_ROTATION_ANIMATION_POOL_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_iMAGE_ROTATION_ANIMATION_POOL : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !iMAGE_ROTATION_ANIMATION_POOL_cell with Lazy.Undefined -> java_null)
+let set_iMAGE_ROTATION_ANIMATION_POOL value' = iMAGE_ROTATION_ANIMATION_POOL_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ImageArrayRotationAnimationPool.get_iMAGE_ROTATION_ANIMATION_POOL" (fun _ -> Obj.repr (get_iMAGE_ROTATION_ANIMATION_POOL ()))
+let () = java_register_static "ImageArrayRotationAnimationPool.set_iMAGE_ROTATION_ANIMATION_POOL" (fun value' -> set_iMAGE_ROTATION_ANIMATION_POOL value'; Obj.repr ())
 class imageArrayRotationAnimationPool ((cacheableInterfaceFactoryInterface_arg : CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface)) =
   object
     inherit BasicArrayListResetablePool.basicArrayListResetablePool (cacheableInterfaceFactoryInterface_arg) as super
@@ -46,16 +51,12 @@ class imageArrayRotationAnimationPool ((cacheableInterfaceFactoryInterface_arg :
   end
 let () = java_register_constructor "ImageArrayRotationAnimationPool" (fun arguments -> Obj.repr (new imageArrayRotationAnimationPool (Obj.obj arguments)))
 
-let iMAGE_ROTATION_ANIMATION_POOL : PoolInterface.poolInterface ref = ref (((new imageArrayRotationAnimationPool (((new ImageArrayRotationAnimationCacheableInterfaceFactory.imageArrayRotationAnimationCacheableInterfaceFactory ()) : ImageArrayRotationAnimationCacheableInterfaceFactory.imageArrayRotationAnimationCacheableInterfaceFactory :> CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface))) :> PoolInterface.poolInterface))
-let get_iMAGE_ROTATION_ANIMATION_POOL () = !iMAGE_ROTATION_ANIMATION_POOL
-let set_iMAGE_ROTATION_ANIMATION_POOL value' = iMAGE_ROTATION_ANIMATION_POOL := value'
-let () = java_register_static "ImageArrayRotationAnimationPool.get_iMAGE_ROTATION_ANIMATION_POOL" (fun _ -> Obj.repr (get_iMAGE_ROTATION_ANIMATION_POOL ()))
-let () = java_register_static "ImageArrayRotationAnimationPool.set_iMAGE_ROTATION_ANIMATION_POOL" (fun value' -> set_iMAGE_ROTATION_ANIMATION_POOL (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!iMAGE_ROTATION_ANIMATION_POOL))
+        (Obj.magic ((Obj.obj (get_iMAGE_ROTATION_ANIMATION_POOL ()) : PoolInterface.poolInterface)))
         end
 let () = java_register_static "ImageArrayRotationAnimationPool.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = iMAGE_ROTATION_ANIMATION_POOL_cell := lazy (Obj.repr ((new imageArrayRotationAnimationPool (((new ImageArrayRotationAnimationCacheableInterfaceFactory.imageArrayRotationAnimationCacheableInterfaceFactory ()) : ImageArrayRotationAnimationCacheableInterfaceFactory.imageArrayRotationAnimationCacheableInterfaceFactory :> CacheableInterfaceFactoryInterface.cacheableInterfaceFactoryInterface)))))
 
 

@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.math.Angle *)
 (* import org.allbinary.math.AngleFactory *)
 
+let nULL_BASIC_TERRAIN_INFO_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_BASIC_TERRAIN_INFO : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_BASIC_TERRAIN_INFO_cell with Lazy.Undefined -> java_null)
+let set_nULL_BASIC_TERRAIN_INFO value' = nULL_BASIC_TERRAIN_INFO_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BasicTerrainInfo.get_nULL_BASIC_TERRAIN_INFO" (fun _ -> Obj.repr (get_nULL_BASIC_TERRAIN_INFO ()))
+let () = java_register_static "BasicTerrainInfo.set_nULL_BASIC_TERRAIN_INFO" (fun value' -> set_nULL_BASIC_TERRAIN_INFO value'; Obj.repr ())
 class basicTerrainInfo ((angle_arg : Angle.angle)) =
   object
     val mutable angle : Angle.angle = (Obj.magic 0)
@@ -49,8 +54,6 @@ class basicTerrainInfo ((angle_arg : Angle.angle)) =
   end
 let () = java_register_constructor "BasicTerrainInfo" (fun arguments -> Obj.repr (new basicTerrainInfo (Obj.obj arguments)))
 
-let nULL_BASIC_TERRAIN_INFO = (new basicTerrainInfo ((AngleFactory.getInstance ())#nOT_ANGLE))
-let get_nULL_BASIC_TERRAIN_INFO () = nULL_BASIC_TERRAIN_INFO
-let () = java_register_static "BasicTerrainInfo.get_nULL_BASIC_TERRAIN_INFO" (fun _ -> Obj.repr (get_nULL_BASIC_TERRAIN_INFO ()))
+let () = nULL_BASIC_TERRAIN_INFO_cell := lazy (Obj.repr ((new basicTerrainInfo ((AngleFactory.getInstance ())#nOT_ANGLE))))
 
 

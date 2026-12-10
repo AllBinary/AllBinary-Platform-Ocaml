@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "OrientationData.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "OrientationData.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class orientationData () =
   object
     val mutable oRIENTATION_SENSOR_INPUT : string = ""
@@ -38,14 +43,12 @@ class orientationData () =
   end
 let () = java_register_constructor "OrientationData" (fun arguments -> Obj.repr (new orientationData (Obj.obj arguments)))
 
-let sINGLETON = (new orientationData ())
-let get_sINGLETON () = sINGLETON
-let () = java_register_static "OrientationData.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (sINGLETON))
+        (Obj.magic ((Obj.magic (get_sINGLETON ()))))
         end
 let () = java_register_static "OrientationData.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new orientationData ())))
 
 

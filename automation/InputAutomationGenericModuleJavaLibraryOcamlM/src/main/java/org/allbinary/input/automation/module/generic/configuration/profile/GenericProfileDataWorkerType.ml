@@ -35,6 +35,21 @@ let get_sAVED_CAPTURE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sA
 let set_sAVED_CAPTURE value' = sAVED_CAPTURE_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GenericProfileDataWorkerType.get_sAVED_CAPTURE" (fun _ -> Obj.repr (get_sAVED_CAPTURE ()))
 let () = java_register_static "GenericProfileDataWorkerType.set_sAVED_CAPTURE" (fun value' -> set_sAVED_CAPTURE value'; Obj.repr ())
+let sCREEN_CAPTURE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sCREEN_CAPTURE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sCREEN_CAPTURE_cell with Lazy.Undefined -> java_null)
+let set_sCREEN_CAPTURE value' = sCREEN_CAPTURE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GenericProfileDataWorkerType.get_sCREEN_CAPTURE" (fun _ -> Obj.repr (get_sCREEN_CAPTURE ()))
+let () = java_register_static "GenericProfileDataWorkerType.set_sCREEN_CAPTURE" (fun value' -> set_sCREEN_CAPTURE value'; Obj.repr ())
+let cOMPARISON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_cOMPARISON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !cOMPARISON_cell with Lazy.Undefined -> java_null)
+let set_cOMPARISON value' = cOMPARISON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GenericProfileDataWorkerType.get_cOMPARISON" (fun _ -> Obj.repr (get_cOMPARISON ()))
+let () = java_register_static "GenericProfileDataWorkerType.set_cOMPARISON" (fun value' -> set_cOMPARISON value'; Obj.repr ())
+let mOTION_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_mOTION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !mOTION_cell with Lazy.Undefined -> java_null)
+let set_mOTION value' = mOTION_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GenericProfileDataWorkerType.get_mOTION" (fun _ -> Obj.repr (get_mOTION ()))
+let () = java_register_static "GenericProfileDataWorkerType.set_mOTION" (fun value' -> set_mOTION value'; Obj.repr ())
 class genericProfileDataWorkerType ((name_arg : string)) =
   object (self)
     val mutable name : string = ""
@@ -78,24 +93,6 @@ class genericProfileDataWorkerType ((name_arg : string)) =
   end
 let () = java_register_constructor "GenericProfileDataWorkerType" (fun arguments -> Obj.repr (new genericProfileDataWorkerType (Obj.obj arguments)))
 
-let sCREEN_CAPTURE = ref ((new genericProfileDataWorkerType (("Screen " ^ ((InputImageType.get_cAPTURE ())#getName ())))))
-let get_sCREEN_CAPTURE () = !sCREEN_CAPTURE
-let set_sCREEN_CAPTURE value' = sCREEN_CAPTURE := value'
-let () = java_register_static "GenericProfileDataWorkerType.get_sCREEN_CAPTURE" (fun _ -> Obj.repr (get_sCREEN_CAPTURE ()))
-let () = java_register_static "GenericProfileDataWorkerType.set_sCREEN_CAPTURE" (fun value' -> set_sCREEN_CAPTURE (Obj.obj value'); Obj.repr ())
-
-let cOMPARISON = ref ((new genericProfileDataWorkerType (((InputImageType.get_cOMPARISON ())#getName ()))))
-let get_cOMPARISON () = !cOMPARISON
-let set_cOMPARISON value' = cOMPARISON := value'
-let () = java_register_static "GenericProfileDataWorkerType.get_cOMPARISON" (fun _ -> Obj.repr (get_cOMPARISON ()))
-let () = java_register_static "GenericProfileDataWorkerType.set_cOMPARISON" (fun value' -> set_cOMPARISON (Obj.obj value'); Obj.repr ())
-
-let mOTION = ref ((new genericProfileDataWorkerType (((InputImageType.get_mOTION ())#getName ()))))
-let get_mOTION () = !mOTION
-let set_mOTION value' = mOTION := value'
-let () = java_register_static "GenericProfileDataWorkerType.get_mOTION" (fun _ -> Obj.repr (get_mOTION ()))
-let () = java_register_static "GenericProfileDataWorkerType.set_mOTION" (fun value' -> set_mOTION (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
         begin
@@ -107,5 +104,11 @@ let () = java_register_static "GenericProfileDataWorkerType.getInstance" (fun ar
 let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
 
 let () = sAVED_CAPTURE_cell := lazy (Obj.repr ((Obj.magic (java_call_static "SavedCaptureGenericProfileDataWorkerType.get_sAVED_CAPTURE" (Obj.repr ())))))
+
+let () = sCREEN_CAPTURE_cell := lazy (Obj.repr ((new genericProfileDataWorkerType (("Screen " ^ ((InputImageType.get_cAPTURE ())#getName ()))))))
+
+let () = cOMPARISON_cell := lazy (Obj.repr ((new genericProfileDataWorkerType (((InputImageType.get_cOMPARISON ())#getName ())))))
+
+let () = mOTION_cell := lazy (Obj.repr ((new genericProfileDataWorkerType (((InputImageType.get_mOTION ())#getName ())))))
 
 

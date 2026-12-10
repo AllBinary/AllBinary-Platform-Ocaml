@@ -196,6 +196,20 @@
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary.game</groupId>
+            <artifactId>GameResourceNoneJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJ2MEJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
 

@@ -16,8 +16,14 @@
 (* package org.allbinary.globals *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.string.StringUtil *)
 
+let nULL_APP_URL_GLOBALS_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_APP_URL_GLOBALS : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_APP_URL_GLOBALS_cell with Lazy.Undefined -> java_null)
+let set_nULL_APP_URL_GLOBALS value' = nULL_APP_URL_GLOBALS_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AppUrlGlobals.get_nULL_APP_URL_GLOBALS" (fun _ -> Obj.repr (get_nULL_APP_URL_GLOBALS ()))
+let () = java_register_static "AppUrlGlobals.set_nULL_APP_URL_GLOBALS" (fun value' -> set_nULL_APP_URL_GLOBALS value'; Obj.repr ())
 class appUrlGlobals () =
   object
     inherit UrlGlobalsInterface.urlGlobalsInterface ()
@@ -66,8 +72,6 @@ class appUrlGlobals () =
   end
 let () = java_register_constructor "AppUrlGlobals" (fun arguments -> Obj.repr (new appUrlGlobals (Obj.obj arguments)))
 
-let nULL_APP_URL_GLOBALS = (new appUrlGlobals ())
-let get_nULL_APP_URL_GLOBALS () = nULL_APP_URL_GLOBALS
-let () = java_register_static "AppUrlGlobals.get_nULL_APP_URL_GLOBALS" (fun _ -> Obj.repr (get_nULL_APP_URL_GLOBALS ()))
+let () = nULL_APP_URL_GLOBALS_cell := lazy (Obj.repr ((new appUrlGlobals ())))
 
 

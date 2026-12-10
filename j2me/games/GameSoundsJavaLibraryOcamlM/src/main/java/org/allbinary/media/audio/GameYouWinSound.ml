@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let soundInterface_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_soundInterface : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !soundInterface_cell with Lazy.Undefined -> java_null)
+let set_soundInterface value' = soundInterface_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameYouWinSound.get_soundInterface" (fun _ -> Obj.repr (get_soundInterface ()))
+let () = java_register_static "GameYouWinSound.set_soundInterface" (fun value' -> set_soundInterface value'; Obj.repr ())
 class gameYouWinSound () =
   object
     inherit CompositeSound.compositeSound ("resource:/wav/youwin.wav")
@@ -31,16 +36,12 @@ class gameYouWinSound () =
   end
 let () = java_register_constructor "GameYouWinSound" (fun arguments -> Obj.repr (new gameYouWinSound (Obj.obj arguments)))
 
-let soundInterface : Sound.sound ref = ref (((new gameYouWinSound ()) :> Sound.sound))
-let get_soundInterface () = !soundInterface
-let set_soundInterface value' = soundInterface := value'
-let () = java_register_static "GameYouWinSound.get_soundInterface" (fun _ -> Obj.repr (get_soundInterface ()))
-let () = java_register_static "GameYouWinSound.set_soundInterface" (fun value' -> set_soundInterface (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!soundInterface))
+        (Obj.magic ((Obj.obj (get_soundInterface ()) : Sound.sound)))
         end
 let () = java_register_static "GameYouWinSound.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = soundInterface_cell := lazy (Obj.repr ((new gameYouWinSound ())))
 
 

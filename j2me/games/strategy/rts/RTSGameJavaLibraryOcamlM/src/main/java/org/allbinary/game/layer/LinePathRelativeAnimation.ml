@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.GPoint *)
 (* import org.allbinary.layer.Layer *)
 
+let instanceC_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instanceC : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanceC_cell with Lazy.Undefined -> java_null)
+let set_instanceC value' = instanceC_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "LinePathRelativeAnimation.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
+let () = java_register_static "LinePathRelativeAnimation.set_instanceC" (fun value' -> set_instanceC value'; Obj.repr ())
 class linePathRelativeAnimation () =
   object
     inherit LinePathAnimation.linePathAnimation ()
@@ -42,14 +47,12 @@ class linePathRelativeAnimation () =
   end
 let () = java_register_constructor "LinePathRelativeAnimation" (fun arguments -> Obj.repr (new linePathRelativeAnimation (Obj.obj arguments)))
 
-let instanceC = (new linePathRelativeAnimation ())
-let get_instanceC () = instanceC
-let () = java_register_static "LinePathRelativeAnimation.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instanceC))
+        (Obj.magic ((Obj.magic (get_instanceC ()))))
         end
 let () = java_register_static "LinePathRelativeAnimation.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instanceC_cell := lazy (Obj.repr ((new linePathRelativeAnimation ())))
 
 

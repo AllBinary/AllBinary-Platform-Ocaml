@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
+let dROP_LAYER_FACTORY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_dROP_LAYER_FACTORY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !dROP_LAYER_FACTORY_cell with Lazy.Undefined -> java_null)
+let set_dROP_LAYER_FACTORY value' = dROP_LAYER_FACTORY_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "DropLayerFactory.get_dROP_LAYER_FACTORY" (fun _ -> Obj.repr (get_dROP_LAYER_FACTORY ()))
+let () = java_register_static "DropLayerFactory.set_dROP_LAYER_FACTORY" (fun value' -> set_dROP_LAYER_FACTORY value'; Obj.repr ())
 class dropLayerFactory () =
   object
     val mutable list : BasicArrayList.basicArrayList = (Obj.magic 0)
@@ -73,14 +78,12 @@ class dropLayerFactory () =
   end
 let () = java_register_constructor "DropLayerFactory" (fun arguments -> Obj.repr (new dropLayerFactory (Obj.obj arguments)))
 
-let dROP_LAYER_FACTORY = (new dropLayerFactory ())
-let get_dROP_LAYER_FACTORY () = dROP_LAYER_FACTORY
-let () = java_register_static "DropLayerFactory.get_dROP_LAYER_FACTORY" (fun _ -> Obj.repr (get_dROP_LAYER_FACTORY ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (dROP_LAYER_FACTORY))
+        (Obj.magic ((Obj.magic (get_dROP_LAYER_FACTORY ()))))
         end
 let () = java_register_static "DropLayerFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = dROP_LAYER_FACTORY_cell := lazy (Obj.repr ((new dropLayerFactory ())))
 
 

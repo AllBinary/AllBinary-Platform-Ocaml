@@ -16,8 +16,24 @@
 (* package org.allbinary.game *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.string.StringUtil *)
 
+let nONE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nONE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nONE_cell with Lazy.Undefined -> java_null)
+let set_nONE value' = nONE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameMode.get_nONE" (fun _ -> Obj.repr (get_nONE ()))
+let () = java_register_static "GameMode.set_nONE" (fun value' -> set_nONE value'; Obj.repr ())
+let sERVER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sERVER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sERVER_cell with Lazy.Undefined -> java_null)
+let set_sERVER value' = sERVER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameMode.get_sERVER" (fun _ -> Obj.repr (get_sERVER ()))
+let () = java_register_static "GameMode.set_sERVER" (fun value' -> set_sERVER value'; Obj.repr ())
+let cLIENT_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_cLIENT : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !cLIENT_cell with Lazy.Undefined -> java_null)
+let set_cLIENT value' = cLIENT_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameMode.get_cLIENT" (fun _ -> Obj.repr (get_cLIENT ()))
+let () = java_register_static "GameMode.set_cLIENT" (fun value' -> set_cLIENT value'; Obj.repr ())
 class gameMode ((name_arg : string)) =
   object (self)
     val mutable name : string = ""
@@ -52,22 +68,10 @@ class gameMode ((name_arg : string)) =
   end
 let () = java_register_constructor "GameMode" (fun arguments -> Obj.repr (new gameMode (Obj.obj arguments)))
 
-let nONE = ref ((new gameMode ((StringUtil.getInstance ())#nULL_STRING)))
-let get_nONE () = !nONE
-let set_nONE value' = nONE := value'
-let () = java_register_static "GameMode.get_nONE" (fun _ -> Obj.repr (get_nONE ()))
-let () = java_register_static "GameMode.set_nONE" (fun value' -> set_nONE (Obj.obj value'); Obj.repr ())
+let () = nONE_cell := lazy (Obj.repr ((new gameMode ((StringUtil.getInstance ())#nULL_STRING))))
 
-let sERVER = ref ((new gameMode ("Server")))
-let get_sERVER () = !sERVER
-let set_sERVER value' = sERVER := value'
-let () = java_register_static "GameMode.get_sERVER" (fun _ -> Obj.repr (get_sERVER ()))
-let () = java_register_static "GameMode.set_sERVER" (fun value' -> set_sERVER (Obj.obj value'); Obj.repr ())
+let () = sERVER_cell := lazy (Obj.repr ((new gameMode ("Server"))))
 
-let cLIENT = ref ((new gameMode ("Client")))
-let get_cLIENT () = !cLIENT
-let set_cLIENT value' = cLIENT := value'
-let () = java_register_static "GameMode.get_cLIENT" (fun _ -> Obj.repr (get_cLIENT ()))
-let () = java_register_static "GameMode.set_cLIENT" (fun value' -> set_cLIENT (Obj.obj value'); Obj.repr ())
+let () = cLIENT_cell := lazy (Obj.repr ((new gameMode ("Client"))))
 
 

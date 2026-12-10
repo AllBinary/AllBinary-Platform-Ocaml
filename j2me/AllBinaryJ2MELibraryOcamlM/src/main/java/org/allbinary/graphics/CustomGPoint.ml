@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let nULL_CUSTOM_POINT_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_CUSTOM_POINT : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_CUSTOM_POINT_cell with Lazy.Undefined -> java_null)
+let set_nULL_CUSTOM_POINT value' = nULL_CUSTOM_POINT_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "CustomGPoint.get_nULL_CUSTOM_POINT" (fun _ -> Obj.repr (get_nULL_CUSTOM_POINT ()))
+let () = java_register_static "CustomGPoint.set_nULL_CUSTOM_POINT" (fun value' -> set_nULL_CUSTOM_POINT value'; Obj.repr ())
 class customGPoint ((x_arg : int), (y_arg : int), (z_arg : int)) =
   object
     inherit GPoint.gPoint (x_arg, y_arg, z_arg)
@@ -79,10 +84,6 @@ class customGPoint ((x_arg : int), (y_arg : int), (z_arg : int)) =
   end
 let () = java_register_constructor "CustomGPoint" (fun arguments -> Obj.repr (new customGPoint (Obj.obj arguments)))
 
-let nULL_CUSTOM_POINT = (new customGPoint (0, 0, 0))
-let get_nULL_CUSTOM_POINT () = nULL_CUSTOM_POINT
-let () = java_register_static "CustomGPoint.get_nULL_CUSTOM_POINT" (fun _ -> Obj.repr (get_nULL_CUSTOM_POINT ()))
-
 let getInstance : 'any1 'return. 'any1 -> 'return = fun (point) ->
         let point = Obj.repr point in
         begin
@@ -95,5 +96,7 @@ and getInstance3 : 'return. int * int -> 'return = fun ((x : int), (y : int)) ->
         end
 let () = java_register_static "CustomGPoint.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "CustomGPoint.getInstance3" (fun arguments -> Obj.repr (getInstance3 (Obj.obj arguments)))
+
+let () = nULL_CUSTOM_POINT_cell := lazy (Obj.repr ((new customGPoint (0, 0, 0))))
 
 

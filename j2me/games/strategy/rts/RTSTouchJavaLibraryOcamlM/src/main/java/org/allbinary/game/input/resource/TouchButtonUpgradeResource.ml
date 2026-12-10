@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.input.motion.button.TouchButtonResource *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "TouchButtonUpgradeResource.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "TouchButtonUpgradeResource.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class touchButtonUpgradeResource () =
   object
     inherit TouchButtonResource.touchButtonResource ("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
@@ -32,14 +37,12 @@ class touchButtonUpgradeResource () =
   end
 let () = java_register_constructor "TouchButtonUpgradeResource" (fun arguments -> Obj.repr (new touchButtonUpgradeResource (Obj.obj arguments)))
 
-let instance : TouchButtonResource.touchButtonResource = ((new touchButtonUpgradeResource ()) :> TouchButtonResource.touchButtonResource)
-let get_instance () = instance
-let () = java_register_static "TouchButtonUpgradeResource.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.obj (get_instance ()) : TouchButtonResource.touchButtonResource)))
         end
 let () = java_register_static "TouchButtonUpgradeResource.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new touchButtonUpgradeResource ())))
 
 

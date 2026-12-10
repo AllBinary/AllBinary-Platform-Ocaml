@@ -19,6 +19,16 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.string.StringMaker *)
 
+let nONE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nONE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nONE_cell with Lazy.Undefined -> java_null)
+let set_nONE value' = nONE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "Orientation.get_nONE" (fun _ -> Obj.repr (get_nONE ()))
+let () = java_register_static "Orientation.set_nONE" (fun value' -> set_nONE value'; Obj.repr ())
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "Orientation.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "Orientation.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class orientation ((yaw_arg : int), (pitch_arg : int), (roll_arg : int)) =
   object
     val mutable yaw : BasicDecimal.basicDecimal = (Obj.magic 0)
@@ -58,25 +68,17 @@ class orientation ((yaw_arg : int), (pitch_arg : int), (roll_arg : int)) =
   end
 let () = java_register_constructor "Orientation" (fun arguments -> Obj.repr (new orientation (Obj.obj arguments)))
 
-let nONE = ref ((new orientation (0, 0, 0)))
-let get_nONE () = !nONE
-let set_nONE value' = nONE := value'
-let () = java_register_static "Orientation.get_nONE" (fun _ -> Obj.repr (get_nONE ()))
-let () = java_register_static "Orientation.set_nONE" (fun value' -> set_nONE (Obj.obj value'); Obj.repr ())
-
-let sINGLETON = ref ((new orientation (0, 0, 0)))
-let get_sINGLETON () = !sINGLETON
-let set_sINGLETON value' = sINGLETON := value'
-let () = java_register_static "Orientation.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-let () = java_register_static "Orientation.set_sINGLETON" (fun value' -> set_sINGLETON (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. int * int * int -> 'return = fun ((yaw_arg : int), (pitch_arg : int), (roll_arg : int)) ->
         begin
-        ignore (!sINGLETON#yaw#setint (yaw_arg));
-        ignore (!sINGLETON#pitch#setint (pitch_arg));
-        ignore (!sINGLETON#roll#setint (roll_arg));
-        (Obj.magic (!sINGLETON))
+        ignore ((Obj.magic (get_sINGLETON ()))#yaw#setint (yaw_arg));
+        ignore ((Obj.magic (get_sINGLETON ()))#pitch#setint (pitch_arg));
+        ignore ((Obj.magic (get_sINGLETON ()))#roll#setint (roll_arg));
+        (Obj.magic ((Obj.magic (get_sINGLETON ()))))
         end
 let () = java_register_static "Orientation.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = nONE_cell := lazy (Obj.repr ((new orientation (0, 0, 0))))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new orientation (0, 0, 0))))
 
 

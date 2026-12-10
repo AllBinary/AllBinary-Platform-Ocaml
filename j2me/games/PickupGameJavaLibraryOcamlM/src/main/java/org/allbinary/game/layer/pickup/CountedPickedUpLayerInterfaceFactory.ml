@@ -24,6 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.ABHashtable *)
 (* import org.allbinary.util.BasicArrayList *)
 
+let nULL_COUNTED_PICKUP_LAYER_FACTORY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_COUNTED_PICKUP_LAYER_FACTORY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_COUNTED_PICKUP_LAYER_FACTORY_cell with Lazy.Undefined -> java_null)
+let set_nULL_COUNTED_PICKUP_LAYER_FACTORY value' = nULL_COUNTED_PICKUP_LAYER_FACTORY_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "CountedPickedUpLayerInterfaceFactory.get_nULL_COUNTED_PICKUP_LAYER_FACTORY" (fun _ -> Obj.repr (get_nULL_COUNTED_PICKUP_LAYER_FACTORY ()))
+let () = java_register_static "CountedPickedUpLayerInterfaceFactory.set_nULL_COUNTED_PICKUP_LAYER_FACTORY" (fun value' -> set_nULL_COUNTED_PICKUP_LAYER_FACTORY value'; Obj.repr ())
 class countedPickedUpLayerInterfaceFactory ((pickeUpLayerType : PickedUpLayerType.pickedUpLayerType), (iconLayer_arg : IconLayer.iconLayer), (animationInterface_arg : Animation.animation)) =
   object (self)
     inherit PickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactory (pickeUpLayerType, iconLayer_arg, animationInterface_arg)
@@ -62,8 +67,6 @@ class countedPickedUpLayerInterfaceFactory ((pickeUpLayerType : PickedUpLayerTyp
   end
 let () = java_register_constructor "CountedPickedUpLayerInterfaceFactory" (fun arguments -> Obj.repr (new countedPickedUpLayerInterfaceFactory (Obj.obj arguments)))
 
-let nULL_COUNTED_PICKUP_LAYER_FACTORY = (new countedPickedUpLayerInterfaceFactory ((PickedUpLayerTypeFactory.getInstance ())#nONE, (IconLayer.get_nULL_ICON_LAYER ()), ((NullAnimationFactory.getFactoryInstance ())#getInstance (0))))
-let get_nULL_COUNTED_PICKUP_LAYER_FACTORY () = nULL_COUNTED_PICKUP_LAYER_FACTORY
-let () = java_register_static "CountedPickedUpLayerInterfaceFactory.get_nULL_COUNTED_PICKUP_LAYER_FACTORY" (fun _ -> Obj.repr (get_nULL_COUNTED_PICKUP_LAYER_FACTORY ()))
+let () = nULL_COUNTED_PICKUP_LAYER_FACTORY_cell := lazy (Obj.repr ((new countedPickedUpLayerInterfaceFactory ((PickedUpLayerTypeFactory.getInstance ())#nONE, (IconLayer.get_nULL_ICON_LAYER ()), ((NullAnimationFactory.getFactoryInstance ())#getInstance (0))))))
 
 

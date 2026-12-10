@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.layer.AllBinaryLayerManager *)
 (* import org.allbinary.logic.string.StringUtil *)
 
+let nULL_PLAYER_GAME_INPUT_COMPOSITE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_PLAYER_GAME_INPUT_COMPOSITE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_PLAYER_GAME_INPUT_COMPOSITE_cell with Lazy.Undefined -> java_null)
+let set_nULL_PLAYER_GAME_INPUT_COMPOSITE value' = nULL_PLAYER_GAME_INPUT_COMPOSITE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullPlayerGameInputComposite.get_nULL_PLAYER_GAME_INPUT_COMPOSITE" (fun _ -> Obj.repr (get_nULL_PLAYER_GAME_INPUT_COMPOSITE ()))
+let () = java_register_static "NullPlayerGameInputComposite.set_nULL_PLAYER_GAME_INPUT_COMPOSITE" (fun value' -> set_nULL_PLAYER_GAME_INPUT_COMPOSITE value'; Obj.repr ())
 class nullPlayerGameInputComposite () =
   object
     
@@ -54,8 +59,6 @@ class nullPlayerGameInputComposite () =
   end
 let () = java_register_constructor "NullPlayerGameInputComposite" (fun arguments -> Obj.repr (new nullPlayerGameInputComposite (Obj.obj arguments)))
 
-let nULL_PLAYER_GAME_INPUT_COMPOSITE = (new nullPlayerGameInputComposite ())
-let get_nULL_PLAYER_GAME_INPUT_COMPOSITE () = nULL_PLAYER_GAME_INPUT_COMPOSITE
-let () = java_register_static "NullPlayerGameInputComposite.get_nULL_PLAYER_GAME_INPUT_COMPOSITE" (fun _ -> Obj.repr (get_nULL_PLAYER_GAME_INPUT_COMPOSITE ()))
+let () = nULL_PLAYER_GAME_INPUT_COMPOSITE_cell := lazy (Obj.repr ((new nullPlayerGameInputComposite ())))
 
 

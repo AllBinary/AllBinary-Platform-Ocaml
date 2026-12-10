@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.state.GameState *)
 (* import org.allbinary.game.state.GameStateFactory *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "IntermissionFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "IntermissionFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class intermissionFactory () =
   object
     val mutable sTART_LEVEL_INTERMISSION_GAME_STATE : GameState.gameState = (Obj.magic 0)
@@ -46,14 +51,12 @@ class intermissionFactory () =
   end
 let () = java_register_constructor "IntermissionFactory" (fun arguments -> Obj.repr (new intermissionFactory (Obj.obj arguments)))
 
-let instance = (new intermissionFactory ())
-let get_instance () = instance
-let () = java_register_static "IntermissionFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "IntermissionFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new intermissionFactory ())))
 
 

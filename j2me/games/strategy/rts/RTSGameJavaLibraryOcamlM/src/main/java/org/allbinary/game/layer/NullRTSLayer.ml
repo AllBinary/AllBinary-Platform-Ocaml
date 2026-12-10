@@ -28,6 +28,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.AllBinaryEventObject *)
 (* import org.allbinary.media.audio.Sound *)
 
+let nULL_RTS_LAYER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_RTS_LAYER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_RTS_LAYER_cell with Lazy.Undefined -> java_null)
+let set_nULL_RTS_LAYER value' = nULL_RTS_LAYER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullRTSLayer.get_nULL_RTS_LAYER" (fun _ -> Obj.repr (get_nULL_RTS_LAYER ()))
+let () = java_register_static "NullRTSLayer.set_nULL_RTS_LAYER" (fun value' -> set_nULL_RTS_LAYER value'; Obj.repr ())
 class nullRTSLayer () =
   object
     inherit NullPathFindingLayer.nullPathFindingLayer ()
@@ -135,8 +140,6 @@ class nullRTSLayer () =
   end
 let () = java_register_constructor "NullRTSLayer" (fun arguments -> Obj.repr (new nullRTSLayer (Obj.obj arguments)))
 
-let nULL_RTS_LAYER = (new nullRTSLayer ())
-let get_nULL_RTS_LAYER () = nULL_RTS_LAYER
-let () = java_register_static "NullRTSLayer.get_nULL_RTS_LAYER" (fun _ -> Obj.repr (get_nULL_RTS_LAYER ()))
+let () = nULL_RTS_LAYER_cell := lazy (Obj.repr ((new nullRTSLayer ())))
 
 

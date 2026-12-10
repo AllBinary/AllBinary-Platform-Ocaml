@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "TouchButtonStrafeRightResource.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "TouchButtonStrafeRightResource.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class touchButtonStrafeRightResource () =
   object
     inherit TouchButtonResource.touchButtonResource ("/touch_button_strafe_right_arrow_64_by_64.png", "/touch_button_strafe_right_arrow_hint_64_by_64.png")
@@ -31,14 +36,12 @@ class touchButtonStrafeRightResource () =
   end
 let () = java_register_constructor "TouchButtonStrafeRightResource" (fun arguments -> Obj.repr (new touchButtonStrafeRightResource (Obj.obj arguments)))
 
-let instance : TouchButtonResource.touchButtonResource = ((new touchButtonStrafeRightResource ()) :> TouchButtonResource.touchButtonResource)
-let get_instance () = instance
-let () = java_register_static "TouchButtonStrafeRightResource.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.obj (get_instance ()) : TouchButtonResource.touchButtonResource)))
         end
 let () = java_register_static "TouchButtonStrafeRightResource.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new touchButtonStrafeRightResource ())))
 
 

@@ -25,6 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.util.EnumerationUtil *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "LevelLayersFinder.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "LevelLayersFinder.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class levelLayersFinder () =
   object
     val mutable enumerationUtil : EnumerationUtil.enumerationUtil = (Obj.magic 0)
@@ -60,14 +65,12 @@ class levelLayersFinder () =
   end
 let () = java_register_constructor "LevelLayersFinder" (fun arguments -> Obj.repr (new levelLayersFinder (Obj.obj arguments)))
 
-let instance = (new levelLayersFinder ())
-let get_instance () = instance
-let () = java_register_static "LevelLayersFinder.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "LevelLayersFinder.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new levelLayersFinder ())))
 
 

@@ -27,6 +27,16 @@ let get_hashtable : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashta
 let set_hashtable value' = hashtable_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GameConfigurationTextInput.get_hashtable" (fun _ -> Obj.repr (get_hashtable ()))
 let () = java_register_static "GameConfigurationTextInput.set_hashtable" (fun value' -> set_hashtable value'; Obj.repr ())
+let sIMULATOR_IP_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sIMULATOR_IP : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sIMULATOR_IP_cell with Lazy.Undefined -> java_null)
+let set_sIMULATOR_IP value' = sIMULATOR_IP_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameConfigurationTextInput.get_sIMULATOR_IP" (fun _ -> Obj.repr (get_sIMULATOR_IP ()))
+let () = java_register_static "GameConfigurationTextInput.set_sIMULATOR_IP" (fun value' -> set_sIMULATOR_IP value'; Obj.repr ())
+let sIMULATOR_PORT_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sIMULATOR_PORT : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sIMULATOR_PORT_cell with Lazy.Undefined -> java_null)
+let set_sIMULATOR_PORT value' = sIMULATOR_PORT_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameConfigurationTextInput.get_sIMULATOR_PORT" (fun _ -> Obj.repr (get_sIMULATOR_PORT ()))
+let () = java_register_static "GameConfigurationTextInput.set_sIMULATOR_PORT" (fun value' -> set_sIMULATOR_PORT value'; Obj.repr ())
 class gameConfigurationTextInput ((label_arg : string), (text_arg : string)) =
   object (self)
     val mutable label : string = ""
@@ -73,18 +83,6 @@ class gameConfigurationTextInput ((label_arg : string), (text_arg : string)) =
   end
 let () = java_register_constructor "GameConfigurationTextInput" (fun arguments -> Obj.repr (new gameConfigurationTextInput (Obj.obj arguments)))
 
-let sIMULATOR_IP = ref ((new gameConfigurationTextInput ("IP: ", "192.168.1.3")))
-let get_sIMULATOR_IP () = !sIMULATOR_IP
-let set_sIMULATOR_IP value' = sIMULATOR_IP := value'
-let () = java_register_static "GameConfigurationTextInput.get_sIMULATOR_IP" (fun _ -> Obj.repr (get_sIMULATOR_IP ()))
-let () = java_register_static "GameConfigurationTextInput.set_sIMULATOR_IP" (fun value' -> set_sIMULATOR_IP (Obj.obj value'); Obj.repr ())
-
-let sIMULATOR_PORT = ref ((new gameConfigurationTextInput ("Port: ", "8010")))
-let get_sIMULATOR_PORT () = !sIMULATOR_PORT
-let set_sIMULATOR_PORT value' = sIMULATOR_PORT := value'
-let () = java_register_static "GameConfigurationTextInput.get_sIMULATOR_PORT" (fun _ -> Obj.repr (get_sIMULATOR_PORT ()))
-let () = java_register_static "GameConfigurationTextInput.set_sIMULATOR_PORT" (fun value' -> set_sIMULATOR_PORT (Obj.obj value'); Obj.repr ())
-
 let update : 'any1. 'any1 -> unit = fun (textField) ->
         let textField = Obj.repr textField in
         begin
@@ -101,5 +99,9 @@ let () = java_register_static "GameConfigurationTextInput.update" (fun arguments
 let () = java_register_static "GameConfigurationTextInput.getHashtable" (fun arguments -> Obj.repr (getHashtable (Obj.obj arguments)))
 
 let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
+
+let () = sIMULATOR_IP_cell := lazy (Obj.repr ((new gameConfigurationTextInput ("IP: ", "192.168.1.3"))))
+
+let () = sIMULATOR_PORT_cell := lazy (Obj.repr ((new gameConfigurationTextInput ("Port: ", "8010"))))
 
 

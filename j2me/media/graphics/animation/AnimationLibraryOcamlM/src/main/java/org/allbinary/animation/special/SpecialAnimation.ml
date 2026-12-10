@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.animation.IndexedAnimation *)
 (* import org.allbinary.animation.IndexedAnimationBehavior *)
 
+let nULL_SPECIAL_ANIMATION_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_SPECIAL_ANIMATION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_SPECIAL_ANIMATION_cell with Lazy.Undefined -> java_null)
+let set_nULL_SPECIAL_ANIMATION value' = nULL_SPECIAL_ANIMATION_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "SpecialAnimation.get_nULL_SPECIAL_ANIMATION" (fun _ -> Obj.repr (get_nULL_SPECIAL_ANIMATION ()))
+let () = java_register_static "SpecialAnimation.set_nULL_SPECIAL_ANIMATION" (fun value' -> set_nULL_SPECIAL_ANIMATION value'; Obj.repr ())
 class specialAnimation ((animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
     inherit IndexedAnimation.indexedAnimation (animationBehavior)
@@ -71,14 +76,12 @@ class specialAnimation ((animationBehavior : AnimationBehavior.animationBehavior
   end
 let () = java_register_constructor "SpecialAnimation" (fun arguments -> Obj.repr (new specialAnimation (Obj.obj arguments)))
 
-let nULL_SPECIAL_ANIMATION = (new specialAnimation (((new IndexedAnimationBehavior.indexedAnimationBehavior (1, 250)) : IndexedAnimationBehavior.indexedAnimationBehavior :> AnimationBehavior.animationBehavior)))
-let get_nULL_SPECIAL_ANIMATION () = nULL_SPECIAL_ANIMATION
-let () = java_register_static "SpecialAnimation.get_nULL_SPECIAL_ANIMATION" (fun _ -> Obj.repr (get_nULL_SPECIAL_ANIMATION ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (nULL_SPECIAL_ANIMATION))
+        (Obj.magic ((Obj.magic (get_nULL_SPECIAL_ANIMATION ()))))
         end
 let () = java_register_static "SpecialAnimation.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = nULL_SPECIAL_ANIMATION_cell := lazy (Obj.repr ((new specialAnimation (((new IndexedAnimationBehavior.indexedAnimationBehavior (1, 250)) : IndexedAnimationBehavior.indexedAnimationBehavior :> AnimationBehavior.animationBehavior)))))
 
 

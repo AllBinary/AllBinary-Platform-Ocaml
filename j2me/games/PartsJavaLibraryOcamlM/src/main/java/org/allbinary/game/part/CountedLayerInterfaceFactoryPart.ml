@@ -30,6 +30,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.math.PrimitiveLongUtil *)
 (* import org.allbinary.util.ABHashtable *)
 
+let nULL_COUNTED_LAYER_INTERFACE_FACTORY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_COUNTED_LAYER_INTERFACE_FACTORY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_COUNTED_LAYER_INTERFACE_FACTORY_cell with Lazy.Undefined -> java_null)
+let set_nULL_COUNTED_LAYER_INTERFACE_FACTORY value' = nULL_COUNTED_LAYER_INTERFACE_FACTORY_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "CountedLayerInterfaceFactoryPart.get_nULL_COUNTED_LAYER_INTERFACE_FACTORY" (fun _ -> Obj.repr (get_nULL_COUNTED_LAYER_INTERFACE_FACTORY ()))
+let () = java_register_static "CountedLayerInterfaceFactoryPart.set_nULL_COUNTED_LAYER_INTERFACE_FACTORY" (fun value' -> set_nULL_COUNTED_LAYER_INTERFACE_FACTORY value'; Obj.repr ())
 class countedLayerInterfaceFactoryPart ((total_arg : int), (countedPickedUpLayerInterfaceFactory_arg : CountedPickedUpLayerInterfaceFactory.countedPickedUpLayerInterfaceFactory)) =
   object (self)
     val mutable updateMyFontProcessor : MyFontProcessor.myFontProcessor = (Obj.magic 0)
@@ -177,8 +182,6 @@ class countedLayerInterfaceFactoryPart ((total_arg : int), (countedPickedUpLayer
   end
 let () = java_register_constructor "CountedLayerInterfaceFactoryPart" (fun arguments -> Obj.repr (new countedLayerInterfaceFactoryPart (Obj.obj arguments)))
 
-let nULL_COUNTED_LAYER_INTERFACE_FACTORY = (new countedLayerInterfaceFactoryPart (0, (CountedPickedUpLayerInterfaceFactory.get_nULL_COUNTED_PICKUP_LAYER_FACTORY ())))
-let get_nULL_COUNTED_LAYER_INTERFACE_FACTORY () = nULL_COUNTED_LAYER_INTERFACE_FACTORY
-let () = java_register_static "CountedLayerInterfaceFactoryPart.get_nULL_COUNTED_LAYER_INTERFACE_FACTORY" (fun _ -> Obj.repr (get_nULL_COUNTED_LAYER_INTERFACE_FACTORY ()))
+let () = nULL_COUNTED_LAYER_INTERFACE_FACTORY_cell := lazy (Obj.repr ((new countedLayerInterfaceFactoryPart (0, (CountedPickedUpLayerInterfaceFactory.get_nULL_COUNTED_PICKUP_LAYER_FACTORY ())))))
 
 

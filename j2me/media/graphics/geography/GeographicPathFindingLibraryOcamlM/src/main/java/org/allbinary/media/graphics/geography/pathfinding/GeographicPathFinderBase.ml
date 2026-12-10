@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.string.CommonStrings *)
 (* import org.allbinary.util.BasicArrayList *)
 
+let nULL_GEOGRAPHIC_PATH_FINDER_BASE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_GEOGRAPHIC_PATH_FINDER_BASE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_GEOGRAPHIC_PATH_FINDER_BASE_cell with Lazy.Undefined -> java_null)
+let set_nULL_GEOGRAPHIC_PATH_FINDER_BASE value' = nULL_GEOGRAPHIC_PATH_FINDER_BASE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GeographicPathFinderBase.get_nULL_GEOGRAPHIC_PATH_FINDER_BASE" (fun _ -> Obj.repr (get_nULL_GEOGRAPHIC_PATH_FINDER_BASE ()))
+let () = java_register_static "GeographicPathFinderBase.set_nULL_GEOGRAPHIC_PATH_FINDER_BASE" (fun value' -> set_nULL_GEOGRAPHIC_PATH_FINDER_BASE value'; Obj.repr ())
 class geographicPathFinderBase () =
   object
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
@@ -46,8 +51,6 @@ class geographicPathFinderBase () =
   end
 let () = java_register_constructor "GeographicPathFinderBase" (fun arguments -> Obj.repr (new geographicPathFinderBase (Obj.obj arguments)))
 
-let nULL_GEOGRAPHIC_PATH_FINDER_BASE = (new geographicPathFinderBase ())
-let get_nULL_GEOGRAPHIC_PATH_FINDER_BASE () = nULL_GEOGRAPHIC_PATH_FINDER_BASE
-let () = java_register_static "GeographicPathFinderBase.get_nULL_GEOGRAPHIC_PATH_FINDER_BASE" (fun _ -> Obj.repr (get_nULL_GEOGRAPHIC_PATH_FINDER_BASE ()))
+let () = nULL_GEOGRAPHIC_PATH_FINDER_BASE_cell := lazy (Obj.repr ((new geographicPathFinderBase ())))
 
 

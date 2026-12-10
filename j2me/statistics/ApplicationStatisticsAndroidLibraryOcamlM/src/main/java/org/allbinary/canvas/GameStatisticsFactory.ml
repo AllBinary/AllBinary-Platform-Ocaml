@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.string.StringMaker *)
 
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameStatisticsFactory.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
+let () = java_register_static "GameStatisticsFactory.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class gameStatisticsFactory () =
   object
     inherit AndroidGameStatistics.androidGameStatistics () as super
@@ -50,14 +55,12 @@ class gameStatisticsFactory () =
   end
 let () = java_register_constructor "GameStatisticsFactory" (fun arguments -> Obj.repr (new gameStatisticsFactory (Obj.obj arguments)))
 
-let sINGLETON : AndroidGameStatistics.androidGameStatistics = ((new gameStatisticsFactory ()) :> AndroidGameStatistics.androidGameStatistics)
-let get_sINGLETON () = sINGLETON
-let () = java_register_static "GameStatisticsFactory.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (sINGLETON))
+        (Obj.magic ((Obj.obj (get_sINGLETON ()) : AndroidGameStatistics.androidGameStatistics)))
         end
 let () = java_register_static "GameStatisticsFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new gameStatisticsFactory ())))
 
 

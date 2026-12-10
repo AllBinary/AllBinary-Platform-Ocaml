@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let instanceC_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instanceC : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanceC_cell with Lazy.Undefined -> java_null)
+let set_instanceC value' = instanceC_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "CollidableAlwaysPickupNeverCollideBehaviorFactory.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
+let () = java_register_static "CollidableAlwaysPickupNeverCollideBehaviorFactory.set_instanceC" (fun value' -> set_instanceC value'; Obj.repr ())
 class collidableAlwaysPickupNeverCollideBehaviorFactory () =
   object
     inherit CollidableBaseBehaviorFactory.collidableBaseBehaviorFactory ()
@@ -39,14 +44,12 @@ class collidableAlwaysPickupNeverCollideBehaviorFactory () =
   end
 let () = java_register_constructor "CollidableAlwaysPickupNeverCollideBehaviorFactory" (fun arguments -> Obj.repr (new collidableAlwaysPickupNeverCollideBehaviorFactory (Obj.obj arguments)))
 
-let instanceC = (new collidableAlwaysPickupNeverCollideBehaviorFactory ())
-let get_instanceC () = instanceC
-let () = java_register_static "CollidableAlwaysPickupNeverCollideBehaviorFactory.get_instanceC" (fun _ -> Obj.repr (get_instanceC ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instanceC))
+        (Obj.magic ((Obj.magic (get_instanceC ()))))
         end
 let () = java_register_static "CollidableAlwaysPickupNeverCollideBehaviorFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instanceC_cell := lazy (Obj.repr ((new collidableAlwaysPickupNeverCollideBehaviorFactory ())))
 
 

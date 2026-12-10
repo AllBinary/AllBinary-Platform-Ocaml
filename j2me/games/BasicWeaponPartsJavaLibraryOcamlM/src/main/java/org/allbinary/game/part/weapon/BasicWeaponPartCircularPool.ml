@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.RelativeRelationship *)
 (* import org.allbinary.layer.AllBinaryLayer *)
 
+let nULL_BASIC_WEAPON_PART_CIRCULAR_POOL_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_BASIC_WEAPON_PART_CIRCULAR_POOL_cell with Lazy.Undefined -> java_null)
+let set_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL value' = nULL_BASIC_WEAPON_PART_CIRCULAR_POOL_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "BasicWeaponPartCircularPool.get_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL" (fun _ -> Obj.repr (get_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL ()))
+let () = java_register_static "BasicWeaponPartCircularPool.set_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL" (fun value' -> set_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL value'; Obj.repr ())
 class basicWeaponPartCircularPool () =
   object
     val mutable basicWeaponPart : BasicWeaponPart.basicWeaponPart = (Obj.magic 0)
@@ -54,8 +59,6 @@ class basicWeaponPartCircularPool () =
   end
 let () = java_register_constructor "BasicWeaponPartCircularPool" (fun arguments -> Obj.repr (new basicWeaponPartCircularPool (Obj.obj arguments)))
 
-let nULL_BASIC_WEAPON_PART_CIRCULAR_POOL = (new basicWeaponPartCircularPool ())
-let get_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL () = nULL_BASIC_WEAPON_PART_CIRCULAR_POOL
-let () = java_register_static "BasicWeaponPartCircularPool.get_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL" (fun _ -> Obj.repr (get_nULL_BASIC_WEAPON_PART_CIRCULAR_POOL ()))
+let () = nULL_BASIC_WEAPON_PART_CIRCULAR_POOL_cell := lazy (Obj.repr ((new basicWeaponPartCircularPool ())))
 
 

@@ -30,6 +30,21 @@ let () = java_register_static "InputImageType.set_hashMap" (fun value' -> set_ha
 let tYPE_VECTOR : BasicArrayList.basicArrayList = ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
 let get_tYPE_VECTOR () = tYPE_VECTOR
 let () = java_register_static "InputImageType.get_tYPE_VECTOR" (fun _ -> Obj.repr (get_tYPE_VECTOR ()))
+let cAPTURE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_cAPTURE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !cAPTURE_cell with Lazy.Undefined -> java_null)
+let set_cAPTURE value' = cAPTURE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "InputImageType.get_cAPTURE" (fun _ -> Obj.repr (get_cAPTURE ()))
+let () = java_register_static "InputImageType.set_cAPTURE" (fun value' -> set_cAPTURE value'; Obj.repr ())
+let cOMPARISON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_cOMPARISON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !cOMPARISON_cell with Lazy.Undefined -> java_null)
+let set_cOMPARISON value' = cOMPARISON_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "InputImageType.get_cOMPARISON" (fun _ -> Obj.repr (get_cOMPARISON ()))
+let () = java_register_static "InputImageType.set_cOMPARISON" (fun value' -> set_cOMPARISON value'; Obj.repr ())
+let mOTION_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_mOTION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !mOTION_cell with Lazy.Undefined -> java_null)
+let set_mOTION value' = mOTION_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "InputImageType.get_mOTION" (fun _ -> Obj.repr (get_mOTION ()))
+let () = java_register_static "InputImageType.set_mOTION" (fun value' -> set_mOTION value'; Obj.repr ())
 
 let getAllAsVector : 'return. unit -> 'return = fun () ->
         begin
@@ -78,24 +93,6 @@ class inputImageType ((name_arg : string), (index_arg : int)) =
   end
 let () = java_register_constructor "InputImageType" (fun arguments -> Obj.repr (new inputImageType (Obj.obj arguments)))
 
-let cAPTURE = ref ((new inputImageType ("Capture", 0)))
-let get_cAPTURE () = !cAPTURE
-let set_cAPTURE value' = cAPTURE := value'
-let () = java_register_static "InputImageType.get_cAPTURE" (fun _ -> Obj.repr (get_cAPTURE ()))
-let () = java_register_static "InputImageType.set_cAPTURE" (fun value' -> set_cAPTURE (Obj.obj value'); Obj.repr ())
-
-let cOMPARISON = ref ((new inputImageType ("Comparison", 1)))
-let get_cOMPARISON () = !cOMPARISON
-let set_cOMPARISON value' = cOMPARISON := value'
-let () = java_register_static "InputImageType.get_cOMPARISON" (fun _ -> Obj.repr (get_cOMPARISON ()))
-let () = java_register_static "InputImageType.set_cOMPARISON" (fun value' -> set_cOMPARISON (Obj.obj value'); Obj.repr ())
-
-let mOTION = ref ((new inputImageType ("Motion", 2)))
-let get_mOTION () = !mOTION
-let set_mOTION value' = mOTION := value'
-let () = java_register_static "InputImageType.get_mOTION" (fun _ -> Obj.repr (get_mOTION ()))
-let () = java_register_static "InputImageType.set_mOTION" (fun value' -> set_mOTION (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. string -> 'return = fun ((imageTypeString : string)) ->
         begin
         (Obj.magic ((Obj.magic ((Obj.obj (get_hashMap ()) : java_hash_map)#get (imageTypeString)))))
@@ -103,5 +100,11 @@ let getInstance : 'return. string -> 'return = fun ((imageTypeString : string)) 
 let () = java_register_static "InputImageType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
 let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
+
+let () = cAPTURE_cell := lazy (Obj.repr ((new inputImageType ("Capture", 0))))
+
+let () = cOMPARISON_cell := lazy (Obj.repr ((new inputImageType ("Comparison", 1))))
+
+let () = mOTION_cell := lazy (Obj.repr ((new inputImageType ("Motion", 2))))
 
 

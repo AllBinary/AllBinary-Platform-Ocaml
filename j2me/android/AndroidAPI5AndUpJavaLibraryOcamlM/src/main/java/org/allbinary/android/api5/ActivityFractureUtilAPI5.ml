@@ -24,6 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.android.api1.ActivityFractureUtilAPI1 *)
 (* import org.allbinary.input.motion.button.TouchScreenFactory *)
 
+let instance5_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance5 : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance5_cell with Lazy.Undefined -> java_null)
+let set_instance5 value' = instance5_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ActivityFractureUtilAPI5.get_instance5" (fun _ -> Obj.repr (get_instance5 ()))
+let () = java_register_static "ActivityFractureUtilAPI5.set_instance5" (fun value' -> set_instance5 value'; Obj.repr ())
 class activityFractureUtilAPI5 () =
   object (self)
     inherit ActivityFractureUtilAPI1.activityFractureUtilAPI1 ()
@@ -89,14 +94,12 @@ class activityFractureUtilAPI5 () =
   end
 let () = java_register_constructor "ActivityFractureUtilAPI5" (fun arguments -> Obj.repr (new activityFractureUtilAPI5 (Obj.obj arguments)))
 
-let instance5 = (new activityFractureUtilAPI5 ())
-let get_instance5 () = instance5
-let () = java_register_static "ActivityFractureUtilAPI5.get_instance5" (fun _ -> Obj.repr (get_instance5 ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance5))
+        (Obj.magic ((Obj.magic (get_instance5 ()))))
         end
 let () = java_register_static "ActivityFractureUtilAPI5.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance5_cell := lazy (Obj.repr ((new activityFractureUtilAPI5 ())))
 
 

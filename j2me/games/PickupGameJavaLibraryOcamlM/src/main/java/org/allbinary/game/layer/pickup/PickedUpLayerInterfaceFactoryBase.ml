@@ -16,9 +16,15 @@
 (* package org.allbinary.game.layer.pickup *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.animation.Animation *)
 (* import org.allbinary.layer.AllBinaryLayer *)
 
+let nULL_PICKED_UP_LAYER_FACTORY_BASE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_PICKED_UP_LAYER_FACTORY_BASE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_PICKED_UP_LAYER_FACTORY_BASE_cell with Lazy.Undefined -> java_null)
+let set_nULL_PICKED_UP_LAYER_FACTORY_BASE value' = nULL_PICKED_UP_LAYER_FACTORY_BASE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PickedUpLayerInterfaceFactoryBase.get_nULL_PICKED_UP_LAYER_FACTORY_BASE" (fun _ -> Obj.repr (get_nULL_PICKED_UP_LAYER_FACTORY_BASE ()))
+let () = java_register_static "PickedUpLayerInterfaceFactoryBase.set_nULL_PICKED_UP_LAYER_FACTORY_BASE" (fun value' -> set_nULL_PICKED_UP_LAYER_FACTORY_BASE value'; Obj.repr ())
 class pickedUpLayerInterfaceFactoryBase () =
   object
     
@@ -47,8 +53,6 @@ class pickedUpLayerInterfaceFactoryBase () =
   end
 let () = java_register_constructor "PickedUpLayerInterfaceFactoryBase" (fun arguments -> Obj.repr (new pickedUpLayerInterfaceFactoryBase (Obj.obj arguments)))
 
-let nULL_PICKED_UP_LAYER_FACTORY_BASE = (new pickedUpLayerInterfaceFactoryBase ())
-let get_nULL_PICKED_UP_LAYER_FACTORY_BASE () = nULL_PICKED_UP_LAYER_FACTORY_BASE
-let () = java_register_static "PickedUpLayerInterfaceFactoryBase.get_nULL_PICKED_UP_LAYER_FACTORY_BASE" (fun _ -> Obj.repr (get_nULL_PICKED_UP_LAYER_FACTORY_BASE ()))
+let () = nULL_PICKED_UP_LAYER_FACTORY_BASE_cell := lazy (Obj.repr ((new pickedUpLayerInterfaceFactoryBase ())))
 
 

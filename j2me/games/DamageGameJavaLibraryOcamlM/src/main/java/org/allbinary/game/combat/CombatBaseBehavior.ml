@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.combat.damage.DamageableBaseBehavior *)
 (* import org.allbinary.game.combat.destroy.DestroyableBaseBehavior *)
 
+let nULL_COMBAT_BEHAVIOR_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_COMBAT_BEHAVIOR : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_COMBAT_BEHAVIOR_cell with Lazy.Undefined -> java_null)
+let set_nULL_COMBAT_BEHAVIOR value' = nULL_COMBAT_BEHAVIOR_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "CombatBaseBehavior.get_nULL_COMBAT_BEHAVIOR" (fun _ -> Obj.repr (get_nULL_COMBAT_BEHAVIOR ()))
+let () = java_register_static "CombatBaseBehavior.set_nULL_COMBAT_BEHAVIOR" (fun value' -> set_nULL_COMBAT_BEHAVIOR value'; Obj.repr ())
 class combatBaseBehavior ((damageableBaseBehavior_arg : DamageableBaseBehavior.damageableBaseBehavior), (destroyableBaseBehavior_arg : DestroyableBaseBehavior.destroyableBaseBehavior)) =
   object
     val mutable damageableBaseBehavior : DamageableBaseBehavior.damageableBaseBehavior = (Obj.magic 0)
@@ -69,8 +74,6 @@ class combatBaseBehavior ((damageableBaseBehavior_arg : DamageableBaseBehavior.d
   end
 let () = java_register_constructor "CombatBaseBehavior" (fun arguments -> Obj.repr (new combatBaseBehavior (Obj.obj arguments)))
 
-let nULL_COMBAT_BEHAVIOR = (new combatBaseBehavior ((DamageableBaseBehavior.getInstance ()), (DestroyableBaseBehavior.getInstance ())))
-let get_nULL_COMBAT_BEHAVIOR () = nULL_COMBAT_BEHAVIOR
-let () = java_register_static "CombatBaseBehavior.get_nULL_COMBAT_BEHAVIOR" (fun _ -> Obj.repr (get_nULL_COMBAT_BEHAVIOR ()))
+let () = nULL_COMBAT_BEHAVIOR_cell := lazy (Obj.repr ((new combatBaseBehavior ((DamageableBaseBehavior.getInstance ()), (DestroyableBaseBehavior.getInstance ())))))
 
 

@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.direction.DirectionFactory *)
 (* import org.allbinary.graphics.CellPosition *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GeographicMapDirectionUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "GeographicMapDirectionUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class geographicMapDirectionUtil () =
   object
     val mutable mESSAGE : string = ""
@@ -190,14 +195,12 @@ class geographicMapDirectionUtil () =
   end
 let () = java_register_constructor "GeographicMapDirectionUtil" (fun arguments -> Obj.repr (new geographicMapDirectionUtil (Obj.obj arguments)))
 
-let instance = (new geographicMapDirectionUtil ())
-let get_instance () = instance
-let () = java_register_static "GeographicMapDirectionUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "GeographicMapDirectionUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new geographicMapDirectionUtil ())))
 
 

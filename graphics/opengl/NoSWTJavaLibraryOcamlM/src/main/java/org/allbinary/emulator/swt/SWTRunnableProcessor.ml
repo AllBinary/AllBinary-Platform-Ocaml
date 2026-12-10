@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.eclipse.swt.widgets.EclipseDisplay *)
 
+let instanceR_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instanceR : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanceR_cell with Lazy.Undefined -> java_null)
+let set_instanceR value' = instanceR_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "SWTRunnableProcessor.get_instanceR" (fun _ -> Obj.repr (get_instanceR ()))
+let () = java_register_static "SWTRunnableProcessor.set_instanceR" (fun value' -> set_instanceR value'; Obj.repr ())
 class sWTRunnableProcessor () =
   object
     inherit SWTProcessor.sWTProcessor ()
@@ -36,14 +41,12 @@ class sWTRunnableProcessor () =
   end
 let () = java_register_constructor "SWTRunnableProcessor" (fun arguments -> Obj.repr (new sWTRunnableProcessor (Obj.obj arguments)))
 
-let instanceR = (new sWTRunnableProcessor ())
-let get_instanceR () = instanceR
-let () = java_register_static "SWTRunnableProcessor.get_instanceR" (fun _ -> Obj.repr (get_instanceR ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instanceR))
+        (Obj.magic ((Obj.magic (get_instanceR ()))))
         end
 let () = java_register_static "SWTRunnableProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instanceR_cell := lazy (Obj.repr ((new sWTRunnableProcessor ())))
 
 

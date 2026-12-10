@@ -16,6 +16,7 @@
 (* package org.allbinary.game.layer *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.animation.caption.CaptionAnimationHelperBase *)
 (* import org.allbinary.game.identification.Group *)
 (* import org.allbinary.game.layer.waypoint.Waypoint2LogHelper *)
@@ -27,6 +28,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition *)
 (* import org.allbinary.util.BasicArrayList *)
 
+let nULL_PATH_FINDING_LAYER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_PATH_FINDING_LAYER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_PATH_FINDING_LAYER_cell with Lazy.Undefined -> java_null)
+let set_nULL_PATH_FINDING_LAYER value' = nULL_PATH_FINDING_LAYER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER" (fun _ -> Obj.repr (get_nULL_PATH_FINDING_LAYER ()))
+let () = java_register_static "NullPathFindingLayer.set_nULL_PATH_FINDING_LAYER" (fun value' -> set_nULL_PATH_FINDING_LAYER value'; Obj.repr ())
 class nullPathFindingLayer () =
   object
     
@@ -241,8 +247,6 @@ class nullPathFindingLayer () =
   end
 let () = java_register_constructor "NullPathFindingLayer" (fun arguments -> Obj.repr (new nullPathFindingLayer (Obj.obj arguments)))
 
-let nULL_PATH_FINDING_LAYER = (new nullPathFindingLayer ())
-let get_nULL_PATH_FINDING_LAYER () = nULL_PATH_FINDING_LAYER
-let () = java_register_static "NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER" (fun _ -> Obj.repr (get_nULL_PATH_FINDING_LAYER ()))
+let () = nULL_PATH_FINDING_LAYER_cell := lazy (Obj.repr ((new nullPathFindingLayer ())))
 
 

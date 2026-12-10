@@ -5,6 +5,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import javax.microedition.khronos.opengles.GL10 *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "OpenGLGLU.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "OpenGLGLU.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class openGLGLU () =
   object
     
@@ -39,14 +44,12 @@ class openGLGLU () =
   end
 let () = java_register_constructor "OpenGLGLU" (fun arguments -> Obj.repr (new openGLGLU (Obj.obj arguments)))
 
-let instance = (new openGLGLU ())
-let get_instance () = instance
-let () = java_register_static "OpenGLGLU.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "OpenGLGLU.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new openGLGLU ())))
 
 

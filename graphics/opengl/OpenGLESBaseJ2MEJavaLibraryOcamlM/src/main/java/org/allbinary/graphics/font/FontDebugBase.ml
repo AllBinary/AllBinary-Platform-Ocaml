@@ -6,6 +6,11 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Font *)
 (* import org.allbinary.logic.string.StringMaker *)
 
+let instanceBase_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instanceBase : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanceBase_cell with Lazy.Undefined -> java_null)
+let set_instanceBase value' = instanceBase_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "FontDebugBase.get_instanceBase" (fun _ -> Obj.repr (get_instanceBase ()))
+let () = java_register_static "FontDebugBase.set_instanceBase" (fun value' -> set_instanceBase value'; Obj.repr ())
 class fontDebugBase () =
   object
     val mutable sET_FONT : string = ""
@@ -38,14 +43,12 @@ class fontDebugBase () =
   end
 let () = java_register_constructor "FontDebugBase" (fun arguments -> Obj.repr (new fontDebugBase (Obj.obj arguments)))
 
-let instanceBase = (new fontDebugBase ())
-let get_instanceBase () = instanceBase
-let () = java_register_static "FontDebugBase.get_instanceBase" (fun _ -> Obj.repr (get_instanceBase ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instanceBase))
+        (Obj.magic ((Obj.magic (get_instanceBase ()))))
         end
 let () = java_register_static "FontDebugBase.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instanceBase_cell := lazy (Obj.repr ((new fontDebugBase ())))
 
 

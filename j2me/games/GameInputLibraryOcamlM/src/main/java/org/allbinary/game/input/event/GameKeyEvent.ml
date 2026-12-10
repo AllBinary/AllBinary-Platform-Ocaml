@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.logic.util.event.AllBinaryEventObject *)
 
+let nONE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nONE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nONE_cell with Lazy.Undefined -> java_null)
+let set_nONE value' = nONE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameKeyEvent.get_nONE" (fun _ -> Obj.repr (get_nONE ()))
+let () = java_register_static "GameKeyEvent.set_nONE" (fun value' -> set_nONE value'; Obj.repr ())
 class gameKeyEvent ((anyType : Obj.t), (sourceId_arg : int), (originalKey_arg : int), (gameActionKey_arg : int), (key_arg : int), (repeated_arg : bool)) =
   object (self)
     inherit AllBinaryEventObject.allBinaryEventObject ((Obj.repr (anyType)))
@@ -123,15 +128,13 @@ class gameKeyEvent ((anyType : Obj.t), (sourceId_arg : int), (originalKey_arg : 
   end
 let () = java_register_constructor "GameKeyEvent" (fun arguments -> Obj.repr (new gameKeyEvent (Obj.obj arguments)))
 
-let nONE = (new gameKeyEvent ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (- 1), (- 1), (- 1), (- 1), false))
-let get_nONE () = nONE
-let () = java_register_static "GameKeyEvent.get_nONE" (fun _ -> Obj.repr (get_nONE ()))
-
 let createEvent : 'any1 'return. 'any1 * int * int -> 'return = fun (anyType, (sourceId_arg : int), (key_arg : int)) ->
         let anyType = Obj.repr anyType in
         begin
         (Obj.magic ((new gameKeyEvent ((Obj.repr (anyType)), sourceId_arg, 0, 0, key_arg, false))))
         end
 let () = java_register_static "GameKeyEvent.createEvent" (fun arguments -> Obj.repr (createEvent (Obj.obj arguments)))
+
+let () = nONE_cell := lazy (Obj.repr ((new gameKeyEvent ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (- 1), (- 1), (- 1), (- 1), false))))
 
 

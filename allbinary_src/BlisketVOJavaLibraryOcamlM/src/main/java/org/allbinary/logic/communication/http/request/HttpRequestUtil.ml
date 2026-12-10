@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.io.path.AbPathData *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "HttpRequestUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "HttpRequestUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class httpRequestUtil () =
   object (self)
     
@@ -54,14 +59,12 @@ class httpRequestUtil () =
   end
 let () = java_register_constructor "HttpRequestUtil" (fun arguments -> Obj.repr (new httpRequestUtil (Obj.obj arguments)))
 
-let instance = (new httpRequestUtil ())
-let get_instance () = instance
-let () = java_register_static "HttpRequestUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "HttpRequestUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new httpRequestUtil ())))
 
 

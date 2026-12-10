@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler *)
 (* import org.allbinary.logic.math.ScaleFactorFactory *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AnalogControllerConfigurationFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "AnalogControllerConfigurationFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class analogControllerConfigurationFactory () =
   object (self)
     val mutable sCALE_FACTOR : int = 0
@@ -62,14 +67,12 @@ class analogControllerConfigurationFactory () =
   end
 let () = java_register_constructor "AnalogControllerConfigurationFactory" (fun arguments -> Obj.repr (new analogControllerConfigurationFactory (Obj.obj arguments)))
 
-let instance = (new analogControllerConfigurationFactory ())
-let get_instance () = instance
-let () = java_register_static "AnalogControllerConfigurationFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "AnalogControllerConfigurationFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new analogControllerConfigurationFactory ())))
 
 

@@ -26,6 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.displayable.MyCanvas *)
 (* import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "GameInitializationUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "GameInitializationUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class gameInitializationUtil () =
   object (self)
     val mutable eVENT : GameInitializedEvent.gameInitializedEvent = (Obj.magic 0)
@@ -79,14 +84,12 @@ class gameInitializationUtil () =
   end
 let () = java_register_constructor "GameInitializationUtil" (fun arguments -> Obj.repr (new gameInitializationUtil (Obj.obj arguments)))
 
-let instance = (new gameInitializationUtil ())
-let get_instance () = instance
-let () = java_register_static "GameInitializationUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "GameInitializationUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new gameInitializationUtil ())))
 
 

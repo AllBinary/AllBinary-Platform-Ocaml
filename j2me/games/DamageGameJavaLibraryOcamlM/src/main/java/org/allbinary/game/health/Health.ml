@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonSeps *)
 
+let nULL_HEALTH_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_HEALTH : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_HEALTH_cell with Lazy.Undefined -> java_null)
+let set_nULL_HEALTH value' = nULL_HEALTH_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "Health.get_nULL_HEALTH" (fun _ -> Obj.repr (get_nULL_HEALTH ()))
+let () = java_register_static "Health.set_nULL_HEALTH" (fun value' -> set_nULL_HEALTH value'; Obj.repr ())
 let nAME : string = "Health Resource"
 let get_nAME () = nAME
 let () = java_register_static "Health.get_nAME" (fun _ -> Obj.repr (get_nAME ()))
@@ -165,8 +170,6 @@ class health ((maxHealth_arg : int)) =
   end
 let () = java_register_constructor "Health" (fun arguments -> Obj.repr (new health (Obj.obj arguments)))
 
-let nULL_HEALTH = (new health (0))
-let get_nULL_HEALTH () = nULL_HEALTH
-let () = java_register_static "Health.get_nULL_HEALTH" (fun _ -> Obj.repr (get_nULL_HEALTH ()))
+let () = nULL_HEALTH_cell := lazy (Obj.repr ((new health (0))))
 
 

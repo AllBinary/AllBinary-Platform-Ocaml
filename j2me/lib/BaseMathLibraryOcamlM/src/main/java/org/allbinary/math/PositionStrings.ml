@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import jsinterop.annotations.JsMethod *)
 (* import jsinterop.annotations.JsProperty *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PositionStrings.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "PositionStrings.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class positionStrings () =
   object
     val mutable x : string = ""
@@ -63,14 +68,12 @@ class positionStrings () =
   end
 let () = java_register_constructor "PositionStrings" (fun arguments -> Obj.repr (new positionStrings (Obj.obj arguments)))
 
-let instance = (new positionStrings ())
-let get_instance () = instance
-let () = java_register_static "PositionStrings.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "PositionStrings.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new positionStrings ())))
 
 

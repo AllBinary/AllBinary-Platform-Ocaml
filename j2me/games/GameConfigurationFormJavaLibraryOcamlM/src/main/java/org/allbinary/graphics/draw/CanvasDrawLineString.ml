@@ -23,6 +23,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.font.UpdateMyFontInterface *)
 (* import org.allbinary.graphics.font.UpdateMyFontProcessor *)
 
+let nULL_CANVAS_DRAW_LINE_STRING_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_CANVAS_DRAW_LINE_STRING : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_CANVAS_DRAW_LINE_STRING_cell with Lazy.Undefined -> java_null)
+let set_nULL_CANVAS_DRAW_LINE_STRING value' = nULL_CANVAS_DRAW_LINE_STRING_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "CanvasDrawLineString.get_nULL_CANVAS_DRAW_LINE_STRING" (fun _ -> Obj.repr (get_nULL_CANVAS_DRAW_LINE_STRING ()))
+let () = java_register_static "CanvasDrawLineString.set_nULL_CANVAS_DRAW_LINE_STRING" (fun value' -> set_nULL_CANVAS_DRAW_LINE_STRING value'; Obj.repr ())
 class canvasDrawLineString ((x_arg : int), (y_arg : int)) =
   object (self)
     val mutable drawStringUtil : DrawStringUtil.drawStringUtil = (Obj.magic 0)
@@ -73,8 +78,6 @@ class canvasDrawLineString ((x_arg : int), (y_arg : int)) =
   end
 let () = java_register_constructor "CanvasDrawLineString" (fun arguments -> Obj.repr (new canvasDrawLineString (Obj.obj arguments)))
 
-let nULL_CANVAS_DRAW_LINE_STRING = (new canvasDrawLineString (0, 0))
-let get_nULL_CANVAS_DRAW_LINE_STRING () = nULL_CANVAS_DRAW_LINE_STRING
-let () = java_register_static "CanvasDrawLineString.get_nULL_CANVAS_DRAW_LINE_STRING" (fun _ -> Obj.repr (get_nULL_CANVAS_DRAW_LINE_STRING ()))
+let () = nULL_CANVAS_DRAW_LINE_STRING_cell := lazy (Obj.repr ((new canvasDrawLineString (0, 0))))
 
 

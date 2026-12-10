@@ -26,6 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
+let iNSTANCE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_iNSTANCE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !iNSTANCE_cell with Lazy.Undefined -> java_null)
+let set_iNSTANCE value' = iNSTANCE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "FeaturedResourceRelativeRelationshipFactory.get_iNSTANCE" (fun _ -> Obj.repr (get_iNSTANCE ()))
+let () = java_register_static "FeaturedResourceRelativeRelationshipFactory.set_iNSTANCE" (fun value' -> set_iNSTANCE value'; Obj.repr ())
 class featuredResourceRelativeRelationshipFactory () =
   object (self)
     inherit FeaturedResourceFactory.featuredResourceFactory ()
@@ -78,16 +83,12 @@ class featuredResourceRelativeRelationshipFactory () =
   end
 let () = java_register_constructor "FeaturedResourceRelativeRelationshipFactory" (fun arguments -> Obj.repr (new featuredResourceRelativeRelationshipFactory (Obj.obj arguments)))
 
-let iNSTANCE = ref ((new featuredResourceRelativeRelationshipFactory ()))
-let get_iNSTANCE () = !iNSTANCE
-let set_iNSTANCE value' = iNSTANCE := value'
-let () = java_register_static "FeaturedResourceRelativeRelationshipFactory.get_iNSTANCE" (fun _ -> Obj.repr (get_iNSTANCE ()))
-let () = java_register_static "FeaturedResourceRelativeRelationshipFactory.set_iNSTANCE" (fun value' -> set_iNSTANCE (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!iNSTANCE))
+        (Obj.magic ((Obj.magic (get_iNSTANCE ()))))
         end
 let () = java_register_static "FeaturedResourceRelativeRelationshipFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = iNSTANCE_cell := lazy (Obj.repr ((new featuredResourceRelativeRelationshipFactory ())))
 
 

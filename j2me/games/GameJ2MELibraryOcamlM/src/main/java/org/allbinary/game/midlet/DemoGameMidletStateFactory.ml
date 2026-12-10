@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let sTATE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sTATE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sTATE_cell with Lazy.Undefined -> java_null)
+let set_sTATE value' = sTATE_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "DemoGameMidletStateFactory.get_sTATE" (fun _ -> Obj.repr (get_sTATE ()))
+let () = java_register_static "DemoGameMidletStateFactory.set_sTATE" (fun value' -> set_sTATE value'; Obj.repr ())
 class demoGameMidletStateFactory () =
   object
     val mutable nONE : DemoGameMidletState.demoGameMidletState = (Obj.magic 0)
@@ -46,16 +51,12 @@ class demoGameMidletStateFactory () =
   end
 let () = java_register_constructor "DemoGameMidletStateFactory" (fun arguments -> Obj.repr (new demoGameMidletStateFactory (Obj.obj arguments)))
 
-let sTATE = ref ((new demoGameMidletStateFactory ()))
-let get_sTATE () = !sTATE
-let set_sTATE value' = sTATE := value'
-let () = java_register_static "DemoGameMidletStateFactory.get_sTATE" (fun _ -> Obj.repr (get_sTATE ()))
-let () = java_register_static "DemoGameMidletStateFactory.set_sTATE" (fun value' -> set_sTATE (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!sTATE))
+        (Obj.magic ((Obj.magic (get_sTATE ()))))
         end
 let () = java_register_static "DemoGameMidletStateFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sTATE_cell := lazy (Obj.repr ((new demoGameMidletStateFactory ())))
 
 

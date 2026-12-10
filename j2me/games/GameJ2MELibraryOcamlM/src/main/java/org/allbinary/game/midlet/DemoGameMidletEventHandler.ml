@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.EventListenerInterface *)
 (* import org.allbinary.logic.util.event.handler.BasicEventHandler *)
 
+let gameKeyEventHandler_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_gameKeyEventHandler : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !gameKeyEventHandler_cell with Lazy.Undefined -> java_null)
+let set_gameKeyEventHandler value' = gameKeyEventHandler_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "DemoGameMidletEventHandler.get_gameKeyEventHandler" (fun _ -> Obj.repr (get_gameKeyEventHandler ()))
+let () = java_register_static "DemoGameMidletEventHandler.set_gameKeyEventHandler" (fun value' -> set_gameKeyEventHandler value'; Obj.repr ())
 class demoGameMidletEventHandler () =
   object
     inherit BasicEventHandler.basicEventHandler ()
@@ -43,14 +48,12 @@ class demoGameMidletEventHandler () =
   end
 let () = java_register_constructor "DemoGameMidletEventHandler" (fun arguments -> Obj.repr (new demoGameMidletEventHandler (Obj.obj arguments)))
 
-let gameKeyEventHandler = (new demoGameMidletEventHandler ())
-let get_gameKeyEventHandler () = gameKeyEventHandler
-let () = java_register_static "DemoGameMidletEventHandler.get_gameKeyEventHandler" (fun _ -> Obj.repr (get_gameKeyEventHandler ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (gameKeyEventHandler))
+        (Obj.magic ((Obj.magic (get_gameKeyEventHandler ()))))
         end
 let () = java_register_static "DemoGameMidletEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = gameKeyEventHandler_cell := lazy (Obj.repr ((new demoGameMidletEventHandler ())))
 
 

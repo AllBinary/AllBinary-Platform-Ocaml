@@ -22,6 +22,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.game.layer.CollidableCompositeLayer *)
 (* import org.allbinary.layer.LayerManager *)
 
+let allBinaryCollisionManager_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_allBinaryCollisionManager : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !allBinaryCollisionManager_cell with Lazy.Undefined -> java_null)
+let set_allBinaryCollisionManager value' = allBinaryCollisionManager_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AllBinaryCollisionManager.get_allBinaryCollisionManager" (fun _ -> Obj.repr (get_allBinaryCollisionManager ()))
+let () = java_register_static "AllBinaryCollisionManager.set_allBinaryCollisionManager" (fun value' -> set_allBinaryCollisionManager value'; Obj.repr ())
 class allBinaryCollisionManager () =
   object (self)
     
@@ -61,16 +66,12 @@ class allBinaryCollisionManager () =
   end
 let () = java_register_constructor "AllBinaryCollisionManager" (fun arguments -> Obj.repr (new allBinaryCollisionManager (Obj.obj arguments)))
 
-let allBinaryCollisionManager = ref ((new allBinaryCollisionManager ()))
-let get_allBinaryCollisionManager () = !allBinaryCollisionManager
-let set_allBinaryCollisionManager value' = allBinaryCollisionManager := value'
-let () = java_register_static "AllBinaryCollisionManager.get_allBinaryCollisionManager" (fun _ -> Obj.repr (get_allBinaryCollisionManager ()))
-let () = java_register_static "AllBinaryCollisionManager.set_allBinaryCollisionManager" (fun value' -> set_allBinaryCollisionManager (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!allBinaryCollisionManager))
+        (Obj.magic ((Obj.magic (get_allBinaryCollisionManager ()))))
         end
 let () = java_register_static "AllBinaryCollisionManager.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = allBinaryCollisionManager_cell := lazy (Obj.repr ((new allBinaryCollisionManager ())))
 
 

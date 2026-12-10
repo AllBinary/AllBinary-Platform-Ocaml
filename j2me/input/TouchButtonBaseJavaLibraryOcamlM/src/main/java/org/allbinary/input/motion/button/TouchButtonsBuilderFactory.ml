@@ -18,6 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
+let nO_TOUCH_BUTTON_BUILDER_FACTORY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nO_TOUCH_BUTTON_BUILDER_FACTORY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nO_TOUCH_BUTTON_BUILDER_FACTORY_cell with Lazy.Undefined -> java_null)
+let set_nO_TOUCH_BUTTON_BUILDER_FACTORY value' = nO_TOUCH_BUTTON_BUILDER_FACTORY_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "TouchButtonsBuilderFactory.get_nO_TOUCH_BUTTON_BUILDER_FACTORY" (fun _ -> Obj.repr (get_nO_TOUCH_BUTTON_BUILDER_FACTORY ()))
+let () = java_register_static "TouchButtonsBuilderFactory.set_nO_TOUCH_BUTTON_BUILDER_FACTORY" (fun value' -> set_nO_TOUCH_BUTTON_BUILDER_FACTORY value'; Obj.repr ())
 class touchButtonsBuilderFactory () =
   object
     
@@ -34,8 +39,6 @@ class touchButtonsBuilderFactory () =
   end
 let () = java_register_constructor "TouchButtonsBuilderFactory" (fun arguments -> Obj.repr (new touchButtonsBuilderFactory (Obj.obj arguments)))
 
-let nO_TOUCH_BUTTON_BUILDER_FACTORY = (new touchButtonsBuilderFactory ())
-let get_nO_TOUCH_BUTTON_BUILDER_FACTORY () = nO_TOUCH_BUTTON_BUILDER_FACTORY
-let () = java_register_static "TouchButtonsBuilderFactory.get_nO_TOUCH_BUTTON_BUILDER_FACTORY" (fun _ -> Obj.repr (get_nO_TOUCH_BUTTON_BUILDER_FACTORY ()))
+let () = nO_TOUCH_BUTTON_BUILDER_FACTORY_cell := lazy (Obj.repr ((new touchButtonsBuilderFactory ())))
 
 

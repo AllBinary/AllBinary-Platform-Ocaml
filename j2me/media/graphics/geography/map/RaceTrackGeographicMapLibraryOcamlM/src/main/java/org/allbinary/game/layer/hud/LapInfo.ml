@@ -16,8 +16,14 @@
 (* package org.allbinary.game.layer.hud *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.logic.string.StringMaker *)
 
+let nULL_LAP_INFO_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_LAP_INFO : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_LAP_INFO_cell with Lazy.Undefined -> java_null)
+let set_nULL_LAP_INFO value' = nULL_LAP_INFO_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "LapInfo.get_nULL_LAP_INFO" (fun _ -> Obj.repr (get_nULL_LAP_INFO ()))
+let () = java_register_static "LapInfo.set_nULL_LAP_INFO" (fun value' -> set_nULL_LAP_INFO value'; Obj.repr ())
 class lapInfo ((totalLaps_arg : int)) =
   object (self)
     val mutable numberOfLaps : int = 0
@@ -81,10 +87,6 @@ class lapInfo ((totalLaps_arg : int)) =
   end
 let () = java_register_constructor "LapInfo" (fun arguments -> Obj.repr (new lapInfo (Obj.obj arguments)))
 
-let nULL_LAP_INFO = ref ((new lapInfo ((- 1))))
-let get_nULL_LAP_INFO () = !nULL_LAP_INFO
-let set_nULL_LAP_INFO value' = nULL_LAP_INFO := value'
-let () = java_register_static "LapInfo.get_nULL_LAP_INFO" (fun _ -> Obj.repr (get_nULL_LAP_INFO ()))
-let () = java_register_static "LapInfo.set_nULL_LAP_INFO" (fun value' -> set_nULL_LAP_INFO (Obj.obj value'); Obj.repr ())
+let () = nULL_LAP_INFO_cell := lazy (Obj.repr ((new lapInfo ((- 1)))))
 
 

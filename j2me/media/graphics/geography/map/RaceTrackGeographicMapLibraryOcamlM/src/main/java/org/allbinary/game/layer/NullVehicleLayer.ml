@@ -16,6 +16,7 @@
 (* package org.allbinary.game.layer *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.animation.RotationAnimation *)
 (* import org.allbinary.game.identification.Group *)
@@ -24,6 +25,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking *)
 (* import org.allbinary.util.BasicArrayList *)
 
+let nULL_VEHICLE_LAYER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_VEHICLE_LAYER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_VEHICLE_LAYER_cell with Lazy.Undefined -> java_null)
+let set_nULL_VEHICLE_LAYER value' = nULL_VEHICLE_LAYER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NullVehicleLayer.get_nULL_VEHICLE_LAYER" (fun _ -> Obj.repr (get_nULL_VEHICLE_LAYER ()))
+let () = java_register_static "NullVehicleLayer.set_nULL_VEHICLE_LAYER" (fun value' -> set_nULL_VEHICLE_LAYER value'; Obj.repr ())
 class nullVehicleLayer () =
   object
     
@@ -250,8 +256,6 @@ class nullVehicleLayer () =
   end
 let () = java_register_constructor "NullVehicleLayer" (fun arguments -> Obj.repr (new nullVehicleLayer (Obj.obj arguments)))
 
-let nULL_VEHICLE_LAYER = (new nullVehicleLayer ())
-let get_nULL_VEHICLE_LAYER () = nULL_VEHICLE_LAYER
-let () = java_register_static "NullVehicleLayer.get_nULL_VEHICLE_LAYER" (fun _ -> Obj.repr (get_nULL_VEHICLE_LAYER ()))
+let () = nULL_VEHICLE_LAYER_cell := lazy (Obj.repr ((new nullVehicleLayer ())))
 
 

@@ -23,6 +23,11 @@ open Allbinary_java [@@warning "-33"]
 (* import android.content.Context *)
 (* import android.os.Parcelable *)
 
+let nULL_NOTIFICATION_BUILDER_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_NOTIFICATION_BUILDER : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_NOTIFICATION_BUILDER_cell with Lazy.Undefined -> java_null)
+let set_nULL_NOTIFICATION_BUILDER value' = nULL_NOTIFICATION_BUILDER_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "NotificationBuilder.get_nULL_NOTIFICATION_BUILDER" (fun _ -> Obj.repr (get_nULL_NOTIFICATION_BUILDER ()))
+let () = java_register_static "NotificationBuilder.set_nULL_NOTIFICATION_BUILDER" (fun value' -> set_nULL_NOTIFICATION_BUILDER value'; Obj.repr ())
 class notificationBuilder () =
   object
     
@@ -39,8 +44,6 @@ class notificationBuilder () =
   end
 let () = java_register_constructor "NotificationBuilder" (fun arguments -> Obj.repr (new notificationBuilder (Obj.obj arguments)))
 
-let nULL_NOTIFICATION_BUILDER = (new notificationBuilder ())
-let get_nULL_NOTIFICATION_BUILDER () = nULL_NOTIFICATION_BUILDER
-let () = java_register_static "NotificationBuilder.get_nULL_NOTIFICATION_BUILDER" (fun _ -> Obj.repr (get_nULL_NOTIFICATION_BUILDER ()))
+let () = nULL_NOTIFICATION_BUILDER_cell := lazy (Obj.repr ((new notificationBuilder ())))
 
 

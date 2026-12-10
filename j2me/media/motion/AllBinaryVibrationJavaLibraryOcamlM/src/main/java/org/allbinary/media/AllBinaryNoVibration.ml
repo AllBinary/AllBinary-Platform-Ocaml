@@ -16,7 +16,13 @@
 (* package org.allbinary.media *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
+let nO_VIBRATION_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nO_VIBRATION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nO_VIBRATION_cell with Lazy.Undefined -> java_null)
+let set_nO_VIBRATION value' = nO_VIBRATION_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AllBinaryNoVibration.get_nO_VIBRATION" (fun _ -> Obj.repr (get_nO_VIBRATION ()))
+let () = java_register_static "AllBinaryNoVibration.set_nO_VIBRATION" (fun value' -> set_nO_VIBRATION value'; Obj.repr ())
 class allBinaryNoVibration () =
   object
     inherit AllBinaryVibrationME.allBinaryVibrationME ()
@@ -34,10 +40,6 @@ class allBinaryNoVibration () =
   end
 let () = java_register_constructor "AllBinaryNoVibration" (fun arguments -> Obj.repr (new allBinaryNoVibration (Obj.obj arguments)))
 
-let nO_VIBRATION : AllBinaryVibrationME.allBinaryVibrationME ref = ref (((new allBinaryNoVibration ()) :> AllBinaryVibrationME.allBinaryVibrationME))
-let get_nO_VIBRATION () = !nO_VIBRATION
-let set_nO_VIBRATION value' = nO_VIBRATION := value'
-let () = java_register_static "AllBinaryNoVibration.get_nO_VIBRATION" (fun _ -> Obj.repr (get_nO_VIBRATION ()))
-let () = java_register_static "AllBinaryNoVibration.set_nO_VIBRATION" (fun value' -> set_nO_VIBRATION (Obj.obj value'); Obj.repr ())
+let () = nO_VIBRATION_cell := lazy (Obj.repr ((new allBinaryNoVibration ())))
 
 

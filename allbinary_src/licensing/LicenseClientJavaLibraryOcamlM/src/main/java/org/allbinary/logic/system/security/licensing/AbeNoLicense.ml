@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
+let abeNoLicense_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_abeNoLicense : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !abeNoLicense_cell with Lazy.Undefined -> java_null)
+let set_abeNoLicense value' = abeNoLicense_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "AbeNoLicense.get_abeNoLicense" (fun _ -> Obj.repr (get_abeNoLicense ()))
+let () = java_register_static "AbeNoLicense.set_abeNoLicense" (fun value' -> set_abeNoLicense value'; Obj.repr ())
 class abeNoLicense () =
   object
     val mutable serverVector : BasicArrayList.basicArrayList = (Obj.magic 0)
@@ -79,16 +84,12 @@ class abeNoLicense () =
   end
 let () = java_register_constructor "AbeNoLicense" (fun arguments -> Obj.repr (new abeNoLicense (Obj.obj arguments)))
 
-let abeNoLicense = ref ((new abeNoLicense ()))
-let get_abeNoLicense () = !abeNoLicense
-let set_abeNoLicense value' = abeNoLicense := value'
-let () = java_register_static "AbeNoLicense.get_abeNoLicense" (fun _ -> Obj.repr (get_abeNoLicense ()))
-let () = java_register_static "AbeNoLicense.set_abeNoLicense" (fun value' -> set_abeNoLicense (Obj.obj value'); Obj.repr ())
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (!abeNoLicense))
+        (Obj.magic ((Obj.magic (get_abeNoLicense ()))))
         end
 let () = java_register_static "AbeNoLicense.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = abeNoLicense_cell := lazy (Obj.repr ((new abeNoLicense ())))
 
 

@@ -24,6 +24,11 @@ open Allbinary_java [@@warning "-33"]
 (* import androidx.core.view.WindowInsetsControllerCompat *)
 (* import org.allbinary.android.api5.ActivityFractureUtilAPI5 *)
 
+let instance30_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance30 : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance30_cell with Lazy.Undefined -> java_null)
+let set_instance30 value' = instance30_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ActivityFractureUtilAPI30.get_instance30" (fun _ -> Obj.repr (get_instance30 ()))
+let () = java_register_static "ActivityFractureUtilAPI30.set_instance30" (fun value' -> set_instance30 value'; Obj.repr ())
 class activityFractureUtilAPI30 () =
   object
     inherit ActivityFractureUtilAPI5.activityFractureUtilAPI5 ()
@@ -45,14 +50,12 @@ class activityFractureUtilAPI30 () =
   end
 let () = java_register_constructor "ActivityFractureUtilAPI30" (fun arguments -> Obj.repr (new activityFractureUtilAPI30 (Obj.obj arguments)))
 
-let instance30 = (new activityFractureUtilAPI30 ())
-let get_instance30 () = instance30
-let () = java_register_static "ActivityFractureUtilAPI30.get_instance30" (fun _ -> Obj.repr (get_instance30 ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance30))
+        (Obj.magic ((Obj.magic (get_instance30 ()))))
         end
 let () = java_register_static "ActivityFractureUtilAPI30.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance30_cell := lazy (Obj.repr ((new activityFractureUtilAPI30 ())))
 
 

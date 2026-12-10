@@ -19,6 +19,11 @@ open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 (* import org.allbinary.logic.math.BasicDecimal *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "DragVelocityBehavior.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "DragVelocityBehavior.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class dragVelocityBehavior () =
   object
     inherit VelocityBehaviorBase.velocityBehaviorBase ()
@@ -68,8 +73,6 @@ class dragVelocityBehavior () =
   end
 let () = java_register_constructor "DragVelocityBehavior" (fun arguments -> Obj.repr (new dragVelocityBehavior (Obj.obj arguments)))
 
-let instance = (new dragVelocityBehavior ())
-let get_instance () = instance
-let () = java_register_static "DragVelocityBehavior.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = instance_cell := lazy (Obj.repr ((new dragVelocityBehavior ())))
 
 

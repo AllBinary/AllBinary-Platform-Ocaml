@@ -32,6 +32,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.microemu.device.j2se.J2SEImmutableImage *)
 (* import org.microemu.device.j2se.J2SEMutableImage *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "ImageUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "ImageUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class imageUtil () =
   object (self)
     val mutable commonStrings : CommonStrings.commonStrings = (Obj.magic 0)
@@ -230,14 +235,12 @@ class imageUtil () =
   end
 let () = java_register_constructor "ImageUtil" (fun arguments -> Obj.repr (new imageUtil (Obj.obj arguments)))
 
-let instance = (new imageUtil ())
-let get_instance () = instance
-let () = java_register_static "ImageUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "ImageUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new imageUtil ())))
 
 

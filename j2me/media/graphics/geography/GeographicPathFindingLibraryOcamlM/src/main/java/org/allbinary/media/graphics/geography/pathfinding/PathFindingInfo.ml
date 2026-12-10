@@ -20,6 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListUtil *)
 
+let nULL_PATH_FINDING_INFO_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_PATH_FINDING_INFO : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_PATH_FINDING_INFO_cell with Lazy.Undefined -> java_null)
+let set_nULL_PATH_FINDING_INFO value' = nULL_PATH_FINDING_INFO_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PathFindingInfo.get_nULL_PATH_FINDING_INFO" (fun _ -> Obj.repr (get_nULL_PATH_FINDING_INFO ()))
+let () = java_register_static "PathFindingInfo.set_nULL_PATH_FINDING_INFO" (fun value' -> set_nULL_PATH_FINDING_INFO value'; Obj.repr ())
 class pathFindingInfo ((pathFindingNodeCostInfoFactoryInterface_arg : PathFindingNodeCostInfoFactoryBase.pathFindingNodeCostInfoFactoryBase), (startPathFindingNodeList_arg : BasicArrayList.basicArrayList), (endPathFindingNodeList_arg : BasicArrayList.basicArrayList)) =
   object
     val mutable pathFinder : GeographicPathFinderBase.geographicPathFinderBase = (Obj.magic 0)
@@ -95,8 +100,6 @@ class pathFindingInfo ((pathFindingNodeCostInfoFactoryInterface_arg : PathFindin
   end
 let () = java_register_constructor "PathFindingInfo" (fun arguments -> Obj.repr (new pathFindingInfo (Obj.obj arguments)))
 
-let nULL_PATH_FINDING_INFO = (new pathFindingInfo ((PathFindingNodeCostInfoFactoryBase.get_nULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE ()), ((BasicArrayListUtil.getInstance ())#getImmutableInstance ()), ((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))
-let get_nULL_PATH_FINDING_INFO () = nULL_PATH_FINDING_INFO
-let () = java_register_static "PathFindingInfo.get_nULL_PATH_FINDING_INFO" (fun _ -> Obj.repr (get_nULL_PATH_FINDING_INFO ()))
+let () = nULL_PATH_FINDING_INFO_cell := lazy (Obj.repr ((new pathFindingInfo ((PathFindingNodeCostInfoFactoryBase.get_nULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE ()), ((BasicArrayListUtil.getInstance ())#getImmutableInstance ()), ((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))))
 
 

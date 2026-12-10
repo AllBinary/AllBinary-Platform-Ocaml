@@ -21,6 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringMaker *)
 (* import org.allbinary.string.CommonStrings *)
 
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
+let () = java_register_static "PropertyInitUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
+let () = java_register_static "PropertyInitUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class propertyInitUtil () =
   object
 
@@ -31,17 +36,15 @@ class propertyInitUtil () =
   end
 let () = java_register_constructor "PropertyInitUtil" (fun arguments -> Obj.repr (new propertyInitUtil (Obj.obj arguments)))
 
-let instance = (new propertyInitUtil ())
-let get_instance () = instance
-let () = java_register_static "PropertyInitUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
 let getInstance : 'return. int -> 'return = fun ((value : int)) ->
         begin
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         ignore ((Obj.magic (!logUtil))#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("PropertyInitUtil: "))#appendint (value)))), (Obj.magic !logUtil), (!commonStrings)#cONSTRUCTOR));
-        (Obj.magic (instance))
+        (Obj.magic ((Obj.magic (get_instance ()))))
         end
 let () = java_register_static "PropertyInitUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new propertyInitUtil ())))
 
 
